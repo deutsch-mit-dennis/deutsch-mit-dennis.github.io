@@ -1,40 +1,45 @@
 {
  "hinweis": "Zusammengefasste Besucherzahlen (Cloudflare Web Analytics, ohne Cookies). Automatisch erzeugt.",
- "stand": "2026-11-28T12:52:03.453Z",
- "tag": "2026-11-27",
+ "stand": "2026-11-29T13:10:12.576Z",
+ "tag": "2026-11-28",
  "gestern": {
-  "besuche": 147,
-  "seitenaufrufe": 829
+  "besuche": 99,
+  "seitenaufrufe": 585
  },
  "letzte7Tage": {
-  "besuche": 1038,
-  "seitenaufrufe": 7102
+  "besuche": 1092,
+  "seitenaufrufe": 7445
  },
  "herkunft": [
   {
    "name": "deutsch-mit-dennis.de",
    "besuche": 0,
-   "aufrufe": 6064
+   "aufrufe": 6353
   },
   {
    "name": "(direkt)",
-   "besuche": 972,
-   "aufrufe": 972
+   "besuche": 1020,
+   "aufrufe": 1020
   },
   {
    "name": "www.google.com",
-   "besuche": 43,
-   "aufrufe": 43
+   "besuche": 44,
+   "aufrufe": 44
   },
   {
    "name": "www.bing.com",
-   "besuche": 7,
-   "aufrufe": 7
+   "besuche": 8,
+   "aufrufe": 8
   },
   {
    "name": "m.facebook.com",
    "besuche": 5,
    "aufrufe": 5
+  },
+  {
+   "name": "classroom.google.com",
+   "besuche": 3,
+   "aufrufe": 3
   },
   {
    "name": "l.instagram.com",
@@ -45,82 +50,77 @@
    "name": "www.facebook.com",
    "besuche": 2,
    "aufrufe": 2
-  },
-  {
-   "name": "de.search.yahoo.com",
-   "besuche": 2,
-   "aufrufe": 2
   }
  ],
  "laender": [
   {
    "name": "DE",
-   "besuche": 761,
-   "aufrufe": 4912
+   "besuche": 769,
+   "aufrufe": 5013
   },
   {
    "name": "MA",
-   "besuche": 62,
+   "besuche": 63,
    "aufrufe": 409
   },
   {
    "name": "CH",
    "besuche": 16,
-   "aufrufe": 289
+   "aufrufe": 290
   },
   {
    "name": "VN",
-   "besuche": 25,
-   "aufrufe": 216
+   "besuche": 38,
+   "aufrufe": 259
   },
   {
    "name": "TJ",
-   "besuche": 16,
-   "aufrufe": 214
+   "besuche": 18,
+   "aufrufe": 218
   },
   {
    "name": "DZ",
    "besuche": 2,
-   "aufrufe": 165
+   "aufrufe": 173
+  },
+  {
+   "name": "IT",
+   "besuche": 27,
+   "aufrufe": 173
   },
   {
    "name": "GE",
    "besuche": 1,
    "aufrufe": 148
-  },
-  {
-   "name": "IT",
-   "besuche": 13,
-   "aufrufe": 126
   }
  ],
  "geraete": [
   {
    "name": "desktop",
-   "besuche": 512,
-   "aufrufe": 4231
+   "besuche": 535,
+   "aufrufe": 4536
   },
   {
    "name": "mobile",
-   "besuche": 512,
-   "aufrufe": 2778
+   "besuche": 544,
+   "aufrufe": 2824
   },
   {
    "name": "tablet",
-   "besuche": 14,
-   "aufrufe": 93
+   "besuche": 13,
+   "aufrufe": 85
   }
  ],
  "seiten": [
   {
    "name": "/",
-   "besuche": 1031,
-   "aufrufe": 6900
+   "besuche": 1086,
+   "aufrufe": 7186
   },
   {
    "name": "/index.html",
-   "besuche": 7,
-   "aufrufe": 202
+   "besuche": 6,
+   "aufrufe": 259
   }
  ],
  "verlauf": {
@@ -331,6 +331,10 @@
   "2026-11-27": {
    "besuche": 147,
    "seitenaufrufe": 829
+  },
+  "2026-11-28": {
+   "besuche": 99,
+   "seitenaufrufe": 585
   }
  }
 }
