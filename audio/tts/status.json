@@ -1,11 +1,11 @@
 {
- "run": "2026-11-30T14:29:08Z",
+ "run": "2026-12-01T21:58:06Z",
  "runs": [
   {
    "engine": "gemini",
    "created": 0,
    "open": 0,
-   "chars_this_month": 98743,
+   "chars_this_month": 0,
    "monthly_limit": 160000,
    "errors": []
   },
@@ -13,7 +13,7 @@
    "engine": "elevenlabs",
    "created": 0,
    "open": 0,
-   "chars_this_month": 158584,
+   "chars_this_month": 0,
    "monthly_limit": 30000,
    "errors": []
   },
@@ -21,7 +21,7 @@
    "engine": "google",
    "created": 0,
    "open": 0,
-   "chars_this_month": 27180,
+   "chars_this_month": 0,
    "monthly_limit": 600000,
    "errors": []
   }
