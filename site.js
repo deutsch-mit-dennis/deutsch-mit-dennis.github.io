@@ -1829,7 +1829,7 @@
   /* unknown or outdated address: clear page instead of an endless loading placeholder */
   function notFound() {
     page(`<div class="dm-head"><h1>Diese Seite gibt es nicht (mehr)</h1><p class="dm-lead">Vielleicht ist der Link alt oder falsch geschrieben. Hier geht es weiter:</p></div>
-      <p class="dm-actions"><a class="dm-btn" href="#">🏠 Startseite</a> <a class="dm-btn dm-btn-quiet" href="#kurs">🧭 Mein Kurs</a> <a class="dm-btn dm-btn-quiet" href="#pruefung">📝 Prüfung</a> <a class="dm-btn dm-btn-quiet" href="#spiele">🎮 Spiele</a></p>`);
+      <p class="dm-actions dm-row"><a class="dm-btn" href="#">🏠 Startseite</a> <a class="dm-btn dm-btn-quiet" href="#kurs">🧭 Mein Kurs</a> <a class="dm-btn dm-btn-quiet" href="#pruefung">📝 Prüfung</a> <a class="dm-btn dm-btn-quiet" href="#spiele">🎮 Spiele</a></p>`);
   }
 
   window.route = function () {
