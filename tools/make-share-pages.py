@@ -300,6 +300,59 @@ def game_ld(g):
              'provider': {'@type': 'EducationalOrganization', '@id': f'{SITE}/#org', 'name': 'Deutsch mit Dennis', 'url': f'{SITE}/'}}]
 
 
+# --- extra SEO/AEO/GEO text for the three story games (facts only: taken from the game files / desc) ---
+GAME_SEO = {
+    'lino': {
+        'title': 'Deutsch lernen mit Spiel: Lino läuft',
+        'desc': 'Kostenloses Deutsch-Spiel A1–C1: Jump’n’Run mit 17 Welten. An jedem Tor löst du eine Deutschfrage. Ohne Anmeldung, auch auf dem Handy.',
+        'lead': 'Lino läuft ist ein kostenloses Jump’n’Run zum Deutschlernen für Niveau A1 bis C1. Es läuft im Browser, ohne Anmeldung und ohne App.',
+        'faq': [
+            ('Was ist „Lino läuft“?', 'Ein kostenloses Jump’n’Run-Lernspiel von Deutsch mit Dennis. Deine Figur läuft von selbst; du springst über Lücken und Fehlerkäfer und löst an jedem Tor eine Deutschfrage.'),
+            ('Für welches Niveau ist das Spiel?', 'Für A1 bis C1. Es gibt 17 Welten, die Fragen steigen mit dem Niveau.'),
+            ('Was übe ich damit?', 'Deutschfragen an den Toren, darunter Hören, Satzbau und der/die/das. Am Ende wartet ein Fehlermonster.'),
+            ('Kostet das Spiel etwas oder brauche ich ein Konto?', 'Nein. Das Spiel ist kostenlos und braucht keine Anmeldung. Es läuft im Browser auf Handy und Computer.'),
+            ('Gibt es jeden Tag etwas Neues?', 'Ja, jeden Tag gibt es einen neuen Tageslauf. Mit gesammelten Münzen kannst du im Shop einkaufen; dazu gibt es Abzeichen.'),
+        ]},
+    'nid': {
+        'title': 'Deutsch lernen mit Geschichte: Neu in Deutschland',
+        'desc': 'Kostenloses Story-Spiel A1–C1: 8 Kapitel in der Stadt Lindenfeld – Briefe lesen, Formulare ausfüllen, telefonieren. Ohne Anmeldung, auch am Handy.',
+        'lead': 'Neu in Deutschland ist ein kostenloses Story-Spiel zum Deutschlernen (A1 bis C1): Du ziehst in die Stadt Lindenfeld und erlebst echte Situationen vom ersten „Guten Tag“ bis zum Widerspruch beim Amt.',
+        'faq': [
+            ('Was ist „Neu in Deutschland“?', 'Ein kostenloses Lernspiel als Geschichte in 8 Kapiteln. Du ziehst neu in die Stadt Lindenfeld und entscheidest, was du sagst.'),
+            ('Für welches Niveau ist es?', 'Kapitel 1 ist A1, das letzte Kapitel C1. Anfänger beginnen vorn, Fortgeschrittene springen direkt zu ihrem Niveau.'),
+            ('Was übe ich in den Kapiteln?', 'Du telefonierst, liest Briefe, füllst Formulare aus, baust Sätze und sammelst wichtige Dokumente in deinem Ordner.'),
+            ('Brauche ich ein Konto oder muss ich zahlen?', 'Nein. Das Spiel ist kostenlos, ohne Anmeldung und läuft im Browser auf Handy und Computer.'),
+            ('Wird mein Fortschritt gespeichert?', 'Ja, auf deinem eigenen Gerät im Browser (localStorage). Es gibt keine Anmeldung und keinen Server-Account.'),
+        ]},
+    'mikula': {
+        'title': 'Deutsch lernen mit Mikula: Spiel für A1–B1',
+        'desc': 'Kostenloses Deutsch-Spiel A1–B1: Mikula aus dem Jahr 1024 braucht Zeitkristalle. 6 Orte wie Bahnhof, Supermarkt, Post. Ohne Anmeldung.',
+        'lead': 'Mikula sucht den Weg nach Hause ist ein kostenloses Lernspiel für Deutsch A1 bis B1: Mikula, ein Bauer aus dem Jahr 1024, braucht 10 Zeitkristalle für seine kaputte Zeitmaschine.',
+        'faq': [
+            ('Worum geht es im Mikula-Spiel?', 'Mikulas Zeitmaschine ist kaputt. Er braucht 10 Zeitkristalle. An jeder Station löst du Aufgaben und bekommst einen Kristall und eine Liste „Neue Wörter“.'),
+            ('Welche Orte gibt es?', 'Am Bahnhof, im Supermarkt, im Jobcenter, bei der Post, in der Bäckerei und beim Müll trennen. Weitere Stationen sind noch geheim.'),
+            ('Für welches Niveau ist das Spiel?', 'Du wählst A1, A2 oder B1 auf der Karte. Pro Station und Niveau gibt es 6 Aufgaben.'),
+            ('Ist Mikula eine echte Person?', 'Nein. Mikula ist eine KI-Figur; Bilder und Stimmen sind KI-generiert.'),
+            ('Kostet das Spiel etwas?', 'Nein. Es ist kostenlos, braucht keine Anmeldung und läuft im Browser auf Handy und Computer.'),
+        ]},
+}
+
+
+def game_seo_html(gid):
+    S = GAME_SEO[gid]
+    return f'<p>{esc(S["lead"])}</p>\n<h2>Häufige Fragen</h2>\n' + ''.join(f'<h3>{esc(q)}</h3>\n<p>{esc(a)}</p>\n' for q, a in S['faq'])
+
+
+def game_seo_ld(g):
+    S = GAME_SEO[g['id']]
+    ld = game_ld(g)
+    ld[0].update({'additionalType': 'https://schema.org/VideoGame', 'interactivityType': 'active', 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'},
+                  'name': S['title'], 'keywords': 'Deutsch lernen, Lernspiel, ' + g['level'], 'learningResourceType': ['Lernspiel', 'Interaktive Übung']})
+    ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in S['faq']]})
+    return ld
+
+
 EXTRA['simulation'] = EXTRA.get('simulation', '') + '\n<p>Neu: <a href="/simulation/lid/">Einbürgerungstest und „Leben in Deutschland“ online simulieren – 33 Fragen mit Uhr</a>.</p>\n'
 EXTRA['pruefung'] = EXTRA.get('pruefung', '') + '\n<p>Einbürgerung: <a href="/simulation/lid/">Einbürgerungstest online üben</a> · <a href="/lid/">alle 310 Fragen</a>.</p>\n'
 # --- dictation and verb table: readable content from the same data the app shows ---
@@ -335,7 +388,7 @@ from answer_links import answer_html  # noqa: E402
 EXTRA['berufe'] += answer_html('berufe')
 EXTRA['pruefung'] += answer_html('pruefung', 'Häufige Fragen kurz erklärt')
 EXTRA['simulation'] += answer_html('pruefung', 'Häufige Fragen kurz erklärt')
-EXTRA['spiele'] = (EXTRA.get('spiele', '') + '\n<h2>Alle Lernspiele</h2>\n' + ''.join(
+EXTRA['spiele'] = (EXTRA.get('spiele', '') + '\n<h2>Spiele mit Geschichte</h2>\n<ul><li><a href="/spiele/lino/">Lino läuft</a> – Jump’n’Run in 17 Welten, A1–C1</li><li><a href="/spiele/nid/">Neu in Deutschland</a> – Story in 8 Kapiteln, A1–C1</li><li><a href="/spiele/mikula/">Mikula sucht den Weg nach Hause</a> – 6 Orte, A1–B1</li></ul>\n<h2>Alle Lernspiele</h2>\n' + ''.join(
     f'<h3>{esc(CAT_TXT[c])}</h3>\n<ul>' + ''.join(f'<li><a href="/spiele/{g["id"]}/">{esc(g["title"])}</a> – {esc(g["desc"])} ({esc(g["level"])})</li>' for g in GAMES if g['cat'] == c) + '</ul>\n'
     for c in CAT_TXT if any(g['cat'] == c for g in GAMES)))
 EXTRA_LD['spiele'] = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Lernspiele Deutsch', 'itemListElement': [
@@ -506,6 +559,10 @@ urls.append(stub('simulation/lid', 'Einbürgerungstest online üben: 33 Fragen m
         'url': f'{SITE}/simulation/lid/', 'inLanguage': 'de', 'isAccessibleForFree': True, 'learningResourceType': 'Prüfungssimulation',
         'educationalLevel': 'A2–B1', 'teaches': 'Einbürgerungstest, Leben in Deutschland'}]))
 for g in GAMES:
+    if g['id'] in GAME_SEO:
+        S = GAME_SEO[g['id']]
+        urls.append(stub('spiele/' + g['id'], S['title'], S['desc'], f"{O}/{GAME_OG.get(g['id'], 'spiele.jpg')}", game_seo_html(g['id']) + game_html(g), game_seo_ld(g)))
+        continue
     urls.append(stub('spiele/' + g['id'], game_title(g), f"{g['desc']} Lernspiel {g['level']}: kostenlos, ohne Anmeldung, auch auf dem Handy.", f"{O}/{GAME_OG.get(g['id'], 'spiele.jpg')}", game_html(g), game_ld(g)))
 for k in P:
     sub = f"{k['level']} · {k['target']} · {k['pages']} Seiten PDF" + (f" · {k['price']}" if k.get('price') else '')

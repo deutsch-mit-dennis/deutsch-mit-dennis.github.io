@@ -37,6 +37,9 @@ Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB 
 ## Wortschatz und Spiele
 - [A1-Wortschatz](https://deutsch-mit-dennis.de/a1-woerter/), [B1-Wortschatz](https://deutsch-mit-dennis.de/b1-woerter/), [B2-Wortschatz](https://deutsch-mit-dennis.de/b2-woerter/), [DTZ-Wortschatz](https://deutsch-mit-dennis.de/dtz-woerter/): Wortlisten
 - [Lernspiele](https://deutsch-mit-dennis.de/spiele/): Spiele zu Artikeln, Verben, Zahlen und mehr
+- [Lino läuft](https://deutsch-mit-dennis.de/spiele/lino/): kostenloses Jump’n’Run zum Deutschlernen, A1–C1, 17 Welten; an jedem Tor eine Deutschfrage (auch Hören, Satzbau, der/die/das), täglicher Tageslauf, Shop und Abzeichen; ohne Anmeldung, im Browser
+- [Neu in Deutschland](https://deutsch-mit-dennis.de/spiele/nid/): kostenloses Story-Spiel in 8 Kapiteln, A1–C1; Stadt Lindenfeld, Telefonieren, Briefe lesen, Formulare ausfüllen, Dokumente sammeln; ohne Anmeldung, Fortschritt nur im Browser
+- [Mikula sucht den Weg nach Hause](https://deutsch-mit-dennis.de/spiele/mikula/): kostenloses Lernspiel A1–B1; 10 Zeitkristalle, 6 Orte (Bahnhof, Supermarkt, Jobcenter, Post, Bäckerei, Müll trennen), je 6 Aufgaben pro Niveau; Mikula ist eine KI-Figur
 - [Tages-Challenge](https://deutsch-mit-dennis.de/challenge/): tägliche Kurzübung
 
 ## Lieder

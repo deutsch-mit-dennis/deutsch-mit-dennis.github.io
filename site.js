@@ -273,9 +273,9 @@
     return `<section class="dm-section dm-games" aria-labelledby="gm-h">
       <div class="dm-section-head"><h2 id="gm-h" data-i18n="games_h">Spiele zum Üben</h2><p>Spielerisch Deutsch lernen – kostenlos.</p></div>
       <div class="dm-games-grid">
-        <a class="dm-game dm-game-mk" href="#spiele/mikula"><img src="spiele/mikula/img/station-bahnhof.webp" alt="" width="120" height="80" loading="lazy" decoding="async"><span><em class="dm-game-new">Neu</em><b>Mikula sucht den Weg nach Hause</b><small>A1–B1 · Bahnhof, Supermarkt, Jobcenter</small></span></a>
-        <a class="dm-game" href="#spiele/nid"><span class="dm-game-ico" aria-hidden="true">🏠</span><span><b>Neu in Deutschland – deine Geschichte</b><small>8 Kapitel · A1–C1</small></span></a>
-        <a class="dm-game" href="#spiele/lino"><span class="dm-game-ico" aria-hidden="true">🏃</span><span><b>Lino läuft</b><small>Jump’n’Run · 14 Welten · A1–C1</small></span></a>
+        <a class="dm-game dm-game-mk" href="#spiele/mikula"><img src="spiele/mikula/img/station-bahnhof.webp" alt="" width="120" height="80" decoding="async"><span><em class="dm-game-new">Neu</em><b>Mikula sucht den Weg nach Hause</b><small>Wegspiel · Bahnhof, Supermarkt, Jobcenter</small><i class="dm-game-lv">A1–B1</i></span></a>
+        <a class="dm-game dm-game-nid" href="#spiele/nid"><span class="dm-game-ico" aria-hidden="true">🏠</span><span><b>Neu in Deutschland</b><small>Story-Abenteuer · 8 Kapitel</small><i class="dm-game-lv">A1–C1</i></span></a>
+        <a class="dm-game dm-game-lino" href="#spiele/lino"><span class="dm-game-ico" aria-hidden="true">🏃</span><span><b>Lino läuft</b><small>Jump’n’Run · 17 Welten</small><i class="dm-game-lv">A1–C1</i></span></a>
       </div>
     </section>`;
   }
@@ -284,6 +284,7 @@
     const last = mem.last && mem.last.route !== '' ? mem.last : null;
     page(`
     ${musicBar()}
+    ${gamesStrip()}
     <section class="dm-hero">
       <figure class="dm-hero-photo"><img src="assets/dennis.webp" alt="Dennis, dein Deutschlehrer" width="626" height="1004" fetchpriority="high"></figure>
       <div class="dm-hero-copy">
@@ -305,8 +306,6 @@
       <div class="dm-paths" id="dm-paths">${homePaths(mem.level)}</div>
       <p class="dm-center"><a class="dm-btn dm-btn-quiet" href="#lernweg">Alle ${DM.pathOrder.length} Lernwege ansehen →</a></p>
     </section>
-
-    ${gamesStrip()}
 
     ${songHome()}
 

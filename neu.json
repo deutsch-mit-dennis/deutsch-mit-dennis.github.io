@@ -2,6 +2,12 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
+   "date": "2026-12-03",
+   "type": "neu",
+   "title": "Lino wächst: 17 Welten und neue Extras im Spiel – und die Lernspiele (Lino, Neu in Deutschland, Mikula) stehen jetzt direkt auf der Startseite",
+   "link": "#spiele/lino"
+  },
+  {
    "date": "2026-12-02",
    "type": "kahoot",
    "title": "Neues Kahoot A1: Im Café & im Supermarkt – 20 Fragen mit Bildern (passend zu den neuen Bildkarten)",

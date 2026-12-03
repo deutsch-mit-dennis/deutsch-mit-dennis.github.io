@@ -1358,9 +1358,9 @@
     title: "Lino läuft – das Deutsch-Abenteuer",
     icon: "🏃",
     level: "A1–C1",
-    desc: "Jump’n’Run in 14 Welten: Springe über Lücken und Fehlerkäfer, fahre Auto, Schlitten, Fahrrad und Zug, löse an jedem Tor eine Deutschfrage (auch Hören, Satzbau und der/die/das), sammle Münzen für den Shop, spiel jeden Tag den Tageslauf und besiege die Fehlermonster – von A1 bis C1.",
+    desc: "Jump’n’Run in 17 Welten: Springe über Lücken und Fehlerkäfer, fahre Auto, Schlitten, Fahrrad und Zug, löse an jedem Tor eine Deutschfrage (auch Hören, Satzbau und der/die/das), sammle Münzen für den Shop, spiel jeden Tag den Tageslauf und besiege die Fehlermonster – von A1 bis C1.",
     intro:
-      "Deine Figur läuft von selbst – tippe zum Springen (lange drücken = höher). Löse an jedem Tor eine Deutschfrage, öffne ❓-Kisten und besiege am Ende das Fehlermonster. 14 Welten von A1 bis C1 – mit Shop, Abzeichen und jeden Tag einem neuen Tageslauf.",
+      "Deine Figur läuft von selbst – tippe zum Springen (lange drücken = höher). Löse an jedem Tor eine Deutschfrage, öffne ❓-Kisten und besiege am Ende das Fehlermonster. 17 Welten von A1 bis C1 – mit Shop, Abzeichen und jeden Tag einem neuen Tageslauf.",
     start(api) {
       const prog = load();
       prog.unlocked = Math.max(1, prog.unlocked || 1);
@@ -1500,7 +1500,8 @@
           ${[
             ["main", "", ""],
             ["ride", "Unterwegs mit Auto, Schlitten, Fahrrad und Zug", "Öffnen sich nach Welt A1 – eine nach der anderen. An der Autobahn wartet statt Toren eine Ampel."],
-            ["alltag", "Neu: Alltag in Deutschland", "Supermarkt, Arztpraxis, Amt, Büro und Vorstellungsgespräch – mit Wörtern, die du jeden Tag brauchst. Die erste öffnet sich nach Welt A1, dann eine nach der anderen."],
+            ["alltag", "Alltag in Deutschland", "Supermarkt, Arztpraxis, Amt, Büro und Vorstellungsgespräch – mit Wörtern, die du jeden Tag brauchst. Die erste öffnet sich nach Welt A1, dann eine nach der anderen."],
+            ...(LX.groups || []),
           ].map(([grp, title, sub]) => `${title ? `<h3 class="sp-lino-sub">${title}</h3><p class="dm-small" style="margin:0 0 8px">${sub}</p>` : ""}<div class="sp-lino-levels">${WORLDS.map((w, i) => [w, i]).filter(([w]) => groupOf(w) === grp).map(([w, i]) => {
             const open = isOpen(i),
               best = prog["best" + w.id],
@@ -2602,8 +2603,8 @@
               hills(W0.hill2, 0.25, 150, 70);
               hills(W0.hill, 0.45, 110, 50);
             }
-            if (TH === "city" || TH === "night" || TH === "market" || TH === "clinic" || TH === "office" || TH === "work" || TH === "hire") city();
-            if (TH === "market" || TH === "clinic" || TH === "office" || TH === "work" || TH === "hire") signs();
+            if (TH === "city" || TH === "night" || TH === "market" || TH === "clinic" || TH === "office" || TH === "work" || TH === "hire" || W0.signs) city();
+            if (TH === "market" || TH === "clinic" || TH === "office" || TH === "work" || TH === "hire" || W0.signs) signs();
             if (TH === "zeche") zeche();
             if (TH === "road") roadside();
           }
@@ -3735,17 +3736,23 @@
         }
         function signs() {
           // Schilder der Alltagswelten: 🛒 Supermarkt, ✚ Praxis, 🏛 Amt, 💼 Büro, 🤝 Personalabteilung
-          const lab = { market: ["SUPERMARKT", "#2e9e6b"], clinic: ["PRAXIS ✚", "#1f9d8a"], office: ["BÜRGERAMT", "#2341B5"], work: ["BÜRO · 3. OG", "#3d6f8f"], hire: ["PERSONAL", "#7a54a0"] }[TH];
+          // Worlds from lino-extra.js may bring their own sign words (W0.signs = [[text, colour], …]): real German signs to read while running
+          const own = W0.signs,
+            lab = own ? null : { market: ["SUPERMARKT", "#2e9e6b"], clinic: ["PRAXIS ✚", "#1f9d8a"], office: ["BÜRGERAMT", "#2341B5"], work: ["BÜRO · 3. OG", "#3d6f8f"], hire: ["PERSONAL", "#7a54a0"] }[TH];
           for (let i = 0; i < 3; i++) {
-            const bx = (i * 300 + 120 - camX * 0.3) % (VW + 300),
-              x = ((bx + VW + 300) % (VW + 300)) - 150;
-            ctx.fillStyle = lab[1];
-            roundRect(x, GROUND - 118, 104, 24, 6);
+            const raw = (i * 300 + 120 - camX * 0.3) % (VW + 300),
+              bx = (raw + VW + 300) % (VW + 300),
+              x = bx - 150,
+              lap = Math.floor((camX * 0.3 + bx - i * 300 - 120) / (VW + 300) + 0.5),
+              cur = own ? own[(((i + lap * 3) % own.length) + own.length) % own.length] : lab;
+            ctx.font = "800 12px system-ui,sans-serif";
+            const sw = Math.max(104, Math.ceil(ctx.measureText(cur[0]).width) + 16);
+            ctx.fillStyle = cur[1];
+            roundRect(x, GROUND - 118, sw, 24, 6);
             ctx.fill();
             ctx.fillStyle = "#fff";
-            ctx.font = "800 12px system-ui,sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText(lab[0], x + 52, GROUND - 101);
+            ctx.fillText(cur[0], x + sw / 2, GROUND - 101);
           }
         }
         function zeche() {
