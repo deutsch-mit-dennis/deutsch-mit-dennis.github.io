@@ -166,7 +166,7 @@
       { t: 'item', icon: '🪪', name: 'Meldebescheinigung', text: 'Du bist offiziell in Lindenfeld angemeldet! In ein paar Wochen kommt auch deine Steuer-Identifikationsnummer per Post.' }
     ] },
     { id: 'arzt', lv: 'A2–B1', icon: '🩺', title: 'Krank – was nun?', sum: 'Brief der Krankenkasse, Termin beim Hausarzt, Apotheke.', steps: [
-      { t: 'story', text: 'November in Lindenfeld: Es regnet seit Tagen. Heute Morgen hast du Halsschmerzen, Fieber und Kopfschmerzen. Zum Glück kam gestern ein Brief von deiner Krankenkasse.' },
+      { t: 'story', text: 'November in Lindenfeld: Es regnet seit Tagen. Seit gestern hast du Halsschmerzen, Fieber und Kopfschmerzen, und heute Morgen geht es dir noch schlechter. Zum Glück kam gestern ein Brief von deiner Krankenkasse.' },
       { t: 'read', doc: { title: 'Gesund+ Krankenkasse', lines: ['Guten Tag {vn} {nn},', 'anbei erhalten Sie Ihre elektronische Gesundheitskarte.', 'Bitte unterschreiben Sie die Karte auf der Rückseite.', 'Zeigen Sie die Karte bei jedem Arztbesuch vor.'] }, q: 'Was musst du mit der Karte machen?', a: 'auf der Rückseite unterschreiben', w: ['an die Krankenkasse zurückschicken', 'beim Bürgeramt abgeben', 'jeden Monat bezahlen'], n: 'Karte unterschreiben und zu jedem Arztbesuch mitnehmen.' },
       { t: 'talk', p: 'haas', s: 'Hausarztpraxis Dr. Neumann, Haas am Apparat.', a: 'Guten Morgen, ich bin krank und brauche heute einen Termin.', n: 'Grüßen und sofort sagen, warum du anrufst.', w: [
         ['Guten Morgen, ich möchte eine Pizza bestellen.', 'Hier ist eine Arztpraxis! Was kann ich für Sie tun?', 'Sag, warum du anrufst: „Ich bin krank und brauche einen Termin.“'],

@@ -3748,11 +3748,13 @@
             ctx.font = "800 12px system-ui,sans-serif";
             const sw = Math.max(104, Math.ceil(ctx.measureText(cur[0]).width) + 16);
             ctx.fillStyle = cur[1];
-            roundRect(x, GROUND - 118, sw, 24, 6);
+            // own (wider) signs hang higher so they never sit behind a gate label (gate label: GROUND-118..-88)
+            const sy = own ? GROUND - 152 : GROUND - 118;
+            roundRect(x, sy, sw, 24, 6);
             ctx.fill();
             ctx.fillStyle = "#fff";
             ctx.textAlign = "center";
-            ctx.fillText(cur[0], x + sw / 2, GROUND - 101);
+            ctx.fillText(cur[0], x + sw / 2, sy + 17);
           }
         }
         function zeche() {

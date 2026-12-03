@@ -62,6 +62,7 @@
 .sp-mk-crystals{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:4px 0 14px;font-weight:700}
 .sp-mk-crystals svg{width:22px;height:22px}
 .sp-mk-crystals span{margin-left:6px}
+.sp-mk-crystals .sp-mk-soon{flex-basis:100%;font-weight:400;color:#5b6170;font-size:.85em}
 .sp-mk-lv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 .sp-mk-lv>span{width:100%;font-weight:700;font-size:15px}
 .sp-mk-lv button{min-height:44px;padding:6px 14px;border:2px solid var(--dm-line);border-radius:12px;background:#fff;font:600 16px var(--dm-font);color:var(--dm-ink);cursor:pointer}
@@ -164,7 +165,8 @@
       const isActive = s => s.status === 'active';
       const doneLv = id => Object.keys(st.done?.[id] || {}).filter(k => LV_RANK[k]);
       const crystals = () => cfg.stations.filter(s => isActive(s) && doneLv(s.id).length).length;
-      const bar = () => `<div class="sp-mk-crystals" role="img" aria-label="${crystals()} von ${cfg.crystalsNeeded} Zeitkristallen">${Array.from({ length: cfg.crystalsNeeded }, (_, i) => CRYSTAL(i < crystals())).join('')}<span aria-hidden="true">${crystals()} / ${cfg.crystalsNeeded}</span></div>`;
+      const bar = () => `<div class="sp-mk-crystals" role="img" aria-label="${crystals()} von ${cfg.crystalsNeeded} Zeitkristallen">${Array.from({ length: cfg.crystalsNeeded }, (_, i) => CRYSTAL(i < crystals())).join('')}<span aria-hidden="true">${crystals()} / ${cfg.crystalsNeeded}</span>${soonCount() ? `<small class="sp-mk-soon">${cfg.stations.filter(isActive).length} Orte offen · ${soonCount()} kommen bald</small>` : ''}</div>`;
+      const soonCount = () => Math.max(0, cfg.crystalsNeeded - cfg.stations.filter(isActive).length);
       const focusQ = () => { const q = el.querySelector('.sp-mk-q, h2, h3'); if (q) { q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: true }); } window.scrollTo({ top: 0, behavior: 'instant' }); };
       const allActiveDone = () => cfg.stations.filter(isActive).every(s => doneLv(s.id).length);
       const endBlock = () => { const E = cfg.end || {}; return `<section class="sp-mk-end" aria-labelledby="sp-mk-endh"><h3 id="sp-mk-endh">${e(E.title || 'Fortsetzung folgt …')}</h3>${scene(E.lines || [], 'freude')}<div class="sp-mk-links">${(E.links || []).map(x => `<a href="${e(x.url)}" target="_blank" rel="noopener">${e(x.label)}<small>${e(x.sub || '')}</small><span class="sp-mk-sr"> (öffnet ein neues Fenster)</span></a>`).join('')}</div></section>`; };

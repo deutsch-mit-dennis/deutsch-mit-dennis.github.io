@@ -19,8 +19,8 @@ window.DMLazy = (() => {
     "spiele/b2.js?v=20261122a",
     "spiele/beruf.js?v=20261103b",
     "spiele/alltag.js?v=20261027a",
-    "spiele/nid.js?v=20261118b",
-    "spiele/mikula.js?v=20261107e",
+    "spiele/nid.js?v=20261203b",
+    "spiele/mikula.js?v=20261203b",
     "spiele/endungen.js?v=20261118a",
     "spiele/satzbau.js?v=20261118a",
     "berufe-data.js?v=20261126b",
@@ -29,8 +29,8 @@ window.DMLazy = (() => {
     "spiele/planen.js?v=20261118a",
     "spiele/tagesmix.js?v=20261122a",
     "spiele/lid-spiele.js?v=20261107e",
-    "spiele/lino-extra.js?v=20261203a",
-    "spiele/lino.js?v=20261203a"
+    "spiele/lino-extra.js?v=20261203b",
+    "spiele/lino.js?v=20261203b"
   ],
   "hoeren": [
     "hoeren-data.js?v=20261122a"

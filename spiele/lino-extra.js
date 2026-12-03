@@ -1519,7 +1519,7 @@ window.LINO_X = {
         ["Wie lange ___ der Brief nach Berlin?", "braucht", "brauchen", "brauche", "der Brief braucht …"],
         ["Das Paket geht ___ meine Schwester.", "an", "bei", "aus", "ein Paket an jemanden schicken"],
         ["Haben Sie einen ___? Ich muss unterschreiben.", "Stift", "Stuhl", "Stern", "Mit einem Stift schreibt man."],
-        ["Hier ist mein ___.", "Ausweis", "Ausgang", "Aufzug", "Ausweis = Personalausweis oder Pass"],
+        ["Sie möchten Ihr Paket abholen? Bitte zeigen Sie Ihren ___.", "Ausweis", "Ausgang", "Aufzug", "Ausweis = Personalausweis oder Pass"],
         ["Ich war nicht zu Hause. Jetzt ist ein ___ im Briefkasten.", "Zettel", "Teller", "Koffer", "Zettel = kleines Papier mit einer Nachricht"],
         ["Was kostet ___ Briefmarke?", "eine", "ein", "einen", "die Briefmarke → eine Briefmarke"],
       ],
