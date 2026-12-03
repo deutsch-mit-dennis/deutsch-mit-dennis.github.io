@@ -283,12 +283,13 @@
   function home() {
     const last = mem.last && mem.last.route !== '' ? mem.last : null;
     page(`
+    <div class="dm-topline"><h1>Deutsch lernen mit Dennis <small>Kostenlos · A0 bis B2 · ohne Anmeldung</small></h1><p class="dm-topline-btns"><a class="dm-btn" href="#einstufung">🎯 Einstufungstest</a> <a class="dm-btn dm-btn-quiet" href="#kurs">🧭 Kurs starten</a></p></div>
     ${musicBar()}
     ${gamesStrip()}
     <section class="dm-hero">
       <figure class="dm-hero-photo"><img src="assets/dennis.webp" alt="Dennis, dein Deutschlehrer" width="626" height="1004" fetchpriority="high"></figure>
       <div class="dm-hero-copy">
-        <h1 class="dm-hero-title">Deutsch lernen mit Dennis</h1>
+        <h2 class="dm-hero-title">Deutsch lernen mit Dennis</h2>
         <p class="dm-promise" data-i18n="free" data-i18n-dir>Kostenlos · A0 bis B2 · ohne Anmeldung</p>
         ${levelPicker()}
         ${todayCard()}
@@ -1473,7 +1474,7 @@
         <h2><a href="/lernpakete/${k.id}/">${x(k.title)}</a></h2>
         <p class="dm-pkg-short">${x(k.contents.slice(0, 2).join(' · '))}</p>
         <div class="dm-pkg-buy">
-          ${k.buy && k.price ? `<span class="dm-pkg-price">${x(k.price)}</span>` : '<span class="dm-pkg-lock">🔒 Bald erhältlich</span>'}
+          ${k.buy && k.price ? `<span class="dm-pkg-price">${x(k.price)}</span>${k.save ? `<small class="dm-pkg-save">${x(k.save.replace(/ gegenüber.*$/, ''))}</small>` : ''}` : '<span class="dm-pkg-lock">🔒 Bald erhältlich</span>'}
           <a class="dm-btn" href="/lernpakete/${k.id}/">${k.buy ? 'Details und Kauf' : 'Details ansehen'}</a>
           ${k.preview ? `<a class="dm-pkg-probe" href="${x(k.preview)}" target="_blank" rel="noopener">Leseprobe (PDF)</a>` : ''}
         </div>
@@ -1497,7 +1498,7 @@
     if (!k) return packages();
     const days = (DM.shop && DM.shop.refundDays) || 14, teach = k.group === 'lehrende';
     const buyBox = k.buy
-      ? `<p class="dm-pkg-bigprice">${x(k.price || '')}<small>Endpreis inkl. MwSt. · einmalige Zahlung</small></p>
+      ? `<p class="dm-pkg-bigprice">${x(k.price || '')}<small>Endpreis inkl. MwSt. · einmalige Zahlung</small></p>${k.save ? `<p class="dm-pkg-save">💶 ${x(k.save)}</p>` : ''}
          <a class="dm-btn dm-btn-big" href="${x(k.buy)}" target="_blank" rel="noopener">Jetzt kaufen</a>
          <p class="dm-small">Sichere Bezahlung über Digistore24 (PayPal, Kreditkarte, SEPA-Lastschrift u. a.).</p>`
       : `<p class="dm-pkg-bigprice">${k.price ? `${x(k.price)}<small>Endpreis inkl. MwSt. · einmalige Zahlung · Kauf in Kürze möglich</small>` : 'Bald erhältlich'}</p>

@@ -90,7 +90,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "sim": [
-    "simulation.js?v=20261203b"
+    "simulation.js?v=20261203d"
   ],
   "lidt": [
     "lid-trainer.js?v=20261118c"
