@@ -1,5 +1,7 @@
 // Kurstagebuch – list of lesson days (newest first). Data contract: /kurstagebuch/SCHEMA.md
 window.KT_TAGE = [
+  { date: "2026-12-03", nr: 5, title: "Im Café – bestellen und bezahlen", level: "A1",
+    teaser: "Ich möchte einen Kaffee: Getränke und Speisen, möchten und Akkusativ, zahlen (zusammen oder getrennt, Stimmt so!), schmecken und gefallen." },
   { date: "2026-11-27", nr: 4, title: "Dinge im Kursraum und Bitten", level: "A1",
     teaser: "Was ist das? ein, kein, mein – der, das, die und er, es, sie, Gib mir bitte einen Stift und freundliche Bitten (Imperativ)." },
   { date: "2026-11-26", nr: 3, title: "Berufe und Tätigkeiten", level: "A1",

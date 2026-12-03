@@ -164,7 +164,9 @@ def main() -> int:
             nice = {f"protokoll-{date}-deutsch.pdf": "Kurze Version-deutsch",
                     f"protokoll-{date}.pdf": "Lange Version mit Übersetzungen",
                     f"arbeitsblatt-{date}.pdf": None}.get(pdf.name, pdf.name)
-            day = f"{d}.{m}.{y[2:]}"
+            # Dennis writes single-digit days without zero ("3.12.26"); use the folder that already exists
+            names = [f"{int(d)}.{int(m)}.{y[2:]}", f"{int(d)}.{m}.{y[2:]}", f"{d}.{m}.{y[2:]}"]
+            day = next((n for n in names if (outdir / n).is_dir()), names[1])
             # one folder per lesson day, like Dennis keeps it: <outdir>/19.11.26/
             target_dir = outdir / day
             target_dir.mkdir(parents=True, exist_ok=True)
