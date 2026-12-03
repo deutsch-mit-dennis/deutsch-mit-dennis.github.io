@@ -1538,5 +1538,325 @@
  {
   "text": "Mir ist wichtig, dass ich mich weiterbilden kann.",
   "voice": "m2"
+ },
+ {
+  "text": "Ich möchte ein Paket abholen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich möchte einen Brief nach Polen schicken.",
+  "voice": "m2"
+ },
+ {
+  "text": "Wo ist der Briefkasten?",
+  "voice": "m2"
+ },
+ {
+  "text": "Bitte unterschreiben Sie hier.",
+  "voice": "m2"
+ },
+ {
+  "text": "Die Post ist von 9 bis 18 Uhr geöffnet.",
+  "voice": "m2"
+ },
+ {
+  "text": "Das Paket ist zu schwer. Es kostet mehr.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich brauche zwei Briefmarken.",
+  "voice": "m2"
+ },
+ {
+  "text": "Können Sie mir bitte helfen?",
+  "voice": "m2"
+ },
+ {
+  "text": "Wie lange braucht der Brief nach Berlin?",
+  "voice": "m2"
+ },
+ {
+  "text": "Das Paket geht an meine Schwester.",
+  "voice": "m2"
+ },
+ {
+  "text": "Haben Sie einen Stift? Ich muss unterschreiben.",
+  "voice": "m2"
+ },
+ {
+  "text": "Sie möchten Ihr Paket abholen? Bitte zeigen Sie Ihren Ausweis.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich war nicht zu Hause. Jetzt ist ein Zettel im Briefkasten.",
+  "voice": "m2"
+ },
+ {
+  "text": "Was kostet eine Briefmarke?",
+  "voice": "m2"
+ },
+ {
+  "text": "Ihr Paket ist leider noch nicht da. Kommen Sie bitte morgen wieder.",
+  "voice": "m2"
+ },
+ {
+  "text": "Das macht zusammen vier Euro zwanzig.",
+  "voice": "m2"
+ },
+ {
+  "text": "Der Nächste, bitte!",
+  "voice": "m2"
+ },
+ {
+  "text": "Am Samstag ist die Filiale nur bis zwölf Uhr geöffnet.",
+  "voice": "m2"
+ },
+ {
+  "text": "das Paket",
+  "voice": "m2"
+ },
+ {
+  "text": "der Brief",
+  "voice": "m2"
+ },
+ {
+  "text": "die Briefmarke",
+  "voice": "m2"
+ },
+ {
+  "text": "die Adresse",
+  "voice": "m2"
+ },
+ {
+  "text": "der Absender",
+  "voice": "m2"
+ },
+ {
+  "text": "der Schalter",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich möchte das Paket abholen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Wo ist der nächste Briefkasten?",
+  "voice": "m2"
+ },
+ {
+  "text": "Die Wohnung hat drei Zimmer, Küche und Bad.",
+  "voice": "m2"
+ },
+ {
+  "text": "Die Wohnung kostet 650 Euro warm.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ist die Wohnung noch frei?",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich interessiere mich für die Wohnung.",
+  "voice": "m2"
+ },
+ {
+  "text": "Wann kann ich die Wohnung besichtigen?",
+  "voice": "m2"
+ },
+ {
+  "text": "Die Wohnung liegt im dritten Stock.",
+  "voice": "m2"
+ },
+ {
+  "text": "Wir müssen noch die Kaution bezahlen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Letzte Woche sind wir umgezogen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich habe meinen neuen Nachbarn kennengelernt.",
+  "voice": "m2"
+ },
+ {
+  "text": "Die Heizung ist kaputt. Ich rufe den Vermieter an.",
+  "voice": "m2"
+ },
+ {
+  "text": "Entschuldigung, ich habe meinen Schlüssel vergessen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Plastik kommt in die gelbe Tonne.",
+  "voice": "m2"
+ },
+ {
+  "text": "Von 22 bis 6 Uhr ist Nachtruhe.",
+  "voice": "m2"
+ },
+ {
+  "text": "Es ist sehr laut. Könnten Sie bitte die Musik leiser machen?",
+  "voice": "m2"
+ },
+ {
+  "text": "Der Hausmeister repariert die Lampe im Treppenhaus.",
+  "voice": "m2"
+ },
+ {
+  "text": "Die Wohnung ist ab dem ersten März frei. Die Besichtigung ist am Donnerstag um fünf.",
+  "voice": "m2"
+ },
+ {
+  "text": "Die Nebenkosten sind schon im Preis drin.",
+  "voice": "m2"
+ },
+ {
+  "text": "Hallo, ich wohne unten im Erdgeschoss. Ihre Waschmaschine ist sehr laut.",
+  "voice": "m2"
+ },
+ {
+  "text": "Der Hausmeister kommt morgen zwischen acht und zehn Uhr.",
+  "voice": "m2"
+ },
+ {
+  "text": "die Miete",
+  "voice": "m2"
+ },
+ {
+  "text": "der Vermieter",
+  "voice": "m2"
+ },
+ {
+  "text": "das Treppenhaus",
+  "voice": "m2"
+ },
+ {
+  "text": "die Klingel",
+  "voice": "m2"
+ },
+ {
+  "text": "der Schlüssel",
+  "voice": "m2"
+ },
+ {
+  "text": "der Balkon",
+  "voice": "m2"
+ },
+ {
+  "text": "Wir sind letzte Woche umgezogen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Können Sie die Musik leiser machen?",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich bringe den Müll raus.",
+  "voice": "m2"
+ },
+ {
+  "text": "Mein Sohn ist krank. Deshalb kommt er heute nicht in die Kita.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich möchte meine Tochter für die Kita anmelden.",
+  "voice": "m2"
+ },
+ {
+  "text": "Der Elternabend findet am Dienstag um 19 Uhr statt.",
+  "voice": "m2"
+ },
+ {
+  "text": "Können Sie mir sagen, wo das Sekretariat ist?",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich hole meine Tochter ab, wenn der Unterricht zu Ende ist.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich entschuldige meinen Sohn, weil er gestern krank war.",
+  "voice": "m2"
+ },
+ {
+  "text": "Mein Kind fühlt sich in der Kita sehr wohl.",
+  "voice": "m2"
+ },
+ {
+  "text": "Für den Ausflug braucht jedes Kind eine Regenjacke.",
+  "voice": "m2"
+ },
+ {
+  "text": "Bitte melden Sie sich bis Freitag für den Ausflug an.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich würde gern mit der Klassenlehrerin sprechen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Wenn das Kind Fieber hat, muss es zu Hause bleiben.",
+  "voice": "m2"
+ },
+ {
+  "text": "Meine Tochter freut sich schon auf den ersten Schultag.",
+  "voice": "m2"
+ },
+ {
+  "text": "Das Zeugnis muss von den Eltern unterschrieben werden.",
+  "voice": "m2"
+ },
+ {
+  "text": "Die Lehrerin hat uns einen Elternbrief geschickt.",
+  "voice": "m2"
+ },
+ {
+  "text": "Morgen ist die Kita wegen einer Fortbildung geschlossen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Bitte geben Sie Ihrem Kind am Freitag Gummistiefel und Wechselkleidung mit.",
+  "voice": "m2"
+ },
+ {
+  "text": "Hier ist das Sekretariat der Gesamtschule. Ihr Sohn hat Bauchschmerzen. Können Sie ihn bitte abholen?",
+  "voice": "m2"
+ },
+ {
+  "text": "Der Elternsprechtag ist am zwölften November. Bitte tragen Sie sich in die Liste ein.",
+  "voice": "m2"
+ },
+ {
+  "text": "der Stundenplan",
+  "voice": "m2"
+ },
+ {
+  "text": "der Elternabend",
+  "voice": "m2"
+ },
+ {
+  "text": "die Kita",
+  "voice": "m2"
+ },
+ {
+  "text": "der Ausflug",
+  "voice": "m2"
+ },
+ {
+  "text": "die Pause",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich kann heute nicht kommen, weil mein Kind krank ist.",
+  "voice": "m2"
+ },
+ {
+  "text": "Können Sie mir sagen, wann der Elternabend beginnt?",
+  "voice": "m2"
+ },
+ {
+  "text": "Meine Tochter geht seit einem Jahr in die Kita.",
+  "voice": "m2"
  }
 ]

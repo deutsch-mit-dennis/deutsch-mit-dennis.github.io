@@ -39906,6 +39906,717 @@
      "text": "Mein Traumberuf ist Pilotin. Ich möchte fliegen!"
     }
    ]
+  },
+  {
+   "key": "t8c5d9eb9",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich möchte ein Paket abholen."
+    }
+   ]
+  },
+  {
+   "key": "t2435e84a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich möchte einen Brief nach Polen schicken."
+    }
+   ]
+  },
+  {
+   "key": "ta22d3475",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wo ist der Briefkasten?"
+    }
+   ]
+  },
+  {
+   "key": "t497c6455",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Bitte unterschreiben Sie hier."
+    }
+   ]
+  },
+  {
+   "key": "ted940a4d",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die Post ist von 9 bis 18 Uhr geöffnet."
+    }
+   ]
+  },
+  {
+   "key": "tc06b2d5b",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Das Paket ist zu schwer. Es kostet mehr."
+    }
+   ]
+  },
+  {
+   "key": "tf77da020",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich brauche zwei Briefmarken."
+    }
+   ]
+  },
+  {
+   "key": "t6054f54c",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mir bitte helfen?"
+    }
+   ]
+  },
+  {
+   "key": "t9e90ae3a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wie lange braucht der Brief nach Berlin?"
+    }
+   ]
+  },
+  {
+   "key": "tf17c4073",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Das Paket geht an meine Schwester."
+    }
+   ]
+  },
+  {
+   "key": "teef90e8d",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Haben Sie einen Stift? Ich muss unterschreiben."
+    }
+   ]
+  },
+  {
+   "key": "tb07cc608",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Sie möchten Ihr Paket abholen? Bitte zeigen Sie Ihren Ausweis."
+    }
+   ]
+  },
+  {
+   "key": "tec1797a3",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich war nicht zu Hause. Jetzt ist ein Zettel im Briefkasten."
+    }
+   ]
+  },
+  {
+   "key": "tda99bfa8",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Was kostet eine Briefmarke?"
+    }
+   ]
+  },
+  {
+   "key": "t63528041",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ihr Paket ist leider noch nicht da. Kommen Sie bitte morgen wieder."
+    }
+   ]
+  },
+  {
+   "key": "taa94817d",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Das macht zusammen vier Euro zwanzig."
+    }
+   ]
+  },
+  {
+   "key": "t632a88db",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Der Nächste, bitte!"
+    }
+   ]
+  },
+  {
+   "key": "tc8bf9de1",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Am Samstag ist die Filiale nur bis zwölf Uhr geöffnet."
+    }
+   ]
+  },
+  {
+   "key": "tbbc8196a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "das Paket"
+    }
+   ]
+  },
+  {
+   "key": "tca040198",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Brief"
+    }
+   ]
+  },
+  {
+   "key": "t3fd31d8f",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Briefmarke"
+    }
+   ]
+  },
+  {
+   "key": "t56ba883c",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Adresse"
+    }
+   ]
+  },
+  {
+   "key": "t7c1637d6",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Absender"
+    }
+   ]
+  },
+  {
+   "key": "t2794416a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Schalter"
+    }
+   ]
+  },
+  {
+   "key": "t33b3d0a9",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich möchte das Paket abholen."
+    }
+   ]
+  },
+  {
+   "key": "t0f067949",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wo ist der nächste Briefkasten?"
+    }
+   ]
+  },
+  {
+   "key": "tc8252be8",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die Wohnung hat drei Zimmer, Küche und Bad."
+    }
+   ]
+  },
+  {
+   "key": "ta8684bcc",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die Wohnung kostet 650 Euro warm."
+    }
+   ]
+  },
+  {
+   "key": "t1a745064",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ist die Wohnung noch frei?"
+    }
+   ]
+  },
+  {
+   "key": "tbffb785d",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich interessiere mich für die Wohnung."
+    }
+   ]
+  },
+  {
+   "key": "t28c57045",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wann kann ich die Wohnung besichtigen?"
+    }
+   ]
+  },
+  {
+   "key": "te57bb1a4",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die Wohnung liegt im dritten Stock."
+    }
+   ]
+  },
+  {
+   "key": "t0ab64c50",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wir müssen noch die Kaution bezahlen."
+    }
+   ]
+  },
+  {
+   "key": "t5d5b98de",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Letzte Woche sind wir umgezogen."
+    }
+   ]
+  },
+  {
+   "key": "tde5357cb",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich habe meinen neuen Nachbarn kennengelernt."
+    }
+   ]
+  },
+  {
+   "key": "t29d2db53",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die Heizung ist kaputt. Ich rufe den Vermieter an."
+    }
+   ]
+  },
+  {
+   "key": "t352f6b77",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Entschuldigung, ich habe meinen Schlüssel vergessen."
+    }
+   ]
+  },
+  {
+   "key": "t9ddd1285",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Plastik kommt in die gelbe Tonne."
+    }
+   ]
+  },
+  {
+   "key": "te5ae66fd",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Von 22 bis 6 Uhr ist Nachtruhe."
+    }
+   ]
+  },
+  {
+   "key": "t3c24ef71",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Es ist sehr laut. Könnten Sie bitte die Musik leiser machen?"
+    }
+   ]
+  },
+  {
+   "key": "t356ca780",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Der Hausmeister repariert die Lampe im Treppenhaus."
+    }
+   ]
+  },
+  {
+   "key": "t74db96c3",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die Wohnung ist ab dem ersten März frei. Die Besichtigung ist am Donnerstag um fünf."
+    }
+   ]
+  },
+  {
+   "key": "tc48e8768",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die Nebenkosten sind schon im Preis drin."
+    }
+   ]
+  },
+  {
+   "key": "t94d32912",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Hallo, ich wohne unten im Erdgeschoss. Ihre Waschmaschine ist sehr laut."
+    }
+   ]
+  },
+  {
+   "key": "tb842e478",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Der Hausmeister kommt morgen zwischen acht und zehn Uhr."
+    }
+   ]
+  },
+  {
+   "key": "t952632df",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Miete"
+    }
+   ]
+  },
+  {
+   "key": "t9bb5bb05",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Vermieter"
+    }
+   ]
+  },
+  {
+   "key": "t3130422e",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "das Treppenhaus"
+    }
+   ]
+  },
+  {
+   "key": "t9eac7855",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Klingel"
+    }
+   ]
+  },
+  {
+   "key": "ta1c41039",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Balkon"
+    }
+   ]
+  },
+  {
+   "key": "t59a69266",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wir sind letzte Woche umgezogen."
+    }
+   ]
+  },
+  {
+   "key": "t9bb24e15",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie die Musik leiser machen?"
+    }
+   ]
+  },
+  {
+   "key": "t372b42f0",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich bringe den Müll raus."
+    }
+   ]
+  },
+  {
+   "key": "t31b4ffbc",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Mein Sohn ist krank. Deshalb kommt er heute nicht in die Kita."
+    }
+   ]
+  },
+  {
+   "key": "t9ce89e5e",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich möchte meine Tochter für die Kita anmelden."
+    }
+   ]
+  },
+  {
+   "key": "tadf0fca8",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Der Elternabend findet am Dienstag um 19 Uhr statt."
+    }
+   ]
+  },
+  {
+   "key": "te85b9511",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mir sagen, wo das Sekretariat ist?"
+    }
+   ]
+  },
+  {
+   "key": "t4a643531",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich hole meine Tochter ab, wenn der Unterricht zu Ende ist."
+    }
+   ]
+  },
+  {
+   "key": "t0d07aeb3",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich entschuldige meinen Sohn, weil er gestern krank war."
+    }
+   ]
+  },
+  {
+   "key": "t68981633",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Mein Kind fühlt sich in der Kita sehr wohl."
+    }
+   ]
+  },
+  {
+   "key": "t10ee8cda",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Für den Ausflug braucht jedes Kind eine Regenjacke."
+    }
+   ]
+  },
+  {
+   "key": "t766e2b1e",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Bitte melden Sie sich bis Freitag für den Ausflug an."
+    }
+   ]
+  },
+  {
+   "key": "t5d049365",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich würde gern mit der Klassenlehrerin sprechen."
+    }
+   ]
+  },
+  {
+   "key": "t0c375d0d",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wenn das Kind Fieber hat, muss es zu Hause bleiben."
+    }
+   ]
+  },
+  {
+   "key": "taeb55433",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Meine Tochter freut sich schon auf den ersten Schultag."
+    }
+   ]
+  },
+  {
+   "key": "tf08b5efc",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Das Zeugnis muss von den Eltern unterschrieben werden."
+    }
+   ]
+  },
+  {
+   "key": "t9933ba1b",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die Lehrerin hat uns einen Elternbrief geschickt."
+    }
+   ]
+  },
+  {
+   "key": "t968ed9b5",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Morgen ist die Kita wegen einer Fortbildung geschlossen."
+    }
+   ]
+  },
+  {
+   "key": "te29156e6",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Bitte geben Sie Ihrem Kind am Freitag Gummistiefel und Wechselkleidung mit."
+    }
+   ]
+  },
+  {
+   "key": "t1975da01",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Hier ist das Sekretariat der Gesamtschule. Ihr Sohn hat Bauchschmerzen. Können Sie ihn bitte abholen?"
+    }
+   ]
+  },
+  {
+   "key": "tded0a40f",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Der Elternsprechtag ist am zwölften November. Bitte tragen Sie sich in die Liste ein."
+    }
+   ]
+  },
+  {
+   "key": "t2c7dc150",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Stundenplan"
+    }
+   ]
+  },
+  {
+   "key": "t6d36704a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Elternabend"
+    }
+   ]
+  },
+  {
+   "key": "t560afd1c",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Kita"
+    }
+   ]
+  },
+  {
+   "key": "t584e0849",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Ausflug"
+    }
+   ]
+  },
+  {
+   "key": "tdbf09d0b",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Pause"
+    }
+   ]
+  },
+  {
+   "key": "t66e99420",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich kann heute nicht kommen, weil mein Kind krank ist."
+    }
+   ]
+  },
+  {
+   "key": "tddcda160",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mir sagen, wann der Elternabend beginnt?"
+    }
+   ]
+  },
+  {
+   "key": "tf1e31bfa",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Meine Tochter geht seit einem Jahr in die Kita."
+    }
+   ]
   }
  ]
 }
