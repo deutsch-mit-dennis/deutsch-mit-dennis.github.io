@@ -7,12 +7,12 @@
   ],
   "kurs": [
     ["Welcher Kurs passt zu mir?", "Mach den Einstufungstest. Er dauert fünf Minuten und zeigt dir, mit welchem Kurs du anfängst: A0, A1, A2, B1 oder B2."],
-    ["Wie läuft ein Kurs?", "Jeder Kurs hat eine feste Reihenfolge: Lektion, Grammatik, Hören, Lesen, Sprechen, Schreiben und Wiederholung. Der Kurs zeigt dir immer den nächsten Schritt."],
+    ["Wie läuft ein Kurs?", "Jeder Kurs ist eine feste Reihe kleiner Schritte, zum Beispiel Wörter, Lektion, Grammatik, Hören, Sprechen, Schreiben und Wiederholung. Der Kurs zeigt dir immer den nächsten Schritt."],
     ["Brauche ich ein Konto?", "Nein. Die Kurse sind kostenlos und ohne Anmeldung. Dein Lernstand bleibt nur im Browser auf deinem Gerät."]
   ],
   "spiele": [
     ["Welche Spiele gibt es?", "Mehr als 30 Lernspiele, zum Beispiel zu der, die, das, Satzbau, Uhrzeit, Verben und Leben in Deutschland – darunter drei Spiele mit Geschichte: Lino läuft, Neu in Deutschland und Mikula."],
-    ["Für welches Niveau sind die Spiele?", "Für A1 bis B2, die Spiele mit Geschichte bis C1. Bei jedem Spiel steht das Niveau."],
+    ["Für welches Niveau sind die Spiele?", "Für A1 bis B2, Lino läuft und Neu in Deutschland bis C1. Bei jedem Spiel steht das Niveau."],
     ["Kosten die Spiele etwas?", "Nein. Alle Spiele sind kostenlos, ohne Anmeldung und laufen im Browser auf Handy und Computer."]
   ],
   "pruefung": [

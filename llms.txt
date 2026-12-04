@@ -7,7 +7,7 @@ Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB 
 ## Startseite: vier Bereiche
 Die Startseite zeigt nur vier große Wahlmöglichkeiten (für Lernende A1–B1, meist am Handy):
 - [Musik hören](https://deutsch-mit-dennis.de/lieder/): 68 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen; Texte von Dennis, Musik und Gesang mit KI erstellt
-- [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0, A1, A2, B1, B2 mit fester Reihenfolge (Lektion, Grammatik, Hören, Lesen, Sprechen, Schreiben, Wiederholung); Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten)
+- [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0, A1, A2, B1, B2 als feste Reihe kleiner Schritte (z. B. Wörter, Lektion, Grammatik, Hören, Sprechen, Schreiben, Wiederholung); Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten)
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 32 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland), darunter drei Spiele mit Geschichte
 - [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, Leben in Deutschland/Einbürgerungstest, telc B1 und B2, DTB B1 und B2 – eigene Aufgaben im Stil der Prüfung
 Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät.
