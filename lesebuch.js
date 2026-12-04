@@ -105,7 +105,7 @@
   function shelf(trainingHtml) {
     const m = mem().lesebuch;
     DM.page(`<div class="dm-head"><h1>Lesen</h1><p class="dm-lead lb-lead">4 Bücher mit Geschichten aus einem Haus in Essen. Wähle dein Niveau.</p></div>
-      <ul class="lb-shelf" aria-label="Bücher">${BOOKS.map(b => `<li><a class="lb-book" href="#lesen/buch/${b.id}"><img src="assets/lesebuch/${b.id}-cover-s.webp" alt="" width="360" height="537" loading="lazy"><span><i>${x(b.level)}</i><b>${x(b.title)}</b><small>${m[b.id] ? `Weiterlesen: Kapitel ${m[b.id]}` : '10 Geschichten'}</small></span></a></li>`).join('')}</ul>
+      <ul class="lb-shelf" aria-label="Bücher">${BOOKS.map(b => `<li><a class="lb-book" href="#lesen/buch/${b.id}/${m[b.id] || 1}"><img src="assets/lesebuch/${b.id}-cover-s.webp" alt="" width="360" height="537" loading="lazy"><span><i>${x(b.level)}</i><b>${x(b.title)}</b><small>${m[b.id] ? `▶ Weiterlesen: Kapitel ${m[b.id]}` : '▶ Kapitel 1 lesen'}</small></span></a><a class="lb-all" href="#lesen/buch/${b.id}">Alle Kapitel · PDF</a></li>`).join('')}</ul>
       ${trainingHtml || ''}
       <p class="lb-ai">Bilder in den Büchern: KI-generiert (Gemini). Alle Figuren sind erfunden.</p>`, 'lb-page');
   }

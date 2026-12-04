@@ -1176,3 +1176,5 @@ p.dm-pkg-save{margin:6px 0 10px}
 .es-lv-fold>summary{list-style:none}
 .es-lv-fold[open]{padding-bottom:10px}
 .es-lv-fold>section{margin-top:0}
+
+.lb-shelf .lb-all{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:.9rem;font-weight:600}
