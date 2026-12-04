@@ -578,6 +578,10 @@ if K:
 <ul class="grid">{cards}</ul>
 <h2>Für wen sind die Kurse?</h2>
 <p>Für alle, die in Deutschland leben und Deutsch für Alltag, Integrationskurs, Beruf oder Prüfung brauchen. Du brauchst kein Konto. Die Kurse laufen am Handy und am Computer.</p>"""
+    # short Q&A (same file as the other area pages, see tools/make-share-pages.py): folded at the bottom + FAQPage
+    kfaq = json.load(open(os.path.join(R, "tools", "area-faq.json"), encoding="utf-8"))["kurs"]
+    body += ('\n<details class="box"><summary><b>Kurz gefragt</b></summary>'
+             + "".join(f"<p><strong>{e(q)}</strong><br>{e(a)}</p>" for q, a in kfaq) + "</details>")
     urls.append(
         page(
             "kurs",
@@ -585,6 +589,8 @@ if K:
             "Kostenlose Online-Deutschkurse von A0 bis B2 mit fester Reihenfolge: Lektionen, Grammatik, Hören, Lesen, Sprechen und Prüfungstraining. Ohne Anmeldung.",
             body,
             [("Kurse", "kurs")],
+            extra_ld=[{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in kfaq]}],
         )
     )
 

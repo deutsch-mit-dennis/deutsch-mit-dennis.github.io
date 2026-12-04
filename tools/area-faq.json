@@ -1,0 +1,23 @@
+{
+  "_comment": "Short Q&A for the four area pages (start tiles: Musik hören, Lernen, Spielen, Prüfung). Shown folded at the bottom of /lieder/, /kurs/, /spiele/, /pruefung/ + FAQPage JSON-LD. Used by tools/make-share-pages.py (lieder, spiele, pruefung) and tools/make-learn-pages.py (kurs). Facts only from existing site texts. {songs} and {games} are filled in by the generator.",
+  "lieder": [
+    ["Wie lerne ich mit den Liedern Deutsch?", "Hör das Lied, lies den Text mit und sing mit. Zu jedem Lied gibt es Wortschatz, Aufgaben und Lösungen."],
+    ["Für welches Niveau sind die Lieder?", "Es gibt {songs} eigene Lieder von A1 bis C1. Wähle zuerst dein Niveau."],
+    ["Wer hat die Lieder gemacht?", "Die Texte schreibt Dennis. Musik und Gesang sind mit KI erstellt (Suno). Alle Lieder sind kostenlos und ohne Anmeldung."]
+  ],
+  "kurs": [
+    ["Welcher Kurs passt zu mir?", "Mach den Einstufungstest. Er dauert fünf Minuten und zeigt dir, mit welchem Kurs du anfängst: A0, A1, A2, B1 oder B2."],
+    ["Wie läuft ein Kurs?", "Jeder Kurs hat eine feste Reihenfolge: Lektion, Grammatik, Hören, Lesen, Sprechen, Schreiben und Wiederholung. Der Kurs zeigt dir immer den nächsten Schritt."],
+    ["Brauche ich ein Konto?", "Nein. Die Kurse sind kostenlos und ohne Anmeldung. Dein Lernstand bleibt nur im Browser auf deinem Gerät."]
+  ],
+  "spiele": [
+    ["Welche Spiele gibt es?", "Mehr als 30 Lernspiele, zum Beispiel zu der, die, das, Satzbau, Uhrzeit, Verben und Leben in Deutschland – darunter drei Spiele mit Geschichte: Lino läuft, Neu in Deutschland und Mikula."],
+    ["Für welches Niveau sind die Spiele?", "Für A1 bis B2, die Spiele mit Geschichte bis C1. Bei jedem Spiel steht das Niveau."],
+    ["Kosten die Spiele etwas?", "Nein. Alle Spiele sind kostenlos, ohne Anmeldung und laufen im Browser auf Handy und Computer."]
+  ],
+  "pruefung": [
+    ["Für welche Prüfungen kann ich hier üben?", "Für den DTZ, den Test „Leben in Deutschland“ und den Einbürgerungstest, telc Deutsch B1 und B2 sowie den Deutsch-Test für den Beruf (DTB) B1 und B2."],
+    ["Gibt es Probeprüfungen mit Zeit?", "Ja. Die Modelltests laufen mit echter Zeit, Punkten und Lösungen. Es sind eigene Aufgaben im Stil der Prüfung, keine offiziellen Aufgaben."],
+    ["Wer hat die Übungen gemacht?", "Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB. Die Seite ist kein Angebot von g.a.s.t., telc oder BAMF."]
+  ]
+}

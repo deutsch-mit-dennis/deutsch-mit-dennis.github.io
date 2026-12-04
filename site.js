@@ -177,7 +177,12 @@
     if (!head.classList.contains('dm-head-art')) { const w = document.createElement('div'); while (head.firstChild) w.appendChild(head.firstChild); head.appendChild(w); head.classList.add('dm-head-art'); }
     head.insertAdjacentHTML('beforeend', art3d(a[0], a[1]));
   }
-  const page = (html, cls = '') => { mainEl.innerHTML = `<div class="dm-page ${cls}">${html}</div>`; decorateHead(); };
+  // short Q&A, folded at the bottom of an area page: only on the generated copies (/lieder/, /spiele/, /pruefung/ – tools/make-share-pages.py)
+  const faqTpl = window.DMFaqTpl;
+  const page = (html, cls = '') => {
+    mainEl.innerHTML = `<div class="dm-page ${cls}">${html}</div>`; decorateHead();
+    if (faqTpl && location.hash.slice(1) === faqTpl.dataset.route) mainEl.firstElementChild.append(faqTpl.content.firstElementChild.cloneNode(true));
+  };
   const crumbs = items => `<nav class="dm-crumbs" aria-label="Du bist hier"><a href="#">Start</a>${items.map(([t, u], i) => u ? `<a href="${u}">${x(t)}</a>` : i === items.length - 1 ? `<span aria-current="page">${x(t)}</span>` : `<span>${x(t)}</span>`).join('')}</nav>`;
   const note = (text, sign = true) => `<aside class="dm-note"><p>${x(text)}</p>${sign ? '<span>– Dennis</span>' : ''}</aside>`;
   const pathDone = id => DM.paths[id].steps.filter(s => mem.done['weg:' + id + ':' + s[1]]).length;

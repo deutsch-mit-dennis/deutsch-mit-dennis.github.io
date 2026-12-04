@@ -4,6 +4,14 @@
 
 Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB und betreibt die kostenlose Lernwebsite Deutsch mit Dennis. Er ist Deutschlehrer seit 2017, vom BAMF für Integrationskurse und Berufssprachkurse bis C2 zugelassen und hat einen Master in Germanistik (Ruhr-Universität Bochum). Die Seite ist ein unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF.
 
+## Startseite: vier Bereiche
+Die Startseite zeigt nur vier große Wahlmöglichkeiten (für Lernende A1–B1, meist am Handy):
+- [Musik hören](https://deutsch-mit-dennis.de/lieder/): 68 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen; Texte von Dennis, Musik und Gesang mit KI erstellt
+- [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0, A1, A2, B1, B2 mit fester Reihenfolge (Lektion, Grammatik, Hören, Lesen, Sprechen, Schreiben, Wiederholung); Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten)
+- [Spielen](https://deutsch-mit-dennis.de/spiele/): 32 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland), darunter drei Spiele mit Geschichte
+- [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, Leben in Deutschland/Einbürgerungstest, telc B1 und B2, DTB B1 und B2 – eigene Aufgaben im Stil der Prüfung
+Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät.
+
 ## Niveaus A0–B2
 - [Kurse A0–B2](https://deutsch-mit-dennis.de/kurs/): Kurswege vom Anfänger bis B2
 - [Materialien A1](https://deutsch-mit-dennis.de/niveau/a1/): Übungen und Material für Niveau A1 (ebenso /niveau/a0/, a2/, b1/, b2/)
@@ -43,7 +51,7 @@ Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB 
 - [Tages-Challenge](https://deutsch-mit-dennis.de/challenge/): tägliche Kurzübung
 
 ## Lieder
-- [Deutsch mit Liedern](https://deutsch-mit-dennis.de/lieder/): Lernlieder mit Text für A1 und A2 (und höher)
+- [Deutsch mit Liedern](https://deutsch-mit-dennis.de/lieder/): 68 eigene Lernlieder A1–C1 mit Text, Aufgaben und Lösungen
 - [Alle Lieder](https://deutsch-mit-dennis.de/lieder/alle/): Gesamtübersicht
 
 ## Material und Lernpakete

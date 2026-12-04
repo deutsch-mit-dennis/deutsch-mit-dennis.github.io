@@ -111,11 +111,29 @@ def with_modified(b):
     return b
 
 
-def stub(route, title, desc, img, extra_html='', extra_ld=None):
+# short Q&A for the four area pages (start tiles), shared with tools/make-learn-pages.py (/kurs/)
+AREA_FAQ = {k: v for k, v in json.load(open(os.path.join(R, 'tools', 'area-faq.json'), encoding='utf-8')).items() if not k.startswith('_')}
+
+
+def faq_ld(faq):
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'de', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
+
+
+def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
     """Copy of the app for one section (see module docstring).
-    extra_html: readable content for the <noscript> part (bots without JavaScript); extra_ld: more JSON-LD blocks."""
+    extra_html: readable content for the <noscript> part (bots without JavaScript); extra_ld: more JSON-LD blocks;
+    faq: [(question, answer)] – folded at the bottom of the live page (site.js, window.DMFaqTpl) + <noscript> + FAQPage."""
     url = f'{SITE}/{route}/'
     e = html.escape
+    faq_live = ''
+    if faq:
+        extra_ld = (extra_ld or []) + [faq_ld(faq)]
+        qa = ''.join(f'<p><strong>{e(q)}</strong><br>{e(a)}</p>' for q, a in faq)
+        faq_live = (f'<template id="dm-faq-tpl" data-route="{route}"><details class="dm-more dm-area-faq"><summary>Kurz gefragt'
+                    f'<small>{len(faq)} Fragen und Antworten</small></summary>{qa}</details></template>\n'
+                    '<script>window.DMFaqTpl=document.getElementById("dm-faq-tpl")</script>\n')
+        extra_html += '\n<h2>Kurz gefragt</h2>\n' + qa + '\n'
     d = APP
     # base address for all relative links/files + open the right section (keeps an extra #part: /lieder/#a1 -> #lieder/a1)
     d = swap(d, r'<head>\n', '<head>\n<base href="/">\n<script>(function(){var h=location.hash.slice(1);'
@@ -134,7 +152,7 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None):
     # live block for site.js (folded in at the bottom of the exam page) + a <noscript> copy for crawlers without JavaScript
     live = route == 'pruefung'
     d = swap(d, r'<!--intro:start-->.*?<!--intro:end-->\n',
-             INTRO + '\n<script>window.DMIntro=document.getElementById("dm-intro")</script>\n' if live else '')
+             (INTRO + '\n<script>window.DMIntro=document.getElementById("dm-intro")</script>\n' if live else '') + faq_live)
     d = swap(d, r'<!--intro-noscript:start-->.*?<!--intro-noscript:end-->',
              f'<h1>{e(title)}</h1>\n<p>{e(desc)}</p>\n<p><a href="/#{route}">Weiter zu „{e(title)}“</a></p>' + extra_html
              + ('\n' + INTRO_NS if live else ''))
@@ -150,7 +168,7 @@ card('Deutsch lernen mit Dennis', 'Kostenlose Übungen von A0 bis B2 Beruf: Spre
 GAMES = json.loads(subprocess.run(['node', os.path.join(R, 'tools', 'spiele-meta.js')], cwd=R, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
 SECTIONS = [
     ('lernpakete', 'Lernpakete als PDF', 'Ausführliche PDF-Pakete mit Musterlösungen für DTZ, B2 Beruf, „Leben in Deutschland“ und für Lehrkräfte.'),
-    ('lieder', 'Deutsch mit Liedern', '68 eigene Lieder von A1 bis C1 – mit Text, Aufgaben und Lösungen. Hör zu, sing mit und lerne.'),
+    ('lieder', 'Deutsch lernen mit Liedern: A1 bis C1', 'Deutsch lernen mit Musik: 68 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen. Hör zu und sing mit – kostenlos.'),
     ('pruefung', 'B1 und B2 Prüfung üben: DTZ, telc, DTB', 'Prüfung üben mit Schreiben, Sprechen, Hören und Lesen: DTZ, Leben in Deutschland, telc B1/B2 und DTB B1/B2. Kostenlos, von einem lizenzierten Prüfer.'),
     ('dtz-30-tage', 'DTZ Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für den Deutsch-Test für Zuwanderer: 30 Tage, täglich 20–40 Minuten, sechs Probeprüfungen mit Uhr. Kostenlos, von einem DTZ-Prüfer.'),
     ('b2-30-tage', 'B2 Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für telc Deutsch B2 oder DTB B2: 30 Tage, meist 30–60 Minuten täglich, Einstiegstest und Generalprobe mit Uhr. Kostenlos, von einem telc-Prüfer.'),
@@ -166,7 +184,7 @@ SECTIONS = [
     ('ueben', 'Deutsch üben: Sprechen und Schreiben kostenlos', 'Sprechen und Schreiben online üben mit Sofort-Korrektur, Satzanfängen und Mustertexten. Kostenlos, ohne Anmeldung.'),
     ('hoeren', 'Hörverstehen üben: DTZ, DTB B1 und B2 online', 'Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.'),
     ('lesen', 'Leseverstehen üben: DTZ, DTB B1 und B2 online', 'Mitteilungen, Anzeigen, E-Mails und Artikel lesen, mit Fragen und Erklärungen wie im DTZ und im DTB. Kostenlos, ohne Anmeldung.'),
-    ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–B2', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Adjektivendungen, Satzbau, Uhrzeit, Verben, DTZ-Sprechen, B2-Beruf, Einbürgerungstest – auf dem Handy, ohne Anmeldung.'),
+    ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–B2', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
     ('bild', 'Bildbeschreibung DTZ: Beispiele, Redemittel', 'Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.'),
     ('challenge', 'Tages-Challenge: 10 Aufgaben, jeden Tag neu', 'Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?'),
     ('diktat', 'Deutsch Diktat online üben: A1 bis B2', 'Diktat zum Anhören für Deutschlernende: Sätze von A1 bis B2 hören, schreiben und sofort kontrollieren. Kostenlos, ohne Anmeldung, auf dem Handy.'),
@@ -551,10 +569,13 @@ def pack_html(k):
     return out + '<p><a href="/lernpakete/">Alle Lernpakete</a></p>\n'
 
 
+SECTIONS = [(r, t, re.sub(r'\d+ eigene Lieder', f'{len(Z["songs"])} eigene Lieder', d)) for r, t, d in SECTIONS]
+FAQ_FILL = {'songs': len(Z['songs']), 'games': len(GAMES)}
 urls = [SITE + '/']
 for route, t, dsc in SECTIONS:
     card(t, dsc, os.path.join(R, O, route + '.jpg'))
-    urls.append(stub(route, t, dsc, f'{O}/{route}.jpg', EXTRA.get(route, ''), EXTRA_LD.get(route)))
+    faq = [(q.format(**FAQ_FILL), a.format(**FAQ_FILL)) for q, a in AREA_FAQ.get(route, [])]
+    urls.append(stub(route, t, dsc, f'{O}/{route}.jpg', EXTRA.get(route, ''), EXTRA_LD.get(route), faq))
 urls.append(stub('simulation/lid', 'Einbürgerungstest online üben: 33 Fragen mit Uhr',
                  'Kostenlose Testsimulation für den Einbürgerungstest und „Leben in Deutschland“: 33 Fragen wie im echten Test, 60 Minuten, mit Auswertung und Lösungen. Ohne Anmeldung.',
                  f'{O}/lid.jpg', '''
