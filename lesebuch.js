@@ -140,7 +140,7 @@
       }).join('')}</section>`;
     }
     if (e.type === 'order') {
-      return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<ul class="lb-order">${it.q.split(/\s+–\s+(?=[A-H]:)/).map(s => `<li>${x(s)}</li>`).join('')}</ul><label class="dm-vh" for="${id}-${j}">Deine Reihenfolge</label><input class="lb-in" id="${id}-${j}" placeholder="Deine Reihenfolge, z. B. B – A – C – D" autocomplete="off"><p class="lb-ans" hidden>Lösung: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
+      return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<ul class="lb-order">${it.q.split(/\s+(?:–\s+)?(?=[A-H][:)]\s)/).map(s => `<li>${x(s)}</li>`).join('')}</ul><label class="dm-vh" for="${id}-${j}">Deine Reihenfolge</label><input class="lb-in" id="${id}-${j}" placeholder="Deine Reihenfolge, z. B. B – A – C – D" autocomplete="off"><p class="lb-ans" hidden>Lösung: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
     }
     // gap / open
     return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<p class="lb-q"><label for="${id}-${j}"><b>${j + 1}.</b> ${x(it.q)}</label></p>${e.type === 'open' ? `<textarea class="lb-in" id="${id}-${j}" rows="2"></textarea>` : `<input class="lb-in" id="${id}-${j}" data-answer="${x(it.answer)}" autocomplete="off" autocapitalize="off" spellcheck="false">`}<p class="lb-ans" hidden>${e.type === 'open' ? 'Mögliche Antwort' : 'Lösung'}: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
