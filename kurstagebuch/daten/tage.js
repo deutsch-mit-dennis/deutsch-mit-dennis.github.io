@@ -1,5 +1,7 @@
 // Kurstagebuch – list of lesson days (newest first). Data contract: /kurstagebuch/SCHEMA.md
 window.KT_TAGE = [
+  { date: "2026-12-04", nr: 6, title: "Wie geht's? Kursfest, der-Wörter und Plural", level: "A1",
+    teaser: "Wie geht es dir? – mir, ihm, ihr, arbeiten, haben und sein, Wörter mit der, Verb oder Nomen und der Plural in 5 Gruppen – für unser Kursfest." },
   { date: "2026-12-03", nr: 5, title: "Im Café – bestellen und bezahlen", level: "A1",
     teaser: "Ich möchte einen Kaffee: Getränke und Speisen, möchten und Akkusativ, zahlen (zusammen oder getrennt, Stimmt so!), schmecken und gefallen." },
   { date: "2026-11-27", nr: 4, title: "Dinge im Kursraum und Bitten", level: "A1",
