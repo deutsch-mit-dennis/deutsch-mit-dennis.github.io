@@ -269,6 +269,15 @@
   }
   function wireHome() {
     const H = hi();
+    // start loading an area's scripts as soon as the visitor shows intent (finger down / mouse over / keyboard focus),
+    // and on laptops (fine pointer, no data saver) fetch the games quietly once the start page is idle
+    const pre = a => { const r = (a.getAttribute('href') || '').slice(1).split('/')[0]; if (r && window.DMLazy && !DMLazy.ready(r)) DMLazy.load(r).catch(() => {}); };
+    $$('.dm-tile', mainEl).forEach(a => ['pointerdown', 'pointerenter', 'focus'].forEach(ev => a.addEventListener(ev, () => pre(a), { once: true, passive: true })));
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (!saveData && matchMedia('(pointer: fine)').matches) {
+      const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));
+      idle(() => { if (window.DMLazy && !DMLazy.ready('spiele')) DMLazy.load('spiele').catch(() => {}); }, { timeout: 4000 });
+    }
     // tapping "Musik hören" counts as consent for the Suno player in this browser session (notice sits right under the tiles)
     $$('[data-music-go]', mainEl).forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('dmd.sunoSession', '1'); } catch (e) { sunoPageOk = true; } }));
     if (H) {
