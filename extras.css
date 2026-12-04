@@ -1096,7 +1096,7 @@ p.dm-pkg-save{margin:6px 0 10px}
 /* ---------- Start page: four tiles (Musik, Lernen, Spielen, Prüfung), 2026-12-04 ---------- */
 .dm-home .dm-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dm-home .dm-hhead{display:block;position:static;text-align:center;margin:4px 0 12px;padding:0;background:none;border:0}
-.dm-home .dm-hhead h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.15;margin:0;letter-spacing:-.02em}
+.dm-home .dm-hhead h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.15;margin:0 auto;letter-spacing:-.02em}
 .dm-home .dm-hsub{font-size:.95rem;color:var(--dm-muted);margin:4px 0 0}
 .dm-home .dm-tiles{display:block;max-width:1100px;margin:0 auto}
 .dm-home .dm-tiles ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
