@@ -1178,3 +1178,9 @@ p.dm-pkg-save{margin:6px 0 10px}
 .es-lv-fold>section{margin-top:0}
 
 .lb-shelf .lb-all{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:.9rem;font-weight:600}
+
+/* visible feedback while a lazily loaded area (games, listening, …) is fetched: thin moving bar on top + dimmed old page */
+main[aria-busy="true"]{opacity:.5;transition:opacity .2s .15s}
+main[aria-busy="true"]::before{content:"";position:fixed;top:0;left:0;z-index:9999;width:40%;height:4px;border-radius:0 4px 4px 0;background:var(--dm-tinte,#2443b5);animation:dm-load 1s ease-in-out infinite}
+@keyframes dm-load{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){main[aria-busy="true"]::before{animation:none;width:100%}}

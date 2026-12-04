@@ -180,6 +180,7 @@
   // short Q&A, folded at the bottom of an area page: only on the generated copies (/lieder/, /spiele/, /pruefung/ – tools/make-share-pages.py)
   const faqTpl = window.DMFaqTpl;
   const page = (html, cls = '') => {
+    mainEl.removeAttribute('aria-busy');   // a newly rendered page ends any loading state (lazy.js bar)
     mainEl.innerHTML = `<div class="dm-page ${cls}">${html}</div>`; decorateHead();
     if (faqTpl && location.hash.slice(1) === faqTpl.dataset.route) mainEl.firstElementChild.append(faqTpl.content.firstElementChild.cloneNode(true));
   };
