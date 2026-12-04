@@ -221,7 +221,7 @@
   /* Level bar (top of #kurs, #kurs/<lv>, #niveau/<lv>): all levels as big buttons + "?" = placement test */
   const BAR_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
   function levelBar(cur, base) {
-    return `<nav class="dm-lvbar" aria-label="Niveau wählen">${BAR_LEVELS.map(l => `<a href="#${base || 'kurs'}/${l}" data-lv-set="${l}"${l === cur ? ' aria-current="true"' : ''}>${l}</a>`).join('')}<a class="dm-lvbar-q" href="#einstufung" aria-label="Ich kenne mein Niveau nicht: Einstufungstest" title="Einstufungstest">?</a></nav>`;
+    return `<nav class="dm-lvbar" aria-label="Niveau wählen">${BAR_LEVELS.map(l => `<a href="#${base || 'kurs'}/${l}" data-lv-set="${l}"${l === cur ? ' aria-current="true"' : ''}>${l}</a>`).join('')}<a class="dm-lvbar-q" href="#einstufung" aria-label="Ich kenne mein Niveau nicht: Einstufungstest" title="Einstufungstest"><span aria-hidden="true">🎯</span><span aria-hidden="true">Test</span></a></nav>`;
   }
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('[data-lv-set]');
@@ -247,16 +247,17 @@
   }
   const HOME_TILES = [
     ['music', '#lieder/playlist/alle/start', 'kopfhoerer', 'Musik hören', 'Lieder zum Mitsingen'],
-    ['learn', null, 'buecher', 'Lernen', 'Kurs Schritt für Schritt'],
+    ['learn', null, 'kompass', 'Lernen', 'Kurs Schritt für Schritt'],
     ['play', '#spiele', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
-    ['exam', '#pruefung', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.']
+    ['exam', '#pruefung', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.'],
+    ['read', '#lesen', 'buecher', 'Lesen', '4 Bücher mit Geschichten']
   ];
   function home() {
     const tiles = HOME_TILES.map(([k, href, img, t, sub], i) => `<li><a class="dm-tile dm-tile-${k}" href="${href || learnHref()}"${k === 'music' ? ' data-music-go' : ''}><img src="assets/3d/${img}.webp" alt="" width="96" height="96" aria-hidden="true" ${i === 0 ? 'fetchpriority="high"' : 'loading="eager"'}><b data-i18n="tile_${k}">${t}</b><small data-i18n="tile_${k}_s">${sub}</small></a></li>`).join('');
     page(`
     <header class="dm-hhead"><h1>Deutsch lernen mit Dennis</h1><p class="dm-hsub" data-i18n="free2" data-i18n-dir>Kostenlos · ohne Anmeldung</p></header>
     <nav class="dm-tiles" aria-labelledby="dm-tiles-h" data-i18n-dir><h2 id="dm-tiles-h" class="dm-vh" data-i18n="tiles_h">Was möchtest du machen?</h2><ul>${tiles}</ul></nav>
-    <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">Beim Tippen auf „Musik hören“ lädt der Player von Suno – dabei gehen Daten wie deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="#lieder">Alle Lieder</a></p>
+    <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="#lieder">Alle Lieder</a></p>
     ${homeContinue()}
     <p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>
     ${langRow()}
@@ -312,7 +313,7 @@
     'Wörter': [['Wortlisten (PDF)', '#material/wortschatz'], MAT_GRAM, VID],
     'Lernen': [MAT_GRAM, ['Wortlisten (PDF)', '#material/wortschatz'], VID],
     'Hören': [['Hör- und Lese-Blätter (PDF)', '#material/lesen-hoeren'], ['Weitere Hörtexte', '#hoeren'], VID],
-    'Lesen': [['Hör- und Lese-Blätter (PDF)', '#material/lesen-hoeren'], ['Weitere Lesetexte', '#lesen'], VID],
+    'Lesen': [['Hör- und Lese-Blätter (PDF)', '#material/lesen-hoeren'], ['Weitere Lesetexte', '#lesen/training'], VID],
     'Sprechen': [['Sprech-Arbeitsblätter (PDF)', '#material/sprechen'], ['Weitere Sprechübungen', '#ueben/sprechen'], VID],
     'Schreiben': [['Schreib-Bausteine', '#schreiben'], MAT_GRAM, VID],
     'Video': [['Alle Videos', '#videos'], ['Arbeitsblätter (PDF)', '#material']],
@@ -766,10 +767,13 @@
   }
   /* ---------- Leseverstehen ---------- */
   const readSets = () => DM.reading || [];
+  // #lesen shows the bookshelf (lesebuch.js); the exam-style reading texts live on #lesen/training (old #lesen/<set> addresses stay)
+  const trainingLink = () => { const n = readSets().reduce((a, s) => a + s.items.length, 0);
+    return `<a class="lb-train" href="#lesen/training"><span aria-hidden="true">📝</span><span><b>Lesetraining wie in der Prüfung</b><small>${n ? n + ' kurze Texte mit Fragen · ' : ''}A1, A2, DTZ, DTB</small></span></a>`; };
   function readingHub() {
     const sets = readSets().slice().sort((a, b) => (/^a[12]$/.test(b.id) - /^a[12]$/.test(a.id)) || 0);
-    page(`${crumbs([['Üben', '#ueben'], ['Lesen']])}
-      <div class="dm-head"><h1>Lesen</h1><p class="dm-lead">Schilder, Nachrichten, Anzeigen, E-Mails und Artikel verstehen – von A1 bis B2, wie im Alltag, im DTZ und im DTB B2. Jede Woche kommt ein neuer Text dazu.</p></div>
+    page(`${crumbs([['Lesen', '#lesen'], ['Lesetraining']])}
+      <div class="dm-head"><h1>Lesetraining</h1><p class="dm-lead">Schilder, Nachrichten, Anzeigen, E-Mails und Artikel verstehen – von A1 bis B2, wie im Alltag, im DTZ und im DTB B2. Jede Woche kommt ein neuer Text dazu.</p></div>
       <div class="dm-paths">${sets.map((st, k) => { const done = st.items.filter(it => mem.done['lesen:' + it.id] !== undefined).length;
         return `<a class="dm-path dm-g-${k ? 'ink' : 'sun'}" href="#lesen/${st.id}"><span class="dm-path-icon" aria-hidden="true">📖</span><span class="dm-path-text"><span class="dm-path-meta">${x(st.level)} · ${x(st.exam)}</span><b>${x(st.title)}</b><span>${st.items.length} Lesetexte: ${x([...new Set(st.items.map(i => i.type))].slice(0, 3).join(', '))} …</span>${done ? `<span class="dm-mini-progress"><i style="width:${Math.round(done / st.items.length * 100)}%"></i></span><small>${done} von ${st.items.length} bearbeitet</small>` : ''}</span></a>`; }).join('')}</div>
       <p class="dm-small">Alle Lesetexte sind eigene Übungstexte im Stil der Prüfungen, keine offiziellen Prüfungsaufgaben.</p>`);
@@ -777,7 +781,7 @@
   function reading(setId, raw) {
     const st = readSets().find(s => s.id === setId); if (!st || !st.items.length) return readingHub();
     const n = Math.max(0, Math.min(st.items.length - 1, Number(raw) || 0)), it = st.items[n];
-    page(`${crumbs([['Üben', '#ueben'], ['Lesen', '#lesen'], [st.title]])}
+    page(`${crumbs([['Lesen', '#lesen'], ['Lesetraining', '#lesen/training'], [st.title]])}
       <div class="dm-head"><h1>${x(st.title)}</h1><p class="dm-lead">${x(st.intro)}</p></div>
       <nav class="dm-scenes" aria-label="Lesetext wählen">${st.items.map((t, i) => `<a href="#lesen/${setId}/${i}" ${i === n ? 'aria-current="page"' : ''} class="${mem.done['lesen:' + t.id] !== undefined ? 'is-done' : ''}">${i + 1}. ${x(t.type)}</a>`).join('')}</nav>
       <div class="dm-practice">
@@ -794,7 +798,7 @@
             <p id="dm-rq-score" role="status" aria-live="polite"></p></form>
         </section>
       </div>
-      <div class="dm-row dm-next">${n < st.items.length - 1 ? `<a class="dm-btn" href="#lesen/${setId}/${n + 1}">Nächster Text</a>` : `<a class="dm-btn" href="#lesen">Fertig – zur Übersicht</a>`}${n ? `<a class="dm-btn dm-btn-quiet" href="#lesen/${setId}/${n - 1}">Vorheriger Text</a>` : ''}</div>`);
+      <div class="dm-row dm-next">${n < st.items.length - 1 ? `<a class="dm-btn" href="#lesen/${setId}/${n + 1}">Nächster Text</a>` : `<a class="dm-btn" href="#lesen/training">Fertig – zur Übersicht</a>`}${n ? `<a class="dm-btn dm-btn-quiet" href="#lesen/${setId}/${n - 1}">Vorheriger Text</a>` : ''}</div>`);
     $('#dm-rq').onsubmit = e => {
       e.preventDefault(); const f = new FormData(e.target); let ok = 0, filled = 0;
       it.questions.forEach((q, i) => { const v = f.get('q' + i), el = $('#dm-rf' + i), good = v !== null && Number(v) === q.answer; if (v !== null) filled++; if (good) ok++; el.className = 'dm-feedback ' + (v === null ? '' : good ? 'good' : 'bad'); el.textContent = v === null ? 'Wähle bitte eine Antwort.' : `${good ? 'Richtig.' : 'Noch nicht richtig.'} ${q.why}`; });
@@ -1667,7 +1671,7 @@
     ueben: p => p[1] ? practice(p[1], p[2], p[3]) : practiceHub(),
     schreiben: () => toolkit(),
     hoeren: p => p[1] ? listening(p[1], p[2]) : listeningHub(),
-    lesen: p => p[1] ? reading(p[1], p[2]) : readingHub(),
+    lesen: p => p[1] === 'buch' && DM.lesebuch ? DM.lesebuch.route(p) : p[1] === 'training' ? readingHub() : p[1] ? reading(p[1], p[2]) : DM.lesebuch ? DM.lesebuch.shelf(trainingLink()) : readingHub(),
     pruefung: p => exam(p[1]),
     videos: p => videos(p[1], p[2]),
     musik: () => musicPage(),
@@ -1741,6 +1745,7 @@
     stopSpeaking();
     $$('audio').forEach(a => a.pause());
     document.body.dataset.learningLevel = '';
+    document.body.dataset.area = p[0] || 'start';
     const own = OWN[p[0]] || DM.routes[p[0]];
     let built;
     if (own) { built = own(p); setupExamBox(p); }

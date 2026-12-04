@@ -38,7 +38,16 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Unregelmäßige Verben](https://deutsch-mit-dennis.de/verben/): Verben A1–B2 mit Präsens, Präteritum, Perfekt, Beispielsatz und Quiz
 - [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): Lesetexte und Aufgaben nach Niveau
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Lesebücher und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
+
+## Lesebücher „Holunderhof 7“ (kostenlos, je 10 Kapitel, Worterklärungen, Übungen, Lösungen, PDF)
+Geschichten aus einem erfundenen Mietshaus in Essen. Illustrationen KI-generiert (Gemini). Online mit Erklärung zum Antippen, als PDF zum Ausdrucken.
+- [Neu im Holunderhof (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/a1a2/): erste Schritte im deutschen Alltag – [PDF](https://deutsch-mit-dennis.de/material/lesebuch/a1a2.pdf)
+- [Alltag im Holunderhof (B1)](https://deutsch-mit-dennis.de/lesen/buch/b1/): Arbeit, Ämter und Feste – [PDF](https://deutsch-mit-dennis.de/material/lesebuch/b1.pdf)
+- [Stürmische Zeiten im Holunderhof (B2)](https://deutsch-mit-dennis.de/lesen/buch/b2/): Konflikte, Beruf und Medien – [PDF](https://deutsch-mit-dennis.de/material/lesebuch/b2.pdf)
+- [Lebenswege am Holunderhof (C1)](https://deutsch-mit-dennis.de/lesen/buch/c1/): Gesellschaft, Biografien und Entscheidungen – [PDF](https://deutsch-mit-dennis.de/material/lesebuch/c1.pdf)
+
+## Grammatik, Hören, Lesen, Sprechen (Fortsetzung)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
 - [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute üben
 

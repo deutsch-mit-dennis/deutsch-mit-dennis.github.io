@@ -781,7 +781,8 @@ body:has(header.dm-header.menu-open) .dm-tour:not(.dm-tour-open){visibility:hidd
 .dm-lvbar a{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:0;padding:0 2px;border:2px solid var(--dm-line);border-radius:14px;background:var(--dm-surface);color:var(--dm-ink);font:800 18px/1 var(--dm-font);text-decoration:none}
 .dm-lvbar a:hover{border-color:var(--dm-tinte);color:var(--dm-tinte-dark)}
 .dm-lvbar a[aria-current]{background:var(--dm-tinte);border-color:var(--dm-tinte);color:#fff}
-.dm-lvbar .dm-lvbar-q{border-style:dashed;color:var(--dm-tinte);font-size:22px}
+.dm-lvbar .dm-lvbar-q{border-style:dashed;color:var(--dm-tinte);flex-direction:column;gap:1px;font-size:13px;line-height:1.05}
+.dm-lvbar .dm-lvbar-q span:first-child{font-size:17px}
 .dm-lvbar a:focus-visible{outline:3px solid var(--dm-marker);outline-offset:2px}
 @media (max-width:360px){.dm-lvbar{gap:4px}.dm-lvbar a{font-size:17px;border-radius:12px}}
 /* Header: share button hidden on phones so logo, language, search, bell and menu stay in one row (360/414 px wrapped) */
@@ -789,6 +790,6 @@ body:has(header.dm-header.menu-open) .dm-tour:not(.dm-tour-open){visibility:hidd
 /* Help button on the start page and the course pages (phones): sits at the end of the page instead of floating over the tiles and links;
    floats again as soon as the help panel is open */
 @media (max-width:600px){
-  body:has(main .dm-hhead,main .ku-page) #site-helper:not(:has(#help-panel:not([hidden]))){position:absolute;top:auto!important;bottom:auto!important;margin-top:-64px;transform:none!important;opacity:1!important;pointer-events:auto!important}
+  body:has(main .dm-hhead,main .ku-page) #site-helper:not(:has(#help-panel:not([hidden]))),body[data-area=pruefung] #site-helper:not(:has(#help-panel:not([hidden]))),body[data-area=lieder] #site-helper:not(:has(#help-panel:not([hidden]))),body[data-area=spiele] #site-helper:not(:has(#help-panel:not([hidden]))),body[data-area=lesen] #site-helper:not(:has(#help-panel:not([hidden]))){position:absolute;top:auto!important;bottom:auto!important;margin-top:-64px;transform:none!important;opacity:1!important;pointer-events:auto!important}
   #site-helper:has(#help-panel:not([hidden])){transform:none!important;opacity:1!important;pointer-events:auto!important}  /* open panel never tucked away */
 }

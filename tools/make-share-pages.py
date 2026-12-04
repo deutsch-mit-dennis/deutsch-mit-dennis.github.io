@@ -183,7 +183,7 @@ SECTIONS = [
     ('vorbereitung', 'Prüfung vorbereiten: telc B1, telc B2, DTB', 'Aufbau, Strategien und typische Fallen für jeden Prüfungsteil bei telc B1, telc B2 und DTB, mit Mini-Übungen, Redemitteln und 4-Wochen-Lernplan.'),
     ('ueben', 'Deutsch üben: Sprechen und Schreiben kostenlos', 'Sprechen und Schreiben online üben mit Sofort-Korrektur, Satzanfängen und Mustertexten. Kostenlos, ohne Anmeldung.'),
     ('hoeren', 'Hörverstehen üben: DTZ, DTB B1 und B2 online', 'Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.'),
-    ('lesen', 'Leseverstehen üben: DTZ, DTB B1 und B2 online', 'Mitteilungen, Anzeigen, E-Mails und Artikel lesen, mit Fragen und Erklärungen wie im DTZ und im DTB. Kostenlos, ohne Anmeldung.'),
+    ('lesen', 'Deutsch lesen: 4 Lesebücher A1–C1 und Lesetraining', '4 kostenlose Lesebücher mit Geschichten aus einem Haus in Essen (A1–A2, B1, B2, C1) – mit Worterklärungen, Übungen, Lösungen und PDF. Dazu Lesetraining wie im DTZ und DTB.'),
     ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–B2', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
     ('bild', 'Bildbeschreibung DTZ: Beispiele, Redemittel', 'Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.'),
     ('challenge', 'Tages-Challenge: 10 Aufgaben, jeden Tag neu', 'Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?'),
@@ -554,6 +554,35 @@ EXTRA['lid'] += LANDS
 WORDS = [('/a1-woerter/', 'A1-Wörter'), ('/dtz-woerter/', 'DTZ-Wörter (A2–B1)'), ('/b1-woerter/', 'B1-Wörter'), ('/b2-woerter/', 'B2-Wörter')]
 EXTRA['hoeren'] = '\n<h2>Hörtexte nach Niveau</h2>\n' + link_list([('/hoeren/a1/', 'Hören A1'), ('/hoeren/a2/', 'Hören A2'), ('/hoeren/alltag/', 'Hören im Alltag (DTZ)'), ('/hoeren/beruf/', 'Hören im Beruf (DTB)'), ('/diktat/', 'Diktat'), ('/lieder/alle/', 'Deutsch mit Liedern')])
 EXTRA['lesen'] = '\n<h2>Lesetexte nach Niveau</h2>\n' + link_list([('/lesen/a1/', 'Lesen A1'), ('/lesen/a2/', 'Lesen A2'), ('/lesen/alltag/', 'Lesen im Alltag (DTZ)'), ('/lesen/beruf/', 'Lesen im Beruf (DTB)')])
+# reading books "Holunderhof 7" (lesebuch/<id>.json, tools/make-lesebuch.py): /lesen/ lists them, /lesen/buch/<id>/ per book
+LB = [json.load(open(os.path.join(R, 'lesebuch', i + '.json'), encoding='utf-8')) for i in ('a1a2', 'b1', 'b2', 'c1') if os.path.exists(os.path.join(R, 'lesebuch', i + '.json'))]
+LB_AUTHOR = {'@type': 'Person', '@id': f'{SITE}/#dennis', 'name': 'Dennis Prudnikau', 'url': f'{SITE}/ueber-mich/'}
+EXTRA['lesen'] = ('\n<h2>Lesebücher „Holunderhof 7“</h2>\n<p>Vier Bücher mit je 10 Geschichten aus einem Haus in Essen. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen. Jedes Buch gibt es auch als PDF.</p>\n'
+                  + '<ul>' + ''.join(f'<li><a href="/lesen/buch/{b["id"]}/">{esc(b["title"])}</a> ({esc(b["level"])}) – {esc(b["subtitle"])}</li>' for b in LB) + '</ul>\n'
+                  + '<p>Die Illustrationen sind KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>\n<h2>Lesetraining wie in der Prüfung</h2>\n'
+                  + EXTRA['lesen'].split('</h2>\n', 1)[1])
+EXTRA_LD['lesen'] = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Lesebücher Deutsch „Holunderhof 7“', 'itemListElement': [
+    {'@type': 'ListItem', 'position': n + 1, 'url': f'{SITE}/lesen/buch/{b["id"]}/', 'name': f'{b["title"]} ({b["level"]})'} for n, b in enumerate(LB)]}]
+def lb_plain(t): return re.sub(r'\[\[([^|\]]+)\|[^\]]+\]\]', r'\1', t)
+def lb_html(b):
+    return (f'<p>{esc(b["intro"])}</p>\n<p><a href="/#lesen/buch/{b["id"]}">Buch online lesen</a> · <a href="/material/lesebuch/{b["id"]}.pdf">PDF herunterladen</a></p>\n'
+            '<h2>Kapitel</h2>\n<ol>' + ''.join(f'<li>{esc(c["title"])}</li>' for c in b['chapters']) + '</ol>\n'
+            f'<h2>Leseprobe: {esc(b["chapters"][0]["title"])}</h2>\n' + ''.join(f'<p>{esc(lb_plain(p))}</p>\n' for p in b['chapters'][0]['paragraphs'][:2])
+            + '<p>Illustrationen: KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>\n')
+def lb_ld(b):
+    return [{'@context': 'https://schema.org', '@type': 'Book', 'name': b['title'], 'alternativeHeadline': b['subtitle'], 'url': f'{SITE}/lesen/buch/{b["id"]}/',
+             'inLanguage': 'de', 'isAccessibleForFree': True, 'bookFormat': 'https://schema.org/EBook', 'educationalLevel': b['level'],
+             'learningResourceType': 'Lesebuch', 'genre': 'Lesebuch für Deutschlernende', 'description': b['intro'],
+             'image': f'{SITE}/assets/lesebuch/{b["id"]}-cover.webp', 'isPartOf': {'@type': 'BookSeries', 'name': 'Holunderhof 7 – Geschichten aus unserer Straße'},
+             'author': LB_AUTHOR, 'hasPart': [{'@type': 'Chapter', 'position': c['n'], 'name': c['title']} for c in b['chapters']],
+             'encoding': {'@type': 'MediaObject', 'encodingFormat': 'application/pdf', 'contentUrl': f'{SITE}/material/lesebuch/{b["id"]}.pdf'}}]
+def lb_og(b):
+    out = os.path.join(R, 'assets', 'og', f'lesebuch-{b["id"]}.jpg')
+    if os.path.exists(out) and '--images' not in sys.argv: return
+    im = Image.open(os.path.join(R, 'assets', 'lesebuch', f'{b["id"]}-cover.webp')).convert('RGB'); w, h = im.size
+    sq = os.path.join(R, 'qa-out', f'_lb-{b["id"]}.jpg'); os.makedirs(os.path.dirname(sq), exist_ok=True)
+    im.crop((0, h - w, w, h)).save(sq, quality=90)
+    card(b['title'], f'Lesebuch Deutsch {b["level"]}: 10 Geschichten mit Worterklärungen, Übungen und PDF. Kostenlos.', out, pic=sq, kicker='Lesebuch · Holunderhof 7')
 EXTRA['vorbereitung'] = '\n<h2>Deine Prüfung</h2>\n' + link_list([('/vorbereitung/telc-b1/', 'telc Deutsch B1'), ('/vorbereitung/telc-b2/', 'telc Deutsch B2'), ('/vorbereitung/dtb-b1/', 'DTB B1'), ('/vorbereitung/dtb-b2/', 'DTB B2'), ('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2')]) + answer_html('pruefung', 'Häufige Fragen kurz erklärt')
 EXTRA['ueben'] = ('\n<h2>Sprechen und Schreiben</h2>\n' + link_list([('/bild/', 'Bildbeschreibung (DTZ)'), ('/dtz-schreiben/', 'Briefe schreiben (DTZ)'), ('/ueben/sprechen/b2/', 'Sprechaufgaben B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2'), ('/spiele/planen/', 'Gemeinsam planen (Spiel)')])
                   + '<h2>Wörter, Hören und Grammatik</h2>\n' + link_list(WORDS + [('/diktat/', 'Diktat'), ('/verben/', 'Unregelmäßige Verben'), ('/hoeren/', 'Hören'), ('/lesen/', 'Lesen'), ('/grammatik/', 'Grammatik')]))
@@ -576,6 +605,9 @@ for route, t, dsc in SECTIONS:
     card(t, dsc, os.path.join(R, O, route + '.jpg'))
     faq = [(q.format(**FAQ_FILL), a.format(**FAQ_FILL)) for q, a in AREA_FAQ.get(route, [])]
     urls.append(stub(route, t, dsc, f'{O}/{route}.jpg', EXTRA.get(route, ''), EXTRA_LD.get(route), faq))
+for b in LB:
+    lb_og(b)
+    urls.append(stub(f'lesen/buch/{b["id"]}', f'{b["title"]} – Lesebuch Deutsch {b["level"]}', f'Kostenloses Lesebuch Deutsch {b["level"]}: {b["subtitle"]}. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.', f'{O}/lesebuch-{b["id"]}.jpg', lb_html(b), lb_ld(b)))
 urls.append(stub('simulation/lid', 'Einbürgerungstest online üben: 33 Fragen mit Uhr',
                  'Kostenlose Testsimulation für den Einbürgerungstest und „Leben in Deutschland“: 33 Fragen wie im echten Test, 60 Minuten, mit Auswertung und Lösungen. Ohne Anmeldung.',
                  f'{O}/lid.jpg', '''
