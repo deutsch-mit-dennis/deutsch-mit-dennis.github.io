@@ -8,9 +8,12 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const x = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const mainEl = document.querySelector('main');
+  // long overview text (SEO): since 2026-12-04 only on the exam page, folded at the bottom.
+  // /pruefung/ (generated) has it as a live block, index.html keeps it inert in <template id="dm-intro-tpl">
   const introEl = window.DMIntro || document.getElementById('dm-intro');
+  const introTpl = window.DMIntroTpl || document.getElementById('dm-intro-tpl'); // captured inline: app.js may clear <main> first
   // section pages (/pruefung/ … built by tools/make-share-pages.py, they have <base href="/">) keep their own <title> on the first view
-  const entry = document.querySelector('base') ? { hash: location.hash, title: document.title } : null; // SEO intro text from index.html; shown at the bottom of the start page
+  const entry = document.querySelector('base') ? { hash: location.hash, title: document.title } : null;
   const LEVELS = ['A1', 'A2', 'B1', 'B2'];
   const LEVEL_NAMES = { A1: 'Erste Sätze', A2: 'Alltag meistern', B1: 'Sicher ausdrücken', B2: 'Deutsch im Beruf' };
 
@@ -208,8 +211,17 @@
     return `<div class="dm-lang" role="group" aria-label="${x(H.t('lang_h'))}" dir="ltr"><span aria-hidden="true">🌐</span>${H.langs.map(([c, n]) => `<button type="button" class="dm-lang-b" data-lang-set="${c}" lang="${c}" aria-pressed="false">${x(n)}</button>`).join('')}</div>`;
   }
   /* Learn tile: the course of the chosen level (level choice and placement test live on #kurs) */
-  // no level chosen yet: straight into course A1 (big "Weiter" button = 2nd tap); other levels and the test sit on #kurs
-  const learnHref = () => (mem.level && DM.kurs && DM.kurs[mem.level] ? '#kurs/' + mem.level : DM.kurs && DM.kurs.A1 ? '#kurs/A1' : '#kurs');
+  // no level chosen yet: the course overview with the level bar on top (A0 … B2, ?); with a level: that course (bar on top as well)
+  const learnHref = () => (mem.level && DM.kurs && DM.kurs[mem.level] ? '#kurs/' + mem.level : '#kurs');
+  /* Level bar (top of #kurs, #kurs/<lv>, #niveau/<lv>): all levels as big buttons + "?" = placement test */
+  const BAR_LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
+  function levelBar(cur, base) {
+    return `<nav class="dm-lvbar" aria-label="Niveau wählen">${BAR_LEVELS.map(l => `<a href="#${base || 'kurs'}/${l}" data-lv-set="${l}"${l === cur ? ' aria-current="true"' : ''}>${l}</a>`).join('')}<a class="dm-lvbar-q" href="#einstufung" aria-label="Ich kenne mein Niveau nicht: Einstufungstest" title="Einstufungstest">?</a></nav>`;
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('[data-lv-set]');
+    if (a && mem.level !== a.dataset.lvSet) { mem.level = a.dataset.lvSet; save(); }
+  });
   // course progress replaces the tile's second line ("Kurs A1: Schritt 4 von 20"); redrawn after a language change
   function drawLearnTile() {
     const el = $('.dm-tile-learn small'), lv = mem.level; if (!el || !lv || !(DM.kurs && DM.kurs[lv])) return;
@@ -246,12 +258,6 @@
     <a class="dm-htrust" href="#ueber-mich"><img src="assets/dennis.webp" alt="Dennis Prudnikau" width="56" height="56" loading="lazy"><span>Dennis – Deutschlehrer, DTZ- und telc-Prüfer · <b>Über mich →</b></span></a>
     <p class="dm-hpkg"><a href="#lernpakete"><span aria-hidden="true">📘</span>&nbsp;Übungsbücher und PDF-Lernpakete</a></p>
     <p class="dm-social" aria-label="Dennis in den sozialen Netzwerken"><a class="dm-soc dm-soc-yt" href="https://www.youtube.com/@deutsch-mit-Dennis" target="_blank" rel="noopener noreferrer" aria-label="YouTube – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg><span>YouTube</span></a><a class="dm-soc dm-soc-ig" href="https://www.instagram.com/deutsch_mit_dennis/" target="_blank" rel="noopener noreferrer" aria-label="Instagram – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="dm-soc dm-soc-tt" href="https://www.tiktok.com/@deutsch_mit_dennis" target="_blank" rel="noopener noreferrer" aria-label="TikTok – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M16.6 2h-3.2v13.2a2.8 2.8 0 1 1-2-2.7V9.2a6 6 0 1 0 5.2 5.9V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8a4.3 4.3 0 0 1-4.3-4.8z"/></svg><span>TikTok</span></a></p>`, 'dm-home');
-    if (introEl) {
-      // the header title is the page's H1 (first heading in DOM order); the intro text below keeps its look but becomes an H2
-      const ih = introEl.querySelector('h1');
-      if (ih) { const h2 = document.createElement('h2'); h2.id = ih.id; h2.className = 'dm-intro-title'; h2.innerHTML = ih.innerHTML; ih.replaceWith(h2); }
-      mainEl.querySelector('.dm-home')?.append(introEl);
-    }
     wireHome();
   }
   function wireHome() {
@@ -1121,7 +1127,10 @@
       <p class="dm-center"><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Probeprüfungen im Überblick (13 Modelltests)</a></p>
       <section class="dm-card dm-official"><h2>Offizielle Informationen und Modelltests</h2><p>Prüfungsaufbau, Bewertung und offizielle Übungssätze findest du bei den Prüfungsanbietern. Die Links haben wir für dich gesammelt.</p><a class="dm-btn dm-btn-quiet" href="#quellen">Prüfungsinfos und Quellen</a></section>
       ${materialLinks('pruefung', 'Arbeitsblätter zur Prüfung', mine)}
-      <div id="dm-exam-videos"></div></details>`);
+      <div id="dm-exam-videos"></div></details>
+      <details class="dm-more dm-exam-overview"><summary>Prüfungen im Überblick<small>DTZ · telc · DTB · Leben in Deutschland</small></summary></details>`);
+    const ov = introEl || (introTpl && introTpl.content.firstElementChild && introTpl.content.firstElementChild.cloneNode(true));
+    if (ov) $('.dm-exam-overview')?.append(ov);
     videoSection('pruefung', 'Videos zur Prüfung', mine).then(sec => sec && $('#dm-exam-videos')?.replaceWith(sec));
   }
 
@@ -1778,7 +1787,7 @@
   /* Footer-Jahr */
   const y = $('#dm-year'); if (y) y.textContent = new Date().getFullYear();
 
-  DM.page = page; DM.celebrate = celebrate; DM.art3d = art3d; DM.speechCoach = speechCoach; DM.bindSpeechCoach = bindSpeechCoach; DM.crumbs = crumbs; DM.note = note; DM.esc = x;
+  DM.levelBar = levelBar; DM.page = page; DM.celebrate = celebrate; DM.art3d = art3d; DM.speechCoach = speechCoach; DM.bindSpeechCoach = bindSpeechCoach; DM.crumbs = crumbs; DM.note = note; DM.esc = x;
   route();
   ttsReady.then(() => { if (/^#(hoeren|ueben)/.test(location.hash)) route(); });
   DM.speak = speak; DM.stopSpeaking = stopSpeaking; DM.loadVideos = loadVideos;

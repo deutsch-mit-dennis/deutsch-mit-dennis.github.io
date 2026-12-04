@@ -640,6 +640,8 @@
   /* ---------- course pages ---------- */
   const page = (html, cls) => DM.page(html, "ku-page " + (cls || ""));
   const crumbs = (items) => (DM.crumbs ? DM.crumbs(items) : "");
+  // all levels as big buttons on top (site.js); the current level is marked
+  const lvBar = (lv) => (DM.levelBar ? DM.levelBar(lv, "kurs") : "");
   const bar = (d, n) =>
     `<div class="dm-progress ku-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="Fortschritt"><i style="width:${n ? Math.round((d / n) * 100) : 0}%"></i></div>`;
 
@@ -656,7 +658,7 @@
       has("A2") && mine !== "A2" ? big("#kurs/A2", "📗", "Ich kann schon etwas", "Kurs A2 – danach B1") : "",
       big("#einstufung", "🎯", "Niveau testen", "Einstufungstest – 5 Minuten"),
     ].join("");
-    page(`${crumbs([["Kurs"]])}
+    page(`${lvBar(mine)}${crumbs([["Kurs"]])}
       <div class="dm-head"><h1>${esc(t("kurs_h", null, "de"))}</h1></div>
       <ul class="ku-picks">${picks}</ul>
       <details class="dm-more ku-more"><summary>Mehr Niveaus und Sprachen<small>A0 bis B2 · Hilfe in deiner Sprache</small></summary>
@@ -692,7 +694,7 @@
       : `<section class="dm-card ku-finish" id="ku-finish"><h2 class="ku-bi"><span aria-hidden="true">🎉</span> ${bi("alldone")}</h2>
           <div class="dm-row">${after && DM.kurs[after] ? `<a class="dm-btn ku-bi" href="#kurs/${after}"><span>${bi("nextcourse", { lv: after })}</span> <span aria-hidden="true">▶</span></a>` : ""}
           ${exams.map(([lab, href]) => `<a class="dm-btn dm-btn-quiet" href="${href}">${esc(lab)}</a>`).join("")}</div></section>`;
-    page(`${crumbs([["Kurs", "#kurs"], [lv]])}
+    page(`${lvBar(lv)}${crumbs([["Kurs", "#kurs"], [lv]])}
       <div class="dm-head"><h1>Kurs ${lv} · ${esc(c.title)}</h1></div>
       ${top}
       ${bar(n.done, n.total)}

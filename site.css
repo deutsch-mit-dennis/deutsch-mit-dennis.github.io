@@ -591,7 +591,7 @@ nav.dm-tabs a,nav.dm-scenes a{flex:0 0 auto}
 /* keep the footer below the fold until the first page is rendered (avoids layout shift) */
 main:empty,main:has(> .dm-boot){min-height:100vh!important}
 /* main holds only the fallback text / intro until the app has rendered (measured: CLS 0.33 -> 0.03 on a slow phone) */
-main:not(:has(> :not(noscript,script,#dm-intro))){min-height:100vh!important}
+main:not(:has(> :not(noscript,script,template,#dm-intro))){min-height:100vh!important}
 
 /* Switch to the 3D view (/3d/) – keeps the current page via the #hash */
 header.dm-header .dm-3d-switch{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;padding:0 14px;border-radius:999px;background:linear-gradient(135deg,var(--dm-tinte),#7A4FD8);color:#fff;font:700 16px var(--dm-font);text-decoration:none;letter-spacing:.02em;box-shadow:0 4px 12px -4px rgba(35,65,181,.6);flex:none}
@@ -735,7 +735,8 @@ body:has(header.dm-header.menu-open) .dm-tour:not(.dm-tour-open){visibility:hidd
 @media (max-width:600px){.dm-fgroup>summary h2{margin:0}.dm-home .dm-promise{font-size:15px}}
 
 /* ---------- Start page intro text (SEO text block, see index.html #dm-intro) ---------- */
-.js #main>#dm-intro{display:none}                       /* while the app is starting, the static copy stays hidden (no flash) */
+.js #main>#dm-intro{display:none}
+.dm-exam-overview .dm-intro{margin:12px 0 0;border:0;padding:0;background:none}  /* since 2026-12-04 folded at the bottom of the exam page */                       /* while the app is starting, the static copy stays hidden (no flash) */
 .dm-intro{margin:56px 0 0;padding:28px clamp(18px,3vw,32px);background:var(--dm-surface);border:1px solid var(--dm-line);border-radius:20px}
 .dm-intro h1{font-size:clamp(26px,3.4vw,36px)!important;line-height:1.15;margin:0 0 14px}
 .dm-intro h2{font-size:clamp(20px,2.2vw,24px);line-height:1.25;margin:26px 0 6px}
@@ -773,3 +774,21 @@ body:has(header.dm-header.menu-open) .dm-tour:not(.dm-tour-open){visibility:hidd
 
 /* desktop 1181-1440: tighter header so the bell never overflows */
 @media (max-width:1440px) and (min-width:1181px){header.dm-header{gap:8px}header.dm-header nav{gap:2px;min-width:0}header.dm-header nav a{padding:10px 7px;font-size:15px}header.dm-header .dm-3d-switch{padding:0 8px}header.dm-header .logo{font-size:20px}}
+
+/* ---------- Round 3 (2026-12-04) ---------- */
+/* Level bar on #kurs, #kurs/<lv>, #niveau/<lv>: all levels as big buttons, "?" = placement test */
+.dm-lvbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px;max-width:560px}
+.dm-lvbar a{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:0;padding:0 2px;border:2px solid var(--dm-line);border-radius:14px;background:var(--dm-surface);color:var(--dm-ink);font:800 18px/1 var(--dm-font);text-decoration:none}
+.dm-lvbar a:hover{border-color:var(--dm-tinte);color:var(--dm-tinte-dark)}
+.dm-lvbar a[aria-current]{background:var(--dm-tinte);border-color:var(--dm-tinte);color:#fff}
+.dm-lvbar .dm-lvbar-q{border-style:dashed;color:var(--dm-tinte);font-size:22px}
+.dm-lvbar a:focus-visible{outline:3px solid var(--dm-marker);outline-offset:2px}
+@media (max-width:360px){.dm-lvbar{gap:4px}.dm-lvbar a{font-size:17px;border-radius:12px}}
+/* Header: share button hidden on phones so logo, language, search, bell and menu stay in one row (360/414 px wrapped) */
+@media (max-width:480px){header.dm-header .dm-hshare{display:none}}
+/* Help button on the start page and the course pages (phones): sits at the end of the page instead of floating over the tiles and links;
+   floats again as soon as the help panel is open */
+@media (max-width:600px){
+  body:has(main .dm-hhead,main .ku-page) #site-helper:not(:has(#help-panel:not([hidden]))){position:absolute;top:auto!important;bottom:auto!important;margin-top:-64px;transform:none!important;opacity:1!important;pointer-events:auto!important}
+  #site-helper:has(#help-panel:not([hidden])){transform:none!important;opacity:1!important;pointer-events:auto!important}  /* open panel never tucked away */
+}

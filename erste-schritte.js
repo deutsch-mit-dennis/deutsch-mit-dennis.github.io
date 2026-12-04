@@ -773,16 +773,8 @@
     const kursCta = kn
       ? `<div class="es-lv-kurs"><a class="dm-btn es-lv-kurs-go" href="${x(kn.allDone ? kn.courseHref : kn.href)}"><span>${kn.done ? `Weiter im Kurs ${lv}` : `Kurs ${lv} starten`} <span aria-hidden="true">▶</span></span><small>${kn.allDone ? "Alle Schritte geschafft 🎉" : `Schritt ${kn.done + 1} von ${kn.total}: ${x(kn.title)}`}</small></a><a class="es-lv-kurs-plan" href="${x(kn.courseHref)}">Kursplan ${lv} ansehen</a><p class="dm-small">Oder such dir unten selbst etwas aus: alle Materialien für ${lv}.</p></div>`
       : "";
-    DM.page(`${DM.crumbs([["Niveau " + lv]])}
+    DM.page(`${DM.levelBar ? DM.levelBar(lv, "niveau") : ""}${DM.crumbs([["Niveau " + lv]])}
       <div class="dm-head"><p class="dm-kicker">Deine Materialien</p><h1>Niveau ${lv} · ${x(lv === "B2" ? "Beruf und Prüfung" : LV_NAME[lv])}</h1><p class="dm-lead">${lv === "A0" ? "Du fängst ganz neu an? Am einfachsten ist der Kurs: immer ein Schritt nach dem anderen." : `Alles für ${L} an einem Ort: Lektionen, Wörter, Übungen, Hörtexte und Arbeitsblätter.`}</p>${kursCta}<div class="es-prog" id="es-prog"></div></div>
-      <nav class="dm-tabs dm-tabs-small es-lvtabs" aria-label="Niveau wechseln">${Object.keys(
-        LV_NAME,
-      )
-        .map(
-          (k) =>
-            `<a href="#niveau/${k}"${k === lv ? ' aria-current="page"' : ""}><b>${k}</b><small>${x(LV_NAME[k])}</small></a>`,
-        )
-        .join("")}</nav>
       ${FMTS[lv] ? fmtSwitch() : ""}<div class="es-fmtwrap" data-show="${FMTS[lv] ? fmtGet() : "all"}">${S.join("")}</div>`);
     lvFold(lv);
     if (FMTS[lv]) fmtBind();
