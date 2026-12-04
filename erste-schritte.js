@@ -784,9 +784,58 @@
         )
         .join("")}</nav>
       ${FMTS[lv] ? fmtSwitch() : ""}<div class="es-fmtwrap" data-show="${FMTS[lv] ? fmtGet() : "all"}">${S.join("")}</div>`);
+    lvFold(lv);
     if (FMTS[lv]) fmtBind();
     lvProgress();
     lvTrack();
+  }
+  /* Fewer choices on the first screen (2026-12-04): every material block folds into a <details>
+     (content stays in the page), four big jump tiles on top open the matching block. */
+  const JUMPS = [
+    ["lv-lek", "📘", "Lektionen"],
+    ["lv-wort", "🗂️", "Wortschatz"],
+    ["lv-hl", "🎧", "Hören und Lesen"],
+    ["lv-ueben", "💬", "Sprechen und Schreiben"],
+  ];
+  function lvFold(lv) {
+    const wrap = $(".es-fmtwrap");
+    if (!wrap) return;
+    [...wrap.children].forEach((sec) => {
+      if (sec.tagName !== "SECTION") return;
+      const h = sec.querySelector("h2");
+      if (!h) return;
+      const d = document.createElement("details");
+      d.className = "es-lv-fold";
+      const sum = document.createElement("summary");
+      sum.textContent = h.textContent;
+      d.dataset.for = h.id || "";
+      sec.replaceWith(d);
+      d.append(sum, sec);
+    });
+    // A0 starts with the picture cards: keep that first block open
+    if (lv === "A0") { const f = wrap.querySelector("details.es-lv-fold"); if (f) f.open = true; }
+    const open = (id) => {
+      const t = document.getElementById(id), d = t && t.closest("details.es-lv-fold");
+      if (!d) return;
+      d.open = true;
+      d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    };
+    const tiles = JUMPS.filter(([id]) => document.getElementById(id));
+    if (tiles.length) {
+      const nav = document.createElement("nav");
+      nav.className = "es-jumps";
+      nav.setAttribute("aria-label", "Materialien");
+      nav.innerHTML = tiles
+        .map(([id, ic, t]) => `<button type="button" class="es-jump" data-jump="${id}"><span aria-hidden="true">${ic}</span><b>${t}</b></button>`)
+        .join("") + `<p class="es-jumps-more">Alles andere (Bildkarten, Prüfung, PDFs, Lieder, Spiele) findest du weiter unten.</p>`;
+      wrap.before(nav);
+      nav.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-jump]");
+        if (b) open(b.dataset.jump);
+      });
+    }
+    // the exam-format switch scrolls to #lv-exam: open its block first (capture phase runs before the button handler)
+    $(".es-fmt")?.addEventListener("click", (e) => { if (e.target.closest("[data-fmt-set], .es-fmt-jump")) { const d = document.getElementById("lv-exam")?.closest("details.es-lv-fold"); if (d) d.open = true; } }, true);
   }
 
   DM.routes["erste-schritte"] = (p) => (p[1] ? topicPage(p[1]) : hub());

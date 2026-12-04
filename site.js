@@ -208,7 +208,8 @@
     return `<div class="dm-lang" role="group" aria-label="${x(H.t('lang_h'))}" dir="ltr"><span aria-hidden="true">🌐</span>${H.langs.map(([c, n]) => `<button type="button" class="dm-lang-b" data-lang-set="${c}" lang="${c}" aria-pressed="false">${x(n)}</button>`).join('')}</div>`;
   }
   /* Learn tile: the course of the chosen level (level choice and placement test live on #kurs) */
-  const learnHref = () => (mem.level && DM.kurs && DM.kurs[mem.level] ? '#kurs/' + mem.level : '#kurs');
+  // no level chosen yet: straight into course A1 (big "Weiter" button = 2nd tap); other levels and the test sit on #kurs
+  const learnHref = () => (mem.level && DM.kurs && DM.kurs[mem.level] ? '#kurs/' + mem.level : DM.kurs && DM.kurs.A1 ? '#kurs/A1' : '#kurs');
   // course progress replaces the tile's second line ("Kurs A1: Schritt 4 von 20"); redrawn after a language change
   function drawLearnTile() {
     const el = $('.dm-tile-learn small'), lv = mem.level; if (!el || !lv || !(DM.kurs && DM.kurs[lv])) return;
@@ -814,11 +815,9 @@
       <div class="dm-stage-lights" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="dm-stage-notes" aria-hidden="true"><span>♪</span><span>♫</span><span>♩</span><span>♬</span><span>♪</span></div>
       <div class="dm-stage-copy">
-        <p class="dm-stage-kicker">${isHub ? 'Einzigartig: eigene Lieder zum Deutschlernen' : 'Neu · nur hier'}</p>
         ${isHub ? '<h1 id="stage-h">Deutsch mit Liedern</h1>' : '<h2 id="stage-h">Deutsch mit Liedern</h2>'}
-        <p class="dm-stage-lead">${all.length} eigene Lieder von A1 bis C1 – über Wohnung, Arzt, Arbeit, Gefühle und Grammatik. Hör zu, sing mit und lerne die Wörter mit Aufgaben und Lösungen.</p><p class="dm-small">🤖 Texte von mir, Musik und Gesang mit KI erstellt (Suno).</p>
-        <ul class="dm-stage-chips">${SONG_LEVELS.map(k => `<li><a href="#lieder/${k}">${k}</a></li>`).join('')}</ul>
-        <div class="dm-row">${sod ? `<a class="dm-btn dm-btn-sun" href="#lieder/${sod.id}">▶ Lied des Tages: „${x(sod.title)}“</a>` : ''}<a class="dm-btn dm-btn-ghost" href="#lieder/playlist">♫ Playlist</a>${isHub ? '' : '<a class="dm-btn dm-btn-ghost" href="#lieder">Alle Lieder ansehen</a>'}</div>
+        <div class="dm-row dm-stage-go"><a class="dm-btn dm-btn-sun" href="#lieder/playlist/alle/start" data-music-go>▶ Musik hören</a>${sod ? `<a class="dm-btn dm-btn-ghost" href="#lieder/${sod.id}">Lied des Tages: „${x(sod.title)}“</a>` : ''}${isHub ? '' : '<a class="dm-btn dm-btn-ghost" href="#lieder">Alle Lieder ansehen</a>'}</div>
+        <p class="dm-small dm-stage-note">Beim Tippen auf „Musik hören“ lädt der Player von Suno – dabei gehen Daten wie deine IP-Adresse an Suno. <a href="/datenschutz/">Datenschutz</a></p>
       </div>
       <div class="dm-stage-art" aria-hidden="true"><span class="dm-stage-disc"><i></i></span>${art3d('mikrofon', 'float')}<span class="dm-stage-eq"><i></i><i></i><i></i><i></i><i></i></span></div>
     </section>`;
@@ -837,8 +836,10 @@
       ${songStage(true, SONG_LEVELS.includes(sel) ? sel : '')}
       <nav class="dm-tabs" aria-label="Niveau">${SONG_LEVELS.map(k => `<a href="#lieder/${k}" ${k === sel ? 'aria-current="page"' : ''}><b>${k}</b><small>${(DM.songs || []).filter(sg => sg.level === k).length} Lieder${(DM.songs || []).some(sg => sg.level === k && songIsNew(sg)) ? ' · <em class="dm-song-new">neu</em>' : ''}</small></a>`).join('')}</nav>
       <div class="dm-songs">${list.map(songCard).join('')}</div>
-      <aside class="dm-card dm-song-how"><h2>So lernst du mit einem Lied</h2><ol class="dm-list"><li>Hör das Lied einmal nur zu. Worum geht es?</li><li>Lies die wichtigen Wörter und mach die Lückenaufgabe.</li><li>Hör noch einmal und lies den Text mit.</li><li>Sing mit – das trainiert Aussprache und Satzmelodie.</li><li>Lade das PDF herunter: Liedtext, Aufgaben und Lösungen.</li></ol><p><a href="/lieder/alle/">Alle Liedtexte als Liste (A1–C1)</a></p></aside>
+      <aside class="dm-card dm-song-how"><p>${(DM.songs || []).length} eigene Lieder von A1 bis C1 – über Wohnung, Arzt, Arbeit, Gefühle und Grammatik. Hör zu, sing mit und lerne die Wörter mit Aufgaben und Lösungen.</p><p class="dm-small">🤖 Texte von mir, Musik und Gesang mit KI erstellt (Suno).</p><h2>So lernst du mit einem Lied</h2><ol class="dm-list"><li>Hör das Lied einmal nur zu. Worum geht es?</li><li>Lies die wichtigen Wörter und mach die Lückenaufgabe.</li><li>Hör noch einmal und lies den Text mit.</li><li>Sing mit – das trainiert Aussprache und Satzmelodie.</li><li>Lade das PDF herunter: Liedtext, Aufgaben und Lösungen.</li></ol><p><a href="/lieder/alle/">Alle Liedtexte als Liste (A1–C1)</a></p></aside>
       `);
+    // like the start-page tile: tapping "Musik hören" (notice right below it) counts as consent for this browser session
+    $$('[data-music-go]', mainEl).forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('dmd.sunoSession', '1'); } catch (e) { sunoPageOk = true; } }));
   }
   function songPage(id) {
     const all = DM.songs || [], i = all.findIndex(sg => sg.id === id);
@@ -901,14 +902,15 @@
     const onVis = () => { if (!document.body.contains(now)) return document.removeEventListener('visibilitychange', onVis); if (!document.hidden && cur >= 0 && !paused && !loading && endAt && Date.now() >= endAt) play(cur + 1); };
     document.addEventListener('visibilitychange', onVis);
     page(`${crumbs([['Deutsch mit Liedern', '#lieder'], ['Playlist']])}
-      <div class="dm-head"><p class="dm-path-meta">Deutsch mit Liedern · ${list.length} Lieder · ca. ${Math.round(total / 60)} Minuten</p><h1>Playlist: alle Lieder am Stück</h1>
-        <p class="dm-lead">Starte einmal – danach läuft ein Lied nach dem anderen. Zum Lernen mit Text und Aufgaben öffnest du ein Lied über „Text &amp; Aufgaben“.</p></div>
-      <nav class="dm-tabs" aria-label="Niveau">${['alle', ...SONG_LEVELS].map(k => `<a href="#lieder/playlist/${k}" ${k === filt ? 'aria-current="page"' : ''}><b>${k === 'alle' ? 'Alle' : k}</b><small>${(DM.songs || []).filter(sg => sg.suno && (k === 'alle' || sg.level === k)).length} Lieder</small></a>`).join('')}</nav>
+      <div class="dm-head"><h1>Playlist: alle Lieder am Stück</h1><p class="dm-path-meta">${filt === 'alle' ? 'Alle Niveaus' : 'Niveau ' + filt} · ${list.length} Lieder · ca. ${Math.round(total / 60)} Minuten</p></div>
       <div class="dm-pl">
         <section class="dm-card dm-pl-player" aria-labelledby="pl-now">
           <div id="dm-pl-stage">${sunoConsent() ? `<div class="dm-pl-start"><button type="button" class="dm-btn dm-btn-sun" id="dm-pl-go">▶ Playlist starten</button></div>`
-            : `<div class="dm-consent"><p><b>Die Lieder werden von Suno geladen.</b> Beim Abspielen überträgt dein Browser Daten (zum Beispiel deine IP-Adresse) an Suno. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p><div class="dm-row"><button type="button" class="dm-btn" id="dm-pl-go">▶ Einverstanden – Playlist starten</button></div></div>`}</div>
+            : `<div class="dm-pl-start"><button type="button" class="dm-btn dm-btn-sun" id="dm-pl-go">▶ Playlist starten</button><p class="dm-pl-consent">Der Player lädt von Suno – dabei gehen Daten wie deine IP-Adresse an Suno. <a href="/datenschutz/">Datenschutz</a></p></div>`}</div>
           <p class="dm-pl-now" id="pl-now" aria-live="polite"></p>
+          <details class="dm-pl-more"><summary>Mehr: Niveau, Zufall, Mini-Player, PDF</summary>
+          <p class="dm-small">Starte einmal – danach läuft ein Lied nach dem anderen. Zum Lernen mit Text und Aufgaben öffnest du ein Lied über „Text &amp; Aufgaben“.</p>
+      <nav class="dm-tabs" aria-label="Niveau">${['alle', ...SONG_LEVELS].map(k => `<a href="#lieder/playlist/${k}" ${k === filt ? 'aria-current="page"' : ''}><b>${k === 'alle' ? 'Alle' : k}</b><small>${(DM.songs || []).filter(sg => sg.suno && (k === 'alle' || sg.level === k)).length} Lieder</small></a>`).join('')}</nav>
           <p class="dm-row dm-pl-pdfrow"><a class="dm-btn dm-btn-sun" id="dm-pl-pdf" href="material/lieder/liederheft.pdf" target="_blank" rel="noopener">📄 PDF: Liedtexte + Aufgaben</a></p>
           <div class="dm-row dm-pl-ctrl">
             <button type="button" class="dm-btn dm-btn-quiet" id="dm-pl-prev" aria-label="Vorheriges Lied">⏮ Zurück</button>
@@ -918,6 +920,7 @@
             <label class="dm-pl-shuffle"><input type="checkbox" id="dm-pl-shuffle" ${mem.plShuffle ? 'checked' : ''}> Zufällige Reihenfolge</label>
           </div>
           <p class="dm-small">${canPip ? '<b>Nebenbei in anderen Tabs arbeiten?</b> Starte den „Mini-Player“ – er läuft in einem kleinen Fenster weiter. ' : ''}Hältst du ein Lied im Player an, schalte auch „Automatisch weiter“ aus. Auf manchen Handys musst du jedes Lied selbst starten.</p>
+          </details>
         </section>
         <ol class="dm-pl-list" id="dm-pl-list">${list.map((sg, k) => `<li class="dm-lv-${sg.level.toLowerCase()}" data-k="${k}"><button type="button" class="dm-pl-item" data-k="${k}"><span class="dm-song-disc" aria-hidden="true"><i></i></span><span class="dm-pl-t"><span class="dm-pl-badge" aria-hidden="true"><i></i><i></i><i></i> Läuft gerade</span><b>${x(sg.title)}</b><small>${sg.level} · ${x(sg.theme)}</small></span><span class="dm-pl-len">${mmss(SONG_SEC[sg.suno] || 200)}</span></button><a class="dm-pl-open" href="#lieder/${sg.id}">Text &amp; Aufgaben</a></li>`).join('')}</ol>
       </div>
@@ -1101,24 +1104,24 @@
     const t = T[tab], P = DM.paths[t.path];
     // materials and videos only exist for some exams; match them by the exam name in the title
     const mine = m => ({ dtz: /DTZ/, lid: /Leben in Deutschland|LiD/, telcb1: /telc.*B1/i, telcb2: /telc.*B2/i, dtbb1: /DTB/, dtbb2: /DTB/ })[tab].test(m.title);
+    // first screen: exam choice + the two main actions (mock exam / LiD test + trainer); all other cards fold into "Mehr üben"
+    const all = t.cards().split(/(?=<a class="dm-exam")/).filter(Boolean), main = all.slice(0, 2), rest = all.slice(2);
     page(`${crumbs([['Prüfungstraining']])}
-      <div class="dm-head"><h1>Prüfungstraining</h1><p class="dm-lead">Wähle deine Prüfung: Probeprüfung mit echter Zeit, gezieltes Training und dein Lernweg.</p></div>
-      <div class="sp-filter-wrap"><nav class="sp-tabs dm-examtabs" aria-label="Prüfung wählen">${Object.entries(T).map(([k, v]) => `<a href="#pruefung/${k}"${k === tab ? ' aria-current="page"' : ''}>${x(v.label)}</a>`).join('')}</nav></div>
+      <div class="dm-head"><h1>Prüfungstraining</h1></div>
+      <nav class="dm-examtabs dm-exampick" aria-label="Welche Prüfung?">${Object.entries(T).map(([k, v]) => `<a href="#pruefung/${k}"${k === tab ? ' aria-current="page"' : ''}>${x(v.label)}</a>`).join('')}</nav>
       <section class="dm-exam-block dm-g-${t.color}" aria-labelledby="ex-h">
-        <div class="dm-exam-head"><h2 id="ex-h">${x(t.h)}</h2><p>${x(t.p)}</p>${P ? `<a href="#lernweg/${t.path}">Lernweg „${x(P.title)}“ öffnen</a>` : ''}${t.path === 'dtz' ? '<a class="dm-dtz30-link" href="#dtz-30-tage"><span aria-hidden="true">📅</span> DTZ in 30 Tagen: fester Lernplan, jeden Tag 20–40 Minuten</a>' : ''}</div>
-        <div class="dm-examgrid">${t.cards()}</div>
+        <div class="dm-exam-head"><h2 id="ex-h">${x(t.h)}</h2><p>${x(t.p)}</p></div>
+        <div class="dm-examgrid dm-exam-main">${main.join('').replace(/class="dm-exam"/g, 'class="dm-exam dm-exam-big"')}</div>
+        ${rest.length ? `<details class="dm-more dm-exam-rest"><summary>Mehr üben<small>${rest.length} Trainings: Sprechen, Schreiben, Lesen, Hören, Wörter</small></summary>
+          <p class="dm-small">Wähle deine Prüfung: Probeprüfung mit echter Zeit, gezieltes Training und dein Lernweg.</p>
+          <div class="dm-exam-head">${P ? `<a href="#lernweg/${t.path}">Lernweg „${x(P.title)}“ öffnen</a>` : ''}${t.path === 'dtz' ? '<a class="dm-dtz30-link" href="#dtz-30-tage"><span aria-hidden="true">📅</span> DTZ in 30 Tagen: fester Lernplan, jeden Tag 20–40 Minuten</a>' : ''}</div>
+          <div class="dm-examgrid">${rest.join('')}</div></details>` : ''}
       </section>
+      <details class="dm-more dm-exam-info"><summary>Mehr: Infos, Arbeitsblätter, Videos<small>Alle 13 Modelltests · offizielle Links · PDFs</small></summary>
       <p class="dm-center"><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Probeprüfungen im Überblick (13 Modelltests)</a></p>
       <section class="dm-card dm-official"><h2>Offizielle Informationen und Modelltests</h2><p>Prüfungsaufbau, Bewertung und offizielle Übungssätze findest du bei den Prüfungsanbietern. Die Links haben wir für dich gesammelt.</p><a class="dm-btn dm-btn-quiet" href="#quellen">Prüfungsinfos und Quellen</a></section>
       ${materialLinks('pruefung', 'Arbeitsblätter zur Prüfung', mine)}
-      <div id="dm-exam-videos"></div>`);
-    const tabs = $('.dm-examtabs'), wrap = tabs && tabs.parentElement;
-    if (tabs) {
-      const upd = () => wrap.classList.toggle('is-end', tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 4);
-      tabs.addEventListener('scroll', upd, { passive: true });
-      const cur = tabs.querySelector('[aria-current]'); if (cur && cur.offsetLeft + cur.offsetWidth > tabs.clientWidth) tabs.scrollLeft = cur.offsetLeft - 16;
-      upd();
-    }
+      <div id="dm-exam-videos"></div></details>`);
     videoSection('pruefung', 'Videos zur Prüfung', mine).then(sec => sec && $('#dm-exam-videos')?.replaceWith(sec));
   }
 

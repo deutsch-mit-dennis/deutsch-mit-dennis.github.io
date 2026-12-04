@@ -122,6 +122,7 @@
       const t = tasks[i];
       DM.page(`${head()}
         <section class="ch-card ch-play" aria-live="polite">
+          <div class="sp-play-top"><h1 class="sp-play-h"><span aria-hidden="true">⚡</span> Tages-Challenge${practice ? ' · Übungsrunde' : ''}</h1><a class="sp-rules" href="#challenge">Niveau: ${esc(LEVELS[lvl] || lvl)} · ändern</a></div>
           <div class="ch-top"><span>${i + 1} / ${tasks.length}</span><div class="ch-bar"><i style="width:${i / tasks.length * 100}%"></i></div><span class="ch-score">⭐ ${score}</span></div>
           <p class="ch-label">${esc(t.label)}</p>
           ${t.type === 'satz' ? satzHTML(t) : mcHTML(t)}
@@ -238,5 +239,9 @@
 
   window.DMChallenge = { status: streakInfo, teaser, today };
   DM.routes ||= {};
-  DM.routes.challenge = () => intro();
+  // '#challenge/start' (big tile on #spiele): skip the start screen with the saved level; done today = practice round
+  DM.routes.challenge = p => {
+    if (p && p[1] === 'start') { const s = get(); return play(s.lvl || (/^[BC]/.test((DM.store && DM.store.level) || '') ? 'B' : 'A'), !!streakInfo(s).doneToday); }
+    intro();
+  };
 })();

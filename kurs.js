@@ -646,8 +646,21 @@
   function overview() {
     const mine = (DM.store && DM.store.level) || "",
       test = state().test;
+    const has = (lv) => DM.kurs && DM.kurs[lv];
+    const big = (href, ico, b, sub, cls) =>
+      `<li><a class="ku-pick${cls ? " " + cls : ""}" href="${href}"><span class="ku-pick-ic" aria-hidden="true">${ico}</span><span><b>${b}</b><small>${sub}</small></span><span class="ku-level-go" aria-hidden="true">▶</span></a></li>`;
+    const picks = [
+      mine && has(mine)
+        ? big(`#kurs/${mine}`, "▶", `Mein Kurs ${mine}`, esc(DM.kurs[mine].title), "is-mine")
+        : big("#kurs/A1", "🌱", "Ich fange neu an", "Kurs A1 – Schritt für Schritt", "is-mine"),
+      has("A2") && mine !== "A2" ? big("#kurs/A2", "📗", "Ich kann schon etwas", "Kurs A2 – danach B1") : "",
+      big("#einstufung", "🎯", "Niveau testen", "Einstufungstest – 5 Minuten"),
+    ].join("");
     page(`${crumbs([["Kurs"]])}
-      <div class="dm-head"><h1>${esc(t("kurs_h", null, "de"))}</h1><p class="dm-lead ku-bi">${bi("kurs_lead")}</p></div>
+      <div class="dm-head"><h1>${esc(t("kurs_h", null, "de"))}</h1></div>
+      <ul class="ku-picks">${picks}</ul>
+      <details class="dm-more ku-more"><summary>Mehr Niveaus und Sprachen<small>A0 bis B2 · Hilfe in deiner Sprache</small></summary>
+      <p class="dm-lead ku-bi">${bi("kurs_lead")}</p>
       ${langRow()}
       <ul class="ku-levels">${LEVELS.filter((lv) => DM.kurs && DM.kurs[lv])
         .map((lv) => {
@@ -661,7 +674,7 @@
           <span class="ku-level-go" aria-hidden="true">▶</span></a></li>`;
         })
         .join("")}</ul>
-      <a class="ku-find ku-bi" href="#einstufung"><span aria-hidden="true">🧭</span><span>${bi("find_level")}${test && test.level ? `<span class="ku-find-last ku-bi">${bi("last_result", { lv: test.level })}</span>` : ""}</span></a>`);
+      <a class="ku-find ku-bi" href="#einstufung"><span aria-hidden="true">🧭</span><span>${bi("find_level")}${test && test.level ? `<span class="ku-find-last ku-bi">${bi("last_result", { lv: test.level })}</span>` : ""}</span></a></details>`);
     wireLang(overview);
   }
 
@@ -675,23 +688,22 @@
       after = LEVELS[li + 1],
       exams = EXAMS[lv] || [];
     const top = nx
-      ? `<a class="dm-btn ku-next" href="${esc(nx.href)}"><span class="ku-next-l ku-bi">${bi("next")}</span><b>${nx.no}. ${esc(nx.t)} <span aria-hidden="true">▶</span></b><small>${esc(nx.kind)} · ${dur(nx.min)}</small></a>
-         <p class="dm-small ku-auto ku-bi">${bi("auto")}</p>`
+      ? `<a class="dm-btn ku-next" href="${esc(nx.href)}"><span class="ku-next-l ku-bi">${bi("next")}</span><b>${nx.no}. ${esc(nx.t)} <span aria-hidden="true">▶</span></b><small>${esc(nx.kind)} · ${dur(nx.min)}</small></a>`
       : `<section class="dm-card ku-finish" id="ku-finish"><h2 class="ku-bi"><span aria-hidden="true">🎉</span> ${bi("alldone")}</h2>
           <div class="dm-row">${after && DM.kurs[after] ? `<a class="dm-btn ku-bi" href="#kurs/${after}"><span>${bi("nextcourse", { lv: after })}</span> <span aria-hidden="true">▶</span></a>` : ""}
           ${exams.map(([lab, href]) => `<a class="dm-btn dm-btn-quiet" href="${href}">${esc(lab)}</a>`).join("")}</div></section>`;
     page(`${crumbs([["Kurs", "#kurs"], [lv]])}
-      <div class="dm-head"><h1>Kurs ${lv} · ${esc(c.title)}</h1><p class="dm-lead">${esc(c.goal)}</p></div>
+      <div class="dm-head"><h1>Kurs ${lv} · ${esc(c.title)}</h1></div>
+      ${top}
       ${bar(n.done, n.total)}
       <p class="dm-progress-text ku-bi">${bi("prog", { n: n.done, m: n.total })}</p>
-      ${top}
-      <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#niveau/${lv}"><span aria-hidden="true">📚</span> ${esc(allMat(lv))}</a></p>
       ${c.units
         .map((u, ui) => {
           const us = f.filter((s) => s.unit === ui),
             ud = us.filter(isDone).length;
-          return `<section class="ku-unit${ud === us.length ? " is-done" : ""}" aria-labelledby="ku-u${ui}">
-          <h2 id="ku-u${ui}"><span class="ku-unit-no">${ui + 1}</span><span>${esc(u.title)}</span><small>${ud}/${us.length}</small></h2>
+          const open = nx ? nx.unit === ui : ui === 0;
+          return `<details class="ku-unit${ud === us.length ? " is-done" : ""}"${open ? " open" : ""}>
+          <summary><h2 id="ku-u${ui}"><span class="ku-unit-no">${ui + 1}</span><span>${esc(u.title)}</span><small>${ud}/${us.length}</small></h2></summary>
           <ol class="ku-steps">${us
             .map((s) => {
               const d = isDone(s),
@@ -701,9 +713,11 @@
                 <span class="ku-step-body"><b>${esc(s.t)}</b><span class="ku-meta"><span class="dm-tag">${esc(s.kind)}</span> ${dur(s.min)}</span></span></a>
               <button type="button" class="ku-tog" data-ku-key="${esc(s.key)}" aria-pressed="${d}" aria-label="${esc(s.t)}: ${d ? "erledigt" : "nicht erledigt"} – tippen zum Ändern">${d ? "✓ " + esc(t("done", null, "de")) : esc(t("notdone", null, "de"))}</button></li>`;
             })
-            .join("")}</ol></section>`;
+            .join("")}</ol></details>`;
         })
         .join("")}
+      <p class="dm-small ku-auto ku-bi">${bi("auto")}</p>
+      <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#niveau/${lv}"><span aria-hidden="true">📚</span> ${esc(allMat(lv))}</a></p>
       <p class="ku-foot"><a class="dm-btn dm-btn-quiet ku-bi" href="#kurs"><span>${bi("other")}</span></a>${exams.length && nx ? exams.map(([lab, href]) => `<a class="dm-btn dm-btn-quiet" href="${href}">${esc(lab)}</a>`).join("") : ""}</p>`);
     document.querySelectorAll("[data-ku-key]").forEach((b) => {
       b.onclick = () => {

@@ -122,3 +122,20 @@
 .ku-toast a{display:grid;gap:2px;min-height:44px;align-content:center;padding:10px 16px;border-radius:14px;background:#1b2a4a;color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .ku-toast small{font-weight:400;font-size:13px;opacity:.9}
 @media (prefers-reduced-motion:reduce){.ku-toast{transition:none}}
+
+/* 2026-12-04 fewer choices: three big picks on #kurs, units fold as <details> */
+.ku-picks{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:12px}
+.ku-pick{display:flex;align-items:center;gap:14px;padding:16px;border:2px solid var(--dm-line);border-radius:var(--dm-r);background:var(--dm-surface);text-decoration:none;color:var(--dm-ink);min-height:72px}
+.ku-pick:hover{border-color:var(--dm-tinte)}
+.ku-pick.is-mine{border-color:var(--dm-tinte);background:var(--dm-tinte-soft)}
+.ku-pick>span:nth-child(2){flex:1;min-width:0;display:grid;gap:2px}
+.ku-pick b{font-size:20px;line-height:1.25}
+.ku-pick small{font-size:15px;color:var(--dm-muted)}
+.ku-pick-ic{flex:none;font-size:30px;line-height:1}
+.ku-more .ku-levels,.ku-more .dm-lead{margin-top:16px}
+.ku-page .ku-next{margin:4px 0 14px}
+details.ku-unit{margin:0 0 12px;border:1px solid var(--dm-line);border-radius:var(--dm-r);background:var(--dm-surface);padding:4px 12px}
+details.ku-unit>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+details.ku-unit>summary::-webkit-details-marker{display:none}
+details.ku-unit>summary h2{margin:6px 0;flex:1;font-size:19px}
+details.ku-unit[open]{padding-bottom:12px}

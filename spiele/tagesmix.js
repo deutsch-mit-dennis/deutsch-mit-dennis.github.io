@@ -1970,7 +1970,7 @@
               : "Dranbleiben – morgen klappt es besser!";
         api.el.innerHTML = `<div class="ch-result sp-done sp-tagesmix-res">
           <p class="ch-kicker">${practice ? "Übung (zählt nicht für die Serie)" : `Tagesmix vom ${today.split("-").reverse().join(".")}${day ? " · " + api.esc(LV[day.lvl] || "") : ""}`}</p>
-          <h1>${head}</h1>
+          <h2 class="sp-res-h">${head}</h2>
           <p class="ch-big">${sc} <small>von 5</small></p>
           ${!practice && !fresh ? '<p class="ch-done">✅ Den Tagesmix für heute hast du schon geschafft.</p>' : ""}
           <div class="ch-streak${streak ? " is-on" : ""}"><span class="ch-flame" aria-hidden="true">🔥</span><div><b>Serie: ${streak} ${streak === 1 ? "Tag" : "Tage"} in Folge</b><span>Rekord: ${s.best || streak} ${(s.best || streak) === 1 ? "Tag" : "Tage"}</span></div></div>

@@ -27,7 +27,7 @@ window.DMLazy = (() => {
     "spiele/berufe-a1.js?v=20261126c",
     "spiele/uhrzeit.js?v=20261118a",
     "spiele/planen.js?v=20261118a",
-    "spiele/tagesmix.js?v=20261122a",
+    "spiele/tagesmix.js?v=20261204d",
     "spiele/lid-spiele.js?v=20261107e",
     "spiele/lino-extra.js?v=20261203b",
     "spiele/lino.js?v=20261203b"
@@ -40,7 +40,7 @@ window.DMLazy = (() => {
   ],
   "erste": [
     "erste-schritte-data.js?v=20261126a",
-    "erste-schritte.js?v=20261126a"
+    "erste-schritte.js?v=20261204d"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -90,7 +90,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "sim": [
-    "simulation.js?v=20261203d"
+    "simulation.js?v=20261204d"
   ],
   "lidt": [
     "lid-trainer.js?v=20261118c"

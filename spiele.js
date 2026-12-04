@@ -51,13 +51,21 @@
 
   /* level filter of the game list: starts with the learner's own level (A0 = A1) */
   const LV = ['A1', 'A2', 'B1', 'B2'];
-  let levelPick = null;
+  let levelPick = null, allOpen = false;
+  /* #spiele first screen: three big choices; the full list (all categories, level filter) folds into "Alle Spiele" */
+  const BIG = [
+    ['lino', '#spiele/lino', '🏃', 'Lino läuft', 'Laufen, springen, Deutsch lernen'],
+    ['mikula', '#spiele/mikula', '🧔', 'Mikula sucht den Weg', 'Abenteuer in deutschen Städten'],
+    ['artikel', '#spiele/artikel', '👆', 'Der, die, das', 'Wischen: Artikel üben'],
+    ['challenge', '#challenge/start', '⚡', 'Tages-Challenge', '10 Aufgaben, 3 Minuten – jeden Tag neu']
+  ];
   const fits = (g, lv) => { const m = String(g.level || '').match(/[ABC][12]/g); if (!m) return true; const all = [...LV, 'C1', 'C2'], i = all.indexOf(lv); return all.indexOf(m[0]) <= i && i <= all.indexOf(m[m.length - 1]); };
   function hub(only) {
     stopAll();
     const own = DM.store && DM.store.level === 'A0' ? 'A1' : DM.store && DM.store.level;
     const pickLv = levelPick || own, lv = !only && LV.includes(pickLv) ? pickLv : '';
     const s = get(), c = CATS.find(x => x.id === only);
+    const tabCats = CATS.filter(k => games.some(g => catOf(g) === k.id));   // no empty tabs (e.g. 'dtz' without games)
     const section = k => {
       const list = games.filter(g => catOf(g) === k.id && (!lv || fits(g, lv)));
       if (!list.length) return '';
@@ -66,12 +74,16 @@
         <div class="sp-grid">${list.map(g => card(g, s)).join('')}${k.id === 'basis' && (!lv || lv === 'A2' || lv === 'B1') ? BILD : ''}</div>${k.id === 'lid' && window.LID_QUELLE_HTML ? window.LID_QUELLE_HTML : ''}</section>`;
     };
     DM.page(`${DM.crumbs([['Üben', '#ueben'], ['Lernspiele', c ? '#spiele' : null], ...(c ? [[c.t]] : [])])}
-      <div class="dm-head"><h1>${c ? esc(c.t) : 'Lernspiele'}</h1><p class="dm-lead">${c ? esc(c.d) : 'Kurz, schnell und mit sofortiger Rückmeldung – auf dem Handy und am Computer. Ohne Anmeldung.'}</p></div>
-      ${!c && window.DMChallenge ? DMChallenge.teaser() : ''}
-      <div class="sp-filter-wrap"><nav class="sp-tabs" aria-label="Bereiche"><a href="#spiele"${!c ? ' aria-current="page"' : ''}>Alle</a>${CATS.map(k => `<a href="#spiele/${k.id}"${c === k ? ' aria-current="page"' : ''}><span aria-hidden="true">${k.icon}</span> ${esc(k.t.split(':')[0].replace('Test „Leben in Deutschland“', 'Leben in Deutschland'))}</a>`).join('')}</nav></div>
+      <div class="dm-head"><h1>${c ? esc(c.t) : 'Lernspiele'}</h1>${c ? `<p class="dm-lead">${esc(c.d)}</p>` : ''}</div>
+      ${!c ? `<ul class="sp-big">${BIG.filter(([id]) => (id === 'challenge' && window.DMChallenge) || games.some(g => g.id === id)).map(([, href, ic, t, sub]) => `<li><a class="sp-bigtile" href="${href}"><span class="sp-ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${sub}</small></span><span class="sp-go" aria-hidden="true">▶</span></a></li>`).join('')}</ul>
+      <details class="dm-more sp-all"${allOpen ? ' open' : ''}><summary>Alle ${games.length + 1} Spiele<small>Nach Bereich und Niveau</small></summary>
+      <p class="dm-lead">Kurz, schnell und mit sofortiger Rückmeldung – auf dem Handy und am Computer. Ohne Anmeldung.</p>
+      ${window.DMChallenge ? DMChallenge.teaser() : ''}` : ''}
+      <div class="sp-filter-wrap"><nav class="sp-tabs" aria-label="Bereiche"><a href="#spiele"${!c ? ' aria-current="page"' : ''}>Alle</a>${tabCats.map(k => `<a href="#spiele/${k.id}"${c === k ? ' aria-current="page"' : ''}><span aria-hidden="true">${k.icon}</span> ${esc(k.t.split(':')[0].replace('Test „Leben in Deutschland“', 'Leben in Deutschland'))}</a>`).join('')}</nav></div>
       ${!c ? `<div class="lh-chips sp-lv-filter" role="group" aria-label="Niveau">${['Alle', ...LV].map(l => `<button type="button" data-lv="${l}" aria-pressed="${l === (lv || 'Alle')}">${l === 'Alle' ? 'Alle Niveaus' : l}</button>`).join('')}</div>` : ''}
-      ${(c ? [c] : CATS).map(section).join('')}`, 'sp-page');
-    document.querySelectorAll('.sp-lv-filter button').forEach(b => { b.onclick = () => { levelPick = b.dataset.lv; hub(); }; });
+      ${(c ? [c] : CATS).map(section).join('')}${!c ? '</details>' : ''}`, 'sp-page');
+    allOpen = false;
+    document.querySelectorAll('.sp-lv-filter button').forEach(b => { b.onclick = () => { levelPick = b.dataset.lv; allOpen = true; const y = window.scrollY; hub(); window.scrollTo(0, y); }; });
     const tabs = document.querySelector('.sp-tabs'), wrap = tabs && tabs.parentElement;
     if (tabs) {
       const upd = () => wrap.classList.toggle('is-end', tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 4);
@@ -81,9 +93,21 @@
     }
   }
 
-  function intro(g) {
+  // default option without a start screen: last choice, else the option matching the learner's level, else the first
+  const defOpt = g => {
+    if (!g.options || !g.options.length) return undefined;
+    const s = get()[g.id] || {};
+    if (g.options.some(o => o.id === s.opt)) return s.opt;
+    const own = DM.store && DM.store.level === 'A0' ? 'A1' : DM.store && DM.store.level;
+    const m = own && g.options.find(o => String(o.label || '').includes(own) || String(o.id).toUpperCase() === own);
+    return (m || g.options[0]).id;
+  };
+  function intro(g, force) {
     stopAll();
-    try { if (g.autoStart?.()) return play(g); } catch {}
+    if (!force) {
+      try { if (g.autoStart?.()) return play(g); } catch {}
+      return play(g, defOpt(g));
+    }
     const s = get()[g.id] || {};
     DM.page(`${crumbs(g)}
       <section class="ch-card sp-intro"><span class="sp-ic sp-ic-big" aria-hidden="true">${g.icon}</span><h1>${esc(g.title)}</h1><p class="sp-lead">${esc(g.intro || g.desc)}</p>
@@ -104,6 +128,7 @@
     stopAll();
     DM.page(`${crumbs(g)}
       <section class="ch-card sp-play sp-${g.id}">
+        <div class="sp-play-top"><h1 class="sp-play-h"><span aria-hidden="true">${g.icon}</span> ${esc(g.title)}</h1><a class="sp-rules" href="#spiele/${g.id}/regeln">ⓘ Regeln${g.options ? ' und Auswahl' : ''}</a></div>
         <div class="ch-top sp-hud"><span class="sp-prog-n"></span><div class="ch-bar"><i style="width:0%"></i></div><span class="sp-time" hidden></span><span class="sp-lives" hidden></span><span class="ch-score">⭐ 0</span></div>
         <div class="sp-area"></div>
         <div class="ch-feedback" hidden></div>
@@ -177,5 +202,5 @@
 
   window.DMGame = { register: g => { const i = games.findIndex(x => x.id === g.id); i >= 0 ? games.splice(i, 1, g) : games.push(g); }, list: () => games };
   DM.routes ||= {};
-  DM.routes.spiele = p => { const g = games.find(x => x.id === p[1]); g ? intro(g) : hub(CATS.some(k => k.id === p[1]) ? p[1] : null); };
+  DM.routes.spiele = p => { const g = games.find(x => x.id === p[1]); g ? intro(g, p[2] === 'regeln') : hub(CATS.some(k => k.id === p[1]) ? p[1] : null); };
 })();
