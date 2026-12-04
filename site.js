@@ -185,35 +185,9 @@
   const allScenes = L => [...((typeof practiceScenes !== 'undefined' && practiceScenes[L]) || []), ...(DM.extraScenes[L] || [])];
 
   /* ---------- Startseite ---------- */
-  function pkgTeaser() {
-    const P = (DM.packages || []).filter(k => k.buy);
-    if (!P.length) return '';
-    const prices = P.map(k => parseFloat(String(k.price).replace(',', '.'))).filter(n => !isNaN(n));
-    const from = prices.length ? Math.min(...prices).toFixed(2).replace('.', ',') + ' €' : '';
-    const pick = ['dtz-schreiben-20-briefe', 'lid-lernheft', 'b2-wiederholer'].map(id => P.find(k => k.id === id)).filter(Boolean);
-    const BK = (DM.books || []).filter(b => b.amazon);
-    return `<section class="dm-section dm-pkg-teaser" aria-labelledby="pkgt-h">
-      <div class="dm-pkg-teaser-copy"><p class="dm-kicker">Alles zum Üben bleibt kostenlos</p>
-        <h2 id="pkgt-h">Du willst gezielt mehr üben?</h2>
-        <p>${BK.length ? 'Übungsbücher bei Amazon und PDF-Lernpakete' : 'PDF-Lernpakete'} mit Musterlösungen für DTZ, B2 Beruf und „Leben in Deutschland“${from ? ` · PDF ab ${from}` : ''}.</p>
-        <div class="dm-row">${BK.length ? '<a class="dm-btn" href="#lernpakete/buecher">Übungsbücher bei Amazon</a><a class="dm-btn dm-btn-quiet" href="#lernpakete">PDF-Lernpakete</a>' : '<a class="dm-btn" href="#lernpakete">Alle Lernpakete ansehen</a>'}</div></div>
-      <ul class="dm-pkg-teaser-list">${BK.slice(0, 2).map(b => `<li><a href="#lernpakete/buecher"><img src="${b.img}" alt="" width="72" height="72" loading="lazy" style="object-fit:contain"><span><b>${x(b.title)}</b><small>Taschenbuch · ${x(b.price)}</small></span></a></li>`).join('')}${pick.slice(0, Math.max(1, 2 - BK.length)).map(k => `<li><a href="/lernpakete/${k.id}/"><img src="${k.img}" alt="" width="72" height="72" loading="lazy"><span><b>${x(k.title)}</b><small>${x(k.level)} · ${x(k.price)}</small></span></a></li>`).join('')}</ul>
-    </section>`;
-  }
   /* Wege auf der Startseite: passend zum gewählten Niveau zuerst (Einschätzung von Dennis' Wegen, nicht verbindlich) */
   const LEVEL_PATHS = { A0: ['start', 'sprechen'], A1: ['start', 'sprechen', 'schreiben'], A2: ['dtz', 'sprechen', 'schreiben', 'lid'], B1: ['telcb1', 'dtz', 'dtbb1', 'bridge', 'sprechen', 'schreiben', 'lid'], B2: ['telcb2', 'dtbb2', 'bridge', 'repeat', 'sprechen', 'schreiben', 'lid'] };
   const fitPaths = lv => (LEVEL_PATHS[lv] || []).filter(id => DM.paths[id]);
-  /* Startseite: mit gewähltem Niveau ALLE passenden Wege, sonst die sechs Standard-Wege */
-  function homePaths() {
-    return (DM.pathHome || DM.pathOrder).map(pathCard).join('');
-  }
-  /* Übersicht direkt unter den Niveau-Knöpfen: alle Wege zum gewählten Niveau, sofort sichtbar */
-  function levelOverview(lv) {
-    const fit = fitPaths(lv); if (!fit.length) return '';
-    return `<div class="dm-level-paths"><h3 class="dm-lp-h"><span data-i18n="lp_h">Deine Wege</span> · ${x(lv)}</h3><ul>${fit.map(id => { const q = DM.paths[id], g = DM.groups[q.group]; return `<li><a class="dm-lp dm-g-${g.color}" href="#lernweg/${id}"><span class="dm-lp-ico" aria-hidden="true">${q.icon}</span><span class="dm-lp-t"><b>${x(q.title)}</b><small>${x(q.level)}</small></span><span aria-hidden="true">→</span></a></li>`; }).join('')}</ul></div>`;
-  }
-  /* Niveau-Wahl statt Kacheln: eine Frage, ein großer Knopf. Hilfetexte in mehreren Sprachen (home-i18n.js). */
-  const LV_KEYS = [['A0', 'a0'], ['A1', 'a1'], ['A2', 'a2'], ['B1', 'b1'], ['B2', 'b2']];
   const hi = () => DM.hi18n || null;
   const ht = (k, de) => (hi() ? hi().t(k) : de);
   const tr = (k, de) => { const v = ht(k, de); return !v || v === k ? de : v; };
@@ -228,145 +202,66 @@
     const l = LEVELS.includes(lv) ? lv : 'A1';
     return { href: '#lernen/' + l, key: 'go_lessons', sub: l === 'B2' ? 'B2 Beruf' : 'Niveau ' + l };
   }
-  function levelPicker() {
-    const H = hi(), sel = mem.level || '';
-    return `<section class="dm-level" id="dm-level" aria-labelledby="dm-level-h" data-i18n-dir>
-      <h2 id="dm-level-h" data-i18n="lvl_q">Wie gut ist dein Deutsch?</h2>
-      <p class="dm-level-hint" data-i18n="lvl_hint">Tippe auf dein Niveau. Dann startet dein Kurs – Schritt für Schritt.</p>
-      <div class="dm-level-btns" role="group" aria-labelledby="dm-level-h">${LV_KEYS.map(([l, k]) => `<button type="button" class="dm-lv" data-lv="${l}" aria-pressed="${sel === l}"><b>${l}</b><small data-i18n="lv_${k}">${x(({ a0: 'Ich fange an', a1: 'Erste Sätze', a2: 'Alltag', b1: 'Gespräche', b2: 'Beruf' })[k])}</small></button>`).join('')}<a class="dm-lv dm-lv-unk" href="#einstufung"><b>?</b><small data-i18n="lvl_unk">Ich weiß es nicht</small></a></div>
-      <div class="dm-level-go" id="dm-level-go" aria-live="polite"></div>
-      ${H ? `<div class="dm-lang" role="group" aria-label="${x(H.t('lang_h'))}" dir="ltr"><span aria-hidden="true">🌐</span>${H.langs.map(([c, n]) => `<button type="button" class="dm-lang-b" data-lang-set="${c}" lang="${c}" aria-pressed="false">${x(n)}</button>`).join('')}</div>` : ''}
-    </section>`;
+  /* Help texts in the learner's language (home-i18n.js): one scrollable row of language buttons */
+  function langRow() {
+    const H = hi(); if (!H) return '';
+    return `<div class="dm-lang" role="group" aria-label="${x(H.t('lang_h'))}" dir="ltr"><span aria-hidden="true">🌐</span>${H.langs.map(([c, n]) => `<button type="button" class="dm-lang-b" data-lang-set="${c}" lang="${c}" aria-pressed="false">${x(n)}</button>`).join('')}</div>`;
   }
-  function wireLevel() {
-    const box = $('#dm-level'); if (!box) return;
-    const H = hi(), go = $('#dm-level-go', box);
-    const last = mem.last && mem.last.route !== '' ? mem.last : null;
-    const draw = () => {
-      const lv = mem.level, st = lv ? levelStart(lv) : null, c = st && st.course;
-      let due = 0; try { const d = window.DMFehler && DMFehler.due ? DMFehler.due() : 0; due = Array.isArray(d) ? d.length : Number(d) || 0; } catch { due = 0; }
-      const hasProgress = Object.keys(mem.done || {}).length + Object.keys((mem.kurs && mem.kurs.done) || {}).length >= 3;
-      const lastDiffers = last && (!st || '#' + last.route !== st.href);
-      // one clear next step; everything else is a small secondary link
-      go.innerHTML = (st
-        ? `<a class="dm-btn dm-level-start" href="${x(st.href)}"><span class="dm-level-lbl"><span>${x(c ? tr(c.done ? 'kurs_cont' : 'kurs_start', c.done ? 'Weiter im Kurs {lv}' : 'Kurs {lv} starten').replace('{lv}', lv) : tr(st.key, st.key === 'go_start' ? 'Jetzt starten' : 'Lektionen öffnen'))}</span> <span aria-hidden="true">▶</span></span><small>${x(st.sub)}</small></a>`
-        : `<p class="dm-level-note">${x(tr('test_hint', 'Du kennst dein Niveau nicht? Mach den kurzen Test.'))} <a href="#einstufung">${x(tr('test_l', 'Einstufungstest – 5 Minuten'))}</a></p>`)
-        + (c ? `<p class="dm-level-course"><a href="${x(c.courseHref || '#kurs/' + lv)}">${x(tr('course_of', 'Kurs {lv}: Schritt {n} von {total}').replace('{lv}', lv).replace('{n}', Math.min((c.done || 0) + 1, c.total || 1)).replace('{total}', c.total || ''))}</a></p>` : '')
-        + `<p class="dm-level-more">`
-        + (lastDiffers ? `<a href="#${x(last.route)}"><span aria-hidden="true">↩</span> ${x(tr('go_cont', 'Weitermachen'))}: ${x(last.title)}</a>` : '')
-        + (due ? `<a href="#fehler"><span aria-hidden="true">🔁</span> ${x(tr('errors_l', 'Meine Fehler wiederholen'))} (${due})</a>` : '')
-        + (lv ? `<a href="#niveau/${x(lv)}"><span aria-hidden="true">📚</span> ${x(tr('all_mat', 'Alle Materialien {lv}').replace('{lv}', lv))}</a>` : '')
-        + (hasProgress ? `<a href="#lernstand"><span aria-hidden="true">💾</span> ${x(tr('backup_l', 'Lernstand sichern'))}</a>` : '')
-        + `</p>`;
-      $$('.dm-lv[data-lv]', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lv === lv)));
-      if (H) H.apply(box);
-    };
-    // a level button remembers the level and opens the guided course first (#kurs/<lv>, always the next step);
-    // the full material list (#niveau/<lv>) stays one tap away from the course page
-    $$('.dm-lv[data-lv]', box).forEach(b => b.onclick = () => { const lv = b.dataset.lv; mem.level = lv; save(); location.hash = (DM.kurs && DM.kurs[lv] ? '#kurs/' : '#niveau/') + lv; });
-    $$('[data-lang-set]', box).forEach(b => b.onclick = () => { H.set(b.dataset.langSet); draw(); });
-    draw();
-    if (H) H.apply(document);
+  /* Learn tile: the course of the chosen level (level choice and placement test live on #kurs) */
+  const learnHref = () => (mem.level && DM.kurs && DM.kurs[mem.level] ? '#kurs/' + mem.level : '#kurs');
+  // course progress replaces the tile's second line ("Kurs A1: Schritt 4 von 20"); redrawn after a language change
+  function drawLearnTile() {
+    const el = $('.dm-tile-learn small'), lv = mem.level; if (!el || !lv || !(DM.kurs && DM.kurs[lv])) return;
+    let c = null; try { c = levelStart(lv).course; } catch (e) { c = null; }
+    if (!c || !(c.done > 0)) return;
+    el.removeAttribute('data-i18n');
+    el.textContent = tr('course_of', 'Kurs {lv}: Schritt {n} von {total}').replace('{lv}', lv).replace('{n}', Math.min((c.done || 0) + 1, c.total || 1)).replace('{total}', c.total || '');
   }
-  /* Spiele: eine kompakte Zeile statt drei großer Werbekarten; nur Mikula trägt „Neu“ */
-  function gamesStrip() {
-    return `<section class="dm-section dm-games" aria-labelledby="gm-h">
-      <div class="dm-section-head"><h2 id="gm-h" data-i18n="games_h">Spiele zum Üben</h2><p>Spielerisch Deutsch lernen – kostenlos.</p></div>
-      <div class="dm-games-grid">
-        <a class="dm-game dm-game-mk" href="#spiele/mikula"><img src="spiele/mikula/img/station-bahnhof.webp" alt="" width="120" height="80" decoding="async"><span><em class="dm-game-new">Neu</em><b>Mikula sucht den Weg nach Hause</b><small>Wegspiel · 6 Orte im Alltag</small><i class="dm-game-lv">A1–B1</i></span></a>
-        <a class="dm-game dm-game-nid" href="#spiele/nid"><span class="dm-game-ico" aria-hidden="true">🏠</span><span><b>Neu in Deutschland</b><small>Story-Abenteuer · 8 Kapitel</small><i class="dm-game-lv">A1–C1</i></span></a>
-        <a class="dm-game dm-game-lino" href="#spiele/lino"><span class="dm-game-ico" aria-hidden="true">🏃</span><span><b>Lino läuft</b><small>Jump’n’Run · 17 Welten</small><i class="dm-game-lv">A1–C1</i></span></a>
-      </div>
-    </section>`;
+  /* "Continue" row for returning visitors only: last page + due mistakes */
+  function homeContinue() {
+    const last = mem.last && mem.last.route && mem.last.title ? mem.last : null;
+    let due = 0; try { const d = window.DMFehler && DMFehler.due ? DMFehler.due() : 0; due = Array.isArray(d) ? d.length : Number(d) || 0; } catch { due = 0; }
+    if (!last && !due) return '';
+    return `<p class="dm-hcont" data-i18n-dir>`
+      + (last ? `<a href="#${x(last.route)}"><span aria-hidden="true">↩</span>&nbsp;<span data-i18n="go_cont">Weitermachen</span>:&nbsp;<span lang="de">${x(last.title)}</span></a>` : '')
+      + (due ? `<a href="#fehler"><span aria-hidden="true">🔁</span>&nbsp;<span data-i18n="errors_l">Meine Fehler</span>&nbsp;(${due})</a>` : '')
+      + `</p>`;
   }
-  function todayCard() { try { return DM.todayCard ? DM.todayCard(mem.level) : ''; } catch (e) { console.error(e); return ''; } }
+  const HOME_TILES = [
+    ['music', '#lieder/playlist/alle/start', 'kopfhoerer', 'Musik hören', 'Lieder zum Mitsingen'],
+    ['learn', null, 'buecher', 'Lernen', 'Kurs Schritt für Schritt'],
+    ['play', '#spiele', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
+    ['exam', '#pruefung', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.']
+  ];
   function home() {
-    const last = mem.last && mem.last.route !== '' ? mem.last : null;
+    const tiles = HOME_TILES.map(([k, href, img, t, sub], i) => `<li><a class="dm-tile dm-tile-${k}" href="${href || learnHref()}"${k === 'music' ? ' data-music-go' : ''}><img src="assets/3d/${img}.webp" alt="" width="96" height="96" aria-hidden="true" ${i === 0 ? 'fetchpriority="high"' : 'loading="eager"'}><b data-i18n="tile_${k}">${t}</b><small data-i18n="tile_${k}_s">${sub}</small></a></li>`).join('');
     page(`
-    <div class="dm-topline"><h1>Deutsch lernen mit Dennis <small>Kostenlos · A0 bis B2 · ohne Anmeldung</small></h1><p class="dm-topline-btns"><a class="dm-btn" href="#einstufung">🎯 Einstufungstest</a> <a class="dm-btn dm-btn-quiet" href="#kurs">🧭 Kurs starten</a></p></div>
-    ${musicBar()}
-    ${gamesStrip()}
-    <section class="dm-hero">
-      <figure class="dm-hero-photo"><img src="assets/dennis.webp" alt="Dennis, dein Deutschlehrer" width="626" height="1004" fetchpriority="high"></figure>
-      <div class="dm-hero-copy">
-        <h2 class="dm-hero-title">Deutsch lernen mit Dennis</h2>
-        <p class="dm-promise" data-i18n="free" data-i18n-dir>Kostenlos · A0 bis B2 · ohne Anmeldung</p>
-        ${levelPicker()}
-        ${todayCard()}
-        <p class="dm-hand">Hallo! Ich bin Dennis, dein Deutschlehrer und zugelassener Prüfer. Tippe auf dein Niveau – dann startet dein Kurs, Schritt für Schritt.</p>
-        <ul class="dm-trust"><li>✓ DTZ-Prüfer</li><li>✓ telc-Prüfer B1–B2</li><li>✓ Vom BAMF zugelassene Lehrkraft für Integrationskurse</li></ul>
-      </div>
-    </section>
-
-    <details class="dm-more" id="dm-more"${mem.moreOpen ? ' open' : ''}>
-    <summary><span data-i18n="more_h">Mehr entdecken</span><small>Prüfung · Lernwege · Spiele · Lieder · Videos</small></summary>
-    <p class="dm-more-links"><a class="dm-btn dm-btn-quiet" href="#pruefung">📝 Prüfung</a><a class="dm-btn dm-btn-quiet" href="#kurs">🧭 Alle Kurse</a><a class="dm-btn dm-btn-quiet" href="#einstufung">🎯 Einstufungstest</a><a class="dm-btn dm-btn-quiet" href="#grammatik">🧩 Grammatik</a><a class="dm-btn dm-btn-quiet" href="#fehler">🔁 Meine Fehler</a><a class="dm-btn dm-btn-quiet" href="#" data-tour-start>▶ Rundgang (40 Sek.)</a></p>
-
-    <section class="dm-section" aria-labelledby="wege-h">
-      <div class="dm-section-head"><h2 id="wege-h" data-i18n="paths_h">Wähle deinen Weg</h2><p>Du kannst jederzeit wechseln.</p></div>
-      <div class="dm-paths" id="dm-paths">${homePaths(mem.level)}</div>
-      <p class="dm-center"><a class="dm-btn dm-btn-quiet" href="#lernweg">Alle ${DM.pathOrder.length} Lernwege ansehen →</a></p>
-    </section>
-
-    ${songHome()}
-
-    <section class="dm-section dm-tools" aria-labelledby="tools-h">
-      <div class="dm-section-head"><h2 id="tools-h">Direkt üben</h2></div>
-      <div class="dm-toolgrid">
-        <a href="#simulation" data-img="pokal"><img class="dm-tool-3d" src="assets/3d/pokal.webp" alt="" width="192" height="192" loading="lazy" aria-hidden="true"><b>Probeprüfungen</b><span>DTZ, Leben in Deutschland, telc B1/B2, DTB B1/B2 – 13 Modelltests mit echter Zeit, Punkten und Lösungen.</span></a>
-        <a href="#ueben/sprechen/A1" data-img="sprechblase"><img class="dm-tool-3d" src="assets/3d/sprechblase.webp" alt="" width="192" height="192" loading="lazy" aria-hidden="true"><b>Sprechen</b><span>Gespräche aus dem Alltag, mit Satzanfängen und Beispiel zum Anhören.</span></a>
-        <a href="#ueben/schreiben/A2" data-img="schreiben"><img class="dm-tool-3d" src="assets/3d/schreiben.webp" alt="" width="192" height="192" loading="lazy" aria-hidden="true"><b>Schreiben</b><span>Nachrichten, Briefe und E-Mails – mit Sofort-Korrektur, Checkliste und Mustertext.</span></a>
-        <a href="#hoeren" data-img="kopfhoerer"><img class="dm-tool-3d" src="assets/3d/kopfhoerer.webp" alt="" width="192" height="192" loading="lazy" aria-hidden="true"><b>Hören</b><span>Hörtraining für Alltag und Beruf mit natürlichen Stimmen: Ansagen, Mailbox, Gespräche.</span></a>
-        <a href="#lesen" data-img="buecher"><img class="dm-tool-3d" src="assets/3d/buecher.webp" alt="" width="192" height="192" loading="lazy" aria-hidden="true"><b>Lesen</b><span>Mitteilungen, Anzeigen, E-Mails und Artikel verstehen – wie in der Prüfung.</span></a>
-        <a href="#lid" data-img="gebaeude"><img class="dm-tool-3d" src="assets/3d/gebaeude.webp" alt="" width="192" height="192" loading="lazy" aria-hidden="true"><b>Leben in Deutschland</b><span>Lernspiele und Wissen für den Orientierungskurs.</span></a>
-        <a href="#lieder" data-img="mikrofon"><img class="dm-tool-3d" src="assets/3d/mikrofon.webp" alt="" width="192" height="192" loading="lazy" aria-hidden="true"><b>Deutsch mit Liedern</b><span>68 eigene Lieder von A1 bis C1 – mit Text, Aufgaben und Lösungen.</span></a>
-        <a href="#kahoot" data-img="spiel"><img class="dm-tool-3d" src="assets/3d/spiel.webp" alt="" width="192" height="192" loading="lazy" aria-hidden="true"><b>Kahoot-Quiz</b><span>Spielerisch wiederholen – allein oder mit dem ganzen Kurs.</span></a>
-        <a href="#material" data-img="blatt"><img class="dm-tool-3d" src="assets/3d/blatt.webp" alt="" width="192" height="192" loading="lazy" aria-hidden="true"><b>Materialien</b><span>Arbeitsblätter und Merkblätter als PDF – zum Ausdrucken.</span></a>
-
-      </div>
-    </section>
-
-    ${window.DMChallenge ? `<section class="dm-section ch-home" aria-label="Tages-Challenge und Lernspiele">${DMChallenge.teaser()}<a class="sp-home" href="#spiele"><span aria-hidden="true">🎮</span><span><b>Lernspiele</b><small>23 Spiele: Jump’n’Run · Story-Abenteuer · Mikula · Artikel · Verben · Alltag · DTB B2 · Leben in Deutschland</small></span><span class="sp-home-go">Spielen →</span></a></section>` : ''}
-
-    <section class="dm-section dm-news" aria-labelledby="news-h">
-      <div class="dm-section-head"><h2 id="news-h">Neu</h2><p>Jede Woche kommt etwas dazu.</p></div>
-      <div class="dm-news-grid">
-        <ol class="dm-newslist" id="dm-newslist" aria-busy="true"></ol>
-        <div class="dm-news-side">
-          <div class="dm-vgrid dm-news-video" id="dm-home-video" aria-busy="true"><p class="dm-hint">Video wird geladen …</p></div>
-          <a class="dm-news-mk" href="#mikula"><span aria-hidden="true">🧔</span><span><b>Mikula lernt Deutsch</b><small>Neue Folgen mittwochs und samstags · Findest du den Fehler?</small></span></a>
-          <p class="dm-news-more"><a href="#videos">Alle Videos →</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="dm-section dm-about-teaser">
-      <img src="assets/dennis.webp" alt="Dennis Prudnikau, Deutschlehrer und Prüfer" width="120" height="192" loading="lazy">
-      <div><h2>Wer ist Dennis?</h2><p>Master in Germanistik, seit 2017 Deutschlehrer und lizenzierter Prüfer für DTZ, telc und DTB. Ich kenne die Prüfungen aus dem Unterricht und als Prüfer.</p><div class="dm-row"><a class="dm-btn dm-btn-quiet" href="#ueber-mich">Mehr über mich</a><a class="dm-btn dm-btn-quiet" href="#ueber-mich/nachweise">Zulassungen</a></div></div>
-    </section>
-
-    ${pkgTeaser()}
-        <p class="dm-social" aria-label="Dennis in den sozialen Netzwerken"><a class="dm-soc dm-soc-yt" href="https://www.youtube.com/@deutsch-mit-Dennis" target="_blank" rel="noopener noreferrer" aria-label="YouTube – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg><span>YouTube</span></a><a class="dm-soc dm-soc-ig" href="https://www.instagram.com/deutsch_mit_dennis/" target="_blank" rel="noopener noreferrer" aria-label="Instagram – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="dm-soc dm-soc-tt" href="https://www.tiktok.com/@deutsch_mit_dennis" target="_blank" rel="noopener noreferrer" aria-label="TikTok – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M16.6 2h-3.2v13.2a2.8 2.8 0 1 1-2-2.7V9.2a6 6 0 1 0 5.2 5.9V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8a4.3 4.3 0 0 1-4.3-4.8z"/></svg><span>TikTok</span></a></p>
-    </details>`, 'dm-home');
+    <header class="dm-hhead"><h1>Deutsch lernen mit Dennis</h1><p class="dm-hsub" data-i18n="free2" data-i18n-dir>Kostenlos · ohne Anmeldung</p></header>
+    <nav class="dm-tiles" aria-labelledby="dm-tiles-h" data-i18n-dir><h2 id="dm-tiles-h" class="dm-vh" data-i18n="tiles_h">Was möchtest du machen?</h2><ul>${tiles}</ul></nav>
+    <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">Beim Tippen auf „Musik hören“ lädt der Player von Suno – dabei gehen Daten wie deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="#lieder">Alle Lieder</a></p>
+    ${homeContinue()}
+    <p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>
+    ${langRow()}
+    <a class="dm-htrust" href="#ueber-mich"><img src="assets/dennis.webp" alt="Dennis Prudnikau" width="56" height="56" loading="lazy"><span>Dennis – Deutschlehrer, DTZ- und telc-Prüfer · <b>Über mich →</b></span></a>
+    <p class="dm-hpkg"><a href="#lernpakete"><span aria-hidden="true">📘</span>&nbsp;Übungsbücher und PDF-Lernpakete</a></p>
+    <p class="dm-social" aria-label="Dennis in den sozialen Netzwerken"><a class="dm-soc dm-soc-yt" href="https://www.youtube.com/@deutsch-mit-Dennis" target="_blank" rel="noopener noreferrer" aria-label="YouTube – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg><span>YouTube</span></a><a class="dm-soc dm-soc-ig" href="https://www.instagram.com/deutsch_mit_dennis/" target="_blank" rel="noopener noreferrer" aria-label="Instagram – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="dm-soc dm-soc-tt" href="https://www.tiktok.com/@deutsch_mit_dennis" target="_blank" rel="noopener noreferrer" aria-label="TikTok – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M16.6 2h-3.2v13.2a2.8 2.8 0 1 1-2-2.7V9.2a6 6 0 1 0 5.2 5.9V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8a4.3 4.3 0 0 1-4.3-4.8z"/></svg><span>TikTok</span></a></p>`, 'dm-home');
     if (introEl) {
-      // the hero title is the page's H1 (first heading in DOM order); the intro text below keeps its look but becomes an H2
+      // the header title is the page's H1 (first heading in DOM order); the intro text below keeps its look but becomes an H2
       const ih = introEl.querySelector('h1');
       if (ih) { const h2 = document.createElement('h2'); h2.id = ih.id; h2.className = 'dm-intro-title'; h2.innerHTML = ih.innerHTML; ih.replaceWith(h2); }
       mainEl.querySelector('.dm-home')?.append(introEl);
     }
-    wireLevel();
-    if (DM.todayInit) DM.todayInit(mem.level).catch(() => {});
-    const more = $('#dm-more'); if (more) more.ontoggle = () => { mem.moreOpen = more.open; save(); };
-    (window.DMNews ? DMNews.items() : fetch('neu.json?v=' + Math.floor(Date.now() / 36e5), { cache: 'no-cache' }).then(r => r.json()).then(j => j.items || [])).then(items => {
-      const ico = { lied: ['noten', 'Lied'], hoeren: ['kopfhoerer', 'Hören'], sprechen: ['sprechblase', 'Sprechen'], schreiben: ['schreiben', 'Schreiben'], uebung: ['idee', 'Übung'], neu: ['funkeln', 'Neu'], video: ['video', 'Video'], kahoot: ['spiel', 'Kahoot'] };
-      const ol = $('#dm-newslist'); if (!ol) return; ol.removeAttribute('aria-busy');
-      ol.innerHTML = items.filter(it => it.type !== 'video').slice(0, 3).map(it => { const [img, lab] = ico[it.type] || ico.neu; return `<li><a href="${x(it.link)}"><img src="assets/3d/${img}.webp" alt="" width="192" height="192" loading="lazy"><span><small>${lab} · ${fmtDate(it.date)}</small><b>${x(it.title)}</b></span></a></li>`; }).join('');
-    }).catch(() => $('.dm-news')?.remove());
-    loadVideos().then(list => {
-      const box = $('#dm-home-video'); if (!box) return;
-      box.removeAttribute('aria-busy');
-      box.innerHTML = list.slice(0, 1).map((v, i) => `<a class="dm-vcard dm-cat-${v.category}" href="#videos/alle/${v.id}"><span class="dm-vthumb">${vthumb(v)}</span><span class="dm-vmeta"><span class="dm-tag">${i === 0 ? 'Neuestes Video · ' : ''}${DM.videoCategories[v.category]}</span><strong>${x(v.title)}</strong>${v.published ? `<small>${fmtDate(v.published)}</small>` : ''}</span></a>`).join('');
-    });
+    wireHome();
+  }
+  function wireHome() {
+    const H = hi();
+    // tapping "Musik hören" counts as consent for the Suno player in this browser session (notice sits right under the tiles)
+    $$('[data-music-go]', mainEl).forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('dmd.sunoSession', '1'); } catch (e) { sunoPageOk = true; } }));
+    if (H) {
+      $$('[data-lang-set]', mainEl).forEach(b => b.onclick = () => { H.set(b.dataset.langSet); H.apply(document); drawLearnTile(); });
+      H.apply(document);
+    }
+    drawLearnTile();
   }
   function pathCard(id) {
     const p = DM.paths[id], g = DM.groups[p.group], done = pathDone(id);
@@ -381,7 +276,7 @@
   function paths() {
     page(`${crumbs([['Mein Lernweg']])}
       <div class="dm-head"><h1>Mein Lernweg</h1><p class="dm-lead">Jeder Weg ist eine Reihenfolge von Übungen. Hake ab, was du geschafft hast – dein Fortschritt bleibt auf deinem Gerät gespeichert.</p></div>
-      ${fitPaths(mem.level).length ? `<section class="dm-section" aria-label="Wege für dein Niveau"><div class="dm-section-head"><h2>Für dein Niveau: ${x(mem.level)}</h2><p>Alle passenden Wege – ändern kannst du das auf der Startseite.</p></div><div class="dm-paths">${fitPaths(mem.level).map(pathCard).join('')}</div></section>` : ''}
+      ${fitPaths(mem.level).length ? `<section class="dm-section" aria-label="Wege für dein Niveau"><div class="dm-section-head"><h2>Für dein Niveau: ${x(mem.level)}</h2><p>Alle passenden Wege – dein Niveau änderst du im Kurs.</p></div><div class="dm-paths">${fitPaths(mem.level).map(pathCard).join('')}</div></section>` : ''}
       ${['start', 'alltag', 'pruefung', 'beruf'].map(gk => { const ids = DM.pathOrder.filter(id => DM.paths[id].group === gk); return ids.length ? `<section class="dm-section" aria-label="${x(DM.groups[gk].label)}"><div class="dm-section-head"><h2>${{ start: 'Neu in Deutschland', alltag: 'Deutsch im Alltag', pruefung: 'Prüfungen: DTZ, Leben in Deutschland, telc', beruf: 'Beruf: DTB B1 und B2' }[gk]}</h2><p>${{ start: 'Für den Anfang', alltag: 'Ohne Prüfungsdruck', pruefung: 'Mit Probeprüfung und echter Zeit', beruf: 'Berufssprachkurs – mit Probeprüfung' }[gk]}</p></div><div class="dm-paths">${ids.map(pathCard).join('')}</div></section>` : ''; }).join('')}
       <p class="dm-center"><a class="dm-btn" href="#simulation">Direkt zu den Prüfungssimulationen</a> <a class="dm-btn dm-btn-quiet" href="#wegweiser">Ich weiß nicht, welcher Weg passt</a></p>`);
   }
@@ -541,7 +436,7 @@
     const RTL = ['ar', 'fa'], any = list.some(([c]) => files[c] && (files[c].src || files[c].video));
     page(`${crumbs([['Dennis in deiner Sprache']])}
       <div class="dm-head"><h1>Dennis in deiner Sprache</h1><p class="dm-lead">Hallo! Hier sagt Dennis dir in deiner Sprache, wie es losgeht. Danach lernst du Schritt für Schritt Deutsch.</p></div>
-      <p class="dm-row"><a class="dm-btn" href="#">▶ Zur Startseite: Niveau wählen</a><a class="dm-btn dm-btn-quiet" href="#" data-tour-start>▶ Auf Deutsch: Dennis zeigt dir die Seite (Video)</a></p>
+      <p class="dm-row"><a class="dm-btn" href="#kurs">▶ Niveau wählen und Kurs starten</a><a class="dm-btn dm-btn-quiet" href="#" data-tour-start>▶ Auf Deutsch: Dennis zeigt dir die Seite (Video)</a></p>
       <div class="dm-hallo-grid">${list.map(([c, name, text]) => { const f = files[c]; return `<article class="dm-card dm-hallo" lang="${c}" dir="${RTL.includes(c) ? 'rtl' : 'ltr'}"><header><img src="assets/avatar/dennis-avatar-klein.jpg" alt="" width="64" height="80" loading="lazy" decoding="async"><h2>${x(name)}</h2></header><p class="dm-hallo-t">${x(text)}</p>${f && f.video ? `<video controls playsinline preload="none" poster="assets/avatar/dennis-avatar.jpg" src="${x(f.video)}">${f.vtt ? `<track kind="captions" srclang="${c}" label="${x(name)}" src="${x(f.vtt)}" default>` : ''}</video>` : f && f.src ? `<audio controls preload="none" src="${x(f.src)}"></audio>` : ''}</article>`; }).join('')}</div>
       ${any ? '<p class="dm-small">🤖 Stimme mit KI erstellt (Stimmklon von Dennis). Die Texte wurden übersetzt, bitte melde Fehler über die Pinnwand.</p>' : '<p class="dm-small">Die Texte wurden übersetzt. Bitte melde Fehler über die Pinnwand.</p>'}`);
   }
@@ -913,36 +808,6 @@
   // store consent permanently only where the consent box was shown (not after the session-only start-page tap)
   const sunoKeep = () => { if (!sunoSession()) { mem.sunoConsent = true; save(); } };
   function songOfDay(lv) { const songs = (DM.songs || []).filter(sg => sg.suno), want = lv || (mem.level === 'A0' ? 'A1' : mem.level), fit = songs.filter(sg => sg.level === want), all = fit.length ? fit : songs; if (!all.length) return null; const d = new Date(); return all[(d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % all.length]; }
-  /* Start page, top: one tap starts the song playlist (students want music fast, especially on phones).
-     The tap counts as consent for loading the Suno player - the notice sits right under the button. */
-  function musicBar() {
-    setTimeout(() => $$('[data-music-go]').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('dmd.sunoSession', '1'); } catch (e) { sunoPageOk = true; } })), 0);
-    return `<section class="dm-qsong" aria-labelledby="dm-qsong-h">
-      <a class="dm-qsong-go" href="#lieder/playlist/alle/start" data-music-go><span class="dm-song-home-disc" aria-hidden="true"><i></i></span>
-        <span class="dm-qsong-t"><b id="dm-qsong-h" data-i18n="music_go">Lieder abspielen</b><small data-i18n="music_sub">Alle Lieder am Stück – startet sofort</small></span>
-        <span class="dm-qsong-play" aria-hidden="true">▶</span></a>
-      <div class="dm-qsong-side"><p class="dm-qsong-lv"><span data-i18n="music_lv">Nur ein Niveau:</span> ${SONG_LEVELS.map(k => `<a href="#lieder/playlist/${k}/start" data-music-go aria-label="Playlist ${k} abspielen">${k}</a>`).join('')}</p>
-      <a class="dm-qsong-pdf" href="material/lieder/liederheft.pdf" target="_blank" rel="noopener">📄 <span data-i18n="music_pdf">Liedtexte + Aufgaben als PDF</span></a></div>
-      <p class="dm-qsong-note"><span data-i18n="music_note">Beim Tippen lädt der Player von Suno – dabei gehen Daten wie deine IP-Adresse an Suno.</span> 🤖 KI-Musik. <a href="/datenschutz/">Datenschutz</a> · <a href="#lieder">Alle Lieder</a></p>
-    </section>`;
-  }
-  /* Startseite: kompakte Karte statt der großen Lieder-Bühne */
-  function songHome() {
-    const all = DM.songs || [], sod = songOfDay();
-    // lieder-data.js (~190 KB) is loaded lazily (lazy.js): the card sits in the closed „Mehr entdecken“ box,
-    // so load the songs when the box is opened (or right away if it is open) and then fill in the song of the day
-    if (!DM.songs && window.DMLazy) setTimeout(() => {
-      const more = $('#dm-more');
-      const go = () => DMLazy.load('lieder').then(() => { const el = $('.dm-song-home'); if (el && DM.songs) el.outerHTML = songHome(); }).catch(() => {});
-      if (more && !more.open) more.addEventListener('toggle', () => { if (more.open) go(); }, { once: true }); else go();
-    }, 0);
-    return `<section class="dm-section dm-song-home" aria-labelledby="songh-h">
-      <a class="dm-song-home-card" href="${sod ? '#lieder/' + sod.id : '#lieder'}"><span class="dm-song-home-disc" aria-hidden="true"><i></i></span>
-        <span class="dm-song-home-copy"><small>Deutsch mit Liedern · ${all.length ? all.length + ' eigene' : 'Eigene'} Lieder A1–C1</small><b id="songh-h">${sod ? 'Lied des Tages: „' + x(sod.title) + '“' : 'Deutsch mit Liedern'}</b><span>Hör zu, sing mit, lerne die Wörter. 🤖 Musik und Gesang mit KI (Suno).</span></span>
-        <span class="dm-song-home-go" aria-hidden="true">▶</span></a>
-      <p class="dm-song-home-more"><a href="#lieder">Alle Lieder</a> · <a href="#lieder/playlist">♫ Playlist</a></p>
-    </section>`;
-  }
   function songStage(isHub, lv) {
     const all = DM.songs || [], sod = songOfDay(lv);
     return `<section class="dm-stage${isHub ? ' dm-stage-hub' : ''}" aria-labelledby="stage-h">

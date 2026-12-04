@@ -7,10 +7,10 @@
   // [Startsekunde, CSS-Selektor auf der Startseite, kurzer Hinweis]
   const STEPS = [
     [0, null, 'Willkommen!'],
-    [11.3, '#dm-level', 'Tippe auf dein Niveau – dann kommt dein nächster Schritt'],
-    [18.3, '.dm-tools', 'Direkt üben: Sprechen, Schreiben, Hören'],
-    [25.2, '.dm-paths a[href="#lernweg/dtz"], .dm-tools a[href="#lid"]', 'Prüfungstraining: DTZ, B2, Leben in Deutschland'],
-    [33.4, '.dm-stage, .dm-song-home, .dm-tools a[href="#lieder"]', 'Deutsch mit Liedern'],
+    [11.3, '.dm-tile-learn', 'Lernen: dein Kurs – Schritt für Schritt'],
+    [18.3, '.dm-tile-play', 'Üben und spielen: Lino, Mikula und mehr'],
+    [25.2, '.dm-tile-exam', 'Prüfungstraining: DTZ, B2, Leben in Deutschland'],
+    [33.4, '.dm-tile-music', 'Deutsch mit Liedern'],
     [39.2, null, 'Viel Erfolg!']
   ];
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -86,9 +86,7 @@
     window.DMTourPending = true; // Neuigkeiten-Hinweis wartet, damit nie zwei Fenster gleichzeitig offen sind
     check().then(ok => { if (!ok) { window.DMTourPending = false; return; } whenEngaged(() => { if (!location.hash || location.hash === '#') bubble(); else window.DMTourPending = false; }); });
   }
-  // the tour points at sections inside the folded "Mehr entdecken" block: open it first
-  const openMore = () => { const m = document.getElementById('dm-more'); if (m) m.open = true; };
-  document.addEventListener('click', e => { if (e.target.closest('.dm-tour-play')) openMore(); const a = e.target.closest('[data-tour-start]'); if (a) { e.preventDefault(); openMore(); window.DMTour.start(); } }, true);
+  document.addEventListener('click', e => { const a = e.target.closest('[data-tour-start]'); if (a) { e.preventDefault(); window.DMTour.start(); } }, true);
   window.addEventListener('hashchange', () => {
     // Begrüßung (noch nicht gestartet) ausblenden, sobald man die Startseite verlässt – z. B. beim Spielen
     const t = document.getElementById('dm-tour'), onHome = !location.hash || location.hash === '#';

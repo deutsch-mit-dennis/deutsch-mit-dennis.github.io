@@ -1055,8 +1055,14 @@
   DM.routes = DM.routes || {};
   DM.routes.kurs = (p) => {
     const lv = String(p[1] || "").toUpperCase();
-    if (DM.kurs && DM.kurs[lv]) course(lv);
-    else overview();
+    if (DM.kurs && DM.kurs[lv]) {
+      // the open course becomes "my level": the start page's "Lernen" tile leads straight back here
+      if (DM.store && DM.store.level !== lv) {
+        DM.store.level = lv;
+        save();
+      }
+      course(lv);
+    } else overview();
   };
   DM.routes.einstufung = () => {
     if (T.phase === "result") T = fresh();
