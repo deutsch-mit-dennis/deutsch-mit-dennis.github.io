@@ -678,6 +678,15 @@
         .join("")}</ul>
       <a class="ku-find ku-bi" href="#einstufung"><span aria-hidden="true">🧭</span><span>${bi("find_level")}${test && test.level ? `<span class="ku-find-last ku-bi">${bi("last_result", { lv: test.level })}</span>` : ""}</span></a></details>`);
     wireLang(overview);
+    // overview: a level choice opens that level's next step directly (home -> Lernen -> level = lesson);
+    // the course page (#kurs/<lv>) keeps the level bar as plain navigation
+    document.querySelectorAll('.dm-lvbar [data-lv-set], .ku-picks a[href^="#kurs/"]').forEach((a) => {
+      const lv = (a.dataset.lvSet || a.getAttribute("href").split("/")[1] || "").toUpperCase(),
+        n = next(lv);
+      if (!n || !n.href) return;
+      a.dataset.lvSet = lv;
+      a.setAttribute("href", n.href);
+    });
   }
 
   function course(lv) {
