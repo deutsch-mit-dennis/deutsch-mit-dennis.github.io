@@ -249,6 +249,7 @@
   const HOME_TILES = [
     ['music', '#lieder/playlist/alle/start', 'kopfhoerer', 'Musik hören', 'Lieder zum Mitsingen'],
     ['learn', null, 'kompass', 'Lernen', 'Kurs Schritt für Schritt'],
+    ['practice', '#grammatik', 'klemmbrett', 'Üben', 'Grammatik gezielt'],
     ['play', '#spiele', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
     ['exam', '#pruefung', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.'],
     ['read', '#lesen', 'buecher', 'Lesen', '4 Bücher mit Geschichten']
@@ -530,9 +531,10 @@
   /* ---------- Üben: Übersicht ---------- */
   function practiceHub() {
     page(`${crumbs([['Üben']])}
-      <div class="dm-head"><h1>Üben</h1><p class="dm-lead">Sprechen, schreiben, hören und lesen – ohne Prüfungsdruck. Wähle dein Niveau.</p></div>
+      <div class="dm-head"><h1>Üben</h1><p class="dm-lead">Sprechen, schreiben, hören und lesen – ohne Prüfungsdruck.</p></div>
       ${window.DMChallenge ? DMChallenge.teaser() : ''}
       <div class="dm-hub">
+        <section class="dm-card dm-hub-card"><h2>🧩 Grammatik nach Thema</h2><p>Ein Thema wählen, kurze Regel lesen, dann üben. Ohne Niveau.</p><a class="dm-btn" href="#grammatik">Grammatik üben</a></section>
         <section class="dm-card dm-hub-card"><h2>💬 Sprechen</h2><p>Kurze Situationen aus dem Alltag und Beruf. Mit Satzanfängen, Rückfrage und Beispiel zum Anhören.</p>${levelLinks('ueben/sprechen')}</section>
         <section class="dm-card dm-hub-card"><h2>✍️ Schreiben</h2><p>Plane deinen Text, schreib ihn und vergleiche mit einem Muster. Dein Entwurf bleibt auf deinem Gerät gespeichert.</p>${levelLinks('ueben/schreiben')}<a class="dm-inline-link" href="#schreiben/bausteine">Schreib-Bausteine: Anrede, Gruß, Verbindungswörter</a><a class="dm-inline-link" href="/dtz-schreiben/">DTZ Schreiben: Vorbereitungspaket zur neuen A2-Regel</a></section>
         <section class="dm-card dm-hub-card"><h2>🎧 Hören</h2><p>Hörtraining für DTZ und DTB B2 mit natürlichen Stimmen – plus kurze Texte zum Einstieg.</p><div class="dm-pills"><a href="#hoeren/dtz-1"><b>DTZ</b><small>5 Übungssätze</small></a><a href="#hoeren/b2-1"><b>DTB B2</b><small>4 Übungssätze</small></a><a href="#hoeren"><b>Alle</b><small>Übersicht</small></a></div></section>
@@ -1671,7 +1673,7 @@
   });
   /* ---------- Router ---------- */
   const legacyRoute = window.route;
-  const NAV = { '': 'start', diktat: 'ueben', verben: 'ueben', berufe: 'ueben', 'meine-woerter': 'ueben', lernweg: 'wege', wegweiser: 'wege', lernen: 'lernen', lektion: 'lernen', wortschatz: 'lernen', wort: 'lernen', ueben: 'ueben', schreiben: 'ueben', hoeren: 'ueben', lesen: 'ueben', kahoot: 'ueben', challenge: 'spiele', spiele: 'spiele', bild: 'pruefung', pruefung: 'pruefung', training: 'pruefung', orientierungskurs: 'pruefung', lid: 'pruefung', quellen: 'pruefung', simulation: 'pruefung', vorbereitung: 'pruefung', videos: 'videos', 'ueber-mich': 'ueber', material: 'material', lernpakete: 'pakete', lieder: 'lieder', niveau: 'lernen', 'erste-schritte': 'lernen', kurs: 'wege', einstufung: 'wege', fehler: 'wege', grammatik: 'lernen', laute: 'lernen', pruefungsinfo: 'pruefung' };
+  const NAV = { '': 'start', diktat: 'ueben', verben: 'ueben', berufe: 'ueben', 'meine-woerter': 'ueben', lernweg: 'wege', wegweiser: 'wege', lernen: 'lernen', lektion: 'lernen', wortschatz: 'lernen', wort: 'lernen', ueben: 'ueben', schreiben: 'ueben', hoeren: 'ueben', lesen: 'ueben', kahoot: 'ueben', challenge: 'spiele', spiele: 'spiele', bild: 'pruefung', pruefung: 'pruefung', training: 'pruefung', orientierungskurs: 'pruefung', lid: 'pruefung', quellen: 'pruefung', simulation: 'pruefung', vorbereitung: 'pruefung', videos: 'videos', 'ueber-mich': 'ueber', material: 'material', lernpakete: 'pakete', lieder: 'lieder', niveau: 'lernen', 'erste-schritte': 'lernen', kurs: 'wege', einstufung: 'wege', fehler: 'wege', grammatik: 'ueben', laute: 'lernen', pruefungsinfo: 'pruefung' };
   const TITLES = { '': 'Deutsch lernen mit Dennis', suche: 'Suche', diktat: 'Diktat', verben: 'Verben', berufe: 'Berufe A1', 'meine-woerter': 'Meine Wörter', lernstand: 'Lernstand sichern', hallo: 'Dennis in deiner Sprache', lernweg: 'Mein Lernweg', wegweiser: 'Welcher Weg passt?', lernen: 'Lektionen', lektion: 'Lektion', wortschatz: 'Wortschatz', wort: 'Wortkarte', ueben: 'Üben', schreiben: 'Schreib-Bausteine', hoeren: 'Hören', lesen: 'Lesen', kahoot: 'Kahoot-Quiz', challenge: 'Tages-Challenge', spiele: 'Lernspiele', bild: 'Bild beschreiben', pruefung: 'Prüfungstraining', training: 'Prüfungstraining', orientierungskurs: 'Deutschland verstehen', lid: 'Leben in Deutschland – 310 Fragen', quellen: 'Prüfungsinfos & Quellen', simulation: 'Prüfungssimulationen', vorbereitung: 'Gezielte Vorbereitung', videos: 'Videos', 'ueber-mich': 'Über mich', impressum: 'Impressum', datenschutz: 'Datenschutz', pinnwand: 'Deine Meinung', material: 'Materialien', lernpakete: 'Lernpakete', lieder: 'Deutsch mit Liedern', musik: 'Musik zum Lernen', niveau: 'Materialien nach Niveau', 'erste-schritte': 'Erste Schritte', kurs: 'Mein Kurs', einstufung: 'Einstufungstest', fehler: 'Meine Fehler', grammatik: 'Grammatik üben', laute: 'Laute und Buchstaben', pruefungsinfo: 'Prüfungsinfos' };
   const OWN = {
     '': () => home(),

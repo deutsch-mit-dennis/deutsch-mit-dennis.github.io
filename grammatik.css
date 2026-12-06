@@ -503,6 +503,13 @@
   line-height: 2;
 }
 @media (max-width: 480px) {
+  /* keep card text clear of the floating help button (#site-helper) */
+  .gr-themes .gr-card {
+    padding-right: 52px;
+  }
+  .gr-themes {
+    padding-bottom: 64px;
+  }
   .gr-kurz {
     font-size: 18px;
   }
@@ -536,4 +543,43 @@
 .gr-task:focus,
 .gr-result h2:focus {
   outline: none;
+}
+
+/* overview by theme ("Üben"): one tap opens a theme (chevron = site-wide details style) */
+.gr-themes {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.dm-page .gr-theme {
+  margin: 0;
+  border: 2px solid var(--dm-line);
+  border-radius: 16px;
+  background: var(--dm-surface);
+}
+.dm-page .gr-theme[open] {
+  padding-bottom: 0;
+}
+.gr-theme > summary {
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 16px;
+}
+.gr-theme-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.gr-theme-name {
+  font: 700 18px/1.3 var(--dm-font);
+  color: var(--dm-ink);
+}
+.gr-theme > summary small {
+  color: var(--dm-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.gr-theme > .gr-grid {
+  margin: 0;
+  padding: 0 12px 14px;
 }

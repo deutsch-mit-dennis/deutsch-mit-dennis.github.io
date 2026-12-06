@@ -344,13 +344,21 @@ for i, t in enumerate(G):
     )
 
 if G:
+    # group by grammar theme like the app's "Üben" area (THEMES in grammatik.js), easy -> hard, no levels shown
+    _re = re
+    _gjs = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "grammatik.js"), encoding="utf-8").read()
+    THEMES = [(m.group(1), _re.findall(r'"([^"]+)"', m.group(2)))
+              for m in _re.finditer(r'\{ key: "[^"]+", name: "([^"]+)", ids: \[([^\]]*)\] \}', _gjs)]
+    _rank = {lv: i for i, lv in enumerate(G_ORDER)}
+    _known = {i for _, ids in THEMES for i in ids}
     secs = ""
-    for lv in G_ORDER:
-        its = [t for t in G if t["level"] == lv]
+    for k, (name, ids) in enumerate(THEMES):
+        its = [t for t in G if t["id"] in ids or (k == len(THEMES) - 1 and t["id"] not in _known)]
+        its.sort(key=lambda t: (_rank.get(t["level"], 9), G.index(t)))
         if not its:
             continue
         secs += (
-            f'<h2>Grammatik {lv}</h2><ul class="grid">'
+            f'<h2>{e(name)}</h2><ul class="grid">'
             + "".join(
                 f'<li><a href="/grammatik/{t["id"]}/"><b>{e(plain(t["title"]))}</b><small>{len(t.get("items", []))} Übungen mit Erklärung</small></a></li>'
                 for t in its
@@ -358,18 +366,18 @@ if G:
             + "</ul>"
         )
     total = sum(len(t.get("items", [])) for t in G)
-    body = f"""<h1>Deutsche Grammatik üben: A1 bis B2</h1>
-<p class="lead">{len(G)} Grammatik-Themen mit einfacher Regel, Beispielen, typischen Fehlern und {total} Übungen. Kostenlos, ohne Anmeldung, mit Erklärung zu jeder Lösung.</p>
-<p><a class="btn" href="/#grammatik">▶ Grammatik-Trainer öffnen</a></p>
+    body = f"""<h1>Deutsche Grammatik üben – nach Thema</h1>
+<p class="lead">{len(G)} Grammatik-Themen: Verben, Zeiten, Artikel und Fälle, Präpositionen, Sätze und mehr. Jedes Thema hat eine einfache Regel, Beispiele, typische Fehler und Übungen – {total} Aufgaben, kostenlos, ohne Anmeldung, mit Erklärung zu jeder Lösung.</p>
+<p><a class="btn" href="/#grammatik">▶ Jetzt üben</a></p>
 {secs}
 <p class="muted">Die Regeln sind bewusst einfach formuliert. Kurze Hilfe gibt es in der App auch auf Englisch, Ukrainisch, Russisch, Arabisch, Persisch, Türkisch, Spanisch und Italienisch.</p>"""
     urls.append(
         page(
             "grammatik",
-            "Deutsche Grammatik üben A1–B2: Regeln und Übungen",
-            f"{len(G)} Grammatik-Themen von A1 bis B2: einfache Regel, Beispiele, typische Fehler und {total} kostenlose Übungen mit Lösungen und Erklärung.",
+            "Deutsche Grammatik üben nach Thema: Regeln und Übungen",
+            f"{len(G)} Grammatik-Themen nach Thema sortiert – Verben, Zeiten, Artikel, Präpositionen, Sätze: einfache Regel, Beispiele, typische Fehler und {total} kostenlose Übungen mit Lösungen.",
             body,
-            [("Grammatik", "grammatik")],
+            [("Üben", "grammatik")],
         )
     )
 

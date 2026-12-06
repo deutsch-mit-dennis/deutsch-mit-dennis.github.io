@@ -1,4 +1,4 @@
-/* Grammar trainer: #grammatik (overview), #grammatik/<id> (rule page), #grammatik/<id>/ueben (round of 10 items).
+/* Grammar trainer = home area "Üben": #grammatik (overview by theme), #grammatik/<id> (rule page), #grammatik/<id>/ueben (round of 10 items).
    Data: grammatik-data.js (window.DMGrammatik). Both files are loaded lazily for the route "grammatik" (lazy.js).
    Progress: DM.store.grammatik = { [id]: { seen, best, rounds, mastered: { itemIndex: n } } }
      seen = 1 once the topic was opened, best = best round result in percent (topic is done at >= 80),
@@ -7,11 +7,31 @@
 (() => {
   const DM = (window.DM = window.DM || {});
   const LEVELS = ["A1", "A2", "B1", "B2"];
-  const LEVEL_NAMES = {
-    A1: "Erste Schritte",
-    A2: "Alltag meistern",
-    B1: "Sicher ausdrücken",
-    B2: "Deutsch im Beruf",
+  /* Practice area "Üben": topics grouped by grammar theme, never by level.
+     Level is only used to sort easy -> hard inside a theme. Ids that are missing
+     in the data are skipped; topics without a theme land in the last group. */
+  const THEMES = [
+    { key: "verben", name: "Verben", ids: ["a1-praesens", "a1-haben-sein", "a1-trennbare-verben", "a1-modalverben", "a1-imperativ", "a2-reflexive-verben", "b1-konjunktiv2", "b1-passiv"] },
+    { key: "zeiten", name: "Zeiten: gestern, heute, morgen", ids: ["zeitangaben", "a1-perfekt", "a2-praeteritum-war-hatte", "futur", "b1-praeteritum", "plusquamperfekt"] },
+    { key: "artikel", name: "Artikel, Nomen und Fälle", ids: ["artikel-genus", "personalpronomen", "a1-plural", "a1-possessiv", "a2-kasus", "b1-genitiv"] },
+    { key: "praep", name: "Präpositionen", ids: ["a1-lokale-praepositionen", "a2-praepositionen-dativ-akkusativ", "a2-wechselpraepositionen", "b1-verben-praepositionen"] },
+    { key: "fragen", name: "Fragen und Nein sagen", ids: ["a1-fragen", "a1-negation"] },
+    { key: "saetze", name: "Sätze bauen und verbinden", ids: ["wortstellung", "a1-konnektoren", "a2-dass-wenn", "a2-weil-denn", "b1-als-wenn", "b1-relativsatz", "b1-um-zu-damit", "infinitiv-zu"] },
+    { key: "adj", name: "Adjektive und Vergleiche", ids: ["a2-komparativ", "a2-adjektivendungen", "b2-partizipialattribute"] },
+    { key: "profi", name: "Für Fortgeschrittene", ids: ["b2-indirekte-rede", "b2-nominalisierung", "b2-passiv-modalverb"] },
+  ];
+  const themeOf = (id) =>
+    THEMES.find((th) => th.ids.includes(id)) || THEMES[THEMES.length - 1];
+  const lvRank = (t) => {
+    const i = LEVELS.indexOf(t.level);
+    return i < 0 ? LEVELS.length : i;
+  };
+  /* topics of a theme, easy -> hard (level, then order in the data file) */
+  const themeTopics = (th) => {
+    const T = topics();
+    return T.filter((t) => themeOf(t.id) === th).sort(
+      (a, b) => lvRank(a) - lvRank(b) || T.indexOf(a) - T.indexOf(b),
+    );
   };
   const ROUND = 10,
     PASS = 80;
@@ -99,13 +119,9 @@
   });
 
   /* ---------- overview ---------- */
-  let filter = null;
+  const openThemes = new Set();
   function overview() {
     const T = topics();
-    if (filter === null) {
-      const lv = DM.store && DM.store.level;
-      filter = LEVELS.includes(lv) ? lv : lv === "A0" ? "A1" : "";
-    }
     const doneAll = T.filter((t) => isDone(t.id)).length;
     const card = (t) => {
       const p = peek(t.id),
@@ -118,33 +134,24 @@
           : `${t.items.length} Aufgaben · noch nicht geübt`;
       return `<li><a class="dm-card gr-card${done ? " is-done" : ""}" href="#grammatik/${t.id}">${ring(p.best || 0, done)}<span class="gr-card-text"><b>${esc(t.title)}</b><small>${esc(info)}</small><span class="dm-mini-progress" aria-hidden="true"><i style="width:${Math.round((n / t.items.length) * 100)}%"></i></span></span></a></li>`;
     };
-    const section = (lv) => {
-      const list = T.filter((t) => t.level === lv);
+    const section = (th) => {
+      const list = themeTopics(th);
       if (!list.length) return "";
       const d = list.filter((t) => isDone(t.id)).length;
-      return `<section class="dm-section gr-level" aria-labelledby="gr-h-${lv}"><div class="dm-section-head"><h2 id="gr-h-${lv}">${lv} <span class="gr-lvname">${esc(LEVEL_NAMES[lv])}</span></h2><p>${d} von ${list.length} Themen geschafft</p></div><ul class="gr-grid">${list.map(card).join("")}</ul><p class="dm-small gr-kurslink"><a href="#kurs/${lv}">Zum Kurs ${lv}</a></p></section>`;
+      return `<details class="gr-theme" data-th="${th.key}"${openThemes.has(th.key) ? " open" : ""}><summary><span class="gr-theme-txt"><span class="gr-theme-name">${esc(th.name)}</span><small>${d} von ${list.length} geschafft</small></span></summary><ul class="gr-grid">${list.map(card).join("")}</ul></details>`;
     };
-    const chip = (v, label) =>
-      `<button type="button" class="gr-chip" data-lv="${v}" aria-pressed="${filter === v}">${label}</button>`;
     page(
-      `${crumbs([["Grammatik"]])}
-      <header class="dm-head"><h1>Grammatik üben</h1><p class="dm-lead">Lies die kurze Regel. Dann übe mit vielen Aufgaben. Du siehst sofort: richtig oder falsch – und warum.</p></header>
-      <div class="gr-top"><div class="gr-filter" role="group" aria-label="Niveau wählen">${chip("", "Alle")}${LEVELS.map((l) => chip(l, l)).join("")}</div>
-      <p class="dm-small gr-total">${doneAll} von ${T.length} Themen geschafft</p></div>
-      <div id="gr-list">${(filter ? [filter] : LEVELS).map(section).join("")}</div>`,
+      `${crumbs([["Üben", "#ueben"], ["Grammatik"]])}
+      <header class="dm-head"><h1>Grammatik üben</h1><p class="dm-lead">Wähle ein Thema. Lies die kurze Regel. Dann übe.</p></header>
+      <p class="dm-small gr-total">${doneAll} von ${T.length} Themen geschafft</p>
+      <div class="gr-themes">${THEMES.map(section).join("")}</div>`,
       "gr-page",
     );
-    document.querySelectorAll(".gr-chip").forEach(
-      (b) =>
-        (b.onclick = () => {
-          filter = b.dataset.lv;
-          document
-            .querySelectorAll(".gr-chip")
-            .forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-          $("#gr-list").innerHTML = (filter ? [filter] : LEVELS)
-            .map(section)
-            .join("");
-        }),
+    document.querySelectorAll(".gr-theme").forEach((d) =>
+      d.addEventListener("toggle", () => {
+        if (d.open) openThemes.add(d.dataset.th);
+        else openThemes.delete(d.dataset.th);
+      }),
     );
   }
 
@@ -167,8 +174,8 @@
       ? `<p class="dm-small gr-status">${done ? "✓ Geschafft. " : ""}Bestes Ergebnis: ${p.best} % · ${n} von ${t.items.length} Aufgaben sicher</p>`
       : `<p class="dm-small gr-status">${t.items.length} Aufgaben · eine Runde hat ${ROUND} Aufgaben.</p>`;
     page(
-      `${crumbs([["Grammatik", "#grammatik"], [t.title]])}
-      <header class="dm-head gr-head"><span class="dm-tag">${t.level} · Grammatik</span><h1>${esc(t.title)}</h1></header>
+      `${crumbs([["Üben", "#ueben"], ["Grammatik", "#grammatik"], [t.title]])}
+      <header class="dm-head gr-head"><span class="dm-tag">${esc(themeOf(t.id).name)}</span><h1>${esc(t.title)}</h1></header>
       <section class="dm-card gr-rule" aria-labelledby="gr-rule-h"><h2 id="gr-rule-h">Die Regel</h2>
         <p class="gr-kurz" lang="de">${mark(t.kurz)}</p>
         ${tr ? `<p class="gr-tr" lang="${lg}" dir="${rtl ? "rtl" : "ltr"}">${mark(tr)}</p>` : ""}
@@ -277,8 +284,8 @@
   function practice(t) {
     if (!round || round.id !== t.id || round.done) round = newRound(t);
     page(
-      `${crumbs([["Grammatik", "#grammatik"], [t.title, "#grammatik/" + t.id], ["Üben"]])}
-      <div class="gr-play"><header class="gr-play-head"><span class="dm-tag">${t.level} · Grammatik</span><h1>${esc(t.title)}</h1></header>
+      `${crumbs([["Grammatik", "#grammatik"], [t.title, "#grammatik/" + t.id], ["Runde"]])}
+      <div class="gr-play"><header class="gr-play-head"><span class="dm-tag">${esc(themeOf(t.id).name)}</span><h1>${esc(t.title)}</h1></header>
       <div id="gr-stage"></div></div>`,
       "gr-page",
     );
@@ -483,13 +490,15 @@
   }
 
   function nextTopic(t) {
-    const T = topics(),
-      same = T.filter((x) => x.level === t.level),
+    const th = themeOf(t.id),
+      same = themeTopics(th),
       k = same.indexOf(t);
     if (k + 1 < same.length) return { t: same[k + 1], label: "Nächstes Thema" };
-    const lv = LEVELS[LEVELS.indexOf(t.level) + 1],
-      first = lv && T.find((x) => x.level === lv);
-    return first ? { t: first, label: "Weiter mit " + lv } : null;
+    for (let i = THEMES.indexOf(th) + 1; i < THEMES.length; i++) {
+      const first = themeTopics(THEMES[i])[0];
+      if (first) return { t: first, label: "Weiter: " + THEMES[i].name };
+    }
+    return null;
   }
 
   function result(t) {
@@ -522,7 +531,7 @@
       <p class="gr-msg">${esc(msg)}${pass && !wasDone ? ' <span aria-hidden="true">🎉</span>' : ""}</p>
       ${wrong.length ? `<div class="gr-review"><h3>Das war noch schwer</h3><ul>${wrong.map((it) => `<li><span lang="de">${it.t === "mc" || it.t === "gap" ? ((it.q.match(/___/g) || []).length === 1 && !/…/.test(solution(it)) ? blankHtml(it.q, solution(it)) : esc(it.q) + " → <b>" + esc(solution(it)) + "</b>") : esc(solution(it))}</span><small>${esc(it.why)}</small></li>`).join("")}</ul>${window.DMFehler ? '<p class="dm-small">Diese Aufgaben stehen jetzt in <a href="#fehler">Meine Fehler</a>. Dort kannst du sie wiederholen.</p>' : ""}</div>` : ""}
       <div class="dm-row gr-result-actions">${pass ? next + again : again + next}</div>
-      <p class="dm-small gr-result-links"><a href="#grammatik/${t.id}">Zur Regel</a> · <a href="#kurs/${t.level}">Zurück zum Kurs ${t.level}</a> · <a href="#grammatik">Alle Themen</a></p></div>`;
+      <p class="dm-small gr-result-links"><a href="#grammatik/${t.id}">Zur Regel</a> · <a href="#grammatik">Alle Themen</a></p></div>`;
     $("#gr-again").onclick = () => {
       round = newRound(t);
       round.fresh = false;
