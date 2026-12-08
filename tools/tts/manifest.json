@@ -28690,7 +28690,7 @@
    "segments": [
     {
      "voice": "f1",
-     "text": "Es ist halb zehn. Offiziell: neun Uhr dreißig."
+     "text": "Es ist halb zehn."
     }
    ]
   },
@@ -40615,6 +40615,141 @@
     {
      "voice": "m2",
      "text": "Meine Tochter geht seit einem Jahr in die Kita."
+    }
+   ]
+  },
+  {
+   "key": "es-uhrzeit-1o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist neun Uhr dreißig."
+    }
+   ]
+  },
+  {
+   "key": "es-uhrzeit-2o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist sieben Uhr fünfzehn."
+    }
+   ]
+  },
+  {
+   "key": "es-uhrzeit-3o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist zehn Uhr fünfundvierzig."
+    }
+   ]
+  },
+  {
+   "key": "es-uhrzeit-4o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist sechs Uhr fünf."
+    }
+   ]
+  },
+  {
+   "key": "es-uhrzeit-5o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist elf Uhr fünfzig."
+    }
+   ]
+  },
+  {
+   "key": "es-uhrzeit-6o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist drei Uhr zwanzig."
+    }
+   ]
+  },
+  {
+   "key": "es-uhrzeit-7o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist ein Uhr dreißig."
+    }
+   ]
+  },
+  {
+   "key": "es-uhrzeit-9o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist vier Uhr vierzig."
+    }
+   ]
+  },
+  {
+   "key": "gr-uhrzeit-0210a",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist zehn nach zwei."
+    }
+   ]
+  },
+  {
+   "key": "gr-uhrzeit-0525a",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist fünf vor halb sechs."
+    }
+   ]
+  },
+  {
+   "key": "gr-uhrzeit-0835o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist acht Uhr fünfunddreißig."
+    }
+   ]
+  },
+  {
+   "key": "gr-uhrzeit-0945a",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist Viertel vor zehn."
+    }
+   ]
+  },
+  {
+   "key": "gr-uhrzeit-0630o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist sechs Uhr dreißig."
+    }
+   ]
+  },
+  {
+   "key": "gr-uhrzeit-1255o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist zwölf Uhr fünfundfünfzig."
+    }
+   ]
+  },
+  {
+   "key": "gr-uhrzeit-0210o",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Es ist zwei Uhr zehn."
     }
    ]
   }

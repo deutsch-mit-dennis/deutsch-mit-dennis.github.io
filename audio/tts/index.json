@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08T14:55:14Z",
+"updated": "2026-12-08T19:51:02Z",
 "engines": [
 "elevenlabs",
 "gemini",
@@ -2613,10 +2613,18 @@
 "text": "367b41c297"
 },
 "es-uhrzeit-1": {
-"v": "46dc614c3e",
-"engine": "elevenlabs",
-"sig": "46dc614c3e",
-"text": "e98c1b7c5c"
+"v": "454ec79a6b",
+"engine": "gemini",
+"sig": "454ec79a6b",
+"text": "a7e3700cb7",
+"whole": true
+},
+"es-uhrzeit-1o": {
+"v": "455efc7226",
+"engine": "gemini",
+"sig": "455efc7226",
+"text": "4f90834f09",
+"whole": true
 },
 "es-uhrzeit-2": {
 "v": "f2ebbd1eaa",
@@ -2624,11 +2632,25 @@
 "sig": "f2ebbd1eaa",
 "text": "b642e38448"
 },
+"es-uhrzeit-2o": {
+"v": "d81a46a4b1",
+"engine": "gemini",
+"sig": "d81a46a4b1",
+"text": "1fdfaa1b36",
+"whole": true
+},
 "es-uhrzeit-3": {
 "v": "52c88149a5",
 "engine": "elevenlabs",
 "sig": "52c88149a5",
 "text": "5577f7c53f"
+},
+"es-uhrzeit-3o": {
+"v": "e6867b7621",
+"engine": "gemini",
+"sig": "e6867b7621",
+"text": "f384401714",
+"whole": true
 },
 "es-uhrzeit-4": {
 "v": "b2dfc329f9",
@@ -2636,11 +2658,25 @@
 "sig": "b2dfc329f9",
 "text": "5ab8fde2a6"
 },
+"es-uhrzeit-4o": {
+"v": "bdaf16febd",
+"engine": "gemini",
+"sig": "bdaf16febd",
+"text": "b7685755a7",
+"whole": true
+},
 "es-uhrzeit-5": {
 "v": "25910c2685",
 "engine": "elevenlabs",
 "sig": "25910c2685",
 "text": "ebcf289da0"
+},
+"es-uhrzeit-5o": {
+"v": "6b42be70ee",
+"engine": "gemini",
+"sig": "6b42be70ee",
+"text": "8107e2b63c",
+"whole": true
 },
 "es-uhrzeit-6": {
 "v": "d7c13280b5",
@@ -2648,11 +2684,25 @@
 "sig": "d7c13280b5",
 "text": "765290843e"
 },
+"es-uhrzeit-6o": {
+"v": "7be2ec3daf",
+"engine": "gemini",
+"sig": "7be2ec3daf",
+"text": "e8fe06fe1f",
+"whole": true
+},
 "es-uhrzeit-7": {
 "v": "3634e5eda1",
 "engine": "elevenlabs",
 "sig": "3634e5eda1",
 "text": "23ebba25cf"
+},
+"es-uhrzeit-7o": {
+"v": "6150da7321",
+"engine": "gemini",
+"sig": "6150da7321",
+"text": "9dde98e27c",
+"whole": true
 },
 "es-uhrzeit-8": {
 "v": "d9b0f8fa1e",
@@ -2665,6 +2715,13 @@
 "engine": "elevenlabs",
 "sig": "e8e5897df7",
 "text": "49d3a1430c"
+},
+"es-uhrzeit-9o": {
+"v": "d72a28fbaa",
+"engine": "gemini",
+"sig": "d72a28fbaa",
+"text": "dffaa9d17f",
+"whole": true
 },
 "es-uhrzeit-s0": {
 "v": "be0cf713dc",
@@ -3312,6 +3369,55 @@
 "engine": "gemini",
 "sig": "b74ddcfa68",
 "text": "02c379e480"
+},
+"gr-uhrzeit-0210a": {
+"v": "64bd2a0fa3",
+"engine": "gemini",
+"sig": "64bd2a0fa3",
+"text": "2e0121e04f",
+"whole": true
+},
+"gr-uhrzeit-0210o": {
+"v": "09e3019815",
+"engine": "gemini",
+"sig": "09e3019815",
+"text": "917068301c",
+"whole": true
+},
+"gr-uhrzeit-0525a": {
+"v": "06b5f94429",
+"engine": "gemini",
+"sig": "06b5f94429",
+"text": "ed1775b31b",
+"whole": true
+},
+"gr-uhrzeit-0630o": {
+"v": "b66c64375d",
+"engine": "gemini",
+"sig": "b66c64375d",
+"text": "e559f85919",
+"whole": true
+},
+"gr-uhrzeit-0835o": {
+"v": "756b20d011",
+"engine": "gemini",
+"sig": "756b20d011",
+"text": "cedf1a7f4e",
+"whole": true
+},
+"gr-uhrzeit-0945a": {
+"v": "cb50fb2034",
+"engine": "gemini",
+"sig": "cb50fb2034",
+"text": "76ed9ad2ce",
+"whole": true
+},
+"gr-uhrzeit-1255o": {
+"v": "c1f8c86413",
+"engine": "gemini",
+"sig": "c1f8c86413",
+"text": "ac5cc5d1eb",
+"whole": true
 },
 "lek-alltag-d0": {
 "v": "a91c3313e7",

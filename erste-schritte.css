@@ -601,3 +601,23 @@
 .es-saved{font-weight:700;color:var(--dm-gruen,#1a7f37);margin:8px 0}
 .es-saved-go{display:grid!important;justify-items:center;gap:2px;margin:4px auto 8px;max-width:100%}
 .es-saved-go small{font-weight:400;font-size:13px;opacity:.92;overflow-wrap:anywhere}
+
+/* clock cards (topic Uhrzeit): time once, then two tappable lines – offiziell / im Alltag */
+.es-grid-clock { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.es-card-clock { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.6rem; border: 2px solid var(--dm-line); border-radius: var(--dm-r); background: var(--dm-surface); }
+.es-cclock { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.es-cbtn { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 48px; padding: 0.4rem 2.2rem 0.4rem 0.6rem; border: 2px solid var(--dm-line); border-left-width: 6px; border-radius: 10px; background: var(--dm-surface); font: inherit; color: var(--dm-ink); text-align: left; cursor: pointer; }
+.es-cbtn small { font-size: 0.78rem; color: var(--dm-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.es-cbtn b { font-size: 1.02rem; line-height: 1.25; overflow-wrap: anywhere; }
+.es-c-off, .es-c-both { border-left-color: var(--dm-tinte); }
+.es-c-all { border-left-color: #e0a100; }
+.es-cplay { position: absolute; right: 0.55rem; top: 50%; transform: translateY(-50%); opacity: 0.75; }
+.es-cbtn:hover, .es-cbtn:focus-visible { border-color: var(--dm-tinte); }
+.es-cbtn.is-playing { border-color: var(--dm-tinte); box-shadow: 0 0 0 4px var(--dm-tinte-soft); }
+@media (max-width: 400px) {
+  .es-grid.es-grid-clock { grid-template-columns: 1fr; }
+  .es-card-clock { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; column-gap: 0.5rem; }
+  .es-cclock { grid-row: span 2; }
+  .es-cclock .es-vis { min-height: 0; }
+  .es-cclock .es-clock { width: 72px; height: 72px; }
+}

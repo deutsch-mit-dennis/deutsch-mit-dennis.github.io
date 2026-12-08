@@ -5510,6 +5510,75 @@ T({
   ],
 });
 
+/* ===================== Uhrzeit (clock items) =====================
+   Extra item fields (only here): clock "7:15" (renderer draws an analogue clock), reg "o" = offiziell / "a" = im Alltag,
+   say + key = the recorded answer (audio/tts/<key>.mp3; es-uhrzeit-* are shared with the Erste-Schritte clock cards). */
+(() => {
+  const C = (it, clock, reg, key, say) => Object.assign(it, { clock, reg, key, say });
+  const A = "Im Alltag: Es ist ___.", O = "Offiziell: Es ist ___.";
+  T({
+    id: "uhrzeit",
+    level: "A1",
+    title: "Die Uhrzeit: offiziell und im Alltag",
+    kurz: "Es gibt zwei Arten. *Offiziell* (Radio, Bahn, Termin): erst die Stunde, dann die Minuten – 9:30 = neun Uhr dreißig. *Im Alltag*: nach, vor, Viertel, halb – 9:30 = halb zehn. *halb zehn* ist die halbe Stunde VOR zehn. Offiziell sagt man *ein Uhr*, nicht „eins Uhr“.",
+    kurz_i18n: {
+      en: "There are two ways. Official (radio, trains, appointments): first the hour, then the minutes – 9:30 = neun Uhr dreißig. Everyday: nach, vor, Viertel, halb – 9:30 = halb zehn. halb zehn is half an hour BEFORE ten. Officially you say ein Uhr, not eins Uhr.",
+      uk: "Є два способи. Офіційно (радіо, потяг, запис): спочатку година, потім хвилини – 9:30 = neun Uhr dreißig. У побуті: nach, vor, Viertel, halb – 9:30 = halb zehn. halb zehn – це пів години ДО десятої. Офіційно кажуть ein Uhr, а не eins Uhr.",
+      ru: "Есть два способа. Официально (радио, поезд, запись): сначала час, потом минуты – 9:30 = neun Uhr dreißig. В быту: nach, vor, Viertel, halb – 9:30 = halb zehn. halb zehn – это полчаса ДО десяти. Официально говорят ein Uhr, а не eins Uhr.",
+      ar: "هناك طريقتان. رسميًا (الراديو، القطار، الموعد): أولًا الساعة ثم الدقائق – 9:30 = neun Uhr dreißig. في الحياة اليومية: nach, vor, Viertel, halb – ‏9:30 = halb zehn. ‏halb zehn تعني نصف ساعة قبل العاشرة. رسميًا نقول ein Uhr وليس eins Uhr.",
+      fa: "دو روش وجود دارد. رسمی (رادیو، قطار، وقت ملاقات): اول ساعت، بعد دقیقه – 9:30 = neun Uhr dreißig. روزمره: nach, vor, Viertel, halb – 9:30 = halb zehn. halb zehn یعنی نیم ساعت قبل از ده. به‌طور رسمی می‌گویند ein Uhr، نه eins Uhr.",
+      tr: "İki yol var. Resmî (radyo, tren, randevu): önce saat, sonra dakika – 9:30 = neun Uhr dreißig. Günlük: nach, vor, Viertel, halb – 9:30 = halb zehn. halb zehn, ondan ÖNCEKİ yarım saattir. Resmî olarak ein Uhr denir, eins Uhr değil.",
+      es: "Hay dos formas. Oficial (radio, tren, cita): primero la hora, luego los minutos – 9:30 = neun Uhr dreißig. Cotidiana: nach, vor, Viertel, halb – 9:30 = halb zehn. halb zehn es la media hora ANTES de las diez. Oficialmente se dice ein Uhr, no eins Uhr.",
+      it: "Ci sono due modi. Ufficiale (radio, treni, appuntamenti): prima l’ora, poi i minuti – 9:30 = neun Uhr dreißig. Quotidiano: nach, vor, Viertel, halb – 9:30 = halb zehn. halb zehn è la mezz’ora PRIMA delle dieci. Ufficialmente si dice ein Uhr, non eins Uhr.",
+    },
+    tabelle: {
+      head: ["Uhr", "offiziell", "im Alltag"],
+      rows: [
+        ["7:05", "sieben Uhr *fünf*", "fünf *nach* sieben"],
+        ["7:15", "sieben Uhr *fünfzehn*", "*Viertel nach* sieben"],
+        ["7:30", "sieben Uhr *dreißig*", "*halb acht*"],
+        ["7:45", "sieben Uhr *fünfundvierzig*", "*Viertel vor* acht"],
+        ["7:50", "sieben Uhr *fünfzig*", "zehn *vor* acht"],
+        ["1:00", "*ein* Uhr", "eins / ein Uhr"],
+      ],
+    },
+    beispiele: [
+      "Wie spät ist es? – Es ist *halb zehn*.",
+      "Der Zug fährt um *vierzehn Uhr fünfzehn*.",
+      "Wir treffen uns um *Viertel nach sieben*.",
+      "Ihr Termin ist um *zehn Uhr dreißig*.",
+      "Es ist *zehn vor zwölf*. Gleich ist Mittag.",
+    ],
+    fehler: [
+      ["Es ist halb neun. (9:30)", "Es ist halb zehn. (9:30)", "halb zehn = die halbe Stunde VOR zehn. Man denkt an die nächste Stunde."],
+      ["Es ist eins Uhr dreißig.", "Es ist ein Uhr dreißig.", "Vor „Uhr“ sagt man „ein“: ein Uhr. Ohne „Uhr“: Es ist eins."],
+      ["Es ist sieben Uhr Viertel.", "Es ist Viertel nach sieben.", "„Viertel“ gehört zur Alltagssprache: Viertel nach / Viertel vor."],
+    ],
+    items: [
+      C(mc(A, ["halb zehn", "halb neun", "Viertel nach neun"], "9:30: halb zehn – die halbe Stunde VOR zehn."), "9:30", "a", "es-uhrzeit-1", "Es ist halb zehn."),
+      C(mc(O, ["neun Uhr dreißig", "zehn Uhr dreißig", "neun Uhr drei"], "Offiziell: erst die Stunde (neun), dann die Minuten (dreißig)."), "9:30", "o", "es-uhrzeit-1o", "Es ist neun Uhr dreißig."),
+      C(mc(A, ["Viertel nach sieben", "Viertel vor sieben", "Viertel nach acht"], "Der große Zeiger steht auf 3: eine Viertelstunde NACH sieben."), "7:15", "a", "es-uhrzeit-2", "Es ist Viertel nach sieben."),
+      C(mc(O, ["sieben Uhr fünfzehn", "fünfzehn Uhr sieben", "sieben Uhr fünfzig"], "Offiziell: Stunde + Uhr + Minuten: sieben Uhr fünfzehn."), "7:15", "o", "es-uhrzeit-2o", "Es ist sieben Uhr fünfzehn."),
+      C(mc(A, ["Viertel vor elf", "Viertel nach elf", "Viertel vor zehn"], "Noch 15 Minuten bis elf: Viertel VOR elf."), "10:45", "a", "es-uhrzeit-3", "Es ist Viertel vor elf."),
+      C(gap(O + " (Schreib die Zahlen als Wörter.)", ["zehn Uhr fünfundvierzig", "10 Uhr 45"], "Offiziell: zehn Uhr fünfundvierzig. Erst die Fünf, dann die Vierzig: fünf-und-vierzig."), "10:45", "o", "es-uhrzeit-3o", "Es ist zehn Uhr fünfundvierzig."),
+      C(mc(A, ["fünf nach sechs", "fünf vor sechs", "fünf nach sieben"], "Fünf Minuten NACH sechs: fünf nach sechs."), "6:05", "a", "es-uhrzeit-4", "Es ist fünf nach sechs."),
+      C(mc(O, ["elf Uhr fünfzig", "zwölf Uhr fünfzig", "elf Uhr fünfzehn"], "Der kleine Zeiger ist fast bei 12, aber es ist noch elf: elf Uhr fünfzig."), "11:50", "o", "es-uhrzeit-5o", "Es ist elf Uhr fünfzig."),
+      C(mc(A, ["zehn vor zwölf", "zehn nach zwölf", "zehn vor elf"], "Noch zehn Minuten bis zwölf: zehn VOR zwölf."), "11:50", "a", "es-uhrzeit-5", "Es ist zehn vor zwölf."),
+      C(gap(A, ["zwanzig nach drei", "zehn vor halb vier"], "Zwanzig Minuten NACH drei: zwanzig nach drei. In manchen Regionen auch: zehn vor halb vier."), "3:20", "a", "es-uhrzeit-6", "Es ist zwanzig nach drei."),
+      C(mc(A, ["halb zwei", "halb eins", "halb drei"], "1:30 = die halbe Stunde VOR zwei: halb zwei."), "1:30", "a", "es-uhrzeit-7", "Es ist halb zwei."),
+      C(mc(O, ["ein Uhr dreißig", "eins Uhr dreißig", "zwei Uhr dreißig"], "Vor „Uhr“ sagt man „ein“: ein Uhr dreißig."), "1:30", "o", "es-uhrzeit-7o", "Es ist ein Uhr dreißig."),
+      C(mc(A, ["zwanzig vor fünf", "zwanzig nach vier", "zwanzig vor vier"], "Noch zwanzig Minuten bis fünf: zwanzig VOR fünf."), "4:40", "a", "es-uhrzeit-9", "Es ist zwanzig vor fünf."),
+      C(fix("Es ist zehn nach zwei.", "Es ist zehn vor zwei.", "Der große Zeiger steht auf 2: zehn Minuten NACH zwei."), "2:10", "a", "gr-uhrzeit-0210a", "Es ist zehn nach zwei."),
+      C(mc(A, ["fünf vor halb sechs", "fünf nach halb sechs", "fünf vor halb fünf"], "5:25 = noch fünf Minuten bis halb sechs (5:30): fünf vor halb sechs."), "5:25", "a", "gr-uhrzeit-0525a", "Es ist fünf vor halb sechs."),
+      C(mc(O, ["acht Uhr fünfunddreißig", "neun Uhr fünfunddreißig", "acht Uhr fünfundzwanzig"], "Es ist noch acht. Der große Zeiger steht auf 7 = 35 Minuten: acht Uhr fünfunddreißig."), "8:35", "o", "gr-uhrzeit-0835o", "Es ist acht Uhr fünfunddreißig."),
+      C(order("Es | ist | Viertel | vor | zehn.", "Noch 15 Minuten bis zehn: Es ist Viertel vor zehn."), "9:45", "a", "gr-uhrzeit-0945a", "Es ist Viertel vor zehn."),
+      C(gap(O + " (Schreib die Zahlen als Wörter.)", ["sechs Uhr dreißig", "6 Uhr 30"], "Offiziell: sechs Uhr dreißig. Im Alltag sagt man: halb sieben."), "6:30", "o", "gr-uhrzeit-0630o", "Es ist sechs Uhr dreißig."),
+      C(fix("Es ist zwölf Uhr fünfundfünfzig.", "Es ist ein Uhr fünfundfünfzig.", "Der kleine Zeiger ist fast bei 1, aber es ist noch zwölf: zwölf Uhr fünfundfünfzig."), "12:55", "o", "gr-uhrzeit-1255o", "Es ist zwölf Uhr fünfundfünfzig."),
+      C(order("Es | ist | zwei | Uhr | zehn.", "Offiziell: erst die Stunde, dann „Uhr“, dann die Minuten."), "2:10", "o", "gr-uhrzeit-0210o", "Es ist zwei Uhr zehn."),
+    ],
+  });
+})();
+
   window.DMGrammatik = TOPICS;
   if (typeof module !== 'undefined' && module.exports) module.exports = TOPICS;
 })();

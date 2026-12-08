@@ -1806,6 +1806,14 @@
     });
   }
 
+  /* analogue clock as SVG ("7:15"): Erste Schritte (clock cards) and the grammar trainer (topic Uhrzeit) */
+  DM.clockSvg = (time, size = 96, cls = 'es-clock') => {
+    const [h, m] = String(time).split(':').map(Number), ha = ((h % 12) + m / 60) * 30, ma = m * 6, r = d => d * Math.PI / 180;
+    const ticks = Array.from({ length: 12 }, (_, i) => { const a = r(i * 30), r1 = i % 3 ? 40 : 36;
+      return `<line x1="${50 + r1 * Math.sin(a)}" y1="${50 - r1 * Math.cos(a)}" x2="${50 + 44 * Math.sin(a)}" y2="${50 - 44 * Math.cos(a)}" stroke="currentColor" stroke-width="${i % 3 ? 1.5 : 3}" stroke-linecap="round"/>`; }).join('');
+    return `<svg class="${cls}" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="Uhr: ${x(time)}"><circle cx="50" cy="50" r="47" fill="var(--es-clock-bg,#fff)" stroke="currentColor" stroke-width="3"/>${ticks}<line x1="50" y1="50" x2="${50 + 24 * Math.sin(r(ha))}" y2="${50 - 24 * Math.cos(r(ha))}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="${50 + 36 * Math.sin(r(ma))}" y2="${50 - 36 * Math.cos(r(ma))}" stroke="#d7263d" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="currentColor"/></svg>`;
+  };
+
   /* Footer-Jahr */
   const y = $('#dm-year'); if (y) y.textContent = new Date().getFullYear();
 

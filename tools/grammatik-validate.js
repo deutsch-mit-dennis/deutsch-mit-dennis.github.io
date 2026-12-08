@@ -1,7 +1,7 @@
 // node validate.js  – checks grammatik-data.js
 global.window = {};
 const T = require(require('path').join(__dirname, '..', 'grammatik-data.js'));
-const IDS = ['a1-praesens', 'a1-haben-sein', 'a1-fragen', 'artikel-genus', 'a1-plural', 'a1-negation', 'a1-possessiv', 'a1-trennbare-verben', 'a1-modalverben', 'a1-imperativ', 'a1-lokale-praepositionen', 'wortstellung', 'a1-konnektoren', 'a1-perfekt', 'a2-praeteritum-war-hatte', 'a2-dass-wenn', 'a2-weil-denn', 'a2-komparativ', 'a2-reflexive-verben', 'a2-kasus', 'personalpronomen', 'a2-praepositionen-dativ-akkusativ', 'a2-wechselpraepositionen', 'zeitangaben', 'a2-adjektivendungen', 'b1-relativsatz', 'b1-konjunktiv2', 'b1-passiv', 'b1-verben-praepositionen', 'b1-praeteritum', 'plusquamperfekt', 'b1-als-wenn', 'futur', 'b1-genitiv', 'infinitiv-zu', 'b1-um-zu-damit', 'b2-indirekte-rede', 'b2-nominalisierung', 'b2-passiv-modalverb', 'b2-partizipialattribute'];
+const IDS = ['a1-praesens', 'a1-haben-sein', 'a1-fragen', 'artikel-genus', 'a1-plural', 'a1-negation', 'a1-possessiv', 'a1-trennbare-verben', 'a1-modalverben', 'a1-imperativ', 'a1-lokale-praepositionen', 'wortstellung', 'a1-konnektoren', 'a1-perfekt', 'a2-praeteritum-war-hatte', 'a2-dass-wenn', 'a2-weil-denn', 'a2-komparativ', 'a2-reflexive-verben', 'a2-kasus', 'personalpronomen', 'a2-praepositionen-dativ-akkusativ', 'a2-wechselpraepositionen', 'zeitangaben', 'a2-adjektivendungen', 'b1-relativsatz', 'b1-konjunktiv2', 'b1-passiv', 'b1-verben-praepositionen', 'b1-praeteritum', 'plusquamperfekt', 'b1-als-wenn', 'futur', 'b1-genitiv', 'infinitiv-zu', 'b1-um-zu-damit', 'b2-indirekte-rede', 'b2-nominalisierung', 'b2-passiv-modalverb', 'b2-partizipialattribute', 'uhrzeit'];
 const LANGS = ['en','uk','ru','ar','fa','tr','es','it'];
 const err = []; const E = (id, m) => err.push(id + ': ' + m);
 const ids = T.map(t => t.id);
@@ -45,7 +45,8 @@ for (const t of T) {
     } else if (it.t === 'fix') {
       if (!it.good || !it.bad || it.good === it.bad) E(w, 'fix');
     } else E(w, 'unknown type ' + it.t);
-    const key = it.q || it.sol || it.good; if (seenQ.has(key)) E(w, 'duplicate prompt with ' + seenQ.get(key)); seenQ.set(key, w);
+    const key = (it.q || it.sol || it.good) + (it.clock ? '@' + it.clock + it.reg : ''); // clock items share their prompt, the clock differs
+    if (it.clock && (!/^\d{1,2}:\d\d$/.test(it.clock) || !['o', 'a'].includes(it.reg) || !it.key || !it.say)) E(w, 'clock item needs clock, reg, key, say'); if (seenQ.has(key)) E(w, 'duplicate prompt with ' + seenQ.get(key)); seenQ.set(key, w);
   });
   for (const k of ['mc', 'gap', 'order', 'fix']) if (!types[k]) E(id, 'no item of type ' + k);
   console.log(id.padEnd(36), String(t.items.length).padStart(2), JSON.stringify(types));

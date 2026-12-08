@@ -1,4 +1,5 @@
-// Adds every word card and sentence of "Erste Schritte" (erste-schritte-data.js) to tools/tts/manifest.json.
+// Adds every word card and sentence of "Erste Schritte" (erste-schritte-data.js) to tools/tts/manifest.json,
+// plus the recorded answers of the grammar topic "uhrzeit" (grammatik-data.js, keys gr-uhrzeit-*).
 // Keys: es-<topic>-<n> (cards) and es-<topic>-s<n> (sentences) – the same keys erste-schritte.js plays.
 // A changed text replaces the entry, so audio.yml records it again. Run: node tools/sync-erste-schritte-audio.mjs
 import { readFile, writeFile } from 'node:fs/promises';
@@ -19,8 +20,16 @@ const put = (key, voice, text) => {
 };
 for (const t of ES.topics) {
   t.items.forEach((it, i) => put(`es-${t.id}-${i}`, 'f1', (it.say || (it.art ? `${it.art} ${it.w}` : it.w)).replace(' · ', ', ')));
+  // clock cards: the official reading has its own recording (es-uhrzeit-<n>o)
+  t.items.forEach((it, i) => { if (it.sayOff) put(`es-${t.id}-${i}o`, 'f1', it.sayOff); });
   // dialogues: two voices take turns
   t.sentences.forEach(([s, say], i) => put(`es-${t.id}-s${i}`, i % 2 ? 'm1' : 'f2', say || s));
+}
+// grammar trainer: clock items (topic "uhrzeit") with their own recording key gr-uhrzeit-* (es-uhrzeit-* come from above)
+{
+  const g = { window: {} }; vm.createContext(g);
+  vm.runInContext(await readFile(new URL('grammatik-data.js', root), 'utf8'), g);
+  for (const t of g.window.DMGrammatik) for (const it of t.items) if (it.key && it.key.startsWith('gr-')) put(it.key, 'f1', it.say);
 }
 await writeFile(file, JSON.stringify(man, null, 1) + '\n');
 console.log(`manifest: ${added} neu, ${changed} geändert, ${man.entries.length} gesamt`);

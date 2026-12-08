@@ -718,23 +718,28 @@
         title: "Die Uhrzeit",
         intro:
           "Wie spät ist es? Lerne die Uhrzeit offiziell (Radio, Bahn, Termin) und im Alltag.",
-        tip: "Offiziell: 9:30 = neun Uhr dreißig. Im Alltag: halb zehn – die halbe Stunde VOR zehn!",
+        tip: "Offiziell: 9:30 = neun Uhr dreißig. Im Alltag: halb zehn – die halbe Stunde VOR zehn! Offiziell sagt man „ein Uhr“, nicht „eins Uhr“.",
         items: [
-          ["8:00", "acht Uhr", "Es ist acht Uhr."],
-          [
-            "9:30",
-            "halb zehn",
-            "Es ist halb zehn. Offiziell: neun Uhr dreißig.",
-          ],
-          ["7:15", "Viertel nach sieben", "Es ist Viertel nach sieben."],
-          ["10:45", "Viertel vor elf", "Es ist Viertel vor elf."],
-          ["6:05", "fünf nach sechs", "Es ist fünf nach sechs."],
-          ["11:50", "zehn vor zwölf", "Es ist zehn vor zwölf."],
-          ["3:20", "zwanzig nach drei", "Es ist zwanzig nach drei."],
-          ["1:30", "halb zwei", "Es ist halb zwei."],
-          ["12:00", "zwölf Uhr", "Es ist zwölf Uhr. Mittag."],
-          ["4:40", "zwanzig vor fünf", "Es ist zwanzig vor fünf."],
-        ].map(([t, w, say]) => ({ w: t, sub: w, time: t, say })),
+          // [time, im Alltag, offiziell] – both are shown on the card and both have their own recording
+          // (es-uhrzeit-<n> = im Alltag, es-uhrzeit-<n>o = offiziell; full hours: one line, one recording)
+          ["8:00", "acht Uhr", "acht Uhr"],
+          ["9:30", "halb zehn", "neun Uhr dreißig"],
+          ["7:15", "Viertel nach sieben", "sieben Uhr fünfzehn"],
+          ["10:45", "Viertel vor elf", "zehn Uhr fünfundvierzig"],
+          ["6:05", "fünf nach sechs", "sechs Uhr fünf"],
+          ["11:50", "zehn vor zwölf", "elf Uhr fünfzig"],
+          ["3:20", "zwanzig nach drei", "drei Uhr zwanzig"],
+          ["1:30", "halb zwei", "ein Uhr dreißig"],
+          ["12:00", "zwölf Uhr", "zwölf Uhr"],
+          ["4:40", "zwanzig vor fünf", "vier Uhr vierzig"],
+        ].map(([t, w, off]) => ({
+          w: t,
+          sub: w,
+          off,
+          time: t,
+          say: `Es ist ${w}.${t === "12:00" ? " Mittag." : ""}`,
+          ...(off !== w ? { sayOff: `Es ist ${off}.` } : {}),
+        })),
         sentences: [
           [
             "Wie spät ist es? – Es ist halb drei.",

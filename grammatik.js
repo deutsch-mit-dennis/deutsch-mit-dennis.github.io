@@ -12,7 +12,7 @@
      in the data are skipped; topics without a theme land in the last group. */
   const THEMES = [
     { key: "verben", name: "Verben", ids: ["a1-praesens", "a1-haben-sein", "a1-trennbare-verben", "a1-modalverben", "a1-imperativ", "a2-reflexive-verben", "b1-konjunktiv2", "b1-passiv"] },
-    { key: "zeiten", name: "Zeiten: gestern, heute, morgen", ids: ["zeitangaben", "a1-perfekt", "a2-praeteritum-war-hatte", "futur", "b1-praeteritum", "plusquamperfekt"] },
+    { key: "zeiten", name: "Zeiten: gestern, heute, morgen", ids: ["uhrzeit", "zeitangaben", "a1-perfekt", "a2-praeteritum-war-hatte", "futur", "b1-praeteritum", "plusquamperfekt"] },
     { key: "artikel", name: "Artikel, Nomen und Fälle", ids: ["artikel-genus", "personalpronomen", "a1-plural", "a1-possessiv", "a2-kasus", "b1-genitiv"] },
     { key: "praep", name: "Präpositionen", ids: ["a1-lokale-praepositionen", "a2-praepositionen-dativ-akkusativ", "a2-wechselpraepositionen", "b1-verben-praepositionen"] },
     { key: "fragen", name: "Fragen und Nein sagen", ids: ["a1-fragen", "a1-negation"] },
@@ -88,8 +88,8 @@
     t.items.filter((_, i) => (peek(t.id).mastered || {})[i] > 0).length;
 
   /* ---------- small view helpers ---------- */
-  const say = (text, label = "") =>
-    `<button type="button" class="dm-btn dm-btn-quiet dm-speak gr-say" data-gr-say="${esc(plain(text))}" aria-label="Vorlesen: ${esc(plain(text))}"><span aria-hidden="true">🔊</span>${label ? " " + esc(label) : ""}</button>`;
+  const say = (text, label = "", key = "") =>
+    `<button type="button" class="dm-btn dm-btn-quiet dm-speak gr-say" data-gr-say="${esc(plain(text))}"${key ? ` data-gr-key="${esc(key)}"` : ""} aria-label="Vorlesen: ${esc(plain(text))}"><span aria-hidden="true">🔊</span>${label ? " " + esc(label) : ""}</button>`;
   const ring = (pct, done) => {
     const r = 17,
       c = 2 * Math.PI * r,
@@ -115,7 +115,7 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-gr-say]");
     if (!b) return;
-    if (DM.speak) DM.speak(b.dataset.grSay, { rate: 0.9 });
+    if (DM.speak) DM.speak(b.dataset.grSay, { rate: 0.9, key: b.dataset.grKey });
   });
 
   /* ---------- overview ---------- */
@@ -254,13 +254,18 @@
       return null;
     return q.replace("___", ans);
   }
+  const REG = { o: "offiziell", a: "im Alltag" };
+  // fix/order items carry no register in their text: add it there
+  const clockTag = (it) =>
+    it.clock ? `🕘 ${it.clock}${it.q ? "" : ` (${REG[it.reg]})`} – ` : "";
   const promptText = (it) =>
-    it.t === "fix"
+    clockTag(it) +
+    (it.t === "fix"
       ? "Welcher Satz ist richtig?"
       : it.t === "order"
         ? "Bau den Satz: " +
           [...it.words].sort((a, b) => a.localeCompare(b, "de")).join(" / ")
-        : it.q;
+        : it.q);
 
   /* ---------- practice round ---------- */
   let round = null;
@@ -322,7 +327,7 @@
       body = `<p class="gr-sr" id="gr-line-l">Dein Satz:</p><div class="gr-line" id="gr-line" lang="de" role="group" aria-labelledby="gr-line-l"></div><p class="gr-sr" id="gr-pool-l">Wörter zur Auswahl:</p><div class="gr-pool" id="gr-pool" lang="de" role="group" aria-labelledby="gr-pool-l"></div><div class="dm-row gr-order-actions"><button type="button" class="dm-btn" id="gr-check" disabled>Prüfen</button><button type="button" class="dm-btn dm-btn-quiet" id="gr-clear">Neu anfangen</button></div>`;
     }
     stage.innerHTML = `<div class="gr-bar"><span id="gr-count">Aufgabe ${R.pos + 1} von ${total}</span><div class="dm-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${R.pos}" aria-label="Fortschritt in dieser Runde"><i style="width:${Math.round((R.pos / total) * 100)}%"></i></div></div>
-      <div class="dm-card gr-item gr-t-${it.t}"><h2 class="gr-task" id="gr-task" tabindex="-1">${TASK[it.t]}</h2>${body}
+      <div class="dm-card gr-item gr-t-${it.t}"><h2 class="gr-task" id="gr-task" tabindex="-1">${it.clock ? "Wie spät ist es?" : TASK[it.t]}</h2>${it.clock && DM.clockSvg ? `<div class="gr-clock">${DM.clockSvg(it.clock, 132, "gr-clock-svg")}<span class="gr-reg gr-reg-${it.reg}">${REG[it.reg]}</span></div>` : ""}${body}
       <div class="gr-fb" id="gr-fb" role="status" aria-live="polite"></div>
       <div class="dm-row gr-next-row"><button type="button" class="dm-btn" id="gr-next" hidden>${R.pos + 1 < total ? "Weiter" : "Ergebnis"} <span aria-hidden="true">▶</span></button></div></div>
       <p class="dm-small gr-leave"><a href="#grammatik/${t.id}">Zur Regel</a></p>`;
@@ -345,6 +350,7 @@
               src: "Grammatik: " + t.title,
               level: t.level,
               hint: it.why,
+              ...(it.key ? { speak: it.say, lkey: it.key } : {}),
               opts:
                 it.t === "mc"
                   ? [...it.opts]
@@ -356,14 +362,19 @@
           /* notebook is optional */
         }
       }
-      const full = fullSentence(it),
+      const full = it.say || fullSentence(it),
         sol = solution(it);
       const fb = $("#gr-fb");
       fb.className = "gr-fb " + (ok ? "is-ok" : "is-bad");
       fb.innerHTML = `<p class="gr-fb-head">${ok ? '<span aria-hidden="true">✓</span> Richtig!' : '<span aria-hidden="true">✗</span> Leider falsch.'}</p>
         ${ok && opts.spell ? `<p>So schreibt man es richtig: <b lang="de">${esc(opts.spell)}</b></p>` : ""}
         ${!ok ? `<p>Richtig ist: <b lang="de">${esc(sol)}</b></p>` : ""}
-        <p class="gr-why">${esc(it.why)}</p>${full ? `<p class="gr-fb-say">${say(full, "Anhören")}</p>` : ""}`;
+        <p class="gr-why">${esc(it.why)}</p>${full ? `<p class="gr-fb-say">${say(full, "Anhören", it.key)}</p>` : ""}`;
+      // clock items: after a mistake the right time is read out at once
+      if (!ok && it.key) {
+        const sb = fb.querySelector(".gr-say");
+        if (sb) sb.click();
+      }
       const q = $("#gr-q");
       if (q && (it.q.match(/___/g) || []).length === 1 && !/…/.test(sol))
         q.innerHTML = blankHtml(it.q, opts.spell || sol);
@@ -529,7 +540,7 @@
       `<div class="dm-card gr-result${pass ? " is-pass" : ""}"><h2 id="gr-res-h" tabindex="-1">Dein Ergebnis</h2>
       <div class="gr-score">${ring(pct, pass)}<p><b>${R.right} von ${total}</b> richtig (${pct} %)</p></div>
       <p class="gr-msg">${esc(msg)}${pass && !wasDone ? ' <span aria-hidden="true">🎉</span>' : ""}</p>
-      ${wrong.length ? `<div class="gr-review"><h3>Das war noch schwer</h3><ul>${wrong.map((it) => `<li><span lang="de">${it.t === "mc" || it.t === "gap" ? ((it.q.match(/___/g) || []).length === 1 && !/…/.test(solution(it)) ? blankHtml(it.q, solution(it)) : esc(it.q) + " → <b>" + esc(solution(it)) + "</b>") : esc(solution(it))}</span><small>${esc(it.why)}</small></li>`).join("")}</ul>${window.DMFehler ? '<p class="dm-small">Diese Aufgaben stehen jetzt in <a href="#fehler">Meine Fehler</a>. Dort kannst du sie wiederholen.</p>' : ""}</div>` : ""}
+      ${wrong.length ? `<div class="gr-review"><h3>Das war noch schwer</h3><ul>${wrong.map((it) => `<li><span lang="de">${esc(clockTag(it))}${it.t === "mc" || it.t === "gap" ? ((it.q.match(/___/g) || []).length === 1 && !/…/.test(solution(it)) ? blankHtml(it.q, solution(it)) : esc(it.q) + " → <b>" + esc(solution(it)) + "</b>") : esc(solution(it))}</span><small>${esc(it.why)}</small></li>`).join("")}</ul>${window.DMFehler ? '<p class="dm-small">Diese Aufgaben stehen jetzt in <a href="#fehler">Meine Fehler</a>. Dort kannst du sie wiederholen.</p>' : ""}</div>` : ""}
       <div class="dm-row gr-result-actions">${pass ? next + again : again + next}</div>
       <p class="dm-small gr-result-links"><a href="#grammatik/${t.id}">Zur Regel</a> · <a href="#grammatik">Alle Themen</a></p></div>`;
     $("#gr-again").onclick = () => {

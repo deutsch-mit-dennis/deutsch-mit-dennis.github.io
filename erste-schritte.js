@@ -52,17 +52,8 @@
     return (it.tr.split("|")[i] || "").trim();
   };
   const RTL = { ar: 1 };
-  function clockSvg(time, size = 96) {
-    const [h, m] = time.split(":").map(Number),
-      ha = ((h % 12) + m / 60) * 30,
-      ma = m * 6;
-    const ticks = Array.from({ length: 12 }, (_, i) => {
-      const a = (i * 30 * Math.PI) / 180,
-        r1 = i % 3 ? 40 : 36;
-      return `<line x1="${50 + r1 * Math.sin(a)}" y1="${50 - r1 * Math.cos(a)}" x2="${50 + 44 * Math.sin(a)}" y2="${50 - 44 * Math.cos(a)}" stroke="currentColor" stroke-width="${i % 3 ? 1.5 : 3}" stroke-linecap="round"/>`;
-    }).join("");
-    return `<svg class="es-clock" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="Uhr: ${x(time)}"><circle cx="50" cy="50" r="47" fill="var(--es-clock-bg,#fff)" stroke="currentColor" stroke-width="3"/>${ticks}<line x1="50" y1="50" x2="${50 + 24 * Math.sin((ha * Math.PI) / 180)}" y2="${50 - 24 * Math.cos((ha * Math.PI) / 180)}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="${50 + 36 * Math.sin((ma * Math.PI) / 180)}" y2="${50 - 36 * Math.cos((ma * Math.PI) / 180)}" stroke="#d7263d" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="currentColor"/></svg>`;
-  }
+  // analogue clock: shared with the grammar trainer (DM.clockSvg in site.js)
+  const clockSvg = (time, size = 96) => DM.clockSvg(time, size, "es-clock");
   /* the picture side of an item: photo, emoji, colour, clock or big text */
   function visual(t, it, big = false) {
     if (it.color)
@@ -106,7 +97,16 @@
   }
 
   /* ---------- topic page ---------- */
+  /* clock card: the time once, then two lines to tap – offiziell and im Alltag (full hours: one line) */
+  function clockCard(t, it, i) {
+    const tr = trOf(it),
+      line = (cls, tag, text, say, key) =>
+        `<button type="button" class="es-cbtn ${cls}" data-say="${x(say)}" data-key="${key}" aria-label="${x(tag)}: ${x(text)} – anhören"><small>${x(tag)}</small><b>${x(text)}</b><span class="es-cplay" aria-hidden="true">🔊</span></button>`;
+    return `<li class="es-card es-card-clock"><div class="es-cclock"><span class="es-vis">${visual(t, it)}</span><span class="es-word">${x(it.w)}</span>${tr ? `<span class="es-tr" lang="${lang}" dir="${RTL[lang] ? "rtl" : "ltr"}">${x(tr)}</span>` : ""}</div>
+      ${it.sayOff ? line("es-c-off", "offiziell", it.off, it.sayOff, itemKey(t, i) + "o") + line("es-c-all", "im Alltag", it.sub, sayOf(it), itemKey(t, i)) : line("es-c-both", "offiziell und im Alltag", it.sub, sayOf(it), itemKey(t, i))}</li>`;
+  }
   function card(t, it, i) {
+    if (it.time) return clockCard(t, it, i);
     const tr = trOf(it);
     return `<li class="es-card ${ART_CLS[it.art] || ""}"><button type="button" class="es-card-btn" data-say="${x(sayOf(it))}" data-key="${itemKey(t, i)}" aria-label="${x(label(it))} anhören">
       <span class="es-vis">${visual(t, it)}</span>
@@ -134,7 +134,7 @@
       ${t.id === "berufe" ? '<p class="dm-card es-more"><a href="#berufe"><b>Mehr Berufe:</b> 30 Berufe mit Arbeitsort, Dialog und Quiz →</a></p>' : ""}
       <div class="es-bar">${hasTr ? `<label class="es-lang">Übersetzung <select id="es-lang"><option value="de">keine</option>${ES.langs.map(([k, n]) => `<option value="${k}"${k === lang ? " selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}<button type="button" class="dm-btn dm-btn-quiet" id="es-all"><span aria-hidden="true">▶</span> Alle anhören</button><a class="dm-btn dm-btn-quiet" href="material/arbeitsblaetter/es-${t.id}.pdf" download target="_blank" rel="noopener"><span aria-hidden="true">📄</span> Arbeitsblatt (PDF)</a></div>
       ${t.items.some((it) => it.art) ? '<p class="es-legend"><span class="es-der">der</span> <span class="es-die">die</span> <span class="es-das">das</span> – die Farbe zeigt den Artikel.</p>' : ""}
-      <ul class="es-grid${t.kind === "phrase" ? " es-grid-phrase" : ""}${t.kind === "tile" ? " es-grid-tile" : ""}">${t.items.map((it, k) => card(t, it, k)).join("")}</ul>
+      <ul class="es-grid${t.kind === "phrase" ? " es-grid-phrase" : ""}${t.kind === "clock" ? " es-grid-clock" : ""}${t.kind === "tile" ? " es-grid-tile" : ""}">${t.items.map((it, k) => card(t, it, k)).join("")}</ul>
       <section class="dm-section es-sent" aria-labelledby="es-sent-h"><h2 id="es-sent-h">Sätze zum Nachsprechen</h2><ol>${t.sentences.map(([s, say], k) => `<li><button type="button" class="es-sbtn" data-say="${x(say || s)}" data-key="${sentKey(t, k)}"><span aria-hidden="true">🔊</span><span>${x(s)}</span></button></li>`).join("")}</ol>
         <aside class="dm-note"><p>${x(t.tip)}</p><span>– Dennis</span></aside></section>
       <section class="dm-section es-quiz" aria-labelledby="es-quiz-h"><h2 id="es-quiz-h">Üben</h2>
@@ -156,7 +156,7 @@
       };
     let stopAll = false;
     $("#es-all").onclick = function () {
-      const btns = $$(".es-card-btn", main);
+      const btns = $$(".es-card-btn, .es-cbtn", main);
       let k = 0;
       stopAll = false;
       const step = () => {

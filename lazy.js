@@ -40,16 +40,16 @@ window.DMLazy = (() => {
     "lesebuch.js?v=20261204a"
   ],
   "erste": [
-    "erste-schritte-data.js?v=20261126a",
-    "erste-schritte.js?v=20261204r3"
+    "erste-schritte-data.js?v=20261208uz1",
+    "erste-schritte.js?v=20261208uz1"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
     "bild.js?v=20261113q"
   ],
   "grammatik": [
-    "grammatik-data.js?v=20261206v1",
-    "grammatik.js?v=20261206v1"
+    "grammatik-data.js?v=20261208uz1",
+    "grammatik.js?v=20261208uz1"
   ],
   "laute": [
     "laute.js?v=20261111n"
