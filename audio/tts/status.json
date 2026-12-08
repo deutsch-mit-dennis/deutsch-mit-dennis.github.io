@@ -1,11 +1,11 @@
 {
- "run": "2026-12-08T14:55:14Z",
+ "run": "2026-12-08T20:36:07Z",
  "runs": [
   {
    "engine": "gemini",
    "created": 0,
    "open": 0,
-   "chars_this_month": 0,
+   "chars_this_month": 397,
    "monthly_limit": 160000,
    "errors": []
   },
