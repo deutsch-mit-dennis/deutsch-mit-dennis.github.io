@@ -1184,3 +1184,12 @@ main[aria-busy="true"]{opacity:.5;transition:opacity .2s .15s}
 main[aria-busy="true"]::before{content:"";position:fixed;top:0;left:0;z-index:9999;width:40%;height:4px;border-radius:0 4px 4px 0;background:var(--dm-tinte,#2443b5);animation:dm-load 1s ease-in-out infinite}
 @keyframes dm-load{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){main[aria-busy="true"]::before{animation:none;width:100%}}
+/* Share button at the end of every section title (share.js sectionButton): pill with icon + "Teilen", 44 px tap target */
+main h1 .dm-secshare{display:inline-flex;align-items:center;justify-content:center;gap:5px;vertical-align:middle;height:36px;min-width:44px;margin:-4px 0 0 10px;padding:0 12px;border:1.5px solid var(--dm-line,#d9dde3);border-radius:999px;background:var(--dm-surface,#fff);color:var(--dm-tinte,#2f5bd3);-webkit-text-fill-color:currentColor;font:700 15px/1 var(--dm-font,system-ui,sans-serif);letter-spacing:0;text-transform:none;text-shadow:none;cursor:pointer;position:relative;white-space:nowrap;animation:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+main h1 .dm-secshare::after{content:"Teilen"}
+main h1 .dm-secshare::before{content:"";position:absolute;inset:-5px -2px}  /* invisible tap area: 46 px high */
+main h1 .dm-secshare:hover{background:var(--dm-tinte-soft,#eef2ff)}
+main h1 .dm-secshare:focus-visible{outline:3px solid var(--dm-marker,#ffb400);outline-offset:2px}
+main h1 .dm-secshare svg{flex:none}
+@media (max-width:360px){main h1 .dm-secshare{padding:0 10px;margin-left:8px}}
+@media print{main h1 .dm-secshare{display:none}}

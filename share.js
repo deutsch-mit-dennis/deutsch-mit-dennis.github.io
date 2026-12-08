@@ -37,9 +37,10 @@
   }
   // app routes use upper-case levels (#niveau/B2, #material/alle/B2), the static pages lower case (/niveau/b2/, /material/b2/)
   const staticForm = (r) => r.replace(/^material\/alle\/(\w\d)$/i, (_, l) => "material/" + l.toLowerCase()).replace(/^(niveau|ueben\/sprechen)\/(\w\d)$/i, (_, a, l) => a + "/" + l.toLowerCase());
-  function pathFor(h) {
+  /* exact: the link must open the interactive exercise itself, so readable info pages (/grammatik/a1-perfekt/) are skipped */
+  function pathFor(h, exact) {
     const t = h.replace(/\/+$/, ""), r = staticForm(t);
-    if (hasPage(r)) return BASE + r + "/";
+    if (exact ? hasPage(t) === "app" : hasPage(r)) return BASE + (exact ? t : r) + "/";
     // longest app copy that is a prefix: /lieder/#a1 opens #lieder/a1 (see tools/make-share-pages.py); the rest keeps its case
     const seg = t.split("/");
     for (let n = seg.length - 1; n > 0; n--) {
@@ -49,9 +50,9 @@
     return BASE + "#" + h;
   }
 
-  function currentUrl(whole) {
+  function currentUrl(whole, exact) {
     const h = location.hash.replace(/^#\/?/, "");
-    return whole || !h ? BASE : pathFor(h);
+    return whole || !h ? BASE : pathFor(h, exact);
   }
 
   async function copy(text) {
@@ -75,15 +76,16 @@
     }
   }
 
-  function panel(url, title) {
+  function panel(url, title, text) {
     close();
+    text = text || TEXT;
     const u = encodeURIComponent(url),
-      msg = encodeURIComponent(TEXT + " " + url);
+      msg = encodeURIComponent(text + " " + url);
     const wrap = document.createElement("div");
     wrap.className = "dm-share-wrap";
     wrap.innerHTML = `<div class="dm-share" role="dialog" aria-modal="true" aria-labelledby="dm-share-h">
       <button type="button" class="dm-share-x" aria-label="Schließen">×</button>
-      <h2 id="dm-share-h">Seite teilen</h2>
+      <h2 id="dm-share-h">${text === TEXT ? "Seite teilen" : "Übung teilen"}</h2>
       <p class="dm-share-sub">${esc(title)}</p>
       <div class="dm-share-row">
         <input type="text" readonly value="${esc(url)}" aria-label="Link zur Seite">
@@ -91,7 +93,7 @@
       </div>
       <div class="dm-share-grid">
         <a href="https://wa.me/?text=${msg}" target="_blank" rel="noopener" class="s-wa">WhatsApp</a>
-        <a href="https://t.me/share/url?url=${u}&text=${encodeURIComponent(TEXT)}" target="_blank" rel="noopener" class="s-tg">Telegram</a>
+        <a href="https://t.me/share/url?url=${u}&text=${encodeURIComponent(text)}" target="_blank" rel="noopener" class="s-tg">Telegram</a>
         <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" class="s-fb">Facebook</a>
         <a href="mailto:?subject=${encodeURIComponent("Deutsch lernen mit Dennis")}&body=${msg}" class="s-mail">E-Mail</a>
       </div>
@@ -135,30 +137,67 @@
   }
 
   async function share(opts = {}) {
-    const url = currentUrl(opts.whole),
-      title =
-        opts.whole || !location.hash.replace(/^#\/?/, "")
+    const url = currentUrl(opts.whole, opts.section),
+      title = opts.section
+        ? opts.section
+        : opts.whole || !location.hash.replace(/^#\/?/, "")
           ? "Deutsch lernen mit Dennis"
-          : document.title;
+          : document.title,
+      text = opts.section ? "„" + opts.section + "“ – kostenlos Deutsch üben mit Dennis:" : TEXT;
     const coarse = window.matchMedia && matchMedia("(pointer:coarse)").matches;
     if (navigator.share && coarse) {
       try {
-        await navigator.share({ title, text: TEXT, url });
-        track("native");
+        await navigator.share({ title, text, url });
+        track(opts.section ? "native-section" : "native");
         return;
       } catch (e) {
         if (e && e.name === "AbortError") return;
       }
     }
-    panel(url, title);
+    panel(url, title, text);
   }
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-share]");
     if (!b) return;
     e.preventDefault();
-    share({ whole: b.dataset.share === "site" });
+    const h1 = b.classList.contains("dm-secshare") && b.closest("h1");
+    share({ whole: b.dataset.share === "site", section: h1 ? sectionTitle(h1) : "" });
   });
+
+  /* Share button next to the title of every section/exercise (#route): on phones the header button is hidden (site.css),
+     so this is the only way to pass on exactly this exercise. Icon + short label, sits at the end of the <h1>;
+     the label comes from CSS (::after), so h1.textContent stays unchanged for other scripts. */
+  const sectionTitle = (h1) => h1.textContent.replace(/\s+/g, " ").trim().replace(/^[^\p{L}\p{N}„"]+/u, "").slice(0, 90);
+  const NOSHARE = /^(start)?$|(^|\/)(run|ergebnis)(\/|$)/;
+  let secQueued = false;
+  function sectionButton() {
+    secQueued = false;
+    const main = document.getElementById("main");
+    if (!main) return;
+    const h = location.hash.replace(/^#\/?/, "");
+    const h1 = NOSHARE.test(h) ? null : [...main.querySelectorAll("h1")].find((e) => e.offsetParent !== null || e.getClientRects().length);
+    main.querySelectorAll(".dm-secshare").forEach((b) => { if (b.parentElement !== h1) b.remove(); });
+    if (!h1 || h1.querySelector(".dm-secshare") || !sectionTitle(h1)) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "dm-secshare"; b.setAttribute("data-share", "");
+    b.setAttribute("aria-label", "Diese Übung teilen"); b.title = "Diese Übung teilen";
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+    h1.appendChild(b);
+  }
+  function queueSection() {
+    if (secQueued) return;
+    secQueued = true;
+    requestAnimationFrame(sectionButton);
+  }
+  function watchMain() {
+    const main = document.getElementById("main");
+    if (!main) return;
+    new MutationObserver(queueSection).observe(main, { childList: true, subtree: true });
+    window.addEventListener("hashchange", queueSection);
+    queueSection();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchMain); else watchMain();
 
   /* Knopf oben in der Kopfzeile (neben der Glocke) – auf jeder Seite sichtbar */
   function headerButton() {
@@ -172,7 +211,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', headerButton); else headerButton();
   // fetch the page list when the browser is idle (a share click must not wait for it: navigator.share needs the click)
   setTimeout(() => (window.requestIdleCallback || setTimeout)(loadPaths), 2500);
-  document.addEventListener("pointerover", (e) => { if (e.target.closest && e.target.closest("[data-share]")) loadPaths(); }, { passive: true });
+  ["pointerover", "touchstart"].forEach((t) => document.addEventListener(t, (e) => { if (e.target.closest && e.target.closest("[data-share]")) loadPaths(); }, { passive: true }));
   setTimeout(headerButton, 1500);
 
   window.DMShare = { share, close, url: currentUrl };
