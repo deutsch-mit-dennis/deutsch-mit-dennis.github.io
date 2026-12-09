@@ -803,3 +803,5 @@ body:has(header.dm-header.menu-open) .dm-tour:not(.dm-tour-open){visibility:hidd
 @media (max-width:350px){html body header.dm-header{padding-left:6px!important;padding-right:6px!important}html body header.dm-header .logo{font-size:12px!important}}
 /* Schreib-Check note: links (e.g. Datenschutz) get a 44 px tall tap area without changing the line height */
 .sc-note a{display:inline-block;padding:13px 0;margin:-13px 0}
+/* landscape phones: header + back bar scroll away, so games (Lino …) start in the first screen */
+@media (orientation:landscape) and (max-height:500px){html body header.dm-header,html body .dm-backbar{position:relative}}
