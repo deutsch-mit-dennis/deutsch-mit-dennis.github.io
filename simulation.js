@@ -25,7 +25,7 @@
   };
   const ORDER = ['dtz', 'lid', 'telc-b1', 'dtb-b1', 'telc-b2', 'dtb-b2'];
   /* More model tests: sim/<id>-<n>.js, own route and saved state, share META and prep page with <id> */
-  const TESTS = { dtz: 3, 'dtb-b1': 3, 'dtb-b2': 3 };   // number of model tests per exam, default 2
+  const TESTS = { dtz: 3, 'dtb-b1': 4, 'dtb-b2': 4 };   // number of model tests per exam, default 2
   const count = id => TESTS[id] || 2;
   const base = id => id.replace(/-[2-9]$/, '');
   ORDER.filter(id => id !== 'lid').forEach(id => { for (let n = 2; n <= count(id); n++) META[`${id}-${n}`] = { ...META[id], short: `${META[id].short} · Test ${n}` }; });
@@ -51,7 +51,7 @@
   const downloads = id => id === 'lid'
     ? [[`${DL}lid-test-1.pdf`, '📄 Probetest 1 (PDF)'], [`${DL}lid-test-2.pdf`, '📄 Probetest 2 (PDF)']]
     : [[`${DL}${id}-schriftlich.pdf`, '📄 Schriftliche Prüfung (PDF)'], [`${DL}${id}-hoeren.pdf`, '📄 Nur Hörverstehen (PDF)'], [`${DL}${id}-hoeren.mp3`, '🎧 Hörverstehen als MP3', 'mp3'], ...(base(id) === 'dtz' ? [['material/dtz-uebung-sprechen-schreiben.pdf', '📄 Übungsheft Sprechen Teil 2 + 3 und Schreiben (PDF)']] : [])];
-  const MP3_MIN = { dtz: 17, 'telc-b1': 18, 'dtb-b1': 20, 'telc-b2': 18, 'dtb-b2': 25, 'dtz-2': 15, 'telc-b1-2': 13, 'dtb-b1-2': 19, 'telc-b2-2': 13, 'dtb-b2-2': 18, 'dtz-3': 13, 'dtb-b1-3': 15, 'dtb-b2-3': 16 };
+  const MP3_MIN = { dtz: 17, 'telc-b1': 18, 'dtb-b1': 20, 'telc-b2': 18, 'dtb-b2': 25, 'dtz-2': 15, 'telc-b1-2': 13, 'dtb-b1-2': 19, 'telc-b2-2': 13, 'dtb-b2-2': 18, 'dtz-3': 13, 'dtb-b1-3': 15, 'dtb-b2-3': 16, 'dtb-b1-4': 15, 'dtb-b2-4': 14 };
   const hasPaper = id => id === 'lid' || id in MP3_MIN;
   const dlLink = ([href, label, kind]) => `<a class="dm-btn dm-btn-quiet" href="${href}?v=${V}" download${kind === 'mp3' ? '' : ' target="_blank" rel="noopener"'}>${label}</a>`;
   /* compact row (running exam) */
@@ -277,7 +277,7 @@
       return `<a class="sim-card dm-g-${m.g}" href="#simulation/${id}"><span class="dm-tag">${e(m.who)}</span><b>${e(m.title)}</b><span class="sim-dur">${blockTimes(m)}</span><span class="sim-tests">${id === 'lid' ? 'Fragen jedes Mal neu gemischt' : `${count(id)} Modelltests${family(id).some(v => knownTest(v)) ? ` · ${family(id).filter(v => knownTest(v)).length} schon gemacht` : ''}`}</span><span class="sim-secs">${m.secs.map(([t, min, prep]) => `<i>${e(t)} · ${min} Min.${prep ? ` (+${prep} Vorb.)` : ''}</i>`).join('')}</span>${status}</a>`;
     };
     DM.page(`${DM.crumbs([['Prüfungstraining', '#pruefung'], ['Prüfungssimulationen']])}
-      <div class="dm-head"><h1>Prüfungssimulationen</h1><p class="dm-lead"><b>${ORDER.length} Prüfungen · ${TOTAL_TESTS()} Modelltests.</b> DTZ, DTB B1 und DTB B2 haben je drei Modelltests, telc B1 und telc B2 je zwei. Beim Test „Leben in Deutschland“ werden die Fragen jedes Mal neu gemischt. Alles mit der echten Zeit für jeden Prüfungsteil. Am Ende siehst du deine Punkte, ob du bestanden hättest und alle Lösungen mit Erklärung.</p></div>
+      <div class="dm-head"><h1>Prüfungssimulationen</h1><p class="dm-lead"><b>${ORDER.length} Prüfungen · ${TOTAL_TESTS()} Modelltests.</b> DTB B1 und DTB B2 haben je vier Modelltests, der DTZ drei, telc B1 und telc B2 je zwei. Beim Test „Leben in Deutschland“ werden die Fragen jedes Mal neu gemischt. Alles mit der echten Zeit für jeden Prüfungsteil. Am Ende siehst du deine Punkte, ob du bestanden hättest und alle Lösungen mit Erklärung.</p></div>
       ${infoLink()}
       <div class="sim-grid">${ORDER.map(card).join('')}</div>
       <section class="dm-card sim-how"><h2>So läuft eine Simulation</h2>

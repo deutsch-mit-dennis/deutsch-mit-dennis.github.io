@@ -423,8 +423,8 @@
         tile("#pruefung/dtbb1", "🎯", "DTB B1 – Prüfungstraining", "Kunden-E-Mail, Notiz, Gespräche im Team"),
         tile("#vorbereitung/dtb-b1", "🧭", "Aufbau und Strategien", "Jeder Teil mit Fallen und Lernplan"),
         tile("#b1-30-tage/dtb", "📅", "B1 in 30 Tagen", "Lernplan DTB B1 Tag für Tag"),
-        ...[["dtb-b1", 1], ["dtb-b1-2", 2], ["dtb-b1-3", 3]].map(([id, n]) => mock(id, "DTB B1", n)),
-        ...[["dtb-b1", 1], ["dtb-b1-2", 2], ["dtb-b1-3", 3]].map(([id, n]) => mockPdf(id, "DTB B1", n)),
+        ...[["dtb-b1", 1], ["dtb-b1-2", 2], ["dtb-b1-3", 3], ["dtb-b1-4", 4]].map(([id, n]) => mock(id, "DTB B1", n)),
+        ...[["dtb-b1", 1], ["dtb-b1-2", 2], ["dtb-b1-3", 3], ["dtb-b1-4", 4]].map(([id, n]) => mockPdf(id, "DTB B1", n)),
       ],
     }),
     telcb2: () => ({
@@ -446,8 +446,8 @@
         tile("#vorbereitung/dtb-b2", "🧭", "Aufbau und Strategien", "Jeder Teil mit Fallen und Lernplan"),
         tile("#b2-30-tage/dtb", "📅", "B2 in 30 Tagen", "Lernplan DTB B2 Tag für Tag"),
         tile("#sprachbausteine/dtbb2", "🧩", "Sprachbausteine üben", "Mitarbeiterinfo und E-Mail mit Erklärung"),
-        ...[["dtb-b2", 1], ["dtb-b2-2", 2], ["dtb-b2-3", 3]].map(([id, n]) => mock(id, "DTB B2", n)),
-        ...[["dtb-b2", 1], ["dtb-b2-2", 2], ["dtb-b2-3", 3]].map(([id, n]) => mockPdf(id, "DTB B2", n)),
+        ...[["dtb-b2", 1], ["dtb-b2-2", 2], ["dtb-b2-3", 3], ["dtb-b2-4", 4]].map(([id, n]) => mock(id, "DTB B2", n)),
+        ...[["dtb-b2", 1], ["dtb-b2-2", 2], ["dtb-b2-3", 3], ["dtb-b2-4", 4]].map(([id, n]) => mockPdf(id, "DTB B2", n)),
       ],
     }),
     start: () => ({

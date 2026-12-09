@@ -1586,6 +1586,170 @@ add("dtb-b1-3/4.1/0", "dtb-b1", 40, LP_CHAT, [
   ],
 ]);
 
+add(
+  "dtb-b1-4/1.1/0",
+  "dtb-b1",
+  70,
+  [
+    [
+      "sich entschuldigen und den Grund nennen",
+      "entschuldig|leid|küche|arbeitsplan|plan",
+    ],
+    [
+      "die Lösung erklären (Plan korrigiert, Kontrolle am Freitag)",
+      "korrigiert|kontroll|freitag|kaya",
+    ],
+    [
+      "auf die Frage nach den Fenstern antworten (März/April, Preis)",
+      "fenster|märz|april|180",
+    ],
+    [
+      "nach einem Wunschtermin fragen und den Kontakt nennen",
+      "wunschtermin|termin|passt|0176|kaya",
+    ],
+  ],
+  [
+    [
+      EX[0],
+      `Hallo Herr Lorenz,\n\ndie neue Kollegin hat die Küche vergessen. Wir machen das jetzt. Fenster ist kein Problem, kostet 180 Euro.\n\nTschüss`,
+      [
+        "Aufgabenbewältigung: Der Grund und der Preis sind genannt. Es fehlen: eine Entschuldigung, die Kontrolle durch Frau Kaya am Freitag, der Zeitraum (März/April), die Frage nach dem Wunschtermin, die Telefonnummer.",
+        "Sprache (Kriterien II–IV): zu kurz. „Hallo“ und „Tschüss“ sind zu locker für einen Kunden.",
+      ],
+      [
+        [
+          "Fenster ist kein Problem, kostet 180 Euro.",
+          "Ihre zwölf Fenster putzen wir gern im März oder April. Das kostet 180 Euro.",
+        ],
+        ["Tschüss", "Mit freundlichen Grüßen"],
+      ],
+    ],
+    [
+      EX[1],
+      `Sehr geehrter Herr Lorenz,\n\nes tut uns leid wegen die Küche. Die Küche war nicht in dem Arbeitsplan von unsere neue Kollegin.\nJetzt der Plan ist korrigiert. Am Freitag Frau Kaya kontrolliert alles.\nWir können Ihre Fenster im März oder April putzen. Zwölf Fenster kosten 180 Euro.\nWann haben Sie Zeit? Sie können Frau Kaya anrufen: 0176 4455 2310.\n\nMit freundlichen Grüßen\nAndrea Novak\nGebäudereinigung Blitzblank`,
+      [
+        "Aufgabenbewältigung: Alle Punkte sind richtig und vollständig.",
+        "Sprache (Kriterien II–IV): höflich und klar. Fehler bei Endungen und Verbposition („wegen die Küche“, „von unsere neue Kollegin“, „Jetzt der Plan ist“, „Am Freitag Frau Kaya kontrolliert“).",
+      ],
+      [
+        ["Jetzt der Plan ist korrigiert.", "Jetzt ist der Plan korrigiert."],
+        [
+          "Am Freitag Frau Kaya kontrolliert alles.",
+          "Am Freitag kontrolliert unsere Objektleiterin, Frau Kaya, alles persönlich.",
+        ],
+      ],
+    ],
+    [
+      EX[2],
+      `Sehr geehrter Herr Lorenz,\n\nvielen Dank für Ihre Nachricht. Bitte entschuldigen Sie, dass die Mülleimer in Ihrer Küche nicht geleert wurden. Der Grund: Die Küche stand nicht im Arbeitsplan unserer neuen Kollegin.\nWir haben den Plan sofort korrigiert. Am Freitag kommt unsere Objektleiterin, Frau Kaya, und kontrolliert, ob alles sauber ist.\nIhre Fenster putzen wir sehr gern. Möglich ist das im März oder April. Für zwölf Fenster berechnen wir 180 Euro.\nHaben Sie schon einen Wunschtermin? Sie können ihn uns per E-Mail schicken oder Frau Kaya direkt anrufen: 0176 4455 2310.\n\nMit freundlichen Grüßen\nAndrea Novak\nGebäudereinigung Blitzblank`,
+      [
+        "Aufgabenbewältigung: vollständig und kundenfreundlich, der Grund wird ohne Ausrede genannt.",
+        "Sprache (Kriterien II–IV): sicher und gut gegliedert, Nebensätze korrekt („dass …“, „ob …“).",
+      ],
+      [],
+    ],
+  ],
+);
+add(
+  "dtb-b1-4/3.1/0",
+  "dtb-b1",
+  15,
+  [
+    ["Wer? (Name, Firma, Kontakt)", "wagner|sanitätshaus|mobil|0201"],
+    ["Problem", "rollstuhl|krankenkasse|genehmigung|donnerstag|montag"],
+    ["Lösung bis dahin", "leihrollstuhl|morgen|vormittag|kostenlos"],
+    ["Was tun? (bis wann)", "freitag|größe|gewicht|schicken"],
+  ],
+  [
+    [
+      EX[0],
+      `Sanitätshaus hat angerufen. Rollstuhl kommt später. Bitte Gewicht schicken.`,
+      [
+        "Inhalt: Das Problem ist ungefähr klar. Es fehlen: Name und Nummer, der Grund und der neue Termin, der Leihrollstuhl, die Körpergröße und die Frist.",
+        "Sprache: „Sanitätshaus“ reicht nicht – Frau Petrović weiß nicht, wen sie kontaktieren soll.",
+      ],
+      [
+        [
+          "Rollstuhl kommt später.",
+          "Rollstuhl für Herrn Krause kommt erst Donnerstagnachmittag (Krankenkasse hat noch nicht zugestimmt)",
+        ],
+        [
+          "Bitte Gewicht schicken.",
+          "Bis Freitag Größe und Gewicht von Herrn Krause an Herrn Wagner schicken: 0201 36 42 08",
+        ],
+      ],
+    ],
+    [
+      EX[1],
+      `Wer: Herr Wagner, Sanitätshaus Mobil\nProblem: Rollstuhl für Herrn Krause kommt nicht Montag, Krankenkasse fehlt noch – Lieferung Donnerstagnachmittag\nLösung: Leihrollstuhl morgen\nWas tun: Größe und Gewicht schicken`,
+      [
+        "Inhalt: Wer, Problem und Lösung stimmen. Es fehlen die Telefonnummer, „Vormittag“ und „kostenlos“ beim Leihrollstuhl und die Frist (bis Freitag).",
+        "Sprache: gut lesbar.",
+      ],
+      [
+        ["Leihrollstuhl morgen", "morgen Vormittag Leihrollstuhl, kostenlos"],
+        [
+          "Größe und Gewicht schicken",
+          "bis Freitag Größe und Gewicht an Herrn Wagner schicken (Tel. 0201 36 42 08)",
+        ],
+      ],
+    ],
+    [
+      EX[2],
+      `Wer: Herr Wagner, Sanitätshaus Mobil, Tel. 0201 36 42 08\nProblem: Rollstuhl für Herrn Krause kommt nicht am Montag – Genehmigung der Krankenkasse fehlt noch (kommt wohl Mittwoch); neue Lieferung Donnerstagnachmittag\nLösung: morgen Vormittag Leihrollstuhl, kostenlos\nWas tun: bis Freitag Körpergröße und Gewicht von Herrn Krause an Herrn Wagner schicken (für den neuen Rollstuhl)`,
+      [
+        "Inhalt: vollständig und richtig, mit Grund und Frist.",
+        "Sprache: kurz, klar, ohne Rückfrage verständlich.",
+      ],
+      [],
+    ],
+  ],
+);
+add("dtb-b1-4/4.1/0", "dtb-b1", 40, LP_CHAT, [
+  [
+    EX[0],
+    `App ist doof. Papier ist besser!!`,
+    [
+      "Aufgabenbewältigung: Eine Meinung ist erkennbar. Eine Begründung und ein Vorschlag fehlen.",
+      "Sprache (Kriterien II–IV): viel zu kurz, ohne Anrede und Gruß. „doof“ und die Ausrufezeichen klingen unhöflich.",
+    ],
+    [
+      ["App ist doof.", "Ich finde die Idee mit der App nicht so gut,"],
+      [
+        "Papier ist besser!!",
+        "weil ich lieber auf den Plan an der Wand schaue. Vielleicht können wir beides machen?",
+      ],
+    ],
+  ],
+  [
+    EX[1],
+    `Hallo Monika,\ndie App finde ich gut, weil ich kann dann den Plan auf dem Handy sehen. Tauschen mit Kollegen ist auch einfacher. Aber mein Kollege Ahmet hat kein Smartphone. Vielleicht wir können den Plan noch ein paar Monate aufhängen?\nGruß Elena`,
+    [
+      "Aufgabenbewältigung: Meinung, Begründung, ein Problem und ein Vorschlag sind da.",
+      "Sprache (Kriterien II–IV): verständlich und freundlich. Fehler bei der Verbposition („weil ich kann“, „Vielleicht wir können“).",
+    ],
+    [
+      [
+        "…, weil ich kann dann den Plan auf dem Handy sehen.",
+        "…, weil ich den Plan dann auf dem Handy sehen kann.",
+      ],
+      [
+        "Vielleicht wir können den Plan noch ein paar Monate aufhängen?",
+        "Vielleicht können wir den Plan noch ein paar Monate aufhängen?",
+      ],
+    ],
+  ],
+  [
+    EX[2],
+    `Hallo Monika,\ndanke, dass du uns fragst! Ich finde die Dienstplan-App eine gute Idee. Bis jetzt muss ich am Wochenende oft extra ins Restaurant fahren, um den neuen Plan zu sehen. Und Schichten tauschen geht mit der App viel schneller. Allerdings kennen sich nicht alle im Team gut mit Apps aus. Deshalb schlage ich vor, dass wir im Dezember eine kurze Einführung machen und den Plan im Januar zusätzlich noch aufhängen.\nViele Grüße\nElena`,
+    [
+      "Aufgabenbewältigung: klare Meinung, zwei Gründe, ein Einwand und ein konkreter Vorschlag.",
+      "Sprache (Kriterien II–IV): gut verbunden (um … zu, allerdings, deshalb), passender Ton für den Team-Chat.",
+    ],
+    [],
+  ],
+]);
+
 /* ================= DTB B2 ================= */
 const LP_NOTE = (a, b, c, d, e2) => [
   ["Anrufer/in und Firma oder Einrichtung", a],
@@ -2329,6 +2493,244 @@ add(
       [
         "Aufgabenbewältigung: klare, begründete Position, überzeugendes Beispiel, fairer und genauer Vorschlag.",
         "Sprache (Kriterien II–IV): sicher und abwechslungsreich (jedoch, genauso, deshalb), Passiv und Konjunktiv II korrekt.",
+      ],
+      [],
+    ],
+  ],
+);
+
+add(
+  "dtb-b2-4/1.1/0",
+  "dtb-b2",
+  100,
+  [
+    [
+      "Dank und Entschuldigung, Kritik ist berechtigt",
+      "dank|entschuldig|bedauer|leid|berechtigt",
+    ],
+    [
+      "Grund für die Verspätung – und dass man hätte informieren müssen",
+      "hersteller|produktion|verspät|verzöger|informier",
+    ],
+    [
+      "neue Tischplatten mit Terminfrage, Abholung der Verpackung",
+      "tischplatte|kratzer|dienstag|mittwoch|verpackung|abgeholt|abholen",
+    ],
+    ["Korrektur der Rechnung", "rechnung|montage|900|storn"],
+    [
+      "10 % Rabatt auf die nächste Bestellung",
+      "10 %|10%|10 prozent|rabatt|bürogebäude",
+    ],
+    ["neuer Ansprechpartner mit Telefonnummer", "kaminski|0201"],
+  ],
+  [
+    [
+      EX[0],
+      `Sehr geehrte Frau Albrecht,\n\nentschuldigung für die Probleme. Der Hersteller hatte ein Problem. Sie bekommen neue Tischplatten. Die Montage müssen Sie nicht bezahlen. Sie bekommen 10 % Rabatt.\n\nMit freundlichen Grüßen\nOffice-Partner`,
+      [
+        "Aufgabenbewältigung: Fünf Punkte sind kurz genannt. Es fehlen: dass man die Kundin hätte informieren müssen, die Terminfrage, die Abholung der Verpackung, die neue Rechnung, der Ansprechpartner. Wofür der Rabatt gilt, bleibt unklar.",
+        "Sprache (Kriterien II–IV): etwa 35 Wörter statt 100, einfache Sätze ohne Verbindlichkeit.",
+      ],
+      [
+        [
+          "Der Hersteller hatte ein Problem.",
+          "Die Lieferung hat sich wegen eines Produktionsproblems beim Hersteller verzögert. Darüber hätten wir Sie sofort informieren müssen.",
+        ],
+        ["(fehlt)", "Die Verpackung wird bereits morgen Vormittag abgeholt."],
+      ],
+    ],
+    [
+      EX[1],
+      `Betreff: Ihre Lieferung vom 14. Januar\n\nSehr geehrte Frau Albrecht,\n\nvielen Dank für Ihre E-Mail. Sie haben recht und wir entschuldigen uns.\nDie Lieferung war zu spät, weil der Hersteller hatte ein Problem in der Produktion. Wir mussten Sie informieren, das war unser Fehler.\nFür die drei Tische mit Kratzern Sie bekommen neue Tischplatten. Wir können nächsten Dienstag oder Mittwoch kommen. Welcher Tag passt Ihnen? Die Verpackung wir holen morgen Vormittag ab.\nDie Montage war inklusive, deshalb wir stornieren die 900 Euro. Die neue Rechnung kommt per E-Mail.\nFür das neue Bürogebäude bekommen Sie 10 % Rabatt. Ihr Ansprechpartner ist jetzt Herr Kaminski, Tel. 0201 33 56 70.\n\nMit freundlichen Grüßen\nRalf Busch\nOffice-Partner GmbH`,
+      [
+        "Aufgabenbewältigung: Alle Punkte aus der Nachricht sind richtig umgesetzt.",
+        "Sprache (Kriterien II–IV): klar und höflich, aber sprachlich eher B1: Verbposition („weil der Hersteller hatte“, „Für die drei Tische … Sie bekommen“, „Die Verpackung wir holen“, „deshalb wir stornieren“). „Wir mussten Sie informieren“ sagt etwas anderes als gemeint – richtig ist der Konjunktiv II „hätten … informieren müssen“.",
+      ],
+      [
+        [
+          "Wir mussten Sie informieren, das war unser Fehler.",
+          "Wir hätten Sie über die Verspätung informieren müssen – das war unser Fehler.",
+        ],
+        [
+          "Die Verpackung wir holen morgen Vormittag ab.",
+          "Die Verpackung wird bereits morgen Vormittag abgeholt.",
+        ],
+      ],
+    ],
+    [
+      EX[2],
+      `Betreff: Ihre Beschwerde zur Lieferung vom 14. Januar\n\nSehr geehrte Frau Albrecht,\n\nhaben Sie vielen Dank für Ihre offene Rückmeldung. Ihre Kritik ist in allen Punkten berechtigt, und ich bitte Sie und Ihr Team aufrichtig um Entschuldigung.\n\nUrsache der Verspätung war ein Produktionsproblem bei unserem Hersteller. Unabhängig davon hätten wir Sie rechtzeitig informieren müssen. Dass Ihr Team eine Woche an provisorischen Tischen arbeiten musste, bedauern wir sehr.\n\nFür die drei zerkratzten Tische liefern wir Ihnen neue Tischplatten. Der Austausch wäre am kommenden Dienstag oder Mittwoch möglich; bitte teilen Sie uns mit, welcher Tag Ihnen lieber ist. Die zurückgelassene Verpackung wird bereits morgen Vormittag abgeholt.\n\nDie Montage war laut Angebot im Preis enthalten und hätte nicht berechnet werden dürfen. Die 900 Euro haben wir storniert; die korrigierte Rechnung geht Ihnen per E-Mail zu.\n\nAls Zeichen unseres Bedauerns gewähren wir Ihnen 10 % Rabatt auf Ihre Bestellung für das neue Bürogebäude. Ab sofort ist Herr Kaminski Ihr persönlicher Ansprechpartner, Tel. 0201 33 56 70.\n\nMit freundlichen Grüßen\nRalf Busch\nOffice-Partner GmbH`,
+      [
+        "Aufgabenbewältigung: alle Punkte vollständig, ohne Ausreden, mit klarem Angebot für die nächste Bestellung.",
+        "Sprache (Kriterien II–IV): professionell, sicher in Passiv und Konjunktiv II („hätten … informieren müssen“, „hätte nicht berechnet werden dürfen“), treffender Wortschatz (Ursache, zurückgelassen, Zeichen unseres Bedauerns).",
+      ],
+      [],
+    ],
+  ],
+);
+add(
+  "dtb-b2-4/3.1/0",
+  "dtb-b2",
+  20,
+  LP_NOTE(
+    "stöver|optivis|mainz|marketing",
+    "06131",
+    "änderung|messestand|medizintechnik|köln|juni",
+    "tisch|küche|kaffeemaschine|kühlschrank|logo|druckdatei|aufbau|18 uhr",
+    "angebot|mehrkosten|ende der woche",
+  ),
+  [
+    [
+      EX[0],
+      `Herr Stöver hat angerufen. Er will den Messestand ändern. Mehr Tische und eine Küche. Bitte Angebot schicken.`,
+      [
+        "Inhalt: Das Anliegen ist erkennbar. Es fehlen: Firma, Rückrufnummer, Messe mit Ort und Termin, die genaue Zahl der Tische, das neue Logo, der Aufbautermin und die Frist.",
+        "Sprache: verständlich, aber zu ungenau – Frau Neumann müsste zurückrufen und alles noch einmal fragen.",
+      ],
+      [
+        [
+          "Mehr Tische und eine Küche.",
+          "3 statt 2 Besprechungstische; zusätzlich kleine Küche (Kaffeemaschine, Kühlschrank); neues Logo",
+        ],
+        [
+          "Bitte Angebot schicken.",
+          "Bis Ende der Woche neues Angebot mit Mehrkosten an Herrn Stöver schicken: 06131 24 90 57",
+        ],
+      ],
+    ],
+    [
+      EX[1],
+      `Anrufer: Herr Stöver, Optivis, 06131 24 90 57\nAnliegen: Änderungen Messestand, Messe Köln im Juni\nDetails: 3 Tische, Küche mit Kaffeemaschine und Kühlschrank, neues Logo kommt per Mail\nZu tun: neues Angebot schicken`,
+      [
+        "Inhalt: Name, Firma, Nummer und die meisten Änderungen stimmen. Es fehlen: das genaue Messedatum (4.–7. Juni), der Hinweis, die alte Logo-Datei nicht zu verwenden, der Aufbau bis 3. Juni, 18 Uhr, die Mehrkosten und die Frist (bis Ende der Woche).",
+        "Sprache: übersichtlich.",
+      ],
+      [
+        [
+          "neues Logo kommt per Mail",
+          "neues Logo – Druckdatei kommt bis Mittwoch per Mail, alte Datei NICHT verwenden; Aufbau am 3. Juni bis 18 Uhr fertig",
+        ],
+        [
+          "neues Angebot schicken",
+          "bis Ende der Woche neues Angebot mit den Mehrkosten schicken",
+        ],
+      ],
+    ],
+    [
+      EX[2],
+      `Anrufer: Daniel Stöver, Marketingleiter, Optivis (Mainz), Tel. 06131 24 90 57\nAnliegen: Änderungen am Messestand – Fachmesse Medizintechnik, Köln, 4.–7. Juni\nDetails: 3 statt 2 Besprechungstische; zusätzlich kleine Küche mit Kaffeemaschine und Kühlschrank; neues Logo: Druckdatei kommt bis Mittwoch per Mail – alte Datei auf keinen Fall verwenden! Aufbau muss am 3. Juni bis 18 Uhr fertig sein (abends Techniktest)\nZu tun: bis Ende der Woche neues Angebot mit Mehrkosten an Herrn Stöver schicken`,
+      [
+        "Inhalt: vollständig und richtig, mit Grund für den Aufbautermin und mit Frist.",
+        "Sprache: knapp, genau, sofort verwendbar.",
+      ],
+      [],
+    ],
+  ],
+);
+add(
+  "dtb-b2-4/4.2/0",
+  "dtb-b2",
+  150,
+  LP_FORUM(
+    "vier-tage-woche|vier tage|4-tage",
+    "freier tag|freien tag|zehn stunden|10 stunden|pendel|familie|kinder|kita|kunden|erreichbar",
+  ),
+  [
+    [
+      EX[0],
+      `Hallo,\ndie Vier-Tage-Woche finde ich super. Ein Tag mehr frei ist toll. Aber zehn Stunden ist lang. Ich bin dann müde. Trotzdem ich bin dafür.\nGrüße, Olga`,
+      [
+        "Aufgabenbewältigung: Meinung, ein Vorteil und ein Nachteil sind genannt. Es gibt kein Beispiel und keinen Vorschlag.",
+        "Sprache (Kriterien II–IV): etwa 30 Wörter statt 150, einfache Hauptsätze, Verbfehler („Trotzdem ich bin“).",
+      ],
+      [
+        [
+          "Aber zehn Stunden ist lang. Ich bin dann müde.",
+          "Allerdings sind fast zehn Stunden am Tag sehr lang, sodass man abends kaum noch Kraft hat.",
+        ],
+        ["Trotzdem ich bin dafür.", "Trotzdem bin ich grundsätzlich dafür."],
+      ],
+    ],
+    [
+      EX[1],
+      `Liebe Kolleginnen und Kollegen,\n\nich möchte meine Meinung zur Vier-Tage-Woche sagen. Ich finde die Idee gut, aber ich habe auch Zweifel.\nDer Vorteil ist, dass man hat einen freien Tag mehr. Man kann Arzttermine machen und mehr Zeit mit der Familie verbringen. Außerdem man fährt einen Tag weniger zur Arbeit.\nDer Nachteil ist, dass zehn Stunden sehr lang sind. Ich arbeite im Kundenservice und nach acht Stunden am Telefon ich bin schon müde. Meine Kollegin hat zwei Kinder und die Kita schließt um 16 Uhr. Wie soll sie das machen?\nIch schlage vor, dass wir es zuerst in einer Abteilung testen.\n\nViele Grüße\nOlga Schneider, Kundenservice`,
+      [
+        "Aufgabenbewältigung: Meinung, Vor- und Nachteile, zwei Beispiele und ein Vorschlag – alles vorhanden. Der Vorschlag ist aber sehr knapp.",
+        "Sprache (Kriterien II–IV): gute Gliederung, aber zu kurz (etwa 120 statt mindestens 150 Wörter). Wiederholter Fehler bei der Verbposition („dass man hat“, „Außerdem man fährt“, „nach acht Stunden … ich bin“).",
+      ],
+      [
+        [
+          "Der Vorteil ist, dass man hat einen freien Tag mehr.",
+          "Der größte Vorteil ist, dass man einen zusätzlichen freien Tag hat.",
+        ],
+        [
+          "… und nach acht Stunden am Telefon ich bin schon müde.",
+          "… und schon nach acht Stunden am Telefon lässt meine Konzentration deutlich nach.",
+        ],
+      ],
+    ],
+    [
+      EX[2],
+      `Liebe Kolleginnen und Kollegen,\n\ndie Vier-Tage-Woche klingt zunächst verlockend, doch ich bin noch hin- und hergerissen.\n\nFür das Modell spricht vor allem der zusätzliche freie Tag. Wer weit pendelt, spart sich eine Fahrt pro Woche, und Arzttermine oder Behördengänge ließen sich endlich erledigen, ohne Überstunden abzubauen.\n\nDagegen spricht die Länge der Arbeitstage. Bei uns im Kundenservice merke ich schon nach acht Stunden am Telefon, wie meine Konzentration nachlässt. Fast zehn Stunden wären für mich kaum zu schaffen, ohne dass die Qualität leidet. Hinzu kommt, dass viele Eltern Schwierigkeiten bekämen, weil die meisten Kitas spätestens um 16 Uhr schließen.\n\nIch würde deshalb vorschlagen, das Modell zunächst freiwillig in einer Abteilung für drei Monate zu erproben. Wer lieber bei fünf Tagen bleibt, sollte das dürfen. Damit unsere Kunden uns weiterhin an fünf Tagen erreichen, bräuchten wir außerdem einen abgestimmten Plan der freien Tage. Nach der Testphase könnten wir die Erfahrungen auswerten und gemeinsam entscheiden.\n\nViele Grüße\nOlga Schneider, Kundenservice`,
+      [
+        "Aufgabenbewältigung: differenzierte Meinung, eigene Erfahrung als Beispiel, durchdachter und genauer Vorschlag.",
+        "Sprache (Kriterien II–IV): sehr gut verknüpft (doch, hinzu kommt, damit, deshalb), sicherer Konjunktiv II (ließen sich, wären, bekämen, bräuchten), präziser Wortschatz.",
+      ],
+      [],
+    ],
+  ],
+);
+add(
+  "dtb-b2-4/4.2/1",
+  "dtb-b2",
+  150,
+  LP_FORUM(
+    "ausflug|prämie",
+    "geld|team|kennenlernen|kennengelernt|steuer|gemeinschaft|kinder|gutschein|abstimm|gerecht",
+  ),
+  [
+    [
+      EX[0],
+      `Hallo,\nich will lieber Geld. Der Ausflug ist langweilig. Jedes Jahr wir fahren an den gleichen Ort. Geld kann jeder brauchen.\nGrüße, Kemal`,
+      [
+        "Aufgabenbewältigung: Meinung und zwei Gründe sind erkennbar. Die Gegenseite, ein Beispiel und ein Vorschlag fehlen.",
+        "Sprache (Kriterien II–IV): etwa 25 Wörter, einfache Sätze, Verbfehler („Jedes Jahr wir fahren“), Ton etwas abwertend („langweilig“).",
+      ],
+      [
+        [
+          "Der Ausflug ist langweilig. Jedes Jahr wir fahren an den gleichen Ort.",
+          "Leider fahren wir jedes Jahr an denselben Ort, sodass der Ausflug für viele an Reiz verloren hat.",
+        ],
+        [
+          "Geld kann jeder brauchen.",
+          "Eine Prämie hätte den Vorteil, dass jede und jeder selbst entscheiden kann, wofür das Geld verwendet wird.",
+        ],
+      ],
+    ],
+    [
+      EX[1],
+      `Hallo zusammen,\n\nich bin für die Prämie. Ich weiß, dass der Ausflug für das Team wichtig ist, aber für mich die Prämie ist besser.\nEin Vorteil von der Prämie ist, dass jeder kann selbst entscheiden, was er mit dem Geld macht. Viele Kollegen haben Kinder und können am Samstag nicht mitfahren. Letztes Jahr nur die Hälfte von meinem Team war beim Ausflug dabei.\nAber der Ausflug hat auch Vorteile. Man lernt Kollegen aus anderen Abteilungen kennen und das ist gut für die Arbeit.\nMein Vorschlag ist: Wir machen den Ausflug nur alle zwei Jahre und in den anderen Jahren gibt es die Prämie.\n\nViele Grüße\nKemal Aydın, Versand`,
+      [
+        "Aufgabenbewältigung: klare Meinung, Gründe für beide Seiten, ein konkretes Beispiel und ein eigener Vorschlag.",
+        "Sprache (Kriterien II–IV): verständlich und gut aufgebaut, aber zu kurz (etwa 110 statt mindestens 150 Wörter). Verbposition häufig falsch („für mich die Prämie ist“, „dass jeder kann“, „Letztes Jahr nur die Hälfte … war“).",
+      ],
+      [
+        [
+          "Ein Vorteil von der Prämie ist, dass jeder kann selbst entscheiden, …",
+          "Ein Vorteil der Prämie ist, dass jeder selbst entscheiden kann, …",
+        ],
+        [
+          "Letztes Jahr nur die Hälfte von meinem Team war beim Ausflug dabei.",
+          "Im letzten Jahr war nur die Hälfte meines Teams beim Ausflug dabei.",
+        ],
+      ],
+    ],
+    [
+      EX[2],
+      `Liebe Kolleginnen und Kollegen,\n\nso schön unsere Betriebsausflüge oft waren – in diesem Fall würde ich mich für die Prämie aussprechen, allerdings mit einer Einschränkung.\n\nDer größte Vorteil einer Prämie liegt darin, dass sie wirklich alle erreicht. Beim letzten Ausflug war aus meinem Team nur die Hälfte dabei: Einige hatten Schichtdienst, andere fanden am Samstag keine Kinderbetreuung. Wer nicht mitfährt, geht bisher leer aus, was ich als ungerecht empfinde.\n\nAndererseits darf man nicht unterschätzen, was ein gemeinsamer Tag bewirkt. Seit ich beim Ausflug vor zwei Jahren die Kolleginnen aus der Buchhaltung kennengelernt habe, lassen sich Rückfragen zu Rechnungen viel schneller klären. Dieser Effekt ginge mit einer reinen Geldzahlung verloren.\n\nMein Vorschlag wäre daher ein Kompromiss: Wir zahlen den größten Teil des Budgets als Prämie aus und veranstalten mit dem Rest ein kürzeres Sommerfest während der Arbeitszeit, an dem tatsächlich alle teilnehmen können.\n\nViele Grüße\nKemal Aydın, Versand`,
+      [
+        "Aufgabenbewältigung: klare, abgewogene Position, überzeugendes Beispiel, fairer Kompromissvorschlag.",
+        "Sprache (Kriterien II–IV): sicher und abwechslungsreich (so … – allerdings, andererseits, daher), Konjunktiv II und Relativsätze korrekt, präziser Wortschatz (leer ausgehen, Einschränkung).",
       ],
       [],
     ],
@@ -3569,6 +3971,9 @@ u("B2", 3, 85,
     "dtb-b1-3/1.1/0": ["CDCD", "ABCB", "AAAA"],
     "dtb-b1-3/3.1/0": ["0101", "1211", "2222"],
     "dtb-b1-3/4.1/0": ["CDCD", "ABCB", "AAAA"],
+    "dtb-b1-4/1.1/0": ["CDCD", "ABCB", "AAAA"],
+    "dtb-b1-4/3.1/0": ["1101", "1211", "2222"],
+    "dtb-b1-4/4.1/0": ["CDDD", "ABCB", "AAAA"],
     /* --- DTB B2: e-mail (1.1), phone note (3.1), Forumsbeitrag (4.2) --- */
     "dtb-b2/1.1/0": ["CDDD", "BBCC", "AAAA"],
     "dtb-b2/3.1/0": ["10201", "22111", "22222"],
@@ -3582,6 +3987,10 @@ u("B2", 3, 85,
     "dtb-b2-3/3.1/0": ["10011", "22201", "22222"],
     "dtb-b2-3/4.2/0": ["CDCD", "BBCC", "AAAA"],
     "dtb-b2-3/4.2/1": ["CDCD", "BBCC", "AAAA"],
+    "dtb-b2-4/1.1/0": ["CDCD", "ABCC", "AAAA"],
+    "dtb-b2-4/3.1/0": ["10111", "22111", "22222"],
+    "dtb-b2-4/4.2/0": ["CDCD", "BBCC", "AAAA"],
+    "dtb-b2-4/4.2/1": ["CDCD", "BBCC", "AAAA"],
   };
   const ROMAN = ["I", "II", "III", "IV"];
   const isNote = (key) => key.split("/")[1] === "3.1" && key.startsWith("dtb");

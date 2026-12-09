@@ -41,7 +41,7 @@ window.DMLazy = (() => {
   ],
   "erste": [
     "erste-schritte-data.js?v=20261208uz1",
-    "erste-schritte.js?v=20261208uz1"
+    "erste-schritte.js?v=20261209mt4"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -49,7 +49,7 @@ window.DMLazy = (() => {
   ],
   "grammatik": [
     "grammatik-data.js?v=20261208uz1",
-    "grammatik.js?v=20261208uz1"
+    "grammatik.js?v=20261209ts6"
   ],
   "laute": [
     "laute.js?v=20261111n"
@@ -59,7 +59,7 @@ window.DMLazy = (() => {
     "lid-warum.js?v=20261111m"
   ],
   "muster": [
-    "muster-data.js?v=20261111s"
+    "muster-data.js?v=20261209d4"
   ],
   "fakten": [
     "pruefung-fakten.js?v=20261125b"
@@ -91,7 +91,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "sim": [
-    "simulation.js?v=20261209pt1"
+    "simulation.js?v=20261209mt4"
   ],
   "lidt": [
     "lid-trainer.js?v=20261118c"

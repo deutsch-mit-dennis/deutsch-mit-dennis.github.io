@@ -143,10 +143,17 @@
     page(
       `${crumbs([["Üben", "#ueben"], ["Grammatik"]])}
       <header class="dm-head"><h1>Grammatik üben</h1><p class="dm-lead">Wähle ein Thema. Lies die kurze Regel. Dann übe.</p></header>
+      ${DM.themenSuche ? DM.themenSuche.html({ id: "gr-ts", label: "Was möchtest du üben?" }) : ""}
       <p class="dm-small gr-total">${doneAll} von ${T.length} Themen geschafft</p>
       <div class="gr-themes">${THEMES.map(section).join("")}</div>`,
       "gr-page",
     );
+    // area search (themensuche.js): title, topic area and level are searched; the short rule only as a fallback (typed words, no synonyms)
+    if (DM.themenSuche)
+      DM.themenSuche.wire({
+        id: "gr-ts",
+        items: () => T.map((t) => ({ t: t.title, s: `${t.level} · ${themeOf(t.id).name}`, h: `#grammatik/${t.id}`, g: themeOf(t.id).name, k: `${t.id.replace(/-/g, " ")} ${t.level}`, x: String(t.kurz || "").replace(/\*/g, "").slice(0, 300) })),
+      });
     document.querySelectorAll(".gr-theme").forEach((d) =>
       d.addEventListener("toggle", () => {
         if (d.open) openThemes.add(d.dataset.th);

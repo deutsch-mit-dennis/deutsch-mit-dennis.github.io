@@ -645,6 +645,44 @@
   const bar = (d, n) =>
     `<div class="dm-progress ku-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="Fortschritt"><i style="width:${n ? Math.round((d / n) * 100) : 0}%"></i></div>`;
 
+  // area search "Was möchtest du lernen?" (themensuche.js): every step of every level, the unit name as extra keyword
+  const tsItems = () => {
+    const out = [];
+    LEVELS.forEach((lv) => {
+      const c = DM.kurs && DM.kurs[lv];
+      if (!c) return;
+      c.units.forEach((u) =>
+        u.steps.forEach((s) => {
+          if (s.href === "#fehler") return;
+          out.push({ t: s.t, s: `Kurs ${lv} · ${u.title} · ${s.kind}`, h: s.href, g: u.title, k: `${s.kind} ${lv}` });
+        }),
+      );
+    });
+    return out;
+  };
+  const tsHtml = () => (DM.themenSuche ? DM.themenSuche.html({ id: "ku-ts", label: "Was möchtest du lernen?" }) : "");
+  // grammar topics as fallback hits when no course step fits ("Artikel" -> Grammatik üben).
+  // Short copy of grammatik-data.js [id, level, title], so the course page needs no 290 KB; the full list wins once it is loaded.
+  // New grammar topic? Regenerate with node: window.DMGrammatik.map(t => [t.id, t.level, t.title]).
+  const GR_TOPICS = [["a1-praesens","A1","Präsens: Verben im Jetzt"],["a1-haben-sein","A1","haben und sein"],["a1-fragen","A1","Fragen: Wo wohnen Sie? Haben Sie Zeit?"],["artikel-genus","A1","Artikel: der, die, das – ein, eine, kein"],["a1-plural","A1","Plural: ein Kind – zwei Kinder"],["a1-negation","A1","nicht oder kein? Nein sagen"],["a1-possessiv","A1","Mein, dein, sein, ihr: Wem gehört das?"],["a1-trennbare-verben","A1","Trennbare Verben: Ich stehe auf."],["a1-modalverben","A1","Modalverben: können, müssen, möchten, wollen, dürfen"],["a1-imperativ","A1","Imperativ: Komm! Kommen Sie!"],["a1-lokale-praepositionen","A1","Wo? Wohin? Woher? – in, nach, aus, bei, zu"],["wortstellung","A1","Wortstellung: Das Verb auf Platz 2"],["a1-konnektoren","A1","Sätze verbinden: und, aber, oder, denn"],["a1-perfekt","A1","Perfekt: Ich habe gearbeitet. Ich bin gefahren."],["a2-praeteritum-war-hatte","A2","Präteritum: war und hatte"],["a2-dass-wenn","A2","Sätze mit dass und wenn"],["a2-weil-denn","A2","Gründe nennen: weil und denn"],["a2-komparativ","A2","Vergleichen: schneller, am schnellsten"],["a2-reflexive-verben","A2","Reflexive Verben: Ich freue mich."],["a2-kasus","A2","Nominativ, Akkusativ, Dativ: der – den – dem"],["personalpronomen","A2","Personalpronomen: ich – mich – mir"],["a2-praepositionen-dativ-akkusativ","A2","Präpositionen: mit dem Bus, für den Chef"],["a2-wechselpraepositionen","A2","Wechselpräpositionen: Wo? oder Wohin?"],["zeitangaben","A2","Zeitangaben: am, um, im, seit, vor, für, ab"],["a2-adjektivendungen","A2","Adjektivendungen: ein neuer Job, die neue Wohnung"],["b1-relativsatz","B1","Relativsätze: der Arzt, den ich kenne"],["b1-konjunktiv2","B1","Konjunktiv II: wäre, hätte, würde, könnte"],["b1-passiv","B1","Passiv: Das Büro wird geputzt."],["b1-verben-praepositionen","B1","Verben mit Präposition: warten auf, worauf, darauf"],["b1-praeteritum","B1","Präteritum: ging, kam, machte"],["plusquamperfekt","B1","Plusquamperfekt: Ich hatte schon gegessen."],["b1-als-wenn","B1","Als oder wenn? Über früher erzählen"],["futur","B1","Futur I: Ich werde … machen"],["b1-genitiv","B1","Genitiv: wegen des Wetters, trotz der Probleme"],["infinitiv-zu","B1","Infinitiv mit zu: Ich versuche, pünktlich zu sein."],["b1-um-zu-damit","B1","um … zu oder damit? Ziele ausdrücken"],["b2-indirekte-rede","B2","Indirekte Rede: Er sagt, er habe keine Zeit."],["b2-nominalisierung","B2","Nominalisierung: weil es regnet → wegen des Regens"],["b2-passiv-modalverb","B2","Passiv mit Modalverb und Passiversatz"],["b2-partizipialattribute","B2","Partizipialattribute: die steigenden Preise"],["uhrzeit","A1","Die Uhrzeit: offiziell und im Alltag"]];
+  const grItems = () =>
+    (Array.isArray(window.DMGrammatik) && window.DMGrammatik.length ? window.DMGrammatik.map((g) => [g.id, g.level, g.title]) : GR_TOPICS).map(
+      ([id, lv, title]) => ({ t: title, s: `Grammatik üben · ${lv}`, h: `#grammatik/${id}`, k: `${id.replace(/-/g, " ")} ${lv}` }),
+    );
+  const tsWire = (lv) => {
+    if (!DM.themenSuche) return;
+    const mine = (i) => i.s.startsWith(`Kurs ${lv} `);
+    DM.themenSuche.wire({
+      id: "ku-ts",
+      // the open level first: its steps win a tie and come first among the good hits ("Familie" on A1 -> A1 before A0)
+      items: () => { const a = tsItems(); return lv ? a.filter(mine).concat(a.filter((i) => !mine(i))) : a; },
+      prefer: lv ? mine : null,
+      // no course step fits ("Artikel"): show the matching grammar topics instead of "nothing found"
+      fallback: grItems,
+      fallbackNote: "Dazu gibt es eine Grammatik-Übung:",
+    });
+  };
+
   function overview() {
     const mine = (DM.store && DM.store.level) || "",
       test = state().test;
@@ -660,6 +698,7 @@
     ].join("");
     page(`${lvBar(mine)}${crumbs([["Kurs"]])}
       <div class="dm-head"><h1>${esc(t("kurs_h", null, "de"))}</h1></div>
+      ${tsHtml()}
       <ul class="ku-picks">${picks}</ul>
       <details class="dm-more ku-more"><summary>Mehr Niveaus und Sprachen<small>A0 bis B2 · Hilfe in deiner Sprache</small></summary>
       <p class="dm-lead ku-bi">${bi("kurs_lead")}</p>
@@ -678,6 +717,7 @@
         .join("")}</ul>
       <a class="ku-find ku-bi" href="#einstufung"><span aria-hidden="true">🧭</span><span>${bi("find_level")}${test && test.level ? `<span class="ku-find-last ku-bi">${bi("last_result", { lv: test.level })}</span>` : ""}</span></a></details>`);
     wireLang(overview);
+    tsWire();
     // overview: a level choice opens that level's next step directly (home -> Lernen -> level = lesson);
     // the course page (#kurs/<lv>) keeps the level bar as plain navigation
     document.querySelectorAll('.dm-lvbar [data-lv-set], .ku-picks a[href^="#kurs/"]').forEach((a) => {
@@ -705,6 +745,7 @@
           ${exams.map(([lab, href]) => `<a class="dm-btn dm-btn-quiet" href="${href}">${esc(lab)}</a>`).join("")}</div></section>`;
     page(`${lvBar(lv)}${crumbs([["Kurs", "#kurs"], [lv]])}
       <div class="dm-head"><h1>Kurs ${lv} · ${esc(c.title)}</h1></div>
+      ${tsHtml()}
       ${top}
       ${bar(n.done, n.total)}
       <p class="dm-progress-text ku-bi">${bi("prog", { n: n.done, m: n.total })}</p>
@@ -730,6 +771,7 @@
       <p class="dm-small ku-auto ku-bi">${bi("auto")}</p>
       <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#niveau/${lv}"><span aria-hidden="true">📚</span> ${esc(allMat(lv))}</a></p>
       <p class="ku-foot"><a class="dm-btn dm-btn-quiet ku-bi" href="#kurs"><span>${bi("other")}</span></a>${exams.length && nx ? exams.map(([lab, href]) => `<a class="dm-btn dm-btn-quiet" href="${href}">${esc(lab)}</a>`).join("") : ""}</p>`);
+    tsWire(lv);
     document.querySelectorAll("[data-ku-key]").forEach((b) => {
       b.onclick = () => {
         const k = b.dataset.kuKey,

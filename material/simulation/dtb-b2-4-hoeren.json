@@ -1,0 +1,95 @@
+{
+ "total": 801,
+ "marks": [
+  {
+   "part": "Hören Teil 1: Arbeitsabläufe, Probleme, Vorschläge",
+   "clip": 0,
+   "h": "Gespräch 1 – in der Produktion",
+   "start": 4
+  },
+  {
+   "part": "Hören Teil 1: Arbeitsabläufe, Probleme, Vorschläge",
+   "clip": 1,
+   "h": "Gespräch 2 – in der Arztpraxis",
+   "start": 51
+  },
+  {
+   "part": "Hören Teil 1: Arbeitsabläufe, Probleme, Vorschläge",
+   "clip": 2,
+   "h": "Gespräch 3 – im Kundenservice",
+   "start": 101
+  },
+  {
+   "part": "Hören Teil 2: Argumente",
+   "clip": 0,
+   "h": "Gespräch 1 – im Maschinenbau",
+   "start": 157
+  },
+  {
+   "part": "Hören Teil 2: Argumente",
+   "clip": 1,
+   "h": "Gespräch 2 – im Messebau",
+   "start": 209
+  },
+  {
+   "part": "Hören Teil 2: Argumente",
+   "clip": 2,
+   "h": "Gespräch 3 – in der Apotheke",
+   "start": 255
+  },
+  {
+   "part": "Hören Teil 2: Argumente",
+   "clip": 3,
+   "h": "Gespräch 4 – im Steuerbüro",
+   "start": 299
+  },
+  {
+   "part": "Hören Teil 3: Unternehmensinformationen",
+   "clip": 0,
+   "h": "Information zum Umzug – Office-Partner GmbH",
+   "start": 354
+  },
+  {
+   "part": "Hören Teil 4: Anliegen am Telefon",
+   "clip": 0,
+   "h": "Nachricht 1",
+   "start": 443
+  },
+  {
+   "part": "Hören Teil 4: Anliegen am Telefon",
+   "clip": 1,
+   "h": "Nachricht 2",
+   "start": 485
+  },
+  {
+   "part": "Hören Teil 4: Anliegen am Telefon",
+   "clip": 2,
+   "h": "Nachricht 3",
+   "start": 514
+  },
+  {
+   "part": "Hören Teil 4: Anliegen am Telefon",
+   "clip": 3,
+   "h": "Nachricht 4",
+   "start": 549
+  },
+  {
+   "part": "Hören Teil 4: Anliegen am Telefon",
+   "clip": 4,
+   "h": "Nachricht 5",
+   "start": 580
+  },
+  {
+   "part": "Hören und Schreiben Teil 1: Anruf eines Kunden",
+   "clip": 0,
+   "h": "Mailbox – Messebau Rhein",
+   "start": 620
+  },
+  {
+   "part": "Hören und Schreiben Teil 2: Telefonnotiz",
+   "clip": 0,
+   "h": "Mailbox – Messebau Rhein (Wiederholung)",
+   "start": 713
+  }
+ ]
+}
