@@ -41,7 +41,7 @@ window.DMLazy = (() => {
   ],
   "erste": [
     "erste-schritte-data.js?v=20261208uz1",
-    "erste-schritte.js?v=20261209mt4"
+    "erste-schritte.js?v=20261209ab1"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -49,7 +49,7 @@ window.DMLazy = (() => {
   ],
   "grammatik": [
     "grammatik-data.js?v=20261209uz2",
-    "grammatik.js?v=20261209ts6"
+    "grammatik.js?v=20261209ab1"
   ],
   "laute": [
     "laute.js?v=20261111n"

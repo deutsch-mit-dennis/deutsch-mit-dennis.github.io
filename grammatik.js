@@ -163,6 +163,8 @@
   }
 
   /* ---------- topic page: rule, table, examples, typical mistakes ---------- */
+  // printable worksheet per topic (material/arbeitsblaetter, built by tools/pdf/arbeitsblaetter/<slug>.py)
+  const PDF = { uhrzeit: "material/arbeitsblaetter/uhrzeit-offiziell-und-im-alltag.pdf" };
   function topicPage(t) {
     const p = prog(t.id);
     if (!p.seen) {
@@ -187,7 +189,7 @@
         <p class="gr-kurz" lang="de">${mark(t.kurz)}</p>
         ${tr ? `<p class="gr-tr" lang="${lg}" dir="${rtl ? "rtl" : "ltr"}">${mark(tr)}</p>` : ""}
         ${table}
-        <div class="dm-row gr-cta"><a class="dm-btn" href="#grammatik/${t.id}/ueben">Üben <span aria-hidden="true">▶</span></a></div>${status}
+        <div class="dm-row gr-cta"><a class="dm-btn" href="#grammatik/${t.id}/ueben">Üben <span aria-hidden="true">▶</span></a>${PDF[t.id] ? `<a class="dm-btn dm-btn-quiet" href="${PDF[t.id]}" download target="_blank" rel="noopener"><span aria-hidden="true">📄</span> Arbeitsblatt (PDF)</a>` : ""}</div>${status}
       </section>
       <section class="dm-section gr-sec" aria-labelledby="gr-ex-h"><h2 id="gr-ex-h">Beispiele</h2>
         <ul class="gr-examples">${t.beispiele.map((b) => `<li>${say(b)}<span lang="de">${mark(b)}</span></li>`).join("")}</ul></section>
