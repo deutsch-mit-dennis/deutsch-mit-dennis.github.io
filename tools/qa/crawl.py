@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765/"
 WIDTH = int(sys.argv[2]) if len(sys.argv) > 2 else 390
 OUT = "qa-out"
-SKIP = ("/run", "ergebnis")  # running exams / result pages need state
+SKIP = ("/run", "ergebnis", "/schriftlich", "/muendlich")  # running exams / result pages need state; direct-start links start a clock
 
 
 async def main():

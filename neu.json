@@ -2,6 +2,12 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
+   "date": "2026-12-09",
+   "type": "neu",
+   "title": "Prüfungstraining neu sortiert: Für jede Prüfung siehst du alle Modelltests auf einen Blick – Test antippen, dann schriftlich oder mündlich starten",
+   "link": "#pruefung"
+  },
+  {
    "date": "2026-12-08",
    "type": "neu",
    "title": "Neu: Uhrzeit mit Bild-Uhr – jede Zeit offiziell und im Alltag zum Anhören, dazu ein Uhrzeit-Training in der Grammatik",

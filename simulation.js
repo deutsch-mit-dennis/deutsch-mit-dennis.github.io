@@ -392,15 +392,17 @@
     if (st && !st.done) { st.paused = true; store()[id + '_park'] = st; }
     delete store()[id];
   }
-  function unpark(id) {
+  /* replace: from a direct start link (#simulation/<id>/schriftlich) – "back" must not land on the start link again */
+  const goRun = (id, replace) => { const h = `#simulation/${id}/run`; if (replace) location.replace(h); else location.hash = h; };
+  function unpark(id, replace) {
     const p = store()[id + '_park']; if (!p) return;
     const st = store()[id];
     delete store()[id + '_park'];
     if (st && !st.done) { st.paused = true; store()[id + '_park'] = st; }
     store()[id] = p; save();
-    location.hash = `#simulation/${id}/run`;
+    goRun(id, replace);
   }
-  function begin(id, ex, mode, si, only) {
+  function begin(id, ex, mode, si, only, replace) {
     stopAll();
     park(id);
     const secs = mode === 'full' ? ex.sections.map((_, i) => i) : mode === 'written' || mode === 'oral' ? groupIdx(ex, mode) : [si];
@@ -410,7 +412,18 @@
     if (isBlock(st)) { st.phase = 'work'; st.left = groupMin(ex, mode) * 60; st.total = st.left; }
     else startSection(ex, st);
     store()[id] = st; save();
-    location.hash = `#simulation/${id}/run`;
+    goRun(id, replace);
+  }
+  /* Direct start from the exam overview (#pruefung): #simulation/<id>/schriftlich | /muendlich.
+     A started exam of the same kind is continued, not restarted. */
+  async function direct(id, g) {
+    let ex;
+    try { ex = prepare(await load(id)); } catch { return failPage(); }
+    if (!groupIdx(ex, g).length) return intro(id);
+    const st = store()[id], parked = store()[id + '_park'];
+    if (st && !st.done && st.mode === g) return goRun(id, true);
+    if (parked && parked.mode === g) return unpark(id, true);
+    begin(id, ex, g, undefined, undefined, true);
   }
   /* single speaking/writing part (st.only = part index within the one section) */
   const onlyOK = (st, pi) => st.only == null || pi === st.only;
@@ -985,7 +998,7 @@
       <div class="sim-grid">${card('#lernweg/dtz', 'A2–B1', 'DTZ', 'Lernweg mit allen Prüfungsteilen', 'sun')}${card('#lid', 'Orientierungskurs', 'Leben in Deutschland', 'Alle 310 Fragen mit Fehlertraining', 'mint')}</div>
       <section class="dm-card"><h2>Bereit für den Ernstfall?</h2><p>Teste dich unter echten Bedingungen – mit Zeitvorgabe und Auswertung.</p><a class="dm-btn" href="#simulation">Zu den Prüfungssimulationen</a></section>`, 'sim-page');
   }
-  async function prepPage(id) {
+  async function prepPage(id, open) {
     if (!PREP.includes(id)) { prepHub(); return; }
     let ex;
     try { ex = prepare(await load(id)); } catch { return failPage(); }
@@ -1037,6 +1050,9 @@
       if (t.matches('[data-plan]')) { plan[t.dataset.plan] = t.checked; if (!t.checked) delete plan[t.dataset.plan]; save(); }
     };
     $$('details.sim-prep').forEach(d => d.addEventListener('toggle', () => { if (!d.open) stopAudio(); }));
+    /* #vorbereitung/<id>/<n>: open part n (deep link from the practice list on #pruefung) */
+    const want = open != null && /^\d+$/.test(open) ? $('#teil-' + open) : null;
+    if (want) { want.open = true; requestAnimationFrame(() => want.scrollIntoView({ block: 'start' })); }
   }
   function moreLinks(id) {
     const L = {
@@ -1157,8 +1173,20 @@
     if (p[2] === 'ergebnis') return fixTitle(result(id));
     if (p[2] === 'ergebnis-papier') { stopAll(); return fixTitle(result(id, true)); }
     if (p[2] === 'pruefen') { stopAll(); return fixTitle(paperCheck(id)); }
+    if (p[2] === 'schriftlich' || p[2] === 'muendlich') { stopAll(); return direct(id, p[2] === 'schriftlich' ? 'written' : 'oral'); }
     stopAll(); return fixTitle(intro(id));
   };
-  DM.routes.vorbereitung = p => { stopAll(); return p[1] ? prepPage(p[1]) : prepHub(); };
-  DM.sim = { META, ORDER, load, prepare, score, fnv };
+  DM.routes.vorbereitung = p => { stopAll(); return p[1] ? prepPage(p[1], p[2]) : prepHub(); };
+  /* for the exam overview in site.js (#pruefung): model tests, minutes, progress */
+  const minutes = id => {
+    const m = META[id], sum = a => a.reduce((x, [, min, prep]) => x + min + (prep || 0), 0);
+    const oral = m.secs.filter(([t]) => /^Sprechen/.test(t)), wr = m.secs.filter(([t]) => !/^Sprechen/.test(t));
+    return { written: sum(wr), oral: sum(oral), oralPrep: oral.reduce((x, sec) => x + (sec[2] || 0), 0) };
+  };
+  const status = id => {
+    const st = store()[id], pk = store()[id + '_park'], hist = store()[id + '_hist'] || [];
+    const open = g => st && !st.done && st.mode === g ? st : pk && pk.mode === g ? pk : null;
+    return { written: knownTest(id, 'written'), oral: knownTest(id, 'oral'), runWritten: open('written'), runOral: open('oral'), last: hist[hist.length - 1] || null };
+  };
+  DM.sim = { META, ORDER, load, prepare, score, fnv, family: id => id === 'lid' ? ['lid'] : family(id), minutes, status, mmss };
 })();

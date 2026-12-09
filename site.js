@@ -1051,105 +1051,163 @@
 
   /* ---------- Prüfung ---------- */
   function exam(tab) {
-    const card = (url, part, title, desc) => `<a class="dm-exam" href="${url}"><span class="dm-tag">${part}</span><b>${title}</b><span>${desc}</span></a>`;
+    /* Since 2026-12-09: 1) "Modelltests" – every model test of the chosen exam; a tap shows "Schriftlich" / "Mündlich",
+       the next tap starts the exam with the clock (#simulation/<id>/schriftlich|muendlich, simulation.js).
+       2) "Üben" – the trainings, grouped by exam part (no clock). Infos, PDFs and videos stay folded at the bottom. */
     const hs = (id, fb) => listenSet(id) ? '#hoeren/' + id : '#hoeren/' + fb;
-    const simCards = (id, w, m) => card(`#simulation/${id}/schriftlich`, 'Probeprüfung', 'Schriftlich mit Uhr', w) + card(`#simulation/${id}/muendlich`, 'Probeprüfung', 'Mündlich mit Uhr', m);
+    const pv = (id, n) => `#vorbereitung/${id}/${n}`;   // one part of the prep page, opened (strategy + mini exercise)
+    const readN = i => (readSets()[i] || { items: [] }).items.length;
+    // practice groups: [icon, label, [[url, title, desc], …]]
     const T = {
-      dtz: { label: 'DTZ', h: 'DTZ – Deutsch-Test für Zuwanderer', p: 'g.a.s.t. · A2–B1 · am Ende des Integrationskurses', path: 'dtz', color: 'sun',
-        cards: () => simCards('dtz', 'Hören, Lesen, Schreiben · 100 Min.', 'Drei Sprechteile · 16 Min.') +
-          card('#training/dtz-vorstellen', 'Sprechen 1', 'Sich vorstellen', 'Steckbrief und Nachfragen') +
-          card('#training/dtz-bild', 'Sprechen 2', 'Bild beschreiben', 'Beschreiben und erzählen') +
-          card('#bild', 'Sprechen 2 · Trainer', 'Bild-Trainer', '4 Bilder Schritt für Schritt – mit Musterbeschreibung') +
-          card('#training/dtz-sprechen', 'Sprechen 3', 'Gemeinsam planen', 'Vorschlagen und einigen') +
-          card('#training/dtz-schreiben', 'Schreiben', 'Einen Brief schreiben', 'Vier Leitpunkte, mit Muster') +
-          card('/dtz-schreiben/', 'Schreiben · neu', 'Vorbereitungspaket Schreiben', 'Neue A2-Regel: Übungen, Muster, Timer') +
-          card('#lesen/alltag', 'Lesen', 'Mitteilungen verstehen', `${(readSets()[0] || { items: [] }).items.length} Lesetexte mit Fragen`) +
-          card('#hoeren/dtz-1', 'Hören', 'DTZ-Hörtraining', 'Übungssätze mit allen vier Teilen') +
-          card('#dtz-woerter', 'Wortschatz · neu', 'DTZ-Wörter: Karteikarten', '8 Prüfungsthemen · Artikel, Plural, Beispielsatz') },
-      lid: { label: 'Leben in D.', h: 'Test „Leben in Deutschland“', p: 'Orientierungskurs und Einbürgerung · 33 Fragen in 60 Minuten', path: 'lid', color: 'mint',
-        cards: () => card('#simulation/lid', 'Probeprüfung', 'Test mit Uhr', '33 Fragen · 60 Min. · mit Auswertung') +
-          card('#lid', 'Lernen', 'LiD-Trainer: alle 310 Fragen', 'Block für Block lernen, Fehler wiederholen') +
-          card('#orientierungskurs', 'Verstehen', 'Deutschland verstehen', 'Demokratie, Geschichte, Zusammenleben – mit Missionen') +
-          card('#spiele/lid', 'Lernspiele', 'LiD-Spiele', 'Zeitstrahl, Wer macht was im Staat?') +
-          card('#videos/orientierung', 'Videos', 'LiD einfach erklärt', 'Wahlen, Grundrechte, Bundestag') +
-          card('#kahoot', 'Kahoot', 'LiD-Kahoot-Quiz', '3 Quiz · 54 Übungsfragen im Stil des Tests') },
-      telcb1: { label: 'telc B1', h: 'telc Deutsch B1 (Zertifikat Deutsch)', p: 'B1 allgemein · zum Beispiel für Einbürgerung, Ausbildung oder Arbeit', path: 'telcb1', color: 'sky',
-        cards: () => simCards('telc-b1', 'Lesen, Sprachbausteine, Hören, Brief · 150 Min.', 'Paarprüfung · 15 Min. + 20 Min. Vorbereitung') +
-          card('#vorbereitung/telc-b1', 'Vorbereitung', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan') +
-          card('#b1-30-tage/telc', 'Lernplan · neu', 'B1 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe') +
-          card('#b1-woerter', 'Wortschatz · neu', 'B1-Wörter: Karteikarten', '8 Prüfungsthemen · Artikel, Plural, Beispielsatz') +
-          card('#material/pruefung/B1', 'Arbeitsblätter · neu', 'telc B1 als PDF', 'Lesen, Sprachbausteine, Hören, Brief, Mündlich – mit Lösungen') +
-          card('#lesen/alltag', 'Lesen', 'Lesen üben', 'Anzeigen, Mitteilungen, Artikel') +
-          card(hs('telcb1-1', 'alltag'), 'Hören', 'Hören üben', 'Radio, Interview, Durchsagen') +
-          card('#ueben/schreiben/B1/2', 'Schreiben', 'Einen Brief schreiben', 'Leitpunkte bearbeiten, mit Mustertext') +
-          card('#ueben/sprechen/B1/0', 'Sprechen', 'Gemeinsam etwas planen', 'Vorschläge machen und sich einigen') },
-      telcb2: { label: 'telc B2', h: 'telc Deutsch B2', p: 'B2 allgemein · zum Beispiel für Arbeit, Anerkennung oder Studium', path: 'telcb2', color: 'sky',
-        cards: () => simCards('telc-b2', 'Lesen, Sprachbausteine, Hören, E-Mail · 140 Min.', 'Paarprüfung · 15 Min. + 20 Min. Vorbereitung') +
-          card('#vorbereitung/telc-b2', 'Vorbereitung', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan') +
-          card('#b2-30-tage/telc', 'Lernplan', 'B2 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe') +
-          card('#telc-b2-sprechen/1', 'Sprechen 1 · neu', 'Präsentation', 'Thema wählen, 1,5 Minuten frei sprechen, Fragen beantworten') +
-          card('#telc-b2-sprechen/2', 'Sprechen 2 · neu', 'Diskussion', 'Zeitungsmeldung, Meinung begründen, reagieren') +
-          card('#telc-b2-sprechen/3', 'Sprechen 3 · neu', 'Gemeinsam planen', 'Vorschläge machen, mit Partner-Reaktionen üben') +
-          card('#sprachbausteine/telcb2', 'Sprachbausteine · neu', 'Lückentexte mit Erklärung', 'Teil 1 (a/b/c) und Teil 2 (Wörter a–o)') +
-          card('#b2-woerter', 'Wortschatz', 'B2-Wörter: Karteikarten', 'Die Prüfungsthemen mit Beispielsätzen') +
-          card('#material/pruefung/B2', 'Arbeitsblätter', 'telc B2 als PDF', 'Lesen, Hören, Schreiben, Mündlich – mit Lösungen') +
-          card('#ueben/schreiben/B2/2', 'Schreiben', 'Halbformelle E-Mail', 'Bitte um Information oder Beschwerde') +
-          card('#ueben/schreiben/B2/3', 'Schreiben', 'Meinung vertreten', 'Argumente sammeln und gewichten') +
-          card('#spiele/b2', 'Lernspiele', 'Wortschatz und Grammatik B2', 'Nomen-Verb, Präpositionen, Konnektoren') },
-      dtbb1: { label: 'DTB B1', h: 'DTB B1 – Deutsch-Test für den Beruf', p: 'Berufssprachkurs B1 · Deutsch im Berufsalltag', path: 'dtbb1', color: 'ink',
-        cards: () => simCards('dtb-b1', 'Lesen, Hören, Schreiben · 95 Min.', 'Drei Sprechteile · 16 Min.') +
-          card('#vorbereitung/dtb-b1', 'Vorbereitung', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan') +
-          card('#b1-30-tage/dtb', 'Lernplan · neu', 'B1 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe') +
-          card('#b1-woerter', 'Wortschatz · neu', 'B1-Wörter: Karteikarten', 'Arbeit, Kunden, Gesundheit, Kommunikation') +
-          card('#material/pruefung/B1', 'Arbeitsblätter · neu', 'DTB B1 als PDF', 'Lesen, Kunden-E-Mail, Telefonnotiz, Sprechen – mit Lösungen') +
-          card('#lesen/beruf', 'Lesen', 'Lesen im Beruf', 'Regelungen, E-Mails, Anzeigen') +
-          card(hs('dtbb1-1', 'beruf'), 'Hören', 'Hören im Beruf', 'Mailbox, Durchsagen, Gespräche im Team') +
-          card('#training/dtb-thema', 'Sprechen 1', 'Über ein Thema sprechen', 'Training im B2-Format – für B1 etwas kürzer') +
-          card('#training/dtb-kollegen', 'Sprechen 2', 'Mit Kollegen sprechen', 'Training im B2-Format – eingehen und nachfragen') +
-          card('#training/dtz-sprechen', 'Sprechen 3', 'Gemeinsam etwas planen', 'Wie im DTB B1 Teil 3: vorschlagen und einigen') +
-          card('#training/dtb-schreiben', 'Schreiben', 'Antwort an Kunden', 'Mit internen Informationen') +
-          card('#lektion/arbeit/3', 'Sprechen', 'Über die eigene Arbeit sprechen', 'Dialog lesen, eigene Erfahrungen ergänzen') +
-          card('#spiele/b2', 'Lernspiele', 'Spiele für den Beruf', 'Telefonieren, Arbeitsbereiche, formell oder informell') },
-      dtbb2: { label: 'DTB B2', h: 'DTB B2 – Deutsch-Test für den Beruf', p: 'Berufssprachkurs B2 · Vorbereitung und Wiederholung', path: 'dtbb2', color: 'ink',
-        cards: () => simCards('dtb-b2', 'Lesen, Hören, Schreiben · 125 Min.', 'Drei Sprechteile · 16 Min.') +
-          card('#vorbereitung/dtb-b2', 'Vorbereitung', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan') +
-          card('#b2-30-tage/dtb', 'Lernplan', 'B2 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe') +
-          card('#training/dtb-thema', 'Sprechen 1', 'Über ein Thema sprechen', 'Strukturieren und Beispiele geben') +
-          card('#training/dtb-kollegen', 'Sprechen 2', 'Mit Kollegen sprechen', 'Eingehen und nachfragen') +
-          card('#training/dtb-sprechen', 'Sprechen 3', 'Lösungen diskutieren', 'Abwägen und vereinbaren') +
-          card('#training/dtb-schreiben', 'Schreiben', 'Kundenantwort', 'Mit internen Informationen') +
-          card('#ueben/schreiben/B2/3', 'Schreiben', 'Beitrag im Mitarbeiterforum', 'Meinung vertreten, Argumente gewichten') +
-          card('#sprachbausteine/dtbb2', 'Sprachbausteine · neu', 'Lückentexte mit Erklärung', 'Mitarbeiterinfo (Wörter a–j) und E-Mail (a/b/c)') +
-          card('#b2-woerter', 'Wortschatz', 'B2-Wörter: Karteikarten', 'Arbeit, Kunden, Medien, Gesundheit') +
-          card('#material/pruefung/B2', 'Arbeitsblätter', 'DTB B2 als PDF', '13 Blätter zu allen Teilen – mit Lösungen') +
-          card('#lesen/beruf', 'Lesen', 'Regelungen und E-Mails', `${(readSets()[1] || { items: [] }).items.length} Lesetexte mit Fragen`) +
-          card('#hoeren/b2-1', 'Hören', 'DTB-B2-Hörtraining', 'Mailbox, Besprechung, Kundengespräch, Radio') +
-          card('#spiele/b2', 'Lernspiele', 'Wortschatz und Grammatik B2', 'Nomen-Verb, Präpositionen, Konnektoren') }
+      dtz: { label: 'DTZ', h: 'DTZ – Deutsch-Test für Zuwanderer', p: 'g.a.s.t. · A2–B1 · am Ende des Integrationskurses', path: 'dtz', color: 'sun', sim: 'dtz',
+        w: 'Hören, Lesen, Schreiben', m: 'Drei Sprechteile',
+        groups: () => [
+          ['🎧', 'Hören', [['#hoeren/dtz-1', 'DTZ-Hörtraining', 'Übungssätze mit allen vier Teilen']]],
+          ['📖', 'Lesen', [['#lesen/alltag', 'Mitteilungen verstehen', `${readN(0)} Lesetexte mit Fragen`]]],
+          ['✍️', 'Schreiben', [['#training/dtz-schreiben', 'Einen Brief schreiben', 'Vier Leitpunkte, mit Muster'], ['/dtz-schreiben/', 'Vorbereitungspaket Schreiben', 'Neue A2-Regel: Übungen, Muster, Timer']]],
+          ['🗣', 'Sprechen', [['#training/dtz-vorstellen', 'Teil 1: Sich vorstellen', 'Steckbrief und Nachfragen'], ['#training/dtz-bild', 'Teil 2: Bild beschreiben', 'Beschreiben und erzählen'], ['#bild', 'Teil 2: Bild-Trainer', '4 Bilder Schritt für Schritt – mit Musterbeschreibung'], ['#training/dtz-sprechen', 'Teil 3: Gemeinsam planen', 'Vorschlagen und einigen']]],
+          ['🔤', 'Wörter', [['#dtz-woerter', 'DTZ-Wörter: Karteikarten', '8 Prüfungsthemen · Artikel, Plural, Beispielsatz']]],
+          ['📅', 'Lernplan', [['#dtz-30-tage', 'DTZ in 30 Tagen', 'Fester Lernplan, jeden Tag 20–40 Minuten'], ['#lernweg/dtz', 'Mein Lernweg DTZ', 'Schritt für Schritt zur Prüfung']]]] },
+      lid: { label: 'Leben in D.', h: 'Test „Leben in Deutschland“', p: 'Orientierungskurs und Einbürgerung · 33 Fragen in 60 Minuten', path: 'lid', color: 'mint', sim: 'lid',
+        groups: () => [
+          ['📚', 'Alle Fragen lernen', [['#lid', 'LiD-Trainer: alle 310 Fragen', 'Block für Block lernen, Fehler wiederholen']]],
+          ['🧭', 'Verstehen', [['#orientierungskurs', 'Deutschland verstehen', 'Demokratie, Geschichte, Zusammenleben – mit Missionen'], ['#videos/orientierung', 'LiD einfach erklärt (Videos)', 'Wahlen, Grundrechte, Bundestag']]],
+          ['🎲', 'Spielen', [['#spiele/lid', 'LiD-Spiele', 'Zeitstrahl, Wer macht was im Staat?'], ['#kahoot', 'LiD-Kahoot-Quiz', '3 Quiz · 54 Übungsfragen im Stil des Tests']]]] },
+      telcb1: { label: 'telc B1', h: 'telc Deutsch B1 (Zertifikat Deutsch)', p: 'B1 allgemein · zum Beispiel für Einbürgerung, Ausbildung oder Arbeit', path: 'telcb1', color: 'sky', sim: 'telc-b1',
+        w: 'Lesen, Sprachbausteine, Hören, Brief', m: 'Paarprüfung',
+        groups: () => [
+          ['📖', 'Lesen', [['#lesen/alltag', 'Lesen üben', 'Anzeigen, Mitteilungen, Artikel'], [pv('telc-b1', 0), 'Leseverstehen Teil 1–3', 'Strategie, Fallen und Mini-Übung']]],
+          ['🧩', 'Sprachbausteine', [[pv('telc-b1', 3), 'Sprachbausteine Teil 1 und 2', 'Strategie, Fallen und Mini-Übung']]],
+          ['🎧', 'Hören', [[hs('telcb1-1', 'alltag'), 'Hören üben', 'Radio, Interview, Durchsagen'], [pv('telc-b1', 5), 'Hörverstehen Teil 1–3', 'Strategie und Mini-Übung mit Audio']]],
+          ['✍️', 'Schreiben', [['#ueben/schreiben/B1/2', 'Einen Brief schreiben', 'Leitpunkte bearbeiten, mit Mustertext']]],
+          ['🗣', 'Sprechen', [[pv('telc-b1', 9), 'Teil 1: Einander kennenlernen', 'Fragen und Redemittel'], [pv('telc-b1', 10), 'Teil 2: Über ein Thema sprechen', 'Strategie und Redemittel'], ['#ueben/sprechen/B1/0', 'Teil 3: Gemeinsam etwas planen', 'Vorschläge machen und sich einigen']]],
+          ['🔤', 'Wörter', [['#b1-woerter', 'B1-Wörter: Karteikarten', '8 Prüfungsthemen · Artikel, Plural, Beispielsatz']]],
+          ['📅', 'Lernplan und Tipps', [['#vorbereitung/telc-b1', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#b1-30-tage/telc', 'B1 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B1', 'telc B1 als PDF', 'Arbeitsblätter mit Lösungen']]]] },
+      telcb2: { label: 'telc B2', h: 'telc Deutsch B2', p: 'B2 allgemein · zum Beispiel für Arbeit, Anerkennung oder Studium', path: 'telcb2', color: 'sky', sim: 'telc-b2',
+        w: 'Lesen, Sprachbausteine, Hören, E-Mail', m: 'Paarprüfung',
+        groups: () => [
+          ['📖', 'Lesen', [[pv('telc-b2', 0), 'Leseverstehen Teil 1–3', 'Strategie, Fallen und Mini-Übung']]],
+          ['🧩', 'Sprachbausteine', [['#sprachbausteine/telcb2', 'Lückentexte mit Erklärung', 'Teil 1 (a/b/c) und Teil 2 (Wörter a–o)'], [pv('telc-b2', 3), 'Strategie für Teil 1 und 2', 'Fallen und Mini-Übung']]],
+          ['🎧', 'Hören', [[pv('telc-b2', 5), 'Hörverstehen Teil 1–3', 'Strategie und Mini-Übung mit Audio']]],
+          ['✍️', 'Schreiben', [['#ueben/schreiben/B2/2', 'Halbformelle E-Mail', 'Bitte um Information oder Beschwerde'], ['#ueben/schreiben/B2/3', 'Meinung vertreten', 'Argumente sammeln und gewichten']]],
+          ['🗣', 'Sprechen', [['#telc-b2-sprechen/1', 'Teil 1: Präsentation', 'Thema wählen, 1,5 Minuten frei sprechen'], ['#telc-b2-sprechen/2', 'Teil 2: Diskussion', 'Zeitungsmeldung, Meinung begründen'], ['#telc-b2-sprechen/3', 'Teil 3: Gemeinsam planen', 'Vorschläge machen, auf Partner reagieren']]],
+          ['🔤', 'Wörter', [['#b2-woerter', 'B2-Wörter: Karteikarten', 'Die Prüfungsthemen mit Beispielsätzen'], ['#spiele/b2', 'Lernspiele B2', 'Nomen-Verb, Präpositionen, Konnektoren']]],
+          ['📅', 'Lernplan und Tipps', [['#vorbereitung/telc-b2', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#b2-30-tage/telc', 'B2 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B2', 'telc B2 als PDF', 'Arbeitsblätter mit Lösungen']]]] },
+      dtbb1: { label: 'DTB B1', h: 'DTB B1 – Deutsch-Test für den Beruf', p: 'Berufssprachkurs B1 · Deutsch im Berufsalltag', path: 'dtbb1', color: 'ink', sim: 'dtb-b1',
+        w: 'Lesen, Hören, Sprachbausteine, Schreiben', m: 'Drei Sprechteile',
+        groups: () => [
+          ['📖', 'Lesen', [['#lesen/beruf', 'Lesen im Beruf', 'Regelungen, E-Mails, Anzeigen'], [pv('dtb-b1', 0), 'Lesen Teil 1–4', 'Strategie, Fallen und Mini-Übung']]],
+          ['🎧', 'Hören', [[hs('dtbb1-1', 'beruf'), 'Hören im Beruf', 'Mailbox, Durchsagen, Gespräche im Team'], [pv('dtb-b1', 6), 'Hören Teil 1–4', 'Strategie und Mini-Übung mit Audio']]],
+          ['🧩', 'Sprachbausteine', [[pv('dtb-b1', 12), 'Auf Anfragen reagieren', 'Strategie, Fallen und Mini-Übung']]],
+          ['✍️', 'Schreiben', [['#training/dtb-schreiben', 'Antwort an Kunden', 'Mit internen Informationen'], [pv('dtb-b1', 11), 'Gesprächsnotiz und Team-Chat', 'Strategie und Fallen']]],
+          ['🗣', 'Sprechen', [['#training/dtb-thema', 'Teil 1: Über ein Thema sprechen', 'Training im B2-Format – für B1 etwas kürzer'], ['#training/dtb-kollegen', 'Teil 2: Mit Kollegen sprechen', 'Eingehen und nachfragen'], ['#training/dtz-sprechen', 'Teil 3: Gemeinsam etwas planen', 'Vorschlagen und einigen'], ['#lektion/arbeit/3', 'Über die eigene Arbeit sprechen', 'Dialog lesen, eigene Erfahrungen ergänzen']]],
+          ['🔤', 'Wörter', [['#b1-woerter', 'B1-Wörter: Karteikarten', 'Arbeit, Kunden, Gesundheit, Kommunikation'], ['#spiele/b2', 'Spiele für den Beruf', 'Telefonieren, formell oder informell']]],
+          ['📅', 'Lernplan und Tipps', [['#vorbereitung/dtb-b1', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#b1-30-tage/dtb', 'B1 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B1', 'DTB B1 als PDF', 'Arbeitsblätter mit Lösungen']]]] },
+      dtbb2: { label: 'DTB B2', h: 'DTB B2 – Deutsch-Test für den Beruf', p: 'Berufssprachkurs B2 · Vorbereitung und Wiederholung', path: 'dtbb2', color: 'ink', sim: 'dtb-b2',
+        w: 'Lesen, Hören, Sprachbausteine, Schreiben', m: 'Drei Sprechteile',
+        groups: () => [
+          ['📖', 'Lesen', [['#lesen/beruf', 'Regelungen und E-Mails', `${readN(1)} Lesetexte mit Fragen`], [pv('dtb-b2', 0), 'Lesen Teil 1–4', 'Strategie, Fallen und Mini-Übung']]],
+          ['🎧', 'Hören', [['#hoeren/b2-1', 'DTB-B2-Hörtraining', 'Mailbox, Besprechung, Kundengespräch, Radio'], [pv('dtb-b2', 6), 'Hören Teil 1–4', 'Strategie und Mini-Übung mit Audio']]],
+          ['🧩', 'Sprachbausteine', [['#sprachbausteine/dtbb2', 'Lückentexte mit Erklärung', 'Mitarbeiterinfo (Wörter a–j) und E-Mail (a/b/c)']]],
+          ['✍️', 'Schreiben', [['#training/dtb-schreiben', 'Kundenantwort', 'Mit internen Informationen'], ['#ueben/schreiben/B2/3', 'Beitrag im Mitarbeiterforum', 'Meinung vertreten, Argumente gewichten']]],
+          ['🗣', 'Sprechen', [['#training/dtb-thema', 'Teil 1: Über ein Thema sprechen', 'Strukturieren und Beispiele geben'], ['#training/dtb-kollegen', 'Teil 2: Mit Kollegen sprechen', 'Eingehen und nachfragen'], ['#training/dtb-sprechen', 'Teil 3: Lösungen diskutieren', 'Abwägen und vereinbaren']]],
+          ['🔤', 'Wörter', [['#b2-woerter', 'B2-Wörter: Karteikarten', 'Arbeit, Kunden, Medien, Gesundheit'], ['#spiele/b2', 'Lernspiele B2', 'Nomen-Verb, Präpositionen, Konnektoren']]],
+          ['📅', 'Lernplan und Tipps', [['#vorbereitung/dtb-b2', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#b2-30-tage/dtb', 'B2 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B2', 'DTB B2 als PDF', '13 Blätter zu allen Teilen – mit Lösungen']]]] }
     };
     if (!T[tab]) tab = T[mem.examTab] ? mem.examTab : 'dtz';
     if (mem.examTab !== tab) { mem.examTab = tab; save(); }
-    const t = T[tab], P = DM.paths[t.path];
+    const t = T[tab], S = DM.sim;   // DM.sim: simulation.js (lazy group "sim", loaded for this route)
     // materials and videos only exist for some exams; match them by the exam name in the title
     const mine = m => ({ dtz: /DTZ/, lid: /Leben in Deutschland|LiD/, telcb1: /telc.*B1/i, telcb2: /telc.*B2/i, dtbb1: /DTB/, dtbb2: /DTB/ })[tab].test(m.title);
-    // first screen: exam choice + the two main actions (mock exam / LiD test + trainer); all other cards fold into "Mehr üben"
-    const all = t.cards().split(/(?=<a class="dm-exam")/).filter(Boolean), main = all.slice(0, 2), rest = all.slice(2);
+
+    /* 1) model tests */
+    let tests;
+    if (tab === 'lid') {
+      // LiD: one test, questions mixed anew each time. No Bundesland yet: the choice sits right above the start button
+      // (filled in below once lid-laender.js + lid-trainer.js are loaded); a started test shows "weiter" like the model tests
+      const ls = S ? S.status('lid') : {}, last = ls.last, run = ls.runWritten, land = (DM.store.lid || {}).land;
+      tests = `<div class="dm-mt-lid">
+        ${land || run ? '' : '<div class="dm-lid-pick" id="dm-lid-pick" hidden></div>'}
+        <a class="dm-mt-btn dm-mt-solo" id="dm-lid-go" href="#simulation/lid/schriftlich"><span aria-hidden="true">⏱</span><b>${run ? 'Probetest weitermachen' : 'Probetest starten'}</b><small>33 Fragen · 60 Min.${run ? '' : ' · jedes Mal neu gemischt'}${last ? ` · zuletzt ${last.pct} %` : ''}</small>${run ? `<em>⏸ Angefangen – weiter, noch ${S.mmss(run.left)} Min.</em>` : ''}</a>
+        <p class="dm-small dm-mt-note" id="dm-lid-note">${run ? 'Lieber einen neuen, neu gemischten Test? <a href="#simulation/lid">Neu beginnen</a>' : land ? 'Die 3 Länderfragen kommen aus deinem Bundesland. <a href="#simulation/lid">Bundesland ändern, Test als PDF</a>' : 'Ohne Bundesland nimmt der Test Nordrhein-Westfalen. <a href="#lid">Bundesland wählen</a>'}</p></div>`;
+    } else {
+      const fam = S ? S.family(t.sim) : [t.sim], min = S ? S.minutes(t.sim) : null;
+      const st = id => S ? S.status(id) : {};
+      const tick = ok => ok ? '<i class="dm-mt-ok" aria-label="gemacht">✓</i>' : '';
+      // open the test the learner is in the middle of, else the first one not yet done (written + oral)
+      const k = st => (st.runWritten || st.runOral) ? 0 : !(st.written && st.oral) ? 1 : 2;
+      const pick = fam.map(st).reduce((b, s, i, a) => k(s) < k(a[b]) ? i : b, 0);
+      const btn = (id, g, s) => {
+        const run = g === 'written' ? s.runWritten : s.runOral, done = g === 'written' ? s.written : s.oral;
+        const mins = !min ? '' : g === 'written' ? `${min.written} Min.` : `${min.oral} Min.${min.oralPrep ? ` (mit ${min.oralPrep} Min. Vorbereitung)` : ''}`;
+        return `<a class="dm-mt-btn" href="#simulation/${id}/${g === 'written' ? 'schriftlich' : 'muendlich'}"><span aria-hidden="true">${g === 'written' ? '📝' : '🗣'}</span><b>${g === 'written' ? 'Schriftlich' : 'Mündlich'}${tick(done)}</b>
+          <small>${x(g === 'written' ? t.w : t.m)}${mins ? ' · ' + mins : ''}</small>${run ? `<em>⏸ Angefangen – weiter, noch ${S.mmss(run.left)} Min.</em>` : ''}</a>`;
+      };
+      tests = `<div class="dm-mt-list">${fam.map((id, i) => {
+        const s = st(id), state = s.runWritten || s.runOral ? '⏸ angefangen' : s.written && s.oral ? '✓ schriftlich und mündlich gemacht' : s.written ? '✓ schriftlich gemacht' : s.oral ? '✓ mündlich gemacht' : 'noch nicht gemacht';
+        return `<details class="dm-mt-item" name="dm-mt"${i === pick ? ' open' : ''}>
+          <summary><span class="dm-mt-no" aria-hidden="true">${i + 1}</span><span class="dm-mt-t"><b>Modelltest ${i + 1}</b><small>${state}</small></span></summary>
+          <div class="dm-mt-pick">${btn(id, 'written', s)}${btn(id, 'oral', s)}</div>
+          <p class="dm-mt-more"><a href="#simulation/${id}">Mehr: einzelne Teile, als PDF ausdrucken, deine Ergebnisse</a></p></details>`;
+      }).join('')}</div>`;
+    }
+
+    /* 2) practice, grouped by exam part: one training = direct link, several = folded list */
+    const row = (ic, label, inner) => `<span class="dm-pr-ic" aria-hidden="true">${ic}</span><span class="dm-pr-t"><b>${x(label)}</b><small>${inner}</small></span>`;
+    // the 📅 group (plans, strategies, PDFs) is not a training: not counted, labelled "Angebote"
+    const groups = t.groups(), isPlan = ic => ic === '📅', nTrain = groups.reduce((a, g) => a + (isPlan(g[0]) ? 0 : g[2].length), 0);
+    const practice = groups.map(([ic, label, items]) => items.length === 1
+      ? `<a class="dm-pr-row" href="${items[0][0]}">${row(ic, label, `${x(items[0][1])}`)}</a>`
+      : `<details class="dm-pr-row dm-pr-group"><summary>${row(ic, label, `${items.length} ${isPlan(ic) ? 'Angebote' : 'Trainings'}`)}</summary>
+          <ul class="dm-pr-list">${items.map(([u, ti, d]) => `<li><a href="${u}"><b>${x(ti)}</b><small>${x(d)}</small></a></li>`).join('')}</ul></details>`).join('');
+
     page(`${crumbs([['Prüfungstraining']])}
       <div class="dm-head"><h1>Prüfungstraining</h1></div>
-      <nav class="dm-examtabs dm-exampick" aria-label="Welche Prüfung?">${Object.entries(T).map(([k, v]) => `<a href="#pruefung/${k}"${k === tab ? ' aria-current="page"' : ''}>${x(v.label)}</a>`).join('')}</nav>
+      <nav class="dm-examtabs dm-exampick" aria-label="Welche Prüfung?">${Object.entries(T).map(([k2, v]) => `<a href="#pruefung/${k2}"${k2 === tab ? ' aria-current="page"' : ''}>${x(v.label)}</a>`).join('')}</nav>
       <section class="dm-exam-block dm-g-${t.color}" aria-labelledby="ex-h">
         <div class="dm-exam-head"><h2 id="ex-h">${x(t.h)}</h2><p>${x(t.p)}</p></div>
-        <div class="dm-examgrid dm-exam-main">${main.join('').replace(/class="dm-exam"/g, 'class="dm-exam dm-exam-big"')}</div>
-        ${rest.length ? `<details class="dm-more dm-exam-rest"><summary>Mehr üben<small>${rest.length} Trainings: Sprechen, Schreiben, Lesen, Hören, Wörter</small></summary>
-          <p class="dm-small">Wähle deine Prüfung: Probeprüfung mit echter Zeit, gezieltes Training und dein Lernweg.</p>
-          <div class="dm-exam-head">${P ? `<a href="#lernweg/${t.path}">Lernweg „${x(P.title)}“ öffnen</a>` : ''}${t.path === 'dtz' ? '<a class="dm-dtz30-link" href="#dtz-30-tage"><span aria-hidden="true">📅</span> DTZ in 30 Tagen: fester Lernplan, jeden Tag 20–40 Minuten</a>' : ''}</div>
-          <div class="dm-examgrid">${rest.join('')}</div></details>` : ''}
+        <h3 class="dm-exam-sub" id="mt-h">${tab === 'lid' ? 'Probetest mit Uhr' : 'Modelltests mit Uhr'}<small>${tab === 'lid' ? 'wie im echten Test' : 'Test wählen, dann schriftlich oder mündlich'}</small></h3>
+        ${tests}
+        <h3 class="dm-exam-sub" id="pr-h">Üben<small>${tab === 'lid' ? `${nTrain} Trainings ohne Uhr` : `${nTrain} Trainings ohne Uhr, nach Prüfungsteil`}</small></h3>
+        <div class="dm-pr">${practice}</div>
       </section>
-      <details class="dm-more dm-exam-info"><summary>Mehr: Infos, Arbeitsblätter, Videos<small>Alle 13 Modelltests · offizielle Links · PDFs</small></summary>
-      <p class="dm-center"><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Probeprüfungen im Überblick (13 Modelltests)</a></p>
+      <details class="dm-more dm-exam-info"><summary>Mehr: Infos, Arbeitsblätter, Videos<small>Alle Prüfungen im Vergleich · offizielle Links · PDFs</small></summary>
+      <p class="dm-center"><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Probeprüfungen im Überblick</a></p>
       <section class="dm-card dm-official"><h2>Offizielle Informationen und Modelltests</h2><p>Prüfungsaufbau, Bewertung und offizielle Übungssätze findest du bei den Prüfungsanbietern. Die Links haben wir für dich gesammelt.</p><a class="dm-btn dm-btn-quiet" href="#quellen">Prüfungsinfos und Quellen</a></section>
       ${materialLinks('pruefung', 'Arbeitsblätter zur Prüfung', mine)}
       <div id="dm-exam-videos"></div></details>
-      <details class="dm-more dm-exam-overview"><summary>Prüfungen im Überblick<small>DTZ · telc · DTB · Leben in Deutschland</small></summary></details>`);
+      <details class="dm-more dm-exam-overview"><summary>Prüfungen im Überblick<small>DTZ · telc · DTB · Leben in Deutschland</small></summary></details>
+      <p class="dm-small">Eigene Übungsaufgaben im Stil der Prüfung – keine offiziellen Aufgaben von g.a.s.t., telc oder BAMF.</p>
+      ${tab === 'lid' ? '<div id="dm-lid-src"></div>' : ''}`);
+    // details name="…" is exclusive in new browsers; older ones: close the other model tests by hand
+    $$('.dm-mt-item').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.dm-mt-item').forEach(o => { if (o !== d) o.open = false; }); }));
+    if (tab === 'lid') {
+      const src = () => { const el = $('#dm-lid-src'); if (el && window.LID_QUELLE_HTML) el.outerHTML = window.LID_QUELLE_HTML; };
+      if (window.LID_QUELLE_HTML) src(); else window.DMLazy?.group('lidx').then(src, () => {});
+      // no Bundesland yet: step 1 = choose it here, step 2 = start; tapping start without a choice points to the select
+      const pick = $('#dm-lid-pick');
+      if (pick) window.DMLazy?.group('lidx').then(() => DMLazy.group('lidt')).then(() => {
+        const L = window.LID_LAENDER, go = $('#dm-lid-go'), note = $('#dm-lid-note');
+        if (!L || !DM.lidSetLand || !go || !pick.isConnected) return;
+        pick.innerHTML = `<label for="dm-lid-land"><b>Wo wohnst du?</b><small>3 Fragen im Test sind zu deinem Bundesland.</small></label>
+          <select id="dm-lid-land"><option value="">Bundesland wählen …</option>${Object.entries(L).map(([c, l]) => `<option value="${c}">${x(l.name)}</option>`).join('')}</select>`;
+        pick.hidden = false;
+        note.textContent = 'Zuerst wählst du dein Bundesland – dann startest du den Test.';
+        const sel = $('#dm-lid-land');
+        sel.addEventListener('change', () => {
+          if (!sel.value || !DM.lidSetLand(sel.value)) return;
+          pick.classList.remove('is-need');
+          note.innerHTML = `Die 3 Länderfragen kommen aus ${x(L[sel.value].name)}. Jetzt kannst du starten.`;
+        });
+        go.addEventListener('click', ev => {
+          if (sel.value) return;
+          ev.preventDefault();
+          pick.classList.add('is-need');
+          pick.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          sel.focus({ preventScroll: true });
+        });
+      }, () => {});
+    }
     const ov = introEl || (introTpl && introTpl.content.firstElementChild && introTpl.content.firstElementChild.cloneNode(true));
     if (ov) $('.dm-exam-overview')?.append(ov);
     videoSection('pruefung', 'Videos zur Prüfung', mine).then(sec => sec && $('#dm-exam-videos')?.replaceWith(sec));
