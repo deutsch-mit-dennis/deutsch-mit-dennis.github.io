@@ -1,5 +1,5 @@
 {
- "run": "2026-12-08T20:36:07Z",
+ "run": "2026-12-09T17:22:54Z",
  "runs": [
   {
    "engine": "gemini",
@@ -13,7 +13,7 @@
    "engine": "elevenlabs",
    "created": 0,
    "open": 0,
-   "chars_this_month": 3093,
+   "chars_this_month": 18145,
    "monthly_limit": 30000,
    "errors": []
   },
