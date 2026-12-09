@@ -25,8 +25,8 @@
     ar: 'أنهيت 30 دقيقة! هل ساعدك الموقع؟ هنا يمكنك أن تقول شكرًا.',
     fa: '۳۰ دقیقه تمام شد! سایت به تو کمک کرد؟ اینجا می‌توانی تشکر کنی.',
     tr: '30 dakika tamam! Site sana yardımcı oldu mu? Burada teşekkür edebilirsin.',
-    es: '¡30 minutos hechos! ¿Te ha ayudado la página? Aquí puedes dar las gracias.',
-    it: '30 minuti fatti! Il sito ti è stato utile? Qui puoi dire grazie.'
+    es: '¡30 minutos completados! ¿Te ha ayudado la página? Aquí puedes dar las gracias.',
+    it: '30 minuti completati! Il sito ti è stato utile? Qui puoi dire grazie.'
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = () => innerWidth <= 600 || innerHeight <= 500;
@@ -34,9 +34,9 @@
 
   const css = `
 .kf-cup{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:1000;
-  width:44px;height:44px;display:grid;place-items:center;border-radius:50%;text-decoration:none;font-size:22px;line-height:1;
-  background:rgba(255,255,255,.94);border:1px solid var(--dm-line,#DADFEA);box-shadow:0 3px 10px rgba(23,32,54,.14);
-  opacity:.82;transition:opacity .25s,transform .25s;-webkit-tap-highlight-color:transparent}
+  width:44px;height:44px;display:grid;place-items:center;border-radius:50%;text-decoration:none;font-size:26px;line-height:1;
+  background:#fff;border:1px solid var(--dm-line,#DADFEA);box-shadow:0 3px 10px rgba(23,32,54,.14);
+  opacity:1;transition:opacity .25s,transform .25s;-webkit-tap-highlight-color:transparent}
 .kf-cup:hover,.kf-cup:focus-visible{opacity:1}
 .kf-cup:focus-visible{outline:3px solid var(--dm-marker,#FFE45C);outline-offset:2px}
 .kf-cup.kf-away{opacity:0;transform:translateY(70px);pointer-events:none}
@@ -65,6 +65,7 @@
 .kf-bub button:focus-visible{outline:3px solid var(--dm-marker,#FFE45C)}
 @keyframes kfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.kf-cup,.kf-bub{transition:none;animation:none!important}.kf-cup .kf-i,.kf-cup .kf-s{animation:none!important}}
+.kf-cup.kf-away:focus-visible{opacity:1;transform:none;pointer-events:auto}
 @media print{.kf-cup,.kf-bub{display:none!important}}`;
 
   /* ---------- state (localStorage, shared by tabs and page loads) ---------- */
@@ -109,7 +110,7 @@
     if (off) { closeBubble(); return; }
     if (bub) { cup.classList.remove('kf-away'); return; }       // bubble open: keep the cup in place
     cup.classList.toggle('kf-away', covered());
-    if (pending) celebrate(pending === 'test');
+    if (pending) { const t = pending === 'test'; pending = false; setTimeout(() => celebrate(t), 5000); }
   }
   let upT, thT; const later = (ms = 150) => { clearTimeout(upT); upT = setTimeout(update, ms); };
   const soon = () => { if (!thT) thT = setTimeout(() => { thT = 0; update(); }, 400); };   // throttle for DOM changes (games update constantly)
@@ -156,6 +157,7 @@
     cup.setAttribute('aria-label', LABEL); cup.title = LABEL; cup.setAttribute('data-no-i18n', '');
     cup.innerHTML = '<span class="kf-s"></span><span class="kf-s"></span><span class="kf-s"></span><span class="kf-i" aria-hidden="true">☕</span>';
     cup.addEventListener('click', closeBubble);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && bub) closeBubble(); });
     document.body.appendChild(cup);
     setTimeout(update, 1200);                                   // fade in after the page has settled
     // phones: slide away while scrolling down, come back when scrolling up; re-check overlap when scrolling stops
