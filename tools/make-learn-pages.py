@@ -151,7 +151,7 @@ def learning_resource(path, name, desc, level, kind, teaches=None):
     return ld
 
 
-def page(path, title, desc, body, crumbs, og="start", extra_ld=None, stand=None):
+def page(path, title, desc, body, crumbs, og="start", extra_ld=None, stand=None, head=""):
     url = f"{SITE}/{path}/"
     bl = [
         {
@@ -200,7 +200,7 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, stand=None)
 <meta property="og:image" content="{SITE}/assets/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
-{ld}
+{head}{ld}
 <style>{CSS}</style>
 </head><body>
 <header><a class="brand" href="/">Deutsch <i>mit Dennis</i></a><a href="/#start">Zur Lern-App →</a></header>
@@ -262,6 +262,17 @@ def g_item(it):
     return "", "", ""
 
 
+# share.js links a grammar exercise as /grammatik/<id>/#ueben (preview of this page, e.g. on WhatsApp); this opens the trainer
+APP_FWD = '<script>if(location.hash.indexOf("#ueben")===0)location.replace("/#%s"+location.hash.slice(6))</script>' + chr(10)
+# hand-written title/description/teaches where the generic pattern misses how people search (2026-12-09)
+G_SEO = {
+    "uhrzeit": (
+        "Uhrzeit auf Deutsch: offiziell und inoffiziell (A1)",
+        "Uhrzeit auf Deutsch: offiziell (neun Uhr dreißig) und im Alltag (halb zehn). Regel, Tabelle, Bild-Uhr zum Anhören und {n} Übungen mit Lösungen.",
+        "Die Uhrzeit offiziell und inoffiziell (im Alltag) sagen und verstehen",
+    ),
+}
+
 for i, t in enumerate(G):
     path = f"grammatik/{t['id']}"
     name = plain(t["title"])
@@ -311,7 +322,7 @@ for i, t in enumerate(G):
 <p class="muted">Hier siehst du die ersten Aufgaben. In der Lern-App übst du alle {n_items} Aufgaben, bekommst sofort eine Erklärung und deine Fehler kommen ins Fehlerheft.</p>
 {"".join(items)}
 <p><a class="btn" href="/#grammatik/{e(t["id"])}">▶ Alle {n_items} Aufgaben üben</a>{f' <a class="btn ghost" href="/grammatik/{nxt["id"]}/">Nächstes Thema →</a>' if nxt else ""}</p>
-<h2>Weitere Grammatik {e(t["level"])}</h2><ul class="list">{more}</ul>
+{answer_html(t["id"])}<h2>Weitere Grammatik {e(t["level"])}</h2><ul class="list">{more}</ul>
 <p><a href="/kurs/{t["level"].lower()}/">Zum Kurs {e(t["level"])}</a> · <a href="/grammatik/">Alle Grammatik-Themen</a></p>"""
     lv = t["level"]
     topic = topic[:1].upper() + topic[1:]  # "haben und sein" -> "Haben und sein"
@@ -329,6 +340,11 @@ for i, t in enumerate(G):
         f"{topic} {lv}: Übungen",
         f"{short_topic} {lv}: Übungen",
     )
+    og, teaches = "start", topic
+    if t["id"] in G_SEO:
+        title, desc, teaches = G_SEO[t["id"]][0], G_SEO[t["id"]][1].format(n=n_items), G_SEO[t["id"]][2]
+        if os.path.isfile(os.path.join(R, "assets", "og", t["id"] + ".jpg")):
+            og = t["id"]
     urls.append(
         page(
             path,
@@ -336,10 +352,11 @@ for i, t in enumerate(G):
             desc,
             body,
             [("Grammatik", "grammatik"), (topic, path)],
-            "start",
+            og,
             learning_resource(
-                path, title, seo_desc(desc), lv, "Exercise", topic
+                path, title, seo_desc(desc), lv, "Exercise", teaches
             ),
+            head=APP_FWD % path,
         )
     )
 

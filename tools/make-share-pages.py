@@ -164,12 +164,13 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
 js = subprocess.run(['node', '-e', "global.window={};require('./site-data.js');console.log(JSON.stringify(window.DM.packages))"], cwd=R, capture_output=True, text=True)
 P = json.loads(js.stdout)
 O = 'assets/og'
+card('Uhrzeit auf Deutsch: offiziell und im Alltag', '9:30 = neun Uhr dreißig = halb zehn. Regel, Bild-Uhr zum Anhören und Übungen mit Lösungen – A1, kostenlos.', os.path.join(R, O, 'uhrzeit.jpg'), kicker='Grammatik A1 · Deutsch mit Dennis')  # preview for /grammatik/uhrzeit/ (make-learn-pages.py)
 card('Deutsch lernen mit Dennis', 'Kostenlose Übungen von A0 bis B2 Beruf: Sprechen, Schreiben, Hören, DTZ- und B2-Training, Lieder. Ohne Anmeldung.', os.path.join(R, O, 'start.jpg'), kicker='DTZ-Prüfer · telc-Prüfer · vom BAMF zugelassene Lehrkraft')
 GAMES = json.loads(subprocess.run(['node', os.path.join(R, 'tools', 'spiele-meta.js')], cwd=R, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
 SECTIONS = [
     ('lernpakete', 'Lernpakete als PDF', 'Ausführliche PDF-Pakete mit Musterlösungen für DTZ, B2 Beruf, „Leben in Deutschland“ und für Lehrkräfte.'),
     ('lieder', 'Deutsch lernen mit Liedern: A1 bis C1', 'Deutsch lernen mit Musik: 68 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen. Hör zu und sing mit – kostenlos.'),
-    ('pruefung', 'B1 und B2 Prüfung üben: DTZ, telc, DTB', 'Prüfung üben mit Schreiben, Sprechen, Hören und Lesen: DTZ, Leben in Deutschland, telc B1/B2 und DTB B1/B2. Kostenlos, von einem lizenzierten Prüfer.'),
+    ('pruefung', 'B1 und B2 Prüfung üben: DTZ, telc, DTB', 'Kostenlose Modelltests für DTZ, Leben in Deutschland, telc B1/B2 und DTB B1/B2 auf einen Blick – schriftlich oder mündlich starten, mit Uhr und Lösungen.'),
     ('dtz-30-tage', 'DTZ Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für den Deutsch-Test für Zuwanderer: 30 Tage, täglich 20–40 Minuten, sechs Probeprüfungen mit Uhr. Kostenlos, von einem DTZ-Prüfer.'),
     ('b2-30-tage', 'B2 Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für telc Deutsch B2 oder DTB B2: 30 Tage, meist 30–60 Minuten täglich, Einstiegstest und Generalprobe mit Uhr. Kostenlos, von einem telc-Prüfer.'),
     ('b2-woerter', 'B2-Wörter nach Prüfungsthemen: Karteikarten', '216 Karteikarten für telc Deutsch B2 und DTB B2 in 8 Themen – Arbeit, Kunden, Behörden, Wohnen, Gesundheit, Medien, Umwelt, Bildung. Mit Artikel, Plural, Beispielsatz und Vorlesen. Kostenlos.'),
@@ -413,6 +414,37 @@ EXTRA_LD['berufe'] = [{'@context': 'https://schema.org', '@type': 'LearningResou
 sys.path.insert(0, os.path.join(R, 'tools'))
 from answer_links import answer_html  # noqa: E402
 EXTRA['berufe'] += answer_html('berufe')
+# all model tests per exam (same grouping as the exam overview #pruefung, 2026-12-09): readable list + ItemList on /simulation/
+_SIMS = json.loads(subprocess.run(['node', '-e', "const fs=require('fs'),vm=require('vm');const c={};c.window=c;vm.createContext(c);"
+                                   "for(const f of fs.readdirSync('sim').filter(f=>/^[\\w-]+\\.js$/.test(f)))vm.runInContext(fs.readFileSync('sim/'+f,'utf8'),c);"
+                                   "process.stdout.write(JSON.stringify(Object.values(c.SIM).map(s=>({id:s.id,short:s.short,level:s.level}))))"],
+                                  cwd=R, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
+_EXAMS = [('dtz', 'DTZ', 'DTZ – Deutsch-Test für Zuwanderer'), ('telc-b1', 'telc B1', 'telc Deutsch B1'), ('telc-b2', 'telc B2', 'telc Deutsch B2'),
+          ('dtb-b1', 'DTB B1', 'DTB B1 – Deutsch-Test für den Beruf'), ('dtb-b2', 'DTB B2', 'DTB B2 – Deutsch-Test für den Beruf')]
+
+
+def _sim_no(base, sid):
+    return 1 if sid == base else int(sid.rsplit('-', 1)[1])
+
+
+def _sims_of(base):
+    return sorted([s for s in _SIMS if s['id'] == base or re.fullmatch(re.escape(base) + r'-\d+', s['id'])], key=lambda s: _sim_no(base, s['id']))
+
+
+MODELLTESTS = '\n<h2>Alle Modelltests nach Prüfung</h2>\n' + ''.join(
+    f'<h3>{esc(name)}</h3>\n<ul>' + ''.join(
+        f'<li><a href="/simulation/{s["id"]}/">{esc(short)} Modelltest {_sim_no(base, s["id"])}</a> – starten: '
+        f'<a href="/#simulation/{s["id"]}/schriftlich">schriftlich</a> · <a href="/#simulation/{s["id"]}/muendlich">mündlich</a></li>'
+        for s in _sims_of(base)) + '</ul>\n'
+    for base, short, name in _EXAMS if _sims_of(base)) + (
+    '<p>Einbürgerung: <a href="/simulation/lid/">Test „Leben in Deutschland“ mit 33 Fragen</a>. '
+    'Alle Modelltests sind eigene Aufgaben im Stil der Prüfung – keine offiziellen Aufgaben von telc, g.a.s.t. oder BAMF.</p>\n')
+EXTRA['pruefung'] += MODELLTESTS
+EXTRA['simulation'] += MODELLTESTS
+_ml = [(f'{SITE}/simulation/{s["id"]}/', f'{short} Modelltest {_sim_no(base, s["id"])}') for base, short, _ in _EXAMS for s in _sims_of(base)]
+_ml.append((f'{SITE}/simulation/lid/', 'Leben in Deutschland – Testsimulation mit 33 Fragen'))
+EXTRA_LD['simulation'] = EXTRA_LD.get('simulation', []) + [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Modelltests online: DTZ, telc, DTB und Leben in Deutschland',
+                                                            'numberOfItems': len(_ml), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(_ml)]}]
 EXTRA['pruefung'] += answer_html('pruefung', 'Häufige Fragen kurz erklärt')
 EXTRA['simulation'] += answer_html('pruefung', 'Häufige Fragen kurz erklärt')
 EXTRA['spiele'] = (EXTRA.get('spiele', '') + '\n<h2>Spiele mit Geschichte</h2>\n<ul><li><a href="/spiele/lino/">Lino läuft</a> – Jump’n’Run in 17 Welten, A1–C1</li><li><a href="/spiele/nid/">Neu in Deutschland</a> – Story in 8 Kapiteln, A1–C1</li><li><a href="/spiele/mikula/">Mikula sucht den Weg nach Hause</a> – 6 Orte, A1–B1</li></ul>\n<h2>Alle Lernspiele</h2>\n' + ''.join(
@@ -609,7 +641,7 @@ for b in LB:
     lb_og(b)
     urls.append(stub(f'lesen/buch/{b["id"]}', f'{b["title"]} – Lesebuch Deutsch {b["level"]}', f'Kostenloses Lesebuch Deutsch {b["level"]}: {b["subtitle"]}. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.', f'{O}/lesebuch-{b["id"]}.jpg', lb_html(b), lb_ld(b)))
 urls.append(stub('simulation/lid', 'Einbürgerungstest online üben: 33 Fragen mit Uhr',
-                 'Kostenlose Testsimulation für den Einbürgerungstest und „Leben in Deutschland“: 33 Fragen wie im echten Test, 60 Minuten, mit Auswertung und Lösungen. Ohne Anmeldung.',
+                 'Kostenlose Testsimulation für den Einbürgerungstest und „Leben in Deutschland“: 33 Fragen wie im echten Test, 60 Minuten, mit Auswertung und Lösungen.',
                  f'{O}/lid.jpg', '''
 <h2>So läuft die Simulation</h2>
 <ul><li>33 Fragen wie im echten Test: 30 Fragen für ganz Deutschland und 3 Fragen zu deinem Bundesland.</li>

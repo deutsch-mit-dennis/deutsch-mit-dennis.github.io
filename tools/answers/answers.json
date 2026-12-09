@@ -11,7 +11,8 @@
     "dtz-tipp": {"text": "Erfahrungswert von Dennis (keine offizielle Vorgabe): ca. 60–80 Wörter für A2, 80–100 Wörter für B1.", "page": "/dtz-schreiben/", "name": "Deutsch mit Dennis – DTZ Schreiben"},
     "dtz-geruest": {"text": "Briefgerüst: Anrede, Einleitung, Leitpunkte, Bitte oder Frage, Schluss, Gruß und Name.", "page": "/dtz-schreiben/", "name": "Deutsch mit Dennis – DTZ Schreiben"},
     "berufe": {"text": "{n:berufe} Berufe für A1 mit der/die, Plural, Arbeitsort und Beispielsatz. Beruf ohne Artikel: Ich bin Lehrerin. Die weibliche Form meistens mit -in, oft mit Umlaut: der Arzt → die Ärztin. Dialoge mit Sie und du.", "page": "/berufe/", "name": "Deutsch mit Dennis – Berufe A1", "stand": "2026-11-26"},
-    "berufe-quiz": {"text": "Berufe-Quiz A1: Bild, Tätigkeit, Arbeitsort und „Ich bin …“ – 10 Fragen pro Runde.", "page": "/spiele/berufe-a1/", "name": "Deutsch mit Dennis – Berufe-Quiz A1", "stand": "2026-11-26"}
+    "berufe-quiz": {"text": "Berufe-Quiz A1: Bild, Tätigkeit, Arbeitsort und „Ich bin …“ – 10 Fragen pro Runde.", "page": "/spiele/berufe-a1/", "name": "Deutsch mit Dennis – Berufe-Quiz A1", "stand": "2026-11-26"},
+    "uhrzeit": {"text": "Uhrzeit offiziell (Radio, Bahn, Termin): erst die Stunde, dann die Minuten. Im Alltag: nach, vor, Viertel, halb. 7:05 = sieben Uhr fünf = fünf nach sieben; 7:15 = sieben Uhr fünfzehn = Viertel nach sieben; 7:30 = sieben Uhr dreißig = halb acht; 7:45 = sieben Uhr fünfundvierzig = Viertel vor acht; 7:50 = sieben Uhr fünfzig = zehn vor acht; 9:30 = neun Uhr dreißig = halb zehn; 1:00 = ein Uhr (nicht „eins Uhr“), ohne „Uhr“: Es ist eins. halb zehn ist die halbe Stunde VOR zehn. Fragen: Wie spät ist es? / Wie viel Uhr ist es? Offiziell zählt man nach zwölf weiter: dreizehn Uhr, vierzehn Uhr … bis dreiundzwanzig Uhr; vierzehn Uhr fünfzehn, im Alltag Viertel nach zwei (nachmittags). Im Osten und Süden auch: viertel acht (Viertel nach sieben), dreiviertel acht (Viertel vor acht).", "page": "/grammatik/uhrzeit/", "name": "Deutsch mit Dennis – Die Uhrzeit: offiziell und im Alltag (Grammatik A1)", "stand": "2026-12-09"}
   },
   "pages": [
     {
@@ -226,9 +227,11 @@
         {"href": "/simulation/dtb-b1/", "t": "DTB B1 Modelltest 1", "d": "Alle Teile mit echter Zeit."},
         {"href": "/simulation/dtb-b1-2/", "t": "DTB B1 Modelltest 2", "d": "Neue Aufgaben aus dem Berufsalltag."},
         {"href": "/simulation/dtb-b1-3/", "t": "DTB B1 Modelltest 3", "d": "Noch ein kompletter Durchgang."},
+        {"href": "/simulation/dtb-b1-4/", "t": "DTB B1 Modelltest 4", "d": "Neu: mit Hörtexten, PDF und MP3."},
         {"href": "/simulation/dtb-b2/", "t": "DTB B2 Modelltest 1", "d": "Alle Teile mit echter Zeit."},
         {"href": "/simulation/dtb-b2-2/", "t": "DTB B2 Modelltest 2", "d": "Neue Aufgaben aus dem Berufsalltag."},
         {"href": "/simulation/dtb-b2-3/", "t": "DTB B2 Modelltest 3", "d": "Noch ein kompletter Durchgang."},
+        {"href": "/simulation/dtb-b2-4/", "t": "DTB B2 Modelltest 4", "d": "Neu: mit Hörtexten, PDF und MP3."},
         {"href": "/material/simulation/dtb-b2-schriftlich.pdf", "t": "DTB B2 schriftlich als PDF", "d": "Zum Ausdrucken."},
         {"href": "/vorbereitung/dtb-b1/", "t": "Gezielte Vorbereitung DTB B1", "d": "Aufbau, Zeiten und Strategien."},
         {"href": "/vorbereitung/dtb-b2/", "t": "Gezielte Vorbereitung DTB B2", "d": "Aufbau, Zeiten und Strategien."},
@@ -718,6 +721,313 @@
        ]
       }
      ]
+    },
+    {
+      "slug": "uhrzeit-offiziell-inoffiziell",
+      "og": "uhrzeit",
+      "crumb": "Uhrzeit offiziell und inoffiziell",
+      "h1": "Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?",
+      "title": "Uhrzeit auf Deutsch: offiziell und inoffiziell",
+      "desc": "9:30 = neun Uhr dreißig (offiziell) oder halb zehn (im Alltag): So sagst du die Uhrzeit auf Deutsch – mit Tabelle, Beispielen und Übungen für A1.",
+      "answer": "Auf Deutsch gibt es zwei Arten, die Uhrzeit zu sagen. Offiziell (Radio, Bahn, Termin) sagt man erst die Stunde, dann die Minuten: 9:30 = neun Uhr dreißig, 7:15 = sieben Uhr fünfzehn. Im Alltag (inoffiziell) sagt man nach, vor, Viertel und halb: 9:30 = halb zehn, 7:15 = Viertel nach sieben, 7:45 = Viertel vor acht. Wichtig: „halb zehn“ ist die halbe Stunde vor zehn, also 9:30.",
+      "refs": [
+        "site:uhrzeit"
+      ],
+      "facts": [
+        {
+          "k": "Offiziell",
+          "v": "Stunde + Uhr + Minuten: 7:05 = sieben Uhr fünf · 7:30 = sieben Uhr dreißig · 7:50 = sieben Uhr fünfzig",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        },
+        {
+          "k": "Im Alltag",
+          "v": "nach, vor, Viertel, halb: 7:05 = fünf nach sieben · 7:15 = Viertel nach sieben · 7:45 = Viertel vor acht · 7:50 = zehn vor acht",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        },
+        {
+          "k": "halb",
+          "v": "halb acht = 7:30 (nicht acht Uhr dreißig) – man denkt schon an acht.",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        },
+        {
+          "k": "ein oder eins",
+          "v": "mit „Uhr“: ein Uhr · ohne „Uhr“: Es ist eins.",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        },
+        {
+          "k": "Wo offiziell?",
+          "v": "Radio, Bahn, Termine – im Gespräch mit Familie und Freunden meistens die Alltagsform",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So übst du die Uhrzeit",
+        "ref": "site:uhrzeit",
+        "list": [
+          "Lies die Tabelle: offiziell und im Alltag stehen nebeneinander.",
+          "Hör dir die Uhrzeiten an und sprich laut nach.",
+          "Mach das Uhrzeit-Training: Uhr ansehen, richtige Zeit wählen, Lösung anhören.",
+          "Sag jeden Tag drei Uhrzeiten laut – einmal offiziell, einmal im Alltag."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/grammatik/uhrzeit/",
+          "t": "Uhrzeit-Training (Grammatik A1)",
+          "d": "Bild-Uhr, offiziell und im Alltag, mit Ton und Lösungen."
+        },
+        {
+          "href": "/material/arbeitsblaetter/die-uhrzeit-digital-und-inoffiziell.pdf",
+          "t": "Arbeitsblatt: Die Uhrzeit digital und inoffiziell (PDF)",
+          "d": "Zum Ausdrucken, mit Lösungen."
+        },
+        {
+          "href": "/spiele/uhrzeit/",
+          "t": "Lernspiel Uhrzeit",
+          "d": "Uhrzeiten hören und erkennen."
+        },
+        {
+          "href": "/grammatik/zeitangaben/",
+          "t": "Zeitangaben",
+          "d": "um, am, im – wann passiert etwas?"
+        },
+        {
+          "href": "/kurs/a1/",
+          "t": "Kurs A1",
+          "d": "Die Uhrzeit im Zusammenhang lernen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Was bedeutet „halb zehn“?",
+          "a": "Halb zehn ist 9:30 – die halbe Stunde vor zehn. Man denkt schon an die nächste Stunde. Also nicht: halb neun.",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        },
+        {
+          "q": "Sagt man „ein Uhr“ oder „eins Uhr“?",
+          "a": "Vor „Uhr“ sagt man ein: Es ist ein Uhr. Ohne „Uhr“ sagt man eins: Es ist eins.",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        },
+        {
+          "q": "Wann sage ich die Uhrzeit offiziell?",
+          "a": "Im Radio, bei der Bahn und bei Terminen hört man oft die offizielle Form: „Ihr Termin ist um zehn Uhr dreißig.“ Mit Familie, Freunden und Kollegen sagt man meistens die Alltagsform: „um halb elf“.",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        },
+        {
+          "q": "Wie sagt man die Uhrzeit am Nachmittag?",
+          "a": "Offiziell zählt man nach zwölf weiter: dreizehn, vierzehn … bis dreiundzwanzig Uhr. „Der Zug fährt um vierzehn Uhr fünfzehn.“ Im Alltag sagt man dafür meistens „Viertel nach zwei“, oft mit „nachmittags“.",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        },
+        {
+          "q": "Was heißt „viertel acht“ und „dreiviertel acht“?",
+          "a": "In manchen Regionen, vor allem im Osten und Süden des deutschen Sprachraums, sagt man „viertel acht“ für 7:15 und „dreiviertel acht“ für 7:45. Überall verstanden wird: Viertel nach sieben und Viertel vor acht.",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        },
+        {
+          "q": "Wie frage ich nach der Uhrzeit?",
+          "a": "„Wie spät ist es?“ oder „Wie viel Uhr ist es?“ – Antwort: „Es ist halb zehn.“ Für einen Termin fragt man: „Um wie viel Uhr?“ – „Um Viertel nach sieben.“",
+          "ref": [
+            "site:uhrzeit"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dtb-b1-b2-ablauf",
+      "og": "simulation",
+      "crumb": "Ablauf DTB B1 und B2",
+      "h1": "Wie läuft der Deutsch-Test für den Beruf (DTB B1 und B2) ab?",
+      "title": "DTB B1 und B2: Ablauf der Prüfung Schritt für Schritt",
+      "desc": "So läuft der DTB B1/B2 ab: schriftlich Lesen, Hören, Sprachbausteine und Schreiben, dann Sprechen zu zweit (ca. 16 Min.). Mit Zeiten und Quellen.",
+      "answer": "Der DTB hat eine schriftliche und eine mündliche Prüfung. Die schriftliche Prüfung hat fünf Teile: Lesen, Lesen und Schreiben, Hören, Hören und Schreiben sowie Sprachbausteine und Schreiben. Im DTB B2 dauert sie 125 Minuten. Die mündliche Prüfung machst du zu zweit, ohne Vorbereitungszeit, ca. 16 Minuten. Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Den Termin und den genauen Ablauf erfährst du vom Träger deines Berufssprachkurses.",
+      "refs": [
+        "dtb-b1.parts.5",
+        "dtb-b2.blocks.0",
+        "dtb-b1.blocks.0",
+        "dtb-b1.blocks.1"
+      ],
+      "facts": [
+        {
+          "k": "Lesen",
+          "v": "DTB B1: 40 Min. · DTB B2: 45 Min. · je 4 Teile, 18 Aufgaben",
+          "ref": [
+            "dtb-b1.parts.0",
+            "dtb-b2.parts.0"
+          ]
+        },
+        {
+          "k": "Lesen und Schreiben",
+          "v": "je 20 Min. · B1: Aufgaben zu einer Kunden-E-Mail, dann eine Antwort-E-Mail · B2: Aufgaben zu einer Beschwerde, dann eine Antwort",
+          "ref": [
+            "dtb-b1.parts.1",
+            "dtb-b2.parts.1"
+          ]
+        },
+        {
+          "k": "Hören",
+          "v": "je 20 Min. · 4 Teile, 19 Aufgaben · alle Texte nur einmal",
+          "ref": [
+            "dtb-b1.parts.2",
+            "dtb-b2.parts.2"
+          ]
+        },
+        {
+          "k": "Hören und Schreiben",
+          "v": "je 5 Min. · eine Mitteilung am Telefon, dann notieren · B1: zweimal hören · B2: einmal hören",
+          "ref": [
+            "dtb-b1.parts.3",
+            "dtb-b2.parts.3"
+          ]
+        },
+        {
+          "k": "Sprachbausteine und Schreiben",
+          "v": "B1: 10 Min., 6 Aufgaben, dann eine Kurznachricht · B2: 35 Min., 12 Aufgaben, dann ein Forumsbeitrag (eines von zwei Themen)",
+          "ref": [
+            "dtb-b1.parts.4",
+            "dtb-b2.parts.4"
+          ]
+        },
+        {
+          "k": "Schriftlich gesamt",
+          "v": "DTB B2: 125 Minuten · nur als Ganzes, nicht nur ein Teil",
+          "ref": [
+            "dtb-b2.blocks.0"
+          ]
+        },
+        {
+          "k": "Sprechen",
+          "v": "ca. 16 Min. · zu zweit · keine Vorbereitungszeit · Teil 1 über ein Thema sprechen · Teil 2 mit Kolleginnen und Kollegen sprechen · Teil 3 B1: gemeinsam etwas planen, B2: Lösungswege diskutieren",
+          "ref": [
+            "dtb-b1.parts.5",
+            "dtb-b2.parts.5"
+          ]
+        },
+        {
+          "k": "Punkte",
+          "v": "240 Punkte gesamt, je 60 für Lesen, Hören, Schreiben und Sprechen · ab 144 Punkten (60 %) · in mindestens drei Teilen „über 60 Prozent“ (36 von 60) · der vierte Teil mindestens 24",
+          "ref": [
+            "dtb-b1.blocks.1",
+            "dtb-b2.blocks.1"
+          ]
+        },
+        {
+          "k": "Anmeldung und Termin",
+          "v": "über den Träger deines Berufssprachkurses – er informiert dich auch über den Ablauf",
+          "ref": [
+            "dtb-b1.blocks.0"
+          ]
+        },
+        {
+          "k": "Am Prüfungstag",
+          "v": "auf jeden Fall den Ausweis mitbringen · alles Weitere sagt dir dein Kursträger",
+          "ref": [
+            "dtb-b1.blocks.3"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "href": "/pruefung/",
+          "t": "Alle Modelltests auf einen Blick",
+          "d": "Test antippen, dann schriftlich oder mündlich starten."
+        },
+        {
+          "href": "/simulation/dtb-b1-4/",
+          "t": "DTB B1 Modelltest 4",
+          "d": "Neu: schriftlich und mündlich, mit Hörtexten."
+        },
+        {
+          "href": "/simulation/dtb-b2-4/",
+          "t": "DTB B2 Modelltest 4",
+          "d": "Neu: schriftlich und mündlich, mit Hörtexten."
+        },
+        {
+          "href": "/vorbereitung/dtb-b1/",
+          "t": "Vorbereitung DTB B1",
+          "d": "Strategien für jeden Teil."
+        },
+        {
+          "href": "/vorbereitung/dtb-b2/",
+          "t": "Vorbereitung DTB B2",
+          "d": "Strategien für jeden Teil."
+        },
+        {
+          "href": "/pruefungsinfo/dtb-b2/",
+          "t": "Prüfungsinfo DTB B2",
+          "d": "Aufbau, Punkte und Quellen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie lange dauert der DTB B2?",
+          "a": "Die schriftliche Prüfung dauert 125 Minuten. Dazu kommt die mündliche Prüfung mit ca. 16 Minuten.",
+          "ref": [
+            "dtb-b2.blocks.0.2",
+            "dtb-b2.parts.5"
+          ]
+        },
+        {
+          "q": "Habe ich vor dem Sprechen Zeit zur Vorbereitung?",
+          "a": "Nein. Im DTB gibt es vor dem Sprechen keine Vorbereitungszeit. Du sprichst zu zweit mit einer anderen Person aus der Prüfung.",
+          "ref": [
+            "dtb-b1.parts.5",
+            "dtb-b2.parts.5"
+          ]
+        },
+        {
+          "q": "Höre ich die Texte zweimal?",
+          "a": "Im Teil Hören hörst du alle Texte nur einmal. Die Mitteilung am Telefon im Teil „Hören und Schreiben“ hörst du im DTB B1 zweimal, im DTB B2 einmal.",
+          "ref": [
+            "dtb-b1.parts.2",
+            "dtb-b1.parts.3",
+            "dtb-b2.parts.3"
+          ]
+        },
+        {
+          "q": "Was ist der Unterschied zwischen DTB B1 und DTB B2?",
+          "a": "Der Aufbau ist ähnlich. Im DTB B2 hast du mehr Zeit für Lesen (45 statt 40 Minuten) und für Sprachbausteine und Schreiben (35 statt 10 Minuten). Dort gibt es 12 statt 6 Aufgaben, und du schreibst einen Forumsbeitrag statt einer Kurznachricht.",
+          "ref": [
+            "dtb-b1.parts.0",
+            "dtb-b2.parts.0",
+            "dtb-b1.parts.4",
+            "dtb-b2.parts.4"
+          ]
+        },
+        {
+          "q": "Kann ich nur einen Teil wiederholen?",
+          "a": "In der Regel nein: Du wiederholst den ganzen Test. Bei Nichtbestehen kannst du die Prüfung einmal wiederholen. Den Termin kennt dein Kursträger.",
+          "ref": [
+            "dtb-b1.blocks.2"
+          ]
+        },
+        {
+          "q": "Wann und wo ist die Prüfung?",
+          "a": "Das sagt dir der Träger deines Berufssprachkurses. Über ihn läuft die Anmeldung, und er informiert dich über den Ablauf.",
+          "ref": [
+            "dtb-b1.blocks.0"
+          ]
+        }
+      ]
     }
   ]
 }

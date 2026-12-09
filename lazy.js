@@ -48,7 +48,7 @@ window.DMLazy = (() => {
     "bild.js?v=20261113q"
   ],
   "grammatik": [
-    "grammatik-data.js?v=20261208uz1",
+    "grammatik-data.js?v=20261209uz2",
     "grammatik.js?v=20261209ts6"
   ],
   "laute": [

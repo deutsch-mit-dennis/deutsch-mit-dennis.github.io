@@ -5543,11 +5543,12 @@ T({
       ],
     },
     beispiele: [
-      "Wie spät ist es? – Es ist *halb zehn*.",
-      "Der Zug fährt um *vierzehn Uhr fünfzehn*.",
+      "Wie spät ist es? / Wie viel Uhr ist es? – Es ist *halb zehn*.",
+      "Der Zug fährt um *vierzehn Uhr fünfzehn* – im Alltag: *Viertel nach zwei* (nachmittags).",
       "Wir treffen uns um *Viertel nach sieben*.",
       "Ihr Termin ist um *zehn Uhr dreißig*.",
-      "Es ist *zehn vor zwölf*. Gleich ist Mittag.",
+      "Offiziell zählt man nach zwölf weiter: *dreizehn Uhr*, *vierzehn Uhr* … bis *dreiundzwanzig Uhr*.",
+      "Im Osten und Süden sagt man auch *viertel acht* (Viertel nach sieben) und *dreiviertel acht* (Viertel vor acht).",
     ],
     fehler: [
       ["Es ist halb neun. (9:30)", "Es ist halb zehn. (9:30)", "halb zehn = die halbe Stunde VOR zehn. Man denkt an die nächste Stunde."],

@@ -21,6 +21,8 @@ ANSWERS = {  # slug -> short link text
     'deutsch-diktat-online-ueben': 'Deutsch mit Diktaten üben',
     'deutsch-lernen-kostenlos-ohne-anmeldung': 'Kostenlos und ohne Anmeldung Deutsch lernen',
     'was-sind-sie-von-beruf': 'Was sind Sie von Beruf? So antwortest du',
+    'dtb-b1-b2-ablauf': 'Wie läuft der DTB B1/B2 ab?',
+    'uhrzeit-offiziell-inoffiziell': 'Uhrzeit offiziell und inoffiziell sagen',
 }
 # exam / section id -> matching answer pages
 TOPIC = {
@@ -28,11 +30,12 @@ TOPIC = {
     'lid': ['leben-in-deutschland-test-kostenlos-ueben', 'einbuergerung-deutschkenntnisse-test'],
     'telc-b1': ['telc-b1-modelltest-kostenlos'],
     'telc-b2': ['telc-b2-pruefung-ueben'],
-    'dtb-b1': ['dtb-deutsch-test-fuer-den-beruf-ueben'],
-    'dtb-b2': ['dtb-deutsch-test-fuer-den-beruf-ueben'],
+    'dtb-b1': ['dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf'],
+    'dtb-b2': ['dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf'],
     'pruefung': ['dtz-pruefung-online-ueben', 'dtz-ergebnis-und-wiederholung', 'leben-in-deutschland-test-kostenlos-ueben', 'einbuergerung-deutschkenntnisse-test',
-                 'telc-b1-modelltest-kostenlos', 'telc-b2-pruefung-ueben', 'dtb-deutsch-test-fuer-den-beruf-ueben', 'dtz-schreiben-brief-muster'],
+                 'telc-b1-modelltest-kostenlos', 'telc-b2-pruefung-ueben', 'dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf', 'dtz-schreiben-brief-muster'],
     'berufe': ['was-sind-sie-von-beruf'],
+    'uhrzeit': ['uhrzeit-offiziell-inoffiziell'],
 }
 
 

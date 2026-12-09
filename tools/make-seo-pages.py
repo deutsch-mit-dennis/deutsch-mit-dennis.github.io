@@ -25,7 +25,7 @@ const fs=require('fs'),vm=require('vm');const c={};c.window=c;vm.createContext(c
 const files=['lieder-data.js','lid-katalog.js','lid-bilder-alt.js','lid-laender.js','lid-warum.js',...fs.readdirSync('sim').filter(f=>/^[\w-]+\.js$/.test(f)).map(f=>'sim/'+f)];
 for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f});
 const sims=Object.values(c.SIM).map(s=>({id:s.id,title:s.title,short:s.short,provider:s.provider,level:s.level,intro:s.intro,
-  sections:(s.sections||[]).map(x=>({title:x.title,minutes:x.minutes||0,note:x.note||''}))}));
+  sections:(s.sections||[]).map(x=>({id:x.id,title:x.title,minutes:x.minutes||0,note:x.note||''}))}));
 process.stdout.write(JSON.stringify({songs:c.DM.songs,lid:c.LID_KATALOG,stand:c.LID_KATALOG_STAND,alt:c.LID_BILD_ALT||{},quelle:c.LID_QUELLE_HTML,laender:c.LID_LAENDER||{},warum:c.LID_WARUM||{},sims}));
 """
 D = json.loads(
@@ -82,7 +82,7 @@ def cut(t, n):
     return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0].rstrip(" ,;:–-?.") + "…"
 
 
-def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="article", script=""):
+def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="article", script="", head=""):
     url = f"{SITE}/{path}/"
     bl = [
         {
@@ -120,7 +120,7 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="art
 <meta property="og:image" content="{SITE}/assets/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
-{ld}
+{head}{ld}
 <style>{CSS}</style>
 </head><body>
 <header><a class="brand" href="/">Deutsch <i>mit Dennis</i></a><a href="/#start">Zur Lern-App →</a></header>
@@ -524,6 +524,35 @@ urls.append(
 )
 
 # ---------------- exam simulations ----------------
+SKILL = {"lesen": "Lesen", "hoeren": "Hören", "lesen-schreiben": "Schreiben", "hoeren-schreiben": "Schreiben", "sprachbausteine": "Sprachbausteine",
+         "schreiben": "Schreiben", "sprechen": "Sprechen", "muendlich": "Sprechen"}
+SKILL_ORDER = ["Lesen", "Hören", "Sprachbausteine", "Schreiben", "Sprechen"]
+SIM_LONG = {"dtb-b1": "Deutsch-Test für den Beruf", "dtb-b2": "Deutsch-Test für den Beruf", "dtz": "kostenlose Probeprüfung B1"}
+
+
+# share.js links an exercise as /<readable page>/#ueben[/<rest>] (the preview of that page, e.g. on WhatsApp);
+# this opens the exercise in the app right away: /simulation/dtb-b1-4/#ueben/schriftlich -> /#simulation/dtb-b1-4/schriftlich
+APP_FWD = '<script>if(location.hash.indexOf("#ueben")===0)location.replace("/#%s"+location.hash.slice(6))</script>\n'
+
+
+def sim_base(sid):
+    """'dtb-b1-4' -> ('dtb-b1', 4); 'dtb-b1' -> ('dtb-b1', 1); 'dtz-2' -> ('dtz', 2)."""
+    m = re.fullmatch(r"(.+?)-(\d+)", sid)
+    return (m.group(1), int(m.group(2))) if m and not re.fullmatch(r"(telc|dtb)-b\d", sid) else (sid, 1)
+
+
+def fit(*cands):
+    return next((c for c in cands if len(c) < 60), cands[-1])
+
+
+def exam_links(sid):
+    """Links to the exam facts and the preparation page of the same exam (only pages that exist)."""
+    base = sim_base(sid)[0]
+    li = [(f"/pruefungsinfo/{base}/", "Aufbau, Punkte und Anmeldung"), (f"/vorbereitung/{base}/", "Vorbereitung Teil für Teil")]
+    li = [(h, t) for h, t in li if os.path.isfile(os.path.join(R, h.strip("/"), "index.html"))]
+    return ("<p>Mehr zur Prüfung: " + " · ".join(f'<a href="{h}">{e(t)}</a>' for h, t in li) + "</p>\n") if li else ""
+
+
 sims = sorted(D["sims"], key=lambda s: (s["title"].split(" (")[0], s["id"]))
 NOTE = '<p class="small">Eigene Übungsaufgaben im Stil der Prüfung – keine offiziellen Aufgaben von telc oder g.a.s.t.</p>'
 for s in sims:
@@ -541,15 +570,16 @@ for s in sims:
 <p><span class="tag">Niveau {e(s["level"])}</span><span class="tag">Kostenlos</span><span class="tag">Mit Zeitvorgabe</span></p>
 <p class="lead">{e(s.get("intro", ""))}</p>
 <p><a class="btn" href="/#simulation/{e(s["id"])}">▶ Simulation starten</a></p>
+<p>Direkt starten: <a href="/#simulation/{e(s["id"])}/schriftlich">schriftliche Prüfung</a> · <a href="/#simulation/{e(s["id"])}/muendlich">mündliche Prüfung</a></p>
 <h2>Aufbau der Simulation</h2><table class="time"><tr><th>Prüfungsteil</th><th>Zeit</th></tr>{rows}{f"<tr><td><b>Gesamt</b></td><td>{total} Min.</td></tr>" if total else ""}</table>
 <h2>So funktioniert es</h2><ul class="list"><li>Du arbeitest mit echter Zeitvorgabe – wie in der Prüfung.</li><li>Am Ende siehst du deine Punkte, die Bestehensregel und die Lösungen.</li><li>Keine Anmeldung nötig, am Handy und am Computer.</li></ul>
 {NOTE}
-{answer_html(s["id"])}<h2>Weitere Simulationen</h2><ul class="list">{others}</ul>"""
-    desc = (
-        f"Kostenlose Prüfungssimulation {s['title']} (Niveau {s['level']}) mit Zeitvorgabe, Punkten und Lösungen: "
-        + ", ".join(x["title"] for x in s["sections"])
-        + "."
-    )
+{exam_links(s["id"])}{answer_html(s["id"])}<h2>Weitere Simulationen</h2><ul class="list">{others}</ul>"""
+    # "DTB B1 Modelltest 4 kostenlos online: …" (2026-12-09; before: title + "(Niveau …)" twice in brackets, cut off)
+    base, no = sim_base(s["id"])
+    label = f"{(s.get('short') or s['title']).split(' · ')[0]} Modelltest {no}"
+    skills = sorted(set(SKILL.get(x["id"], x["title"]) for x in s["sections"]), key=lambda k: SKILL_ORDER.index(k) if k in SKILL_ORDER else 99)
+    desc = f"{label} kostenlos online: schriftlich und mündlich, mit Uhr, Punkten und Lösungen – " + ", ".join(skills) + "."
     # titles follow real search queries (Search Console 2026-11: 'telc b1 modelltest online', 'deutsch b1 beruf', 'dtz test online')
     sim_title = {
         'telc-b1': 'telc B1 Modelltest online – kostenlose Probeprüfung',
@@ -557,7 +587,7 @@ for s in sims:
         'dtz': 'DTZ Modelltest online – kostenlose Probeprüfung B1',
         'telc-b2': 'telc B2 Modelltest online – kostenlose Probeprüfung',
         'dtb-b2': 'Deutsch B2 Beruf (DTB): Modelltest online kostenlos',
-    }.get(s['id'], f"{s['short'] or s['title']}: Modelltest online kostenlos")
+    }.get(s['id']) or fit(f"{label} online – {SIM_LONG.get(base, 'kostenlose Probeprüfung')}", f"{label} online – kostenlos", f"{label} online")
     urls.append(
         page(
             f"simulation/{s['id']}",
@@ -570,6 +600,7 @@ for s in sims:
             ],
             "simulation",
             learning_resource(f"simulation/{s['id']}", sim_title, desc[:300], s["level"], "Practice test"),
+            head=APP_FWD % f"simulation/{s['id']}",
         )
     )
 

@@ -41,6 +41,11 @@
   function pathFor(h, exact) {
     const t = h.replace(/\/+$/, ""), r = staticForm(t);
     if (exact ? hasPage(t) === "app" : hasPage(r)) return BASE + (exact ? t : r) + "/";
+    /* grammar trainer and model tests: share the readable page (own title + preview image on WhatsApp …) with #ueben;
+       that page forwards straight to the exercise (/grammatik/uhrzeit/#ueben -> #grammatik/uhrzeit,
+       /simulation/dtb-b1-4/#ueben/schriftlich -> #simulation/dtb-b1-4/schriftlich; tools/make-learn-pages.py, make-seo-pages.py) */
+    const fw = exact && t.match(/^((?:grammatik|simulation)\/[a-z0-9-]+)(\/.*)?$/);
+    if (fw && hasPage(fw[1]) === "page") return BASE + fw[1] + "/#ueben" + (fw[2] || "");
     // longest app copy that is a prefix: /lieder/#a1 opens #lieder/a1 (see tools/make-share-pages.py); the rest keeps its case
     const seg = t.split("/");
     for (let n = seg.length - 1; n > 0; n--) {
