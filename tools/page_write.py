@@ -11,8 +11,14 @@ import re
 RUN_DATE = re.compile(r'"dateModified": "\d{4}-\d\d-\d\d"|<(?:span class="small"|p class="small stand")>Stand: \d\d\.\d\d\.\d{4}<')
 
 
+KAFFEE = '<script defer src="/kaffee.js?v=20261209k2"></script>'
+
+
 def write_page(file, doc):
     """Write doc unless the file on disk differs only in the run dates. Returns True when written."""
+    # support cup (kaffee.js) on every generated page; app copies already load it
+    if '</body>' in doc and 'kaffee.js' not in doc:
+        doc = doc.replace('</body>', KAFFEE + chr(10) + '</body>', 1)
     if os.path.exists(file):
         old = open(file, encoding='utf-8').read()  # universal newlines: CRLF checkouts compare equal
         if RUN_DATE.sub('', old) == RUN_DATE.sub('', doc):
