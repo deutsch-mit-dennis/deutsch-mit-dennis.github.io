@@ -957,6 +957,8 @@ DM.books = [
     desc: '30 Prüfungsaufgaben im Stil des Deutsch-Tests für Zuwanderer mit Schreiblinien direkt im Buch, 30 Musterbriefen, Redemitteln und einem 30-Tage-Lernplan.' },
   { id: 'dtz-lesen', img: 'assets/buecher/dtz-lesen.jpg?v=2', title: 'DTZ Lesen A2–B1 – Das Übungsbuch', level: 'A2–B1', target: 'DTZ', pages: 50, price: '11,99 €', amazon: 'https://www.amazon.de/dp/B0HNTP3TMP',
     desc: '4 komplette Lesetests im Prüfungsformat mit 100 Aufgaben, Strategien für jeden Teil, Lösungen mit Erklärungen und Prüfungswortschatz.' },
+  { id: 'dtz-sprechen-uk', img: 'assets/buecher/dtz-sprechen-uk.jpg', title: 'DTZ Sprechen A2–B1 – Das Übungsbuch (Deutsch – Українська)', level: 'A2–B1', target: 'DTZ', pages: 187, price: '16,99 €', amazon: 'https://www.amazon.de/dp/B0HV2M2JVV?tag=deutschmitden-21',
+    desc: 'Alle drei Teile der mündlichen Prüfung: sich vorstellen, 18 Fotopaare, 18 Planungsaufgaben und 3 komplette Prüfungen – mit Musterantworten, Redemitteln und Erklärungen auf Deutsch und Ukrainisch.' },
   { id: 'dtb-b2-lesen', img: 'assets/buecher/dtb-b2-lesen.jpg?v=2', title: 'DTB B2 Lesen – Das Übungsbuch', level: 'B2', target: 'DTB B2', pages: 46, price: '12,99 €', amazon: '',
     desc: '4 komplette Lesetests mit 72 Aufgaben aus Logistik, Pflege, Gastronomie und Büro – mit Strategien, Lösungen und Wortschatz Beruf.' },
   { id: 'dtb-b2-schreiben', img: 'assets/buecher/dtb-b2-schreiben.jpg?v=2', title: 'DTB B2 Schreiben – Das Übungsbuch', level: 'B2', target: 'DTB B2', pages: 76, price: '14,99 €', amazon: '',
@@ -984,7 +986,9 @@ DM.books = [
   { id: 'mikula-fa', img: 'assets/buecher/mikula-fa.jpg', title: 'Mikula sucht den Weg nach Hause – Deutsch–Persisch', level: 'A1–B1', target: 'Alltag & DTZ', pages: 225, price: '16,99 €', amazon: 'https://www.amazon.de/dp/B0HSW8RG2N',
     desc: 'Mikula kommt aus dem Jahr 1024 und muss im Deutschland von heute zurechtkommen. 6 Stationen aus dem Alltag, jede Geschichte in A1, A2 und B1, über 180 Übungen mit Lösungen und Hörtexte per QR-Code. Anleitungen und Grammatik auf Persisch.' },
   { id: 'mikula-en', img: 'assets/buecher/mikula-en.jpg', title: 'Mikula sucht den Weg nach Hause – Deutsch–Englisch', level: 'A1–B1', target: 'Alltag & DTZ', pages: 219, price: '16,99 €', amazon: 'https://www.amazon.de/dp/B0HSWGKSZW',
-    desc: 'Mikula kommt aus dem Jahr 1024 und muss im Deutschland von heute zurechtkommen. 6 Stationen aus dem Alltag, jede Geschichte in A1, A2 und B1, über 180 Übungen mit Lösungen und Hörtexte per QR-Code. Anleitungen und Grammatik auf Englisch.' }
+    desc: 'Mikula kommt aus dem Jahr 1024 und muss im Deutschland von heute zurechtkommen. 6 Stationen aus dem Alltag, jede Geschichte in A1, A2 und B1, über 180 Übungen mit Lösungen und Hörtexte per QR-Code. Anleitungen und Grammatik auf Englisch.' },
+  { id: 'satzlexikon-ru', img: 'assets/buecher/satzlexikon-ru.jpg', title: 'Das große Satzlexikon Deutsch – Russisch', level: 'A1–C1', target: 'Alltag, Amt & Beruf', pages: 362, price: '24,99 €', amazon: 'https://www.amazon.de/dp/B0HV2FBYL7?tag=deutschmitden-21',
+    desc: '5.000 Sätze aus 50 Themen für Alltag, Amt und Beruf – von A1 bis C1, Schlüsselwörter fett, russische Übersetzung neben jedem Satz und Mini-Dialoge zum Üben.' },
 ];
 
 /* Buch-Empfehlungen anderer Verlage (unter „Meine Übungsbücher“, nach Kategorie gruppiert).
