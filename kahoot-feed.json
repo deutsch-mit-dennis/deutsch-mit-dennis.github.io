@@ -1,7 +1,17 @@
 {
   "user": "28070f1f-b266-41cd-a90f-0e8f04c31f07",
-  "updated": "2026-12-09T12:10:39.878Z",
+  "updated": "2026-12-09T19:00:19.782Z",
   "kahoots": [
+    {
+      "uuid": "145028e8-495a-40c9-9157-da59ebb69950",
+      "title": "Trennbare Verben A1 – Ein Sonntag bei Timo und Olena",
+      "description": "A1-Quiz zu trennbaren Verben: aufstehen, aufräumen, einkaufen, anrufen, einladen, fernsehen. Satzklammer im Aussagesatz, Ja/Nein-Frage, lädst/lädt und siehst/sieht, Sätze bauen und Fragen zur Geschichte von Timo und Olena. Tipp: Erst die Geschichte „Ein Sonntag bei Timo und Olena“ lesen.",
+      "questions": 20,
+      "created": "2026-12-09T12:14:33.529Z",
+      "url": "https://create.kahoot.it/details/145028e8-495a-40c9-9157-da59ebb69950",
+      "cover": "assets/kahoot/145028e8-495a-40c9-9157-da59ebb69950.jpg",
+      "qr": "assets/kahoot/145028e8-495a-40c9-9157-da59ebb69950-qr.svg"
+    },
     {
       "uuid": "b99bc94d-2c75-4332-bdae-f56ce863752c",
       "title": "A1 – Im Café & im Supermarkt | Kahoot-Quiz (Deutsch mit Dennis)",
