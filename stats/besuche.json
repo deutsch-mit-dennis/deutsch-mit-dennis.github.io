@@ -1,35 +1,35 @@
 {
  "hinweis": "Zusammengefasste Besucherzahlen (Cloudflare Web Analytics, ohne Cookies). Automatisch erzeugt.",
- "stand": "2026-12-08T15:22:01.203Z",
- "tag": "2026-12-07",
+ "stand": "2026-12-09T17:47:26.992Z",
+ "tag": "2026-12-08",
  "gestern": {
-  "besuche": 176,
-  "seitenaufrufe": 1080
+  "besuche": 208,
+  "seitenaufrufe": 966
  },
  "letzte7Tage": {
-  "besuche": 1189,
-  "seitenaufrufe": 7038
+  "besuche": 1221,
+  "seitenaufrufe": 6860
  },
  "herkunft": [
   {
    "name": "deutsch-mit-dennis.de",
    "besuche": 0,
-   "aufrufe": 5849
+   "aufrufe": 5639
   },
   {
    "name": "(direkt)",
-   "besuche": 1039,
-   "aufrufe": 1039
+   "besuche": 1066,
+   "aufrufe": 1066
   },
   {
    "name": "www.google.com",
-   "besuche": 77,
-   "aufrufe": 77
+   "besuche": 74,
+   "aufrufe": 74
   },
   {
    "name": "chatgpt.com",
-   "besuche": 16,
-   "aufrufe": 16
+   "besuche": 22,
+   "aufrufe": 22
   },
   {
    "name": "www.bing.com",
@@ -37,14 +37,14 @@
    "aufrufe": 16
   },
   {
-   "name": "classroom.google.com",
-   "besuche": 8,
-   "aufrufe": 8
-  },
-  {
    "name": "m.facebook.com",
    "besuche": 7,
    "aufrufe": 7
+  },
+  {
+   "name": "classroom.google.com",
+   "besuche": 5,
+   "aufrufe": 5
   },
   {
    "name": "com.google.android.googlequicksearchbox",
@@ -55,72 +55,72 @@
  "laender": [
   {
    "name": "DE",
-   "besuche": 791,
-   "aufrufe": 4690
+   "besuche": 810,
+   "aufrufe": 4693
   },
   {
    "name": "MA",
-   "besuche": 33,
-   "aufrufe": 348
+   "besuche": 37,
+   "aufrufe": 397
   },
   {
    "name": "VN",
-   "besuche": 41,
-   "aufrufe": 303
+   "besuche": 38,
+   "aufrufe": 239
   },
   {
    "name": "EG",
-   "besuche": 31,
-   "aufrufe": 181
+   "besuche": 25,
+   "aufrufe": 172
   },
   {
    "name": "US",
-   "besuche": 52,
-   "aufrufe": 167
+   "besuche": 54,
+   "aufrufe": 166
+  },
+  {
+   "name": "CH",
+   "besuche": 13,
+   "aufrufe": 114
+  },
+  {
+   "name": "TR",
+   "besuche": 27,
+   "aufrufe": 94
   },
   {
    "name": "TN",
    "besuche": 5,
-   "aufrufe": 166
-  },
-  {
-   "name": "FR",
-   "besuche": 25,
-   "aufrufe": 153
-  },
-  {
-   "name": "DZ",
-   "besuche": 9,
-   "aufrufe": 114
+   "aufrufe": 93
   }
  ],
  "geraete": [
   {
    "name": "mobile",
-   "besuche": 826,
-   "aufrufe": 4118
+   "besuche": 890,
+   "aufrufe": 4000
   },
   {
    "name": "desktop",
-   "besuche": 348,
-   "aufrufe": 2723
+   "besuche": 390,
+   "aufrufe": 2800
   },
   {
    "name": "tablet",
-   "besuche": 15,
-   "aufrufe": 197
+   "besuche": 10,
+   "aufrufe": 190
   }
  ],
  "seiten": [
   {
    "name": "/",
-   "besuche": 1141,
-   "aufrufe": 6669
+   "besuche": 1173,
+   "aufrufe": 6490
   },
   {
    "name": "/index.html",
    "besuche": 48,
-   "aufrufe": 369
+   "aufrufe": 370
   }
  ],
  "verlauf": {
@@ -371,6 +371,10 @@
   "2026-12-07": {
    "besuche": 176,
    "seitenaufrufe": 1080
+  },
+  "2026-12-08": {
+   "besuche": 208,
+   "seitenaufrufe": 966
   }
  }
 }
