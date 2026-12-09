@@ -501,7 +501,8 @@
     g.className = "ui-tr" + (line ? " ui-tr-line" : "");
     g.lang = l;
     g.dir = RTL[l] ? "rtl" : "ltr";
-    g.setAttribute("data-t", text);
+    // ar/fa: German words, times and numbers inside the gloss keep their order (DM.bidi in home-i18n.js)
+    g.setAttribute("data-t", DM.bidi ? DM.bidi.iso(text, l) : text);
     return g;
   }
   function gloss(node, text, l, isEs) {
@@ -637,6 +638,7 @@
       () => {
         timer = 0;
         scan();
+        askCheck();
       },
       now - first > 480 ? 0 : 120,
     );
@@ -730,6 +732,86 @@
     updateButton();
   }
 
+  /* ---------- first visit: ask ONCE in the browser language ----------
+     Only if navigator.languages names one of the 8 help languages (before German), no language was chosen yet and the
+     question was never shown. A slim strip under the header (in the page flow, no overlay, no modal). Never during a
+     running simulation, game, tour or in full screen – then it waits. Ja = same as choosing in the 🌐 menu;
+     Nein, danke = never ask again (localStorage "dmd.langask"). */
+  const ASK_KEY = "dmd.langask";
+  const ASK = {
+    en: ["Englisch", "Show explanations in English?", "Yes", "No, thanks"],
+    uk: ["Ukrainisch", "Показувати пояснення українською?", "Так", "Ні, дякую"],
+    ru: ["Russisch", "Показывать объяснения на русском?", "Да", "Нет, спасибо"],
+    ar: ["Arabisch", "هل تريد عرض الشرح باللغة العربية؟", "نعم", "لا، شكرًا"],
+    fa: ["Persisch", "توضیحات به فارسی نمایش داده شود؟", "بله", "نه، ممنون"],
+    tr: ["Türkisch", "Açıklamalar Türkçe gösterilsin mi?", "Evet", "Hayır, teşekkürler"],
+    es: ["Spanisch", "¿Mostrar las explicaciones en español?", "Sí", "No, gracias"],
+    it: ["Italienisch", "Mostrare le spiegazioni in italiano?", "Sì", "No, grazie"],
+  };
+  let askEl = null,
+    askLang = "";
+  const askBusy = () =>
+    /^#(simulation\/[^/]+\/run|spiele\/[^/]+)/.test(location.hash) ||
+    !!document.fullscreenElement ||
+    !!document.webkitFullscreenElement ||
+    !!document.querySelector(".sim-bar, .sim-clock, .lid-clock, .sp-play, .ch-play, .bd-play, .bf-page, #dm-tour, dialog[open], [aria-modal=\"true\"]");
+  function askStore(v) {
+    try {
+      localStorage.setItem(ASK_KEY, v);
+    } catch (_) {}
+  }
+  function askClose() {
+    if (askEl) askEl.remove();
+    askEl = null;
+  }
+  function askCheck() {
+    if (askEl) {
+      if (cur() !== "de") askClose(); // chosen in the 🌐 menu meanwhile
+      else askEl.hidden = askBusy();
+      return;
+    }
+    if (askLang === null) return;
+    const H = hi();
+    if (!H || !H.detect) return;
+    let asked = null,
+      chosen = null;
+    try {
+      asked = localStorage.getItem(ASK_KEY);
+      chosen = H.chosen ? H.chosen() : null;
+    } catch (_) {}
+    const l = H.detect();
+    if (asked || chosen || !l || !ASK[l] || cur() !== "de") {
+      askLang = null; // nothing to ask on this page view
+      return;
+    }
+    const head = document.querySelector("header.dm-header");
+    if (!head || askBusy()) return; // try again on the next route / page change
+    askLang = l;
+    askStore("shown"); // shown once: also an ignored question is not repeated on the next visit
+    const a = ASK[l],
+      d = RTL[l] ? "rtl" : "ltr";
+    const el = document.createElement("aside");
+    el.className = "ui-ask";
+    el.setAttribute("data-no-i18n", "");
+    el.setAttribute("aria-label", a[1]);
+    el.innerHTML =
+      '<p class="ui-ask-q"><span lang="' + l + '" dir="' + d + '">' + a[1] + '</span><small lang="de" dir="ltr">Erklärungen auf ' + a[0] + " anzeigen?</small></p>" +
+      '<p class="ui-ask-b"><button type="button" class="ui-ask-yes"><bdi lang="' + l + '">' + a[2] + '</bdi> · <bdi lang="de">Ja</bdi></button>' +
+      '<button type="button" class="ui-ask-no"><bdi lang="' + l + '">' + a[3] + '</bdi> · <bdi lang="de">Nein, danke</bdi></button></p>';
+    el.dir = d;
+    el.querySelector(".ui-ask-yes").onclick = () => {
+      askStore("yes");
+      askClose();
+      H.set(l);
+    };
+    el.querySelector(".ui-ask-no").onclick = () => {
+      askStore("no");
+      askClose();
+    };
+    head.after(el);
+    askEl = el;
+  }
+
   /* ---------- CSS (this file owns no stylesheet) ---------- */
   function css() {
     if (document.getElementById("ui-i18n-css")) return;
@@ -761,7 +843,17 @@
       ".ui-lang-menu button{display:block;width:100%;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:16px;text-align:start;cursor:pointer}",
       ".ui-lang-menu button:hover,.ui-lang-menu button:focus-visible{background:rgba(127,127,127,.16)}",
       ".ui-lang-menu button[aria-checked=true]{font-weight:700;background:rgba(127,127,127,.12)}",
-      "@media print{.ui-tr,.ui-say,.ui-lang-btn,.ui-lang-menu{display:none!important}}",
+      ".ui-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin:0;padding:8px 12px;border-bottom:1px solid var(--dm-line,#d9d9d2);background:var(--dm-card,#fff);font-size:15px;line-height:1.35;text-align:center}",
+      ".ui-ask[hidden]{display:none}",
+      ".ui-ask p{margin:0}",
+      ".ui-ask-q{display:flex;flex-direction:column;gap:1px;min-width:0;overflow-wrap:anywhere}",
+      ".ui-ask-q span{font-weight:700}",
+      ".ui-ask-q small{font-size:13px;opacity:.75}",
+      ".ui-ask-b{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}",
+      ".ui-ask button{min-height:44px;padding:6px 14px;border:1px solid var(--dm-line,#d9d9d2);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}",
+      ".ui-ask .ui-ask-yes{border-color:currentColor;font-weight:700}",
+      ".ui-ask button:hover,.ui-ask button:focus-visible{background:rgba(127,127,127,.14)}",
+      "@media print{.ui-tr,.ui-say,.ui-lang-btn,.ui-lang-menu,.ui-ask{display:none!important}}",
     ].join("\n");
     document.head.appendChild(s);
   }
@@ -805,7 +897,7 @@
         e.preventDefault();
         e.stopPropagation();
         const g = b.closest(".ui-tr");
-        if (g) say(g.getAttribute("data-t"), g.lang);
+        if (g) say(DM.bidi ? DM.bidi.plain(g.getAttribute("data-t")) : g.getAttribute("data-t"), g.lang);
       },
       true,
     );
@@ -820,6 +912,7 @@
     setTimeout(() => {
       header();
       scan();
+      askCheck();
     }, 1600);
   }
   DM.uiI18n = { refresh, scan, lookup, rows: () => ROWS.length };

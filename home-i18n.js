@@ -667,11 +667,14 @@
     } catch (_) {}
     return null;
   }
+  // browser language that the site could explain in (first match in navigator.languages; "de" first = none).
+  // It is NOT switched on by itself any more: ui-i18n.js asks once with a small banner (Ja = same as the 🌐 menu).
   function detect() {
-    const n = (navigator.language || "de").slice(0, 2).toLowerCase();
-    return D[n] && n !== "de" ? n : "de";
+    const list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "de"]).map((x) => String(x || "").slice(0, 2).toLowerCase());
+    const n = list.find((x) => D[x]);
+    return n && n !== "de" ? n : "";
   }
-  let cur = read() || detect();
+  let cur = read() || "de";
   const t = (k, l) => (D[l || cur] && D[l || cur][k]) || D.de[k] || "";
   function apply(root) {
     root = root || document;
@@ -706,5 +709,46 @@
     ["es", "Español", "Hola, soy Dennis, tu profesor de alemán. En esta página aprendes alemán gratis, paso a paso. Toca tu nivel en la página de inicio y te muestro el primer paso. Tú puedes. ¡Mucho éxito!"],
     ["it", "Italiano", "Ciao, sono Dennis, il tuo insegnante di tedesco. Su questo sito impari il tedesco gratis, passo dopo passo. Tocca il tuo livello nella pagina iniziale e ti mostro il primo passo. Ce la farai. Buona fortuna!"],
   ];
-  DM.hi18n = { langs: LANGS, t, apply, set, get: () => cur };
+  /* Right-to-left help (ar, fa): German words, times and numbers inside an Arabic/Persian text are isolated as
+     left-to-right runs, so "9:30 = halb zehn" or "0176 38 42 15" keep their order and stay where they belong.
+     iso(text, lang) marks each run with the invisible Unicode isolates LRI … PDI (works in text, attributes and CSS
+     content); html(escapedHtml) turns these marks into <bdi dir="ltr" lang="de"> (numbers only: no lang).
+     Other languages: text is returned unchanged. */
+  const LRI = "⁦",
+    PDI = "⁩";
+  // a run ends at a sentence end (". ", not after "z.B.") – the next German sentence becomes its own run, in right-to-left order
+  const RUN = /[\p{Script=Latin}0-9](?:(?:[\p{Script=Latin}0-9 ,:;=+\-–—\/×·'’%&()]|\.(?!\s)|(?<=(?:^|[^\p{L}])\p{L})\. (?=[\p{Script=Latin}0-9]))*[\p{Script=Latin}0-9])?/gu;
+  const OPEN = "„‚“\"",
+    CLOSE = "“”‘’\"»«)";
+  function iso(text, l) {
+    if (typeof text !== "string" || RTL.indexOf(l) < 0 || text.indexOf(LRI) > -1) return text;
+    let out = "",
+      last = 0,
+      m;
+    RUN.lastIndex = 0;
+    while ((m = RUN.exec(text))) {
+      let a = m.index,
+        b = a + m[0].length;
+      // sentence marks that belong to a quoted German sentence: «Wie bitte?» / „Guten Tag.“
+      const tail = /^ ?[.?!…]+/.exec(text.slice(b));
+      if (tail && CLOSE.indexOf(text.charAt(b + tail[0].length)) > -1 && text.charAt(b + tail[0].length)) b += tail[0].length;
+      // German quotes around the run travel with it („eins Uhr“)
+      if (a > 0 && OPEN.indexOf(text.charAt(a - 1)) > -1 && "“”‘\"".indexOf(text.charAt(b)) > -1 && text.charAt(b)) {
+        a--;
+        b++;
+      }
+      if (a < last) a = last;
+      out += text.slice(last, a) + LRI + text.slice(a, b) + PDI;
+      last = b;
+      RUN.lastIndex = b;
+    }
+    return last ? out + text.slice(last) : text;
+  }
+  const html = (s) =>
+    typeof s === "string" && s.indexOf(LRI) > -1
+      ? s.replace(/⁦([^⁦⁩]*)⁩/g, (m, c) => '<bdi dir="ltr"' + (/\p{Script=Latin}/u.test(c) ? ' lang="de"' : "") + ">" + c + "</bdi>")
+      : s;
+  const plain = (s) => String(s == null ? "" : s).replace(/[⁦-⁩]/g, "");
+  DM.bidi = { iso, html, plain, rtl: (l) => RTL.indexOf(l) > -1 };
+  DM.hi18n = { langs: LANGS, t, apply, set, get: () => cur, chosen: read, detect };
 })();

@@ -11,7 +11,7 @@ import re
 RUN_DATE = re.compile(r'"dateModified": "\d{4}-\d\d-\d\d"|<(?:span class="small"|p class="small stand")>Stand: \d\d\.\d\d\.\d{4}<')
 
 
-KAFFEE = '<script defer src="/kaffee.js?v=20261209k2"></script>'
+KAFFEE = '<script defer src="/kaffee.js?v=20261209rt1"></script>'
 
 
 def write_page(file, doc):

@@ -128,7 +128,7 @@
     const g = GLOSS[lang];
     bub = document.createElement('div');
     bub.className = 'kf-bub'; bub.setAttribute('role', 'status'); bub.setAttribute('data-no-i18n', '');
-    bub.innerHTML = `<a href="${URL_PP}" target="_blank" rel="noopener noreferrer"><b>${L1}</b><u>${L2}</u>${g ? `<small lang="${lang}"${lang === 'ar' || lang === 'fa' ? ' dir="rtl"' : ''}>${g}</small>` : ''}</a><button type="button" aria-label="Schließen" title="Schließen">×</button>`;
+    bub.innerHTML = `<a href="${URL_PP}" target="_blank" rel="noopener noreferrer"><b>${L1}</b><u>${L2}</u>${g ? `<small lang="${lang}"${lang === 'ar' || lang === 'fa' ? ' dir="rtl"' : ''}>${DM.bidi ? DM.bidi.html(DM.bidi.iso(g, lang)) : g}</small>` : ''}</a><button type="button" aria-label="Schließen" title="Schließen">×</button>`;
     bub.querySelector('button').onclick = () => { closeBubble(); cup.focus({ preventScroll: true }); };
     bub.querySelector('a').addEventListener('click', () => setTimeout(closeBubble, 300));
     const arm = () => { clearTimeout(hideT); hideT = setTimeout(() => { if (bub && !bub.matches(':hover,:focus-within')) closeBubble(); else arm(); }, 12e3); };

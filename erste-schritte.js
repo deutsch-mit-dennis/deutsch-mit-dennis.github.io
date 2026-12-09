@@ -39,7 +39,7 @@
         localStorage.getItem("dmd.eslang") ||
         localStorage.getItem("dmd.vlang") ||
         localStorage.getItem("dmd.lang") ||
-        (window.DM && DM.hi18n && DM.hi18n.get()) ||
+        (window.DM && DM.hi18n && DM.hi18n.get() !== "de" && DM.hi18n.get()) ||
         (navigator.language || "").slice(0, 2).toLowerCase();
       return ES.langs.some(([k]) => k === v) ? v : v === "de" ? "de" : "en";
     } catch {
@@ -51,7 +51,9 @@
     const i = ES.langs.findIndex(([k]) => k === lang);
     return (it.tr.split("|")[i] || "").trim();
   };
-  const RTL = { ar: 1 };
+  const RTL = { ar: 1, fa: 1 };
+  // ar/fa: German words, times and numbers inside a translation keep their order (DM.bidi in home-i18n.js)
+  const xt = (s) => (DM.bidi ? DM.bidi.html(x(DM.bidi.iso(s, lang))) : x(s));
   // analogue clock: shared with the grammar trainer (DM.clockSvg in site.js)
   const clockSvg = (time, size = 96) => DM.clockSvg(time, size, "es-clock");
   /* the picture side of an item: photo, emoji, colour, clock or big text */
@@ -102,7 +104,7 @@
     const tr = trOf(it),
       line = (cls, tag, text, say, key) =>
         `<button type="button" class="es-cbtn ${cls}" data-say="${x(say)}" data-key="${key}" aria-label="${x(tag)}: ${x(text)} – anhören"><small>${x(tag)}</small><b>${x(text)}</b><span class="es-cplay" aria-hidden="true">🔊</span></button>`;
-    return `<li class="es-card es-card-clock"><div class="es-cclock"><span class="es-vis">${visual(t, it)}</span><span class="es-word">${x(it.w)}</span>${tr ? `<span class="es-tr" lang="${lang}" dir="${RTL[lang] ? "rtl" : "ltr"}">${x(tr)}</span>` : ""}</div>
+    return `<li class="es-card es-card-clock"><div class="es-cclock"><span class="es-vis">${visual(t, it)}</span><span class="es-word">${x(it.w)}</span>${tr ? `<span class="es-tr" lang="${lang}" dir="${RTL[lang] ? "rtl" : "ltr"}">${xt(tr)}</span>` : ""}</div>
       ${it.sayOff ? line("es-c-off", "offiziell", it.off, it.sayOff, itemKey(t, i) + "o") + line("es-c-all", "im Alltag", it.sub, sayOf(it), itemKey(t, i)) : line("es-c-both", "offiziell und im Alltag", it.sub, sayOf(it), itemKey(t, i))}</li>`;
   }
   function card(t, it, i) {
@@ -112,7 +114,7 @@
       <span class="es-vis">${visual(t, it)}</span>
       <span class="es-word">${it.art ? `<em>${it.art}</em> ` : ""}${x(it.w)}</span>
       ${it.sub ? `<span class="es-sub">${x(it.sub)}</span>` : ""}${it.pl ? `<span class="es-sub">${x(it.pl)}</span>` : it.art ? '<span class="es-sub">ohne Plural</span>' : ""}
-      ${tr ? `<span class="es-tr" lang="${lang}" dir="${RTL[lang] ? "rtl" : "ltr"}">${x(tr)}</span>` : ""}
+      ${tr ? `<span class="es-tr" lang="${lang}" dir="${RTL[lang] ? "rtl" : "ltr"}">${xt(tr)}</span>` : ""}
       <span class="es-play" aria-hidden="true">🔊</span></button></li>`;
   }
   function topicPage(id) {
