@@ -1108,7 +1108,7 @@ p.dm-pkg-save{margin:6px 0 10px}
 .dm-home .dm-tile-exam{--f:#B4560A}
 .dm-home .dm-tile-read{--f:#A33D6B}
 .dm-home .dm-tile img{width:80px;height:80px;object-fit:contain;flex:none}
-.dm-home .dm-tile b{font-size:1.2rem;font-weight:800;line-height:1.2;color:var(--f);overflow-wrap:anywhere}
+.dm-home .dm-tile b{font-size:1.2rem;font-weight:800;line-height:1.2;color:var(--f);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .dm-home .dm-tile small{font-size:.85rem;line-height:1.25;color:var(--dm-muted);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dm-home .dm-tile:hover,.dm-home .dm-tile:focus-visible{transform:translateY(-2px)}
 .dm-home .dm-tile:focus-visible{outline:3px solid var(--dm-tinte);outline-offset:3px}

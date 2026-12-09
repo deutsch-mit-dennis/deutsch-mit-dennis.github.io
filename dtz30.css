@@ -15,7 +15,7 @@
 .d30-day.is-today .d30-n{background:var(--dm-tinte,#2341B5);color:#fff}
 .d30-day.is-done .d30-n{background:var(--dm-gruen,#1D7A45);color:#fff}
 .d30-t{display:flex;flex-direction:column;min-width:0}
-.d30-t b{overflow-wrap:anywhere}
+.d30-t b{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .d30-t small{color:var(--dm-muted,#4a5573);font-size:.88rem}
 .d30-tasks{margin:0;padding:0 14px 0 62px;list-style:none}
 .d30-tasks li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;border-top:1px solid var(--dm-line,#dfe4f0);padding:6px 0}

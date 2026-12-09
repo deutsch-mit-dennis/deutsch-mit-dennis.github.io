@@ -585,6 +585,7 @@ nav.dm-tabs a,nav.dm-scenes a{flex:0 0 auto}
   /* running exam simulation: do not stack the sticky header on top of the timer bar */
   body:has(.sim-bar) header.dm-header{position:relative}
   body:has(.sim-bar) main{--sim-top:0px!important}
+  body:has(.sim-bar) .dm-backbar{position:relative}
 }
 /* screen-reader-only status line for games */
 .sp-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -793,3 +794,12 @@ body:has(header.dm-header.menu-open) .dm-tour:not(.dm-tour-open){visibility:hidd
   body:has(main .dm-hhead,main .ku-page) #site-helper:not(:has(#help-panel:not([hidden]))),body[data-area=pruefung] #site-helper:not(:has(#help-panel:not([hidden]))),body[data-area=lieder] #site-helper:not(:has(#help-panel:not([hidden]))),body[data-area=spiele] #site-helper:not(:has(#help-panel:not([hidden]))),body[data-area=lesen] #site-helper:not(:has(#help-panel:not([hidden]))){position:absolute;top:auto!important;bottom:auto!important;margin-top:-64px;transform:none!important;opacity:1!important;pointer-events:auto!important}
   #site-helper:has(#help-panel:not([hidden])){transform:none!important;opacity:1!important;pointer-events:auto!important}  /* open panel never tucked away */
 }
+
+/* 2026-12-09: header tap targets at least 44 x 44 px on phones (repo rule) */
+@media (max-width:560px){
+  html body header.dm-header .ui-lang-btn,html body header.dm-header .dm-bell,html body header.dm-header #pl-menu,html body header.dm-header .lh-search{flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important}
+  html body header.dm-header .logo{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:350px){html body header.dm-header{padding-left:6px!important;padding-right:6px!important}html body header.dm-header .logo{font-size:12px!important}}
+/* Schreib-Check note: links (e.g. Datenschutz) get a 44 px tall tap area without changing the line height */
+.sc-note a{display:inline-block;padding:13px 0;margin:-13px 0}

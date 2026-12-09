@@ -87,7 +87,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         V2,
       ],
       ["sprechen Sie Englisch?", "sprechen", JN],
-      ["meine Tochter geht in die Schule.", "geht", V2],
+      [["meine Tochter geht in die Schule.", "in die Schule geht meine Tochter."], "geht", V2],
       ["wie alt sind Ihre Kinder?", "sind", W],
       [
         [

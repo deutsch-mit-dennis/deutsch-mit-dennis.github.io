@@ -20,17 +20,25 @@ async def run_variant(b, gid, opt, vw):
     await pg.add_init_script("""window.__tts=[];const _s=window.speechSynthesis&&window.speechSynthesis.speak.bind(window.speechSynthesis);
       if(window.speechSynthesis){window.speechSynthesis.speak=u=>{window.__tts.push(u.text);setTimeout(()=>{try{u.onend&&u.onend({})}catch(e){}},50)}}
       window.__mp3=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__mp3.push(this.currentSrc||this.src);const t=this;setTimeout(()=>{try{t.dispatchEvent(new Event('ended'))}catch(e){}},80);return Promise.resolve()};""")
-    await pg.goto(BASE+"#spiele/"+gid)
+    # games start directly (spiele.js intro() without force); options are chosen on the rules view (#spiele/<id>/regeln)
+    await pg.goto(BASE+"#spiele/"+gid+("/regeln" if opt is not None else ""))
     await pg.clock.run_for(2500)
     if opt is not None:
         await pg.evaluate("v=>{const r=[...document.querySelectorAll('input[name=sp-opt]')].find(x=>x.value===v);r&&(r.checked=true)}",opt)
-    await pg.click("#sp-start")
+    if await pg.query_selector("#sp-start"):
+        await pg.click("#sp-start")
     done=False; steps=0; over=0
     for steps in range(2500):
         if await pg.evaluate("!!document.querySelector('.sp-result,.sp-done')"): done=True; break
         act=await pg.evaluate("""()=>{const root=document.querySelector('.sp-play');if(!root)return 'noroot';
           if(document.documentElement.scrollWidth>innerWidth+1) window.__over=(window.__over||0)+1;
           const n=document.getElementById('sp-next'); if(n&&!n.hidden){n.click();return 'next'}
+          const sbPool=root.querySelector('.sp-satzbau-pool');
+          if(sbPool&&!sbPool.hidden){ // satzbau: tap every pool card, then check
+            const c=[...sbPool.querySelectorAll('button.ch-chip')].find(b=>!b.disabled&&b.offsetParent);
+            if(c){c.click();return 'card'}
+            const ck=document.getElementById('sp-satzbau-check'); if(ck&&!ck.disabled&&ck.offsetParent){ck.click();return 'check'}
+          }
           const inp=[...root.querySelectorAll('input[type=text],textarea')].find(i=>!i.disabled&&i.offsetParent&&!i.value);
           if(inp){inp.value='Test';inp.dispatchEvent(new Event('input',{bubbles:true}));return 'typed'}
           const bs=[...root.querySelectorAll('button,[role=button],.ch-opt,[tabindex="0"]')].filter(b=>!b.disabled&&(b.offsetParent||b instanceof SVGElement)&&b.id!=='sp-next'&&!/pause|⏸|beenden|abbrechen|aufgeben|🔊|anhören|vorlesen/i.test((b.getAttribute('aria-label')||'')+' '+(b.textContent.length<4?b.textContent:'')));

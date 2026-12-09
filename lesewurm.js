@@ -11,7 +11,14 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const books = () => (window.DM?.books || []).filter(b => b.amazon);
   // laufende Prüfung (#simulation/<id>/run), Lektion/Training/Übung (covers the bottom nav buttons), laufendes Spiel (.sp-play), Begrüßung (#dm-tour) oder offenes Fenster → nicht stören
-  const busy = () => /^#(simulation\/[^/]+\/run|lektion\/|training\/|uebung\/|kurs\/|lernstand)/.test(location.hash) || document.querySelector('.sp-play, #dm-tour, dialog[open], [aria-modal="true"]');
+  // also all real practice routes (grammar/listening/reading practice, DTZ 30 days, games) and any visible quiz control
+  const ROUTES = /^#(simulation\/|lektion\/|training\/|uebung\/|ueben|kurs\/|lernstand|grammatik\/[^/]+\/ueben|hoeren\/|lesen\/.+|dtz-30-tage|spiele\/)/;
+  const quizInView = () => [...document.querySelectorAll('main .gr-opt, main .sim-item, main input:not([type=hidden]), main textarea, main select, main button[data-opt], main .sp-opt')]
+    .some(n => { const r = n.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; });
+  const busy = () => ROUTES.test(location.hash) || document.querySelector('.sp-play, #dm-tour, dialog[open], [aria-modal="true"]') || quizInView();
+  // at most once per browser session
+  const SEEN = 'dm-lesewurm-seen';
+  const seen = () => { try { return sessionStorage.getItem(SEEN) === '1'; } catch { return false; } };
 
   const SVG = `<svg viewBox="0 0 132 66" aria-hidden="true">
     <g fill="#7CC243" stroke="#3F7D20" stroke-width="2">
@@ -45,8 +52,11 @@
   function hide() { anim?.cancel(); anim = null; if (el) el.hidden = true; }
   function later(ms) { clearTimeout(timer); timer = setTimeout(show, ms); }
   function show() {
+    if (seen()) return;
     later(EVERY[0] + Math.random() * (EVERY[1] - EVERY[0]));
     if (off() || busy() || !books().length || document.hidden) return;
+    try { sessionStorage.setItem(SEEN, '1'); } catch {}
+    clearTimeout(timer);
     el || build();
     el.hidden = false;
     el.classList.toggle('lw-still', still.matches);

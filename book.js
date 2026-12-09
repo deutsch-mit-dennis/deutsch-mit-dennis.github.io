@@ -7,20 +7,11 @@ const altFor=a=>a==='kleidung'?'Buntstiftzeichnung: Frau mit schwarzer Jacke, bl
 function teacherTip(text){return `<div class="teacher-tip"><img src="assets/lehrer-tip.jpg" loading="lazy" alt="Dzianis Prudnikau, dein Deutschlehrer"><p><b>Ein Tipp von Dzianis</b>${text}</p></div>`;}
 function page(body,num,label){return `<section class="paper">${body}<div class="page-no"><span>DEUTSCH AKTIV · ${label}</span><span>${num}</span></div></section>`;}
 function bookFrame(left,right,{title,prev,next,number=0,total=0,animate=true}={}){const m=mq.matches;main.innerHTML=`<div class="book-top"><span class="trail">${title||'Dein Deutsch-Ringbuch'}</span><div class="book-levels">${['A1','A2','B1','B2'].map(k=>`<a href="#buch/${k}" class="${level===k?'active':''}">${k==='B2'?'B2 Beruf':k}</a>`).join('')}<a href="#themen">Inhalt ☰</a></div></div><div class="book-stage"><div class="spread ${animate?'flip-in':''}">${left}${right}<div class="binder-rings" aria-hidden="true">${Array.from({length:6},()=>'<span class="binder-ring"></span>').join('')}</div></div></div><div class="book-controls">${prev?`<a class="btn secondary" data-turn="back" href="${prev}">← Zurück</a>`:'<span></span>'}<p>${number?`Seite ${number}${!m&&right?'–'+(number+1):''} · ${total} Seiten`: 'Dein Ringbuch · A1 bis B2 Beruf'}</p>${next?`<a class="btn" data-turn="next" href="${next}">Weiter →</a>`:'<a class="btn" href="#">Zum Cover</a>'}</div>${number?`<div class="book-progress"><span style="width:${Math.min(100,100*number/total)}%"></span></div>`:''}<p class="book-help">Mit Weiter und Zurück blättern · Themen auch direkt über das Inhaltsverzeichnis öffnen</p>`;bindPageTurns();}
-let pageTurnSound=null;
-let pageSoundEnabled=true;
 let pageMotionEnabled=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{pageSoundEnabled=sessionStorage.getItem('page-sound')!=='off';const saved=sessionStorage.getItem('page-motion');if(saved!==null)pageMotionEnabled=saved==='on';}catch(e){}
+try{const saved=sessionStorage.getItem('page-motion');if(saved!==null)pageMotionEnabled=saved==='on';}catch(e){}
 function savePagePreference(key,value){try{sessionStorage.setItem(key,value?'on':'off');}catch(e){}}
-function playPageRustle(){
- if(!pageSoundEnabled)return;
- try{if(!pageTurnSound){pageTurnSound=new Audio('audio/page-turn.wav');pageTurnSound.preload='auto';pageTurnSound.volume=.75;}pageTurnSound.currentTime=0;pageTurnSound.play().catch(()=>{});}catch(e){}
-}
 function bindPageTurns(){
  const help=main.querySelector('.book-help');
- const mute=document.createElement('button');mute.type='button';mute.className='page-sound-toggle';
- const update=()=>{mute.textContent=pageSoundEnabled?'Papiergeräusch: an':'Papiergeräusch: aus';mute.setAttribute('aria-pressed',String(pageSoundEnabled));};
- update();mute.onclick=()=>{pageSoundEnabled=!pageSoundEnabled;savePagePreference('page-sound',pageSoundEnabled);if(!pageSoundEnabled)pageTurnSound?.pause();else playPageRustle();update();};help.append(' ',mute);
  const motion=document.createElement('button');motion.type='button';motion.className='page-sound-toggle';
  const updateMotion=()=>{motion.textContent=pageMotionEnabled?'Umblättern: animiert':'Umblättern: ohne Animation';motion.setAttribute('aria-pressed',String(pageMotionEnabled));};
  updateMotion();motion.onclick=()=>{pageMotionEnabled=!pageMotionEnabled;savePagePreference('page-motion',pageMotionEnabled);updateMotion();};help.append(' ',motion);
@@ -28,7 +19,6 @@ function bindPageTurns(){
  main.querySelectorAll('[data-turn]').forEach(a=>a.onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
   e.preventDefault();if(turning)return;turning=true;
-  playPageRustle();
   const destination=a.getAttribute('href'),spread=main.querySelector('.spread');
   if(!pageMotionEnabled){location.hash=destination;return;}
   const back=a.dataset.turn==='back',papers=spread.querySelectorAll(':scope > .paper');

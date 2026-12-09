@@ -26,6 +26,9 @@
       ["Probeprüfung DTB B2", "#simulation/dtb-b2"],
     ],
   };
+  // soft hyphens in long grammar compounds (display only) – Chromium on Android does not always hyphenate by itself
+  const SHY = [["Nominalisierung", "Nominali­sierung"], ["Wechselpräposition", "Wechsel­präposition"], ["Präposition", "Prä­position"], ["verabschieden", "verab­schieden"], ["Relativsätze", "Relativ­sätze"], ["Konjunktiv", "Kon­junktiv"]];
+  const shy = (h) => SHY.reduce((t, [w, r]) => t.split(w).join(r), h);
   const esc = (s) =>
     String(s ?? "").replace(
       /[&<>"']/g,
@@ -739,7 +742,7 @@
       after = LEVELS[li + 1],
       exams = EXAMS[lv] || [];
     const top = nx
-      ? `<a class="dm-btn ku-next" href="${esc(nx.href)}"><span class="ku-next-l ku-bi">${bi("next")}</span><b>${nx.no}. ${esc(nx.t)} <span aria-hidden="true">▶</span></b><small>${esc(nx.kind)} · ${dur(nx.min)}</small></a>`
+      ? `<a class="dm-btn ku-next" href="${esc(nx.href)}"><span class="ku-next-l ku-bi">${bi("next")}</span><b>${nx.no}. ${shy(esc(nx.t))} <span aria-hidden="true">▶</span></b><small>${esc(nx.kind)} · ${dur(nx.min)}</small></a>`
       : `<section class="dm-card ku-finish" id="ku-finish"><h2 class="ku-bi"><span aria-hidden="true">🎉</span> ${bi("alldone")}</h2>
           <div class="dm-row">${after && DM.kurs[after] ? `<a class="dm-btn ku-bi" href="#kurs/${after}"><span>${bi("nextcourse", { lv: after })}</span> <span aria-hidden="true">▶</span></a>` : ""}
           ${exams.map(([lab, href]) => `<a class="dm-btn dm-btn-quiet" href="${href}">${esc(lab)}</a>`).join("")}</div></section>`;
@@ -762,7 +765,7 @@
                 isNext = nx === s;
               return `<li class="${d ? "is-done" : ""}${isNext ? " is-next" : ""}">
               <a class="ku-step" href="${esc(s.href)}"${isNext ? ' aria-current="step"' : ""}><span class="ku-no">${d ? '<span aria-hidden="true">✓</span><span class="dm-sr">erledigt: </span>' : s.no}</span>
-                <span class="ku-step-body"><b>${esc(s.t)}</b><span class="ku-meta"><span class="dm-tag">${esc(s.kind)}</span> ${dur(s.min)}</span></span></a>
+                <span class="ku-step-body"><b>${shy(esc(s.t))}</b><span class="ku-meta"><span class="dm-tag">${esc(s.kind)}</span> ${dur(s.min)}</span></span></a>
               <button type="button" class="ku-tog" data-ku-key="${esc(s.key)}" aria-pressed="${d}" aria-label="${esc(s.t)}: ${d ? "erledigt" : "nicht erledigt"} – tippen zum Ändern">${d ? "✓ " + esc(t("done", null, "de")) : esc(t("notdone", null, "de"))}</button></li>`;
             })
             .join("")}</ol></details>`;

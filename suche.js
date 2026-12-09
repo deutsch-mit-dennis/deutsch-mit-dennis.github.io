@@ -50,10 +50,11 @@
       try { await load(); } catch { box.innerHTML = '<p class="dm-warn">Die Suche ist gerade nicht erreichbar. Prüfe deine Internetverbindung.</p>'; return; }
       if (!inp.isConnected) return;
       const q = inp.value.trim(), r = search(q);
+      const pl = (n, one, many) => n + ' ' + (n === 1 ? one : many);
       box.innerHTML = (r.w.length ? `<section aria-label="Wörter"><h2 class="lh-sh">Wörter</h2><ul class="lh-list">${r.w.map(w => `<li><div><b lang="de">${x(w.w)}</b>${w.f ? `<small lang="de">${x(w.f)}</small>` : ''}<span lang="de">${x(w.b)}</span></div><button type="button" class="lh-say" data-s="${x(w.w.replace(/ \(.*/, ''))}" aria-label="Vorlesen: ${x(w.w)}"><span aria-hidden="true">🔊</span></button>${window.DMWoerter ? DMWoerter.star(w) : ''}</li>`).join('')}</ul></section>` : '')
         + (r.p.length ? `<h2 class="lh-sh">${r.p.length} ${r.p.length === 1 ? 'Seite' : 'Seiten'}</h2><ul class="su-list">${r.p.slice(0, more).map(e => `<li><a href="${x(e.u)}"${/\.pdf$/.test(e.u) ? ' target="_blank" rel="noopener"' : ''}><small>${KIND[e.k] || 'Seite'}</small><b>${x(e.t)}</b><span>${x(e.d)}</span></a></li>`).join('')}</ul>${r.p.length > more ? '<p class="dm-actions"><button type="button" class="dm-btn dm-btn-quiet" id="su-more">Mehr anzeigen</button></p>' : ''}` : '')
         || `<div class="dm-empty"><p>Nichts gefunden.</p><p>Schreib ein deutsches Wort.</p><p class="dm-actions"><a class="dm-btn dm-btn-quiet" href="#erste-schritte">Bildkarten</a> <a class="dm-btn dm-btn-quiet" href="#kurs">Mein Kurs</a></p></div>`;
-      $('#su-st').textContent = r.w.length || r.p.length ? `${r.w.length} Wörter, ${r.p.length} Seiten gefunden` : 'Nichts gefunden';
+      $('#su-st').textContent = r.w.length || r.p.length ? [r.w.length && pl(r.w.length, 'Wort', 'Wörter'), r.p.length && pl(r.p.length, 'Seite', 'Seiten')].filter(Boolean).join(', ') + ' gefunden' : 'Nichts gefunden';
       box.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => DM.speak(b.dataset.s); });
       const m = $('#su-more');
       if (m) m.onclick = async () => { const first = more; more += 20; await draw(); document.querySelectorAll('.su-list a')[first]?.focus(); };

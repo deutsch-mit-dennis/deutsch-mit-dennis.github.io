@@ -51,8 +51,8 @@
   const downloads = id => id === 'lid'
     ? [[`${DL}lid-test-1.pdf`, '📄 Probetest 1 (PDF)'], [`${DL}lid-test-2.pdf`, '📄 Probetest 2 (PDF)']]
     : [[`${DL}${id}-schriftlich.pdf`, '📄 Schriftliche Prüfung (PDF)'], [`${DL}${id}-hoeren.pdf`, '📄 Nur Hörverstehen (PDF)'], [`${DL}${id}-hoeren.mp3`, '🎧 Hörverstehen als MP3', 'mp3'], ...(base(id) === 'dtz' ? [['material/dtz-uebung-sprechen-schreiben.pdf', '📄 Übungsheft Sprechen Teil 2 + 3 und Schreiben (PDF)']] : [])];
-  const MP3_MIN = { dtz: 17, 'telc-b1': 18, 'dtb-b1': 20, 'telc-b2': 18, 'dtb-b2': 25, 'dtz-2': 15, 'telc-b1-2': 13, 'dtb-b1-2': 19, 'telc-b2-2': 13, 'dtb-b2-2': 18, 'dtz-3': 13, 'dtb-b1-3': 15, 'dtb-b2-3': 16, 'dtb-b1-4': 15, 'dtb-b2-4': 14 };
-  const hasPaper = id => id === 'lid' || id in MP3_MIN;
+  const MP3_INFO = { 'dtb-b1-2': [17, 8], 'dtb-b1-3': [13, 6], 'dtb-b1-4': [14, 7], 'dtb-b1': [17, 8], 'dtb-b2-2': [15, 7], 'dtb-b2-3': [13, 6], 'dtb-b2-4': [13, 6], 'dtb-b2': [18, 9], 'dtz-2': [12, 6], 'dtz-3': [11, 5], dtz: [14, 7], 'telc-b1-2': [13, 6], 'telc-b1': [18, 8], 'telc-b2-2': [8, 4], 'telc-b2': [10, 5] };   // [minutes, MB] – written by tools/sim/build_listening_mp3.py
+  const hasPaper = id => id === 'lid' || id in MP3_INFO;
   const dlLink = ([href, label, kind]) => `<a class="dm-btn dm-btn-quiet" href="${href}?v=${V}" download${kind === 'mp3' ? '' : ' target="_blank" rel="noopener"'}>${label}</a>`;
   /* compact row (running exam) */
   const pdfLinks = id => `<div class="sim-pdf">${downloads(id).map(dlLink).join('')}<a class="dm-btn dm-btn-quiet" href="#simulation/${id}/pruefen">✓ Papier-Antworten prüfen</a></div>`;
@@ -66,9 +66,9 @@
   };
   /* full card (start page) */
   const paperCard = (id, ex) => `<section class="dm-card sim-paper" id="sim-paper"><h2>📄 Auf Papier üben</h2>
-      <p>${id === 'lid' ? 'Zwei feste Probetests zum Ausdrucken. Danach trägst du deine Kreuze hier ein und bekommst sofort dein Ergebnis.' : 'Drucke das Heft aus und übe ohne Bildschirm. Das Hörverstehen gibt es als eine MP3 – sie läuft wie in der Prüfung: Signalton, Zeit zum Lesen, ${playsText(ex)}. Im Heft steht bei jedem Hörtext, ab welcher Minute er beginnt.'}</p>
+      <p>${id === 'lid' ? 'Zwei feste Probetests zum Ausdrucken. Danach trägst du deine Kreuze hier ein und bekommst sofort dein Ergebnis.' : `Drucke das Heft aus und übe ohne Bildschirm. Das Hörverstehen gibt es als eine MP3 – sie läuft wie in der Prüfung: Signalton, Zeit zum Lesen, ${playsText(ex)}. Im Heft steht bei jedem Hörtext, ab welcher Minute er beginnt.`}</p>
       <div class="sim-pdf">${downloads(id).map(dlLink).join('')}</div>
-      ${id === 'lid' ? '' : `<p class="dm-small">MP3: ca. ${MP3_MIN[id]} Minuten, ca. ${Math.round(MP3_MIN[id] * 0.47)} MB – am besten im WLAN laden.</p>`}
+      ${id === 'lid' ? '' : `<p class="dm-small">MP3: ca. ${MP3_INFO[id][0]} Minuten, ca. ${MP3_INFO[id][1]} MB – am besten im WLAN laden.</p>`}
       <a class="dm-btn" href="#simulation/${id}/pruefen">✓ Papier-Antworten eintragen und prüfen lassen</a></section>`;
 
   /* ---------- Daten laden ---------- */
@@ -484,7 +484,7 @@
     const { id, ex, st } = cur;
     const g = GROUP[st.mode], secs = st.secs.map(i => ex.sections[i]);
     const name = id === 'lid' ? 'Test „Leben in Deutschland“' : g.name;
-    const plan = secs.length > 1 ? `<p class="sim-note">⏱ <b>Gesamtzeit ${Math.round(st.total / 60)} Minuten</b> – teile sie dir selbst ein. Empfehlung wie in der Prüfung: ${secs.map(s => `${e(s.title)} ${s.minutes}${s.prepMinutes ? ` (+${s.prepMinutes} Vorbereitung)` : ''} Min.`).join(' · ')}.</p>` : '';
+    const plan = secs.length > 1 ? `<p class="sim-note">⏱ <b>Gesamtzeit ${Math.round(st.total / 60)} Minuten</b> – teile sie dir selbst ein. Empfehlung wie in der Prüfung: ${secs.map(s => `${e(s.title)} ${s.minutes}${s.prepMinutes ? ` (+${s.prepMinutes} Vorbereitung)` : ''} Min.`).join(' · ')}</p>` : '';
     const prepBox = st.mode === 'oral' && secs.some(s => s.prepMinutes) ? `<aside class="dm-card sim-rule"><b>Erst vorbereiten, dann sprechen</b><p>Die ersten ${secs.reduce((a, s) => a + (s.prepMinutes || 0), 0)} Minuten sind Vorbereitungszeit: Lies alle Aufgaben und schreib Stichpunkte in die Notizfelder. Danach führst du die Gespräche – die Notizen darfst du benutzen, aber keine ganzen Sätze vorlesen.</p></aside>` : '';
     const chips = st.secs.flatMap(si => ex.sections[si].parts.map((p, pi) => `<a href="#" data-goto="sim-p${si}-${pi}" class="sim-chip">${e(shortTitle(p.title))}<small data-count="${si}-${pi}"></small></a>`)).join('');
     const body = st.secs.map(si => {

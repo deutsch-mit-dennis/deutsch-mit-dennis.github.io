@@ -164,7 +164,33 @@ def build(id):
     )
 
 
+def update_sim_table():
+    """Rewrite the MP3_INFO line in simulation.js (minutes + MB per MP3) from <id>-hoeren.json and the MP3 size.
+    Run alone with:  python3 tools/sim/build_listening_mp3.py --table"""
+    import glob, re
+    info = {}
+    for f in sorted(glob.glob(os.path.join(OUT, "*-hoeren.json"))):
+        id = os.path.basename(f)[: -len("-hoeren.json")]
+        mp3 = f[: -len(".json")] + ".mp3"
+        if not os.path.exists(mp3):
+            continue
+        total = json.load(open(f, encoding="utf-8"))["total"]
+        info[id] = (max(1, round(total / 60)), max(1, round(os.path.getsize(mp3) / 1e6)))
+    js = os.path.join(REPO, "simulation.js")
+    src = open(js, encoding="utf-8").read()
+    body = ", ".join(f"{(repr(k) if '-' in k else k)}: [{m}, {mb}]" for k, (m, mb) in info.items()).replace('"', "'")
+    line = "  const MP3_INFO = { " + body + " };   // [minutes, MB] – written by tools/sim/build_listening_mp3.py"
+    new, n = re.subn(r"^  const MP3_INFO = \{.*$", lambda m: line, src, count=1, flags=re.M)
+    if n != 1:
+        sys.exit("MP3_INFO line not found in simulation.js")
+    if new != src:
+        open(js, "w", encoding="utf-8", newline="").write(new)
+        print("simulation.js: MP3_INFO updated – bump simulation.js ?v= in lazy.js")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for id in sys.argv[1:] or IDS:
-        build(id)
+    if sys.argv[1:] != ["--table"]:
+        for id in sys.argv[1:] or IDS:
+            build(id)
+    update_sim_table()

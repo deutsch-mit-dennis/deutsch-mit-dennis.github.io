@@ -22,7 +22,7 @@ window.DMLazy = (() => {
     "spiele/nid.js?v=20261203b",
     "spiele/mikula.js?v=20261203b",
     "spiele/endungen.js?v=20261118a",
-    "spiele/satzbau.js?v=20261118a",
+    "spiele/satzbau.js?v=20261209bf1",
     "berufe-data.js?v=20261126b",
     "spiele/berufe-a1.js?v=20261126c",
     "spiele/uhrzeit.js?v=20261118a",
@@ -91,7 +91,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "sim": [
-    "simulation.js?v=20261209mt4"
+    "simulation.js?v=20261209bf1"
   ],
   "lidt": [
     "lid-trainer.js?v=20261118c"
@@ -120,7 +120,7 @@ window.DMLazy = (() => {
     "verbliste.js?v=20261124c"
   ],
   "suche": [
-    "suche.js?v=20261124c"
+    "suche.js?v=20261209bf1"
   ],
   "berufe": [
     "berufe-data.js?v=20261126b",
