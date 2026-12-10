@@ -41584,6 +41584,760 @@
      "text": "Wäre eine zusätzliche Kraft am Empfang eine Lösung?"
     }
    ]
+  },
+  {
+   "key": "t9097acdf",
+   "prio": 1,
+   "ord": 860,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich stehe um 6 Uhr auf.",
+     "say": "Ich stehe um sechs Uhr auf."
+    }
+   ]
+  },
+  {
+   "key": "t7e192072",
+   "prio": 1,
+   "ord": 861,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Der Kurs fängt um 9 Uhr an.",
+     "say": "Der Kurs fängt um neun Uhr an."
+    }
+   ]
+  },
+  {
+   "key": "t1e519bcd",
+   "prio": 1,
+   "ord": 862,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rufst du die Praxis an?"
+    }
+   ]
+  },
+  {
+   "key": "tb712d761",
+   "prio": 1,
+   "ord": 863,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich kaufe am Samstag ein."
+    }
+   ]
+  },
+  {
+   "key": "tb9282423",
+   "prio": 1,
+   "ord": 864,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich möchte morgen einkaufen."
+    }
+   ]
+  },
+  {
+   "key": "t24653c1e",
+   "prio": 1,
+   "ord": 865,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Ich stehe um 7 Uhr auf.",
+     "say": "Ich stehe um sieben Uhr auf."
+    }
+   ]
+  },
+  {
+   "key": "t9dacc116",
+   "prio": 1,
+   "ord": 866,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich kaufe heute ein."
+    }
+   ]
+  },
+  {
+   "key": "t37496980",
+   "prio": 1,
+   "ord": 867,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich rufe den Arzt an."
+    }
+   ]
+  },
+  {
+   "key": "t11745032",
+   "prio": 1,
+   "ord": 868,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Wir gehen ins Kino. Kommst du mit?"
+    }
+   ]
+  },
+  {
+   "key": "td6f54a57",
+   "prio": 1,
+   "ord": 869,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Wir kaufen am Samstag ein."
+    }
+   ]
+  },
+  {
+   "key": "t1cf6aa59",
+   "prio": 1,
+   "ord": 870,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wann fängt der Kurs an?"
+    }
+   ]
+  },
+  {
+   "key": "t2b1019b5",
+   "prio": 1,
+   "ord": 871,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Der Bus fährt um 8 Uhr ab.",
+     "say": "Der Bus fährt um acht Uhr ab."
+    }
+   ]
+  },
+  {
+   "key": "t696d2abd",
+   "prio": 1,
+   "ord": 872,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich rufe die Praxis an."
+    }
+   ]
+  },
+  {
+   "key": "t7bef5778",
+   "prio": 1,
+   "ord": 873,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Machen Sie bitte die Tür zu."
+    }
+   ]
+  },
+  {
+   "key": "t15e236ba",
+   "prio": 1,
+   "ord": 874,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich rufe dich morgen an."
+    }
+   ]
+  },
+  {
+   "key": "tc84eadc8",
+   "prio": 1,
+   "ord": 875,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich muss das Formular ausfüllen."
+    }
+   ]
+  },
+  {
+   "key": "ta3377a94",
+   "prio": 1,
+   "ord": 876,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Wann kommt der Zug an?"
+    }
+   ]
+  },
+  {
+   "key": "t958003cc",
+   "prio": 1,
+   "ord": 877,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Ich sitze auf dem Sofa und sehe fern."
+    }
+   ]
+  },
+  {
+   "key": "t768459ec",
+   "prio": 1,
+   "ord": 878,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Meine Tochter räumt ihr Zimmer auf."
+    }
+   ]
+  },
+  {
+   "key": "t16a6a821",
+   "prio": 1,
+   "ord": 879,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wir steigen am Bahnhof aus."
+    }
+   ]
+  },
+  {
+   "key": "t68b86588",
+   "prio": 1,
+   "ord": 880,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Der Elternabend findet am Montag statt."
+    }
+   ]
+  },
+  {
+   "key": "t3312b65d",
+   "prio": 1,
+   "ord": 881,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Wir feiern heute im Kurs. Ich bringe Kuchen mit."
+    }
+   ]
+  },
+  {
+   "key": "t2c37b221",
+   "prio": 1,
+   "ord": 882,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Es ist dunkel. Machst du bitte das Licht an?"
+    }
+   ]
+  },
+  {
+   "key": "t57ddfef1",
+   "prio": 1,
+   "ord": 883,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Räumst du die Küche auf?"
+    }
+   ]
+  },
+  {
+   "key": "t731efcbd",
+   "prio": 1,
+   "ord": 884,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Kommt der Brief heute an?"
+    }
+   ]
+  },
+  {
+   "key": "t71a776b6",
+   "prio": 1,
+   "ord": 885,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Wo findet der Kurs statt?"
+    }
+   ]
+  },
+  {
+   "key": "teb4c95ef",
+   "prio": 1,
+   "ord": 886,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wo steigen wir um?"
+    }
+   ]
+  },
+  {
+   "key": "td2ab362d",
+   "prio": 1,
+   "ord": 887,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Von welchem Gleis fährt der Zug ab?"
+    }
+   ]
+  },
+  {
+   "key": "t1206c9cd",
+   "prio": 1,
+   "ord": 888,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Wann holst du das Paket ab?"
+    }
+   ]
+  },
+  {
+   "key": "tc2cfd401",
+   "prio": 1,
+   "ord": 889,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Was ziehst du heute an?"
+    }
+   ]
+  },
+  {
+   "key": "t49e96791",
+   "prio": 1,
+   "ord": 890,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wen lädst du zum Geburtstag ein?"
+    }
+   ]
+  },
+  {
+   "key": "te2a851ec",
+   "prio": 1,
+   "ord": 891,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Der Kurs fängt an. Bitte machen Sie das Handy aus."
+    }
+   ]
+  },
+  {
+   "key": "t34f169eb",
+   "prio": 1,
+   "ord": 892,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Das ist Ihr Bus. Steigen Sie bitte ein!"
+    }
+   ]
+  },
+  {
+   "key": "tfed0e278",
+   "prio": 1,
+   "ord": 893,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Ziehen Sie bitte die Jacke aus."
+    }
+   ]
+  },
+  {
+   "key": "tc69d6be7",
+   "prio": 1,
+   "ord": 894,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Frau Kaya, rufen Sie mich bitte morgen zurück."
+    }
+   ]
+  },
+  {
+   "key": "ta2975ab2",
+   "prio": 1,
+   "ord": 895,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Es ist sehr kalt. Zieh bitte deine Jacke an!"
+    }
+   ]
+  },
+  {
+   "key": "t8a395ed6",
+   "prio": 1,
+   "ord": 896,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Bring bitte deinen Ausweis mit!"
+    }
+   ]
+  },
+  {
+   "key": "t8b437cb1",
+   "prio": 1,
+   "ord": 897,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Hol bitte die Kinder ab!"
+    }
+   ]
+  },
+  {
+   "key": "td26b22f6",
+   "prio": 1,
+   "ord": 898,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Es klingelt. Tom, mach bitte die Tür auf!"
+    }
+   ]
+  },
+  {
+   "key": "t44f47e2f",
+   "prio": 1,
+   "ord": 899,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mich morgen zurückrufen?"
+    }
+   ]
+  },
+  {
+   "key": "ta017fb83",
+   "prio": 1,
+   "ord": 900,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Wir wollen am Samstag Freunde einladen."
+    }
+   ]
+  },
+  {
+   "key": "td61eb514",
+   "prio": 1,
+   "ord": 901,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Ich muss heute meine Mutter anrufen."
+    }
+   ]
+  },
+  {
+   "key": "tc1a1bf07",
+   "prio": 1,
+   "ord": 902,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wo kann ich mein Kind anmelden?"
+    }
+   ]
+  },
+  {
+   "key": "t8fd9426e",
+   "prio": 1,
+   "ord": 903,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Hier dürfen Sie nicht aussteigen."
+    }
+   ]
+  },
+  {
+   "key": "tf4f8fce6",
+   "prio": 1,
+   "ord": 904,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich bin heute um 5 Uhr aufgestanden.",
+     "say": "Ich bin heute um fünf Uhr aufgestanden."
+    }
+   ]
+  },
+  {
+   "key": "t1a32b977",
+   "prio": 1,
+   "ord": 905,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Hast du die Praxis angerufen?"
+    }
+   ]
+  },
+  {
+   "key": "t5b46f674",
+   "prio": 1,
+   "ord": 906,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wir haben am Samstag eingekauft."
+    }
+   ]
+  },
+  {
+   "key": "tc2e81afb",
+   "prio": 1,
+   "ord": 907,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich bekomme morgen einen Termin."
+    }
+   ]
+  },
+  {
+   "key": "t8af3de9c",
+   "prio": 1,
+   "ord": 908,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich habe den Brief nicht verstanden."
+    }
+   ]
+  },
+  {
+   "key": "tf037b809",
+   "prio": 1,
+   "ord": 909,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Der Arzt hat sich entschuldigt."
+    }
+   ]
+  },
+  {
+   "key": "tc6dbba0a",
+   "prio": 1,
+   "ord": 910,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich habe dich gestern angerufen."
+    }
+   ]
+  },
+  {
+   "key": "t091626b0",
+   "prio": 1,
+   "ord": 911,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Hast du das Formular schon ausgefüllt?"
+    }
+   ]
+  },
+  {
+   "key": "t891f4668",
+   "prio": 1,
+   "ord": 912,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich habe die Kinder von der Schule abgeholt."
+    }
+   ]
+  },
+  {
+   "key": "t23b10452",
+   "prio": 1,
+   "ord": 913,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Der Kurs hat um 9 Uhr angefangen.",
+     "say": "Der Kurs hat um neun Uhr angefangen."
+    }
+   ]
+  },
+  {
+   "key": "t252a75ed",
+   "prio": 1,
+   "ord": 914,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wir sind in Köln umgestiegen."
+    }
+   ]
+  },
+  {
+   "key": "tb129d441",
+   "prio": 1,
+   "ord": 915,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Er hat gestern Abend ferngesehen."
+    }
+   ]
+  },
+  {
+   "key": "t7d7fa3ac",
+   "prio": 1,
+   "ord": 916,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich habe mein Kind angemeldet."
+    }
+   ]
+  },
+  {
+   "key": "t4b78c316",
+   "prio": 1,
+   "ord": 917,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Meine Schwester hat uns zum Essen eingeladen."
+    }
+   ]
+  },
+  {
+   "key": "tba5aefac",
+   "prio": 1,
+   "ord": 918,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich bekomme morgen einen Brief."
+    }
+   ]
+  },
+  {
+   "key": "t4ca5ff60",
+   "prio": 1,
+   "ord": 919,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich besuche heute eine Freundin im Krankenhaus."
+    }
+   ]
+  },
+  {
+   "key": "t40b453cd",
+   "prio": 1,
+   "ord": 920,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich verstehe das nicht. Bitte sprechen Sie langsam."
+    }
+   ]
+  },
+  {
+   "key": "tb1e6a3d9",
+   "prio": 1,
+   "ord": 921,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Wir haben unser Auto verkauft."
+    }
+   ]
+  },
+  {
+   "key": "ta333b4ff",
+   "prio": 1,
+   "ord": 922,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Die Lehrerin hat die Regel erklärt."
+    }
+   ]
+  },
+  {
+   "key": "t4b209087",
+   "prio": 1,
+   "ord": 923,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Hast du gestern Post vom Amt bekommen?"
+    }
+   ]
+  },
+  {
+   "key": "tf829ed1e",
+   "prio": 1,
+   "ord": 924,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Der Arzt hat gestern zurückgerufen."
+    }
+   ]
+  },
+  {
+   "key": "te3a7e648",
+   "prio": 1,
+   "ord": 925,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Das Fest hat im Park stattgefunden."
+    }
+   ]
+  },
+  {
+   "key": "t6ebd533b",
+   "prio": 1,
+   "ord": 926,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wann hast du die Wohnung bekommen?"
+    }
+   ]
+  },
+  {
+   "key": "t6a867729",
+   "prio": 1,
+   "ord": 927,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich habe das Essen schon vorbereitet."
+    }
+   ]
   }
  ]
 }
