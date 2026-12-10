@@ -1124,6 +1124,7 @@ p.dm-pkg-save{margin:6px 0 10px}
 .dm-stage-note a{color:#fff}
 .dm-pl-consent{color:#fff;font-size:14px;line-height:1.4;text-align:center;margin:10px 16px 0;max-width:420px}
 .dm-pl-consent a{color:#fff}
+.dm-pl-mini{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}.dm-pl-mini .dm-btn{min-height:44px}.dm-pl-mini .dm-small{flex:1 1 180px;margin:0}
 .dm-pl-more{margin-top:10px;border-top:1px solid var(--dm-line);padding-top:6px}
 .dm-pl-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--dm-tinte-dark)}
 .dm-pl-more .dm-tabs{margin:8px 0 12px}
