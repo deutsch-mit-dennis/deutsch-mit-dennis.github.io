@@ -41,15 +41,4 @@ const lidEvents=[['1949','Gründung der Bundesrepublik und der DDR'],['1961','Ba
 function lidTime(){let s=lidState.time||(lidState.time={order:lidShuffle([0,1,2,3]),answers:{},checked:false});main.innerHTML=lidHeader('Zeitreise Deutschland.','Gib jedem Ereignis das richtige Jahr. Anschließend wird daraus deine Zeitleiste.')+`<div class="lid-layout"><section class="lid-task"><h2>Was geschah wann?</h2>${s.order.map(i=>`<label class="lid-event" for="lid-year-${i}"><span>${lidEvents[i][1]}</span><select id="lid-year-${i}" data-event="${i}"><option value="">Jahr wählen</option>${lidEvents.map(([y])=>`<option ${s.answers[i]===y?'selected':''}>${y}</option>`).join('')}</select>${s.checked?`<b class="${s.answers[i]===lidEvents[i][0]?'lid-good':'lid-error'}">${s.answers[i]===lidEvents[i][0]?'✓ Richtig':'Noch nicht: '+lidEvents[i][0]}</b>`:''}</label>`).join('')}<div class="lid-actions"><button class="btn" id="lid-time-check">Zeitreise prüfen</button><button class="btn secondary" id="lid-time-new">Neu mischen ↻</button></div><div role="status">${s.checked?`<p>${lidEvents.filter((e,i)=>s.answers[i]===e[0]).length} von 4 Ereignissen richtig zugeordnet.</p><ol class="lid-timeline">${lidEvents.map(([y,t])=>`<li><b>${y}</b><span>${t}</span></li>`).join('')}</ol>`:''}</div></section>${lidLesson(lidModules[5],s.checked)}</div>`+lidFooter();document.querySelectorAll('[data-event]').forEach(x=>x.onchange=()=>{s.answers[x.dataset.event]=x.value;});document.querySelector('#lid-time-check').onclick=()=>{s.checked=true;lidTime();};document.querySelector('#lid-time-new').onclick=()=>{lidState.time=null;lidState.hint=false;lidTime();};lidBindLang(lidTime);}
 const beforeLidTraining=training;training=function(id){lidRestore();if(id==='lid')lidHome();else if(id==='lid-mix')lidMix();else if(id==='lid-match')lidMatch();else if(id==='lid-time')lidTime();else{let m=lidModules.find(x=>'lid-'+x.id===id);if(m)lidMission(m);else beforeLidTraining(id);}};
 // Separate orientation-course routes; existing shared LiD links remain valid.
-const beforeOrientationRoute=route;
-route=function(){
- const h=location.hash.slice(1),p=h.split('/');
- if(p[0]==='orientierungskurs'||h==='training/lid'||h.startsWith('training/lid-')){
-  document.querySelectorAll('audio').forEach(a=>a.pause());
-  const id=p[0]==='orientierungskurs'?(p[1]?'lid-'+p[1]:'lid'):p[1];
-  training(id);
-  document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav==='orientation';a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  window.scrollTo(0,0);
- }else{document.querySelector('[data-nav="orientation"]')?.removeAttribute('aria-current');beforeOrientationRoute();}
-};
-route();
+// routes: only the dispatch in site.js (LEGACY)

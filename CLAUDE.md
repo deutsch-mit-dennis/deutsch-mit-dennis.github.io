@@ -8,9 +8,10 @@ Arbeitsanleitung für Claude Code. Wird bei jeder Sitzung in diesem Repository a
 - **Hosting:** GitHub Pages, Repo `deutsch-mit-dennis/deutsch-mit-dennis.github.io`, Branch `main`. Jeder Push auf `main` ist nach ca. 1 Min. live. Domain bei INWX (Datei `CNAME`).
 - **Die meisten Besucher kommen mit dem Handy.** Alles muss auf 320, 360 und 390 px Breite funktionieren (keine waagerechte Scrollleiste, Knöpfe ≥ 44 px).
 
-## Aufbau (reines HTML/CSS/JS, kein Build-Schritt)
-- `index.html` lädt alle Skripte. **Nach jeder Änderung an einer .js/.css-Datei die `?v=JJJJMMTTx`-Nummer in `index.html` erhöhen** (sonst sehen Besucher die alte Version aus dem Cache).
-- Routing über `#hash`: `site.js` (`window.route`, `OWN`-Routen, `DM.routes.*`). Ältere Bereiche (Lektionen, Wortschatz) in `app.js`, `book.js`, `vocab.js`, `platform.js`.
+## Aufbau (reines HTML/CSS/JS, ein kleiner Bündel-Schritt ohne npm)
+- `index.html` lädt die Skripte als **Bündel** `core.js` + `extras.js` (+ `kaffee.js`), erzeugt von `tools/build-bundle.py` (Liste + Reihenfolge dort in `BUNDLES`). **Nach jeder Änderung an einer gebündelten .js-Datei: `py -X utf8 tools/build-bundle.py`** (setzt `?v=` in `index.html` automatisch), danach `py -X utf8 tools/make-share-pages.py`. `core.js`/`extras.js` nie von Hand bearbeiten. Für .css-Dateien, `kaffee.js` und die per `lazy.js` nachgeladenen Dateien gilt weiter: `?v=JJJJMMTTx` von Hand erhöhen (bei nachgeladenen Dateien in `lazy.js` – danach ebenfalls die Bündel bauen, `lazy.js` steckt in `core.js`) (sonst sehen Besucher die alte Version aus dem Cache).
+- Die Seite wird beim Laden nur **einmal** gezeichnet: `route()` am Ende von `site.js`. Keine andere Datei darf `route` überschreiben oder beim Laden aufrufen; neue Seite = `DM.routes.<name>`.
+- Routing über `#hash`: `site.js` (`window.route`, `OWN`-Routen, `DM.routes.*`). Ältere Bereiche (Lektionen, Wortschatz; Tabelle `LEGACY` in `site.js`) in `app.js`, `book.js`, `vocab.js`, `platform.js`.
 - Inhalte: `site-data.js` (Seiten, Lernpakete), `hoeren-data.js`, `lesen-data.js`, `lieder-data.js`, `lid-katalog.js` (LiD-Fragen), `sim/<id>.js` (Prüfungssimulationen, Format: `tools/sim/SCHEMA.md`).
 - Lernspiele: `spiele.js` (Rahmen, API siehe Kopfkommentar) + `spiele/<id>.js`. Lino (Jump’n’Run): neue Fragen in `spiele/lino-extra.js`, nicht in `lino.js`.
 - Bereichsseiten `/pruefung/`, `/lernpakete/<paket>/` … sind **Kopien von `index.html`** mit eigenem Titel (für Google). Erzeugen: `python3 tools/make-share-pages.py` – macht nach jedem Push der Workflow „Seiten aktualisieren“ (`seiten.yml`) automatisch. Nie von Hand bearbeiten. SEO-Werkzeuge und Sitemap: siehe README, Abschnitt „SEO“.

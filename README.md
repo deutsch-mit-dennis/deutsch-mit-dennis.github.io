@@ -20,6 +20,15 @@ Arbeitsanleitung für Claude Code und Wartung: siehe `CLAUDE.md`. Qualitätsprü
 
 ## Ladezeit (seit 2026-11-08)
 Seitenspezifische Skripte werden erst geladen, wenn eine Seite sie braucht: `lazy.js` (Spiele in `spiele/`, `hoeren-data.js`, `lesen-data.js`, `bild-data.js` + `bild.js`). **Neues Spiel:** Datei in `lazy.js` bei `GROUPS.spiele` eintragen, nicht in `index.html`. Neue Seite, die eines davon braucht: Route bei `NEED` ergänzen.
+
+**Skript-Bündel (seit 2026-12-10):** `index.html` lädt nur noch `core.js` (die App, 44 Dateien von `content.js` bis `site.js`), `extras.js` (Zusatzmodule `share.js`, `rating.js`, `tour.js`, `schreibcheck.js`, `lesewurm.js`) und `kaffee.js` – statt ~50 einzelner Dateien. Beide Bündel sind **erzeugt** – nie von Hand bearbeiten:
+1. Quelldatei ändern (z. B. `site.js`, `site-data.js`).
+2. `py -X utf8 tools/build-bundle.py` – baut die Bündel neu, prüft die Syntax und setzt `?v=<Prüfsumme>` in `index.html` (kein Hochzählen von Hand nötig).
+3. `py -X utf8 tools/make-share-pages.py` – Kopien von `index.html` neu erzeugen.
+
+Prüfen, ob alles aktuell ist: `py -X utf8 tools/build-bundle.py --check`. Liste und Reihenfolge der Dateien stehen in `tools/build-bundle.py` (`BUNDLES`); eine neue, immer geladene Datei dort eintragen, nicht in `index.html`. Der Workflow „Seiten aktualisieren“ (`seiten.yml`) baut die Bündel bei jedem Push mit geänderten `.js`-Dateien sicherheitshalber neu, „Erste Schritte: Bilder“ (`a0-bilder.yml`) nach seiner Änderung an `site-data.js`.
+Die Seite wird beim Laden **genau einmal** gezeichnet: durch `route()` am Ende von `site.js`. Es gibt nur noch diese eine `route()`: Seiten stehen in den Tabellen `OWN` und `LEGACY` (ältere Seiten: Lektion, Wortschatz, Training …) in `site.js` oder melden sich mit `DM.routes.<name>` an. Keine andere Datei darf `route` überschreiben oder beim Laden aufrufen (früher taten das `book.js`, `lid.js`, `vocab.js`, `lesson-audio.js` – die Seite wurde bis zu fünfmal gebaut).
+
 Kleine Bildversionen: `assets/lehrer-tip.jpg`, `assets/alltag-cover.webp`, `assets/avatar/dennis-avatar-klein.jpg` (Originale bleiben liegen).
 
 ## SEO und statische Seiten (seit 2026-11-10)

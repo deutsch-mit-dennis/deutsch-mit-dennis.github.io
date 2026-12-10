@@ -20,7 +20,7 @@
   function loadPaths() {
     if (paths || loadPaths.busy) return;
     loadPaths.busy = true;
-    const me = document.querySelector('script[src*="share.js"]');
+    const me = document.querySelector('script[src*="extras.js"]');   // share.js is part of this bundle
     const v = ((me && me.src.match(/[?&]v=([^&]+)/)) || [])[1] || "";
     const sc = document.createElement("script");
     sc.src = "/share-paths.js?v=" + v + "-" + new Date().toISOString().slice(0, 10);

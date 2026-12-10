@@ -16,7 +16,17 @@ OUT = "qa-out"
 SKIP = ("/run", "ergebnis", "/schriftlich", "/muendlich")  # running exams / result pages need state; direct-start links start a clock
 
 
+def bundle_check():
+    """core.js / extras.js are generated (tools/build-bundle.py): warn when a source file changed since the last build."""
+    import subprocess
+    r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(os.path.dirname(__file__), "..", "build-bundle.py"), "--check"],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        print("WARNING:", (r.stderr or r.stdout).strip().splitlines()[-1], flush=True)
+
+
 async def main():
+    bundle_check()
     os.makedirs(OUT, exist_ok=True)
     async with async_playwright() as p:
         browser = await p.chromium.launch()

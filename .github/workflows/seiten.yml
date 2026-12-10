@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - '*.js'                      # sources of the script bundles core.js / extras.js (tools/build-bundle.py)
+      - 'tools/build-bundle.py'
       - 'site-data.js'
       - 'lieder-data.js'
       - 'lid-katalog.js'
@@ -57,6 +59,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow
+      - name: Skript-Bündel bauen   # core.js + extras.js from the source files, ?v= stamp in index.html – before the copy pages
+        run: python3 -X utf8 tools/build-bundle.py
       - name: Antwortseiten erzeugen   # /antworten/ – before make-share-pages.py, whose last step writes the sitemap
         run: python3 -X utf8 tools/make-answer-pages.py
       - name: Seiten erzeugen

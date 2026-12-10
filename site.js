@@ -1730,7 +1730,16 @@
     if (location.hash === '#' + r) window.scrollTo({ top: 0, behavior: 'smooth' }); else location.hash = '#' + r;
   });
   /* ---------- Router ---------- */
-  const legacyRoute = window.route;
+  /* one dispatch for the whole app: OWN (below), DM.routes (game/exam/grammar … files) and LEGACY (pages built by the
+     older files app.js, vocab.js, lid.js, platform.js …). No other file defines or wraps route(). */
+  const LEGACY = {
+    lektion: p => platformLesson(p[1], p[2]),
+    wortschatz: p => vocabBook(p[1], p[2]),
+    wort: p => wordBook(p[1], p.slice(2).join('/')),
+    orientierungskurs: p => training(p[1] ? 'lid-' + p[1] : 'lid'),
+    training: p => { if (!p[1]) return notFound(); training(p[1]); updateDownloadButtons(); },
+    quellen: () => info()
+  };
   const NAV = { '': 'start', diktat: 'ueben', verben: 'ueben', berufe: 'ueben', 'meine-woerter': 'ueben', lernweg: 'wege', wegweiser: 'wege', lernen: 'lernen', lektion: 'lernen', wortschatz: 'lernen', wort: 'lernen', ueben: 'ueben', schreiben: 'ueben', hoeren: 'ueben', lesen: 'ueben', kahoot: 'ueben', challenge: 'spiele', spiele: 'spiele', bild: 'pruefung', pruefung: 'pruefung', training: 'pruefung', orientierungskurs: 'pruefung', lid: 'pruefung', quellen: 'pruefung', simulation: 'pruefung', vorbereitung: 'pruefung', videos: 'videos', 'ueber-mich': 'ueber', material: 'material', lernpakete: 'pakete', lieder: 'lieder', niveau: 'lernen', 'erste-schritte': 'lernen', kurs: 'wege', einstufung: 'wege', fehler: 'wege', grammatik: 'ueben', laute: 'lernen', pruefungsinfo: 'pruefung' };
   const TITLES = { '': 'Deutsch lernen mit Dennis', suche: 'Suche', diktat: 'Diktat', verben: 'Verben', berufe: 'Berufe A1', 'meine-woerter': 'Meine Wörter', lernstand: 'Lernstand sichern', hallo: 'Dennis in deiner Sprache', lernweg: 'Mein Lernweg', wegweiser: 'Welcher Weg passt?', lernen: 'Lektionen', lektion: 'Lektion', wortschatz: 'Wortschatz', wort: 'Wortkarte', ueben: 'Üben', schreiben: 'Schreib-Bausteine', hoeren: 'Hören', lesen: 'Lesen', kahoot: 'Kahoot-Quiz', challenge: 'Tages-Challenge', spiele: 'Lernspiele', bild: 'Bild beschreiben', pruefung: 'Prüfungstraining', training: 'Prüfungstraining', orientierungskurs: 'Deutschland verstehen', lid: 'Leben in Deutschland – 310 Fragen', quellen: 'Prüfungsinfos & Quellen', simulation: 'Prüfungssimulationen', vorbereitung: 'Gezielte Vorbereitung', videos: 'Videos', 'ueber-mich': 'Über mich', impressum: 'Impressum', datenschutz: 'Datenschutz', pinnwand: 'Deine Meinung', material: 'Materialien', lernpakete: 'Lernpakete', lieder: 'Deutsch mit Liedern', musik: 'Musik zum Lernen', niveau: 'Materialien nach Niveau', 'erste-schritte': 'Erste Schritte', kurs: 'Mein Kurs', einstufung: 'Einstufungstest', fehler: 'Meine Fehler', grammatik: 'Grammatik üben', laute: 'Laute und Buchstaben', pruefungsinfo: 'Prüfungsinfos' };
   const OWN = {
@@ -1819,8 +1828,8 @@
     const own = OWN[p[0]] || DM.routes[p[0]];
     let built;
     if (own) { built = own(p); setupExamBox(p); }
-    else { try { legacyRoute(); } catch (e) { console.error(e); home(); } afterLegacy(p); }
-    if (p[0] !== '' && !(built && typeof built.then === 'function') && $('main .dm-boot')) notFound();
+    else if (LEGACY[p[0]]) { try { LEGACY[p[0]](p); } catch (e) { console.error(e); home(); } afterLegacy(p); }
+    else notFound();
     hideMissingDownloads();
     unifyHead(p);
     addBackBar(p);
