@@ -2,6 +2,9 @@
    Video: assets/avatar/willkommen.mp4 (+ Untertitel willkommen.vtt).
    Die Schritte (STEPS) markieren passend zur Sprechzeit einen Bereich der Startseite. */
 (function () {
+  // count visits (once per browser session): the tour and notify.js stay quiet on the very first visit
+  try { if (!sessionStorage.getItem('dm-visits')) { sessionStorage.setItem('dm-visits', '1'); localStorage.setItem('dm-visits', String((+localStorage.getItem('dm-visits') || 0) + 1)); } } catch {}
+  try { localStorage.removeItem('dm-rate'); } catch {} // left over from the star rating removed on 2026-12-10
   const VIDEO = 'assets/avatar/willkommen.mp4', SUBS = 'assets/avatar/willkommen.vtt', POSTER = 'assets/avatar/dennis-avatar.jpg';
   const SEEN = 'dm-tour-seen', LATER = 'dm-tour-later';
   // [Startsekunde, CSS-Selektor auf der Startseite, kurzer Hinweis]

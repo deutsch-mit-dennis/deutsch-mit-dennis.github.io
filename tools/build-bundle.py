@@ -2,7 +2,7 @@
 """Script bundles for the app (since 2026-12-10): index.html loads 3 files instead of ~50.
 
   core.js    = the app (content.js … site.js), concatenated in the order listed below
-  extras.js  = independent add-ons that run after the router (share, rating, tour, …); a separate file,
+  extras.js  = independent add-ons that run after the router (share, tour, …); a separate file,
                so an error in an add-on can never stop the router (and the other way round)
   kaffee.js  = stays its own file (also loaded by every generated static page, see tools/page_write.py)
 
@@ -37,7 +37,7 @@ BUNDLES = {
         'notify.js', 'pwa.js', 'mitschrift.js', 'fehlerheft.js', 'kurs-data.js', 'themensuche.js', 'kurs.js',
         'lazy.js', 'lernheft.js', 'home-i18n.js', 'ui-i18n.js', 'site.js',
     ],
-    'extras.js': ['share.js', 'rating.js', 'tour.js', 'schreibcheck.js', 'lesewurm.js'],
+    'extras.js': ['share.js', 'tour.js', 'schreibcheck.js', 'lesewurm.js'],
 }
 # Files that declare no global let/const/function of their own (only window.X = … / DM.X = … or an (() => { … })()).
 # Each one runs in its own try block: as with separate <script> tags, an error in one of them (e.g. blocked storage in
@@ -46,7 +46,7 @@ ISOLATED = {
     'help.js', 'affiliate.js', 'lid-katalog.js', 'lid-bilder-alt.js', 'challenge-data.js', 'spiele.js', 'challenge.js',
     'analytics.js', 'notify.js', 'pwa.js', 'mitschrift.js', 'fehlerheft.js', 'kurs-data.js', 'themensuche.js', 'kurs.js',
     'lazy.js', 'lernheft.js', 'home-i18n.js', 'ui-i18n.js', 'site.js',
-    'share.js', 'rating.js', 'tour.js', 'schreibcheck.js', 'lesewurm.js',
+    'share.js', 'tour.js', 'schreibcheck.js', 'lesewurm.js',
 }
 SOURCES = [f for files in BUNDLES.values() for f in files]
 INDEX = os.path.join(R, 'index.html')

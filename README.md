@@ -21,7 +21,7 @@ Arbeitsanleitung für Claude Code und Wartung: siehe `CLAUDE.md`. Qualitätsprü
 ## Ladezeit (seit 2026-11-08)
 Seitenspezifische Skripte werden erst geladen, wenn eine Seite sie braucht: `lazy.js` (Spiele in `spiele/`, `hoeren-data.js`, `lesen-data.js`, `bild-data.js` + `bild.js`). **Neues Spiel:** Datei in `lazy.js` bei `GROUPS.spiele` eintragen, nicht in `index.html`. Neue Seite, die eines davon braucht: Route bei `NEED` ergänzen.
 
-**Skript-Bündel (seit 2026-12-10):** `index.html` lädt nur noch `core.js` (die App, 44 Dateien von `content.js` bis `site.js`), `extras.js` (Zusatzmodule `share.js`, `rating.js`, `tour.js`, `schreibcheck.js`, `lesewurm.js`) und `kaffee.js` – statt ~50 einzelner Dateien. Beide Bündel sind **erzeugt** – nie von Hand bearbeiten:
+**Skript-Bündel (seit 2026-12-10):** `index.html` lädt nur noch `core.js` (die App, 44 Dateien von `content.js` bis `site.js`), `extras.js` (Zusatzmodule `share.js`, `tour.js`, `schreibcheck.js`, `lesewurm.js`) und `kaffee.js` – statt ~50 einzelner Dateien. Beide Bündel sind **erzeugt** – nie von Hand bearbeiten:
 1. Quelldatei ändern (z. B. `site.js`, `site-data.js`).
 2. `py -X utf8 tools/build-bundle.py` – baut die Bündel neu, prüft die Syntax und setzt `?v=<Prüfsumme>` in `index.html` (kein Hochzählen von Hand nötig).
 3. `py -X utf8 tools/make-share-pages.py` – Kopien von `index.html` neu erzeugen.
