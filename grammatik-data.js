@@ -7,7 +7,10 @@
      gap   { t:'gap', q, a:[accepted...], why }     a[0] is the spelling shown as solution
      order { t:'order', words[], sol, alt?[], why } chips in solution order (renderer shuffles); alt = other accepted sentences
      fix   { t:'fix', good, bad, why }              pick the correct sentence of two
-   After every change run the validator (see final report): ids, 16–20 items, one correct option, why, 8 languages. */
+   alt sentences are written with normal capitals ("Um 6 Uhr stehe ich auf."); the check ignores upper/lower case of the chips.
+   Optional item.step (1, 2, 3 …): a round is sorted by step, then by position. Progress is stored per item INDEX, so
+   never insert or reorder items of a live topic: append new ones at the end and give all items a step (helper st).
+   After every change run the validator (see final report): ids, 16–20 items (more for the topics in BIG), one correct option, why, 8 languages. */
 (() => {
   const TOPICS = [];
   const T = t => TOPICS.push(t);
@@ -15,6 +18,7 @@
   const gap = (q, a, why) => ({ t: 'gap', q, a, why });
   const order = (s, why, alt) => { const words = s.split(' | '); const o = { t: 'order', words, sol: words.join(' '), why }; if (alt) o.alt = alt; return o; };
   const fix = (good, bad, why) => ({ t: 'fix', good, bad, why });
+  const st = (step, ...items) => items.map(it => ({ ...it, step }));
 
 /* ===================== A1 ===================== */
 T({
@@ -963,6 +967,10 @@ T({
       ["*mit*kommen", "*Kommst* du *mit*?"],
       ["*an*fangen", "Der Kurs *fängt* um 9 Uhr *an*."],
       ["*aus*füllen", "Ich *fülle* das Formular *aus*."],
+      ["*ab*holen", "Ich *hole* dich *ab*."],
+      ["*um*steigen", "Wir *steigen* in Bonn *um*."],
+      ["*auf*machen", "*Machen* Sie das Buch *auf*."],
+      ["mit *muss*, *möchte* …", "Ich *muss* heute *einkaufen*."],
     ],
   },
   beispiele: [
@@ -991,96 +999,146 @@ T({
     ],
   ],
   items: [
-    mc(
+    // the first 19 items keep their index (saved progress), step = difficulty: 1 statement, 2 question, 3 imperative, 4 modal verb
+    ...st(1, mc(
       "Ich stehe um 7 Uhr ___.",
-      ["auf", "an", "ein"],
+      ["auf", "mit", "ein"],
       "Das Verb heißt aufstehen. „auf“ steht am Ende.",
-    ),
-    mc(
+    )),
+    ...st(1, mc(
       "Der Kurs fängt um 9 Uhr ___.",
       ["an", "auf", "mit"],
       "Das Verb heißt anfangen. „an“ steht am Ende.",
-    ),
-    fix(
+    )),
+    ...st(1, fix(
       "Ich kaufe heute ein.",
       "Ich einkaufe heute.",
       "einkaufen ist trennbar: Ich kaufe … ein.",
-    ),
-    gap(
+    )),
+    ...st(1, gap(
       "Ich rufe den Arzt ___. (anrufen)",
       ["an"],
       "anrufen: Der kleine Teil „an“ steht am Ende.",
-    ),
-    order(
+    )),
+    ...st(1, order(
       "Ich | stehe | um 6 Uhr | auf.",
       "Das Verb steht auf Platz 2, „auf“ steht am Ende.",
-    ),
-    mc(
+      ["Um 6 Uhr stehe ich auf."],
+    )),
+    ...st(2, mc(
       "Wir gehen ins Kino. Kommst du ___?",
       ["mit", "ein", "zu"],
       "Das Verb heißt mitkommen: Kommst du mit?",
-    ),
-    gap(
+    )),
+    ...st(1, gap(
       "Wir ___ am Samstag ein. (einkaufen)",
       ["kaufen"],
       "einkaufen: wir kaufen … ein. Das Verb steht auf Platz 2.",
-    ),
-    mc(
+    )),
+    ...st(3, mc(
       "Bitte füllen Sie das Formular ___.",
       ["aus", "an", "mit"],
       "Ein Formular füllt man aus: ausfüllen.",
-    ),
-    fix(
+    )),
+    ...st(2, fix(
       "Wann fängt der Kurs an?",
       "Wann anfängt der Kurs?",
       "Auch in der Frage steht „an“ am Ende.",
-    ),
-    gap(
+    )),
+    ...st(1, gap(
       "Der Bus ___ um 8 Uhr ab. (abfahren)",
       ["fährt"],
       "abfahren: der Bus fährt … ab. Bei „er“ wird a zu ä.",
-    ),
-    order(
+    )),
+    ...st(1, order(
       "Ich | rufe | die Praxis | an.",
       "Das Verb steht auf Platz 2, „an“ steht am Ende.",
-    ),
-    mc(
+      ["Die Praxis rufe ich an."],
+    )),
+    ...st(1, mc(
       "Mein Mann ___ die Kinder von der Kita ___.",
       ["holt … ab", "abholt … –", "holt … an"],
       "Das Verb heißt abholen: Er holt die Kinder ab.",
-    ),
-    gap(
+    )),
+    ...st(3, gap(
       "Machen Sie bitte die Tür ___. (zumachen)",
       ["zu"],
       "zumachen: Der kleine Teil „zu“ steht am Ende.",
-    ),
-    fix(
+    )),
+    ...st(4, fix(
       "Ich möchte morgen einkaufen.",
       "Ich möchte morgen kaufen ein.",
       "Mit „möchte“ bleibt das Verb zusammen und steht am Ende.",
-    ),
-    gap(
+    )),
+    ...st(1, gap(
       "Ich ___ dich morgen an. (anrufen)",
       ["rufe"],
       "anrufen: ich rufe … an.",
-    ),
-    mc(
+    )),
+    ...st(4, mc(
       "Ich muss das Formular ___.",
       ["ausfüllen", "füllen aus", "aus füllen"],
       "Mit „muss“ steht das Verb zusammen am Ende: ausfüllen.",
-    ),
-    order(
+    )),
+    ...st(2, order(
       "Wann | kommt | der Zug | an?",
       "Fragewort, dann Verb. „an“ steht am Ende.",
-    ),
-    gap(
+    )),
+    ...st(3, gap(
       "Der Arzt sagt: „Bitte ___ Sie den Mund auf.“ (aufmachen)",
       ["machen"],
       "aufmachen: Machen Sie … auf.",
-    ),
-    order(
+    )),
+    ...st(3, order(
       "Bitte | füllen | Sie | das Formular | aus.",
       "füllen Sie … aus: Der kleine Teil steht am Ende.",
+      ["Füllen Sie bitte das Formular aus.", "Füllen Sie das Formular bitte aus.", "Das Formular füllen Sie bitte aus.", "Sie füllen bitte das Formular aus.", "Sie füllen das Formular bitte aus."],
+    )),
+    // step 1: statements
+    ...st(
+      1,
+      mc("Ich sitze auf dem Sofa und sehe ___.", ["fern", "mit", "ab"], "Das Verb heißt fernsehen. „fern“ steht am Ende."),
+      gap("Meine Tochter ___ ihr Zimmer auf. (aufräumen)", ["räumt"], "aufräumen: sie räumt … auf. Das Verb steht auf Platz 2."),
+      order("Wir | steigen | am Bahnhof | aus.", "aussteigen: Das Verb steht auf Platz 2, „aus“ steht am Ende.", ["Am Bahnhof steigen wir aus."]),
+      fix("Der Elternabend findet am Montag statt.", "Der Elternabend stattfindet am Montag.", "stattfinden ist trennbar: Er findet … statt."),
+      gap("Wir feiern heute im Kurs. Ich bringe Kuchen ___. (mitbringen)", ["mit"], "mitbringen: Der kleine Teil „mit“ steht am Ende."),
+      mc("Die Praxis ___ mich heute ___. (zurückrufen)", ["ruft … zurück", "zurückruft … –", "rufen … zurück"], "zurückrufen ist trennbar. Die Praxis = sie: Sie ruft mich zurück."),
+    ),
+    // step 2: questions
+    ...st(
+      2,
+      mc("Es ist dunkel. ___ du bitte das Licht an?", ["Machst", "Anmachst", "Macht"], "Ja/Nein-Frage: Das Verb steht am Anfang, „an“ steht am Ende."),
+      fix("Räumst du die Küche auf?", "Aufräumst du die Küche?", "Das Verb steht am Anfang, „auf“ steht am Ende."),
+      gap("Kommt der Brief heute ___? (ankommen)", ["an"], "ankommen: Auch in der Frage steht „an“ am Ende."),
+      mc("Wo findet der Kurs ___?", ["statt", "ab", "ein"], "Das Verb heißt stattfinden. „statt“ steht am Ende."),
+      order("Wo | steigen | wir | um?", "Zuerst das Fragewort, dann das Verb. „um“ steht am Ende."),
+      gap("Von welchem Gleis ___ der Zug ab? (abfahren)", ["fährt"], "abfahren: der Zug fährt … ab. Bei „er“ wird a zu ä."),
+      order("Wann | holst | du | das Paket | ab?", "Zuerst das Fragewort, dann das Verb. „ab“ steht am Ende."),
+      fix("Was ziehst du heute an?", "Was anziehst du heute?", "anziehen ist trennbar: Du ziehst … an."),
+      gap("Wen ___ du zum Geburtstag ein? (einladen)", ["lädst"], "einladen: du lädst … ein. Bei „du“ wird a zu ä."),
+    ),
+    // step 3: imperative (Sie / du)
+    ...st(
+      3,
+      gap("Der Kurs fängt an. Bitte machen Sie das Handy ___. (ausmachen)", ["aus"], "ausmachen: Der kleine Teil „aus“ steht am Ende."),
+      mc("Das ist Ihr Bus. Steigen Sie bitte ___!", ["ein", "mit", "vor"], "Das Verb heißt einsteigen. „ein“ steht am Ende."),
+      fix("Ziehen Sie bitte die Jacke aus.", "Ausziehen Sie bitte die Jacke.", "ausziehen ist trennbar: Ziehen Sie … aus."),
+      gap("Frau Kaya, ___ Sie mich bitte morgen zurück. (zurückrufen)", ["rufen"], "Bitte mit „Sie“: Rufen Sie … zurück."),
+      mc("Es ist sehr kalt. Zieh bitte deine Jacke ___!", ["an", "aus", "ein"], "Es ist kalt, also: die Jacke anziehen. „an“ steht am Ende."),
+      order("Bring | bitte | deinen Ausweis | mit!", "mitbringen: Bring … mit! „mit“ steht am Ende.", ["Bring deinen Ausweis bitte mit!", "Bitte bring deinen Ausweis mit!", "Deinen Ausweis bring bitte mit!"]),
+      fix("Hol bitte die Kinder ab!", "Holst bitte die Kinder ab!", "Bitte mit „du“: ohne -st und ohne „du“. Hol … ab!"),
+      gap("Es klingelt. Tom, ___ bitte die Tür auf! (aufmachen)", ["mach", "mache"], "Bitte mit „du“: Mach … auf! Ohne -st."),
+    ),
+    // step 4: modal verb: the verb stays together at the end
+    ...st(
+      4,
+      mc("Können Sie mich morgen ___?", ["zurückrufen", "rufen zurück", "zurück rufen"], "Mit „können“ bleibt das Verb zusammen und steht am Ende: zurückrufen."),
+      gap("Ich steige in Köln um. → Ich muss in Köln ___.", ["umsteigen"], "Mit „muss“ bleibt das Verb zusammen: umsteigen."),
+      fix("Wir wollen am Samstag Freunde einladen.", "Wir wollen am Samstag laden Freunde ein.", "Mit „wollen“ bleibt das Verb zusammen und steht am Ende."),
+      order("Ich | muss | heute | meine Mutter | anrufen.", "„muss“ steht auf Platz 2. „anrufen“ steht zusammen am Ende.", ["Ich muss meine Mutter heute anrufen.", "Heute muss ich meine Mutter anrufen.", "Meine Mutter muss ich heute anrufen."]),
+      gap("Ich bereite das Essen vor. → Ich möchte das Essen ___.", ["vorbereiten"], "Mit „möchte“ bleibt das Verb zusammen: vorbereiten."),
+      order("Wo | kann | ich | mein Kind | anmelden?", "Fragewort, dann „kann“. „anmelden“ steht zusammen am Ende."),
+      fix("Hier dürfen Sie nicht aussteigen.", "Hier dürfen Sie nicht steigen aus.", "Mit „dürfen“ bleibt das Verb zusammen und steht am Ende."),
     ),
   ],
 });
@@ -1880,6 +1938,70 @@ T({
 });
 
 /* ===================== A2 ===================== */
+T({
+  id: "a2-trennbare-verben",
+  level: "A2",
+  title: "Trennbare Verben 2: Ich bin aufgestanden.",
+  kurz: "Trennbare Verben im Perfekt: *ge* steht in der Mitte: ein*ge*kauft, auf*ge*standen. Verben mit *be-*, *ver-*, *er-*, *ent-* trennt man nie. Sie haben im Perfekt kein extra ge: Ich *besuche* dich. Ich habe dich *besucht*.",
+  kurz_i18n: {
+    en: "Separable verbs in the Perfekt: ge goes in the middle: eingekauft, aufgestanden. Verbs with be-, ver-, er-, ent- are never separated. They get no extra ge in the Perfekt: Ich besuche dich. Ich habe dich besucht.",
+    uk: "Дієслова з відокремлюваними префіксами в Perfekt: ge стоїть усередині: eingekauft, aufgestanden. Дієслова з be-, ver-, er-, ent- ніколи не розділяються. У Perfekt вони не мають додаткового ge: Ich besuche dich. Ich habe dich besucht.",
+    ru: "Глаголы с отделяемой приставкой в Perfekt: ge стоит в середине: eingekauft, aufgestanden. Глаголы с be-, ver-, er-, ent- никогда не разделяются. В Perfekt у них нет дополнительного ge: Ich besuche dich. Ich habe dich besucht.",
+    ar: "الأفعال القابلة للانفصال في زمن Perfekt: يأتي ge في الوسط: eingekauft, aufgestanden. الأفعال التي تبدأ بـ be, ver, er, ent لا تنفصل أبدًا، ولا تأخذ ge إضافيًا في Perfekt: Ich besuche dich. Ich habe dich besucht.",
+    fa: "فعل‌های جداشدنی در Perfekt: ‏ge در وسط می‌آید: eingekauft, aufgestanden. فعل‌هایی که با be, ver, er, ent شروع می‌شوند هیچ‌وقت جدا نمی‌شوند و در Perfekt ‏ge اضافه نمی‌گیرند: Ich besuche dich. Ich habe dich besucht.",
+    tr: "Ayrılabilen fiillerde Perfekt: ge ortada durur: eingekauft, aufgestanden. be-, ver-, er-, ent- ile başlayan fiiller hiç ayrılmaz. Perfekt'te ek bir ge almazlar: Ich besuche dich. Ich habe dich besucht.",
+    es: "Verbos separables en Perfekt: ge va en el medio: eingekauft, aufgestanden. Los verbos con be-, ver-, er-, ent- no se separan nunca. En Perfekt no llevan un ge adicional: Ich besuche dich. Ich habe dich besucht.",
+    it: "Verbi separabili al Perfekt: ge sta in mezzo: eingekauft, aufgestanden. I verbi con be-, ver-, er-, ent- non si separano mai. Al Perfekt non prendono un ge in più: Ich besuche dich. Ich habe dich besucht.",
+  },
+  tabelle: {
+    head: ["Heute", "Gestern"],
+    rows: [
+      ["*ein*kaufen: Ich *kaufe* *ein*.", "Ich habe ein*ge*kauft."],
+      ["*an*rufen: Ich *rufe* dich *an*.", "Ich habe dich an*ge*rufen."],
+      ["*auf*stehen: Ich *stehe* *auf*.", "Ich *bin* auf*ge*standen."],
+      ["*um*steigen: Ich *steige* *um*.", "Ich *bin* um*ge*stiegen."],
+      ["besuchen: Ich *besuche* dich.", "Ich habe dich *besucht*."],
+      ["verstehen: Ich *verstehe* dich.", "Ich habe dich *verstanden*."],
+      ["bekommen: Ich *bekomme* Post.", "Ich habe Post *bekommen*."],
+    ],
+  },
+  beispiele: [
+    "Ich *bin* heute um 5 Uhr *aufgestanden*.",
+    "*Hast* du die Praxis *angerufen*?",
+    "Wir *haben* am Samstag *eingekauft*.",
+    "Ich *bekomme* morgen einen Termin.",
+    "Ich *habe* den Brief nicht *verstanden*.",
+    "Der Arzt *hat* sich *entschuldigt*.",
+  ],
+  fehler: [
+    ["Ich habe dich geanrufen.", "Ich habe dich angerufen.", "„ge“ steht in der Mitte: an-ge-rufen."],
+    ["Ich habe um 5 Uhr aufgestanden.", "Ich bin um 5 Uhr aufgestanden.", "aufstehen = Veränderung. Das Perfekt ist mit „sein“."],
+    ["Ich komme einen Brief be.", "Ich bekomme einen Brief.", "„be-“ trennt man nie."],
+    ["Ich habe meine Tante gebesucht.", "Ich habe meine Tante besucht.", "Verben mit be- haben im Perfekt kein extra „ge“."],
+  ],
+  items: [
+    mc("Ich habe dich gestern ___.", ["angerufen", "geanrufen", "anrufen"], "anrufen ist trennbar: „ge“ steht in der Mitte: an-ge-rufen."),
+    mc("Hast du das Formular schon ___?", ["ausgefüllt", "geausfüllt", "ausfüllt"], "ausfüllen ist trennbar: aus-ge-füllt."),
+    gap("Ich habe die Kinder von der Schule ___. (abholen)", ["abgeholt"], "abholen ist trennbar: ab + ge + holt → abgeholt."),
+    fix("Der Kurs hat um 9 Uhr angefangen.", "Der Kurs hat um 9 Uhr geanfangen.", "anfangen ist trennbar: an-ge-fangen."),
+    mc("Wir ___ in Köln umgestiegen.", ["sind", "haben", "seid"], "umsteigen = Bewegung → sein. Bei „wir“: sind."),
+    gap("Er hat gestern Abend ___. (fernsehen)", ["ferngesehen"], "fernsehen ist trennbar: fern + ge + sehen → ferngesehen."),
+    order("Ich | habe | mein Kind | angemeldet.", "„habe“ steht auf Platz 2, „angemeldet“ am Ende.", ["Mein Kind habe ich angemeldet."]),
+    gap("Meine Schwester hat uns zum Essen ___. (einladen)", ["eingeladen"], "einladen ist trennbar: ein + ge + laden → eingeladen."),
+    mc("Welches Verb ist nicht trennbar?", ["verstehen", "aufstehen", "mitkommen"], "„ver-“ trennt man nie: Ich verstehe dich."),
+    fix("Ich bekomme morgen einen Brief.", "Ich komme morgen einen Brief be.", "„be-“ trennt man nie: ich bekomme."),
+    gap("Ich ___ heute eine Freundin im Krankenhaus. (besuchen)", ["besuche"], "besuchen ist nicht trennbar: ich besuche."),
+    mc("Ich ___ das nicht. Bitte sprechen Sie langsam.", ["verstehe", "stehe ver", "verstehen"], "verstehen ist nicht trennbar: ich verstehe."),
+    mc("Welches Verb ist trennbar?", ["einkaufen", "verkaufen", "bezahlen"], "Ich kaufe … ein. „ver-“ und „be-“ trennt man nie."),
+    fix("Wir haben unser Auto verkauft.", "Wir haben unser Auto geverkauft.", "Verben mit ver- haben im Perfekt kein extra „ge“: verkauft."),
+    mc("Die Lehrerin hat die Regel ___.", ["erklärt", "geerklärt", "ergeklärt"], "Verben mit er- haben im Perfekt kein extra „ge“: erklärt."),
+    gap("Hast du gestern Post vom Amt ___? (bekommen)", ["bekommen"], "Kein extra „ge“: Das Partizip heißt auch bekommen."),
+    order("Der Arzt | hat | gestern | zurückgerufen.", "„hat“ steht auf Platz 2, „zurückgerufen“ am Ende.", ["Gestern hat der Arzt zurückgerufen."]),
+    gap("Das Fest hat im Park ___. (stattfinden)", ["stattgefunden"], "stattfinden ist trennbar: statt + ge + funden → stattgefunden."),
+    order("Wann | hast | du | die Wohnung | bekommen?", "Fragewort, dann „hast“. Das Partizip „bekommen“ steht am Ende."),
+    mc("Ich habe das Essen schon ___.", ["vorbereitet", "vorgebereitet", "gevorbereitet"], "vorbereiten ist trennbar: Ich bereite … vor. Aber nach „vor“ kommt „be-“: kein „ge“."),
+  ],
+});
 T({
   id: "a2-praeteritum-war-hatte",
   level: "A2",

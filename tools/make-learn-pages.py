@@ -271,6 +271,11 @@ G_SEO = {
         "Uhrzeit auf Deutsch: offiziell (neun Uhr dreißig) und im Alltag (halb zehn). Regel, Tabelle, Bild-Uhr zum Anhören und {n} Übungen mit Lösungen.",
         "Die Uhrzeit offiziell und inoffiziell (im Alltag) sagen und verstehen",
     ),
+    "a2-trennbare-verben": (
+        "Trennbare und untrennbare Verben im Perfekt (A2)",
+        "Trennbar oder nicht? eingekauft, aufgestanden – aber besucht, verstanden. Einfache Regel, Tabelle und {n} Übungen mit Lösungen, A2, kostenlos.",
+        "Trennbare und untrennbare Verben im Präsens und Perfekt",
+    ),
 }
 
 for i, t in enumerate(G):

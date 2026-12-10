@@ -11,7 +11,7 @@
      Level is only used to sort easy -> hard inside a theme. Ids that are missing
      in the data are skipped; topics without a theme land in the last group. */
   const THEMES = [
-    { key: "verben", name: "Verben", ids: ["a1-praesens", "a1-haben-sein", "a1-trennbare-verben", "a1-modalverben", "a1-imperativ", "a2-reflexive-verben", "b1-konjunktiv2", "b1-passiv"] },
+    { key: "verben", name: "Verben", ids: ["a1-praesens", "a1-haben-sein", "a1-trennbare-verben", "a1-modalverben", "a1-imperativ", "a2-trennbare-verben", "a2-reflexive-verben", "b1-konjunktiv2", "b1-passiv"] },
     { key: "zeiten", name: "Zeiten: gestern, heute, morgen", ids: ["uhrzeit", "zeitangaben", "a1-perfekt", "a2-praeteritum-war-hatte", "futur", "b1-praeteritum", "plusquamperfekt"] },
     { key: "artikel", name: "Artikel, Nomen und Fälle", ids: ["artikel-genus", "personalpronomen", "a1-plural", "a1-possessiv", "a2-kasus", "b1-genitiv"] },
     { key: "praep", name: "Präpositionen", ids: ["a1-lokale-praepositionen", "a2-praepositionen-dativ-akkusativ", "a2-wechselpraepositionen", "b1-verben-praepositionen"] },
@@ -301,7 +301,8 @@
     const idx = shuffle(t.items.map((_, i) => i))
       .sort((a, b) => (m[a] || 0) - (m[b] || 0))
       .slice(0, ROUND)
-      .sort((a, b) => a - b);
+      // easy -> hard: item.step (optional), then position in the data
+      .sort((a, b) => (t.items[a].step || 0) - (t.items[b].step || 0) || a - b);
     return {
       id: t.id,
       list: idx,
@@ -503,14 +504,17 @@
       $("#gr-check").onclick = () => {
         if (R.answered || V.line.length !== V.pool.length) return;
         const got = V.line.map((x) => x.w).join(" "),
-          ok = got === it.sol || (it.alt || []).includes(got);
+          // chips keep their capitals ("um 6 Uhr stehe Ich auf."): compare without case, then show the proper spelling
+          low = (s) => s.toLocaleLowerCase("de"),
+          hit = [it.sol, ...(it.alt || [])].find((s) => low(s) === low(got)),
+          ok = !!hit;
         line.classList.add(ok ? "is-ok" : "is-bad");
         line.querySelectorAll("button").forEach((b) => {
           b.disabled = true;
         });
         $("#gr-check").disabled = true;
         $("#gr-clear").disabled = true;
-        finish(ok);
+        finish(ok, { spell: ok && hit !== got ? hit : "" });
       };
     }
     $("#gr-next").onclick = () => {

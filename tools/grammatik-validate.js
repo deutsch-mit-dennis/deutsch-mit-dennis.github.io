@@ -1,7 +1,8 @@
 // node validate.js  – checks grammatik-data.js
 global.window = {};
 const T = require(require('path').join(__dirname, '..', 'grammatik-data.js'));
-const IDS = ['a1-praesens', 'a1-haben-sein', 'a1-fragen', 'artikel-genus', 'a1-plural', 'a1-negation', 'a1-possessiv', 'a1-trennbare-verben', 'a1-modalverben', 'a1-imperativ', 'a1-lokale-praepositionen', 'wortstellung', 'a1-konnektoren', 'a1-perfekt', 'a2-praeteritum-war-hatte', 'a2-dass-wenn', 'a2-weil-denn', 'a2-komparativ', 'a2-reflexive-verben', 'a2-kasus', 'personalpronomen', 'a2-praepositionen-dativ-akkusativ', 'a2-wechselpraepositionen', 'zeitangaben', 'a2-adjektivendungen', 'b1-relativsatz', 'b1-konjunktiv2', 'b1-passiv', 'b1-verben-praepositionen', 'b1-praeteritum', 'plusquamperfekt', 'b1-als-wenn', 'futur', 'b1-genitiv', 'infinitiv-zu', 'b1-um-zu-damit', 'b2-indirekte-rede', 'b2-nominalisierung', 'b2-passiv-modalverb', 'b2-partizipialattribute', 'uhrzeit'];
+const IDS = ['a1-praesens', 'a1-haben-sein', 'a1-fragen', 'artikel-genus', 'a1-plural', 'a1-negation', 'a1-possessiv', 'a1-trennbare-verben', 'a1-modalverben', 'a1-imperativ', 'a1-lokale-praepositionen', 'wortstellung', 'a1-konnektoren', 'a1-perfekt', 'a2-trennbare-verben', 'a2-praeteritum-war-hatte', 'a2-dass-wenn', 'a2-weil-denn', 'a2-komparativ', 'a2-reflexive-verben', 'a2-kasus', 'personalpronomen', 'a2-praepositionen-dativ-akkusativ', 'a2-wechselpraepositionen', 'zeitangaben', 'a2-adjektivendungen', 'b1-relativsatz', 'b1-konjunktiv2', 'b1-passiv', 'b1-verben-praepositionen', 'b1-praeteritum', 'plusquamperfekt', 'b1-als-wenn', 'futur', 'b1-genitiv', 'infinitiv-zu', 'b1-um-zu-damit', 'b2-indirekte-rede', 'b2-nominalisierung', 'b2-passiv-modalverb', 'b2-partizipialattribute', 'uhrzeit'];
+const BIG = { 'a1-trennbare-verben': 50 }; // topics with more than 20 items: every item needs a step (easy -> hard)
 const LANGS = ['en','uk','ru','ar','fa','tr','es','it'];
 const err = []; const E = (id, m) => err.push(id + ': ' + m);
 const ids = T.map(t => t.id);
@@ -19,11 +20,12 @@ for (const t of T) {
   t.fehler.forEach(f => { if (f.length !== 3 || f.some(x => !x) || f[0] === f[1]) E(id, 'fehler entry ' + f[0]); });
   if (t.tabelle) t.tabelle.rows.forEach(r => { if (r.length !== t.tabelle.head.length) E(id, 'table row width ' + r[0]); });
   const all = JSON.stringify(t); if ((t.kurz.match(/\*/g) || []).length % 2) E(id, 'odd asterisks in kurz');
-  if (!(t.items.length >= 16 && t.items.length <= 20)) E(id, 'item count ' + t.items.length);
+  if (!(t.items.length >= 16 && t.items.length <= (BIG[id] || 20))) E(id, 'item count ' + t.items.length);
   const types = {};
   t.items.forEach((it, i) => {
     const w = `${id}#${i}`; types[it.t] = (types[it.t] || 0) + 1;
     if (!it.why || it.why.length < 8) E(w, 'why');
+    if (BIG[id] ? !Number.isInteger(it.step) : 'step' in it) E(w, 'step');
     if (/\*/.test(JSON.stringify(it))) E(w, 'asterisk in item');
     if (it.t === 'mc') {
       if (!Array.isArray(it.opts) || it.opts.length !== 3) E(w, 'mc needs 3 options');
@@ -40,7 +42,7 @@ for (const t of T) {
       if (!/[.!?]$/.test(it.sol)) E(w, 'order sol punctuation');
       (it.alt || []).forEach(a => { // alt must be a permutation of the chips
         const perm = (arr, s) => s === '' ? arr.length === 0 : arr.some((x, k) => (s === x || s.startsWith(x + ' ')) && perm(arr.filter((_, j) => j !== k), s.slice(x.length).trim()));
-        if (!perm(it.words, a)) E(w, 'alt not buildable: ' + a);
+        if (!perm(it.words.map(x => x.toLocaleLowerCase('de')), a.toLocaleLowerCase('de'))) E(w, 'alt not buildable: ' + a);
       });
     } else if (it.t === 'fix') {
       if (!it.good || !it.bad || it.good === it.bad) E(w, 'fix');
