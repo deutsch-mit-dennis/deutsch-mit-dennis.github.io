@@ -3,6 +3,48 @@
  "items": [
   {
    "date": "2026-12-10",
+   "type": "lied",
+   "title": "Neues Lied (A1): „Wann hast du Geburtstag?“ – Monate und Datum: am ersten, am zweiten …",
+   "link": "#lieder/a1-15-wann-hast-du-geburtstag"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "lied",
+   "title": "Neues Lied (A2): „Seit drei Jahren“ – Zeitangaben mit vor, seit und in",
+   "link": "#lieder/a2-15-seit-drei-jahren"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "lied",
+   "title": "Neues Lied (B1): „Etwas Schönes“ – Adjektive als Nomen: etwas Schönes, nichts Neues",
+   "link": "#lieder/b1-15-etwas-schoenes"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "lied",
+   "title": "Neues Lied (B2): „Sehnsucht nach dem Meer“ – Nomen mit fester Präposition: Angst vor, Lust auf",
+   "link": "#lieder/b2-14-sehnsucht-nach-dem-meer"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "lied",
+   "title": "Neues Lied (B2): „Umfahren“ – ein Verb, zwei Bedeutungen: trennbar oder untrennbar?",
+   "link": "#lieder/b2-15-umfahren"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "lied",
+   "title": "Neues Lied (C1): „Es bedarf keiner Worte“ – Verben mit Genitiv",
+   "link": "#lieder/c1-14-es-bedarf-keiner-worte"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "lied",
+   "title": "Neues Lied (C1): „Versprochen“ – was die Vorsilbe „ver-“ alles kann",
+   "link": "#lieder/c1-15-versprochen"
+  },
+  {
+   "date": "2026-12-10",
    "type": "neu",
    "title": "Neu: viel mehr Übungen zu trennbaren Verben (aufstehen, abholen, umsteigen …) – und Teil 2 mit Perfekt für A2",
    "link": "#grammatik/a1-trennbare-verben"

@@ -1,0 +1,842 @@
+[
+ {
+  "id": "a1-15-wann-hast-du-geburtstag",
+  "level": "A1",
+  "title": "Wann hast du Geburtstag?",
+  "theme": "Geburtstag: die zwölf Monate, das Datum und Glückwünsche",
+  "grammar": "Datum mit am + Ordinalzahl (am ersten, am dritten, am siebten, am zwanzigsten); im + Monat (im Mai, im Juli)",
+  "intro": "Januar, Februar, März … In diesem Lied singst du alle zwölf Monate und fragst: Wann hast du Geburtstag? Du übst das Datum: am ersten, am zweiten, am dritten Mai.",
+  "lyrics": "[Verse 1]\nJanuar, Februar – es ist kalt und weiß.\nMärz, April – ich trinke Tee, der Tee ist heiß.\nIm Mai, da ist das Wetter schön,\nim Juni können wir schwimmen gehen.\n\n[Chorus]\nWann hast du Geburtstag? Sag es mir!\nIch bringe einen Kuchen mit zu dir.\nAm ersten, am zweiten, am dritten Mai?\nWann hast du Geburtstag? Ich bin dabei!\n\n[Verse 2]\nIm Juli hat mein Bruder Geburtstag,\nam vierten Juli, den ganzen Tag.\nIm August hat meine Mutter Geburtstag,\nam zwanzigsten August – ein schöner Tag.\n\n[Chorus]\nWann hast du Geburtstag? Sag es mir!\nIch bringe einen Kuchen mit zu dir.\nAm ersten, am zweiten, am dritten Mai?\nWann hast du Geburtstag? Ich bin dabei!\n\n[Verse 3]\nSeptember, Oktober – der Wind ist da.\nNovember, Dezember – bald kommt das neue Jahr.\nUnd ich? Ich habe im Winter Geburtstag:\nam siebten Dezember. Und das ist heute!\n\n[Bridge]\nAm ersten, am zweiten, am dritten, am vierten,\nam fünften, am sechsten, am siebten, am achten,\nam neunten, am zehnten – und dann?\nAm zwanzigsten, am dreißigsten – wann, wann, wann?\n\n[Chorus]\nWann hast du Geburtstag? Sag es mir!\nIch bringe einen Kuchen mit zu dir.\nAm ersten, am zweiten, am dritten Mai?\nWann hast du Geburtstag? Ich bin dabei!\n\n[Outro]\nAlles Gute zum Geburtstag!\nHeute ist dein Tag.",
+  "vocab": [
+   [
+    "der Geburtstag, die Geburtstage",
+    "An diesem Tag wird man ein Jahr älter."
+   ],
+   [
+    "der Monat, die Monate",
+    "Ein Jahr hat zwölf Monate: Januar, Februar, März …"
+   ],
+   [
+    "das Wetter",
+    "Sonne, Regen, Wind oder Schnee"
+   ],
+   [
+    "schwimmen gehen",
+    "ins Schwimmbad oder an den See gehen und dort schwimmen"
+   ],
+   [
+    "der Kuchen, die Kuchen",
+    "süßes Essen, z. B. zum Kaffee oder zum Geburtstag"
+   ],
+   [
+    "mitbringen (ich bringe … mit)",
+    "etwas zu einer Person oder zu einer Party bringen"
+   ],
+   [
+    "Ich bin dabei!",
+    "Ich komme auch! Ich mache mit!"
+   ],
+   [
+    "der Wind",
+    "Luft, die sich bewegt"
+   ],
+   [
+    "bald",
+    "in kurzer Zeit"
+   ],
+   [
+    "Alles Gute zum Geburtstag!",
+    "Das sagt man zu einer Person, die Geburtstag hat."
+   ]
+  ],
+  "tf": [
+   [
+    "Im Januar und Februar ist es kalt.",
+    true,
+    ""
+   ],
+   [
+    "Die Person bringt eine Pizza mit.",
+    false,
+    "Sie bringt einen Kuchen mit."
+   ],
+   [
+    "Der Bruder hat im Juli Geburtstag.",
+    true,
+    ""
+   ],
+   [
+    "Die Mutter hat am zehnten August Geburtstag.",
+    false,
+    "Sie hat am zwanzigsten August Geburtstag."
+   ],
+   [
+    "Die Person im Lied hat im Dezember Geburtstag.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Cheerful acoustic pop, 104 BPM, warm friendly female lead vocal, group singalong in the chorus, ukulele, handclaps, upright bass, light drums, glockenspiel. German lyrics, very clear slow articulation, every word understandable. Happy, catchy, birthday party mood, simple memorable melody.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "ich trinke Tee, der Tee ist ___.",
+    "Ich bringe einen ___ mit zu dir.",
+    "Im Juli hat mein ___ Geburtstag,",
+    "September, Oktober – der ___ ist da.",
+    "am siebten ___. Und das ist heute!"
+   ],
+   "solutions": [
+    "heiß",
+    "Kuchen",
+    "Bruder",
+    "Wind",
+    "Dezember"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – Das Datum: am ersten, am zweiten …",
+   "instruction": "Schreib das Datum als Wort. 1.–19.: am …ten (am vierten). Ab 20.: am …sten (am zwanzigsten). Achtung: am ersten, am dritten, am siebten!",
+   "items": [
+    "Ich habe am ___ Mai Geburtstag. (1.)",
+    "Mein Bruder hat am ___ Juli Geburtstag. (4.)",
+    "Der Kurs beginnt am ___ März. (3.)",
+    "Am ___ Dezember feiern wir. (7.)",
+    "Meine Mutter hat am ___ August Geburtstag. (20.)",
+    "Die Party ist am ___ Juni. (12.)"
+   ],
+   "solutions": [
+    "Ich habe am ersten Mai Geburtstag.",
+    "Mein Bruder hat am vierten Juli Geburtstag.",
+    "Der Kurs beginnt am dritten März.",
+    "Am siebten Dezember feiern wir.",
+    "Meine Mutter hat am zwanzigsten August Geburtstag.",
+    "Die Party ist am zwölften Juni."
+   ]
+  },
+  "suno": "efb1da42-350b-40c0-8ff9-8719a3931907"
+ },
+ {
+  "id": "a2-15-seit-drei-jahren",
+  "level": "A2",
+  "title": "Seit drei Jahren",
+  "theme": "Ankommen in einem neuen Land: früher, heute und in der Zukunft",
+  "grammar": "Temporale Präpositionen: vor, seit, nach, in, ab + Dativ (vor drei Jahren, seit einem Jahr, in zwei Wochen); von … bis (von Montag bis Freitag)",
+  "intro": "Vor drei Jahren stand jemand mit einem Koffer am Bahnhof und kannte niemanden. Und heute? Mit diesem Lied übst du Zeitangaben: vor drei Jahren, seit einem Jahr, in zwei Wochen.",
+  "lyrics": "[Verse 1]\nVor drei Jahren stand ich am Bahnhof\nmit einem Koffer in der Hand.\nVor drei Jahren kannte ich niemanden,\nkeine Straße in diesem Land.\nNach einer Woche kam der erste Brief,\nnach einem Monat der erste Schnee.\nNach einem Jahr hat jemand gefragt:\n„Trinkst du mit uns Kaffee?“\n\n[Chorus]\nSeit drei Jahren wohne ich hier,\nseit drei Jahren lerne ich.\nSeit einem Jahr träume ich auf Deutsch –\nund manchmal verstehe ich mich.\nIn einem Jahr, in einem Jahr,\nwer weiß, was ich dann kann?\nSeit drei Jahren bin ich auf dem Weg,\nund langsam komme ich an.\n\n[Verse 2]\nVon Montag bis Freitag arbeite ich,\nvon acht bis siebzehn Uhr.\nAm Abend sitze ich im Deutschkurs\nund lerne Grammatik pur.\nEine Stunde vor dem Schlafen\nrufe ich zu Hause an.\nMeine Mutter fragt seit drei Jahren:\n„Kind, isst du gut? Und wann kommst du, wann?“\n\n[Chorus]\nSeit drei Jahren wohne ich hier,\nseit drei Jahren lerne ich.\nSeit einem Jahr träume ich auf Deutsch –\nund manchmal verstehe ich mich.\nIn einem Jahr, in einem Jahr,\nwer weiß, was ich dann kann?\nSeit drei Jahren bin ich auf dem Weg,\nund langsam komme ich an.\n\n[Bridge]\nIn zwei Wochen habe ich Prüfung,\nin einem Monat fahre ich heim.\nAb dem ersten März habe ich eine neue Stelle –\nund ab heute bin ich nicht mehr allein.\n\n[Chorus]\nSeit drei Jahren wohne ich hier,\nseit drei Jahren lerne ich.\nSeit einem Jahr träume ich auf Deutsch –\nund heute verstehe ich mich.\n\n[Outro]\nVor drei Jahren stand ich am Bahnhof.\nHeute hole ich dort jemanden ab.",
+  "vocab": [
+   [
+    "der Koffer, die Koffer",
+    "große Tasche für die Reise, meistens hart und mit Rollen"
+   ],
+   [
+    "niemand (niemanden)",
+    "keine Person"
+   ],
+   [
+    "träumen",
+    "im Schlaf Bilder und Geschichten sehen"
+   ],
+   [
+    "auf dem Weg sein",
+    "unterwegs sein, noch nicht am Ziel sein"
+   ],
+   [
+    "ankommen (kommt an, ist angekommen)",
+    "das Ziel erreichen; hier auch: sich an einem Ort zu Hause fühlen"
+   ],
+   [
+    "Grammatik pur",
+    "nur Grammatik, ganz viel Grammatik"
+   ],
+   [
+    "die Prüfung, die Prüfungen",
+    "ein Test, z. B. am Ende vom Deutschkurs"
+   ],
+   [
+    "heimfahren (fährt heim)",
+    "nach Hause fahren; hier: in die alte Heimat"
+   ],
+   [
+    "die Stelle, die Stellen",
+    "der Arbeitsplatz, der Job"
+   ],
+   [
+    "jemanden abholen (holt ab)",
+    "zu einem Ort gehen und dort eine Person treffen und mitnehmen"
+   ]
+  ],
+  "tf": [
+   [
+    "Vor drei Jahren hatte die Person schon viele Freunde in der Stadt.",
+    false,
+    "Sie kannte niemanden."
+   ],
+   [
+    "Nach einem Jahr hat jemand sie zum Kaffee eingeladen.",
+    true,
+    ""
+   ],
+   [
+    "Die Person arbeitet auch am Samstag.",
+    false,
+    "Sie arbeitet von Montag bis Freitag."
+   ],
+   [
+    "In zwei Wochen hat sie eine Prüfung.",
+    true,
+    ""
+   ],
+   [
+    "Am Ende holt sie jemanden am Bahnhof ab.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Warm indie folk pop, 96 BPM, gentle male lead vocal, soft female harmony in the chorus, fingerpicked acoustic guitar, piano, brushed drums, cello. German lyrics, clear articulation, every word understandable. Hopeful, honest, storytelling, uplifting chorus.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "mit einem ___ in der Hand.",
+    "nach einem Monat der erste ___.",
+    "Seit einem Jahr ___ ich auf Deutsch –",
+    "In zwei Wochen habe ich ___,",
+    "Ab dem ersten März habe ich eine neue ___ –"
+   ],
+   "solutions": [
+    "Koffer",
+    "Schnee",
+    "träume",
+    "Prüfung",
+    "Stelle"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – vor, seit oder in?",
+   "instruction": "Ergänze vor, seit oder in. vor = früher, schon vorbei. seit = hat früher angefangen und ist heute noch so. in = kommt noch, Zukunft.",
+   "items": [
+    "___ drei Jahren bin ich in Deutschland angekommen.",
+    "Ich wohne ___ drei Jahren hier und bin immer noch gern hier.",
+    "Die Prüfung kommt bald: Sie ist ___ zwei Wochen.",
+    "Wir haben uns ___ einem Jahr kennengelernt.",
+    "Sie lernt ___ einem Monat Deutsch und lernt jeden Tag weiter.",
+    "Warte bitte! Ich bin ___ zehn Minuten da."
+   ],
+   "solutions": [
+    "Vor drei Jahren bin ich in Deutschland angekommen.",
+    "Ich wohne seit drei Jahren hier und bin immer noch gern hier.",
+    "Die Prüfung kommt bald: Sie ist in zwei Wochen.",
+    "Wir haben uns vor einem Jahr kennengelernt.",
+    "Sie lernt seit einem Monat Deutsch und lernt jeden Tag weiter.",
+    "Warte bitte! Ich bin in zehn Minuten da."
+   ]
+  },
+  "suno": "0f7035b2-7028-4621-88c8-b567ad3be968"
+ },
+ {
+  "id": "b1-15-etwas-schoenes",
+  "level": "B1",
+  "title": "Etwas Schönes",
+  "theme": "Gute Nachrichten im Alltag: kleine Begegnungen, die Mut machen",
+  "grammar": "Adjektive als Nomen: etwas Schönes, nichts Neues, viel Schlechtes, alles Gute; ein Fremder, eine Bekannte, die Verwandten",
+  "intro": "Montagmorgen, ein voller Zug und nur schlechte Nachrichten – bis ein Fremder mit Blumen einsteigt. Mit diesem Lied übst du Adjektive, die zu Nomen werden: etwas Schönes, nichts Neues, ein Fremder.",
+  "lyrics": "[Verse 1]\nIm Radio kommt nichts Neues,\nin der Zeitung steht nichts Gutes mehr.\nIch sitze im Zug, es ist Montag,\nmein Kopf ist müde und schwer.\nDa steigt ein Fremder ein und lächelt,\ner hält einen Blumenstrauß.\n„Für wen ist der?“ – „Für meine Liebste!\nSie kommt heute aus dem Krankenhaus.“\n\n[Chorus]\nErzähl mir etwas Schönes,\netwas Kleines, das dir heute passiert ist.\nErzähl mir etwas Schönes,\netwas, das man nicht so schnell vergisst.\nEs gibt so viel Schlechtes,\ndavon weiß ich schon genug.\nErzähl mir etwas Schönes –\nhier, in diesem vollen Zug.\n\n[Verse 2]\nEine Bekannte aus dem Deutschkurs\nhat mir gestern etwas Süßes gebracht.\nEin Kranker im Wartezimmer\nhat einen Witz gemacht und gelacht.\nMeine Verwandten rufen am Sonntag an\nund wünschen mir alles Gute.\nDas ist nichts Großes, nichts Besonderes –\ndoch es macht mir Mut für heute.\n\n[Chorus]\nErzähl mir etwas Schönes,\netwas Kleines, das dir heute passiert ist.\nErzähl mir etwas Schönes,\netwas, das man nicht so schnell vergisst.\nEs gibt so viel Schlechtes,\ndavon weiß ich schon genug.\nErzähl mir etwas Schönes –\nhier, in diesem vollen Zug.\n\n[Bridge]\nDas Wichtigste steht nicht in der Zeitung,\ndas Beste kostet oft kein Geld.\nEin Fremder wird zu einem Bekannten,\nund etwas Warmes kommt in die Welt.\n\n[Chorus]\nErzähl mir etwas Schönes,\netwas Kleines, das dir heute passiert ist.\nErzähl mir etwas Schönes,\netwas, das man nicht so schnell vergisst.\n\n[Outro]\nNichts Großes. Nichts Teures.\nNur etwas Schönes.",
+  "vocab": [
+   [
+    "der Fremde / ein Fremder, die Fremde / eine Fremde (Pl. die Fremden)",
+    "eine Person, die man nicht kennt"
+   ],
+   [
+    "der Blumenstrauß, die Blumensträuße",
+    "mehrere Blumen, die man zusammen verschenkt"
+   ],
+   [
+    "meine Liebste / mein Liebster",
+    "die Frau oder der Mann, die oder den man liebt"
+   ],
+   [
+    "passieren (ist passiert)",
+    "geschehen, oft ohne Plan"
+   ],
+   [
+    "der Bekannte / ein Bekannter, die Bekannte / eine Bekannte (Pl. die Bekannten)",
+    "eine Person, die man kennt, die aber kein enger Freund ist"
+   ],
+   [
+    "das Wartezimmer, die Wartezimmer",
+    "der Raum beim Arzt, in dem man wartet"
+   ],
+   [
+    "der Witz, die Witze",
+    "eine kurze, lustige Geschichte"
+   ],
+   [
+    "die Verwandten (Pl.)",
+    "Personen aus der Familie, z. B. Tante, Onkel, Cousin"
+   ],
+   [
+    "nichts Besonderes",
+    "etwas ganz Normales"
+   ],
+   [
+    "jemandem Mut machen",
+    "jemandem Hoffnung und Kraft geben"
+   ]
+  ],
+  "tf": [
+   [
+    "Die Person fährt an einem Montag mit dem Zug.",
+    true,
+    ""
+   ],
+   [
+    "Der Fremde bringt die Blumen zu einer Hochzeit.",
+    false,
+    "Die Blumen sind für seine Liebste. Sie kommt aus dem Krankenhaus."
+   ],
+   [
+    "Eine Bekannte aus dem Deutschkurs hat etwas Süßes gebracht.",
+    true,
+    ""
+   ],
+   [
+    "Die Verwandten rufen am Samstag an.",
+    false,
+    "Sie rufen am Sonntag an."
+   ],
+   [
+    "Im Lied heißt es: Das Beste kostet oft kein Geld.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Feel-good soul pop, 108 BPM, expressive female lead vocal, gospel-style backing choir in the chorus, electric piano, funky clean guitar, round bass, live drums, brass accents. German lyrics, clear articulation, every word understandable. Sunny, warm, big memorable hook.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Im Radio kommt nichts ___,",
+    "er hält einen ___.",
+    "Erzähl mir etwas ___,",
+    "hat einen ___ gemacht und gelacht.",
+    "und wünschen mir alles ___."
+   ],
+   "solutions": [
+    "Neues",
+    "Blumenstrauß",
+    "Schönes",
+    "Witz",
+    "Gute"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – Adjektive als Nomen",
+   "instruction": "Mach aus dem Adjektiv ein Nomen und schreib es groß. Nach etwas, nichts, viel: -es (etwas Schönes). Nach alles: -e (alles Gute). Bei Personen wie ein Adjektiv: ein Fremder, eine Fremde.",
+   "items": [
+    "Erzähl mir etwas ___! (schön)",
+    "In der Zeitung steht nichts ___. (neu)",
+    "Ich wünsche dir alles ___. (gut)",
+    "Ein ___ steigt in den Zug ein. (fremd)",
+    "Eine ___ aus dem Kurs hat mich angerufen. (bekannt)",
+    "Auf der Reise haben wir viel ___ gesehen. (interessant)"
+   ],
+   "solutions": [
+    "Erzähl mir etwas Schönes!",
+    "In der Zeitung steht nichts Neues.",
+    "Ich wünsche dir alles Gute.",
+    "Ein Fremder steigt in den Zug ein.",
+    "Eine Bekannte aus dem Kurs hat mich angerufen.",
+    "Auf der Reise haben wir viel Interessantes gesehen."
+   ]
+  },
+  "suno": "8aa6a7ba-6645-400e-b591-2e5aac3a3d44"
+ },
+ {
+  "id": "b2-14-sehnsucht-nach-dem-meer",
+  "level": "B2",
+  "title": "Sehnsucht nach dem Meer",
+  "theme": "Ausbruch aus dem Büroalltag: eine spontane Nachtfahrt ans Meer",
+  "grammar": "Nomen mit fester Präposition (Sehnsucht nach, Angst vor, Lust auf, Hoffnung auf, Erinnerung an, Interesse an, Grund für, Verständnis für)",
+  "intro": "Neonlicht, kalter Kaffee und auf dem Bildschirm ein altes Foto vom Strand: Jemand steigt ins Auto und fährt durch die Nacht ans Meer. Mit diesem Lied übst du Nomen mit fester Präposition: Sehnsucht nach, Angst vor, Lust auf.",
+  "lyrics": "[Verse 1]\nNeonlicht im dritten Stock,\nder Kaffee längst schon kalt.\nAuf meinem Bildschirm ein Foto vom Strand,\ndrei Sommer ist es alt.\nIch habe kein Interesse an Tabellen,\nkeine Lust auf das nächste Gespräch.\nDie Erinnerung an das Salz auf der Haut\ngeht einfach nicht mehr weg.\n\n[Chorus]\nIch habe Sehnsucht nach dem Meer,\nnach Wind und weitem Licht.\nIch habe Angst vor dem ersten Schritt,\ndoch vor den Wellen nicht.\nDie Hoffnung auf ein bisschen mehr\nmacht mir das Bleiben schwer:\nIch habe Sehnsucht, Sehnsucht,\nSehnsucht nach dem Meer.\n\n[Verse 2]\nMein Chef hat Verständnis für vieles,\nnur nicht für meinen Blick.\nEr fragt nach dem Grund für mein Schweigen,\nich sage: „Ich komme zurück.“\nDer Wunsch nach Ruhe, die Freude am Fahren,\nder Schlüssel in meiner Hand –\nauf der Suche nach einer Antwort\nfahre ich quer durchs Land.\n\n[Chorus]\nIch habe Sehnsucht nach dem Meer,\nnach Wind und weitem Licht.\nIch habe Angst vor dem ersten Schritt,\ndoch vor den Wellen nicht.\nDie Hoffnung auf ein bisschen mehr\nmacht mir das Bleiben schwer:\nIch habe Sehnsucht, Sehnsucht,\nSehnsucht nach dem Meer.\n\n[Bridge]\nFünf Uhr früh. Der Motor ist aus.\nVor mir nur Grau und Blau.\nDer Glaube an mich selbst war weg –\nhier spüre ich ihn wieder genau.\n\n[Chorus]\nIch hatte Sehnsucht nach dem Meer,\nnach Wind und weitem Licht.\nIch hatte Angst vor dem ersten Schritt –\ndoch halten konnte sie mich nicht.\nDie Hoffnung auf ein bisschen mehr\nbrachte mich heute hierher:\nIch hatte Sehnsucht, Sehnsucht,\nSehnsucht nach dem Meer.\n\n[Outro]\nMontag bin ich wieder da.\nMit Sand in meinen Schuhen.",
+  "vocab": [
+   [
+    "die Sehnsucht nach + Dat.",
+    "der starke, oft schmerzliche Wunsch nach etwas oder jemandem"
+   ],
+   [
+    "das Neonlicht",
+    "helles, kaltes Licht, z. B. in Büros"
+   ],
+   [
+    "die Tabelle, die Tabellen",
+    "eine Übersicht mit Zeilen und Spalten, z. B. in Excel"
+   ],
+   [
+    "die Erinnerung an + Akk.",
+    "ein Bild oder Gefühl aus der Vergangenheit im Kopf"
+   ],
+   [
+    "die Welle, die Wellen",
+    "Bewegung des Wassers im Meer"
+   ],
+   [
+    "jemandem das Bleiben schwer machen",
+    "dafür sorgen, dass jemand lieber gehen möchte"
+   ],
+   [
+    "das Verständnis für + Akk.",
+    "die Fähigkeit, jemanden oder etwas zu verstehen und zu akzeptieren"
+   ],
+   [
+    "das Schweigen",
+    "das Nichtsprechen; wenn jemand nichts sagt"
+   ],
+   [
+    "quer durchs Land",
+    "von einer Seite des Landes zur anderen"
+   ],
+   [
+    "der Glaube an + Akk.",
+    "das Vertrauen, dass etwas gut oder möglich ist"
+   ]
+  ],
+  "tf": [
+   [
+    "Das Foto vom Strand ist drei Sommer alt.",
+    true,
+    ""
+   ],
+   [
+    "Die Person interessiert sich sehr für ihre Tabellen.",
+    false,
+    "Sie hat kein Interesse an Tabellen."
+   ],
+   [
+    "Sie hat Angst vor den Wellen.",
+    false,
+    "Sie hat Angst vor dem ersten Schritt, nicht vor den Wellen."
+   ],
+   [
+    "Um fünf Uhr früh ist sie am Meer.",
+    true,
+    ""
+   ],
+   [
+    "Am Montag will sie wieder bei der Arbeit sein.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Dreamy synth pop, 112 BPM, airy female lead vocal, male harmony in the chorus, shimmering analog synths, reverb guitar, deep warm bass, steady electronic drums, soft ocean ambience. German lyrics, clear articulation, every word understandable. Wistful, wide, cinematic, soaring chorus.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "der ___ längst schon kalt.",
+    "Ich habe ___ nach dem Meer,",
+    "doch vor den ___ nicht.",
+    "Er fragt nach dem ___ für mein Schweigen,",
+    "Mit ___ in meinen Schuhen."
+   ],
+   "solutions": [
+    "Kaffee",
+    "Sehnsucht",
+    "Wellen",
+    "Grund",
+    "Sand"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – Nomen mit fester Präposition",
+   "instruction": "Ergänze die passende Präposition: an, auf, für, nach oder vor. Manche Präpositionen passen mehrmals.",
+   "items": [
+    "Sie hat große Sehnsucht ___ dem Meer.",
+    "Viele Menschen haben Angst ___ Veränderungen.",
+    "Hast du Lust ___ einen Ausflug?",
+    "Die Erinnerung ___ diesen Sommer bleibt.",
+    "Mein Chef zeigt wenig Verständnis ___ meine Situation.",
+    "Es gibt noch Hoffnung ___ eine Lösung."
+   ],
+   "solutions": [
+    "Sie hat große Sehnsucht nach dem Meer.",
+    "Viele Menschen haben Angst vor Veränderungen.",
+    "Hast du Lust auf einen Ausflug?",
+    "Die Erinnerung an diesen Sommer bleibt.",
+    "Mein Chef zeigt wenig Verständnis für meine Situation.",
+    "Es gibt noch Hoffnung auf eine Lösung."
+   ]
+  },
+  "suno": "b3c9cfe8-d1d3-46e0-8609-c02e5a5b4214"
+ },
+ {
+  "id": "b2-15-umfahren",
+  "level": "B2",
+  "title": "Umfahren",
+  "theme": "Eine Fahrstunde mit Missverständnis: ein Verb, zwei Bedeutungen",
+  "grammar": "Trennbare und untrennbare Verben mit gleicher Form (umfahren, unterstellen, übersetzen, durchschauen): Ich fahre das Schild um. – Ich umfahre das Schild.",
+  "intro": "„Das Schild müssen Sie umfahren“, sagt Fahrlehrer Uwe – und dann macht es krach. Mit diesem Lied übst du Verben, die gleich aussehen, aber je nach Betonung etwas ganz anderes bedeuten.",
+  "lyrics": "[Verse 1]\nErste Fahrstunde, Dienstag, halb neun,\nmein Fahrlehrer Uwe steigt ein.\nEr sagt: „Da vorne, da steht ein Schild,\ndas müssen Sie umfahren.“ – Na fein!\nIch denke kurz nach, ich gebe Gas,\nes macht einmal laut: krach!\nUnd Uwe sitzt blass auf dem Beifahrersitz\nund sagt ganz leise: „Ach.“\n\n[Chorus]\nIch fahre das Schild um – und das Schild ist platt.\nIch umfahre das Schild – und alles läuft glatt!\nEin kleines Wort, zweimal gleich geschrieben:\nDas eine Schild liegt, das andere ist stehen geblieben.\nIch fahre es um! – Nein!\nIch umfahre es! – Ja!\nOh, deutsche Sprache,\ndu bist wunderbar.\n\n[Verse 2]\nEs regnet, wir stellen uns unter,\ndas Dach ist für zwei viel zu klein.\nIch sage: „Sie wollten das doch genau so!“\nEr ruft: „Was unterstellen Sie mir? Nein!“\nEr stellt sich unter, ich unterstelle ihm was,\ndas klingt fast gleich, ist es aber nicht:\nDas eine macht man bei schlechtem Wetter,\ndas andere, wenn man ohne Beweise spricht.\n\n[Chorus]\nIch fahre das Schild um – und das Schild ist platt.\nIch umfahre das Schild – und alles läuft glatt!\nEin kleines Wort, zweimal gleich geschrieben:\nDas eine Schild liegt, das andere ist stehen geblieben.\nIch fahre es um! – Nein!\nIch umfahre es! – Ja!\nOh, deutsche Sprache,\ndu bist wunderbar.\n\n[Bridge]\nDer Fährmann setzt uns ans andere Ufer über,\nich übersetze, was er spricht.\nIch schaue durch das Fenster durch –\ndoch dich, Grammatik, durchschaue ich nicht!\nVorne betont? Dann trenn es!\nHinten betont? Dann nicht!\n\n[Chorus]\nIch habe das Schild umgefahren – es war einmal.\nIch habe das Schild umfahren – beim zweiten Mal!\nEin kleines Wort, zweimal gleich geschrieben:\nDas eine Schild liegt, das andere ist stehen geblieben.\n\n[Outro]\n„Uwe, da vorne steht ein Baum.“\n„Bitte … fahren Sie einfach daran vorbei.“",
+  "vocab": [
+   [
+    "umfahren (fährt um, hat umgefahren)",
+    "trennbar, Betonung auf „um“: gegen etwas fahren, sodass es umfällt"
+   ],
+   [
+    "umfahren (umfährt, hat umfahren)",
+    "untrennbar, Betonung auf „fah“: um etwas herumfahren"
+   ],
+   [
+    "der Fahrlehrer / die Fahrlehrerin",
+    "Person, bei der man Autofahren lernt"
+   ],
+   [
+    "platt",
+    "ganz flach"
+   ],
+   [
+    "sich unterstellen (stellt sich unter)",
+    "trennbar: sich z. B. unter ein Dach stellen, weil es regnet"
+   ],
+   [
+    "jemandem etwas unterstellen (unterstellt)",
+    "untrennbar: ohne Beweis behaupten, dass jemand etwas Schlechtes getan oder gewollt hat"
+   ],
+   [
+    "der Beweis, die Beweise",
+    "etwas, das zeigt, dass eine Behauptung wahr ist"
+   ],
+   [
+    "der Fährmann, die Fährmänner",
+    "Mann, der Menschen mit einem Boot über einen Fluss bringt"
+   ],
+   [
+    "übersetzen (setzt über)",
+    "trennbar: mit einem Boot ans andere Ufer fahren oder jemanden dorthin bringen; untrennbar (übersetzt): einen Text in eine andere Sprache übertragen"
+   ],
+   [
+    "durchschauen (durchschaut)",
+    "untrennbar: erkennen, wie etwas wirklich ist oder funktioniert"
+   ]
+  ],
+  "tf": [
+   [
+    "Es ist die erste Fahrstunde.",
+    true,
+    ""
+   ],
+   [
+    "Der Fahrlehrer wollte, dass das Schild umfällt.",
+    false,
+    "Er wollte, dass man um das Schild herumfährt."
+   ],
+   [
+    "Die beiden stellen sich unter, weil es regnet.",
+    true,
+    ""
+   ],
+   [
+    "Beim zweiten Mal bleibt das Schild stehen.",
+    true,
+    ""
+   ],
+   [
+    "Am Ende sagt Uwe wieder: „Umfahren Sie den Baum!“",
+    false,
+    "Er sagt: „Fahren Sie einfach daran vorbei.“"
+   ]
+  ],
+  "style": "Quirky funk pop with a comedic storytelling feel, 116 BPM, charismatic male lead vocal, half spoken verses, playful female answers, tight slap bass, wah guitar, punchy drums, brass stabs, cowbell. German lyrics, very crisp articulation, every word understandable. Witty, energetic, catchy chant chorus.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Er sagt: „Da vorne, da steht ein ___,",
+    "Und Uwe sitzt blass auf dem ___",
+    "Ich fahre das Schild um – und das Schild ist ___.",
+    "Es regnet, wir stellen uns ___,",
+    "Vorne betont? Dann ___ es!"
+   ],
+   "solutions": [
+    "Schild",
+    "Beifahrersitz",
+    "platt",
+    "unter",
+    "trenn"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – Trennbar oder untrennbar?",
+   "instruction": "Bilde einen Satz im Präsens. Lies zuerst die Bedeutung in Klammern: Ist das Verb trennbar (Ich fahre das Schild um) oder untrennbar (Ich umfahre das Schild)?",
+   "items": [
+    "umfahren: ich – die Baustelle (= ich fahre außen herum)",
+    "umfahren: er – das Schild (= das Schild fällt um)",
+    "übersetzen: sie (Sg.) – den Brief (= in eine andere Sprache)",
+    "übersetzen: der Fährmann – uns (= ans andere Ufer)",
+    "sich unterstellen: wir – bei Regen (= unter ein Dach)",
+    "unterstellen: du – mir – eine Lüge (= ohne Beweis behaupten)"
+   ],
+   "solutions": [
+    "Ich umfahre die Baustelle.",
+    "Er fährt das Schild um.",
+    "Sie übersetzt den Brief.",
+    "Der Fährmann setzt uns über.",
+    "Wir stellen uns bei Regen unter.",
+    "Du unterstellst mir eine Lüge."
+   ]
+  },
+  "suno": "107f6dc9-2e19-4b58-aee7-1e37aef8fd47"
+ },
+ {
+  "id": "c1-14-es-bedarf-keiner-worte",
+  "level": "C1",
+  "title": "Es bedarf keiner Worte",
+  "theme": "Trauer und Beistand: da sein, ohne viel zu sagen",
+  "grammar": "Verben und Wendungen mit Genitiv (bedürfen, gedenken, sich bedienen, sich schämen, sich enthalten, sich erfreuen, sich einer Sache bewusst sein)",
+  "intro": "Ein leerer Stuhl, viele große Sätze – und ein Mensch, der einfach Suppe bringt und bleibt. Mit diesem Lied übst du Verben mit Genitiv, wie sie in gehobener Sprache vorkommen: Es bedarf keiner Worte.",
+  "lyrics": "[Verse 1]\nDu sitzt neben ihrem leeren Stuhl,\ndie Uhr geht, wie sie immer ging.\nDer Besuch bedient sich großer Sätze,\nvon denen keiner je verfing.\nMan gedenkt der Toten mit Kerzen,\nmit Reden, mit schwarzem Kleid –\nich bringe dir Suppe und Schweigen\nund sehr viel Zeit.\n\n[Chorus]\nEs bedarf keiner Worte,\nes bedarf keines Lichts.\nIch bin mir deiner Trauer bewusst\nund erkläre dir nichts.\nEs bedarf keiner Antwort,\nkeines Trosts, der nicht hält.\nEs bedarf nur eines Menschen,\nder sich neben dich stellt.\n\n[Verse 2]\nDu schämst dich deiner Tränen,\nals wären sie geliehenes Geld.\nDu enthältst dich jeder Klage\nvor einer allzu schnellen Welt.\nSie erfreute sich kleiner Dinge:\ndes Regens, des Brots, des Balkons –\nund summte beim Abwasch die Hälfte\neines längst vergessenen Songs.\n\n[Chorus]\nEs bedarf keiner Worte,\nes bedarf keines Lichts.\nIch bin mir deiner Trauer bewusst\nund erkläre dir nichts.\nEs bedarf keiner Antwort,\nkeines Trosts, der nicht hält.\nEs bedarf nur eines Menschen,\nder sich neben dich stellt.\n\n[Bridge]\nUnd irgendwann, gegen Abend,\nsummst du die Melodie.\nNur die Hälfte, so wie sie –\ndie andere sang sie nie.\n\n[Chorus]\nEs bedarf keiner Worte,\nes bedarf keines Lichts.\nWir gedenken ihrer beim Abwasch\nund erklären uns nichts.\nEs bedarf keiner Antwort,\nkeines Trosts, der nicht hält.\nEs bedarf nur eines Menschen,\nder sich neben dich stellt.\n\n[Outro]\nEs bedarf keiner Worte.\nNur eines Lieds.",
+  "vocab": [
+   [
+    "bedürfen + Gen. (es bedarf)",
+    "gehoben: brauchen, nötig haben"
+   ],
+   [
+    "sich bedienen + Gen.",
+    "gehoben: etwas benutzen, verwenden"
+   ],
+   [
+    "verfangen (verfängt, verfing)",
+    "wirken, Erfolg haben (meist verneint: Das verfängt nicht.)"
+   ],
+   [
+    "gedenken + Gen. (gedachte)",
+    "ehrend an jemanden denken, besonders an Verstorbene"
+   ],
+   [
+    "sich einer Sache bewusst sein",
+    "etwas klar wissen und ernst nehmen"
+   ],
+   [
+    "der Trost",
+    "etwas, das bei Trauer oder Kummer hilft"
+   ],
+   [
+    "sich schämen + Gen.",
+    "gehoben: Scham wegen etwas empfinden (sonst: sich schämen für)"
+   ],
+   [
+    "sich enthalten + Gen.",
+    "gehoben: auf etwas bewusst verzichten"
+   ],
+   [
+    "die Klage, die Klagen",
+    "hier: Worte, mit denen man Schmerz oder Leid ausdrückt"
+   ],
+   [
+    "sich erfreuen + Gen.",
+    "gehoben: etwas genießen, Freude an etwas haben (heute meist: sich erfreuen an + Dat.); häufig in: sich großer Beliebtheit erfreuen = sehr beliebt sein"
+   ]
+  ],
+  "tf": [
+   [
+    "Die Besucher finden mit ihren großen Sätzen die richtigen Worte.",
+    false,
+    "Keiner dieser Sätze verfing, sie halfen also nicht."
+   ],
+   [
+    "Der Mensch, der singt, bringt Suppe und viel Zeit mit.",
+    true,
+    ""
+   ],
+   [
+    "Die trauernde Person klagt laut.",
+    false,
+    "Sie enthält sich jeder Klage."
+   ],
+   [
+    "Die Verstorbene summte beim Abwasch.",
+    true,
+    ""
+   ],
+   [
+    "Am Ende summt die trauernde Person selbst die Melodie.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Cinematic chamber pop ballad, 72 BPM, intimate deep male lead vocal, ethereal female harmony in the chorus, felt piano, string quartet, soft double bass, subtle timpani, slow build to a grand finale. German lyrics, clear articulation, poetry fully understandable. Dignified, tender, timeless.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Du sitzt neben ihrem leeren ___,",
+    "ich bringe dir Suppe und ___",
+    "Ich bin mir deiner ___ bewusst",
+    "Du schämst dich deiner ___,",
+    "Wir gedenken ihrer beim ___"
+   ],
+   "solutions": [
+    "Stuhl",
+    "Schweigen",
+    "Trauer",
+    "Tränen",
+    "Abwasch"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – Verben mit Genitiv",
+   "instruction": "Ergänze die Wörter in Klammern im Genitiv.",
+   "items": [
+    "Es bedarf ___. (keine weitere Erklärung)",
+    "Wir gedenken ___. (die Opfer, Pl.)",
+    "Die Rednerin bediente sich ___. (ein einfaches Bild)",
+    "Er ist sich ___ bewusst. (seine Verantwortung)",
+    "Sie enthielt sich ___. (jeder Kommentar)",
+    "Niemand muss sich ___ schämen. (seine Herkunft)"
+   ],
+   "solutions": [
+    "Es bedarf keiner weiteren Erklärung.",
+    "Wir gedenken der Opfer.",
+    "Die Rednerin bediente sich eines einfachen Bildes. (auch: Bilds)",
+    "Er ist sich seiner Verantwortung bewusst.",
+    "Sie enthielt sich jedes Kommentars. (auch: jeden Kommentars)",
+    "Niemand muss sich seiner Herkunft schämen."
+   ]
+  },
+  "suno": "a948fc6d-4ab3-44e8-9baf-8b5ebd35b0e3"
+ },
+ {
+  "id": "c1-15-versprochen",
+  "level": "C1",
+  "title": "Versprochen",
+  "theme": "Eine Liebe voller Irrtümer: große Versprechen und kleine Versprecher",
+  "grammar": "Wortbildung mit dem Präfix ver-: Fehler (sich versprechen, sich verlaufen, sich verhören, sich verzählen), Veränderung und Verlust (verblassen, verspielen, verstauben)",
+  "intro": "Er hat ihr die Welt versprochen – oder hat er sich nur versprochen? Mit diesem Lied entdeckst du, was die kleine Vorsilbe „ver-“ alles kann: Fehler, Veränderung, Verlust und manchmal auch Vertrauen.",
+  "lyrics": "[Verse 1]\nIch hatte mich in der Stadt verlaufen,\ndu hattest dich in der Tür vertan.\nIch habe mich beim Namen verhört,\nso fing das mit uns beiden an.\nWir haben die letzte Bahn verpasst,\nden Schirm verloren, die Zeit vergessen,\nund uns beim Frühstück um halb vier\nbei viel zu großen Plänen vermessen.\n\n[Chorus]\nDu hast mir die Welt versprochen –\nvielleicht hast du dich nur versprochen.\nEin kleines „sich“, und alles kippt:\nVersprochen ist versprochen.\nIch habe mich verhört, verliebt, verrannt,\nverschätzt, verzählt und dich verkannt –\ndu hast mir die Welt versprochen.\nDu hast dich nur versprochen.\n\n[Verse 2]\nDie Fotos an der Wand verblassen,\ndie Blumen hast du nie versorgt.\nWas du verschwiegst, hab ich verstanden,\nwas ich dir gab, war nur geborgt.\nWir haben das Schönste zerredet, verschoben,\nverspielt, was nicht zu ersetzen war,\nund höflich die Wahrheit verpackt und verschnürt,\nverstaubt lag sie Jahr um Jahr.\n\n[Chorus]\nDu hast mir die Welt versprochen –\nvielleicht hast du dich nur versprochen.\nEin kleines „sich“, und alles kippt:\nVersprochen ist versprochen.\nIch habe mich verhört, verliebt, verrannt,\nverschätzt, verzählt und dich verkannt –\ndu hast mir die Welt versprochen.\nDu hast dich nur versprochen.\n\n[Bridge]\nVerzeihen ist auch so ein Wort mit „ver“,\nverstehen, vertrauen – die wiegen schwer.\nNicht alles, was so beginnt, ist verkehrt:\nVerändert hat es mich. Nicht versehrt.\n\n[Chorus]\nDu hast mir die Welt versprochen –\nich weiß, du hast dich nur versprochen.\nEin kleines „sich“, und alles kippt:\nVersprochen ist versprochen.\n\n[Outro]\nIch habe mich heute wieder verlaufen.\nVersehentlich. Versprochen.",
+  "vocab": [
+   [
+    "jemandem etwas versprechen",
+    "fest zusagen, dass man etwas tut oder gibt"
+   ],
+   [
+    "sich versprechen",
+    "beim Sprechen aus Versehen etwas Falsches sagen"
+   ],
+   [
+    "sich verlaufen",
+    "zu Fuß den falschen Weg gehen und nicht mehr wissen, wo man ist"
+   ],
+   [
+    "sich vertun",
+    "sich irren, einen Fehler machen (in der Tür: die falsche Tür nehmen)"
+   ],
+   [
+    "sich vermessen",
+    "beim Messen einen Fehler machen; hier im Bild: Pläne falsch einschätzen"
+   ],
+   [
+    "sich verrennen",
+    "hartnäckig an einer falschen Idee festhalten"
+   ],
+   [
+    "jemanden verkennen",
+    "jemanden falsch einschätzen, nicht richtig beurteilen"
+   ],
+   [
+    "verblassen",
+    "langsam die Farbe verlieren, blasser werden"
+   ],
+   [
+    "etwas zerreden",
+    "so lange über etwas sprechen, bis es seinen Wert verliert"
+   ],
+   [
+    "versehrt",
+    "gehoben: verletzt, beschädigt"
+   ]
+  ],
+  "tf": [
+   [
+    "Am Anfang hatte sich die Sängerin in der Stadt verlaufen.",
+    true,
+    ""
+   ],
+   [
+    "Die beiden haben die letzte Bahn noch bekommen.",
+    false,
+    "Sie haben die letzte Bahn verpasst."
+   ],
+   [
+    "Der Partner hat sich immer gut um die Blumen gekümmert.",
+    false,
+    "Er hat die Blumen nie versorgt."
+   ],
+   [
+    "Ein kleines „sich“ verändert die Bedeutung von „versprechen“.",
+    true,
+    ""
+   ],
+   [
+    "Die Sängerin sagt, dass die Beziehung sie verändert hat.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Elegant neo-soul with jazz influence, 88 BPM, smoky female lead vocal, smooth male answers, Rhodes piano, upright bass, brushed drums, muted trumpet, vinyl warmth. German lyrics, crisp articulation, wordplay fully understandable. Witty, bittersweet, late-night bar mood, elegant hook.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Ich hatte mich in der Stadt ___,",
+    "Wir haben die letzte Bahn ___,",
+    "Ein kleines „sich“, und alles ___:",
+    "Die Fotos an der Wand ___,",
+    "verstehen, ___ – die wiegen schwer."
+   ],
+   "solutions": [
+    "verlaufen",
+    "verpasst",
+    "kippt",
+    "verblassen",
+    "vertrauen"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – Das Präfix ver-: kleine Fehler",
+   "instruction": "Drücke den Fehler mit „sich ver-“ im Perfekt aus. Beispiel: Ich habe falsch gehört. – Ich habe mich verhört.",
+   "items": [
+    "Ich habe beim Sprechen etwas Falsches gesagt.",
+    "Wir sind zu Fuß in die falsche Richtung gelaufen.",
+    "Sie hat falsch gezählt.",
+    "Er hat falsch gerechnet.",
+    "Du hast beim Schreiben einen Fehler gemacht.",
+    "Ihr seid mit dem Auto falsch gefahren."
+   ],
+   "solutions": [
+    "Ich habe mich versprochen.",
+    "Wir haben uns verlaufen.",
+    "Sie hat sich verzählt.",
+    "Er hat sich verrechnet.",
+    "Du hast dich verschrieben.",
+    "Ihr habt euch verfahren."
+   ]
+  },
+  "suno": "d3726ec3-9d2f-4d58-b917-ecc2daa9770a"
+ }
+]

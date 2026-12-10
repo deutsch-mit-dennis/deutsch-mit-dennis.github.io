@@ -64,7 +64,7 @@ def song_pdf(s):
     g = s['gram']
     story += [R(f'Aufgabe 4: {x(g["title"])}', 'h3'), R(x(g['instruction']), 'small')]
     story += [R(f'{i + 1}. {x(it).replace("___", GAP)}', 'item') for i, it in enumerate(g['items'])]
-    story += [lines(2), PageBreak()]
+    story += [lines(2 if any('___' in i for i in g['items']) else len(g['items'])), PageBreak()]
 
     pos = {order[k]: letters[k] for k in range(len(voc))}
     story += [R('Lösungen', 'h2'), R('Aufgabe 1: Wortschatz zuordnen', 'h3'), R(' · '.join(f'{i + 1} – {pos[i]})' for i in range(len(voc))), 'p')]
