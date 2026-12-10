@@ -137,6 +137,8 @@
 
 /* topic page */
 .gr-head {
+  box-sizing: border-box;
+  max-width: 820px; /* same width as .gr-rule below */
   margin-bottom: 18px;
 }
 .gr-head h1,
