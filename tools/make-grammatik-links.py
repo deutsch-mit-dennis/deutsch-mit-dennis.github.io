@@ -36,6 +36,7 @@ KW = {
     "wortstellung": r"Position 1|Position 2|Satzklammer",
     "a1-konnektoren": r"Konjunktionen und",
     "a1-perfekt": r"\bPerfekt",
+    "a2-trennbare-verben": r"Trennbare Verben|trennbares Verb|Trennbare und untrennbare",
     "a2-praeteritum-war-hatte": r"Präteritum von sein|war und hatte",
     "a2-dass-wenn": r"Nebensätze mit (wenn|weil und dass)|weil, dass, wenn",
     "a2-weil-denn": r"weil",
@@ -85,6 +86,8 @@ ES = {  # Erste Schritte (A0 word pages)
     "a1-praesens": "ich",
 }
 PAGE = {  # other existing pages: (href, icon, kind, label)
+    "a1-trennbare-verben": ("#grammatik/a2-trennbare-verben", "▶", "Teil 2 (A2, mit Perfekt)", "Trennbare Verben 2: Ich bin aufgestanden."),
+    "a2-trennbare-verben": ("#grammatik/a1-trennbare-verben", "◀", "Teil 1 (A1)", "Trennbare Verben: Ich stehe auf."),
     "a1-perfekt": ("#verben", "📋", "Liste", "Unregelmäßige Verben"),
     "b1-praeteritum": ("#verben", "📋", "Liste", "Unregelmäßige Verben"),
 }
