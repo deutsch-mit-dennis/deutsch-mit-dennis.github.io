@@ -1,6 +1,7 @@
 """Voice the sentences of ONE game locally with ElevenLabs (uses the key from the local .env, never prints it).
    Use when the nightly workflow should not wait or its ElevenLabs month budget is used up.
    Usage (repo root):  py -X utf8 tools/tts/voice_local.py mikula        -> voices spiele/tts-mikula.json
+                       py -X utf8 tools/tts/voice_local.py grammatik:a1-trennbare-verben,a2-trennbare-verben
                        py -X utf8 tools/tts/voice_local.py mikula --dry  -> only counts characters (no cost)
    Writes audio/tts/<key>.mp3 and updates audio/tts/index.json + usage.json. Needs ffmpeg."""
 import glob, json, os, sys, time
@@ -21,7 +22,12 @@ def fnv(s):
     import re; h = 0x811c9dc5
     for b in re.sub(r'\s+', ' ', s).strip().encode('utf-8'): h ^= b; h = (h * 0x01000193) & 0xffffffff
     return 't%08x' % h
-keys = {fnv(it['text']) for it in json.load(open(os.path.join(ROOT, 'spiele', f'tts-{name}.json'), encoding='utf-8'))}
+if name.startswith('grammatik:'):  # grammar topics, see tools/sync-grammatik-audio.mjs
+    import subprocess
+    out = subprocess.run(['node', os.path.join(ROOT, 'tools', 'sync-grammatik-audio.mjs'), '--list', *name[10:].split(',')], capture_output=True, check=True).stdout
+    keys = {it['key'] for it in json.loads(out.decode('utf-8'))}
+else:
+    keys = {fnv(it['text']) for it in json.load(open(os.path.join(ROOT, 'spiele', f'tts-{name}.json'), encoding='utf-8'))}
 entries = [e for e in json.load(open(g.MANIFEST, encoding='utf-8'))['entries'] if e['key'] in keys]
 try: index = json.load(open(g.INDEX, encoding='utf-8'))
 except Exception: index = {'files': {}}
