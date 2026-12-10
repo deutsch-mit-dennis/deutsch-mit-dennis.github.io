@@ -1,5 +1,7 @@
 // Kurstagebuch – list of lesson days (newest first). Data contract: /kurstagebuch/SCHEMA.md
 window.KT_TAGE = [
+  { date: "2026-12-10", nr: 7, title: "Trennbare Verben – auf, zu, an, aus", level: "A1",
+    teaser: "Ich stehe früh auf: über 20 trennbare Verben für den Alltag, Fenster auf und zu, Licht an und aus, Bitten, Sätze mit müssen und möchten und von … bis." },
   { date: "2026-12-04", nr: 6, title: "Wie geht's? Kursfest, der-Wörter und Plural", level: "A1",
     teaser: "Wie geht es dir? – mir, ihm, ihr, arbeiten, haben und sein, Wörter mit der, Verb oder Nomen und der Plural in 5 Gruppen – für unser Kursfest." },
   { date: "2026-12-03", nr: 5, title: "Im Café – bestellen und bezahlen", level: "A1",
