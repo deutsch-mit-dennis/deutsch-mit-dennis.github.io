@@ -5954,7 +5954,7 @@ window.DMLazy = (() => {
   ],
   "lesen": [
     "lesen-data.js?v=20261111m",
-    "lesebuch.js?v=20261204a"
+    "lesebuch.js?v=20261211b"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261208uz1",

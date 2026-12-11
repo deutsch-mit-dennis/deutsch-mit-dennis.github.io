@@ -56,6 +56,11 @@
 .lb-fig{margin:10px 0 14px}
 .lb-fig img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--dm-r);background:#efe9f3}
 .lb-fig figcaption{font-size:.8rem;color:var(--dm-muted);margin-top:4px}
+.lb-audio{margin:0 0 14px;padding:10px 12px;border:2px solid var(--dm-line);border-radius:var(--dm-r);background:var(--dm-surface)}
+.lb-audio p{margin:0 0 6px;font-weight:600}
+.lb-audio audio{display:block;width:100%;min-height:44px}
+.lb-audio .lb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.lb-audio small{color:var(--dm-muted);font-size:.8rem}
 .lb-text p{font-size:1.1rem;line-height:1.65;margin:0 0 .9em}
 .lb-fn{display:inline;padding:0 1px;margin:0;border:0;border-bottom:2px dotted var(--dm-tinte);background:color-mix(in srgb,var(--dm-marker) 45%,transparent);color:inherit;font:inherit;cursor:pointer;border-radius:3px}
 .lb-fn sup{font-size:.7em;color:var(--dm-tinte);font-weight:800;margin-left:1px}
@@ -155,6 +160,7 @@
       <p class="dm-path-meta">${x(d.title)} · Kapitel ${n} von ${total} · ${x(d.level)}</p>
       <h1>${n}. ${x(c.title)}</h1>
       <figure class="lb-fig"><img src="assets/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.webp" alt="Bild zur Geschichte „${x(c.title)}“: eine Szene aus dem Haus Am Holunderhof 7" width="1200" height="805" loading="lazy" decoding="async"><figcaption>KI-Bild (Gemini)</figcaption></figure>
+      <section class="lb-audio" aria-label="Kapitel anhören"><p>🎧 Kapitel anhören</p><audio controls preload="none" src="audio/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.mp3?v=20261211b"></audio><div class="lb-row"><button type="button" class="dm-btn dm-btn-quiet lb-slow" aria-pressed="false">🐢 Langsamer</button><small>KI-Stimme (ElevenLabs). Tipp: Hören und mitlesen.</small></div></section>
       <p class="dm-small">Tipp: Tippe auf ein <span class="lb-fn" style="cursor:default">markiertes Wort</span>. Dann siehst du die Erklärung.</p>
       <div class="lb-text" lang="de">${text}</div>
       ${notes.length ? `<h2 class="dm-vh">Wörter</h2><ol class="lb-notes" aria-label="Wörter erklärt">${notes.map(([w, e]) => `<li><b>${x(w)}</b>: ${x(e)}</li>`).join('')}</ol>` : ''}
@@ -165,6 +171,8 @@
     main.addEventListener('click', ev => {
       const b = ev.target.closest('.lb-fn[aria-controls]');
       if (b) { const tip = document.getElementById(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); tip.hidden = !open; return; }
+      const sl = ev.target.closest('.lb-slow');
+      if (sl) { const a = $('.lb-audio audio', main), on = sl.getAttribute('aria-pressed') !== 'true'; a.playbackRate = on ? 0.8 : 1; a.defaultPlaybackRate = a.playbackRate; sl.setAttribute('aria-pressed', on); sl.textContent = on ? '🐇 Normal' : '🐢 Langsamer'; return; }
       const s = ev.target.closest('.lb-show');
       if (s) {
         const box = s.closest('.lb-ex');

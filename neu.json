@@ -2,6 +2,12 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
+   "date": "2026-12-11",
+   "type": "lesen",
+   "title": "Neu: Alle Holunderhof-Bücher zum Anhören – jedes Kapitel mit KI-Stimme vorgelesen (A1–C1)",
+   "link": "#lesen"
+  },
+  {
    "date": "2026-12-10",
    "type": "lied",
    "title": "Neues Lied (A1): „Wann hast du Geburtstag?“ – Monate und Datum: am ersten, am zweiten …",
