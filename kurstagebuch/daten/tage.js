@@ -1,5 +1,7 @@
 // Kurstagebuch – list of lesson days (newest first). Data contract: /kurstagebuch/SCHEMA.md
 window.KT_TAGE = [
+  { date: "2026-12-11", nr: 8, title: "Essen, Einkaufen, Einladung – Artikel und Fragen", level: "A1",
+    teaser: "Was isst du gern? Regeln für der, die und das, W-Fragen und Ja/Nein-Fragen, wer oder wen, Essen und Trinken, einkaufen, den Tisch decken und Komplimente beim Essen." },
   { date: "2026-12-10", nr: 7, title: "Trennbare Verben – auf, zu, an, aus", level: "A1",
     teaser: "Ich stehe früh auf: über 20 trennbare Verben für den Alltag, Fenster auf und zu, Licht an und aus, Bitten, Sätze mit müssen und möchten und von … bis." },
   { date: "2026-12-04", nr: 6, title: "Wie geht's? Kursfest, der-Wörter und Plural", level: "A1",

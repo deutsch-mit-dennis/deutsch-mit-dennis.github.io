@@ -308,6 +308,8 @@ body[data-lang="all"] .kt-btn .kt-tr{display:none}
   .kt-tablewrap{overflow:visible}
   .kt-tablewrap th,.kt-tablewrap td{white-space:normal;padding:3pt 6pt;font-size:10pt}
   .kt-rule{background:#FFF6C2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* a rule box with translations + table may break (else Chromium pushes it to the next page and leaves half a page empty) */
+  .kt-rule:has(.kt-tablewrap){break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .kt-pdfnote{display:block}
   .kt-foot{margin:6pt 0 0;padding:4pt 0 0;font-size:8.5pt;break-before:avoid;break-inside:avoid}
   .kt-foot p{margin:0 0 2pt}

@@ -94,7 +94,8 @@
         // a big link card (tile, course card, <summary> row) may lose a corner – most of it stays tappable;
         // buttons, fields, media and small links are never covered
         const b = c.getBoundingClientRect();
-        if (!c.matches('a,summary,label,[tabindex]') || b.width < 88 || b.height < 56 || b.width * b.height < 6 * 44 * 44) return true;
+        // chips (jump links, also when wrapped to two lines) count as buttons
+        if (!c.matches('a,summary,label,[tabindex]') || c.matches('.kt-chip') || b.width < 88 || b.height < 56 || b.width * b.height < 6 * 44 * 44) return true;
       }
       for (let n = e; n && n !== document.body; n = n.parentElement) {
         const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true;
