@@ -1,7 +1,17 @@
 {
   "user": "28070f1f-b266-41cd-a90f-0e8f04c31f07",
-  "updated": "2026-12-10T20:56:30.420Z",
+  "updated": "2026-12-11T14:30:35.713Z",
   "kahoots": [
+    {
+      "uuid": "45957b24-be41-4206-874a-66e3722d0a1f",
+      "title": "A1 – W-Fragen und Ja/Nein-Fragen | Kahoot-Quiz (Deutsch mit Dennis)",
+      "description": "20 Fragen zum Üben (A1): W-Frage oder Ja/Nein-Frage? Welches Fragewort passt? Wo steht das Verb? Mit Wann, Was, Wer, Wie, Wie viel, Wo und Woher. Mehr kostenlose Übungen: https://deutsch-mit-dennis.de/kahoot/",
+      "questions": 20,
+      "created": "2026-12-11T09:49:05.542Z",
+      "url": "https://create.kahoot.it/details/45957b24-be41-4206-874a-66e3722d0a1f",
+      "cover": "assets/kahoot/45957b24-be41-4206-874a-66e3722d0a1f.jpg",
+      "qr": "assets/kahoot/45957b24-be41-4206-874a-66e3722d0a1f-qr.svg"
+    },
     {
       "uuid": "145028e8-495a-40c9-9157-da59ebb69950",
       "title": "Trennbare Verben A1 – Ein Sonntag bei Timo und Olena",
