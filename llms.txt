@@ -4,13 +4,17 @@
 
 Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB und betreibt die kostenlose Lernwebsite Deutsch mit Dennis. Er ist Deutschlehrer seit 2017, vom BAMF für Integrationskurse und Berufssprachkurse bis C2 zugelassen und hat einen Master in Germanistik (Ruhr-Universität Bochum). Die Seite ist ein unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF.
 
-## Startseite: vier Bereiche
-Die Startseite zeigt nur vier große Wahlmöglichkeiten (für Lernende A1–B1, meist am Handy):
+Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://deutsch-mit-dennis.de/llms-full.txt). Autor und Ansprechpartner: [Über mich](https://deutsch-mit-dennis.de/ueber-mich/).
+
+## Startseite: sechs Bereiche
+Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1, meist am Handy):
 - [Musik hören](https://deutsch-mit-dennis.de/lieder/): 75 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen; Texte von Dennis, Musik und Gesang mit KI erstellt
-- [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0, A1, A2, B1, B2 als feste Reihe kleiner Schritte (z. B. Wörter, Lektion, Grammatik, Hören, Sprechen, Schreiben, Wiederholung); Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten); ein Suchfeld „Was möchtest du lernen?“ findet das passende Thema auch mit Alltagswörtern (z. B. „Uhr“ → Uhrzeit, „gestern“ → Perfekt)
+- [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0–B2 in kleinen Schritten; Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten)
+- [Üben](https://deutsch-mit-dennis.de/grammatik/): Grammatik gezielt üben, mit Erklärung und Aufgaben
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Bücher mit Geschichten zum Lesen und Lernen
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 32 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland), darunter drei Spiele mit Geschichte
-- [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, Leben in Deutschland/Einbürgerungstest, telc B1 und B2, DTB B1 und B2 – für jede Prüfung alle Modelltests auf einen Blick, die schriftliche oder mündliche Prüfung direkt starten; eigene Aufgaben im Stil der Prüfung
-Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät. Jede Übung hat oben einen Knopf „Teilen“ (WhatsApp, Telegram oder Link), der genau diese Übung öffnet.
+- [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, Leben in Deutschland/Einbürgerungstest, telc B1/B2, DTB B1/B2; eigene Aufgaben im Stil der Prüfung
+Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät.
 
 ## Niveaus A0–B2
 - [Kurse A0–B2](https://deutsch-mit-dennis.de/kurs/): Kurswege vom Anfänger bis B2
@@ -25,7 +29,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [telc B1](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/) und [telc B2](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/): Aufbau der telc-Prüfungen
 - [DTB B1](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b1/) und [DTB B2](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b2/): Deutsch-Test für den Beruf
 - [Leben in Deutschland – Prüfungsinfo](https://deutsch-mit-dennis.de/pruefungsinfo/lid/): Einbürgerungs- und Orientierungskurstest
-- [Probeprüfungen](https://deutsch-mit-dennis.de/simulation/): komplette Simulationen für DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland, je Prüfung mehrere Modelltests; neu: [DTB B1 Modelltest 4](https://deutsch-mit-dennis.de/simulation/dtb-b1-4/) und [DTB B2 Modelltest 4](https://deutsch-mit-dennis.de/simulation/dtb-b2-4/) mit Hörtexten, PDF und MP3
+- [Probeprüfungen](https://deutsch-mit-dennis.de/simulation/): komplette Simulationen für DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland, je Prüfung mehrere Modelltests
 - [Leben in Deutschland](https://deutsch-mit-dennis.de/lid/): Fragen üben mit Erklärung
 - [Vorbereitung telc und DTB](https://deutsch-mit-dennis.de/vorbereitung/): Lernpläne für die Prüfungen
 - [DTZ Schreiben](https://deutsch-mit-dennis.de/dtz-schreiben/): Briefe schreiben mit Beispielen
@@ -34,30 +38,28 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 
 ## Grammatik, Hören, Lesen, Sprechen
 - [Üben – Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/): Grammatik gezielt üben, nach Thema sortiert (Verben, Zeiten, Artikel und Fälle, Präpositionen, Sätze …), mit kurzer Regel und Übungen
-- [Berufe A1](https://deutsch-mit-dennis.de/berufe/): 30 Berufe mit der/die, Plural, Arbeitsort und Beispielsatz; Beruf ohne Artikel („Ich bin Lehrerin.“); Dialog mit Sie und du, Ton, Übersetzungen in 10 Sprachen; dazu das [Berufe-Quiz A1](https://deutsch-mit-dennis.de/spiele/berufe-a1/), ein [Video](https://youtu.be/paHxGVmNdzU) und das [Kurstagebuch Tag 3](https://deutsch-mit-dennis.de/kurstagebuch/2026-11-26/)
-- [Uhrzeit offiziell und im Alltag](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): 9:30 = neun Uhr dreißig (offiziell) = halb zehn (im Alltag); Tabelle, Bild-Uhr mit Ton und Übungen mit Lösungen (A1)
+- [Berufe A1](https://deutsch-mit-dennis.de/berufe/): 30 Berufe mit der/die, Plural, Arbeitsort und Beispielsatz
+- [Uhrzeit offiziell und im Alltag](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): 9:30 = neun Uhr dreißig = halb zehn (A1)
 - [Unregelmäßige Verben](https://deutsch-mit-dennis.de/verben/): Verben A1–B2 mit Präsens, Präteritum, Perfekt, Beispielsatz und Quiz
 - [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
 - [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Lesebücher und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
-
-## Lesebücher „Holunderhof 7“ (kostenlos, je 10 Kapitel, Worterklärungen, Übungen, Lösungen, PDF)
-Geschichten aus einem erfundenen Mietshaus in Essen. Illustrationen KI-generiert (Gemini). Online mit Erklärung zum Antippen, als PDF zum Ausdrucken.
-- [Neu im Holunderhof (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/a1a2/): erste Schritte im deutschen Alltag – [PDF](https://deutsch-mit-dennis.de/material/lesebuch/a1a2.pdf)
-- [Alltag im Holunderhof (B1)](https://deutsch-mit-dennis.de/lesen/buch/b1/): Arbeit, Ämter und Feste – [PDF](https://deutsch-mit-dennis.de/material/lesebuch/b1.pdf)
-- [Stürmische Zeiten im Holunderhof (B2)](https://deutsch-mit-dennis.de/lesen/buch/b2/): Konflikte, Beruf und Medien – [PDF](https://deutsch-mit-dennis.de/material/lesebuch/b2.pdf)
-- [Lebenswege am Holunderhof (C1)](https://deutsch-mit-dennis.de/lesen/buch/c1/): Gesellschaft, Biografien und Entscheidungen – [PDF](https://deutsch-mit-dennis.de/material/lesebuch/c1.pdf)
-
-## Grammatik, Hören, Lesen, Sprechen (Fortsetzung)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
 - [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute üben
+
+## Lesebücher „Holunderhof 7“ (kostenlos, je 10 Kapitel, Worterklärungen, Übungen, Lösungen, PDF)
+Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
+- [Neu im Holunderhof (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/a1a2/): erste Schritte im deutschen Alltag
+- [Alltag im Holunderhof (B1)](https://deutsch-mit-dennis.de/lesen/buch/b1/): Arbeit, Ämter und Feste
+- [Stürmische Zeiten im Holunderhof (B2)](https://deutsch-mit-dennis.de/lesen/buch/b2/): Konflikte, Beruf und Medien
+- [Lebenswege am Holunderhof (C1)](https://deutsch-mit-dennis.de/lesen/buch/c1/): Gesellschaft, Biografien und Entscheidungen
 
 ## Wortschatz und Spiele
 - [A1-Wortschatz](https://deutsch-mit-dennis.de/a1-woerter/), [B1-Wortschatz](https://deutsch-mit-dennis.de/b1-woerter/), [B2-Wortschatz](https://deutsch-mit-dennis.de/b2-woerter/), [DTZ-Wortschatz](https://deutsch-mit-dennis.de/dtz-woerter/): Wortlisten
 - [Lernspiele](https://deutsch-mit-dennis.de/spiele/): Spiele zu Artikeln, Verben, Zahlen und mehr
-- [Lino läuft](https://deutsch-mit-dennis.de/spiele/lino/): kostenloses Jump’n’Run zum Deutschlernen, A1–C1, 17 Welten; an jedem Tor eine Deutschfrage (auch Hören, Satzbau, der/die/das), täglicher Tageslauf, Shop und Abzeichen; ohne Anmeldung, im Browser
-- [Neu in Deutschland](https://deutsch-mit-dennis.de/spiele/nid/): kostenloses Story-Spiel in 8 Kapiteln, A1–C1; Stadt Lindenfeld, Telefonieren, Briefe lesen, Formulare ausfüllen, Dokumente sammeln; ohne Anmeldung, Fortschritt nur im Browser
-- [Mikula sucht den Weg nach Hause](https://deutsch-mit-dennis.de/spiele/mikula/): kostenloses Lernspiel A1–B1; 10 Zeitkristalle, 6 Orte (Bahnhof, Supermarkt, Jobcenter, Post, Bäckerei, Müll trennen), je 6 Aufgaben pro Niveau; Mikula ist eine KI-Figur
+- [Lino läuft](https://deutsch-mit-dennis.de/spiele/lino/): Jump’n’Run zum Deutschlernen, A1–C1, an jedem Tor eine Deutschfrage
+- [Neu in Deutschland](https://deutsch-mit-dennis.de/spiele/nid/): Story-Spiel in 8 Kapiteln, A1–C1 (Telefonieren, Briefe, Formulare)
+- [Mikula sucht den Weg nach Hause](https://deutsch-mit-dennis.de/spiele/mikula/): Lernspiel A1–B1 an 6 Alltagsorten
 - [Tages-Challenge](https://deutsch-mit-dennis.de/challenge/): tägliche Kurzübung
 
 ## Lieder
@@ -71,153 +73,22 @@ Geschichten aus einem erfundenen Mietshaus in Essen. Illustrationen KI-generiert
 
 <!-- antworten:start (tools/make-answer-pages.py) -->
 ## Antworten auf häufige Fragen (mit Quellen)
-Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB. Übersicht: https://deutsch-mit-dennis.de/antworten/
+Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB. Übersicht: https://deutsch-mit-dennis.de/antworten/ – Antworten und Fakten mit Quellen: https://deutsch-mit-dennis.de/llms-full.txt
 
-- [Wo kann ich den Test „Leben in Deutschland“ kostenlos online üben?](https://deutsch-mit-dennis.de/antworten/leben-in-deutschland-test-kostenlos-ueben/): Auf Deutsch mit Dennis übst du kostenlos und ohne Anmeldung mit allen öffentlichen Fragen: 300 Fragen für ganz Deutschland und 10 Fragen für dein Bundesland. Im Probetest bekommst du wie im echten Test 33 Fragen und hast 60 Minuten Zeit. Bestanden ist der Test im Orientierungskurs ab 15 richtigen Antworten, der Einbürgerungstest ab 17.
-- [Wie kann ich die DTZ-Prüfung kostenlos online üben – und wie viele Punkte brauche ich?](https://deutsch-mit-dennis.de/antworten/dtz-pruefung-online-ueben/): Auf Deutsch mit Dennis machst du kostenlos und ohne Anmeldung 3 komplette DTZ-Probeprüfungen mit Zeitvorgabe – mit eigenen Aufgaben im Stil der Prüfung. Der DTZ hat vier Teile: Hören (ca. 25 Min.), Lesen (45 Min.), Schreiben (30 Min.) und Sprechen zu zweit (ca. 16 Min.). Für das Gesamtergebnis B1 brauchst du B1 im Sprechen, B1 in Hören/Lesen oder im Schreiben – und seit 1. November 2026 im dritten Teil mindestens A2.
-- [DTZ: Wann kommt das Ergebnis – und was tun, wenn ich nicht bestanden habe?](https://deutsch-mit-dennis.de/antworten/dtz-ergebnis-und-wiederholung/): In der Regel schickt g.a.s.t. die Ergebnisse zweieinhalb Wochen nach der Prüfung an das BAMF. Danach prüft das BAMF sie. Dein Zertifikat oder deinen Ergebnisbogen bekommst du über deine Prüfstelle. Du kannst den DTZ beliebig oft wiederholen, aber immer komplett.
-- [Wo finde ich einen kostenlosen Modelltest für telc Deutsch B1?](https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/): Auf Deutsch mit Dennis findest du 2 kostenlose Modelltests für telc Deutsch B1 mit echter Zeitvorgabe – eigene Aufgaben im Stil der Prüfung, ohne Anmeldung. Einen offiziellen Übungstest als PDF bietet telc selbst an. Die Prüfung hat 300 Punkte: Du bestehst mit 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten).
-- [Wie übe ich kostenlos für die Prüfung telc Deutsch B2?](https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/): Für telc Deutsch B2 übst du auf Deutsch mit Dennis kostenlos mit 2 kompletten Modelltests im Stil der Prüfung, dazu mit einem Training für Sprachbausteine und für das Sprechen. Die Prüfung hat 300 Punkte: Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten). Alle Hörtexte hörst du nur einmal.
-- [Wie übe ich für den Deutsch-Test für den Beruf (DTB B1 und B2)?](https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/): Auf Deutsch mit Dennis übst du kostenlos mit 4 Modelltests für DTB B1 und 4 Modelltests für DTB B2 – mit Zeitvorgabe und eigenen Aufgaben im Stil der Prüfung. Beide Tests haben 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du ab 144 Punkten, wenn mindestens drei Teile „über 60 Prozent“ (36 Punkte) haben und der vierte mindestens 24 Punkte.
-- [Einbürgerung: Welche Deutschkenntnisse und welchen Test brauche ich?](https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/): Für die Einbürgerung braucht man in der Regel Deutsch auf dem Niveau B1. Wissen über Deutschland zeigst du in der Regel mit dem Einbürgerungstest: 33 Fragen, bestanden ab 17 richtigen Antworten. Als B1-Nachweis kannst du zum Beispiel das „Zertifikat Integrationskurs“ benutzen – dafür brauchst du im DTZ das Ergebnis B1 und den bestandenen Test „Leben in Deutschland“. Ob dein Nachweis reicht, entscheidet immer die Behörde.
-- [Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/): Auf Deutsch mit Dennis lernst du kostenlos und ohne Konto Deutsch – vom ersten Wort (A0) bis B2. Es gibt Kurse für jedes Niveau, einen Einstufungstest, 34 Grammatik-Themen mit Übungen, 21 Themen-Lektionen, Hörtexte, Lesetexte, Lernspiele und 16 Probeprüfungen. Dein Lernstand bleibt nur im Browser auf deinem Gerät.
-- [Wie schreibe ich den Brief im DTZ? Muster, Punkte und Tipps](https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/): Im DTZ schreibst du in 30 Minuten einen Text. Du wählst Aufgabe A oder B. Es gibt 20 Punkte: B1 hast du mit 15–20 Punkten, A2 mit 7–14 Punkten. Seit 1. November 2026 zählt das Schreiben für B1 immer mit – ein leeres Blatt reicht nicht mehr.
-- [Wie lerne ich unregelmäßige Verben – und wann heißt es „ist“ oder „hat“?](https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/): Lerne bei jedem Verb drei Formen zusammen: Präsens (er geht), Präteritum (er ging) und Perfekt (er ist gegangen). Das Perfekt mit „sein“ bilden vor allem Verben der Bewegung und der Veränderung sowie sein, bleiben und werden; die meisten anderen Verben nehmen „haben“. Auf Deutsch mit Dennis gibt es dazu eine kostenlose Liste mit 132 Verben von A1 bis B2 und ein Quiz.
-- [Wie kann ich Deutsch mit Diktaten online üben?](https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/): Auf Deutsch mit Dennis übst du Diktate kostenlos und ohne Konto: Du hörst einen Satz, schreibst ihn und siehst sofort, welches Wort falsch ist. Es gibt 165 Sätze von A1 bis B2 und 5 Sätze pro Runde. Anfänger schreiben nur die fehlenden Wörter, Fortgeschrittene den ganzen Satz.
-- [„Was sind Sie von Beruf?“ – Wie sage ich meinen Beruf auf Deutsch?](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/): Den Beruf sagt man auf Deutsch ohne Artikel: „Ich bin Lehrer.“ oder „Ich bin Lehrerin.“ Die Frage heißt „Was sind Sie von Beruf?“ (förmlich) oder „Was bist du von Beruf?“ (locker). Die männliche Form hat den Artikel der. Die weibliche Form endet meistens auf -in und hat den Artikel die: der Arzt – die Ärztin. Im Plural ist der Artikel immer die: die Ärzte, die Ärztinnen. Auf Deutsch mit Dennis übst du das kostenlos mit einer Liste von 30 Berufen, Ton, Dialog und Quiz.
-- [Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/): Auf Deutsch gibt es zwei Arten, die Uhrzeit zu sagen. Offiziell (Radio, Bahn, Termin) sagt man erst die Stunde, dann die Minuten: 9:30 = neun Uhr dreißig, 7:15 = sieben Uhr fünfzehn. Im Alltag (inoffiziell) sagt man nach, vor, Viertel und halb: 9:30 = halb zehn, 7:15 = Viertel nach sieben, 7:45 = Viertel vor acht. Wichtig: „halb zehn“ ist die halbe Stunde vor zehn, also 9:30.
-- [Wie läuft der Deutsch-Test für den Beruf (DTB B1 und B2) ab?](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/): Der DTB hat eine schriftliche und eine mündliche Prüfung. Die schriftliche Prüfung hat fünf Teile: Lesen, Lesen und Schreiben, Hören, Hören und Schreiben sowie Sprachbausteine und Schreiben. Im DTB B2 dauert sie 125 Minuten. Die mündliche Prüfung machst du zu zweit, ohne Vorbereitungszeit, ca. 16 Minuten. Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Den Termin und den genauen Ablauf erfährst du vom Träger deines Berufssprachkurses.
-
-### Wichtige Fakten nach Thema (jede Zahl aus der genannten Quelle)
-
-#### Leben in Deutschland kostenlos üben – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/leben-in-deutschland-test-kostenlos-ueben/
-- Fragen im Test: 33 Fragen, zu jeder Frage 4 Antworten, eine ist richtig (Quelle: BAMF – Einbürgerung; BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF))
-- Zeit: 60 Minuten (Quelle: BAMF – Einbürgerung; BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF))
-- Aufteilung: 30 Fragen für ganz Deutschland, 3 Fragen zu deinem Bundesland (Quelle: BAMF – Einbürgerung; BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF))
-- Fragenkatalog: 300 Fragen für ganz Deutschland und 10 Fragen für jedes Bundesland – alle öffentlich (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung; BAMF – Gesamtfragenkatalog)
-- Bestanden im Orientierungskurs: ab 15 richtigen Antworten (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
-- Bestanden im Einbürgerungstest: ab 17 richtigen Antworten (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
-- Kosten: Einbürgerungstest: 25 Euro. Mit Zulassung zum Integrationskurs zahlt das BAMF die einmalige Teilnahme am Abschlusstest. (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
-- So viele bestehen: 2025: 89,6 % von 318.633 Teilnehmenden hatten mindestens 15 Punkte · 272.727 hatten mindestens 17 Punkte (gerechnet 85,6 %) (Quelle: BAMF: Bericht zur Integrationskursgeschäftsstatistik für das Jahr 2025 (Abfragestand 1. April 2026), S. 21–22)
-
-#### DTZ online üben – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-pruefung-online-ueben/
-- Hören: ca. 25 Min. · 4 Teile · 20 Aufgaben · alle Texte einmal (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Lesen: 45 Min. · 5 Teile · 25 Aufgaben (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Punkte Hören + Lesen: zusammen 45 Punkte · B1: 33–45 · A2: 20–32 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Schreiben: 30 Min. · 1 Text (Aufgabe A oder B) · 20 Punkte · B1: 15–20 · A2: 7–14 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Sprechen: ca. 16 Min. · zu zweit, 2 Prüfende · 100 Punkte · B1: 75–100 · A2: 35–74,5 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Gesamtergebnis B1: B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2 (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Neu seit 1. November 2026: Auch der dritte Teil muss mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten)
-- Kosten: Mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme, eine zweite nur in bestimmten Fällen. Selbstzahler: Preis beim Prüfungszentrum fragen. (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
-- Wiederholen: beliebig oft, aber immer komplett (schriftlich und mündlich) (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
-- Ergebnisse 2025: 55,0 % von 318.550 Teilnehmenden erreichten B1, 32,2 % A2 (Quelle: BAMF: Bericht zur Integrationskursgeschäftsstatistik für das Jahr 2025 (Abfragestand 1. April 2026), S. 17)
-
-#### DTZ-Ergebnis und Wiederholung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-ergebnis-und-wiederholung/
-- Dauer bis zum Ergebnis: zweieinhalb Wochen bis zur Meldung an das BAMF (in der Regel), dann Prüfung durch das BAMF (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Wo fragen?: bei der Prüfstelle, bei der du den DTZ gemacht hast (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Unterlagen ansehen: Antrag bis zu drei Monate nach dem Ergebnis · Bearbeitung bis zu acht Wochen (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Einspruch: zuerst bei der Prüfstelle melden · spätestens drei Monate nach der Bekanntgabe des Ergebnisses (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Wiederholen: beliebig oft, immer schriftlich und mündlich · alte Teilergebnisse zählen nicht (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
-- Wer zahlt?: Mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme, eine zweite nur in bestimmten Fällen. Selbstzahler: Preis beim Prüfungszentrum fragen. (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
-- Gesamtergebnis B1: B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2 (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Unter A2: kein Zertifikat, nur ein Ergebnisbogen (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-
-#### telc B1 Modelltest – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/
-- Leseverstehen und Sprachbausteine: 90 Min. · Lesen 3 Teile (75 Punkte) · Sprachbausteine 2 Teile (30 Punkte) (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
-- Hörverstehen: ca. 30 Min. · 3 Teile mit 5 + 10 + 5 Aufgaben (richtig oder falsch) · 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
-- Schriftlicher Ausdruck: 30 Min. · 1 E-Mail mit 4 Leitpunkten · 45 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
-- Mündliche Prüfung: ca. 15 Min. zu zweit · 3 Teile · vorher 20 Min. Vorbereitung · 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
-- Bestehen: 300 Punkte gesamt · 60 % schriftlich (135 von 225) und 60 % mündlich (45 von 75) (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
-- Wiederholen: Ganze Prüfung beliebig oft. Nur ein Teil nicht bestanden? Diesen Teil kannst du innerhalb von 12 Monaten allein wiederholen (ab Ausstellung des Ergebnisbogens). (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
-- Kosten und Termine: verschieden – bitte beim Prüfungszentrum fragen (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1)
-
-#### telc B2 üben – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/
-- Leseverstehen und Sprachbausteine: 90 Min. · Lesen 3 Teile (5 + 5 + 10 Aufgaben, 75 Punkte) · Sprachbausteine 2 Teile (10 + 10 Aufgaben, 30 Punkte) (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
-- Hörverstehen: ca. 20 Min. · 3 Teile · alle Texte nur einmal · 75 Punkte (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
-- Schriftlicher Ausdruck: 30 Min. · 1 halbformelle E-Mail, Aufgabe A oder B · 45 Punkte (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
-- Mündliche Prüfung: ca. 15 Min. zu zweit · 3 Teile · 20 Min. Vorbereitung für Teil 2 und 3 · 75 Punkte (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
-- Bestehen: 300 Punkte gesamt · 60 % schriftlich (135 von 225) und 60 % mündlich (45 von 75) (Quelle: telc – Handbuch Deutsch B2 (PDF))
-- Bewertung Sprechen: Ausdrucksfähigkeit, Aufgabenbewältigung, formale Richtigkeit, Aussprache und Intonation (Quelle: telc – Handbuch Deutsch B2 (PDF))
-- Wiederholen: Ganze Prüfung beliebig oft. Einen nicht bestandenen Teil (schriftlich oder mündlich) kannst du innerhalb von 12 Monaten allein wiederholen, ab Ausstellung des Ergebnisbogens. (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
-
-#### DTB B1 und B2 üben – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/
-- Lesen: DTB B1: 40 Min. · DTB B2: 45 Min. · je 4 Teile, 18 Aufgaben (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Hören: je 20 Min. · 4 Teile, 19 Aufgaben · alle Texte nur einmal (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Schreiben: DTB B1: Antwort-E-Mail, Notiz und Kurznachricht · DTB B2: Antwort, Notiz und Forumsbeitrag · zusammen 60 Punkte (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Sprechen: ca. 16 Min. · zu zweit · keine Vorbereitungszeit · 60 Punkte (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Bestehen: 240 Punkte gesamt · ab 144 Punkten (60 %) · in mindestens drei Teilen „über 60 Prozent“ (36 von 60) · der vierte Teil mindestens 24 (Quelle: BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF); telc – Prüfungshandbuch Deutsch-Tests für den Beruf (PDF); BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
-- Anmeldung: über den Träger deines Berufssprachkurses (Quelle: BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
-- Wiederholen: in der Regel nur der ganze Test · bei Nichtbestehen einmal, das BAMF übernimmt auch diese Kosten (Quelle: § 15 Deutschsprachförderverordnung (Gesetze im Internet); BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
-- Ergebnisse 2024: DTB B1: 45,3 % von 14.117 erreichten B1 · DTB B2: 58,3 % von 111.281 erreichten B2 (Quelle: BAMF: Jahresbericht Berufssprachkurse 2024, Tabelle 17c, S. 43)
-
-#### Einbürgerung: Deutsch und Test – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/
-- Deutsch-Niveau: in der Regel B1 (Quelle: BAMF – Sprachnachweise und Zertifikate; BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
-- Nachweis für B1: zum Beispiel das „Zertifikat Integrationskurs“ (Quelle: BAMF – Sprachnachweise und Zertifikate; BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
-- Zertifikat Integrationskurs: DTZ mit Gesamtergebnis B1 + bestandener Test „Leben in Deutschland“ (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; BAMF – Abschlussprüfung im Integrationskurs)
-- Wissen über Deutschland: in der Regel der Einbürgerungstest: 33 Fragen, 60 Minuten, bestanden ab 17 richtigen Antworten (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung; BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF))
-- Ohne extra Einbürgerungstest: wenn du im Test „Leben in Deutschland“ im Integrationskurs mindestens 17 von 33 Punkten hast · mit 15 oder 16 Punkten musst du den Einbürgerungstest noch machen (Quelle: BAMF – Sprachnachweise und Zertifikate; BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
-- Anmeldung zum Einbürgerungstest: bei einer Prüfstelle des BAMF · deine Einbürgerungsbehörde nennt dir Prüfstellen in deiner Nähe (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
-- Kosten Einbürgerungstest: 25 Euro (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
-- Andere Zertifikate (z. B. telc B1): Das BAMF hat eine Übersicht anerkannter B1-Sprachnachweise für den Integrationskurs. Ob dein Zertifikat reicht, entscheidet die Behörde. (Quelle: BAMF – Sprachnachweise und Zertifikate; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet))
-- Ausnahmen: deutscher Schulabschluss (kein Einbürgerungstest) · Krankheit, Behinderung oder Alter, wenn man die Anforderungen deshalb nicht erfüllen kann (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
-- Kosten der Einbürgerung: 255 Euro pro Person · 51 Euro für minderjährige Kinder zusammen mit den Eltern und ohne eigene Einkünfte (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
-
-#### Kostenlos Deutsch lernen – Stand: 24.11.2026 – https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/
-- Kosten: kostenlos, kein Konto, keine Anmeldung (Quelle: deutsch-mit-dennis.de/datenschutz/)
-- Lernstand: bleibt im Browser auf deinem Gerät (localStorage) (Quelle: deutsch-mit-dennis.de/datenschutz/)
-- Niveaus: A0, A1, A2, B1 und B2 – jedes mit eigenem Kurs (Quelle: deutsch-mit-dennis.de/kurs/)
-- Grammatik: 34 Themen mit Erklärung und Übungen (Quelle: deutsch-mit-dennis.de/grammatik/)
-- Lektionen: 21 Themen, zum Beispiel Wohnen, Arbeit, Gesundheit, Amt (Quelle: deutsch-mit-dennis.de/lektionen/)
-- Probeprüfungen: 16 Simulationen für DTZ, telc B1, telc B2, DTB B1, DTB B2 und Leben in Deutschland (Quelle: deutsch-mit-dennis.de/simulation/)
-- Wer macht die Seite?: Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB (Quelle: deutsch-mit-dennis.de/ueber-mich/)
-
-#### DTZ Schreiben: Brief-Muster – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/
-- Zeit: 30 Minuten (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Aufgabe: 1 Text – du wählst Aufgabe A oder B (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Punkte: 20 Punkte · B1: 15–20 · A2: 7–14 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Neu seit 1. November 2026: Für das Gesamtergebnis B1 muss auch der dritte Teil mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten)
-- Wie viele Wörter?: Erfahrungswert von Dennis, keine offizielle Vorgabe: ca. 60–80 Wörter für A2, 80–100 Wörter für B1 (Quelle: deutsch-mit-dennis.de/dtz-schreiben/)
-
-#### Unregelmäßige Verben – Stand: 24.11.2026 – https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/
-- Formen: Präsens, Präteritum, Perfekt – immer zusammen lernen (Quelle: deutsch-mit-dennis.de/verben/)
-- Perfekt mit „sein“: Bewegung (fahren, gehen), Veränderung (aufstehen, wachsen) und sein, bleiben, werden (Quelle: deutsch-mit-dennis.de/verben/)
-- Perfekt mit „haben“: die meisten anderen Verben: essen, lesen, schreiben, helfen (Quelle: deutsch-mit-dennis.de/verben/)
-- Liste: 132 Verben von A1 bis B2 mit Beispielsatz (Quelle: deutsch-mit-dennis.de/verben/)
-- Quiz: 10 Aufgaben pro Runde, passend zu deinem Niveau (Quelle: deutsch-mit-dennis.de/verben/)
-
-#### Diktat online üben – Stand: 24.11.2026 – https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/
-- Kosten: kostenlos, kein Konto (Quelle: deutsch-mit-dennis.de/datenschutz/)
-- Niveau: A1, A2, B1 und B2 (Quelle: deutsch-mit-dennis.de/diktat/)
-- Umfang: 165 Sätze, 5 pro Runde (Quelle: deutsch-mit-dennis.de/diktat/)
-- Arten: Lücken (leicht) oder ganzer Satz (schwer) (Quelle: deutsch-mit-dennis.de/diktat/)
-- Stimmen: Aufnahmen mit KI-Stimmen, auch langsam (Quelle: deutsch-mit-dennis.de/diktat/)
-
-#### Was sind Sie von Beruf? – Stand: 26.11.2026 – https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/
-- Frage: Was sind Sie von Beruf? · Was bist du von Beruf? (Quelle: deutsch-mit-dennis.de/berufe/)
-- Antwort: Ich bin Köchin. · Ich arbeite als Busfahrer. – ohne Artikel (Quelle: deutsch-mit-dennis.de/berufe/)
-- Weibliche Form: meistens -in, oft mit Umlaut: der Arzt → die Ärztin (Quelle: deutsch-mit-dennis.de/berufe/)
-- Plural: immer die: die Ärzte · die Ärztinnen (Quelle: deutsch-mit-dennis.de/berufe/)
-- Liste: 30 Berufe mit der/die, Plural, Arbeitsort und Beispielsatz (Quelle: deutsch-mit-dennis.de/berufe/)
-- Quiz: 10 Fragen pro Runde (Quelle: deutsch-mit-dennis.de/spiele/berufe-a1/)
-
-#### Uhrzeit offiziell und inoffiziell – Stand: 09.12.2026 – https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/
-- Offiziell: Stunde + Uhr + Minuten: 7:05 = sieben Uhr fünf · 7:30 = sieben Uhr dreißig · 7:50 = sieben Uhr fünfzig (Quelle: deutsch-mit-dennis.de/grammatik/uhrzeit/)
-- Im Alltag: nach, vor, Viertel, halb: 7:05 = fünf nach sieben · 7:15 = Viertel nach sieben · 7:45 = Viertel vor acht · 7:50 = zehn vor acht (Quelle: deutsch-mit-dennis.de/grammatik/uhrzeit/)
-- halb: halb acht = 7:30 (nicht acht Uhr dreißig) – man denkt schon an acht. (Quelle: deutsch-mit-dennis.de/grammatik/uhrzeit/)
-- ein oder eins: mit „Uhr“: ein Uhr · ohne „Uhr“: Es ist eins. (Quelle: deutsch-mit-dennis.de/grammatik/uhrzeit/)
-- Wo offiziell?: Radio, Bahn, Termine – im Gespräch mit Familie und Freunden meistens die Alltagsform (Quelle: deutsch-mit-dennis.de/grammatik/uhrzeit/)
-
-#### Ablauf DTB B1 und B2 – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/
-- Lesen: DTB B1: 40 Min. · DTB B2: 45 Min. · je 4 Teile, 18 Aufgaben (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Lesen und Schreiben: je 20 Min. · B1: Aufgaben zu einer Kunden-E-Mail, dann eine Antwort-E-Mail · B2: Aufgaben zu einer Beschwerde, dann eine Antwort (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Hören: je 20 Min. · 4 Teile, 19 Aufgaben · alle Texte nur einmal (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Hören und Schreiben: je 5 Min. · eine Mitteilung am Telefon, dann notieren · B1: zweimal hören · B2: einmal hören (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Sprachbausteine und Schreiben: B1: 10 Min., 6 Aufgaben, dann eine Kurznachricht · B2: 35 Min., 12 Aufgaben, dann ein Forumsbeitrag (eines von zwei Themen) (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Schriftlich gesamt: DTB B2: 125 Minuten · nur als Ganzes, nicht nur ein Teil (Quelle: BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF); telc – Deutsch-Test für den Beruf B2)
-- Sprechen: ca. 16 Min. · zu zweit · keine Vorbereitungszeit · Teil 1 über ein Thema sprechen · Teil 2 mit Kolleginnen und Kollegen sprechen · Teil 3 B1: gemeinsam etwas planen, B2: Lösungswege diskutieren (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
-- Punkte: 240 Punkte gesamt, je 60 für Lesen, Hören, Schreiben und Sprechen · ab 144 Punkten (60 %) · in mindestens drei Teilen „über 60 Prozent“ (36 von 60) · der vierte Teil mindestens 24 (Quelle: BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF); telc – Prüfungshandbuch Deutsch-Tests für den Beruf (PDF); BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
-- Anmeldung und Termin: über den Träger deines Berufssprachkurses – er informiert dich auch über den Ablauf (Quelle: BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
-- Am Prüfungstag: auf jeden Fall den Ausweis mitbringen · alles Weitere sagt dir dein Kursträger (Quelle: BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
+- [Wo kann ich den Test „Leben in Deutschland“ kostenlos online üben?](https://deutsch-mit-dennis.de/antworten/leben-in-deutschland-test-kostenlos-ueben/)
+- [Wie kann ich die DTZ-Prüfung kostenlos online üben – und wie viele Punkte brauche ich?](https://deutsch-mit-dennis.de/antworten/dtz-pruefung-online-ueben/)
+- [DTZ: Wann kommt das Ergebnis – und was tun, wenn ich nicht bestanden habe?](https://deutsch-mit-dennis.de/antworten/dtz-ergebnis-und-wiederholung/)
+- [Wo finde ich einen kostenlosen Modelltest für telc Deutsch B1?](https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/)
+- [Wie übe ich kostenlos für die Prüfung telc Deutsch B2?](https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/)
+- [Wie übe ich für den Deutsch-Test für den Beruf (DTB B1 und B2)?](https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/)
+- [Einbürgerung: Welche Deutschkenntnisse und welchen Test brauche ich?](https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/)
+- [Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/)
+- [Wie schreibe ich den Brief im DTZ? Muster, Punkte und Tipps](https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/)
+- [Wie lerne ich unregelmäßige Verben – und wann heißt es „ist“ oder „hat“?](https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/)
+- [Wie kann ich Deutsch mit Diktaten online üben?](https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/)
+- [„Was sind Sie von Beruf?“ – Wie sage ich meinen Beruf auf Deutsch?](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/)
+- [Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/)
+- [Wie läuft der Deutsch-Test für den Beruf (DTB B1 und B2) ab?](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/)
 
 Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die Behörde. Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.
 <!-- antworten:end -->

@@ -112,7 +112,14 @@ def with_modified(b):
 
 
 # short Q&A for the four area pages (start tiles), shared with tools/make-learn-pages.py (/kurs/)
-AREA_FAQ = {k: v for k, v in json.load(open(os.path.join(R, 'tools', 'area-faq.json'), encoding='utf-8')).items() if not k.startswith('_')}
+_AF = json.load(open(os.path.join(R, 'tools', 'area-faq.json'), encoding='utf-8'))
+AREA_FAQ = {k: v for k, v in _AF.items() if not k.startswith('_')}
+# AEO/GEO (2026-12-11): short answer under the H1 + author/date line + optional schema block per route (area-faq.json "_kurz")
+KURZ = _AF.get('_kurz', {})
+BYLINE = 'Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · Stand: {}'
+# pages without a fixed "_kurz" date: author + day of the generator run (span class="small" = ignored by page_write.RUN_DATE)
+BYLINE_RUN = ('<p class="small dm-byline">Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · '
+              f'<span class="small">Stand: {datetime.date.today().strftime("%d.%m.%Y")}</span></p>')
 
 
 def faq_ld(faq):
@@ -127,13 +134,28 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
     url = f'{SITE}/{route}/'
     e = html.escape
     faq_live = ''
+    kz = KURZ.get(route)
+    if kz and kz.get('ld'):
+        extra_ld = (extra_ld or []) + [{'@context': 'https://schema.org', **kz['ld'], 'url': url, 'inLanguage': 'de', 'isAccessibleForFree': True,
+                                        'author': {'@id': f'{SITE}/#dennis'}, 'provider' if kz['ld']['@type'] == 'Course' else 'publisher': {'@id': f'{SITE}/#org'}}]
     if faq:
         extra_ld = (extra_ld or []) + [faq_ld(faq)]
-        qa = ''.join(f'<p><strong>{e(q)}</strong><br>{e(a)}</p>' for q, a in faq)
+        qa = ''.join(f'<p><strong>{e(q)}</strong><br>{e(a)}</p>' for q, a in faq)  # author line: under the H1 (dm-kurz-tpl)
         faq_live = (f'<template id="dm-faq-tpl" data-route="{route}"><details class="dm-more dm-area-faq"><summary>Kurz gefragt'
                     f'<small>{len(faq)} Fragen und Antworten</small></summary>{qa}</details></template>\n'
                     '<script>window.DMFaqTpl=document.getElementById("dm-faq-tpl")</script>\n')
         extra_html += '\n<h2>Kurz gefragt</h2>\n' + qa + '\n'
+    # E-E-A-T/GEO: every page names the author (Person @id from index.html) and a dateModified
+    blocks = list(map(with_modified, extra_ld or []))
+    if not any(isinstance(b, dict) and 'author' in b and 'dateModified' in b for b in blocks):
+        blocks.append({'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title,
+                       'inLanguage': 'de', 'isPartOf': {'@id': f'{SITE}/#website'}, 'author': {'@id': f'{SITE}/#dennis'},
+                       'dateModified': MODIFIED})
+    # short answer + author line for the rendered page (site.js page() puts it under the H1, aligns the H1 to the title)
+    byline = f'<p class="small dm-byline">{BYLINE.format(e(kz["stand"]))}</p>' if kz else BYLINE_RUN
+    kurz_live = (f'<template id="dm-kurz-tpl" data-route="{e(route)}"' + f' data-h1="{e(title)}"' + '><div class="dm-kurz">'
+                 + (f'<p class="dm-kurz-text">{e(kz["text"])}</p>' if kz else '') + byline + '</div></template>\n'
+                 '<script>window.DMKurzTpl=document.getElementById("dm-kurz-tpl")</script>\n')
     d = APP
     # base address for all relative links/files + open the right section (keeps an extra #part: /lieder/#a1 -> #lieder/a1)
     d = swap(d, r'<head>\n', '<head>\n<base href="/">\n<script>(function(){var h=location.hash.slice(1);'
@@ -141,7 +163,7 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
     d = swap(d, r'<title>.*?</title>', f'<title>{e(seo_title(title))}</title>')
     d = swap(d, r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(seo_desc(desc))}">')
     ld = f'<script type="application/ld+json">{breadcrumbs(route, title)}</script>' + ''.join(
-        f'\n<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>' for b in map(with_modified, extra_ld or []))
+        f'\n<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>' for b in blocks)
     d = swap(d, r'<script type="application/ld\+json">.*?</script>', ld)
     d = swap(d, r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">')
     d = swap(d, r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">')
@@ -152,9 +174,11 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
     # live block for site.js (folded in at the bottom of the exam page) + a <noscript> copy for crawlers without JavaScript
     live = route == 'pruefung'
     d = swap(d, r'<!--intro:start-->.*?<!--intro:end-->\n',
-             (INTRO + '\n<script>window.DMIntro=document.getElementById("dm-intro")</script>\n' if live else '') + faq_live)
+             (INTRO + '\n<script>window.DMIntro=document.getElementById("dm-intro")</script>\n' if live else '') + faq_live + kurz_live)
     d = swap(d, r'<!--intro-noscript:start-->.*?<!--intro-noscript:end-->',
-             f'<h1>{e(title)}</h1>\n<p>{e(desc)}</p>\n<p><a href="/#{route}">Weiter zu „{e(title)}“</a></p>' + extra_html
+             f'<h1>{e(title)}</h1>\n'
+             + (f'<p>{e(kz["text"])}</p>\n<p class="small">{BYLINE.format(e(kz["stand"]))}</p>\n' if kz else f'<p>{e(desc)}</p>\n{BYLINE_RUN}\n')
+             + f'<p><a href="/#{route}">Weiter zu „{e(title)}“</a></p>' + extra_html
              + ('\n' + INTRO_NS if live else ''))
     d = d.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- generated by tools/make-share-pages.py from index.html – do not edit -->', 1)
     path = os.path.join(R, route, 'index.html'); os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -168,7 +192,7 @@ card('Uhrzeit auf Deutsch: offiziell und im Alltag', '9:30 = neun Uhr dreißig =
 card('Deutsch lernen mit Dennis', 'Kostenlose Übungen von A0 bis B2 Beruf: Sprechen, Schreiben, Hören, DTZ- und B2-Training, Lieder. Ohne Anmeldung.', os.path.join(R, O, 'start.jpg'), kicker='DTZ-Prüfer · telc-Prüfer · vom BAMF zugelassene Lehrkraft')
 GAMES = json.loads(subprocess.run(['node', os.path.join(R, 'tools', 'spiele-meta.js')], cwd=R, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
 SECTIONS = [
-    ('lernpakete', 'Lernpakete als PDF', 'Ausführliche PDF-Pakete mit Musterlösungen für DTZ, B2 Beruf, „Leben in Deutschland“ und für Lehrkräfte.'),
+    ('lernpakete', 'Lernpakete als PDF', 'Ausführliche PDF-Pakete mit Musterlösungen für DTZ, B2 Beruf, „Leben in Deutschland“ und für Lehrkräfte – zum Ausdrucken und Üben zu Hause.'),
     ('lieder', 'Deutsch lernen mit Liedern: A1 bis C1', 'Deutsch lernen mit Musik: 75 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen. Hör zu und sing mit – kostenlos.'),
     ('pruefung', 'B1 und B2 Prüfung üben: DTZ, telc, DTB', 'Kostenlose Modelltests für DTZ, Leben in Deutschland, telc B1/B2 und DTB B1/B2 auf einen Blick – schriftlich oder mündlich starten, mit Uhr und Lösungen.'),
     ('dtz-30-tage', 'DTZ Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für den Deutsch-Test für Zuwanderer: 30 Tage, täglich 20–40 Minuten, sechs Probeprüfungen mit Uhr. Kostenlos, von einem DTZ-Prüfer.'),
@@ -182,7 +206,7 @@ SECTIONS = [
     ('a1-woerter', 'A1-Wörter nach Alltagsthemen: Karteikarten', 'Die ersten wichtigen Wörter auf Deutsch als Karteikarten: Familie, Wohnen, Essen, Einkaufen, Stadt, Arbeit, Gesundheit, Freizeit. Mit Artikel, Plural, Beispielsatz und Vorlesen. Kostenlos.'),
     ('simulation', 'Modelltest online: DTZ, telc B1, DTB, B2', 'Prüfungen online üben: DTZ, Leben in Deutschland, telc B1, DTB B1, telc B2 und DTB B2 mit echter Zeit, Punkten, Bestehensregel und Lösungen. Kostenlos.'),
     ('vorbereitung', 'Prüfung vorbereiten: telc B1, telc B2, DTB', 'Aufbau, Strategien und typische Fallen für jeden Prüfungsteil bei telc B1, telc B2 und DTB, mit Mini-Übungen, Redemitteln und 4-Wochen-Lernplan.'),
-    ('ueben', 'Deutsch üben: Sprechen und Schreiben kostenlos', 'Sprechen und Schreiben online üben mit Sofort-Korrektur, Satzanfängen und Mustertexten. Kostenlos, ohne Anmeldung.'),
+    ('ueben', 'Deutsch üben: Sprechen und Schreiben kostenlos', 'Sprechen und Schreiben online üben mit Sofort-Korrektur, Satzanfängen und Mustertexten – für Alltag und Prüfung. Kostenlos, ohne Anmeldung.'),
     ('hoeren', 'Hörverstehen üben: DTZ, DTB B1 und B2 online', 'Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.'),
     ('lesen', 'Deutsch lesen: 4 Lesebücher A1–C1 und Lesetraining', '4 kostenlose Lesebücher mit Geschichten aus einem Haus in Essen (A1–A2, B1, B2, C1) – mit Worterklärungen, Übungen, Lösungen und PDF. Dazu Lesetraining wie im DTZ und DTB.'),
     ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–B2', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
@@ -368,7 +392,9 @@ GAME_SEO = {
 
 def game_seo_html(gid):
     S = GAME_SEO[gid]
-    return f'<p>{esc(S["lead"])}</p>\n<h2>Häufige Fragen</h2>\n' + ''.join(f'<h3>{esc(q)}</h3>\n<p>{esc(a)}</p>\n' for q, a in S['faq'])
+    if 'spiele/' + gid in KURZ:  # the lead is already the short answer under the H1
+        return ''
+    return f'<p>{esc(S["lead"])}</p>\n'  # FAQ via stub(faq=...): folded on the live page too (+ <noscript> + FAQPage)
 
 
 def game_seo_ld(g):
@@ -376,8 +402,6 @@ def game_seo_ld(g):
     ld = game_ld(g)
     ld[0].update({'additionalType': 'https://schema.org/VideoGame', 'interactivityType': 'active', 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'},
                   'name': S['title'], 'keywords': 'Deutsch lernen, Lernspiel, ' + g['level'], 'learningResourceType': ['Lernspiel', 'Interaktive Übung']})
-    ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
-        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in S['faq']]})
     return ld
 
 
@@ -459,7 +483,7 @@ EXTRA['lid'] = (EXTRA.get('lid', '') + '''
 <ul><li>33 Fragen, 60 Minuten, zu jeder Frage 4 Antworten – eine ist richtig.</li>
 <li>30 Fragen sind für ganz Deutschland, 3 Fragen zu deinem Bundesland.</li>
 <li>Orientierungskurs: bestanden mit mindestens 15 richtigen Antworten. Einbürgerungstest: bestanden mit mindestens 17 richtigen Antworten.</li></ul>
-<p>Stand: 11.11.2026, Quelle: Bundesamt für Migration und Flüchtlinge (BAMF). Mehr: <a href="/pruefungsinfo/lid/">Aufbau, Anmeldung und Kosten</a>.</p>
+<p>Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · Stand: 11.11.2026, Quelle: Bundesamt für Migration und Flüchtlinge (BAMF). Mehr: <a href="/pruefungsinfo/lid/">Aufbau, Anmeldung und Kosten</a>.</p>
 <p>Üben: <a href="/simulation/lid/">Test mit 33 Fragen simulieren</a> · <a href="/spiele/lid-pruefung/">LiD-Quizshow</a> · <a href="/spiele/lid-staat/">Wer macht was im Staat?</a> · <a href="/spiele/lid-zeitstrahl/">Zeitstrahl Deutschland</a>.</p>
 <p>Die Fragen stammen aus dem öffentlichen Fragenkatalog des BAMF. Diese Website ist nicht vom BAMF.</p>
 ''') + answer_html('lid')
@@ -637,6 +661,40 @@ for route, t, dsc in SECTIONS:
     card(t, dsc, os.path.join(R, O, route + '.jpg'))
     faq = [(q.format(**FAQ_FILL), a.format(**FAQ_FILL)) for q, a in AREA_FAQ.get(route, [])]
     urls.append(stub(route, t, dsc, f'{O}/{route}.jpg', EXTRA.get(route, ''), EXTRA_LD.get(route), faq))
+# AEO/GEO for every game and reading-book page: short answer under the H1 + author/date line (stub() via KURZ).
+# Facts only from the game/book data; "Stand" = date of the last git commit of the file the content comes from.
+def git_day(rel):
+    d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', rel], cwd=R, capture_output=True, text=True).stdout.strip()
+    return f'{d[8:10]}.{d[5:7]}.{d[:4]}' if d else ''
+
+
+def first_words(text, n=60):
+    '''whole sentences up to n words (at least the first sentence)'''
+    out = []
+    for sent in re.split(r'(?<=[.!?])\s+', text.strip()):
+        if out and len(' '.join(out + [sent]).split()) > n:
+            break
+        out.append(sent)
+    return ' '.join(out)
+
+
+GAME_FILE = {'b2': 'spiele/b2.js', 'alltag': 'spiele/alltag.js', 'lid': 'spiele/lid-spiele.js'}
+for g in GAMES:
+    src = next((f for f in (f'spiele/{g["id"]}.js', GAME_FILE.get(g['cat'])) if f and os.path.exists(os.path.join(R, f))), None)
+    day = git_day(src) if src else ''
+    if day and f'spiele/{g["id"]}' not in KURZ:
+        if g['id'] in GAME_SEO:
+            txt = f'{GAME_SEO[g["id"]]["lead"]} {g["intro"]}'
+        else:
+            txt = (f'„{g["title"]}“ ist ein kostenloses Lernspiel zum Deutschlernen für Niveau {g["level"]} '
+                   f'(Bereich: {CAT_TXT.get(g["cat"], "Lernspiel")}). {g["desc"]} Das Spiel läuft im Browser auf Handy und Computer, ohne Anmeldung.')
+        KURZ[f'spiele/{g["id"]}'] = {'text': first_words(txt), 'stand': day}
+for b in LB:
+    day = git_day(f'lesebuch/{b["id"]}.json')
+    if day and f'lesen/buch/{b["id"]}' not in KURZ:
+        KURZ[f'lesen/buch/{b["id"]}'] = {'stand': day, 'text': first_words(
+            f'„{b["title"]}“ ist ein kostenloses Lesebuch für Deutschlernende auf Niveau {b["level"]} aus der Reihe „Holunderhof 7“: '
+            f'{len(b["chapters"])} Geschichten aus einem Haus in Essen, mit Worterklärungen, Übungen nach jedem Kapitel und PDF. ' + b['intro'])}
 for b in LB:
     lb_og(b)
     urls.append(stub(f'lesen/buch/{b["id"]}', f'{b["title"]} – Lesebuch Deutsch {b["level"]}', f'Kostenloses Lesebuch Deutsch {b["level"]}: {b["subtitle"]}. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.', f'{O}/lesebuch-{b["id"]}.jpg', lb_html(b), lb_ld(b)))
@@ -655,15 +713,22 @@ urls.append(stub('simulation/lid', 'Einbürgerungstest online üben: 33 Fragen m
 for g in GAMES:
     if g['id'] in GAME_SEO:
         S = GAME_SEO[g['id']]
-        urls.append(stub('spiele/' + g['id'], S['title'], S['desc'], f"{O}/{GAME_OG.get(g['id'], 'spiele.jpg')}", game_seo_html(g['id']) + game_html(g), game_seo_ld(g)))
+        urls.append(stub('spiele/' + g['id'], S['title'], S['desc'], f"{O}/{GAME_OG.get(g['id'], 'spiele.jpg')}", game_seo_html(g['id']) + game_html(g), game_seo_ld(g), S['faq']))
         continue
-    urls.append(stub('spiele/' + g['id'], game_title(g), f"{g['desc']} Lernspiel {g['level']}: kostenlos, ohne Anmeldung, auch auf dem Handy.", f"{O}/{GAME_OG.get(g['id'], 'spiele.jpg')}", game_html(g), game_ld(g)))
+    urls.append(stub('spiele/' + g['id'], game_title(g), f"{g['desc']} Lernspiel {g['level']}: kostenlos, ohne Anmeldung, auch auf dem Handy" + (" und am Computer." if len(g['desc']) < 58 else "."), f"{O}/{GAME_OG.get(g['id'], 'spiele.jpg')}", game_html(g), game_ld(g)))
 for k in P:
     sub = f"{k['level']} · {k['target']} · {k['pages']} Seiten PDF" + (f" · {k['price']}" if k.get('price') else '')
     card(k['title'], sub, os.path.join(R, O, 'paket-' + k['id'] + '.jpg'), pic=os.path.join(R, k['img']), kicker='Lernpaket' if k['group'] != 'lehrende' else 'Für Lehrkräfte')
     urls.append(stub('lernpakete/' + k['id'], k['title'], k['desc'], f"{O}/paket-{k['id']}.jpg", pack_html(k)))
-open(os.path.join(R, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+# robots.txt: everyone may crawl; AI search/answer crawlers are named explicitly (GEO/AEO)
+AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+           'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot']
+robots = 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\n' for b in AI_BOTS) + 'Allow: /\n\n' \
+    + f'Sitemap: {SITE}/sitemap.xml\n# Overview for AI assistants: {SITE}/llms.txt (full list: {SITE}/llms-full.txt)\n'
+open(os.path.join(R, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(robots)
 print(len(urls), 'Seiten')
 # readable content pages (songs, LiD questions, simulations, legal pages) are built next;
 # its last step runs tools/build-sitemap.js, which writes sitemap.xml (with <lastmod>)
 subprocess.run([sys.executable, '-X', 'utf8', os.path.join(R, 'tools', 'make-seo-pages.py')], cwd=R, check=True)  # same Python (works on Windows too)
+# llms-full.txt (llms.txt + every page from the fresh sitemap) for AI assistants
+subprocess.run([sys.executable, '-X', 'utf8', os.path.join(R, 'tools', 'make-llms-full.py')], cwd=R, check=True)

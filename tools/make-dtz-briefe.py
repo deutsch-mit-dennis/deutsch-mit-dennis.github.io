@@ -11,6 +11,8 @@ import os
 import re
 import subprocess
 
+from page_write import write_page  # noqa: E402 (tools/ is on sys.path when run as a script)
+
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://deutsch-mit-dennis.de"
 e = html.escape
@@ -56,6 +58,10 @@ def letter(paras):
     return '<div class="letter">' + "".join(f"<p>{e(p)}</p>" for p in paras) + "</div>"
 
 
+# last content check of the letters (JSON-LD dateModified + visible "Stand" line) – change when briefe.json changes
+UPDATED, UPDATED_DE = "2026-12-11", "11.12.2026"
+
+
 def build(b):
     url = f"{SITE}/dtz-schreiben/{b['slug']}/"
     ld = [
@@ -66,7 +72,7 @@ def build(b):
         {"@context": "https://schema.org", "@type": "LearningResource", "name": b["title"], "description": b["description"],
          "url": url, "inLanguage": "de", "educationalLevel": "A2–B1", "isAccessibleForFree": True,
          "learningResourceType": "Musterbrief", "teaches": "DTZ Schreiben: " + b["name"],
-         "author": {"@type": "Person", "@id": SITE + "/#dennis", "name": "Dennis Prudnikau"}},
+         "author": {"@type": "Person", "@id": SITE + "/#dennis", "name": "Dennis Prudnikau"}, "dateModified": UPDATED},
     ]
     others = "".join(f'<li><a href="/dtz-schreiben/{o["slug"]}/">{e(o["name"])}</a></li>' for o in D if o["slug"] != b["slug"])
     a = b["aufgabe"]
@@ -119,6 +125,7 @@ def build(b):
 <h3>Weitere Musterbriefe</h3><ul class="more">{others}</ul>
 <p><a class="btn" href="/#training/dtz-schreiben">✍️ Brief in der App schreiben</a></p>
 </section>
+<p class="note">Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · Stand: {UPDATED_DE}</p>
 </main>
 <footer><a href="/">deutsch-mit-dennis.de</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a><p>Übungsmaterial im Stil des DTZ · created by D.Prudnikau</p></footer>
 </body>
@@ -129,7 +136,7 @@ def build(b):
 for b in D:
     out = os.path.join(R, "dtz-schreiben", b["slug"], "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w", encoding="utf-8", newline="\n").write(build(b))
+    write_page(out, build(b))  # also adds the support cup (kaffee.js) like every generated page
     print(f"/dtz-schreiben/{b['slug']}/  A2 {words(b['a2'])} Wörter, B1 {words(b['b1'])} Wörter")
 
 # link list on the hub page

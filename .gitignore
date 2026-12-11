@@ -5,3 +5,9 @@ qa-out/
 
 # local secrets (API keys) – never commit
 .env
+
+# local SEO backups (never publish)
+_seo-backup-*/
+
+# local SEO audit scripts and results (never publish)
+_seo-tools/

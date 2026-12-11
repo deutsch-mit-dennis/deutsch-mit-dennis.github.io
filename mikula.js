@@ -66,6 +66,7 @@
       <div class="mk-list" aria-busy="true"><p class="dm-hint">Folgen werden geladen …</p></div>
       <p class="mk-note">Mikula ist eine KI-Figur. Bild und Stimme von Mikula sind KI-generiert, die Erklärungen spricht Dennis.</p>
     </section>`;
+    if (DM.addKurz) DM.addKurz(); // short answer + author line from the generated copy (/mikula/, /witz/)
     load().then((items) => {
       const list = main.querySelector(".mk-list");
       if (!list) return;

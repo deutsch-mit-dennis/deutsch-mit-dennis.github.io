@@ -440,6 +440,7 @@
       <div class="wz-past">${past.map((x) => `<article class="wz-card is-small"><div class="wz-head"><h3>${esc(dateLabel(x.iso))}</h3><span class="wz-lvl">${x.j.lvl}</span></div>${block(x.j, "d" + x.n)}</article>`).join("")}</div>
       <p class="wz-foot">Morgen gibt es einen neuen Witz. Schau wieder vorbei! 🙂</p>
     </section>`;
+    if (DM.addKurz) DM.addKurz(); // short answer + author line from the generated copy (/mikula/, /witz/)
   }
 
   async function translate(btn) {

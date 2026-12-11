@@ -493,7 +493,9 @@
     hero.innerHTML =
       '<p class="kt-kicker"><span>Tag ' + esc(D.nr) + ' · ' + esc(weekday) + ', ' + deDate(D.date) + '</span>' +
       (D.level ? '<span class="kt-badge">' + esc(D.level) + '</span>' : '') + '</p>' +
-      '<h1>' + D.title + '</h1>';
+      '<h1>' + D.title + '</h1>' +
+      // author + date of the last real change of the day's data (body data-updated, written by tools/kurstagebuch/seo_head.py)
+      '<p class="kt-byline">Von Dennis Prudnikau, DaZ-Lehrer und Prüfer · Stand: ' + deDate(document.body.dataset.updated || D.date) + '</p>';
     var actions = el('div', 'kt-row kt-actions kt-noprint');
     var go = el('a', 'kt-btn kt-big', lbl('practice', '✏️'));
     go.href = uebenUrl;

@@ -25,7 +25,7 @@ const HOME_DEPENDS = ['index.html', 'site.js', 'site-data.js', 'neu.json'];
 function walk(dir, out) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.isDirectory()) {
-      if (dir === ROOT && (SKIP_TOP.has(e.name) || e.name.startsWith('.'))) continue;
+      if (dir === ROOT && (SKIP_TOP.has(e.name) || e.name.startsWith('.') || e.name.startsWith('_seo-backup'))) continue;
       walk(path.join(dir, e.name), out);
     } else if (e.name === 'index.html') {
       out.push(path.relative(ROOT, path.join(dir, e.name)).split(path.sep).join('/'));

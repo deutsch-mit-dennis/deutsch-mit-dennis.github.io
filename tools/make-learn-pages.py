@@ -175,6 +175,9 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, stand=None,
         b.setdefault("dateModified", TODAY_ISO)
         if b.get("@type") in ("LearningResource", "Course", "FAQPage", "ItemList", "Article"):
             b.setdefault("author", dict(AUTHOR))
+    if not any("author" in b for b in blocks[1:]):  # E-E-A-T/GEO: author + dateModified on every page
+        blocks.append({"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title,
+                       "inLanguage": "de", "isPartOf": {"@id": SITE + "/#website"}, "author": dict(AUTHOR), "dateModified": TODAY_ISO})
     if "Stand:" not in body:
         body += f'\n<p class="small stand">Stand: {e(stand or TODAY_DE)}</p>'
     ld = "\n".join(
@@ -428,6 +431,8 @@ for i, l in enumerate(LS):
     if len(title) >= 60:
         title = f"{name} – Deutsch {l['level']} Lektion"
     desc = f"Deutsch {l['level']}: {l['goal']} Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos."
+    if len(desc) < 120:  # SEO 2026-12-11: descriptions under 120 characters waste the snippet
+        desc += " Ohne Anmeldung, auch auf dem Handy."
     urls.append(
         page(
             path,
@@ -695,6 +700,8 @@ for sid, st in D["listening"].items():
         base,
     )
     desc = f"{len(st['items'])} Hörtexte Deutsch {lv} zum kostenlosen Üben: {th} – mit Fragen, Text zum Mitlesen und Lösungen."
+    if len(desc) < 120:  # SEO 2026-12-11
+        desc += " Ohne Anmeldung, auch auf dem Handy."
     urls.append(
         page(
             path,

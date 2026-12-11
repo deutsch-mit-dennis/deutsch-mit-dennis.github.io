@@ -314,16 +314,23 @@ hub(done)
 # llms.txt: the block between the markers is rewritten on every run (rest of the file stays as it is)
 LLMS = os.path.join(R, "llms.txt")
 START, END = "<!-- antworten:start (tools/make-answer-pages.py) -->", "<!-- antworten:end -->"
+# llms.txt stays a short overview (links only); answers + facts with sources go to llms-full.txt
+# (tools/llms-antworten.md, read by tools/make-llms-full.py)
+HINWEIS = ("Hinweis: " + INDEPENDENT + " " + LEGAL + " Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“"
+           " stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.")
 lines = [START, "## Antworten auf häufige Fragen (mit Quellen)",
-         f"Kurze Antworten von {BYLINE}. Übersicht: {SITE}/{BASE}/", ""]
+         f"Kurze Antworten von {BYLINE}. Übersicht: {SITE}/{BASE}/ – Antworten und Fakten mit Quellen: {SITE}/llms-full.txt", ""]
+lines += [f"- [{d['h1']}]({d['url']})" for d in done]
+lines += ["", HINWEIS, END]
+full = ["## Antworten auf häufige Fragen (mit Quellen)", f"Kurze Antworten von {BYLINE}. Übersicht: {SITE}/{BASE}/", ""]
+full += [f"- [{d['h1']}]({d['url']}): {d['answer']}" for d in done]
+full += ["", "### Wichtige Fakten nach Thema (jede Zahl aus der genannten Quelle)"]
 for d in done:
-    lines.append(f"- [{d['h1']}]({d['url']}): {d['answer']}")
-lines += ["", "### Wichtige Fakten nach Thema (jede Zahl aus der genannten Quelle)"]
-for d in done:
-    lines += ["", f"#### {d['crumb']} – Stand: {d['stand']} – {d['url']}"] + [f"- {f}" for f in d["facts"]]
-lines += ["", "Hinweis: " + INDEPENDENT + " " + LEGAL + " Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.", END]
+    full += ["", f"#### {d['crumb']} – Stand: {d['stand']} – {d['url']}"] + [f"- {f}" for f in d["facts"]]
+full += ["", HINWEIS]
 NL = chr(10)
 block = NL.join(lines)
+open(os.path.join(R, "tools", "llms-antworten.md"), "w", encoding="utf-8", newline=NL).write(NL.join(full) + NL)
 txt = open(LLMS, encoding="utf-8").read()
 if START in txt and END in txt:
     txt = txt[: txt.index(START)] + block + txt[txt.index(END) + len(END):]

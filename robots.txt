@@ -1,3 +1,19 @@
 User-agent: *
 Allow: /
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://deutsch-mit-dennis.de/sitemap.xml
+# Overview for AI assistants: https://deutsch-mit-dennis.de/llms.txt (full list: https://deutsch-mit-dennis.de/llms-full.txt)

@@ -94,6 +94,10 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="art
         for i, (n, p) in enumerate([("Start", "")] + crumbs)
     ]
     # BreadcrumbList on every page; extra_ld adds more blocks (e.g. LearningResource)
+    extra_ld = [] if not extra_ld else extra_ld if isinstance(extra_ld, list) else [extra_ld]
+    if not any("author" in b for b in extra_ld):  # E-E-A-T/GEO: author + dateModified on every page
+        extra_ld = extra_ld + [{"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title,
+                                "inLanguage": "de", "isPartOf": {"@id": SITE + "/#website"}, "author": PERSON, "dateModified": MODIFIED}]
     ld = "\n".join(
         '<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False) + "</script>"
         for b in [
@@ -119,6 +123,7 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="art
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}/assets/og/{og}.jpg">
 <link rel="icon" href="/favicon.svg">
 {head}{ld}
 <style>{CSS}</style>
@@ -152,6 +157,7 @@ def learning_resource(path, name, desc, level, kind):
         "learningResourceType": kind,
         "provider": {"@type": "EducationalOrganization", "name": "Deutsch mit Dennis", "url": SITE + "/"},
         "author": PERSON,
+        "publisher": {"@id": SITE + "/#org"},
     }
 
 
@@ -201,6 +207,7 @@ def lid_quiz(path, qs, name, desc=None):
         "isBasedOn": LID_SOURCE,
         "provider": {"@type": "EducationalOrganization", "name": "Deutsch mit Dennis", "url": SITE + "/"},
         "author": PERSON,
+        "publisher": {"@id": SITE + "/#org"},
         "hasPart": [lid_question(q) for q in qs],
     }
     if desc:
@@ -277,9 +284,22 @@ for i, s in enumerate(songs):
                 else ""
             )
         )
+    # AEO/GEO short answer (definition sentence + what is on the page), facts only from lieder-data.js
+    theme_, gram_ = s.get("theme", "").rstrip(". "), s.get("grammar", "").rstrip(". ")
+    parts = [f"„{s['title']}“ ist ein Lied zum Deutschlernen für Niveau {s['level']}.",
+             f"Thema: {theme_}." if theme_ else "", f"Grammatik: {gram_}." if gram_ else "",
+             f"Auf dieser Seite findest du den ganzen Liedtext{f', {nvoc} wichtige Wörter mit Erklärung' if nvoc else ''}"
+             + (f" und einen Lückentext mit {ngap} Sätzen und Lösungen" if ngap else "") + ".",
+             "Anhören und mitsingen kannst du in der Lern-App von Deutsch mit Dennis."]
+    for drop in (4, 2, 1):  # keep the short answer at about 40-60 words: drop the least important parts first
+        if len(" ".join(parts).split()) <= 60:
+            break
+        parts[drop] = ""
+    kurz = " ".join(x for x in parts if x)
     body = f"""<h1>{e(s["title"])}</h1>
+<p class="lead">{e(kurz)}</p>
 <p><span class="tag">Niveau {e(s["level"])}</span><span class="tag">Lied zum Deutschlernen</span></p>
-<p class="lead">{e(s.get("intro", ""))}</p>
+<p>{e(s.get("intro", ""))}</p>
 <p><a class="btn" href="/#lieder/{e(s["id"])}">▶ Lied anhören und üben</a></p>
 <h2>Das lernst du mit diesem Lied</h2>
 <ul class="list"><li><b>Thema:</b> {e(s.get("theme", ""))}</li><li><b>Grammatik:</b> {e(s.get("grammar", ""))}</li><li><b>Niveau:</b> {e(s["level"])}</li>{f"<li><b>Wortschatz:</b> {nvoc} Wörter aus dem Lied</li>" if nvoc else ""}{f"<li><b>Übung:</b> {ngap} Sätze im Lückentext mit Lösungen</li>" if ngap else ""}</ul>
@@ -303,6 +323,7 @@ for i, s in enumerate(songs):
             body,
             [("Lieder", "lieder"), (s["title"], f"lieder/{s['id']}")],
             "lieder",
+            extra_ld=learning_resource(f"lieder/{s['id']}", f"Lied: {s['title']}", seo_desc(desc), s["level"], ["Lied", "Liedtext", "Lückentext"]),
         )
     )
 
@@ -322,7 +343,7 @@ urls.append(
     page(
         "lieder/alle",
         "Alle Lieder zum Deutschlernen (A1–C1)",
-        f"{len(songs)} Lieder zum Deutschlernen von A1 bis C1 mit Liedtext, Wortschatz und Lückentext – kostenlos.",
+        f"{len(songs)} eigene Lieder zum Deutschlernen von A1 bis C1, sortiert nach Niveau: jedes mit Liedtext, Wortschatz und Lückentext – kostenlos, ohne Anmeldung.",
         body,
         [("Lieder", "lieder"), ("Alle Lieder", "lieder/alle")],
         "lieder",
@@ -363,6 +384,8 @@ STATE_GROUPS = [g for g in groups if g[0] in SHORT]
 
 
 CUR = ' aria-current="page"'
+# visible author + date line (GEO): same date as dateModified in the JSON-LD (day of the generator run)
+BYLINE = f'<p class="small">Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · Stand: {STAND_DE}</p>'
 
 
 def pager(cur):
@@ -407,8 +430,13 @@ def prevnext(cur):
 
 for slug, name, qs in groups:
     body = (
-        f'<h1>{"Einbürgerungstest und Leben in Deutschland: " if slug in SHORT else "Leben in Deutschland – "}{e(name)}</h1><p class="lead">Fragen aus dem offiziellen Gesamtfragenkatalog mit der richtigen Antwort (✓) und einer kurzen Erklärung. '
+        f'<h1>{"Einbürgerungstest und Leben in Deutschland: " if slug in SHORT else "Leben in Deutschland – "}{e(name)}</h1><p class="lead">'
+        + (f"Hier findest du die 10 Fragen für {e(name[len('Fragen '):])} aus dem offiziellen Gesamtfragenkatalog des BAMF. Im Test „Leben in Deutschland“ und im Einbürgerungstest sind 3 von 33 Fragen zu deinem Bundesland. "
+           if slug in SHORT else
+           f"Hier findest du die {e(name)} der 300 allgemeinen Fragen aus dem offiziellen Gesamtfragenkatalog des BAMF für den Test „Leben in Deutschland“ und den Einbürgerungstest. ")
+        + "Zu jeder Frage siehst du die richtige Antwort (✓) und eine kurze Erklärung. "
         "Üben mit Lernmodus, Wiederholung und Prüfungssimulation kannst du kostenlos in der Lern-App.</p>"
+        + BYLINE +
         '<p><a class="btn" href="/#lid">▶ Fragen interaktiv üben</a></p>'
         + '<p>Prüfung simulieren: <a href="/simulation/lid/">Einbürgerungstest online üben (33 Fragen mit Uhr)</a></p>'
         + prevnext(slug)
@@ -465,9 +493,10 @@ for i, q in enumerate(singles):
         + "</ul>"
     )
     body = (
-        f'<h1>Leben in Deutschland – Frage {nr}</h1>'
-        f'<p class="lead"><b>Antwort:</b> {e(answer_text(q))}</p>'
-        f'<div class="q"><h2 style="font-size:1.15rem;margin-top:0">{e(q["q"])}</h2>{f"<div>{imgs}</div>" if imgs else ""}<ol type="1">{lis}</ol></div>'
+        f'<h1 style="font-size:{'1.2rem' if len(q["q"]) > 120 else 'clamp(1.3rem,5vw,1.8rem)'}">Leben in Deutschland Frage {nr}: {e(" ".join(q["q"].split()))}</h1>'
+        f'<p class="lead"><b>Antwort:</b> {e(answer_text(q))} Frage {nr} gehört zu den 300 allgemeinen Fragen aus dem offiziellen Gesamtfragenkatalog für den Test „Leben in Deutschland“ und den Einbürgerungstest.{" Im Test gibt es zu jeder Frage 4 Antworten, eine davon ist richtig." if len(answer_text(q).split()) < 22 else ""}</p>'
+        + BYLINE +
+        f'<div class="q"><h2 style="font-size:1.15rem;margin-top:0">Welche Antwort ist richtig?</h2>{f"<div>{imgs}</div>" if imgs else ""}<ol type="1">{lis}</ol></div>'
         f'<p><b>Richtige Antwort:</b> {e(right)}</p>'
         + (f'<h2>Warum?</h2><p>{e(why)}</p>' if why else "")
         + f'<p class="pn">{prev_a}{next_a}</p>'
@@ -499,17 +528,38 @@ for i, q in enumerate(singles):
     )
 
 body = (
-    '<h1>Leben in Deutschland: alle Fragen mit Antworten</h1><p class="lead">Der Test „Leben in Deutschland“ hat 33 Fragen: 30 aus den 300 allgemeinen Fragen und 3 Fragen zu deinem Bundesland. '
+    '<h1>Leben in Deutschland: alle Fragen mit Antworten</h1><p class="lead">Der Test „Leben in Deutschland“ ist der Abschlusstest im Orientierungskurs und hat 33 Fragen: 30 aus den 300 allgemeinen Fragen und 3 Fragen zu deinem Bundesland. '
     f"Hier findest du die 300 allgemeinen Fragen nach Nummern geordnet und die 10 Fragen für jedes der {len(STATE_GROUPS)} Bundesländer – jeweils mit der richtigen Antwort und einer kurzen Erklärung.</p>"
+    + BYLINE +
     '<p><a class="btn" href="/#lid">▶ Kostenlos üben mit Prüfungssimulation</a></p><ul class="list">'
     + "".join(
         f'<li><a href="/lid/{slug}/">{e(name)}</a> <span class="muted">– {e(qs[0]["q"][:70])} …</span></li>'
         for slug, name, qs in groups
     )
     + "</ul>"
+)
+# visible FAQ + FAQPage (same text). Facts only from pruefung-fakten.js (block "lid", sources BAMF, Stand 11.11.2026)
+LID_FAQ = [
+    ("Wie viele Fragen hat der Fragenkatalog?",
+     "Der Gesamtfragenkatalog hat 300 allgemeine Fragen für ganz Deutschland und 10 Fragen für jedes Bundesland. Alle Fragen sind öffentlich."),
+    ("Wie viele Fragen kommen im Test dran?",
+     "33 Fragen in 60 Minuten: 30 Fragen für ganz Deutschland und 3 Fragen zu deinem Bundesland. Zu jeder Frage gibt es 4 Antworten, eine ist richtig."),
+    ("Ab wie vielen richtigen Antworten habe ich bestanden?",
+     "Im Orientierungskurs (Test „Leben in Deutschland“) mit mindestens 15 richtigen Antworten, im Einbürgerungstest mit mindestens 17 richtigen Antworten."),
+    ("Sind die Erklärungen vom BAMF?",
+     "Nein. Fragen und Antworten stammen aus dem öffentlichen Gesamtfragenkatalog des BAMF. Die kurzen Erklärungen („Warum?“) sind von Deutsch mit Dennis. Diese Website ist nicht vom BAMF."),
+]
+body += (
+    "<h2>Häufige Fragen zum Fragenkatalog</h2>"
+    + "".join(f"<h3>{e(q_)}</h3><p>{e(a_)}</p>" for q_, a_ in LID_FAQ)
+    + '<p class="small">Stand: 11.11.2026, Quelle: Bundesamt für Migration und Flüchtlinge (BAMF). Mehr: <a href="/pruefungsinfo/lid/">Aufbau, Anmeldung und Kosten</a>.</p>'
     + answer_html("lid")
     + quelle
 )
+LID_FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [
+    {"@type": "Question", "name": q_, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q_, a_ in LID_FAQ]}
+LID_LIST_LD = {"@context": "https://schema.org", "@type": "ItemList", "name": "Leben in Deutschland: Fragengruppen", "itemListElement": [
+    {"@type": "ListItem", "position": k + 1, "url": f"{SITE}/lid/{slug}/", "name": name} for k, (slug, name, _) in enumerate(groups)]}
 LID_ALL_DESC = "Leben in Deutschland Test: alle 300 allgemeinen Fragen und die Fragen aller 16 Bundesländer mit richtigen Antworten und kurzer Erklärung. Kostenlos üben."
 urls.append(
     page(
@@ -519,7 +569,7 @@ urls.append(
         body,
         [("Leben in Deutschland", "lid"), ("Alle Fragen", "lid/fragen")],
         "lid",
-        learning_resource("lid/fragen", "Leben in Deutschland Test: alle Fragen mit Antworten", LID_ALL_DESC, LID_LEVEL, "Quiz"),
+        [learning_resource("lid/fragen", "Leben in Deutschland Test: alle Fragen mit Antworten", LID_ALL_DESC, LID_LEVEL, "Quiz"), LID_LIST_LD, LID_FAQ_LD],
     )
 )
 

@@ -1,23 +1,387 @@
 {
-  "_comment": "Short Q&A for the four area pages (start tiles: Musik hören, Lernen, Spielen, Prüfung). Shown folded at the bottom of /lieder/, /kurs/, /spiele/, /pruefung/ + FAQPage JSON-LD. Used by tools/make-share-pages.py (lieder, spiele, pruefung) and tools/make-learn-pages.py (kurs). Facts only from existing site texts. {songs} and {games} are filled in by the generator.",
+  "_comment": "Short Q&A for area pages (start tiles + exam/learning landing pages, since 2026-12-11). Shown folded at the bottom of /lieder/, /kurs/, /spiele/, /pruefung/, /lid/ + FAQPage JSON-LD. Used by tools/make-share-pages.py (lieder, spiele, pruefung) and tools/make-learn-pages.py (kurs). Facts only from existing site texts. {songs} and {games} are filled in by the generator. _kurz: short answer (40-60 words, AEO) + \"Stand\" date + optional schema block per route, used by tools/make-share-pages.py (stub).",
   "lieder": [
-    ["Wie lerne ich mit den Liedern Deutsch?", "Hör das Lied, lies den Text mit und sing mit. Zu jedem Lied gibt es Wortschatz, Aufgaben und Lösungen."],
-    ["Für welches Niveau sind die Lieder?", "Es gibt {songs} eigene Lieder von A1 bis C1. Wähle zuerst dein Niveau."],
-    ["Wer hat die Lieder gemacht?", "Die Texte schreibt Dennis. Musik und Gesang sind mit KI erstellt (Suno). Alle Lieder sind kostenlos und ohne Anmeldung."]
+    [
+      "Wie lerne ich mit den Liedern Deutsch?",
+      "Hör das Lied, lies den Text mit und sing mit. Zu jedem Lied gibt es Wortschatz, Aufgaben und Lösungen."
+    ],
+    [
+      "Für welches Niveau sind die Lieder?",
+      "Es gibt {songs} eigene Lieder von A1 bis C1. Wähle zuerst dein Niveau."
+    ],
+    [
+      "Wer hat die Lieder gemacht?",
+      "Die Texte schreibt Dennis. Musik und Gesang sind mit KI erstellt (Suno). Alle Lieder sind kostenlos und ohne Anmeldung."
+    ]
   ],
   "kurs": [
-    ["Welcher Kurs passt zu mir?", "Mach den Einstufungstest. Er dauert fünf Minuten und zeigt dir, mit welchem Kurs du anfängst: A0, A1, A2, B1 oder B2."],
-    ["Wie läuft ein Kurs?", "Jeder Kurs ist eine feste Reihe kleiner Schritte, zum Beispiel Wörter, Lektion, Grammatik, Hören, Sprechen, Schreiben und Wiederholung. Der Kurs zeigt dir immer den nächsten Schritt."],
-    ["Brauche ich ein Konto?", "Nein. Die Kurse sind kostenlos und ohne Anmeldung. Dein Lernstand bleibt nur im Browser auf deinem Gerät."]
+    [
+      "Welcher Kurs passt zu mir?",
+      "Mach den Einstufungstest. Er dauert fünf Minuten und zeigt dir, mit welchem Kurs du anfängst: A0, A1, A2, B1 oder B2."
+    ],
+    [
+      "Wie läuft ein Kurs?",
+      "Jeder Kurs ist eine feste Reihe kleiner Schritte, zum Beispiel Wörter, Lektion, Grammatik, Hören, Sprechen, Schreiben und Wiederholung. Der Kurs zeigt dir immer den nächsten Schritt."
+    ],
+    [
+      "Brauche ich ein Konto?",
+      "Nein. Die Kurse sind kostenlos und ohne Anmeldung. Dein Lernstand bleibt nur im Browser auf deinem Gerät."
+    ]
   ],
   "spiele": [
-    ["Welche Spiele gibt es?", "Mehr als 30 Lernspiele, zum Beispiel zu der, die, das, Satzbau, Uhrzeit, Verben und Leben in Deutschland – darunter drei Spiele mit Geschichte: Lino läuft, Neu in Deutschland und Mikula."],
-    ["Für welches Niveau sind die Spiele?", "Für A1 bis B2, Lino läuft und Neu in Deutschland bis C1. Bei jedem Spiel steht das Niveau."],
-    ["Kosten die Spiele etwas?", "Nein. Alle Spiele sind kostenlos, ohne Anmeldung und laufen im Browser auf Handy und Computer."]
+    [
+      "Welche Spiele gibt es?",
+      "Mehr als 30 Lernspiele, zum Beispiel zu der, die, das, Satzbau, Uhrzeit, Verben und Leben in Deutschland – darunter drei Spiele mit Geschichte: Lino läuft, Neu in Deutschland und Mikula."
+    ],
+    [
+      "Für welches Niveau sind die Spiele?",
+      "Für A1 bis B2, Lino läuft und Neu in Deutschland bis C1. Bei jedem Spiel steht das Niveau."
+    ],
+    [
+      "Kosten die Spiele etwas?",
+      "Nein. Alle Spiele sind kostenlos, ohne Anmeldung und laufen im Browser auf Handy und Computer."
+    ]
   ],
   "pruefung": [
-    ["Für welche Prüfungen kann ich hier üben?", "Für den DTZ, den Test „Leben in Deutschland“ und den Einbürgerungstest, telc Deutsch B1 und B2 sowie den Deutsch-Test für den Beruf (DTB) B1 und B2."],
-    ["Gibt es Probeprüfungen mit Zeit?", "Ja. Die Modelltests laufen mit echter Zeit, Punkten und Lösungen. Es sind eigene Aufgaben im Stil der Prüfung, keine offiziellen Aufgaben."],
-    ["Wer hat die Übungen gemacht?", "Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB. Die Seite ist kein Angebot von g.a.s.t., telc oder BAMF."]
-  ]
+    [
+      "Für welche Prüfungen kann ich hier üben?",
+      "Für den DTZ, den Test „Leben in Deutschland“ und den Einbürgerungstest, telc Deutsch B1 und B2 sowie den Deutsch-Test für den Beruf (DTB) B1 und B2."
+    ],
+    [
+      "Gibt es Probeprüfungen mit Zeit?",
+      "Ja. Die Modelltests laufen mit echter Zeit, Punkten und Lösungen. Es sind eigene Aufgaben im Stil der Prüfung, keine offiziellen Aufgaben."
+    ],
+    [
+      "Wer hat die Übungen gemacht?",
+      "Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB. Die Seite ist kein Angebot von g.a.s.t., telc oder BAMF."
+    ]
+  ],
+  "lid": [
+    [
+      "Was ist der Unterschied zwischen dem Test „Leben in Deutschland“ und dem Einbürgerungstest?",
+      "Der Test „Leben in Deutschland“ ist der Abschlusstest im Orientierungskurs. Den Einbürgerungstest macht man für die Einbürgerung. Beide sind gleich aufgebaut und nutzen denselben öffentlichen Fragenkatalog des BAMF (Stand: 11.11.2026)."
+    ],
+    [
+      "Wie viele Fragen muss ich richtig beantworten?",
+      "Der Test hat 33 Fragen. Im Orientierungskurs hast du mit mindestens 15 richtigen Antworten bestanden, im Einbürgerungstest mit mindestens 17 (Stand: 11.11.2026, Quelle: BAMF)."
+    ],
+    [
+      "Was kostet der Einbürgerungstest?",
+      "Der Einbürgerungstest kostet 25 Euro. Du meldest dich bei einer Prüfstelle des BAMF an (Stand: 11.11.2026, Quelle: BAMF)."
+    ],
+    [
+      "Kann ich hier alle Fragen kostenlos üben?",
+      "Ja. Alle 310 Fragen mit Lösung, Lernmodus und eine Testsimulation mit 33 Fragen sind kostenlos. Die Fragen stammen aus dem öffentlichen Fragenkatalog des BAMF; diese Website ist nicht vom BAMF."
+    ]
+  ],
+  "simulation": [
+    [
+      "Was ist ein Modelltest?",
+      "Ein Modelltest ist eine Probeprüfung mit gleichem Aufbau, gleicher Zeit und gleichen Punkten wie die echte Prüfung. Die Aufgaben hier sind eigene Aufgaben im Stil der Prüfung, keine Originalaufgaben von telc, g.a.s.t. oder BAMF."
+    ],
+    [
+      "Wie viele Punkte brauche ich bei telc Deutsch B1 oder B2?",
+      "Du brauchst 60 % im schriftlichen Teil (135 von 225 Punkten) und 60 % im mündlichen Teil (45 von 75 Punkten). Stand der Prüfungsangaben: 11.11.2026, Details in den Prüfungsinfos."
+    ],
+    [
+      "Wann habe ich den DTB B1 oder DTB B2 bestanden?",
+      "Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du mit mindestens 144 Punkten, also 60 %. Stand der Prüfungsangaben: 11.11.2026."
+    ],
+    [
+      "Kosten die Modelltests etwas?",
+      "Nein. Alle Modelltests sind kostenlos und laufen ohne Anmeldung im Browser, auch auf dem Handy."
+    ]
+  ],
+  "dtz-30-tage": [
+    [
+      "Wie lange dauert die DTZ-Prüfung?",
+      "Der DTZ hat vier Teile: Hören (ca. 25 Minuten), Lesen (45 Minuten), Schreiben (30 Minuten) und Sprechen (ca. 16 Minuten). Stand der Prüfungsangaben: 11.11.2026, Quelle: g.a.s.t."
+    ],
+    [
+      "Wann habe ich im DTZ das Ergebnis B1?",
+      "Für das Gesamtergebnis B1 brauchst du B1 im Sprechen und B1 in einem schriftlichen Teil; im anderen Teil mindestens A2. Stand der Prüfungsangaben: 11.11.2026."
+    ],
+    [
+      "Wie viel Zeit brauche ich pro Tag?",
+      "Meist 20 bis 40 Minuten. Jeder Tag hat kleine Aufgaben mit Zeitangabe und einen Tipp. Dazu kommen sechs Probeprüfungen mit Uhr."
+    ]
+  ],
+  "b1-30-tage": [
+    [
+      "Was ist der Unterschied zwischen telc Deutsch B1 und DTB B1?",
+      "telc Deutsch B1 ist eine allgemeine Deutschprüfung, die du ohne Kurs machen kannst. Der DTB B1 ist die Prüfung am Ende eines Berufssprachkurses B1 und prüft Deutsch am Arbeitsplatz. Stand der Prüfungsangaben: 11.11.2026."
+    ],
+    [
+      "Wie viele Punkte brauche ich bei telc Deutsch B1?",
+      "Du brauchst 60 % im schriftlichen Teil (135 von 225 Punkten) und 60 % im mündlichen Teil (45 von 75 Punkten). Stand der Prüfungsangaben: 11.11.2026, Details in den Prüfungsinfos."
+    ],
+    [
+      "Gibt es auch einen Lernplan für den DTZ?",
+      "Ja. Für den Deutsch-Test für Zuwanderer gibt es einen eigenen Plan: „DTZ in 30 Tagen“."
+    ]
+  ],
+  "b2-30-tage": [
+    [
+      "Was ist der Unterschied zwischen telc Deutsch B2 und DTB B2?",
+      "telc Deutsch B2 ist eine allgemeine Deutschprüfung, die du ohne Kurs machen kannst. Der DTB B2 ist die Prüfung am Ende eines Berufssprachkurses B2 und prüft Deutsch am Arbeitsplatz. Stand der Prüfungsangaben: 11.11.2026."
+    ],
+    [
+      "Wie viele Punkte brauche ich bei telc Deutsch B2?",
+      "Du brauchst 60 % im schriftlichen Teil (135 von 225 Punkten) und 60 % im mündlichen Teil (45 von 75 Punkten). Stand der Prüfungsangaben: 11.11.2026, Details in den Prüfungsinfos."
+    ],
+    [
+      "Wann habe ich den DTB B2 bestanden?",
+      "Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du mit mindestens 144 Punkten, also 60 %. Stand der Prüfungsangaben: 11.11.2026."
+    ]
+  ],
+  "vorbereitung": [
+    [
+      "Welche Prüfung passt zu mir: telc oder DTB?",
+      "telc Deutsch B1 und B2 sind allgemeine Prüfungen, die du ohne Kurs machen kannst. Der DTB B1 oder B2 ist die Prüfung am Ende eines Berufssprachkurses; die Anmeldung läuft über den Träger deines Kurses. Stand der Prüfungsangaben: 11.11.2026."
+    ],
+    [
+      "Wie viele Punkte haben telc B1/B2 und DTB?",
+      "telc Deutsch B1 und B2 haben 300 Punkte (225 schriftlich, 75 mündlich). Der DTB B1 und B2 hat 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Stand der Prüfungsangaben: 11.11.2026."
+    ],
+    [
+      "Gibt es Probeprüfungen mit Uhr?",
+      "Ja. Unter „Prüfungssimulationen“ gibt es Modelltests für telc B1, telc B2, DTB B1 und DTB B2 mit echter Zeit, Punkten und Lösungen – kostenlos."
+    ]
+  ],
+  "hoeren": [
+    [
+      "Wie übe ich Hören für die Prüfung?",
+      "Lies zuerst die Aufgaben, dann hör den Text. Achte auf Zahlen, Uhrzeiten und Namen. Bei den Alltagsgesprächen kannst du das Tempo „langsamer“ wählen und den Text danach mitlesen."
+    ],
+    [
+      "Wie lange dauert Hören im DTZ?",
+      "Der Teil Hören dauert im DTZ ca. 25 Minuten. Stand der Prüfungsangaben: 11.11.2026, Quelle: g.a.s.t."
+    ],
+    [
+      "Sind das echte Prüfungsaufgaben?",
+      "Nein. Es sind eigene Aufgaben im Stil der Prüfung, keine Originalaufgaben von telc, g.a.s.t. oder BAMF."
+    ]
+  ],
+  "telc-b2-sprechen": [
+    [
+      "Welche Teile hat die mündliche Prüfung telc Deutsch B2?",
+      "Drei Teile: eine kurze Präsentation, eine Diskussion und gemeinsam etwas planen. Die mündliche Prüfung dauert ca. 15 Minuten. Stand der Prüfungsangaben: 11.11.2026."
+    ],
+    [
+      "Wie viele Punkte brauche ich im Sprechen?",
+      "Du brauchst 60 % in der mündlichen Prüfung, also 45 von 75 Punkten. Stand der Prüfungsangaben: 11.11.2026."
+    ],
+    [
+      "Wie übe ich allein?",
+      "Starte eine Aufgabe, stell den Timer und sprich laut. Nutze die Redemittel und prüfe dich danach mit der Checkliste. Die Aufgaben sind im Stil der Prüfung, keine Originalaufgaben."
+    ]
+  ],
+  "sprachbausteine": [
+    [
+      "Was sind Sprachbausteine?",
+      "Sprachbausteine sind Lückentexte. Für jede Lücke wählst du das passende Wort, zum Beispiel einen Konnektor, eine Präposition oder ein Wort aus einer festen Verbindung."
+    ],
+    [
+      "Wie löse ich Sprachbausteine sicherer?",
+      "Lies den ganzen Satz bis zum Ende. Achte auf das Verb, den Kasus und den Konnektor: Wörter wie „obwohl“ oder „deshalb“ ändern die Wortstellung."
+    ],
+    [
+      "Gibt es Sprachbausteine auch bei telc B1?",
+      "Ja. Auch telc Deutsch B1 hat Sprachbausteine im schriftlichen Teil. Stand der Prüfungsangaben: 11.11.2026."
+    ]
+  ],
+  "bild": [
+    [
+      "In welchem Teil kommt das Bild im DTZ?",
+      "In der mündlichen Prüfung, Teil 2 „Über Erfahrungen sprechen“ (ca. 6 Minuten). Die Prüfenden stellen auch Nachfragen. Stand der Prüfungsangaben: 11.11.2026, Quelle: g.a.s.t."
+    ],
+    [
+      "Wie fange ich die Bildbeschreibung an?",
+      "Mit einem einfachen Satz: „Auf dem Bild sehe ich …“. Dann sagst du, wo etwas ist (links, rechts, im Vordergrund) und was die Personen machen. Mit „Ich glaube, …“ oder „Vielleicht …“ sagst du deine Vermutung."
+    ],
+    [
+      "Sind die Bilder aus der echten Prüfung?",
+      "Nein. Es sind eigene Aufgaben im Stil der Prüfung, keine Originalaufgaben von telc, g.a.s.t. oder BAMF."
+    ]
+  ],
+  "verben": [
+    [
+      "Was sind unregelmäßige Verben?",
+      "Unregelmäßige Verben ändern im Präteritum oder im Partizip II den Vokal oder haben besondere Formen, zum Beispiel gehen – ging – ist gegangen."
+    ],
+    [
+      "Wann bildet man das Perfekt mit sein?",
+      "Mit sein bei Verben der Bewegung von einem Ort zu einem anderen (gehen, fahren) und bei Veränderung (aufstehen, werden), außerdem bei sein und bleiben. Die meisten anderen Verben bilden das Perfekt mit haben."
+    ],
+    [
+      "Wie lerne ich unregelmäßige Verben am besten?",
+      "Lerne immer drei Formen zusammen: Präsens (er/sie), Präteritum und Perfekt mit haben oder sein. Übe danach mit dem Quiz."
+    ]
+  ],
+  "diktat": [
+    [
+      "Was ist ein Diktat?",
+      "Bei einem Diktat hörst du einen Satz und schreibst ihn genau auf. So übst du Hören und Rechtschreibung zusammen."
+    ],
+    [
+      "Zählen Satzzeichen und Großschreibung?",
+      "Satzzeichen zählen nicht, große und kleine Buchstaben schon."
+    ],
+    [
+      "Für welches Niveau ist das Diktat?",
+      "Es gibt Sätze von A1 bis B2. Eine Runde hat 5 Sätze, und du kannst jeden Satz so oft hören, wie du willst."
+    ]
+  ],
+  "lesen": [
+    [
+      "Welche Lesebücher gibt es?",
+      "Vier Bücher der Reihe „Holunderhof 7“ für A1–A2, B1, B2 und C1. Jedes Buch hat 10 Geschichten aus einem Haus in Essen; schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen."
+    ],
+    [
+      "Kostet das Lesen etwas?",
+      "Nein. Die Lesebücher und Lesetexte sind kostenlos und ohne Anmeldung. Jedes Buch gibt es auch als PDF zum Herunterladen."
+    ],
+    [
+      "Gibt es Lesetexte für die Prüfung?",
+      "Ja. Unter „Lesen im Alltag“ (A2–B1, DTZ) und „Lesen im Beruf“ (B1–B2, DTB) stehen Texte im Stil der Prüfung mit Lösungen."
+    ]
+  ],
+  "ueben": [
+    [
+      "Was kann ich hier üben?",
+      "Sprechen und Schreiben: Bilder beschreiben und Briefe schreiben im Stil des DTZ, Sprechaufgaben B2 mit Musterantworten, Sprechen für telc B2 und das Spiel „Gemeinsam planen“."
+    ],
+    [
+      "Kostet das Üben etwas?",
+      "Nein. Alle Übungen sind kostenlos, ohne Anmeldung und laufen im Browser auf Handy und Computer."
+    ],
+    [
+      "Für welche Prüfungen passt das?",
+      "Für den DTZ (Bild beschreiben, Brief schreiben, gemeinsam planen) und für die mündliche Prüfung telc B2 und DTB B2."
+    ]
+  ],
+  "lernpakete": [
+    [
+      "Was ist ein Lernpaket?",
+      "Ein ausführliches PDF-Heft zum Ausdrucken mit Musterlösungen, zum Beispiel für DTZ Sprechen und Schreiben, B2 Beruf oder den Test „Leben in Deutschland“."
+    ],
+    [
+      "Sind die Lernpakete kostenlos?",
+      "Nein, die Lernpakete kosten Geld. Den Preis, das Niveau und die Seitenzahl siehst du auf der Seite jedes Pakets. Die Übungen auf der Website bleiben kostenlos."
+    ],
+    [
+      "Gibt es Pakete für Lehrkräfte?",
+      "Ja: ein Lehrerpaket mit 16 Stunden für A1–A2 und Pakete zu DTZ-Briefen, DTB-B2-Briefen, DTZ-Sprechen und DTZ Hören und Lesen."
+    ]
+  ],
+  "_kurz": {
+    "pruefung": {
+      "text": "Hier übst du kostenlos für sechs Deutschprüfungen: DTZ, „Leben in Deutschland“ und Einbürgerungstest, telc Deutsch B1 und B2 sowie DTB B1 und B2. Es gibt Modelltests mit echter Zeit, Punkten und Lösungen, Lernpläne für 30 Tage und Infos zu Aufbau und Bestehen. Alle Aufgaben sind eigene Aufgaben im Stil der Prüfung.",
+      "stand": "11.12.2026"
+    },
+    "simulation": {
+      "text": "Ein Modelltest ist eine Probeprüfung mit Aufgaben im Stil der echten Prüfung. Hier machst du Modelltests für DTZ, „Leben in Deutschland“, telc Deutsch B1 und B2 sowie DTB B1 und B2 online – mit echter Zeit, Punkten, Bestehensregel und Lösungen. Die Tests sind kostenlos und brauchen keine Anmeldung.",
+      "stand": "11.12.2026"
+    },
+    "dtz-30-tage": {
+      "text": "„DTZ in 30 Tagen“ ist ein kostenloser Lernplan für den Deutsch-Test für Zuwanderer (A2–B1). Du lernst 30 Tage lang täglich 20 bis 40 Minuten und übst Hören, Lesen, Schreiben und Sprechen im Stil der Prüfung. Dazu kommen sechs Probeprüfungen mit Uhr. Den Plan hat ein DTZ-Prüfer geschrieben.",
+      "ld": {
+        "@type": "Course",
+        "name": "DTZ in 30 Tagen: Lernplan für den Deutsch-Test für Zuwanderer",
+        "educationalLevel": "A2–B1"
+      },
+      "stand": "11.12.2026"
+    },
+    "b1-30-tage": {
+      "text": "„B1 in 30 Tagen“ ist ein kostenloser Lernplan für telc Deutsch B1 oder den Deutsch-Test für den Beruf B1. Du lernst meist 30 bis 60 Minuten am Tag, beginnst mit einem Einstiegstest und endest mit einer Generalprobe mit Uhr. Jeder Tag hat konkrete Aufgaben und einen Tipp. Den Plan hat ein telc-Prüfer geschrieben.",
+      "ld": {
+        "@type": "Course",
+        "name": "B1 in 30 Tagen: Lernplan für telc Deutsch B1 und DTB B1",
+        "educationalLevel": "B1"
+      },
+      "stand": "11.12.2026"
+    },
+    "b2-30-tage": {
+      "text": "„B2 in 30 Tagen“ ist ein kostenloser Lernplan für telc Deutsch B2 oder den Deutsch-Test für den Beruf B2. Du lernst meist 30 bis 60 Minuten am Tag, beginnst mit einem Einstiegstest und endest mit einer Generalprobe mit Uhr. Jeder Tag hat konkrete Aufgaben und einen Tipp. Den Plan hat ein telc-Prüfer geschrieben.",
+      "stand": "11.12.2026"
+    },
+    "vorbereitung": {
+      "text": "Hier bereitest du dich gezielt auf telc Deutsch B1, telc Deutsch B2, DTB B1 und DTB B2 vor. Für jede Prüfung gibt es den Aufbau mit Zeiten, Strategien und typische Fallen für jeden Teil, Mini-Übungen, Redemittel und einen 4-Wochen-Lernplan. Alles ist kostenlos und von einem lizenzierten Prüfer für telc und DTB.",
+      "ld": {
+        "@type": "LearningResource",
+        "name": "Prüfungsvorbereitung telc B1, telc B2, DTB B1 und DTB B2",
+        "educationalLevel": "B1–B2",
+        "learningResourceType": "Prüfungsvorbereitung"
+      },
+      "stand": "11.12.2026"
+    },
+    "hoeren": {
+      "text": "Hörverstehen heißt: Du hörst einen Text und beantwortest Fragen dazu. Hier übst du mit Hörtexten wie in der Prüfung – Ansagen, Mailbox-Nachrichten, Gespräche und Durchsagen für DTZ, DTB B1 und B2 – und mit Alltagsgesprächen ab A1. Zu den Texten gibt es Aufgaben und Lösungen. Alles ist kostenlos.",
+      "ld": {
+        "@type": "LearningResource",
+        "name": "Hörverstehen Deutsch üben: DTZ, DTB B1 und B2",
+        "educationalLevel": "A1–B2",
+        "learningResourceType": "Hörübung"
+      },
+      "stand": "11.12.2026"
+    },
+    "telc-b2-sprechen": {
+      "text": "Die mündliche Prüfung telc Deutsch B2 hat drei Teile: Präsentation, Diskussion und gemeinsam etwas planen. Hier übst du alle drei Teile mit immer neuen Aufgaben, Timer, Redemitteln und Checkliste. Zum Bestehen brauchst du in der mündlichen Prüfung 60 %, also 45 von 75 Punkten (Stand der Prüfungsangaben: 11.11.2026).",
+      "ld": {
+        "@type": "LearningResource",
+        "name": "Sprechen üben für telc Deutsch B2",
+        "educationalLevel": "B2",
+        "learningResourceType": "Sprechübung"
+      },
+      "stand": "11.12.2026"
+    },
+    "sprachbausteine": {
+      "text": "Sprachbausteine sind Lückentexte: Für jede Lücke wählst du das passende Wort, zum Beispiel einen Konnektor, eine Präposition oder ein Wort aus einer festen Verbindung. Hier übst du Sprachbausteine im Stil von telc Deutsch B2 und DTB B2 – mit sofortiger Kontrolle und einer Erklärung zu jeder Lösung. Die Übungen sind kostenlos.",
+      "ld": {
+        "@type": "LearningResource",
+        "name": "Sprachbausteine üben: telc B2 und DTB B2",
+        "educationalLevel": "B2",
+        "learningResourceType": "Lückentext"
+      },
+      "stand": "11.12.2026"
+    },
+    "bild": {
+      "text": "Im DTZ beschreibst du in Teil 2 der mündlichen Prüfung („Über Erfahrungen sprechen“) ein Bild. Hier lernst du das mit vier Beispielbildern, Musterbeschreibungen, Redemitteln wie „Auf dem Bild sehe ich …“ und Übungen zu Adjektiven und Relativsätzen. Alle Bilder und Texte sind eigene Übungen im Stil der Prüfung und kostenlos.",
+      "ld": {
+        "@type": "LearningResource",
+        "name": "Bildbeschreibung DTZ: Beispiele und Redemittel",
+        "educationalLevel": "A2–B1",
+        "learningResourceType": "Sprechübung"
+      },
+      "stand": "11.12.2026"
+    },
+    "verben": {
+      "text": "Unregelmäßige Verben ändern im Präteritum oder im Partizip II den Vokal oder haben besondere Formen, zum Beispiel gehen – ging – ist gegangen. Diese Liste zeigt wichtige unregelmäßige Verben von A1 bis B2 mit Präsens, Präteritum, Perfekt mit haben oder sein und Beispielsatz – mit Suche und Quiz.",
+      "stand": "11.12.2026"
+    },
+    "diktat": {
+      "text": "Ein Diktat heißt: Du hörst einen Satz und schreibst ihn genau auf. Hier übst du Diktate online mit Sätzen von A1 bis B2. Du hörst jeden Satz so oft, wie du willst, schreibst ihn und siehst sofort, welches Wort falsch ist. Das Diktat ist kostenlos, ohne Anmeldung und funktioniert auf dem Handy.",
+      "stand": "11.12.2026"
+    },
+    "lieder": {
+      "text": "Deutsch lernen mit Liedern heißt: Du hörst ein Lied, liest den Text mit und übst dabei Wörter und Grammatik. Hier gibt es über 70 eigene Lieder von A1 bis C1, jedes mit Liedtext, wichtigen Wörtern und einem Lückentext mit Lösungen. Die Texte schreibt Dennis, Musik und Gesang sind mit KI erstellt (Suno).",
+      "stand": "11.12.2026"
+    },
+    "spiele": {
+      "text": "Die Lernspiele von Deutsch mit Dennis sind kurze Online-Spiele zum Deutschlernen. Es gibt über 30 kostenlose Spiele: Du übst der, die, das, Satzbau, Uhrzeit, Verben und Fragen zum Einbürgerungstest. Alle laufen im Browser auf Handy und Computer, ohne Anmeldung. Dazu kommen drei Spiele mit Geschichte: Lino läuft, Neu in Deutschland und Mikula.",
+      "stand": "11.12.2026"
+    },
+    "lernpakete": {
+      "text": "Die Lernpakete von Deutsch mit Dennis sind ausführliche PDF-Hefte zum Ausdrucken. Es gibt Pakete für Lernende (DTZ, B2 Beruf, „Leben in Deutschland“) und für Lehrkräfte, jeweils mit Musterlösungen. Auf jeder Paketseite stehen Niveau, Seitenzahl, Preis und Inhalt. Die Übungen auf der Website bleiben unabhängig davon kostenlos.",
+      "stand": "11.12.2026"
+    },
+    "lesen": {
+      "text": "Deutsch lesen üben geht hier auf zwei Wegen: mit vier kostenlosen Lesebüchern „Holunderhof 7“ (A1–A2, B1, B2, C1) mit je 10 Geschichten aus einem Haus in Essen und mit Lesetexten im Stil der Prüfungen DTZ und DTB. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen. Jedes Buch gibt es auch als PDF.",
+      "stand": "11.12.2026"
+    },
+    "ueben": {
+      "text": "Deutsch üben heißt hier: Sprechen und Schreiben aktiv trainieren. Du beschreibst Bilder im Stil des DTZ, schreibst Briefe mit Sofort-Korrektur und übst Sprechaufgaben für B2 mit Musterantworten und Satzanfängen. Alles ist kostenlos, läuft im Browser auf dem Handy und braucht keine Anmeldung.",
+      "stand": "11.12.2026"
+    }
+  }
 }

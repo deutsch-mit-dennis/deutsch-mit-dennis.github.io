@@ -98,10 +98,10 @@ window.DMLazy = (() => {
     "lid-trainer.js?v=20261118c"
   ],
   "witz": [
-    "witz.js?v=20261122s"
+    "witz.js?v=20261211kz1"
   ],
   "mikula": [
-    "mikula.js?v=20261107a"
+    "mikula.js?v=20261211kz1"
   ],
   "mikulab": [
     "mikula-buch.js?v=20261107d"
