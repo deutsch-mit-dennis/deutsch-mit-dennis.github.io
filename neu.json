@@ -2,6 +2,12 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
+   "date": "2026-12-13",
+   "type": "neu",
+   "title": "Neues Buch: Das große Satzlexikon Deutsch – Arabisch (5.000 Sätze, A1–C1)",
+   "link": "#buecher"
+  },
+  {
    "date": "2026-12-11",
    "type": "neu",
    "title": "Kurstagebuch Tag 8: Essen, Einkaufen, Einladung – Artikel-Regeln, W-Fragen, wer oder wen – mit Übungen und Arbeitsblatt",

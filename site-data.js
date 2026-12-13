@@ -989,6 +989,8 @@ DM.books = [
     desc: 'Mikula kommt aus dem Jahr 1024 und muss im Deutschland von heute zurechtkommen. 6 Stationen aus dem Alltag, jede Geschichte in A1, A2 und B1, über 180 Übungen mit Lösungen und Hörtexte per QR-Code. Anleitungen und Grammatik auf Englisch.' },
   { id: 'satzlexikon-ru', img: 'assets/buecher/satzlexikon-ru.jpg', title: 'Das große Satzlexikon Deutsch – Russisch', level: 'A1–C1', target: 'Alltag, Amt & Beruf', pages: 362, price: '24,99 €', amazon: 'https://www.amazon.de/dp/B0HV2FBYL7?tag=deutschmitden-21',
     desc: '5.000 Sätze aus 50 Themen für Alltag, Amt und Beruf – von A1 bis C1, Schlüsselwörter fett, russische Übersetzung neben jedem Satz und Mini-Dialoge zum Üben.' },
+  { id: 'satzlexikon-ar', img: 'assets/buecher/satzlexikon-ar.jpg', title: 'Das große Satzlexikon Deutsch – Arabisch', level: 'A1–C1', target: 'Alltag, Amt & Beruf', pages: 354, price: '25,00 €', amazon: 'https://www.amazon.de/dp/B0HVY5DWFC',
+    desc: '5.000 Sätze aus 50 Themen für Alltag, Amt und Beruf – von A1 bis C1, Schlüsselwörter fett, arabische Übersetzung neben jedem Satz und Mini-Dialoge zum Üben.' },
 ];
 
 /* Buch-Empfehlungen anderer Verlage (unter „Meine Übungsbücher“, nach Kategorie gruppiert).
