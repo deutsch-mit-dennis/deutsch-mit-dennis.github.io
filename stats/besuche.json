@@ -1,50 +1,50 @@
 {
  "hinweis": "Zusammengefasste Besucherzahlen (Cloudflare Web Analytics, ohne Cookies). Automatisch erzeugt.",
- "stand": "2026-12-12T19:28:09.542Z",
- "tag": "2026-12-11",
+ "stand": "2026-12-13T18:58:17.619Z",
+ "tag": "2026-12-12",
  "gestern": {
-  "besuche": 221,
-  "seitenaufrufe": 961
+  "besuche": 156,
+  "seitenaufrufe": 1043
  },
  "letzte7Tage": {
-  "besuche": 1512,
-  "seitenaufrufe": 7316
+  "besuche": 1549,
+  "seitenaufrufe": 7627
  },
  "herkunft": [
   {
    "name": "deutsch-mit-dennis.de",
    "besuche": 0,
-   "aufrufe": 5804
+   "aufrufe": 6078
   },
   {
    "name": "(direkt)",
-   "besuche": 1303,
-   "aufrufe": 1303
+   "besuche": 1314,
+   "aufrufe": 1314
   },
   {
    "name": "www.google.com",
-   "besuche": 82,
-   "aufrufe": 82
+   "besuche": 94,
+   "aufrufe": 94
   },
   {
    "name": "chatgpt.com",
-   "besuche": 70,
-   "aufrufe": 70
+   "besuche": 85,
+   "aufrufe": 85
   },
   {
    "name": "www.bing.com",
-   "besuche": 16,
-   "aufrufe": 16
-  },
-  {
-   "name": "m.facebook.com",
-   "besuche": 10,
-   "aufrufe": 10
+   "besuche": 18,
+   "aufrufe": 18
   },
   {
    "name": "com.google.android.googlequicksearchbox",
-   "besuche": 8,
-   "aufrufe": 8
+   "besuche": 9,
+   "aufrufe": 9
+  },
+  {
+   "name": "m.facebook.com",
+   "besuche": 7,
+   "aufrufe": 7
   },
   {
    "name": "www.ecosia.org",
@@ -55,13 +55,13 @@
  "laender": [
   {
    "name": "DE",
-   "besuche": 1019,
-   "aufrufe": 4802
+   "besuche": 994,
+   "aufrufe": 4820
   },
   {
    "name": "MA",
-   "besuche": 39,
-   "aufrufe": 424
+   "besuche": 60,
+   "aufrufe": 609
   },
   {
    "name": "CH",
@@ -70,57 +70,57 @@
   },
   {
    "name": "US",
-   "besuche": 65,
-   "aufrufe": 165
-  },
-  {
-   "name": "EG",
-   "besuche": 16,
-   "aufrufe": 154
-  },
-  {
-   "name": "VN",
-   "besuche": 18,
-   "aufrufe": 154
+   "besuche": 62,
+   "aufrufe": 167
   },
   {
    "name": "TR",
-   "besuche": 37,
-   "aufrufe": 143
+   "besuche": 42,
+   "aufrufe": 166
+  },
+  {
+   "name": "EG",
+   "besuche": 14,
+   "aufrufe": 146
+  },
+  {
+   "name": "VN",
+   "besuche": 13,
+   "aufrufe": 130
   },
   {
    "name": "ID",
    "besuche": 7,
-   "aufrufe": 107
+   "aufrufe": 108
   }
  ],
  "geraete": [
   {
    "name": "mobile",
-   "besuche": 1039,
-   "aufrufe": 4552
+   "besuche": 1060,
+   "aufrufe": 4545
   },
   {
    "name": "desktop",
-   "besuche": 457,
-   "aufrufe": 2560
+   "besuche": 468,
+   "aufrufe": 2787
   },
   {
    "name": "tablet",
-   "besuche": 16,
-   "aufrufe": 204
+   "besuche": 21,
+   "aufrufe": 295
   }
  ],
  "seiten": [
   {
    "name": "/",
-   "besuche": 1510,
-   "aufrufe": 7169
+   "besuche": 1547,
+   "aufrufe": 7449
   },
   {
    "name": "/index.html",
    "besuche": 2,
-   "aufrufe": 147
+   "aufrufe": 178
   }
  ],
  "verlauf": {
@@ -387,6 +387,10 @@
   "2026-12-11": {
    "besuche": 221,
    "seitenaufrufe": 961
+  },
+  "2026-12-12": {
+   "besuche": 156,
+   "seitenaufrufe": 1043
   }
  }
 }
