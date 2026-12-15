@@ -2,6 +2,12 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
+   "date": "2026-12-15",
+   "type": "neu",
+   "title": "Der DTB wird digital: Was ändert sich ab 01.05.2027, was sollte man üben?",
+   "link": "#pruefungsinfo/dtb-digital"
+  },
+  {
    "date": "2026-12-13",
    "type": "neu",
    "title": "Neues Buch: Mikula sucht den Weg nach Hause – Deutsch–Spanisch (A1–B1)",

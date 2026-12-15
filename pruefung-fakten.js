@@ -6,6 +6,22 @@
 (() => {
   const STAND = "11.11.2026";
   const S = {
+    bamfTrs15: [
+      "BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026)",
+      "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Berufsbezsprachf-ESF-BAMF/BSK-Rundschreiben/2026/260727-traegerrundschreiben-15-26.html",
+    ],
+    bamfInfo0926: [
+      "BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit)",
+      "https://www.bagarbeit.de/wp-content/uploads/2026/10/260930_BSK_Infoschreiben_digitaler-DTB-und-BL.pdf",
+    ],
+    bamfTrs18: [
+      "BAMF – Trägerrundschreiben Berufssprachkurse 18/26 mit Anlagen (04.11.2026)",
+      "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Berufsbezsprachf-ESF-BAMF/BSK-Rundschreiben/2026/261104-traegerrundschreiben-18-26.html",
+    ],
+    telcDigital: [
+      "telc – Deutsch-Tests für den Beruf (DTB) digital",
+      "https://www.telc.net/sprachpruefungen/deutsch-tests-fuer-den-beruf-digital/",
+    ],
     gastFaq: [
       "g.a.s.t. – DTZ: Fragen und Antworten",
       "https://www.gast.de/de/forschung-entwicklung/entwicklung/auftraege/deutsch-test-fuer-zuwanderer-dtz/faq",
@@ -694,6 +710,80 @@
       ],
     },
   };
+  // Digital DTB (#pruefungsinfo/dtb-digital): one page for all levels A2–C1, the DTB B1/B2 pages only link to it.
+  // UPDATE HERE when BAMF/telc publish news (then set "stand"):
+  //   more model tests  -> block "modelltest" (list + cta)
+  //   costs / financing -> new block; nothing is published yet, so the page says nothing about it
+  //   teacher webinars  -> new block; dates are not listed on purpose
+  const DIGITAL = {
+    id: "dtb-digital",
+    stand: "15.12.2026",
+    short: "DTB digital",
+    title: "Der DTB wird digital",
+    tag: "DTB · A2 bis C1",
+    g: "ink",
+    lead: "Ab dem 01.05.2027 gibt es den Deutsch-Test für den Beruf (DTB) nur noch am Computer. Hier steht, was sich ändert und was man jetzt üben kann.",
+    teaser: "Ab dem 01.05.2027 finden die DTB-Prüfungen nur noch am Computer statt. Die Aufgaben bleiben gleich.",
+    blocks: [
+      {
+        h: "Was ist neu? Was bleibt gleich?",
+        list: [
+          "Ab dem 01.05.2027 finden die DTB-Prüfungen für A2, B1, B2 und C1 nur noch am Computer statt.",
+          "Die Prüfung läuft auf DIGItelc 2.0. Das ist die Prüfungsplattform von telc.",
+          "Aufgaben, Inhalte und Struktur bleiben gleich. Nur das Format ändert sich.",
+        ],
+        src: ["bamfTrs15", "bamfInfo0926", "telcDigital"],
+      },
+      {
+        id: "modelltest",
+        h: "Kostenloser Modelltest B2",
+        list: [
+          "telc bietet einen kostenlosen digitalen Modelltest für den DTB B2 an. So lernt man die Prüfung am Computer schon vorher kennen.",
+          "Den aktuellen Zugangscode finden Sie auf der telc-Seite.",
+          "Modelltests für andere Niveaustufen folgen schrittweise.",
+        ],
+        cta: ["Digitalen Modelltest B2 ausprobieren (telc)", "https://www.telc.net/sprachpruefungen/deutsch-tests-fuer-den-beruf-digital/", "Externer Link, Angebot von telc. Öffnet in einem neuen Tab."],
+        src: ["telcDigital"],
+      },
+      {
+        h: "Das sollte man jetzt üben",
+        list: [
+          "Auf einer richtigen Tastatur schreiben und mit der Maus arbeiten. An manchen Geräten gibt es zusätzlich ein Touchpad.",
+          "Längere Texte am Bildschirm lesen. Im Text kann man nichts markieren und keine Notizen machen.",
+          "Längere Texte tippen, gliedern und danach verbessern.",
+          "Tippfehler selbst finden. Es gibt keine automatische Rechtschreibkorrektur.",
+          "Ohne Notizen auf Papier arbeiten. Handschriftliche Notizen sind während der Prüfung am Computer nicht erlaubt.",
+          "Einfache technische Probleme selbst lösen. Beispiel: Alle Buchstaben sind groß? Dann ist die Feststelltaste an.",
+          "Wissen, wann man sich melden muss. Beispiel: Das Programm reagiert nicht mehr.",
+        ],
+        src: ["bamfTrs18"],
+      },
+      {
+        h: "Welches Gerät braucht man?",
+        list: [
+          "Zum Üben reicht ein Smartphone oder ein Tablet ohne Tastatur nicht. Besser ist ein Computer oder Laptop mit Tastatur und Maus.",
+          "In der Prüfung arbeitet man an einem Gerät der Prüfungsstelle. Private Geräte sind nicht erlaubt.",
+        ],
+        src: ["bamfTrs18"],
+      },
+      {
+        h: "Tipp: Alte Übungen bleiben nützlich",
+        list: [
+          "Übungsbücher und Arbeitsblätter auf Papier kann man weiter benutzen. Die Aufgabenformate ändern sich nicht.",
+        ],
+        src: ["bamfTrs18"],
+      },
+      {
+        h: "Hinweis für B2-Kurse",
+        list: [
+          "Seit Mai 2026 wird in B2-Berufssprachkursen „Blended Learning“ getestet. Das bedeutet: Unterricht in Präsenz plus digitale Phasen, in denen man selbst lernt.",
+        ],
+        src: ["bamfInfo0926"],
+      },
+    ],
+    official: "Offizielle Termine und Regeln stehen in den Mitteilungen von BAMF und telc.",
+    allSrc: ["bamfTrs15", "bamfInfo0926", "bamfTrs18", "telcDigital"],
+  };
   const ORDER = ["dtz", "lid", "telc-b1", "telc-b2", "dtb-b1", "dtb-b2"];
 
   const e = (s) => DM.esc(s);
@@ -708,13 +798,36 @@
       <div class="pf-grid">${ORDER.map((id) => {
         const x = X[id];
         return `<a class="pf-card dm-g-${x.g}" href="#pruefungsinfo/${id}"><span class="dm-tag">${e(x.tag)}</span><b>${e(x.title)}</b><span>${e(x.lead)}</span></a>`;
-      }).join("")}</div>
+      }).join("")}<a class="pf-card dm-g-${DIGITAL.g}" href="#pruefungsinfo/${DIGITAL.id}"><span class="dm-tag">${e(DIGITAL.tag)}</span><b>${e(DIGITAL.title)}</b><span>${e(DIGITAL.teaser)}</span></a></div>
       <section class="dm-card pf-how"><h2>So liest du diese Seiten</h2>
         <ul><li>Unter jedem Abschnitt steht die Quelle. Dort kannst du selbst nachlesen.</li>
         <li>Regeln können sich ändern. Schau auf das Datum „Stand“.</li>
         <li>Steht dort „Bitte beim Prüfungszentrum fragen“? Dann ist die Antwort überall anders – oder ich konnte sie nicht sicher prüfen.</li></ul>
         <p class="dm-small">Unabhängiges Angebot, nicht von g.a.s.t., telc oder BAMF. ${LEGAL}</p></section>
       <div class="dm-row"><a class="dm-btn" href="#simulation">Zu den Prüfungssimulationen</a><a class="dm-btn dm-btn-quiet" href="#vorbereitung">Gezielte Vorbereitung</a></div>`,
+      "pf-page",
+    );
+  }
+
+  const digitalTeaser = () =>
+    `<section class="dm-card pf-block"><h2>${e(DIGITAL.title)}</h2><p>${e(DIGITAL.teaser)}</p><div class="dm-row"><a class="dm-btn dm-btn-quiet" href="#pruefungsinfo/${DIGITAL.id}">Was ändert sich? Was üben?</a></div>${srcLine(["bamfInfo0926", "telcDigital"], DIGITAL.stand)}</section>`;
+
+  function digitalPage() {
+    const x = DIGITAL;
+    DM.page(
+      `${DM.crumbs([["Prüfungstraining", "#pruefung"], ["Prüfungsinfos", "#pruefungsinfo"], [x.short]])}
+      <div class="dm-head"><span class="dm-tag">${e(x.tag)}</span><h1>${e(x.title)}</h1><p class="dm-lead">${e(x.lead)}</p></div>
+      ${x.blocks
+        .map(
+          (b) =>
+            `<section class="dm-card pf-block"><h2>${e(b.h)}</h2><ul>${b.list.map((t) => `<li>${e(t)}</li>`).join("")}</ul>${b.cta ? `<div class="dm-row"><a class="dm-btn" href="${b.cta[1]}" target="_blank" rel="noopener noreferrer">${e(b.cta[0])}</a></div><p class="dm-small">${e(b.cta[2])}</p>` : ""}${srcLine(b.src, x.stand)}</section>`,
+        )
+        .join("")}
+      <section class="dm-card pf-cta"><h2>Aufgaben üben</h2><p>Die Probeprüfungen hier sind eigene Übungen im Stil der Prüfung. Sie sehen anders aus als die Plattform von telc.</p>
+        <div class="dm-row"><a class="dm-btn dm-btn-quiet" href="#simulation/dtb-b1">Simulation DTB B1</a><a class="dm-btn dm-btn-quiet" href="#simulation/dtb-b2">Simulation DTB B2</a></div></section>
+      <p class="dm-small"><b>${e(x.official)}</b></p>
+      ${srcLine(x.allSrc, x.stand)}
+      <p class="dm-small">Alle Angaben ohne Gewähr. Privates, unabhängiges Angebot, nicht von telc oder BAMF.</p>`,
       "pf-page",
     );
   }
@@ -733,6 +846,7 @@
       <div class="dm-head"><span class="dm-tag">${e(x.tag)}</span><h1>${e(x.title)}</h1><p class="dm-lead">${e(x.lead)}</p></div>
       <nav class="dm-tabs dm-tabs-small pf-tabs" aria-label="Prüfung wählen">${ORDER.map((k) => `<a href="#pruefungsinfo/${k}"${k === id ? ' aria-current="page"' : ""}><b>${e(X[k].short)}</b></a>`).join("")}</nav>
       <section class="dm-card pf-block"><h2>Die Teile der Prüfung</h2>${parts}${srcLine(x.partsSrc)}</section>
+      ${/^dtb-/.test(id) ? digitalTeaser() : ""}
       ${blocks}
       <section class="dm-card pf-cta"><h2>Jetzt üben</h2><p>Teste dich mit der echten Zeit. Am Ende siehst du deine Punkte.</p>
         <div class="dm-row"><a class="dm-btn" href="#simulation/${x.sim}">⏱ Simulation ${e(x.short)}</a>${id === "dtz" ? '<a class="dm-btn dm-btn-quiet" href="#lernweg/dtz">Lernweg DTZ</a>' : id === "lid" ? '<a class="dm-btn dm-btn-quiet" href="#lid">Alle Fragen üben</a>' : `<a class="dm-btn dm-btn-quiet" href="#vorbereitung/${x.sim}">Gezielte Vorbereitung</a>`}</div></section>
@@ -742,6 +856,6 @@
   }
 
   DM.routes ||= {};
-  DM.routes.pruefungsinfo = (p) => (X[p[1]] ? page(p[1]) : hub());
-  window.DMFakten = { STAND, ids: ORDER, data: X, sources: S }; // data + sources: read by tools/make-learn-pages.py
+  DM.routes.pruefungsinfo = (p) => (p[1] === DIGITAL.id ? digitalPage() : X[p[1]] ? page(p[1]) : hub());
+  window.DMFakten = { STAND, ids: ORDER, data: X, sources: S, digital: DIGITAL }; // data + sources: read by tools/make-learn-pages.py
 })();

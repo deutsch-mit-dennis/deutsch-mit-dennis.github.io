@@ -1146,7 +1146,7 @@
           ['✍️', 'Schreiben', [['#training/dtb-schreiben', 'Antwort an Kunden', 'Mit internen Informationen'], [pv('dtb-b1', 11), 'Gesprächsnotiz und Team-Chat', 'Strategie und Fallen']]],
           ['🗣', 'Sprechen', [['#training/dtb-thema', 'Teil 1: Über ein Thema sprechen', 'Training im B2-Format – für B1 etwas kürzer'], ['#training/dtb-kollegen', 'Teil 2: Mit Kollegen sprechen', 'Eingehen und nachfragen'], ['#training/dtz-sprechen', 'Teil 3: Gemeinsam etwas planen', 'Vorschlagen und einigen'], ['#lektion/arbeit/3', 'Über die eigene Arbeit sprechen', 'Dialog lesen, eigene Erfahrungen ergänzen']]],
           ['🔤', 'Wörter', [['#b1-woerter', 'B1-Wörter: Karteikarten', 'Arbeit, Kunden, Gesundheit, Kommunikation'], ['#spiele/b2', 'Spiele für den Beruf', 'Telefonieren, formell oder informell']]],
-          ['📅', 'Lernplan und Tipps', [['#vorbereitung/dtb-b1', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#b1-30-tage/dtb', 'B1 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B1', 'DTB B1 als PDF', 'Arbeitsblätter mit Lösungen']]]] },
+          ['📅', 'Lernplan und Tipps', [['#vorbereitung/dtb-b1', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#pruefungsinfo/dtb-digital', 'Der DTB wird digital', 'Ab 01.05.2027 nur noch am Computer – was man üben sollte'], ['#b1-30-tage/dtb', 'B1 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B1', 'DTB B1 als PDF', 'Arbeitsblätter mit Lösungen']]]] },
       dtbb2: { label: 'DTB B2', h: 'DTB B2 – Deutsch-Test für den Beruf', p: 'Berufssprachkurs B2 · Vorbereitung und Wiederholung', path: 'dtbb2', color: 'ink', sim: 'dtb-b2',
         w: 'Lesen, Hören, Sprachbausteine, Schreiben', m: 'Drei Sprechteile',
         groups: () => [
@@ -1156,7 +1156,7 @@
           ['✍️', 'Schreiben', [['#training/dtb-schreiben', 'Kundenantwort', 'Mit internen Informationen'], ['#ueben/schreiben/B2/3', 'Beitrag im Mitarbeiterforum', 'Meinung vertreten, Argumente gewichten']]],
           ['🗣', 'Sprechen', [['#training/dtb-thema', 'Teil 1: Über ein Thema sprechen', 'Strukturieren und Beispiele geben'], ['#training/dtb-kollegen', 'Teil 2: Mit Kollegen sprechen', 'Eingehen und nachfragen'], ['#training/dtb-sprechen', 'Teil 3: Lösungen diskutieren', 'Abwägen und vereinbaren']]],
           ['🔤', 'Wörter', [['#b2-woerter', 'B2-Wörter: Karteikarten', 'Arbeit, Kunden, Medien, Gesundheit'], ['#spiele/b2', 'Lernspiele B2', 'Nomen-Verb, Präpositionen, Konnektoren']]],
-          ['📅', 'Lernplan und Tipps', [['#vorbereitung/dtb-b2', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#b2-30-tage/dtb', 'B2 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B2', 'DTB B2 als PDF', '13 Blätter zu allen Teilen – mit Lösungen']]]] }
+          ['📅', 'Lernplan und Tipps', [['#vorbereitung/dtb-b2', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#pruefungsinfo/dtb-digital', 'Der DTB wird digital', 'Ab 01.05.2027 nur noch am Computer – was man üben sollte'], ['#b2-30-tage/dtb', 'B2 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B2', 'DTB B2 als PDF', '13 Blätter zu allen Teilen – mit Lösungen']]]] }
     };
     if (!T[tab]) tab = T[mem.examTab] ? mem.examTab : 'dtz';
     if (mem.examTab !== tab) { mem.examTab = tab; save(); }
