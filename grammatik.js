@@ -400,7 +400,7 @@
               a: solution(it),
               src: K.src + t.title,
               level: t.level,
-              hint: it.why,
+              hint: it.why, ...(it.text ? { ctx: it.text } : {}),
               ...(it.key ? { speak: it.say, lkey: it.key } : {}),
               opts:
                 it.t === "mc"

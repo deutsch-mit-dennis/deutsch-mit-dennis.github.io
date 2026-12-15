@@ -5971,11 +5971,11 @@ window.DMLazy = (() => {
   "grammatik": [
     "grammatik-data.js?v=20261210tv1",
     "grammatik-links.js?v=20261210tv1",
-    "grammatik.js?v=20261215b2"
+    "grammatik.js?v=20261215b3"
   ],
   "beruf2": [
-    "beruf-b2-data.js?v=20261215b2",
-    "grammatik.js?v=20261215b2"
+    "beruf-b2-data.js?v=20261215b3",
+    "grammatik.js?v=20261215b3"
   ],
   "laute": [
     "laute.js?v=20261111n"

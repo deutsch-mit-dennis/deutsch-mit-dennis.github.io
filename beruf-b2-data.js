@@ -16,7 +16,7 @@ window.DMBerufB2 = [
   "rows": [
    [
     "das Anschreiben",
-    "der Brief, in dem Sie sagen, warum Sie zur Stelle passen"
+    "der Brief, in dem man sagt, warum man zur Stelle passt"
    ],
    [
     "sich um eine Stelle bewerben",
@@ -28,7 +28,7 @@ window.DMBerufB2 = [
    ],
    [
     "die Gehaltsvorstellung",
-    "so viel Geld möchten Sie verdienen"
+    "so viel Geld möchte man verdienen"
    ],
    [
     "zur Verfügung stehen",
@@ -40,11 +40,11 @@ window.DMBerufB2 = [
    ],
    [
     "die Zusage",
-    "die Antwort: Ja, Sie bekommen die Stelle"
+    "die Antwort: Ja, man bekommt die Stelle"
    ],
    [
     "die Absage",
-    "die Antwort: Nein, Sie bekommen die Stelle nicht"
+    "die Antwort: Nein, man bekommt die Stelle nicht"
    ]
   ]
  },
@@ -312,7 +312,7 @@ window.DMBerufB2 = [
 {
  "id": "besprechung",
  "level": "B2",
- "icon": "📝",
+ "icon": "🗓️",
  "title": "Besprechung und Protokoll",
  "kurz": "Du lernst, in einer Besprechung höflich mitzureden und nachzufragen. Außerdem übst du, Ergebnisse sachlich in einem Protokoll festzuhalten.",
  "tabelle": {
@@ -367,7 +367,7 @@ window.DMBerufB2 = [
   [
    "Können wir heute eine Entscheidung machen?",
    "Können wir heute eine Entscheidung treffen?",
-   "Man sagt immer „eine Entscheidung treffen“."
+   "Die feste Verbindung heißt „eine Entscheidung treffen“."
   ],
   [
    "Meiner Meinung nach wir brauchen mehr Zeit.",
@@ -597,7 +597,7 @@ window.DMBerufB2 = [
   {"t":"fix","good":"Ich ärgere mich über den Lärm.","bad":"Ich ärgere mich auf den Lärm.","why":"„Sich ärgern“ steht mit „über“ und Akkusativ.","step":1},
   {"t":"gap","q":"Ich würde mich freuen, wenn wir offen darüber sprechen ___. (können, Konjunktiv II)","a":["könnten"],"why":"Bei einem höflichen Wunsch stehen beide Satzteile im Konjunktiv II; das Verb steht im Nebensatz am Ende.","step":2},
   {"t":"mc","q":"Ihre Chefin sagt: „Ihre Berichte sind gut, aber oft zu lang.“ Was antworten Sie am besten?","opts":["Danke für den Hinweis. Was könnte ich weglassen?","Danke, es freut mich, dass Ihnen alles gefällt.","Mir hat bisher noch niemand gesagt, dass sie zu lang sind."],"a":0,"why":"Sie nehmen die Kritik an und fragen konkret, wie Sie es besser machen können.","step":2},
-  {"t":"order","words":["Ich würde","gern","mit Ihnen","über die Arbeitsteilung","sprechen."],"sol":"Ich würde gern mit Ihnen über die Arbeitsteilung sprechen.","alt":["Ich würde mit Ihnen gern über die Arbeitsteilung sprechen.","Ich würde gern über die Arbeitsteilung mit Ihnen sprechen."],"why":"„Würde“ steht auf Position 2, der Infinitiv „sprechen“ am Satzende.","step":2},
+  {"t":"order","words":["Ich würde","gern","mit Ihnen","über die Arbeitsteilung","sprechen."],"sol":"Ich würde gern mit Ihnen über die Arbeitsteilung sprechen.","alt":["Ich würde mit Ihnen gern über die Arbeitsteilung sprechen.","Ich würde gern über die Arbeitsteilung mit Ihnen sprechen.","Ich würde über die Arbeitsteilung gern mit Ihnen sprechen."],"why":"„Würde“ steht auf Position 2, der Infinitiv „sprechen“ am Satzende.","step":2},
   {"t":"mc","text":"Hallo Mira,\nich möchte noch einmal auf gestern zurückkommen. Mein Ton in der Werkstatt war nicht in Ordnung, das tut mir leid. Ich stand wegen des Liefertermins unter Druck. In der Sache bleibe ich aber dabei: Die Bremsen sollten immer von zwei Personen geprüft werden. Können wir morgen kurz darüber reden?\nGruß\nStefan","q":"Wofür entschuldigt sich Stefan?","opts":["für die Art, wie er gesprochen hat","für seine Meinung zur Bremsprüfung","dafür, dass er einen Termin vergessen hat"],"a":0,"why":"„Mein Ton war nicht in Ordnung“ heißt, dass er unfreundlich gesprochen hat; seine Meinung hat er nicht geändert.","step":2},
   {"t":"gap","q":"Bitte nehmen Sie ___ auf die Kollegen aus der Nachtschicht und seien Sie leise. (an die Bedürfnisse anderer denken, R…)","a":["Rücksicht"],"why":"„Rücksicht nehmen auf“ ist eine feste Verbindung und steht mit Akkusativ.","step":2},
   {"t":"mc","q":"Im Pflegeheim kritisiert eine Kollegin Sie laut vor den Bewohnern. Was sagen Sie am besten?","opts":["Lassen Sie uns das bitte gleich unter vier Augen klären.","Wenn Sie alles besser können, dann machen Sie es doch selbst.","Schreien Sie hier nicht so herum, das stört alle Bewohner."],"a":0,"why":"Sie bleiben ruhig und schlagen ein Gespräch vor, bei dem niemand anders zuhört.","step":2},
@@ -657,7 +657,7 @@ window.DMBerufB2 = [
  },
  "beispiele": [
   "*Ich muss mich leider* für heute *krankmelden*.",
-  "*Ich bin voraussichtlich bis* Freitag *krankgeschrieben*.",
+  "*Ich bin bis einschließlich* Freitag *krankgeschrieben*.",
   "*Hiermit beantrage ich Urlaub* vom 3. bis zum 14. August.",
   "*Könntest du mich* am Donnerstag *vertreten*?",
   "*In dringenden Fällen wenden Sie sich bitte an* meine Kollegin.",
@@ -694,7 +694,7 @@ window.DMBerufB2 = [
  "faq": [
   [
    "Wie melde ich mich auf Deutsch krank?",
-   "Am Telefon sagst du zum Beispiel: „Ich muss mich leider für heute krankmelden.“ Wenn du beim Arzt warst: „Ich bin voraussichtlich bis Freitag krankgeschrieben.“"
+   "Am Telefon sagst du zum Beispiel: „Ich muss mich leider für heute krankmelden.“ Wenn du beim Arzt warst: „Ich bin bis einschließlich Freitag krankgeschrieben.“"
   ],
   [
    "Wie beantrage ich schriftlich Urlaub?",
@@ -704,7 +704,7 @@ window.DMBerufB2 = [
  "items": [
   {"t":"mc","q":"Sie sind krank und können heute nicht arbeiten. Was tun Sie?","opts":["Ich melde mich sofort im Betrieb krank.","Ich melde mich nach drei Tagen im Betrieb krank.","Ich melde mich erst, wenn ich wieder gesund bin."],"a":0,"why":"Laut Gesetz muss man dem Arbeitgeber die Arbeitsunfähigkeit „unverzüglich“ mitteilen, also so schnell wie möglich.","step":1},
   {"t":"mc","q":"Sie haben Fieber und rufen im Betrieb an. Ihre Chefin sagt: „Guten Morgen, was gibt es?“ Was antworten Sie am besten?","opts":["Guten Morgen, ich muss mich leider krankmelden. Ich gehe gleich zum Arzt und melde mich danach.","Guten Morgen, ich komme heute vielleicht später. Es kann aber auch sein, dass ich nicht komme.","Guten Morgen, ich habe Fieber. Wissen Sie vielleicht, welches Medikament ich nehmen sollte?"],"a":0,"why":"Die Chefin muss klar wissen, dass Sie nicht kommen und wann Sie sich wieder melden.","step":1},
-  {"t":"gap","q":"Guten Morgen, ich möchte mich für heute ___. (dem Betrieb sagen, dass man krank ist)","a":["krankmelden","krank melden"],"why":"„Sich krankmelden“ ist ein trennbares Verb; im Infinitiv am Satzende schreibt man es zusammen.","step":1},
+  {"t":"gap","q":"Guten Morgen, ich möchte mich für heute ___. (dem Betrieb sagen, dass man krank ist)","a":["krankmelden"],"why":"„Sich krankmelden“ ist ein trennbares Verb; im Infinitiv am Satzende schreibt man es zusammen.","step":1},
   {"t":"gap","q":"Haben Sie Ihren Sommerurlaub schon ___? (beantragen)","a":["beantragt"],"why":"Das Perfekt braucht das Partizip II; Verben mit „be-“ bilden es ohne „ge-“.","step":1},
   {"t":"order","words":["Während","meines Urlaubs","werde ich","von Frau Okafor","vertreten."],"sol":"Während meines Urlaubs werde ich von Frau Okafor vertreten.","why":"Nach „während“ steht der Genitiv, und im Passiv steht das Partizip „vertreten“ am Ende.","step":1},
   {"t":"fix","good":"Können Sie mich am Montag bitte vertreten?","bad":"Können Sie mir am Montag bitte vertreten?","why":"Das Verb „vertreten“ steht mit dem Akkusativ: jemanden vertreten.","step":1},
