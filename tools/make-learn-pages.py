@@ -44,7 +44,7 @@ c.localStorage={getItem(){return null},setItem(){}};c.location={hash:''};c.addEv
 vm.createContext(c);
 const run=(f,extra)=>{try{vm.runInContext(fs.readFileSync(f,'utf8')+(extra||''),c,{filename:f})}catch(err){process.stderr.write(f+': '+err.message+'\n')}};
 run('content.js',';window.__lessons=lessons;');
-for(const f of ['site-data.js','hoeren-data.js','lesen-data.js','grammatik-data.js','kurs-data.js','pruefung-fakten.js'])if(fs.existsSync(f))run(f);
+for(const f of ['site-data.js','hoeren-data.js','lesen-data.js','grammatik-data.js','beruf-b2-data.js','kurs-data.js','pruefung-fakten.js'])if(fs.existsSync(f))run(f);
 const G=c.DMGrammatik?Array.from({length:Object.keys(c.DMGrammatik).filter(k=>/^\d+$/.test(k)).length},(_,i)=>c.DMGrammatik[i]):[];
 const pick=o=>o?JSON.parse(JSON.stringify(o)):null;
 // level pages: run the app's own levelPage (erste-schritte.js) and keep the HTML it renders (DM.page)
@@ -65,7 +65,7 @@ for(const f of ['telc-b1','telc-b2','dtb-b1','dtb-b2'])run('sim/'+f+'.js');
 const prep={};for(const [id,s] of Object.entries(c.SIM||{}))if(s.prep){const p=pick(s.prep);(p.parts||[]).forEach(q=>delete q.mini);
   prep[id]={id,title:s.title,short:s.short,level:s.level,sections:(s.sections||[]).map(x=>({title:x.title,minutes:x.minutes||0,prepMinutes:x.prepMinutes||0,
   parts:(x.parts||[]).map(q=>({kind:q.kind||'',title:q.title,minWords:q.minWords||0,minutes:q.minutes||0,items:(q.items||[]).length}))})),prep:p};}
-process.stdout.write(JSON.stringify({lessons:c.__lessons||[],grammar:pick(G),kurs:pick(c.DM.kurs)||{},
+process.stdout.write(JSON.stringify({lessons:c.__lessons||[],grammar:pick(G),beruf:pick(c.DMBerufB2)||[],kurs:pick(c.DM.kurs)||{},
   reading:pick(Array.isArray(c.DM.reading)?c.DM.reading:Object.values(c.DM.reading||{})),listening:pick(c.DM.listening)||{},
   fakten:c.DMFakten&&c.DMFakten.data?pick({stand:c.DMFakten.STAND,ids:c.DMFakten.ids,data:c.DMFakten.data,sources:c.DMFakten.sources,digital:c.DMFakten.digital}):null,
   levels,materials:pick(c.DM.materials)||[],materialCats:pick(c.DM.materialCats)||{},
@@ -406,6 +406,85 @@ if G:
         )
     )
 
+# ---------------- vocational German B2 (#beruf-b2, beruf-b2-data.js) ----------------
+BB = D["beruf"]
+
+
+def bb_faq(qa):
+    """visible Q&A + the matching FAQPage block"""
+    vis = "<h2>Häufige Fragen</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in qa)
+    return vis, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+
+
+for i, t in enumerate(BB):
+    path = f"beruf-b2/{t['id']}"
+    name, n_items = t["title"], len(t["items"])
+    rows = "".join(f"<tr><td><b>{mk(a)}</b></td><td>{mk(b)}</td></tr>" for a, b in t["tabelle"]["rows"])
+    ex = "".join(f"<li>{mk(b)}</li>" for b in t["beispiele"])
+    fe = "".join(
+        f'<div class="box"><p class="bad">✗ {e(f[0])}</p><p class="good">✓ {e(f[1])}</p><p class="muted">{e(f[2])}</p></div>'
+        for f in t["fehler"]
+    )
+    items = ""
+    for k, it in enumerate(t["items"][:8]):
+        if it["t"] == "mc":  # the data lists the correct option first: move it (fixed per item, so rebuilds stay identical)
+            n = (i + 2 * k) % 3
+            o = it["opts"][1:]
+            it = {**it, "opts": o[:n] + [it["opts"][0]] + o[n:], "a": n}
+        q, opts, sol = g_item(it)
+        txt = f'<blockquote>{e(it["text"]).replace(chr(10), "<br>")}</blockquote>' if it.get("text") else ""
+        items += (
+            f'<div class="q">{txt}<h3>{q}</h3>{f"<ol type=a>{opts}</ol>" if opts else ""}'
+            f'<details><summary>Lösung zeigen</summary><p class="good">{e(sol)}</p><p>{e(it["why"])}</p></details></div>'
+        )
+    src = " · ".join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n, u in t.get("quellen") or [])
+    src = f'<p class="muted">Quellen: {src}{" · Stand: " + e(t["stand"]) if t.get("stand") else ""}</p>' if src else ""
+    nxt = BB[i + 1] if i + 1 < len(BB) else None
+    faq_vis, faq_ld = bb_faq(t["faq"])
+    more = "".join(f'<li><a href="/beruf-b2/{o["id"]}/">{e(o["title"])}</a></li>' for o in BB if o["id"] != t["id"])
+    body = f"""<h1>{e(name)}: Deutsch im Beruf B2</h1>
+<p><span class="tag">Niveau B2</span><span class="tag">Beruf</span><span class="tag">{n_items} Übungen</span><span class="tag">Kostenlos</span></p>
+<p class="lead">{mk(t["kurz"])}</p>
+<p><a class="btn" href="/#beruf-b2/{e(t["id"])}">▶ Jetzt interaktiv üben ({n_items} Aufgaben)</a></p>
+<h2>Wichtige Wörter und Ausdrücke</h2><table style="hyphens:auto;-webkit-hyphens:auto"><tr><th>Wort oder Ausdruck</th><th>Das bedeutet es</th></tr>{rows}</table>
+<h2>Nützliche Sätze</h2><ul class="list">{ex}</ul>
+{faq_vis}
+<h2>Typische Fehler</h2>{fe}
+<h2>Übungen mit Lösungen</h2>
+<p class="muted">Hier siehst du die ersten Aufgaben. In der Lern-App übst du alle {n_items} Aufgaben und bekommst sofort eine Erklärung.</p>
+{items}{src}
+<p><a class="btn" href="/#beruf-b2/{e(t["id"])}">▶ Alle {n_items} Aufgaben üben</a>{f' <a class="btn ghost" href="/beruf-b2/{nxt["id"]}/">Nächstes Thema →</a>' if nxt else ""}</p>
+<h2>Weitere Themen für den Berufssprachkurs B2</h2><ul class="list">{more}</ul>
+<p><a href="/beruf-b2/">Alle Themen</a> · <a href="/simulation/dtb-b2/">DTB B2: Modelltest</a> · <a href="/b2-woerter/">B2-Wörter</a></p>"""
+    title = fit_title(f"{name}: Deutsch B2 Beruf, Übungen", f"{name}: B2 Beruf Übungen", f"{name} B2: Übungen", f"{name} B2")
+    desc = f"{name} auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und {n_items} kostenlose Übungen mit Lösungen."
+    urls.append(page(path, title, desc, body, [("Deutsch im Beruf B2", "beruf-b2"), (name, path)], "start",
+                     [learning_resource(path, title, seo_desc(desc), "B2", "Exercise", name), faq_ld],
+                     head=APP_FWD % path))
+if BB:
+    total = sum(len(t["items"]) for t in BB)
+    lis = "".join(f'<li><a href="/beruf-b2/{t["id"]}/"><b>{e(t["title"])}</b><small>{len(t["items"])} Übungen mit Erklärung</small></a></li>' for t in BB)
+    faq_vis, faq_ld = bb_faq([
+        ("Wo kann ich kostenlos für den Berufssprachkurs B2 üben?", f"Auf Deutsch mit Dennis gibt es {len(BB)} Themen mit {total} Aufgaben, Lösungen und Erklärungen. Du brauchst keine Anmeldung und übst am Handy oder am Computer."),
+        ("Welche Themen sind für Deutsch im Beruf B2 wichtig?", "Zum Beispiel " + ", ".join(t["title"] for t in BB[:-1]) + " sowie " + BB[-1]["title"] + "."),
+        ("Welche Prüfung macht man nach dem Berufssprachkurs B2?", "Am Ende steht der Deutsch-Test für den Beruf B2, kurz DTB B2. Auf dieser Website kannst du ihn mit kostenlosen Modelltests üben."),
+        ("Ersetzen die Übungen den Berufssprachkurs?", "Nein. Sie sind eine Ergänzung: Du wiederholst Wörter, Sätze und Grammatik aus dem Arbeitsalltag in deinem Tempo."),
+    ])
+    body = f"""<h1>Deutsch im Beruf B2: Übungen für den Berufssprachkurs</h1>
+<p class="lead">{len(BB)} Themen aus der Arbeitswelt, {total} Aufgaben mit Lösungen und Erklärung. Kostenlos und ohne Anmeldung.</p>
+<p><a class="btn" href="/#beruf-b2">▶ Jetzt üben</a></p>
+<h2>Themen</h2><ul class="grid">{lis}</ul>
+<h2>So übst du</h2><p>Jedes Thema hat wichtige Wörter, nützliche Sätze, typische Fehler und Aufgaben: kurze Texte aus dem Arbeitsalltag verstehen, passend reagieren, Lücken füllen und Sätze bauen. Danach kannst du mit einem <a href="/simulation/dtb-b2/">Modelltest für den DTB B2</a> die Prüfung üben.</p>
+{faq_vis}
+<p>Mehr für den Beruf: <a href="/b2-woerter/">B2-Wörter</a> · <a href="/lesen/beruf/">Lesen im Beruf</a> · <a href="/hoeren/beruf/">Hören im Beruf</a> · <a href="/vorbereitung/dtb-b2/">Vorbereitung DTB B2</a></p>
+<p class="muted">Privates, unabhängiges Angebot. Keine offizielle Seite des BAMF.</p>"""
+    urls.append(page("beruf-b2", "Deutsch im Beruf B2: Übungen für den Berufssprachkurs",
+                     f"Kostenlose Übungen für den Berufssprachkurs B2 (BSK): {len(BB)} Themen von Bewerbung bis Beschwerde, {total} Aufgaben mit Lösungen und Erklärung.",
+                     body, [("Deutsch im Beruf B2", "beruf-b2")], "start",
+                     [{"@context": "https://schema.org", "@type": "ItemList", "name": "Deutsch im Beruf B2", "itemListElement": [
+                         {"@type": "ListItem", "position": i + 1, "name": t["title"], "url": f"{SITE}/beruf-b2/{t['id']}/"} for i, t in enumerate(BB)]}, faq_ld]))
+
 # ---------------- lessons ----------------
 LS = D["lessons"]
 for i, l in enumerate(LS):
@@ -475,6 +554,7 @@ if LS:
 K = D["kurs"] or {}
 STATIC = {
     "lektion": lambda r: f"/lektion/{r[1]}/" if len(r) > 1 else "/lektionen/",
+    "beruf-b2": lambda r: f"/beruf-b2/{r[1]}/" if len(r) > 1 else "/beruf-b2/",
     "grammatik": lambda r: f"/grammatik/{r[1]}/" if len(r) > 1 else "/grammatik/",
     "lesen": lambda r: f"/lesen/{r[1]}/" if len(r) > 1 else "/lesen/",
     "hoeren": lambda r: (

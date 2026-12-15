@@ -5971,7 +5971,11 @@ window.DMLazy = (() => {
   "grammatik": [
     "grammatik-data.js?v=20261210tv1",
     "grammatik-links.js?v=20261210tv1",
-    "grammatik.js?v=20261210tv1"
+    "grammatik.js?v=20261215b3"
+  ],
+  "beruf2": [
+    "beruf-b2-data.js?v=20261215b3",
+    "grammatik.js?v=20261215b3"
   ],
   "laute": [
     "laute.js?v=20261111n"
@@ -6049,7 +6053,7 @@ window.DMLazy = (() => {
     "berufe.js?v=20261126d"
   ]
 };
-  const NEED = { spiele: ['spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], laute: ['laute'], lid: ['lidx', 'lidt'], simulation: ['lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidx', 'muster', 'lidt', 'sim'], ueben: ['muster'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'] };
+  const NEED = { spiele: ['spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], 'beruf-b2': ['beruf2'], laute: ['laute'], lid: ['lidx', 'lidt'], simulation: ['lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidx', 'muster', 'lidt', 'sim'], ueben: ['muster'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'] };
   const done = {}, busy = {}, loaded = {};
   const one = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = () => res(); s.onerror = () => { s.remove(); rej(new Error('not loaded: ' + src)); }; document.head.appendChild(s); });
   // all scripts of a group are inserted at once with async=false: the browser downloads them in parallel
@@ -8363,7 +8367,7 @@ try {
         let imp; try { imp = JSON.parse(v) || {}; } catch { return; }
         ['visited', 'done', 'drafts'].forEach(g => { mem[g] = Object.assign({}, imp[g] || {}, mem[g] || {}); });
         // course, mistakes notebook, grammar, lessons …: merge one level deep, existing entries win
-        ['kurs', 'fehler', 'grammatik', 'lektion', 'laute', 'lid', 'sim', 'diktat'].forEach(g => { if (imp[g] && typeof imp[g] === 'object' && mem[g] && typeof mem[g] === 'object' && !Array.isArray(mem[g])) Object.keys(imp[g]).forEach(k2 => { if (mem[g][k2] === undefined) mem[g][k2] = imp[g][k2]; else if (imp[g][k2] && typeof imp[g][k2] === 'object' && !Array.isArray(imp[g][k2]) && typeof mem[g][k2] === 'object' && !Array.isArray(mem[g][k2])) mem[g][k2] = Object.assign({}, imp[g][k2], mem[g][k2]); }); });
+        ['kurs', 'fehler', 'grammatik', 'beruf-b2', 'lektion', 'laute', 'lid', 'sim', 'diktat'].forEach(g => { if (imp[g] && typeof imp[g] === 'object' && mem[g] && typeof mem[g] === 'object' && !Array.isArray(mem[g])) Object.keys(imp[g]).forEach(k2 => { if (mem[g][k2] === undefined) mem[g][k2] = imp[g][k2]; else if (imp[g][k2] && typeof imp[g][k2] === 'object' && !Array.isArray(imp[g][k2]) && typeof mem[g][k2] === 'object' && !Array.isArray(mem[g][k2])) mem[g][k2] = Object.assign({}, imp[g][k2], mem[g][k2]); }); });
         // word notebook and mistakes: lists are joined, entries that exist on this device win
         if (Array.isArray(imp.mw) && window.DMWoerter) DMWoerter.merge(imp.mw);
         const a = mem.fehler && mem.fehler.items, b = imp.fehler && imp.fehler.items;
@@ -8488,6 +8492,7 @@ try {
       ${window.DMChallenge ? DMChallenge.teaser() : ''}
       <div class="dm-hub">
         <section class="dm-card dm-hub-card"><h2>🧩 Grammatik nach Thema</h2><p>Ein Thema wählen, kurze Regel lesen, dann üben. Ohne Niveau.</p><a class="dm-btn" href="#grammatik">Grammatik üben</a></section>
+        <section class="dm-card dm-hub-card"><h2>💼 Deutsch im Beruf B2</h2><p>8 Themen aus dem Berufssprachkurs: Bewerbung, Arbeitsvertrag, Besprechung, Beschwerde und mehr.</p><a class="dm-btn" href="#beruf-b2">Beruf B2 üben</a></section>
         <section class="dm-card dm-hub-card"><h2>💬 Sprechen</h2><p>Kurze Situationen aus dem Alltag und Beruf. Mit Satzanfängen, Rückfrage und Beispiel zum Anhören.</p>${levelLinks('ueben/sprechen')}</section>
         <section class="dm-card dm-hub-card"><h2>✍️ Schreiben</h2><p>Plane deinen Text, schreib ihn und vergleiche mit einem Muster. Dein Entwurf bleibt auf deinem Gerät gespeichert.</p>${levelLinks('ueben/schreiben')}<a class="dm-inline-link" href="#schreiben/bausteine">Schreib-Bausteine: Anrede, Gruß, Verbindungswörter</a><a class="dm-inline-link" href="/dtz-schreiben/">DTZ Schreiben: Vorbereitungspaket zur neuen A2-Regel</a></section>
         <section class="dm-card dm-hub-card"><h2>🎧 Hören</h2><p>Hörtraining für DTZ und DTB B2 mit natürlichen Stimmen – plus kurze Texte zum Einstieg.</p><div class="dm-pills"><a href="#hoeren/dtz-1"><b>DTZ</b><small>5 Übungssätze</small></a><a href="#hoeren/b2-1"><b>DTB B2</b><small>4 Übungssätze</small></a><a href="#hoeren"><b>Alle</b><small>Übersicht</small></a></div></section>
@@ -9086,7 +9091,7 @@ try {
           ['🧩', 'Sprachbausteine', [['#sprachbausteine/dtbb2', 'Lückentexte mit Erklärung', 'Mitarbeiterinfo (Wörter a–j) und E-Mail (a/b/c)']]],
           ['✍️', 'Schreiben', [['#training/dtb-schreiben', 'Kundenantwort', 'Mit internen Informationen'], ['#ueben/schreiben/B2/3', 'Beitrag im Mitarbeiterforum', 'Meinung vertreten, Argumente gewichten']]],
           ['🗣', 'Sprechen', [['#training/dtb-thema', 'Teil 1: Über ein Thema sprechen', 'Strukturieren und Beispiele geben'], ['#training/dtb-kollegen', 'Teil 2: Mit Kollegen sprechen', 'Eingehen und nachfragen'], ['#training/dtb-sprechen', 'Teil 3: Lösungen diskutieren', 'Abwägen und vereinbaren']]],
-          ['🔤', 'Wörter', [['#b2-woerter', 'B2-Wörter: Karteikarten', 'Arbeit, Kunden, Medien, Gesundheit'], ['#spiele/b2', 'Lernspiele B2', 'Nomen-Verb, Präpositionen, Konnektoren']]],
+          ['🔤', 'Wörter', [['#beruf-b2', 'Deutsch im Beruf B2', '8 Themen: Wörter, Sätze, Aufgaben'], ['#b2-woerter', 'B2-Wörter: Karteikarten', 'Arbeit, Kunden, Medien, Gesundheit'], ['#spiele/b2', 'Lernspiele B2', 'Nomen-Verb, Präpositionen, Konnektoren']]],
           ['📅', 'Lernplan und Tipps', [['#vorbereitung/dtb-b2', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#pruefungsinfo/dtb-digital', 'Der DTB wird digital', 'Ab 01.05.2027 nur noch am Computer – was man üben sollte'], ['#b2-30-tage/dtb', 'B2 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B2', 'DTB B2 als PDF', '13 Blätter zu allen Teilen – mit Lösungen']]]] }
     };
     if (!T[tab]) tab = T[mem.examTab] ? mem.examTab : 'dtz';
@@ -9691,7 +9696,7 @@ try {
   /* The navigation and footer of index.html use real addresses (/pruefung/, /lieder/ …) so that Google can follow them.
      Inside the app a click is caught and routed as before (#pruefung …) – no page reload. Ctrl/Cmd/middle click and
      "open in new tab" still use the real address. Pages that are not part of the app (dtz-schreiben, impressum …) load normally. */
-  const SECTION_LINK = /^\/(pruefung|simulation|lid|lieder|ueben|hoeren|lesen|spiele|bild|challenge|diktat|verben|berufe|lernpakete|ueber-mich|vorbereitung|kurs|grammatik|pruefungsinfo|laute|material|b2-30-tage|b2-woerter|sprachbausteine|telc-b2-sprechen|b1-30-tage|b1-woerter|a1-woerter|dtz-woerter|dtz-30-tage|kahoot|videos|witz|mikula|lernpakete\/[\w-]+|vorbereitung\/[\w-]+|niveau\/a[0-2]|niveau\/b[12]|material\/[ab][12]|ueben\/sprechen\/b2)\/$/;
+  const SECTION_LINK = /^\/(pruefung|simulation|lid|lieder|ueben|hoeren|lesen|spiele|bild|challenge|diktat|verben|berufe|lernpakete|ueber-mich|vorbereitung|kurs|grammatik|beruf-b2|pruefungsinfo|laute|material|b2-30-tage|b2-woerter|sprachbausteine|telc-b2-sprechen|b1-30-tage|b1-woerter|a1-woerter|dtz-woerter|dtz-30-tage|kahoot|videos|witz|mikula|lernpakete\/[\w-]+|vorbereitung\/[\w-]+|niveau\/a[0-2]|niveau\/b[12]|material\/[ab][12]|ueben\/sprechen\/b2)\/$/;
   /* readable pages use lower-case levels (/niveau/b2/), the app routes use upper case (#niveau/B2, #material/alle/B2) */
   const appRoute = r => r.replace(/^(niveau|ueben\/sprechen)\/(\w\d)$/, (_, a, l) => a + '/' + l.toUpperCase()).replace(/^material\/(\w\d)$/, (_, l) => 'material/alle/' + l.toUpperCase());
   document.addEventListener('click', e => {
@@ -9715,8 +9720,8 @@ try {
     training: p => { if (!p[1]) return notFound(); training(p[1]); updateDownloadButtons(); },
     quellen: () => info()
   };
-  const NAV = { '': 'start', diktat: 'ueben', verben: 'ueben', berufe: 'ueben', 'meine-woerter': 'ueben', lernweg: 'wege', wegweiser: 'wege', lernen: 'lernen', lektion: 'lernen', wortschatz: 'lernen', wort: 'lernen', ueben: 'ueben', schreiben: 'ueben', hoeren: 'ueben', lesen: 'ueben', kahoot: 'ueben', challenge: 'spiele', spiele: 'spiele', bild: 'pruefung', pruefung: 'pruefung', training: 'pruefung', orientierungskurs: 'pruefung', lid: 'pruefung', quellen: 'pruefung', simulation: 'pruefung', vorbereitung: 'pruefung', videos: 'videos', 'ueber-mich': 'ueber', material: 'material', lernpakete: 'pakete', lieder: 'lieder', niveau: 'lernen', 'erste-schritte': 'lernen', kurs: 'wege', einstufung: 'wege', fehler: 'wege', grammatik: 'ueben', laute: 'lernen', pruefungsinfo: 'pruefung' };
-  const TITLES = { '': 'Deutsch lernen mit Dennis', suche: 'Suche', diktat: 'Diktat', verben: 'Verben', berufe: 'Berufe A1', 'meine-woerter': 'Meine Wörter', lernstand: 'Lernstand sichern', hallo: 'Dennis in deiner Sprache', lernweg: 'Mein Lernweg', wegweiser: 'Welcher Weg passt?', lernen: 'Lektionen', lektion: 'Lektion', wortschatz: 'Wortschatz', wort: 'Wortkarte', ueben: 'Üben', schreiben: 'Schreib-Bausteine', hoeren: 'Hören', lesen: 'Lesen', kahoot: 'Kahoot-Quiz', challenge: 'Tages-Challenge', spiele: 'Lernspiele', bild: 'Bild beschreiben', pruefung: 'Prüfungstraining', training: 'Prüfungstraining', orientierungskurs: 'Deutschland verstehen', lid: 'Leben in Deutschland – 310 Fragen', quellen: 'Prüfungsinfos & Quellen', simulation: 'Prüfungssimulationen', vorbereitung: 'Gezielte Vorbereitung', videos: 'Videos', 'ueber-mich': 'Über mich', impressum: 'Impressum', datenschutz: 'Datenschutz', pinnwand: 'Deine Meinung', material: 'Materialien', lernpakete: 'Lernpakete', lieder: 'Deutsch mit Liedern', musik: 'Musik zum Lernen', niveau: 'Materialien nach Niveau', 'erste-schritte': 'Erste Schritte', kurs: 'Mein Kurs', einstufung: 'Einstufungstest', fehler: 'Meine Fehler', grammatik: 'Grammatik üben', laute: 'Laute und Buchstaben', pruefungsinfo: 'Prüfungsinfos' };
+  const NAV = { '': 'start', diktat: 'ueben', verben: 'ueben', berufe: 'ueben', 'meine-woerter': 'ueben', lernweg: 'wege', wegweiser: 'wege', lernen: 'lernen', lektion: 'lernen', wortschatz: 'lernen', wort: 'lernen', ueben: 'ueben', schreiben: 'ueben', hoeren: 'ueben', lesen: 'ueben', kahoot: 'ueben', challenge: 'spiele', spiele: 'spiele', bild: 'pruefung', pruefung: 'pruefung', training: 'pruefung', orientierungskurs: 'pruefung', lid: 'pruefung', quellen: 'pruefung', simulation: 'pruefung', vorbereitung: 'pruefung', videos: 'videos', 'ueber-mich': 'ueber', material: 'material', lernpakete: 'pakete', lieder: 'lieder', niveau: 'lernen', 'erste-schritte': 'lernen', kurs: 'wege', einstufung: 'wege', fehler: 'wege', grammatik: 'ueben', 'beruf-b2': 'ueben', laute: 'lernen', pruefungsinfo: 'pruefung' };
+  const TITLES = { '': 'Deutsch lernen mit Dennis', suche: 'Suche', diktat: 'Diktat', verben: 'Verben', berufe: 'Berufe A1', 'meine-woerter': 'Meine Wörter', lernstand: 'Lernstand sichern', hallo: 'Dennis in deiner Sprache', lernweg: 'Mein Lernweg', wegweiser: 'Welcher Weg passt?', lernen: 'Lektionen', lektion: 'Lektion', wortschatz: 'Wortschatz', wort: 'Wortkarte', ueben: 'Üben', schreiben: 'Schreib-Bausteine', hoeren: 'Hören', lesen: 'Lesen', kahoot: 'Kahoot-Quiz', challenge: 'Tages-Challenge', spiele: 'Lernspiele', bild: 'Bild beschreiben', pruefung: 'Prüfungstraining', training: 'Prüfungstraining', orientierungskurs: 'Deutschland verstehen', lid: 'Leben in Deutschland – 310 Fragen', quellen: 'Prüfungsinfos & Quellen', simulation: 'Prüfungssimulationen', vorbereitung: 'Gezielte Vorbereitung', videos: 'Videos', 'ueber-mich': 'Über mich', impressum: 'Impressum', datenschutz: 'Datenschutz', pinnwand: 'Deine Meinung', material: 'Materialien', lernpakete: 'Lernpakete', lieder: 'Deutsch mit Liedern', musik: 'Musik zum Lernen', niveau: 'Materialien nach Niveau', 'erste-schritte': 'Erste Schritte', kurs: 'Mein Kurs', einstufung: 'Einstufungstest', fehler: 'Meine Fehler', grammatik: 'Grammatik üben', 'beruf-b2': 'Deutsch im Beruf B2', laute: 'Laute und Buchstaben', pruefungsinfo: 'Prüfungsinfos' };
   const OWN = {
     '': () => home(),
     lernweg: p => p[1] ? pathPage(p[1]) : paths(),
@@ -9823,7 +9828,7 @@ try {
     // Weitermachen merken: nur Lernseiten
     const routeStr = p.filter(Boolean).join('/');
     try { window.DMKurs && DMKurs.visit && DMKurs.visit(routeStr); } catch (e) { console.error(e); }
-    if (['erste-schritte', 'grammatik', 'laute', 'lesen', 'lektion', 'wortschatz', 'ueben', 'hoeren', 'training', 'lernweg', 'orientierungskurs', 'lid', 'lieder', 'challenge', 'bild', 'spiele', 'vorbereitung', 'simulation', 'diktat', 'verben', 'berufe'].includes(p[0]) && routeStr && p[2] !== 'run' && p[2] !== 'ergebnis') {
+    if (['erste-schritte', 'grammatik', 'beruf-b2', 'laute', 'lesen', 'lektion', 'wortschatz', 'ueben', 'hoeren', 'training', 'lernweg', 'orientierungskurs', 'lid', 'lieder', 'challenge', 'bild', 'spiele', 'vorbereitung', 'simulation', 'diktat', 'verben', 'berufe'].includes(p[0]) && routeStr && p[2] !== 'run' && p[2] !== 'ergebnis') {
       mem.visited[routeStr] = Date.now();
       mem.last = { route: routeStr, title: ((routeStr === 'verben/ueben' ? 'Verben üben' : '') || $("main h1")?.textContent.trim() || TITLES[p[0]] || '').replace(/\.$/, '').slice(0, 48), ts: Date.now() };
       save();

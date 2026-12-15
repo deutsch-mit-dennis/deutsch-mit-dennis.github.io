@@ -601,6 +601,8 @@ def exam_links(sid):
     li = [(f"/pruefungsinfo/{base}/", "Aufbau, Punkte und Anmeldung"), (f"/vorbereitung/{base}/", "Vorbereitung Teil für Teil")]
     if base.startswith("dtb-"):
         li.append(("/pruefungsinfo/dtb-digital/", "Der DTB wird digital (ab 01.05.2027)"))
+    if base == "dtb-b2":
+        li.append(("/beruf-b2/", "Deutsch im Beruf B2: Übungen"))
     li = [(h, t) for h, t in li if os.path.isfile(os.path.join(R, h.strip("/"), "index.html"))]
     return ("<p>Mehr zur Prüfung: " + " · ".join(f'<a href="{h}">{e(t)}</a>' for h, t in li) + "</p>\n") if li else ""
 

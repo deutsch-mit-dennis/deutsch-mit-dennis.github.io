@@ -21,6 +21,7 @@
     { key: "profi", name: "Für Fortgeschrittene", ids: ["b2-indirekte-rede", "b2-nominalisierung", "b2-passiv-modalverb"] },
   ];
   const themeOf = (id) =>
+    K.own ? { key: "beruf", name: K.name, ids: [] } :
     THEMES.find((th) => th.ids.includes(id)) || THEMES[THEMES.length - 1];
   const lvRank = (t) => {
     const i = LEVELS.indexOf(t.level);
@@ -29,13 +30,20 @@
   /* topics of a theme, easy -> hard (level, then order in the data file) */
   const themeTopics = (th) => {
     const T = topics();
-    return T.filter((t) => themeOf(t.id) === th).sort(
+    return T.filter((t) => K.own || themeOf(t.id) === th).sort(
       (a, b) => lvRank(a) - lvRank(b) || T.indexOf(a) - T.indexOf(b),
     );
   };
   const ROUND = 10,
     PASS = 80;
-  const topics = () => window.DMGrammatik || [];
+  /* The same trainer runs two areas: grammar (#grammatik) and topics of the vocational course B2 (#beruf-b2, data: beruf-b2-data.js).
+     K = active area: route, progress store, data and the labels that differ. Set in the route handlers at the end. */
+  const AREA = {
+    grammatik: { route: "grammatik", name: "Grammatik", src: "Grammatik: ", data: () => window.DMGrammatik || [], rule: "Die Regel", ex: "Beispiele", toRule: "Zur Regel", low: "Lies die Regel noch einmal. Dann übe weiter." },
+    beruf: { route: "beruf-b2", name: "Deutsch im Beruf B2", src: "Beruf B2: ", data: () => window.DMBerufB2 || [], rule: "Darum geht es", ex: "Nützliche Sätze", toRule: "Zum Thema", low: "Lies die Wörter und Sätze noch einmal. Dann übe weiter.", own: true },
+  };
+  let K = AREA.grammatik;
+  const topics = () => K.data();
   const esc = (s) =>
     DM.esc
       ? DM.esc(s)
@@ -66,7 +74,7 @@
   let fallback = {};
   const all = () => {
     const s = DM.store || fallback;
-    return (s.grammatik ||= {});
+    return (s[K.route] ||= {});
   };
   const prog = (id) => {
     const g = all();
@@ -132,7 +140,7 @@
         : p.rounds
           ? `Bestes Ergebnis: ${p.best} % · ${n} von ${t.items.length} Aufgaben sicher`
           : `${t.items.length} Aufgaben · noch nicht geübt`;
-      return `<li><a class="dm-card gr-card${done ? " is-done" : ""}" href="#grammatik/${t.id}">${ring(p.best || 0, done)}<span class="gr-card-text"><b>${esc(t.title)}</b><small>${esc(info)}</small><span class="dm-mini-progress" aria-hidden="true"><i style="width:${Math.round((n / t.items.length) * 100)}%"></i></span></span></a></li>`;
+      return `<li><a class="dm-card gr-card${done ? " is-done" : ""}" href="#${K.route}/${t.id}">${ring(p.best || 0, done)}<span class="gr-card-text"><b>${t.icon ? `<span aria-hidden="true">${esc(t.icon)}</span> ` : ""}${esc(t.title)}</b><small>${esc(info)}</small><span class="dm-mini-progress" aria-hidden="true"><i style="width:${Math.round((n / t.items.length) * 100)}%"></i></span></span></a></li>`;
     };
     const section = (th) => {
       const list = themeTopics(th);
@@ -140,6 +148,17 @@
       const d = list.filter((t) => isDone(t.id)).length;
       return `<details class="gr-theme" data-th="${th.key}"${openThemes.has(th.key) ? " open" : ""}><summary><span class="gr-theme-txt"><span class="gr-theme-name">${esc(th.name)}</span><small>${d} von ${list.length} geschafft</small></span></summary><ul class="gr-grid">${list.map(card).join("")}</ul></details>`;
     };
+    if (K.own) {
+      page(
+        `${crumbs([["Üben", "#ueben"], [K.name]])}
+      <header class="dm-head"><h1>${esc(K.name)}</h1><p class="dm-lead">${T.length} Themen aus der Arbeitswelt, passend zum Berufssprachkurs B2. Wähle ein Thema, lies die Wörter und Sätze, dann übe.</p></header>
+      <p class="dm-small gr-total">${doneAll} von ${T.length} Themen geschafft</p>
+      <ul class="gr-grid">${T.map(card).join("")}</ul>
+      <div class="dm-row gr-cta"><a class="dm-btn dm-btn-quiet" href="#pruefung/dtbb2">Für die Prüfung üben: DTB B2</a></div>`,
+        "gr-page",
+      );
+      return;
+    }
     page(
       `${crumbs([["Üben", "#ueben"], ["Grammatik"]])}
       <header class="dm-head"><h1>Grammatik üben</h1><p class="dm-lead">Wähle ein Thema. Lies die kurze Regel. Dann übe.</p></header>
@@ -183,32 +202,36 @@
       ? `<p class="dm-small gr-status">${done ? "✓ Geschafft. " : ""}Bestes Ergebnis: ${p.best} % · ${n} von ${t.items.length} Aufgaben sicher</p>`
       : `<p class="dm-small gr-status">${t.items.length} Aufgaben · eine Runde hat ${ROUND} Aufgaben.</p>`;
     page(
-      `${crumbs([["Üben", "#ueben"], ["Grammatik", "#grammatik"], [t.title]])}
+      `${crumbs([["Üben", "#ueben"], [K.name, "#" + K.route], [t.title]])}
       <header class="dm-head gr-head"><span class="dm-tag">${esc(themeOf(t.id).name)}</span><h1>${esc(t.title)}</h1></header>
-      <section class="dm-card gr-rule" aria-labelledby="gr-rule-h"><h2 id="gr-rule-h">Die Regel</h2>
+      <section class="dm-card gr-rule" aria-labelledby="gr-rule-h"><h2 id="gr-rule-h">${K.rule}</h2>
         <p class="gr-kurz" lang="de">${mark(t.kurz)}</p>
         ${tr ? `<p class="gr-tr" lang="${lg}" dir="${rtl ? "rtl" : "ltr"}">${DM.bidi ? DM.bidi.html(mark(DM.bidi.iso(tr, lg))) : mark(tr)}</p>` : ""}
         ${table}
-        <div class="dm-row gr-cta"><a class="dm-btn" href="#grammatik/${t.id}/ueben">Üben <span aria-hidden="true">▶</span></a>${PDF[t.id] ? `<a class="dm-btn dm-btn-quiet" href="${PDF[t.id]}" download target="_blank" rel="noopener"><span aria-hidden="true">📄</span> Arbeitsblatt (PDF)</a>` : ""}</div>${status}
+        <div class="dm-row gr-cta"><a class="dm-btn" href="#${K.route}/${t.id}/ueben">Üben <span aria-hidden="true">▶</span></a>${PDF[t.id] ? `<a class="dm-btn dm-btn-quiet" href="${PDF[t.id]}" download target="_blank" rel="noopener"><span aria-hidden="true">📄</span> Arbeitsblatt (PDF)</a>` : ""}</div>${status}
       </section>
-      <section class="dm-section gr-sec" aria-labelledby="gr-ex-h"><h2 id="gr-ex-h">Beispiele</h2>
+      <section class="dm-section gr-sec" aria-labelledby="gr-ex-h"><h2 id="gr-ex-h">${K.ex}</h2>
         <ul class="gr-examples">${t.beispiele.map((b) => `<li>${say(b)}<span lang="de">${mark(b)}</span></li>`).join("")}</ul></section>
       <section class="dm-section gr-sec" aria-labelledby="gr-err-h"><h2 id="gr-err-h">Typische Fehler</h2>
         <ul class="gr-errors">${t.fehler.map(([bad, good, why]) => `<li><p class="gr-bad" lang="de"><span aria-hidden="true">✗</span><span class="gr-sr">Falsch: </span> <s>${esc(bad)}</s></p><p class="gr-good" lang="de"><span aria-hidden="true">✓</span><span class="gr-sr">Richtig: </span> ${esc(good)}</p><p class="dm-small">${esc(why)}</p></li>`).join("")}</ul></section>
-      <div class="dm-row gr-cta gr-cta-end"><a class="dm-btn" href="#grammatik/${t.id}/ueben">Üben <span aria-hidden="true">▶</span></a><a class="dm-btn dm-btn-quiet" href="#grammatik">Alle Themen</a></div>
-      ${related(t, true)}`,
+      <div class="dm-row gr-cta gr-cta-end"><a class="dm-btn" href="#${K.route}/${t.id}/ueben">Üben <span aria-hidden="true">▶</span></a><a class="dm-btn dm-btn-quiet" href="#${K.route}">Alle Themen</a></div>
+      ${sources(t)}${related(t, true)}`,
       "gr-page",
     );
   }
 
   /* "Weiter mit diesem Thema": song, game, worksheet, word page (grammatik-links.js, generated by
      tools/make-grammatik-links.py) + the next topic of the same theme. Nothing at all if nothing fits. */
+  const sources = (t) =>
+    t.quellen && t.quellen.length
+      ? `<p class="dm-small">Quellen: ${t.quellen.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}${t.stand ? ` · Stand: ${esc(t.stand)}` : ""}</p>`
+      : "";
   function related(t, withNext) {
-    const L = ((window.DMGrammatikLinks || {})[t.id] || []).filter(([href]) => href !== PDF[t.id]);
+    const L = K.own ? [] : ((window.DMGrammatikLinks || {})[t.id] || []).filter(([href]) => href !== PDF[t.id]);
     if (withNext) {
       const same = themeTopics(themeOf(t.id)),
         nx = same[same.indexOf(t) + 1];
-      if (nx) L.push([`#grammatik/${nx.id}`, "▶", "Nächstes Thema", nx.title]);
+      if (nx) L.push([`#${K.route}/${nx.id}`, "▶", "Nächstes Thema", nx.title]);
     }
     if (!L.length) return "";
     const item = ([href, icon, kind, title]) => {
@@ -317,7 +340,7 @@
   function practice(t) {
     if (!round || round.id !== t.id || round.done) round = newRound(t);
     page(
-      `${crumbs([["Grammatik", "#grammatik"], [t.title, "#grammatik/" + t.id], ["Runde"]])}
+      `${crumbs([[K.name, "#" + K.route], [t.title, `#${K.route}/${t.id}`], ["Runde"]])}
       <div class="gr-play"><header class="gr-play-head"><span class="dm-tag">${esc(themeOf(t.id).name)}</span><h1>${esc(t.title)}</h1></header>
       <div id="gr-stage"></div></div>`,
       "gr-page",
@@ -338,7 +361,7 @@
     let body = "";
     if (it.t === "mc") {
       const opts = R.view.opts || (R.view.opts = shuffle(it.opts));
-      body = `<p class="gr-q" lang="de" id="gr-q">${blankHtml(it.q)}</p><div class="gr-opts" role="group" aria-labelledby="gr-task">${opts.map((o) => `<button type="button" class="gr-opt" lang="de" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+      body = `${it.text ? `<blockquote class="gr-text" lang="de">${esc(it.text).replace(/\n/g, "<br>")}</blockquote>` : ""}<p class="gr-q" lang="de" id="gr-q">${blankHtml(it.q)}</p><div class="gr-opts" role="group" aria-labelledby="gr-task">${opts.map((o) => `<button type="button" class="gr-opt" lang="de" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
     } else if (it.t === "fix") {
       const opts = R.view.opts || (R.view.opts = shuffle([it.good, it.bad]));
       body = `<div class="gr-opts gr-opts-fix" role="group" aria-labelledby="gr-task">${opts.map((o) => `<button type="button" class="gr-opt" lang="de" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
@@ -358,7 +381,7 @@
       <div class="dm-card gr-item gr-t-${it.t}"><h2 class="gr-task" id="gr-task" tabindex="-1">${it.clock ? "Wie spät ist es?" : TASK[it.t]}</h2>${it.clock && DM.clockSvg ? `<div class="gr-clock">${DM.clockSvg(it.clock, 132, "gr-clock-svg")}<span class="gr-reg gr-reg-${it.reg}">${REG[it.reg]}</span></div>` : ""}${body}
       <div class="gr-fb" id="gr-fb" role="status" aria-live="polite"></div>
       <div class="dm-row gr-next-row"><button type="button" class="dm-btn" id="gr-next" hidden>${R.pos + 1 < total ? "Weiter" : "Ergebnis"} <span aria-hidden="true">▶</span></button></div></div>
-      <p class="dm-small gr-leave"><a href="#grammatik/${t.id}">Zur Regel</a></p>`;
+      <p class="dm-small gr-leave"><a href="#${K.route}/${t.id}">${K.toRule}</a></p>`;
 
     const finish = (ok, opts = {}) => {
       if (R.answered) return;
@@ -375,9 +398,9 @@
             DMFehler.add({
               q: promptText(it),
               a: solution(it),
-              src: "Grammatik: " + t.title,
+              src: K.src + t.title,
               level: t.level,
-              hint: it.why,
+              hint: it.why, ...(it.text ? { ctx: it.text } : {}),
               ...(it.key ? { speak: it.say, lkey: it.key } : {}),
               opts:
                 it.t === "mc"
@@ -536,6 +559,7 @@
       same = themeTopics(th),
       k = same.indexOf(t);
     if (k + 1 < same.length) return { t: same[k + 1], label: "Nächstes Thema" };
+    if (K.own) return null;
     for (let i = THEMES.indexOf(th) + 1; i < THEMES.length; i++) {
       const first = themeTopics(THEMES[i])[0];
       if (first) return { t: first, label: "Weiter: " + THEMES[i].name };
@@ -561,19 +585,19 @@
         : "Super! Das Thema ist geschafft."
       : pct >= 50
         ? "Gut! Du brauchst 8 von 10. Mach noch eine Runde."
-        : "Lies die Regel noch einmal. Dann übe weiter.";
+        : K.low;
     const wrong = R.wrong.map((i) => t.items[i]);
     const again = `<button type="button" class="dm-btn${pass ? " dm-btn-quiet" : ""}" id="gr-again">Noch eine Runde</button>`;
     const next = nx
-      ? `<a class="dm-btn${pass ? "" : " dm-btn-quiet"}" href="#grammatik/${nx.t.id}">${esc(nx.label)} <span aria-hidden="true">▶</span></a>`
-      : `<a class="dm-btn${pass ? "" : " dm-btn-quiet"}" href="#grammatik">Alle Themen</a>`;
+      ? `<a class="dm-btn${pass ? "" : " dm-btn-quiet"}" href="#${K.route}/${nx.t.id}">${esc(nx.label)} <span aria-hidden="true">▶</span></a>`
+      : `<a class="dm-btn${pass ? "" : " dm-btn-quiet"}" href="#${K.route}">Alle Themen</a>`;
     $("#gr-stage").innerHTML =
       `<div class="dm-card gr-result${pass ? " is-pass" : ""}"><h2 id="gr-res-h" tabindex="-1">Dein Ergebnis</h2>
       <div class="gr-score">${ring(pct, pass)}<p><b>${R.right} von ${total}</b> richtig (${pct} %)</p></div>
       <p class="gr-msg">${esc(msg)}${pass && !wasDone ? ' <span aria-hidden="true">🎉</span>' : ""}</p>
       ${wrong.length ? `<div class="gr-review"><h3>Das war noch schwer</h3><ul>${wrong.map((it) => `<li><span lang="de">${esc(clockTag(it))}${it.t === "mc" || it.t === "gap" ? ((it.q.match(/___/g) || []).length === 1 && !/…/.test(solution(it)) ? blankHtml(it.q, solution(it)) : esc(it.q) + " → <b>" + esc(solution(it)) + "</b>") : esc(solution(it))}</span><small>${esc(it.why)}</small></li>`).join("")}</ul>${window.DMFehler ? '<p class="dm-small">Diese Aufgaben stehen jetzt in <a href="#fehler">Meine Fehler</a>. Dort kannst du sie wiederholen.</p>' : ""}</div>` : ""}
       <div class="dm-row gr-result-actions">${pass ? next + again : again + next}</div>
-      <p class="dm-small gr-result-links"><a href="#grammatik/${t.id}">Zur Regel</a> · <a href="#grammatik">Alle Themen</a></p></div>
+      <p class="dm-small gr-result-links"><a href="#${K.route}/${t.id}">${K.toRule}</a> · <a href="#${K.route}">Alle Themen</a></p></div>
       ${related(t, false)}`;
     $("#gr-again").onclick = () => {
       round = newRound(t);
@@ -596,10 +620,15 @@
   }
 
   /* ---------- route ---------- */
-  (DM.routes ||= {}).grammatik = (p) => {
+  const open = (area) => (p) => {
+    if (K !== area) round = null;
+    K = area;
     if (!p[1]) return overview();
     const t = topics().find((x) => x.id === p[1]);
     if (!t) return overview();
     return p[2] === "ueben" ? practice(t) : topicPage(t);
   };
+  DM.routes ||= {};
+  DM.routes.grammatik = open(AREA.grammatik);
+  DM.routes["beruf-b2"] = open(AREA.beruf);
 })();
