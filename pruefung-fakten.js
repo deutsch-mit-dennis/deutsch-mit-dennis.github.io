@@ -781,6 +781,22 @@
         src: ["bamfInfo0926"],
       },
     ],
+    // short answers for search engines and AI answers (readable page only, FAQPage schema) – same facts as the blocks above
+    kurz: [
+      "Start: 01.05.2027. Das gilt für alle DTB-Prüfungen von A2 bis C1.",
+      "Plattform: DIGItelc 2.0 von telc.",
+      "Gleich bleiben: Aufgaben, Inhalte und Struktur.",
+      "Wichtig zum Üben: Tastatur, Maus und lange Texte am Bildschirm.",
+      "Jetzt schon möglich: ein kostenloser digitaler Modelltest für B2 von telc.",
+    ],
+    faq: [
+      ["Ab wann ist der DTB nur noch digital?", "Ab dem 01.05.2027. Das gilt für den Deutsch-Test für den Beruf A2, B1, B2 und C1."],
+      ["Wird der DTB am Computer schwerer?", "Die Aufgaben, Inhalte und die Struktur ändern sich nicht. Neu ist, dass man am Computer arbeitet. Deshalb sollte man das Tippen und das Lesen am Bildschirm vorher üben."],
+      ["Darf man im digitalen DTB Notizen machen?", "Nein. Handschriftliche Notizen sind während der Prüfung am Computer nicht erlaubt. Auch in den Lesetexten kann man nichts markieren und keine Notizen machen."],
+      ["Gibt es im digitalen DTB eine Rechtschreibkorrektur?", "Nein. Das Programm korrigiert keine Fehler und markiert auch keine falschen Wörter. Tippfehler muss man selbst finden."],
+      ["Darf man den eigenen Laptop zur DTB-Prüfung mitbringen?", "Nein, private Geräte sind nicht erlaubt. Die Prüfungsstelle stellt die Geräte."],
+      ["Kann man den digitalen DTB kostenlos üben?", "Ja. telc bietet einen kostenlosen digitalen Modelltest für den DTB B2 an. Andere Niveaustufen folgen schrittweise."],
+    ],
     official: "Offizielle Termine und Regeln stehen in den Mitteilungen von BAMF und telc.",
     allSrc: ["bamfTrs15", "bamfInfo0926", "bamfTrs18", "telcDigital"],
   };

@@ -221,7 +221,14 @@
         {"k": "Bestehen", "v": "240 Punkte gesamt · ab 144 Punkten (60 %) · in mindestens drei Teilen „über 60 Prozent“ (36 von 60) · der vierte Teil mindestens 24", "ref": ["dtb-b1.blocks.1", "dtb-b2.blocks.1"]},
         {"k": "Anmeldung", "v": "über den Träger deines Berufssprachkurses", "ref": ["dtb-b1.blocks.0"]},
         {"k": "Wiederholen", "v": "in der Regel nur der ganze Test · bei Nichtbestehen einmal, das BAMF übernimmt auch diese Kosten", "ref": ["dtb-b1.blocks.2", "dtb-b2.blocks.3"]},
-        {"k": "Ergebnisse 2024", "v": "DTB B1: 45,3 % von 14.117 erreichten B1 · DTB B2: 58,3 % von 111.281 erreichten B2", "ref": ["stat:dtb-b1", "stat:dtb-b2"]}
+        {"k": "Ergebnisse 2024", "v": "DTB B1: 45,3 % von 14.117 erreichten B1 · DTB B2: 58,3 % von 111.281 erreichten B2", "ref": ["stat:dtb-b1", "stat:dtb-b2"]},
+        {
+          "k": "Neu: am Computer",
+          "v": "ab dem 01.05.2027 nur noch am Computer (A2 bis C1) · Aufgaben und Struktur bleiben gleich",
+          "ref": [
+            "digital.blocks.0"
+          ]
+        }
       ],
       "practice": [
         {"href": "/simulation/dtb-b1/", "t": "DTB B1 Modelltest 1", "d": "Alle Teile mit echter Zeit."},
@@ -237,14 +244,26 @@
         {"href": "/vorbereitung/dtb-b2/", "t": "Gezielte Vorbereitung DTB B2", "d": "Aufbau, Zeiten und Strategien."},
         {"href": "/lesen/beruf/", "t": "Lesen im Beruf", "d": "Texte aus dem Arbeitsalltag."},
         {"href": "/hoeren/beruf/", "t": "Hören im Beruf", "d": "Gespräche und Ansagen am Arbeitsplatz."},
-        {"href": "/sprachbausteine/", "t": "Sprachbausteine üben", "d": "Training für DTB B2 und telc B2."}
+        {"href": "/sprachbausteine/", "t": "Sprachbausteine üben", "d": "Training für DTB B2 und telc B2."},
+        {
+          "href": "/pruefungsinfo/dtb-digital/",
+          "t": "Der DTB wird digital",
+          "d": "Was ändert sich, was sollte man üben?"
+        }
       ],
       "faq": [
         {"q": "Kann ich den DTB ohne Berufssprachkurs machen?", "a": "Der Deutsch-Test für den Beruf gehört zu den Berufssprachkursen des BAMF. Die Anmeldung läuft über den Träger deines Berufssprachkurses. Ohne Kurs passt eher telc Deutsch: Dort meldest du dich selbst bei einem telc Prüfungszentrum an.", "ref": ["dtb-b1.blocks.0", "telc-b1.blocks.2.0"]},
         {"q": "Wie viele Punkte brauche ich im DTB?", "a": "Du brauchst mindestens 144 von 240 Punkten. Dazu brauchst du in mindestens drei der vier Teile mindestens 36 von 60 Punkten. Im Übungstest von telc und BAMF steht: „ein Ergebnis über 60 Prozent … (36 Punkte)“. Ob genau 36 reichen, ist dort nicht eindeutig. Frag im Zweifel deine Prüfungsstelle. Der vierte Teil braucht mindestens 24 Punkte.", "ref": ["dtb-b1.blocks.1", "dtb-b2.blocks.1"]},
         {"q": "Was kostet der DTB?", "a": "Im Berufssprachkurs übernimmt das BAMF die Kosten der Prüfung. Das gilt auch für eine Wiederholung.", "ref": ["dtb-b1.blocks.2.0"]},
         {"q": "Kann ich nur einen Teil wiederholen?", "a": "In der Regel nein: Du wiederholst den ganzen Test. Bei Nichtbestehen kannst du die Prüfung einmal wiederholen. Den Termin kennt dein Kursträger.", "ref": ["dtb-b1.blocks.2"]},
-        {"q": "Wie lange dauert die schriftliche Prüfung im DTB B2?", "a": "Die schriftliche Prüfung im DTB B2 dauert 125 Minuten. Dazu kommt die mündliche Prüfung mit ca. 16 Minuten.", "ref": ["dtb-b2.blocks.0.2", "dtb-b2.parts.5"]}
+        {"q": "Wie lange dauert die schriftliche Prüfung im DTB B2?", "a": "Die schriftliche Prüfung im DTB B2 dauert 125 Minuten. Dazu kommt die mündliche Prüfung mit ca. 16 Minuten.", "ref": ["dtb-b2.blocks.0.2", "dtb-b2.parts.5"]},
+        {
+          "q": "Wird der DTB digital?",
+          "a": "Ja. Ab dem 01.05.2027 finden die DTB-Prüfungen für A2, B1, B2 und C1 nur noch am Computer statt. Aufgaben, Inhalte und Struktur bleiben gleich.",
+          "ref": [
+            "digital.blocks.0"
+          ]
+        }
       ]
     },
     {
@@ -943,6 +962,13 @@
           "ref": [
             "dtb-b1.blocks.3"
           ]
+        },
+        {
+          "k": "Neu: am Computer",
+          "v": "ab dem 01.05.2027 nur noch am Computer (A2 bis C1) · Aufgaben und Struktur bleiben gleich",
+          "ref": [
+            "digital.blocks.0"
+          ]
         }
       ],
       "practice": [
@@ -975,6 +1001,11 @@
           "href": "/pruefungsinfo/dtb-b2/",
           "t": "Prüfungsinfo DTB B2",
           "d": "Aufbau, Punkte und Quellen."
+        },
+        {
+          "href": "/pruefungsinfo/dtb-digital/",
+          "t": "Der DTB wird digital",
+          "d": "Was ändert sich, was sollte man üben?"
         }
       ],
       "faq": [
@@ -1025,6 +1056,13 @@
           "a": "Das sagt dir der Träger deines Berufssprachkurses. Über ihn läuft die Anmeldung, und er informiert dich über den Ablauf.",
           "ref": [
             "dtb-b1.blocks.0"
+          ]
+        },
+        {
+          "q": "Wird der DTB digital?",
+          "a": "Ja. Ab dem 01.05.2027 finden die DTB-Prüfungen für A2, B1, B2 und C1 nur noch am Computer statt. Aufgaben, Inhalte und Struktur bleiben gleich.",
+          "ref": [
+            "digital.blocks.0"
           ]
         }
       ]

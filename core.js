@@ -5984,7 +5984,7 @@ window.DMLazy = (() => {
     "muster-data.js?v=20261209d4"
   ],
   "fakten": [
-    "pruefung-fakten.js?v=20261215a"
+    "pruefung-fakten.js?v=20261215b"
   ],
   "b230": [
     "b2-30.js?v=20261113g2"
