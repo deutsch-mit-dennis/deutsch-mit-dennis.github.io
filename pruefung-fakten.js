@@ -791,7 +791,7 @@
     ],
     faq: [
       ["Ab wann ist der DTB nur noch digital?", "Ab dem 01.05.2027. Das gilt für den Deutsch-Test für den Beruf A2, B1, B2 und C1."],
-      ["Wird der DTB am Computer schwerer?", "Die Aufgaben, Inhalte und die Struktur ändern sich nicht. Neu ist, dass man am Computer arbeitet. Deshalb sollte man das Tippen und das Lesen am Bildschirm vorher üben."],
+      ["Wird der DTB am Computer schwerer?", "Aufgaben, Inhalte und Struktur ändern sich nicht. Neu ist, dass man am Computer arbeitet. Deshalb sollte man das Tippen und das Lesen am Bildschirm vorher üben."],
       ["Darf man im digitalen DTB Notizen machen?", "Nein. Handschriftliche Notizen sind während der Prüfung am Computer nicht erlaubt. Auch in den Lesetexten kann man nichts markieren und keine Notizen machen."],
       ["Gibt es im digitalen DTB eine Rechtschreibkorrektur?", "Nein. Das Programm korrigiert keine Fehler und markiert auch keine falschen Wörter. Tippfehler muss man selbst finden."],
       ["Darf man den eigenen Laptop zur DTB-Prüfung mitbringen?", "Nein, private Geräte sind nicht erlaubt. Die Prüfungsstelle stellt die Geräte."],

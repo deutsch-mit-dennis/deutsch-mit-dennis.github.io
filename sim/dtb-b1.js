@@ -1217,7 +1217,7 @@
     // shown above the exam parts; facts and sources: DIGITAL in pruefung-fakten.js (#pruefungsinfo/dtb-digital)
     digital: {
       h: "Ab 01.05.2027: Prüfung am Computer",
-      p: "Dann kannst du in den Lesetexten nichts markieren oder unterstreichen. Auch Notizen auf Papier sind während der schriftlichen Prüfung nicht erlaubt. Die Tipps zum Markieren, Durchstreichen und Notieren passen also nur zur Prüfung auf Papier. Übe die Aufgaben auch ohne diese Hilfen.",
+      p: "Dann kannst du in den Lesetexten nichts markieren oder unterstreichen. Auch Notizen auf Papier sind während der schriftlichen Prüfung nicht erlaubt. Tipps wie „markieren“, „durchstreichen“ oder „am Rand notieren“ sind für die Prüfung auf Papier. Die Telefonnotiz bleibt eine Aufgabe: Du tippst sie am Computer. Übe auch ohne Stift und Papier.",
       stand: "15.12.2026",
     },
     lead: "Der DTB B1 (Deutsch-Test für den Beruf) prüft Deutsch im Berufsalltag: Stellenanzeigen, Arbeitsanweisungen, Kunden-E-Mails, Telefonnotizen, Gespräche mit Kollegen. Du brauchst ihn meist am Ende eines Berufssprachkurses B1 oder eines Spezialkurses – und er ist ein guter Nachweis für Bewerbungen.",
