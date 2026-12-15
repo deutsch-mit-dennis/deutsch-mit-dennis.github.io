@@ -417,6 +417,8 @@ def cover(ex, id, secs, total, has_audio, sub="Schriftliche Prüfung – Übungs
         f"Arbeiten Sie ohne Wörterbuch und ohne Handy. Sie haben insgesamt <b>{total} Minuten</b>.",
         "Kreuzen Sie an oder schreiben Sie direkt ins Heft. Übertragen Sie Ihre Lösungen danach auf den Antwortbogen.",
     ]
+    if ex.get("digital"):
+        hints.insert(0, "Dieses Heft ist eine zusätzliche Übung auf Papier. Ab dem 01.05.2027 machen Sie die Prüfung nur noch am Computer. Üben Sie deshalb auch online.")
     if has_audio:
         hints.append(
             f"<b>Hören:</b> Laden Sie die MP3 „Hörverstehen“ herunter (QR-Code scannen, dann in der Simulation auf „Hörverstehen als MP3“ tippen). Sie läuft wie in der Prüfung: Signalton, Zeit zum Lesen, Hörtext, bei Bedarf Wiederholung. Bei jedem Hörtext steht im Heft, ab welcher Minute er in der MP3 beginnt. Ohne Internet kann jemand die Texte aus dem Anhang vorlesen."
@@ -564,8 +566,8 @@ def build_exam(id, only=None):
                 "sec",
             ),
         ]
-        if s.get("note"):
-            story.append(R(esc(s["note"]), "small"))
+        if s.get("paperNote") or s.get("note"):  # paperNote: wording for the printed booklet
+            story.append(R(esc(s.get("paperNote") or s["note"]), "small"))
         for p in s["parts"]:
             story += (
                 write_flow(p) if p.get("kind") == "write" else part_flow(p, s["id"])

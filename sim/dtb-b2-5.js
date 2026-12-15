@@ -40,6 +40,7 @@
       "title": "Lesen",
       "minutes": 45,
       "note": "Vier Teile. Du klickst deine Lösungen direkt an. Teil dir die Zeit ein: ca. 10–12 Minuten pro Teil.",
+      "paperNote": "Vier Teile. Teil dir die Zeit ein: ca. 10–12 Minuten pro Teil.",
       "parts": [
         {
           "title": "Lesen Teil 1: Informationen zum Arbeitsmarkt",
@@ -898,6 +899,7 @@
       "title": "Hören und Schreiben",
       "minutes": 5,
       "note": "Du hörst einen Anruf einmal. Löse Aufgabe 1 und schreib dann eine Telefonnotiz für deinen Kollegen. Tippe wichtige Angaben am besten schon beim Hören direkt ins Textfeld.",
+      "paperNote": "Du hörst einen Anruf einmal. Löse Aufgabe 1 und schreib dann die Telefonnotiz. Schreib wichtige Angaben am besten schon beim Hören auf.",
       "parts": [
         {
           "title": "Hören und Schreiben Teil 1: Anruf einer Kundin",

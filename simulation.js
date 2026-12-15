@@ -3,7 +3,7 @@
    LiD-Simulation: Fragen aus window.LID_KATALOG (BAMF-Gesamtfragenkatalog).
    Fortschritt und Antworten bleiben nur im Browser (DM.store.sim). */
 (() => {
-  const V = '20261215mt5';
+  const V = '20261215mt6';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const e = s => DM.esc(s);
@@ -66,7 +66,7 @@
   };
   /* full card (start page) */
   const paperCard = (id, ex) => `<section class="dm-card sim-paper" id="sim-paper"><h2>📄 Auf Papier üben</h2>
-      <p>${id === 'lid' ? 'Zwei feste Probetests zum Ausdrucken. Danach trägst du deine Kreuze hier ein und bekommst sofort dein Ergebnis.' : `Drucke das Heft aus und übe ohne Bildschirm. Das Hörverstehen gibt es als eine MP3 – sie läuft wie in der Prüfung: Signalton, Zeit zum Lesen, ${playsText(ex)}. Im Heft steht bei jedem Hörtext, ab welcher Minute er beginnt.`}</p>
+      ${ex.digital ? '<p><b>Nur als Zusatz:</b> Die Prüfung ist ab dem 01.05.2027 am Computer.</p>' : ''}<p>${id === 'lid' ? 'Zwei feste Probetests zum Ausdrucken. Danach trägst du deine Kreuze hier ein und bekommst sofort dein Ergebnis.' : `Drucke das Heft aus und übe ohne Bildschirm. Das Hörverstehen gibt es als eine MP3 – sie läuft wie in der Prüfung: Signalton, Zeit zum Lesen, ${playsText(ex)}. Im Heft steht bei jedem Hörtext, ab welcher Minute er beginnt.`}</p>
       <div class="sim-pdf">${downloads(id).map(dlLink).join('')}</div>
       ${id === 'lid' ? '' : `<p class="dm-small">MP3: ca. ${MP3_INFO[id][0]} Minuten, ca. ${MP3_INFO[id][1]} MB – am besten im WLAN laden.</p>`}
       <a class="dm-btn" href="#simulation/${id}/pruefen">✓ Papier-Antworten eintragen und prüfen lassen</a></section>`;
@@ -338,7 +338,7 @@
       <h2 class="dm-vh">Prüfung starten</h2>
       <div class="sim-startgrid">${startCard('written')}${hasOral ? startCard('oral') : ''}</div>
       <p class="sim-startlead">${hasOral ? 'Starte die schriftliche und die mündliche Prüfung getrennt – wie am Prüfungstag. Sobald du startest, läuft <b>eine Uhr für die gesamte schriftliche bzw. mündliche Prüfung</b>. Die Zeit teilst du dir selbst ein; ist sie um, wird automatisch abgegeben.' : 'Sobald du startest, läuft die Uhr für den gesamten Test. Ist sie um, wird automatisch abgegeben.'}</p>
-      <p class="dm-lead">${e(ex.intro)}</p>${ex.digital ? `<div class="dm-card"><h3>${e(ex.digital.h)}</h3><ul>${ex.digital.list.map(t => `<li>${e(t)}</li>`).join('')}</ul><p><a href="#pruefungsinfo/dtb-digital">Der DTB wird digital: Was ändert sich?</a></p></div>` : ''}
+      <p class="dm-lead">${e(ex.intro)}</p>${ex.digital ? `<div class="dm-card" style="margin:16px 0"><h3>${e(ex.digital.h)}</h3><ul>${ex.digital.list.map(t => `<li>${e(t)}</li>`).join('')}</ul><p><a href="#pruefungsinfo/dtb-digital">Der DTB wird digital: Was ändert sich?</a></p></div>` : ''}
       ${testTabs(id)}
       ${id === 'lid' ? '' : `<p class="sim-testno">Du bist bei <b>Test ${testNo(id)} von ${count(base(id))}</b>.${knownTest(id) ? ' Diesen Test hast du schon gemacht.' : ''}</p>`}
       ${infoLink(id)}
@@ -708,7 +708,7 @@
     const tasks = p.options.map((o, i) => `<div class="sim-wtask dm-card" data-wtask="${p._key}" data-i="${i}" ${i === sel ? '' : 'hidden'}>${o.h && p.options.length > 1 ? `<h3>${e(o.h)}</h3>` : ''}${o.situation ? `<div class="sim-situation">${para(o.situation)}</div>` : ''}${para(o.task)}${o.points?.length ? `<ul class="sim-points">${o.points.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}</div>`).join('');
     return `${materialHTML(p)}${audio}${choose}${tasks}
       <label class="sim-wlabel" for="w-${p._key}">Dein Text</label>
-      <textarea id="w-${p._key}" class="sim-textarea" data-w="${p._key}" rows="12" spellcheck="false" autocomplete="off" autocapitalize="sentences">${e(w.text || '')}</textarea>
+      <textarea id="w-${p._key}" class="sim-textarea" data-w="${p._key}" rows="12" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="sentences">${e(w.text || '')}</textarea>
       <p class="sim-wc">Wörter: <b data-wc="${p._key}">${words(w.text)}</b>${p.minWords ? ` · ${p.minStrict ? 'mindestens' : 'Richtwert ca.'} ${p.minWords}` : ''}</p>`;
   }
 
