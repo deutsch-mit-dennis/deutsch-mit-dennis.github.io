@@ -41,6 +41,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 ## Grammatik, Hören, Lesen, Sprechen
 - [Üben – Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/): Grammatik gezielt üben, nach Thema sortiert (Verben, Zeiten, Artikel und Fälle, Präpositionen, Sätze …), mit kurzer Regel und Übungen
 - [Berufe A1](https://deutsch-mit-dennis.de/berufe/): 30 Berufe mit der/die, Plural, Arbeitsort und Beispielsatz
+- [Deutsch im Beruf B2](https://deutsch-mit-dennis.de/beruf-b2/): 8 Themen für den Berufssprachkurs B2 (Bewerbung, Arbeitsvertrag, Krankmeldung, Arbeitssicherheit, Besprechung, Beschwerde, Team, Abläufe) mit Wörtern, Redemitteln und 128 Übungen mit Lösungen
 - [Uhrzeit offiziell und im Alltag](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): 9:30 = neun Uhr dreißig = halb zehn (A1)
 - [Unregelmäßige Verben](https://deutsch-mit-dennis.de/verben/): Verben A1–B2 mit Präsens, Präteritum, Perfekt, Beispielsatz und Quiz
 - [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle
@@ -258,7 +259,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (662 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (671 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ## Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2: Lieder hören, im Kurs lernen, Lernspiele, Prüfung üben (DTZ, telc, DTB, Leben in Deutschland). Ohne Anmeldung.
@@ -294,6 +295,17 @@ Automatisch aus der Sitemap erzeugt (662 Seiten, dazu 179 Arbeitsblätter als PD
 
 ## b2-woerter
 - [B2-Wörter nach Prüfungsthemen: Karteikarten](https://deutsch-mit-dennis.de/b2-woerter/): 216 Karteikarten für telc Deutsch B2 und DTB B2 in 8 Themen – Arbeit, Kunden, Behörden, Wohnen, Gesundheit, Medien, Umwelt, Bildung. Mit Artikel…
+
+## beruf-b2
+- [Arbeitsabläufe, Anweisungen und Übergabe: B2 Beruf Übungen](https://deutsch-mit-dennis.de/beruf-b2/ablauf/): Arbeitsabläufe, Anweisungen und Übergabe auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
+- [Arbeitsvertrag und Arbeitszeit: Deutsch B2 Beruf, Übungen](https://deutsch-mit-dennis.de/beruf-b2/arbeitsvertrag/): Arbeitsvertrag und Arbeitszeit auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
+- [Besprechung und Protokoll: Deutsch B2 Beruf, Übungen](https://deutsch-mit-dennis.de/beruf-b2/besprechung/): Besprechung und Protokoll auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
+- [Bewerbung und Vorstellungsgespräch: B2 Beruf Übungen](https://deutsch-mit-dennis.de/beruf-b2/bewerbung/): Bewerbung und Vorstellungsgespräch auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
+- [Deutsch im Beruf B2: Übungen für den Berufssprachkurs](https://deutsch-mit-dennis.de/beruf-b2/): Kostenlose Übungen für den Berufssprachkurs B2 (BSK): 8 Themen von Bewerbung bis Beschwerde, 128 Aufgaben mit Lösungen und Erklärung.
+- [Krankmeldung, Urlaub und Vertretung: B2 Beruf Übungen](https://deutsch-mit-dennis.de/beruf-b2/krank-urlaub/): Krankmeldung, Urlaub und Vertretung auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
+- [Kundengespräch und Beschwerde: Deutsch B2 Beruf, Übungen](https://deutsch-mit-dennis.de/beruf-b2/kunden/): Kundengespräch und Beschwerde auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
+- [Arbeitssicherheit und Unfall: Deutsch B2 Beruf, Übungen](https://deutsch-mit-dennis.de/beruf-b2/sicherheit/): Arbeitssicherheit und Unfall auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
+- [Kritik, Konflikte und Feedback im Team: B2 Beruf Übungen](https://deutsch-mit-dennis.de/beruf-b2/team/): Kritik, Konflikte und Feedback im Team auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
 
 ## berufe
 - [Berufe auf Deutsch A1: Liste mit Artikel und Plural](https://deutsch-mit-dennis.de/berufe/): Was sind Sie von Beruf? 30 Berufe auf Deutsch für A1 mit der/die, Plural, Arbeitsort und Beispielsatz – mit Ton, Dialog und Quiz. Kostenlos.
