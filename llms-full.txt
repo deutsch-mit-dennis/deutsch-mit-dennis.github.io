@@ -254,7 +254,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (660 Seiten, dazu 177 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (661 Seiten, dazu 177 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ## Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2: Lieder hören, im Kurs lernen, Lernspiele, Prüfung üben (DTZ, telc, DTB, Leben in Deutschland). Ohne Anmeldung.
@@ -919,6 +919,7 @@ Automatisch aus der Sitemap erzeugt (660 Seiten, dazu 177 Arbeitsblätter als PD
 ## Prüfungsinfos
 - [DTB B1: Aufbau, Dauer, Punkte und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b1/): Der DTB B1 ist die Prüfung am Ende eines Berufssprachkurses B1. Es geht um Deutsch am Arbeitsplatz. Teile, Dauer, Punkte, Bestehen, Anmeldung und Kosten…
 - [DTB B2: Aufbau, Dauer, Punkte und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b2/): Der DTB B2 ist die Prüfung am Ende eines Berufssprachkurses B2. Es geht um Deutsch am Arbeitsplatz. Teile, Dauer, Punkte, Bestehen, Anmeldung und Kosten…
+- [DTB digital ab 01.05.2027: Was ändert sich?](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/): Der Deutsch-Test für den Beruf (DTB) wird digital: Was ändert sich ab 01.05.2027, was sollte man üben? Mit Link zum kostenlosen Modelltest B2 von telc.
 - [DTZ: Aufbau, Dauer, Punkte und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtz/): Der DTZ ist die Sprachprüfung am Ende des Integrationskurses. Er zeigt, ob du Deutsch auf dem Niveau A2 oder B1 kannst. Teile, Dauer, Punkte, Bestehen…
 - [Deutschprüfungen: Aufbau, Punkte, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/): DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland: Aufbau, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle und Stand.
 - [LiD: Aufbau, Dauer, Punkte und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/lid/): Der Test fragt nach Politik, Geschichte und Gesellschaft in Deutschland. Die gleichen Fragen gibt es im Einbürgerungstest. Teile, Dauer, Punkte…
