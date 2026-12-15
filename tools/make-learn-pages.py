@@ -67,7 +67,7 @@ const prep={};for(const [id,s] of Object.entries(c.SIM||{}))if(s.prep){const p=p
   parts:(x.parts||[]).map(q=>({kind:q.kind||'',title:q.title,minWords:q.minWords||0,minutes:q.minutes||0,items:(q.items||[]).length}))})),prep:p};}
 process.stdout.write(JSON.stringify({lessons:c.__lessons||[],grammar:pick(G),kurs:pick(c.DM.kurs)||{},
   reading:pick(Array.isArray(c.DM.reading)?c.DM.reading:Object.values(c.DM.reading||{})),listening:pick(c.DM.listening)||{},
-  fakten:c.DMFakten&&c.DMFakten.data?pick({stand:c.DMFakten.STAND,ids:c.DMFakten.ids,data:c.DMFakten.data,sources:c.DMFakten.sources}):null,
+  fakten:c.DMFakten&&c.DMFakten.data?pick({stand:c.DMFakten.STAND,ids:c.DMFakten.ids,data:c.DMFakten.data,sources:c.DMFakten.sources,digital:c.DMFakten.digital}):null,
   levels,materials:pick(c.DM.materials)||[],materialCats:pick(c.DM.materialCats)||{},
   speakB2:{extra:pick((c.DM.extraScenes||{}).B2)||[],practice:pick(practice.B2)||[]},prep}));
 """
@@ -820,6 +820,13 @@ if FK:
     }
     EXAM_LEVEL = {"dtz": "A2-B1", "lid": "Orientierungskurs", "telc-b1": "B1", "telc-b2": "B2", "dtb-b1": "B1", "dtb-b2": "B2"}
 
+    DIG = FK["digital"]  # "Der DTB wird digital": own page, the DTB B1/B2 pages only carry a short teaser
+    DIG_PATH = f"pruefungsinfo/{DIG['id']}"
+    digital_teaser = (
+        f'<section class="box" aria-label="{e(DIG["title"])}"><h2>{e(DIG["title"])}</h2><p>{e(DIG["teaser"])} '
+        f'<a href="/{DIG_PATH}/">Was ändert sich? Was üben?</a></p>{src_line(["bamfInfo0926", "telcDigital"], DIG["stand"])}</section>\n'
+    )
+
     for fid in FK["ids"]:
         x = FK["data"][fid]
         F.append((fid, x))
@@ -882,7 +889,7 @@ if FK:
 <h2>Die Teile der Prüfung</h2>
 {rows}
 {src_line(x.get("partsSrc"))}
-{blocks}
+{digital_teaser if fid.startswith("dtb-") else ""}{blocks}
 <p><a class="btn" href="/simulation/{e(x["sim"])}/">▶ Kostenlose Probeprüfung {e(x["short"])}</a> <a class="btn ghost" href="/#pruefungsinfo/{e(fid)}">In der App öffnen</a></p>
 {f'<p><a href="/vorbereitung/{e(fid)}/">Aufbau und Strategien für jeden Teil: Vorbereitung {e(x["short"])}</a></p>' if fid in (D.get("prep") or ()) else ""}
 {faq_html}
@@ -894,6 +901,28 @@ if FK:
         if faq_ld:
             ld_list.append(faq_ld)
         urls.append(page(path, title, desc, body, [("Prüfungsinfos", "pruefungsinfo"), (x["short"], path)], "pruefung", ld_list, stand=STAND))
+    dig_blocks = "".join(
+        f'<h2>{e(b["h"])}</h2><ul class="list">{"".join(f"<li>{e(t)}</li>" for t in b["list"])}</ul>'
+        + (f'<p><a class="btn" href="{e(b["cta"][1])}" target="_blank" rel="noopener noreferrer">{e(b["cta"][0])}</a></p><p class="small">{e(b["cta"][2])}</p>' if b.get("cta") else "")
+        + src_line(b.get("src"), DIG["stand"])
+        for b in DIG["blocks"]
+    )
+    urls.append(page(
+        DIG_PATH,
+        "DTB digital ab 01.05.2027: Was ändert sich?",
+        "Der Deutsch-Test für den Beruf (DTB) wird digital: Was ändert sich ab 01.05.2027, was sollte man üben? Mit Link zum kostenlosen Modelltest B2 von telc.",
+        f"""<h1>{e(DIG["title"])}</h1>
+<p><span class="tag">{e(DIG["tag"])}</span><span class="tag">Stand: {e(DIG["stand"])}</span></p>
+<p class="lead">{e(DIG["lead"])}</p>
+{dig_blocks}
+<h2>Aufgaben üben</h2><p>Die Probeprüfungen hier sind eigene Übungen im Stil der Prüfung. Sie sehen anders aus als die Plattform von telc.</p>
+<p><a class="btn ghost" href="/simulation/dtb-b1/">Probeprüfung DTB B1</a> <a class="btn ghost" href="/simulation/dtb-b2/">Probeprüfung DTB B2</a></p>
+<p>Aufbau, Punkte und Anmeldung: <a href="/pruefungsinfo/dtb-b1/">DTB B1</a> · <a href="/pruefungsinfo/dtb-b2/">DTB B2</a></p>
+<p><b>{e(DIG["official"])}</b></p>
+{src_line(DIG["allSrc"], DIG["stand"])}
+<p class="muted">Alle Angaben ohne Gewähr. Privates, unabhängiges Angebot, nicht von telc oder BAMF.</p>""",
+        [("Prüfungsinfos", "pruefungsinfo"), (DIG["short"], DIG_PATH)], "pruefung",
+        learning_resource(DIG_PATH, "DTB digital ab 01.05.2027", DIG["lead"], "A2-C1", "Exam information"), stand=DIG["stand"]))
     # Comparison tables (GEO: tables + direct answer + sources). All cell texts come from pruefung-fakten.js (same sentences as KURZ/FAQ);
     # durations are built from the per-part times in FK["data"][id]["parts"].
     def times(fid):
@@ -950,6 +979,7 @@ if FK:
             + t_b2
         )
     cards = "".join(f'<li><a href="/pruefungsinfo/{fid}/"><b>{e(x["title"])}</b><small>{e(x["lead"])}</small></a></li>' for fid, x in F)
+    cards += f'<li><a href="/{DIG_PATH}/"><b>{e(DIG["title"])}</b><small>{e(DIG["teaser"])}</small></a></li>'
     urls.append(page("pruefungsinfo", "Deutschprüfungen: Aufbau, Punkte, Anmeldung",
                      "DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland: Aufbau, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle und Stand.",
                      f'<h1>Deutschprüfungen im Überblick</h1><p class="lead">Aufbau, Dauer, Punkte, Bestehensregeln und Anmeldung für sechs Prüfungen. Jede Angabe hat eine Quelle und ein Datum (Stand: {e(STAND)}).</p><ul class="grid">{cards}</ul>{answer_html("pruefung", "Häufige Fragen kurz erklärt")}{cmp_html}<p><a class="btn" href="/simulation/">Zu den Probeprüfungen</a></p>',
