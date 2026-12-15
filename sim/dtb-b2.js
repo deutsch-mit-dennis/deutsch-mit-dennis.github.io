@@ -1288,6 +1288,12 @@
 
   // ───────────────────────────── VORBEREITUNG ─────────────────────────────
   prep: {
+    // shown above the exam parts; facts and sources: DIGITAL in pruefung-fakten.js (#pruefungsinfo/dtb-digital)
+    digital: {
+      h: "Ab 01.05.2027: Prüfung am Computer",
+      p: "Dann kannst du in den Lesetexten nichts markieren oder unterstreichen. Auch Notizen auf Papier sind während der schriftlichen Prüfung nicht erlaubt. Tipps wie „markieren“, „durchstreichen“ oder „am Rand notieren“ sind für die Prüfung auf Papier. Die Telefonnotiz bleibt eine Aufgabe: Du tippst sie am Computer. Übe auch ohne Stift und Papier.",
+      stand: "15.12.2026",
+    },
     lead: "Der DTB B2 ist die Abschlussprüfung der Berufssprachkurse auf B2-Niveau. Alle Texte und Gespräche kommen aus dem Arbeitsleben: E-Mails, Protokolle, Telefonate, Besprechungen. Wer den Aufbau kennt und die typischen Fallen vermeidet, holt deutlich mehr Punkte.",
     facts: [
       [

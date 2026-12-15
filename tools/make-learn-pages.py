@@ -914,15 +914,24 @@ if FK:
         f"""<h1>{e(DIG["title"])}</h1>
 <p><span class="tag">{e(DIG["tag"])}</span><span class="tag">Stand: {e(DIG["stand"])}</span></p>
 <p class="lead">{e(DIG["lead"])}</p>
+<section class="box kurz" aria-label="Das Wichtigste in Kürze"><h2>Das Wichtigste in Kürze</h2><ul class="list">{"".join(f"<li>{e(t)}</li>" for t in DIG["kurz"])}</ul></section>
 {dig_blocks}
+<h2>Häufige Fragen</h2>{"".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in DIG["faq"])}
 <h2>Aufgaben üben</h2><p>Die Probeprüfungen hier sind eigene Übungen im Stil der Prüfung. Sie sehen anders aus als die Plattform von telc.</p>
 <p><a class="btn ghost" href="/simulation/dtb-b1/">Probeprüfung DTB B1</a> <a class="btn ghost" href="/simulation/dtb-b2/">Probeprüfung DTB B2</a></p>
 <p>Aufbau, Punkte und Anmeldung: <a href="/pruefungsinfo/dtb-b1/">DTB B1</a> · <a href="/pruefungsinfo/dtb-b2/">DTB B2</a></p>
+<p>Strategien für jeden Teil: <a href="/vorbereitung/dtb-b1/">Vorbereitung DTB B1</a> · <a href="/vorbereitung/dtb-b2/">Vorbereitung DTB B2</a></p>
+{answer_html("dtb-b1")}<p class="small">Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer</p>
 <p><b>{e(DIG["official"])}</b></p>
 {src_line(DIG["allSrc"], DIG["stand"])}
 <p class="muted">Alle Angaben ohne Gewähr. Privates, unabhängiges Angebot, nicht von telc oder BAMF.</p>""",
         [("Prüfungsinfos", "pruefungsinfo"), (DIG["short"], DIG_PATH)], "pruefung",
-        learning_resource(DIG_PATH, "DTB digital ab 01.05.2027", DIG["lead"], "A2-C1", "Exam information"), stand=DIG["stand"]))
+        [
+            {**learning_resource(DIG_PATH, "DTB digital ab 01.05.2027", DIG["lead"], "A2-C1", "Exam information"),
+             "citation": [SRC[k][1] for k in DIG["allSrc"]]},
+            {"@context": "https://schema.org", "@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in DIG["faq"]]},
+        ], stand=DIG["stand"]))
     # Comparison tables (GEO: tables + direct answer + sources). All cell texts come from pruefung-fakten.js (same sentences as KURZ/FAQ);
     # durations are built from the per-part times in FK["data"][id]["parts"].
     def times(fid):
@@ -1265,6 +1274,12 @@ for pid, x in PREP.items():
         for s in x["sections"]
     )
     parts, skill = "", None
+    if P.get("digital"):  # DTB only: no marking / paper notes in the digital exam
+        g = P["digital"]
+        parts += (
+            f'<div class="box"><h3>{e(g["h"])}</h3><p>{e(g["p"])}</p>'
+            f'<p><a href="/pruefungsinfo/dtb-digital/">Der DTB wird digital: Was ändert sich? Was üben?</a></p><p class="small">Stand dieses Hinweises: {e(g["stand"])}</p></div>'
+        )
     for i, q in enumerate(P.get("parts", [])):
         if q.get("skill") and q["skill"] != skill:
             skill = q["skill"]

@@ -63,7 +63,7 @@ window.DMLazy = (() => {
     "muster-data.js?v=20261209d4"
   ],
   "fakten": [
-    "pruefung-fakten.js?v=20261215a"
+    "pruefung-fakten.js?v=20261215b"
   ],
   "b230": [
     "b2-30.js?v=20261113g2"
@@ -92,7 +92,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "sim": [
-    "simulation.js?v=20261209bf1"
+    "simulation.js?v=20261215a"
   ],
   "lidt": [
     "lid-trainer.js?v=20261118c"

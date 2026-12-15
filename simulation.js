@@ -3,7 +3,7 @@
    LiD-Simulation: Fragen aus window.LID_KATALOG (BAMF-Gesamtfragenkatalog).
    Fortschritt und Antworten bleiben nur im Browser (DM.store.sim). */
 (() => {
-  const V = '20261125a';
+  const V = '20261215a';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const e = s => DM.esc(s);
@@ -1028,7 +1028,7 @@
       <dl class="sim-facts">${P.facts.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
       <nav class="sim-anchors" aria-label="Auf dieser Seite"><a href="#" data-goto="v-aufbau">Aufbau</a><a href="#" data-goto="v-teile">Prüfungsteile</a><a href="#" data-goto="v-redemittel">Redemittel</a><a href="#" data-goto="v-fehler">Typische Fehler</a><a href="#" data-goto="v-plan">Lernplan</a><a href="#simulation/${id}">⏱ Simulation</a></nav>
       <section id="v-aufbau"><h2 class="sim-h2">Aufbau der Prüfung</h2><div class="sim-table-wrap"><table class="sim-table"><thead><tr><th>Teil</th><th>Zeit</th><th>Aufgaben</th></tr></thead><tbody>${aufbau}</tbody></table></div></section>
-      <section id="v-teile"><h2 class="sim-h2">Jeder Prüfungsteil – Strategie, Fallen, Übung</h2><p class="dm-small">Tippe auf einen Teil, um ihn zu öffnen.</p>${parts}</section>
+      <section id="v-teile"><h2 class="sim-h2">Jeder Prüfungsteil – Strategie, Fallen, Übung</h2><p class="dm-small">Tippe auf einen Teil, um ihn zu öffnen.</p>${P.digital ? `<div class="dm-card"><h3>${e(P.digital.h)}</h3><p>${e(P.digital.p)}</p><p><a href="#pruefungsinfo/dtb-digital">Der DTB wird digital: Was ändert sich? Was üben?</a></p><p class="dm-small">Stand dieses Hinweises: ${e(P.digital.stand)}</p></div>` : ''}${parts}</section>
       <section id="v-redemittel"><h2 class="sim-h2">Redemittel</h2><div class="sim-redegrid">${P.redemittel.map(g => `<div class="dm-card"><h3>${e(g.h)}</h3><ul>${g.list.map(r => `<li>${e(r)}</li>`).join('')}</ul></div>`).join('')}</div></section>
       <section id="v-fehler"><h2 class="sim-h2">Typische Fehler – und wie es richtig ist</h2><div class="sim-errs">${P.fehler.map(([f, r, w]) => `<div class="dm-card"><p class="sim-bad">✗ ${e(f)}</p><p class="sim-good">✓ ${e(r)}</p><p class="dm-small">${e(w)}</p></div>`).join('')}</div></section>
       <section id="v-plan"><h2 class="sim-h2">Dein Lernplan: 4 Wochen</h2><p class="dm-small">Hake ab, was du geschafft hast – das bleibt auf diesem Gerät gespeichert.</p><div class="sim-weeks">${weeks}</div></section>

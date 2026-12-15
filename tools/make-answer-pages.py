@@ -45,7 +45,7 @@ const c={console:{log(){},warn(){},error(){}}};c.window=c;c.DM={esc:s=>String(s)
 vm.createContext(c);
 for(const f of ['pruefung-fakten.js','lid-katalog.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f});
 const F=c.DMFakten;
-process.stdout.write(JSON.stringify({stand:F.STAND,data:F.data,sources:F.sources,
+process.stdout.write(JSON.stringify({stand:F.STAND,data:{...F.data,digital:{blocks:F.digital.blocks.map(b=>({...b,stand:F.digital.stand}))}},sources:F.sources,
   lidQuelle:c.LID_QUELLE_HTML||'',lidStand:c.LID_KATALOG_STAND||''}));
 """
 D = json.loads(subprocess.run(["node", "-e", NODE], cwd=R, capture_output=True, text=True, encoding="utf-8", check=True).stdout)
