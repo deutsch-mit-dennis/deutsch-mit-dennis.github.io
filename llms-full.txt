@@ -28,6 +28,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [DTZ – Prüfungsinfo](https://deutsch-mit-dennis.de/pruefungsinfo/dtz/): Deutsch-Test für Zuwanderer (A2/B1)
 - [telc B1](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/) und [telc B2](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/): Aufbau der telc-Prüfungen
 - [DTB B1](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b1/) und [DTB B2](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b2/): Deutsch-Test für den Beruf
+- [DTB digital ab 01.05.2027](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/): Der Deutsch-Test für den Beruf (A2–C1) findet dann nur noch am Computer statt; was gleich bleibt, was man üben sollte, kostenloser digitaler Modelltest B2 von telc (Stand 15.12.2026)
 - [Leben in Deutschland – Prüfungsinfo](https://deutsch-mit-dennis.de/pruefungsinfo/lid/): Einbürgerungs- und Orientierungskurstest
 - [Probeprüfungen](https://deutsch-mit-dennis.de/simulation/): komplette Simulationen für DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland, je Prüfung mehrere Modelltests
 - [Leben in Deutschland](https://deutsch-mit-dennis.de/lid/): Fragen üben mit Erklärung
@@ -169,7 +170,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Bewertung Sprechen: Ausdrucksfähigkeit, Aufgabenbewältigung, formale Richtigkeit, Aussprache und Intonation (Quelle: telc – Handbuch Deutsch B2 (PDF))
 - Wiederholen: Ganze Prüfung beliebig oft. Einen nicht bestandenen Teil (schriftlich oder mündlich) kannst du innerhalb von 12 Monaten allein wiederholen, ab Ausstellung des Ergebnisbogens. (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 
-#### DTB B1 und B2 üben – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/
+#### DTB B1 und B2 üben – Stand: 15.12.2026 – https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/
 - Lesen: DTB B1: 40 Min. · DTB B2: 45 Min. · je 4 Teile, 18 Aufgaben (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
 - Hören: je 20 Min. · 4 Teile, 19 Aufgaben · alle Texte nur einmal (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
 - Schreiben: DTB B1: Antwort-E-Mail, Notiz und Kurznachricht · DTB B2: Antwort, Notiz und Forumsbeitrag · zusammen 60 Punkte (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
@@ -178,6 +179,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Anmeldung: über den Träger deines Berufssprachkurses (Quelle: BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
 - Wiederholen: in der Regel nur der ganze Test · bei Nichtbestehen einmal, das BAMF übernimmt auch diese Kosten (Quelle: § 15 Deutschsprachförderverordnung (Gesetze im Internet); BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
 - Ergebnisse 2024: DTB B1: 45,3 % von 14.117 erreichten B1 · DTB B2: 58,3 % von 111.281 erreichten B2 (Quelle: BAMF: Jahresbericht Berufssprachkurse 2024, Tabelle 17c, S. 43)
+- Neu: am Computer: ab dem 01.05.2027 nur noch am Computer (A2 bis C1) · Aufgaben und Struktur bleiben gleich (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026); BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit); telc – Deutsch-Tests für den Beruf (DTB) digital)
 
 #### Einbürgerung: Deutsch und Test – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/
 - Deutsch-Niveau: in der Regel B1 (Quelle: BAMF – Sprachnachweise und Zertifikate; BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
@@ -236,7 +238,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - ein oder eins: mit „Uhr“: ein Uhr · ohne „Uhr“: Es ist eins. (Quelle: deutsch-mit-dennis.de/grammatik/uhrzeit/)
 - Wo offiziell?: Radio, Bahn, Termine – im Gespräch mit Familie und Freunden meistens die Alltagsform (Quelle: deutsch-mit-dennis.de/grammatik/uhrzeit/)
 
-#### Ablauf DTB B1 und B2 – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/
+#### Ablauf DTB B1 und B2 – Stand: 15.12.2026 – https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/
 - Lesen: DTB B1: 40 Min. · DTB B2: 45 Min. · je 4 Teile, 18 Aufgaben (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
 - Lesen und Schreiben: je 20 Min. · B1: Aufgaben zu einer Kunden-E-Mail, dann eine Antwort-E-Mail · B2: Aufgaben zu einer Beschwerde, dann eine Antwort (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
 - Hören: je 20 Min. · 4 Teile, 19 Aufgaben · alle Texte nur einmal (Quelle: telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); telc – Deutsch-Test für den Beruf B1; BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B2 (2022); telc – Deutsch-Test für den Beruf B2; BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF))
@@ -247,6 +249,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Punkte: 240 Punkte gesamt, je 60 für Lesen, Hören, Schreiben und Sprechen · ab 144 Punkten (60 %) · in mindestens drei Teilen „über 60 Prozent“ (36 von 60) · der vierte Teil mindestens 24 (Quelle: BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022); BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF); telc – Prüfungshandbuch Deutsch-Tests für den Beruf (PDF); BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
 - Anmeldung und Termin: über den Träger deines Berufssprachkurses – er informiert dich auch über den Ablauf (Quelle: BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
 - Am Prüfungstag: auf jeden Fall den Ausweis mitbringen · alles Weitere sagt dir dein Kursträger (Quelle: BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
+- Neu: am Computer: ab dem 01.05.2027 nur noch am Computer (A2 bis C1) · Aufgaben und Struktur bleiben gleich (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026); BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit); telc – Deutsch-Tests für den Beruf (DTB) digital)
 
 Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die Behörde. Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.
 
