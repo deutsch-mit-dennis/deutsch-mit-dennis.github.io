@@ -2737,6 +2737,302 @@ add(
   ],
 );
 
+add(
+  "dtb-b2-5/1.1/0",
+  "dtb-b2",
+  100,
+  [
+    [
+      "Dank und Entschuldigung, Kritik ist berechtigt",
+      "dank|entschuldig|bedauer|leid|berechtigt"
+    ],
+    [
+      "Grund für die Verspätung – und dass man hätte informieren müssen",
+      "krank|erkrank|verspät|verzöger|informier"
+    ],
+    [
+      "Bremse mit Terminfrage und Hinweis, Ladegerät per Kurier",
+      "brems|donnerstag|freitag|ladegerät|kurier"
+    ],
+    [
+      "Korrektur der Rechnung",
+      "rechnung|180|storn|leasingvertrag"
+    ],
+    [
+      "drei kostenlose Leihräder bei der nächsten Inspektion",
+      "leihräder|leihrad|leihrädern"
+    ],
+    [
+      "neue Ansprechpartnerin mit Telefonnummer",
+      "bartels|0221"
+    ]
+  ],
+  [
+    [
+      "Beispiel 1",
+      "Sehr geehrter Herr Reuter,\n\nes tut uns leid wegen der Probleme. Zwei Kollegen waren krank. Wir reparieren die Bremse. Das Ladegerät war in der Werkstatt. Die 180 Euro müssen Sie nicht bezahlen. Sie bekommen Leihräder.\n\nMit freundlichen Grüßen\nRadwerk Südstadt",
+      [
+        "Aufgabenbewältigung: Fünf Punkte sind kurz genannt. Es fehlen: dass man den Kunden hätte informieren müssen, die Terminfrage und der Sicherheitshinweis zur Bremse, der Kurier, die Bestätigung der Stornierung und die Ansprechpartnerin. Wann und wie viele Leihräder es gibt, bleibt unklar.",
+        "Sprache (Kriterien II–IV): etwa 35 Wörter statt 100, einfache Sätze ohne Verbindlichkeit."
+      ],
+      [
+        [
+          "Zwei Kollegen waren krank.",
+          "Die Inspektion hat sich verzögert, weil zwei Kollegen erkrankt waren. Darüber hätten wir Sie sofort informieren müssen."
+        ],
+        [
+          "(fehlt)",
+          "Ein Kurier bringt Ihnen das Ladegerät morgen früh."
+        ]
+      ]
+    ],
+    [
+      "Beispiel 2",
+      "Betreff: Inspektion Ihrer Räder\n\nSehr geehrter Herr Reuter,\n\nvielen Dank für Ihre E-Mail. Sie haben recht und wir entschuldigen uns.\nDie Räder waren zu spät, weil zwei Kollegen waren krank. Wir mussten Sie informieren, das war nicht gut.\nDie Bremse wir stellen kostenlos in Ihrer Firma ein. Wir können am Donnerstag oder Freitag kommen. Wann passt es Ihnen? Bitte fahren Sie bis dann nicht mit dem Rad. Das Ladegerät war noch in der Werkstatt. Morgen früh ein Kurier bringt es.\nDie Rechnung war falsch, deshalb wir haben die 180 Euro storniert. Die Bestätigung kommt per E-Mail.\nBei der nächsten Inspektion bekommen Sie drei Leihräder kostenlos. Ihre Ansprechpartnerin ist jetzt Frau Bartels, Tel. 0221 4710 236.\n\nMit freundlichen Grüßen\nNele Sommerfeld\nRadwerk Südstadt",
+      [
+        "Aufgabenbewältigung: Alle Punkte aus der Nachricht sind richtig umgesetzt.",
+        "Sprache (Kriterien II–IV): klar und höflich, aber sprachlich eher B1: Verbposition („weil zwei Kollegen waren krank“, „Die Bremse wir stellen“, „Morgen früh ein Kurier bringt“, „deshalb wir haben“). „Wir mussten Sie informieren“ sagt etwas anderes als gemeint – richtig ist der Konjunktiv II „hätten … informieren müssen“."
+      ],
+      [
+        [
+          "Wir mussten Sie informieren, das war nicht gut.",
+          "Wir hätten Sie über die Verspätung informieren müssen – das war unser Fehler."
+        ],
+        [
+          "Morgen früh ein Kurier bringt es.",
+          "Ein Kurier bringt es Ihnen morgen früh."
+        ]
+      ]
+    ],
+    [
+      "Beispiel 3",
+      "Betreff: Ihre Beschwerde zur Inspektion der Leasing-Räder\n\nSehr geehrter Herr Reuter,\n\nhaben Sie vielen Dank für Ihre offene Rückmeldung. Ihre Kritik ist in allen Punkten berechtigt, und ich bitte Sie und Ihr Team aufrichtig um Entschuldigung.\n\nGrund für die Verzögerung war, dass zwei Kollegen in unserer Werkstatt erkrankt waren. Trotzdem hätten wir Sie rechtzeitig informieren müssen, damit Ihr Team besser hätte planen können.\n\nDie Vorderradbremse stellen wir selbstverständlich kostenlos bei Ihnen in der Firma ein. Möglich wäre das am Donnerstag oder Freitag; bitte teilen Sie uns mit, welcher Tag Ihnen lieber ist. Aus Sicherheitsgründen sollte das Rad bis dahin nicht benutzt werden. Das vermisste Ladegerät lag noch in unserer Werkstatt und wird Ihnen morgen früh per Kurier gebracht.\n\nDie Inspektion hätte Ihnen nicht berechnet werden dürfen, da sie in Ihrem Leasingvertrag enthalten ist. Die Rechnung über 180 Euro haben wir storniert; eine Bestätigung geht Ihnen per E-Mail zu.\n\nAls Zeichen unseres Bedauerns stellen wir Ihnen bei der nächsten Inspektion drei Leihräder kostenlos zur Verfügung. Ab sofort ist Frau Bartels Ihre persönliche Ansprechpartnerin, Tel. 0221 4710 236.\n\nMit freundlichen Grüßen\nNele Sommerfeld\nRadwerk Südstadt",
+      [
+        "Aufgabenbewältigung: alle Punkte vollständig, ohne Ausreden, mit klarem Angebot für die nächste Inspektion.",
+        "Sprache (Kriterien II–IV): professionell, sicher in Passiv und Konjunktiv II („hätten … informieren müssen“, „hätte Ihnen nicht berechnet werden dürfen“), treffender Wortschatz (Verzögerung, erkrankt, Zeichen unseres Bedauerns)."
+      ],
+      []
+    ]
+  ],
+);
+
+add(
+  "dtb-b2-5/3.1/0",
+  "dtb-b2",
+  20,
+  [
+    [
+      "Anrufer/in und Firma oder Einrichtung",
+      "rohde|siebental|hausverwaltung|objektbetreuer"
+    ],
+    [
+      "Rückrufnummer",
+      "0221"
+    ],
+    [
+      "Anliegen",
+      "reinigung|ahornweg|maler|treppenhaus|16.|17."
+    ],
+    [
+      "Details",
+      "etage|keller|glastür|holzboden|maschine|schlüssel|zeidler"
+    ],
+    [
+      "Was zu tun ist (mit Frist)",
+      "festpreis|termin|6. september|montag"
+    ]
+  ],
+  [
+    [
+      "Beispiel 1",
+      "Frau Rohde hat angerufen. Im Ahornweg wird gestrichen. Sie braucht danach eine Reinigung im September. Bitte zurückrufen.",
+      [
+        "Inhalt: Das Anliegen ist erkennbar. Es fehlen: Hausverwaltung, Rückrufnummer, die möglichen Termine, alle Details (Etagen, Keller, Glastüren, Holzboden, Schlüssel) sowie Termin, Festpreis und Frist.",
+        "Sprache: verständlich, aber zu ungenau – ohne Nummer kann Herr Kranz nicht einmal zurückrufen."
+      ],
+      [
+        [
+          "Sie braucht danach eine Reinigung im September.",
+          "Zusätzliche gründliche Reinigung nach den Malerarbeiten, Ahornweg 22: am 16. oder 17. September, am besten vormittags"
+        ],
+        [
+          "Bitte zurückrufen.",
+          "Bis Montag, 6. September, genauen Termin und Festpreis an Frau Rohde melden: 0221 4710 652"
+        ]
+      ]
+    ],
+    [
+      "Beispiel 2",
+      "Anruferin: Frau Rohde, Hausverwaltung Siebental, 0221 4710 652\nAnliegen: zusätzliche Reinigung im Ahornweg 22 nach Malerarbeiten, am 16. oder 17. September, vormittags\nDetails: 4 Etagen und Keller, Schlüssel beim Hausmeister\nZu tun: Termin nennen",
+      [
+        "Inhalt: Name, Firma, Nummer und Anliegen mit Terminen stimmen. Es fehlen: die beiden Glastüren, der Hinweis auf den neuen Holzboden (keine Maschine), der Festpreis und die Frist (bis Montag, 6. September).",
+        "Sprache: übersichtlich und gut verständlich."
+      ],
+      [
+        [
+          "4 Etagen und Keller, Schlüssel beim Hausmeister",
+          "4 Etagen, Keller und 2 Glastüren; neuer Holzboden im Erdgeschoss: KEINE Maschine, nur feuchtes Tuch; Kellerschlüssel beim Hausmeister, Herrn Zeidler"
+        ],
+        [
+          "Termin nennen",
+          "bis Montag, 6. September, genauen Termin und Festpreis nennen"
+        ]
+      ]
+    ],
+    [
+      "Beispiel 3",
+      "Anruferin: Tanja Rohde, Objektbetreuerin, Hausverwaltung Siebental (Köln), Tel. 0221 4710 652\nAnliegen: zusätzliche gründliche Reinigung im Treppenhaus Ahornweg 22, weil dort bis 15. September gestrichen wird; möglich am 16. oder 17. September, am besten vormittags\nDetails: alle 4 Etagen, Keller und 2 Glastüren am Eingang; Achtung, neuer Holzboden im Erdgeschoss: keine Maschine, nur feuchtes Tuch! Kellerschlüssel beim Hausmeister, Herrn Zeidler\nZu tun: Frau Rohde bis Montag, 6. September, genauen Termin und Festpreis nennen",
+      [
+        "Inhalt: vollständig und richtig, mit Grund, möglichen Terminen, Warnhinweis und Frist.",
+        "Sprache: knapp, genau, sofort verwendbar."
+      ],
+      []
+    ]
+  ],
+);
+
+add(
+  "dtb-b2-5/4.2/0",
+  "dtb-b2",
+  150,
+  [
+    [
+      "Ihre Meinung",
+      "meiner meinung|meiner ansicht|ich finde|finde ich|ich halte|halte ich|ich bin dafür|ich bin dagegen|ich bin der meinung|gemischten gefühlen|überzeugt|begrüße|mittagspause|gemeinsame pause|pause"
+    ],
+    [
+      "Vorteile und Nachteile / Gründe dafür und dagegen",
+      "vorteil|nachteil|einerseits|andererseits|zwar|allerdings|dafür spricht|dagegen spricht|kennenlern|kennenzulernen|austausch|hunger|telefon|kunden|platz|teeküche|flexib|schicht"
+    ],
+    [
+      "Beispiele aus dem Arbeitsalltag",
+      "beispiel|bei uns|abteilung|in meinem team|erfahrung|erlebt|früher|letztes jahr|letzten jahr|neulich|bekannter|meine frau|mein mann"
+    ],
+    [
+      "ein eigener Vorschlag",
+      "vorschlag|schlage|man könnte|wir könnten|sollte|wie wäre es"
+    ]
+  ],
+  [
+    [
+      "Beispiel 1",
+      "Hallo,\nich finde gemeinsame Pause gut. Man kann mit Kollegen sprechen. Aber ich habe oft früher Hunger. Und die Küche ist klein. Deshalb ich weiß nicht genau.\nGrüße, Irena",
+      [
+        "Aufgabenbewältigung: Meinung, ein Vorteil und zwei Nachteile sind kurz genannt. Ein ausgeführtes Beispiel und ein Vorschlag fehlen, und die Meinung bleibt unklar („ich weiß nicht genau“).",
+        "Sprache (Kriterien II–IV): etwa 30 Wörter statt 150, sehr einfache Hauptsätze, fehlender Artikel („ich finde gemeinsame Pause gut“) und Verbfehler („Deshalb ich weiß“)."
+      ],
+      [
+        [
+          "ich finde gemeinsame Pause gut. Man kann mit Kollegen sprechen.",
+          "Eine gemeinsame Pause finde ich gut, weil man dabei mit Kolleginnen und Kollegen ins Gespräch kommt."
+        ],
+        [
+          "Deshalb ich weiß nicht genau.",
+          "Deshalb bin ich mir noch nicht sicher, ob die Regelung für alle passt."
+        ]
+      ]
+    ],
+    [
+      "Beispiel 2",
+      "Liebe Kolleginnen und Kollegen,\n\nich möchte auch etwas zur gemeinsamen Mittagspause schreiben. Ich finde die Idee nicht schlecht, aber eine feste Zeit für alle ist für mich ein Problem.\nEin Vorteil ist, dass man lernt die Kollegen aus anderen Abteilungen kennen. Am Telefon kennt man oft nur die Stimme. Außerdem man isst nicht allein am Schreibtisch.\nEin Nachteil ist die Uhrzeit. Ich arbeite in der Auftragsbearbeitung und um 12:30 Uhr viele Kunden rufen an. Wenn alle Pause machen, geht niemand ans Telefon. Und in der Teeküche gibt es nicht genug Platz für alle.\nMein Vorschlag ist, dass wir zwei Gruppen machen. Eine Gruppe macht um 12 Uhr Pause und die andere um 13 Uhr.\n\nViele Grüße\nIrena Lasota, Auftragsbearbeitung",
+      [
+        "Aufgabenbewältigung: Meinung, Vor- und Nachteile, ein Beispiel aus der eigenen Abteilung und ein Vorschlag – alles vorhanden. Der Vorschlag wird aber nicht begründet.",
+        "Sprache (Kriterien II–IV): klar gegliedert, aber zu kurz (etwa 120 statt mindestens 150 Wörter). Wiederholter Fehler bei der Verbposition („dass man lernt die Kollegen … kennen“, „Außerdem man isst“, „um 12:30 Uhr viele Kunden rufen an“)."
+      ],
+      [
+        [
+          "Ein Vorteil ist, dass man lernt die Kollegen aus anderen Abteilungen kennen.",
+          "Ein Vorteil ist, dass man Kolleginnen und Kollegen aus anderen Abteilungen besser kennenlernt."
+        ],
+        [
+          "… und um 12:30 Uhr viele Kunden rufen an.",
+          "… und gerade um 12:30 Uhr gehen bei uns besonders viele Anrufe ein."
+        ]
+      ]
+    ],
+    [
+      "Beispiel 3",
+      "Liebe Kolleginnen und Kollegen,\n\ngegen mehr Gemeinschaft in der Mittagspause ist nichts einzuwenden, eine feste Uhrzeit für alle halte ich jedoch für den falschen Weg.\n\nNatürlich hätte eine gemeinsame Pause ihren Reiz. Seit ich mittwochs regelmäßig mit zwei Kolleginnen aus dem Versand esse, klären wir Rückfragen zu Lieferungen nebenbei, für die wir früher mehrere E-Mails gebraucht hätten. Wer neu in der Firma ist, würde auf diese Weise ebenfalls schneller Anschluss finden.\n\nDagegen spricht allerdings, dass unsere Arbeitsabläufe sehr verschieden sind. In der Auftragsbearbeitung gehen gerade zwischen zwölf und ein Uhr die meisten Anrufe ein. Wären wir dann alle in der Pause, müssten unsere Kunden warten. Hinzu kommt, dass die Teeküche schon jetzt überfüllt ist.\n\nIch schlage deshalb vor, die Pausenzeiten weiterhin flexibel zu lassen und stattdessen einmal im Monat ein gemeinsames Mittagessen zu organisieren, bei dem sich die Abteilungen mischen. Damit das Telefon trotzdem besetzt bleibt, könnten sich die Teams dabei abwechseln. So hätten wir den Austausch, ohne dass der Arbeitsablauf darunter leidet.\n\nViele Grüße\nIrena Lasota, Auftragsbearbeitung",
+      [
+        "Aufgabenbewältigung: klare, abgewogene Meinung, überzeugendes Beispiel aus dem eigenen Alltag, durchdachter Vorschlag, der auch das Problem mit dem Telefon löst.",
+        "Sprache (Kriterien II–IV): sehr gut verknüpft (jedoch, hinzu kommt, stattdessen, damit), sicherer Konjunktiv II (hätte, müssten, könnten), auch ohne „wenn“ („Wären wir dann alle in der Pause, …“), präziser Wortschatz (Anschluss finden, nichts einzuwenden)."
+      ],
+      []
+    ]
+  ],
+);
+
+add(
+  "dtb-b2-5/4.2/1",
+  "dtb-b2",
+  150,
+  [
+    [
+      "Ihre Meinung",
+      "meiner meinung|meiner ansicht|ich finde|finde ich|ich halte|halte ich|ich bin dafür|ich bin dagegen|ich bin der meinung|gemischten gefühlen|überzeugt|begrüße|diensthandy|eigenes handy|eigene handy|privates handy"
+    ],
+    [
+      "Vorteile und Nachteile / Gründe dafür und dagegen",
+      "vorteil|nachteil|einerseits|andererseits|zwar|allerdings|dafür spricht|dagegen spricht|privat|feierabend|urlaub|erreichbar|zwei geräte|zwei handys|kosten|15 euro|daten"
+    ],
+    [
+      "Beispiele aus dem Arbeitsalltag",
+      "beispiel|bei uns|abteilung|in meinem team|erfahrung|erlebt|früher|letztes jahr|letzten jahr|neulich|bekannter|meine frau|mein mann"
+    ],
+    [
+      "ein eigener Vorschlag",
+      "vorschlag|schlage|man könnte|wir könnten|sollte|wie wäre es"
+    ]
+  ],
+  [
+    [
+      "Beispiel 1",
+      "Hallo,\nich brauche kein Diensthandy. Mein Handy ist neu und gut. Zwei Handys ist zu viel. 15 Euro sind auch gut. Aber manchmal die Kunden rufen am Abend an.\nGrüße, Samuel",
+      [
+        "Aufgabenbewältigung: Meinung, zwei Gründe und ein Nachteil sind erkennbar. Ein ausgeführtes Beispiel und ein Vorschlag fehlen.",
+        "Sprache (Kriterien II–IV): etwa 30 Wörter statt 150, kurze Hauptsätze fast ohne Verbindung, Verbfehler („Zwei Handys ist“, „manchmal die Kunden rufen … an“)."
+      ],
+      [
+        [
+          "Zwei Handys ist zu viel.",
+          "Zwei Geräte mitzunehmen und zu laden, wäre mir zu umständlich."
+        ],
+        [
+          "Aber manchmal die Kunden rufen am Abend an.",
+          "Allerdings rufen mich Kunden manchmal noch am Abend auf meiner privaten Nummer an."
+        ]
+      ]
+    ],
+    [
+      "Beispiel 2",
+      "Hallo zusammen,\n\nich bin für das eigene Handy, aber ich verstehe auch die anderen Meinungen.\nMein Handy ist neu und ich kenne es gut. Wenn ich habe zwei Handys, vergesse ich bestimmt eins zu Hause. Letztes Jahr ich hatte in einer anderen Firma ein Diensthandy und der Akku war oft leer. 15 Euro im Monat finde ich auch fair, weil ich bezahle für meinen Vertrag nur 12 Euro.\nEin Nachteil ist, dass Kunden meine private Nummer haben. Manchmal ruft jemand am Abend an und das stört meine Familie.\nIch schlage vor, dass jeder kann wählen. Und die Firma soll den Kunden sagen, dass sie nur bis 17 Uhr anrufen dürfen.\n\nViele Grüße\nSamuel Tesfaye, Lager",
+      [
+        "Aufgabenbewältigung: klare Meinung, Gründe für beide Seiten, ein Beispiel aus einer anderen Firma und ein eigener Vorschlag. Die Gedanken sind aber nur kurz ausgeführt.",
+        "Sprache (Kriterien II–IV): verständlich und persönlich, aber zu kurz (etwa 120 statt mindestens 150 Wörter). Verbposition im Nebensatz und nach Zeitangaben oft falsch („Wenn ich habe“, „Letztes Jahr ich hatte“, „weil ich bezahle“, „dass jeder kann wählen“)."
+      ],
+      [
+        [
+          "Wenn ich habe zwei Handys, vergesse ich bestimmt eins zu Hause.",
+          "Wenn ich zwei Handys hätte, würde ich bestimmt regelmäßig eines davon zu Hause vergessen."
+        ],
+        [
+          "Ich schlage vor, dass jeder kann wählen.",
+          "Ich schlage vor, dass alle selbst wählen können, welche Lösung besser zu ihnen passt."
+        ]
+      ]
+    ],
+    [
+      "Beispiel 3",
+      "Hallo zusammen,\n\nobwohl ich ungern zwei Geräte mit mir herumtrage, spreche ich mich in dieser Diskussion für das Diensthandy aus.\n\nAusschlaggebend ist für mich, dass sich Beruf und Privatleben nur so sauber trennen lassen. Seit ich einem Fahrer unserer Spedition meine private Nummer gegeben habe, klingelt mein Telefon gelegentlich auch samstags, weil jemand wissen möchte, ob das Lager geöffnet ist. Mit einem Diensthandy ließe sich das vermeiden: Nach Feierabend bleibt es einfach im Spind.\n\nZugegeben, die 15 Euro im Monat klingen verlockend, zumal viele von uns ohnehin einen günstigen Vertrag haben. Geht das eigene Handy jedoch bei der Arbeit kaputt, stellt sich sofort die Frage, wer die Reparatur bezahlt. Darüber gab es in meiner früheren Firma einmal einen langen Streit.\n\nMein Vorschlag wäre, dass nicht jede Person ein eigenes Gerät bekommt, sondern jede Schicht im Lager zwei gemeinsame Diensthandys erhält, die bei der Übergabe weitergegeben werden. Das würde Kosten sparen, und unsere Partner hätten eine feste Nummer, unter der immer jemand erreichbar ist.\n\nViele Grüße\nSamuel Tesfaye, Lager",
+      [
+        "Aufgabenbewältigung: eindeutige Position, die Gegenseite wird ernst genommen, zwei konkrete Beispiele und ein origineller, gut begründeter Vorschlag.",
+        "Sprache (Kriterien II–IV): flüssig und abwechslungsreich (obwohl, zumal, ohnehin, nicht … sondern), Konjunktiv II und Relativsätze korrekt, präziser Wortschatz (ausschlaggebend, verlockend)."
+      ],
+      []
+    ]
+  ],
+);
+
 /* ================= Writing practice (#ueben/schreiben/<Level>/<n>) ================= */
 /* no exam, no verdict: one word of orientation behind the neutral label */
 const U = ["noch zu kurz", "gut verständlich", "sehr gut"];
@@ -3991,6 +4287,10 @@ u("B2", 3, 85,
     "dtb-b2-4/3.1/0": ["10111", "22111", "22222"],
     "dtb-b2-4/4.2/0": ["CDCD", "BBCC", "AAAA"],
     "dtb-b2-4/4.2/1": ["CDCD", "BBCC", "AAAA"],
+    "dtb-b2-5/1.1/0": ["CDCD", "ABCC", "AAAA"],
+    "dtb-b2-5/3.1/0": ["10101", "22211", "22222"],
+    "dtb-b2-5/4.2/0": ["CDCD", "BBCC", "AAAA"],
+    "dtb-b2-5/4.2/1": ["CDCD", "BBCC", "AAAA"],
   };
   const ROMAN = ["I", "II", "III", "IV"];
   const isNote = (key) => key.split("/")[1] === "3.1" && key.startsWith("dtb");

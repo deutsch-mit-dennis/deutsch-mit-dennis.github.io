@@ -28,6 +28,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [DTZ – Prüfungsinfo](https://deutsch-mit-dennis.de/pruefungsinfo/dtz/): Deutsch-Test für Zuwanderer (A2/B1)
 - [telc B1](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/) und [telc B2](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/): Aufbau der telc-Prüfungen
 - [DTB B1](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b1/) und [DTB B2](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b2/): Deutsch-Test für den Beruf
+- [DTB B2 Modelltest 5, am Computer üben](https://deutsch-mit-dennis.de/simulation/dtb-b2-5/): kostenloser Übungstest mit Uhr, Hörtexten und Lösungen; eigene Aufgaben, nicht das Programm von telc
 - [DTB digital ab 01.05.2027](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/): Der Deutsch-Test für den Beruf (A2–C1) findet dann nur noch am Computer statt; was gleich bleibt, was man üben sollte, kostenloser digitaler Modelltest B2 von telc (Stand 15.12.2026)
 - [Leben in Deutschland – Prüfungsinfo](https://deutsch-mit-dennis.de/pruefungsinfo/lid/): Einbürgerungs- und Orientierungskurstest
 - [Probeprüfungen](https://deutsch-mit-dennis.de/simulation/): komplette Simulationen für DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland, je Prüfung mehrere Modelltests
