@@ -41,6 +41,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 ## Grammatik, Hören, Lesen, Sprechen
 - [Üben – Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/): Grammatik gezielt üben, nach Thema sortiert (Verben, Zeiten, Artikel und Fälle, Präpositionen, Sätze …), mit kurzer Regel und Übungen
 - [Berufe A1](https://deutsch-mit-dennis.de/berufe/): 30 Berufe mit der/die, Plural, Arbeitsort und Beispielsatz
+- [Deutsch im Beruf B2](https://deutsch-mit-dennis.de/beruf-b2/): 8 Themen für den Berufssprachkurs B2 (Bewerbung, Arbeitsvertrag, Krankmeldung, Arbeitssicherheit, Besprechung, Beschwerde, Team, Abläufe) mit Wörtern, Redemitteln und 128 Übungen mit Lösungen
 - [Uhrzeit offiziell und im Alltag](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): 9:30 = neun Uhr dreißig = halb zehn (A1)
 - [Unregelmäßige Verben](https://deutsch-mit-dennis.de/verben/): Verben A1–B2 mit Präsens, Präteritum, Perfekt, Beispielsatz und Quiz
 - [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle
