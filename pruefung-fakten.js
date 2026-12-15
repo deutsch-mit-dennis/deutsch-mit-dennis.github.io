@@ -762,7 +762,7 @@
         h: "Welches Gerät braucht man?",
         list: [
           "Zum Üben reicht ein Smartphone oder ein Tablet ohne Tastatur nicht. Besser ist ein Computer oder Laptop mit Tastatur und Maus.",
-          "In der Prüfung arbeitet man an einem Gerät der Prüfungsstelle. Private Geräte sind nicht erlaubt.",
+          "In der Prüfung benutzt man nur Geräte der Prüfungsstelle. Private Geräte sind nicht erlaubt.",
         ],
         src: ["bamfTrs18"],
       },
@@ -776,7 +776,7 @@
       {
         h: "Hinweis für B2-Kurse",
         list: [
-          "Seit Mai 2026 wird in B2-Berufssprachkursen „Blended Learning“ getestet. Das bedeutet: Unterricht in Präsenz plus digitale Phasen, in denen man selbst lernt.",
+          "Seit Mai 2026 wird in B2-Berufssprachkursen „Blended Learning“ getestet. Das bedeutet: Unterricht mit einer Lehrkraft (im Kursraum oder online) plus digitale Phasen, in denen man selbst lernt.",
         ],
         src: ["bamfInfo0926"],
       },
