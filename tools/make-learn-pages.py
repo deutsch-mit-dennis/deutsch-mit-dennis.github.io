@@ -1265,6 +1265,12 @@ for pid, x in PREP.items():
         for s in x["sections"]
     )
     parts, skill = "", None
+    if P.get("digital"):  # DTB only: no marking / paper notes in the digital exam
+        g = P["digital"]
+        parts += (
+            f'<div class="box"><h3>{e(g["h"])}</h3><p>{e(g["p"])}</p>'
+            f'<p><a href="/pruefungsinfo/dtb-digital/">Der DTB wird digital: Was ändert sich? Was üben?</a></p><p class="small">Stand: {e(g["stand"])}</p></div>'
+        )
     for i, q in enumerate(P.get("parts", [])):
         if q.get("skill") and q["skill"] != skill:
             skill = q["skill"]
