@@ -427,7 +427,11 @@ for i, t in enumerate(BB):
         for f in t["fehler"]
     )
     items = ""
-    for it in t["items"][:8]:
+    for k, it in enumerate(t["items"][:8]):
+        if it["t"] == "mc":  # the data lists the correct option first: move it (fixed per item, so rebuilds stay identical)
+            n = (i + 2 * k) % 3
+            o = it["opts"][1:]
+            it = {**it, "opts": o[:n] + [it["opts"][0]] + o[n:], "a": n}
         q, opts, sol = g_item(it)
         txt = f'<blockquote>{e(it["text"]).replace(chr(10), "<br>")}</blockquote>' if it.get("text") else ""
         items += (
@@ -443,7 +447,7 @@ for i, t in enumerate(BB):
 <p><span class="tag">Niveau B2</span><span class="tag">Beruf</span><span class="tag">{n_items} Übungen</span><span class="tag">Kostenlos</span></p>
 <p class="lead">{mk(t["kurz"])}</p>
 <p><a class="btn" href="/#beruf-b2/{e(t["id"])}">▶ Jetzt interaktiv üben ({n_items} Aufgaben)</a></p>
-<h2>Wichtige Wörter und Ausdrücke</h2><table><tr><th>Wort oder Ausdruck</th><th>Das bedeutet es</th></tr>{rows}</table>
+<h2>Wichtige Wörter und Ausdrücke</h2><table style="hyphens:auto;-webkit-hyphens:auto"><tr><th>Wort oder Ausdruck</th><th>Das bedeutet es</th></tr>{rows}</table>
 <h2>Nützliche Sätze</h2><ul class="list">{ex}</ul>
 {faq_vis}
 <h2>Typische Fehler</h2>{fe}
