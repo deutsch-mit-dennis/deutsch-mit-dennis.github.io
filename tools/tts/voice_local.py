@@ -2,6 +2,7 @@
    Use when the nightly workflow should not wait or its ElevenLabs month budget is used up.
    Usage (repo root):  py -X utf8 tools/tts/voice_local.py mikula        -> voices spiele/tts-mikula.json
                        py -X utf8 tools/tts/voice_local.py grammatik:a1-trennbare-verben,a2-trennbare-verben
+                       py -X utf8 tools/tts/voice_local.py sim:dtb-b2-5   -> listening texts and speaking prompts of one model test
                        py -X utf8 tools/tts/voice_local.py mikula --dry  -> only counts characters (no cost)
    Writes audio/tts/<key>.mp3 and updates audio/tts/index.json + usage.json. Needs ffmpeg."""
 import glob, json, os, sys, time
@@ -26,6 +27,11 @@ if name.startswith('grammatik:'):  # grammar topics, see tools/sync-grammatik-au
     import subprocess
     out = subprocess.run(['node', os.path.join(ROOT, 'tools', 'sync-grammatik-audio.mjs'), '--list', *name[10:].split(',')], capture_output=True, check=True).stdout
     keys = {it['key'] for it in json.loads(out.decode('utf-8'))}
+elif name.startswith('sim:'):  # one model test, see tools/sim/sync-sim-audio.mjs (run that first)
+    import subprocess
+    js = "global.window={};require('./sim/%s.js');const o=[];Object.values(window.SIM)[0].sections.forEach(s=>s.parts.forEach(p=>{(p.audio||[]).forEach(a=>o.push(a.lines.map(l=>l.t).join(' ')));(p.prompts||[]).forEach(t=>o.push(t))}));process.stdout.write(JSON.stringify(o))" % name[4:]
+    out = subprocess.run(['node', '-e', js], capture_output=True, check=True, cwd=ROOT).stdout
+    keys = {fnv(t) for t in json.loads(out.decode('utf-8'))}
 else:
     keys = {fnv(it['text']) for it in json.load(open(os.path.join(ROOT, 'spiele', f'tts-{name}.json'), encoding='utf-8'))}
 entries = [e for e in json.load(open(g.MANIFEST, encoding='utf-8'))['entries'] if e['key'] in keys]

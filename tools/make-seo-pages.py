@@ -632,6 +632,8 @@ for s in sims:
     label = f"{(s.get('short') or s['title']).split(' · ')[0]} Modelltest {no}"
     skills = sorted(set(SKILL.get(x["id"], x["title"]) for x in s["sections"]), key=lambda k: SKILL_ORDER.index(k) if k in SKILL_ORDER else 99)
     desc = f"{label} kostenlos online: schriftlich und mündlich, mit Uhr, Punkten und Lösungen – " + ", ".join(skills) + "."
+    if s["id"] == "dtb-b2-5":
+        desc = "DTB B2 am Computer üben: kostenloser Modelltest 5 mit Uhr, Hörtexten, Punkten und Lösungen. Passend zur digitalen Prüfung ab 01.05.2027."
     # titles follow real search queries (Search Console 2026-11: 'telc b1 modelltest online', 'deutsch b1 beruf', 'dtz test online')
     sim_title = {
         'telc-b1': 'telc B1 Modelltest online – kostenlose Probeprüfung',
@@ -639,6 +641,7 @@ for s in sims:
         'dtz': 'DTZ Modelltest online – kostenlose Probeprüfung B1',
         'telc-b2': 'telc B2 Modelltest online – kostenlose Probeprüfung',
         'dtb-b2': 'Deutsch B2 Beruf (DTB): Modelltest online kostenlos',
+        'dtb-b2-5': 'DTB B2 am Computer üben: Modelltest 5 kostenlos',
     }.get(s['id']) or fit(f"{label} online – {SIM_LONG.get(base, 'kostenlose Probeprüfung')}", f"{label} online – kostenlos", f"{label} online")
     urls.append(
         page(

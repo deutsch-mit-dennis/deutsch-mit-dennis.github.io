@@ -3,7 +3,7 @@
    LiD-Simulation: Fragen aus window.LID_KATALOG (BAMF-Gesamtfragenkatalog).
    Fortschritt und Antworten bleiben nur im Browser (DM.store.sim). */
 (() => {
-  const V = '20261215a';
+  const V = '20261215mt6';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const e = s => DM.esc(s);
@@ -25,7 +25,7 @@
   };
   const ORDER = ['dtz', 'lid', 'telc-b1', 'dtb-b1', 'telc-b2', 'dtb-b2'];
   /* More model tests: sim/<id>-<n>.js, own route and saved state, share META and prep page with <id> */
-  const TESTS = { dtz: 3, 'dtb-b1': 4, 'dtb-b2': 4 };   // number of model tests per exam, default 2
+  const TESTS = { dtz: 3, 'dtb-b1': 4, 'dtb-b2': 5 };   // number of model tests per exam, default 2
   const count = id => TESTS[id] || 2;
   const base = id => id.replace(/-[2-9]$/, '');
   ORDER.filter(id => id !== 'lid').forEach(id => { for (let n = 2; n <= count(id); n++) META[`${id}-${n}`] = { ...META[id], short: `${META[id].short} · Test ${n}` }; });
@@ -51,7 +51,7 @@
   const downloads = id => id === 'lid'
     ? [[`${DL}lid-test-1.pdf`, '📄 Probetest 1 (PDF)'], [`${DL}lid-test-2.pdf`, '📄 Probetest 2 (PDF)']]
     : [[`${DL}${id}-schriftlich.pdf`, '📄 Schriftliche Prüfung (PDF)'], [`${DL}${id}-hoeren.pdf`, '📄 Nur Hörverstehen (PDF)'], [`${DL}${id}-hoeren.mp3`, '🎧 Hörverstehen als MP3', 'mp3'], ...(base(id) === 'dtz' ? [['material/dtz-uebung-sprechen-schreiben.pdf', '📄 Übungsheft Sprechen Teil 2 + 3 und Schreiben (PDF)']] : [])];
-  const MP3_INFO = { 'dtb-b1-2': [17, 8], 'dtb-b1-3': [13, 6], 'dtb-b1-4': [14, 7], 'dtb-b1': [17, 8], 'dtb-b2-2': [15, 7], 'dtb-b2-3': [13, 6], 'dtb-b2-4': [13, 6], 'dtb-b2': [18, 9], 'dtz-2': [12, 6], 'dtz-3': [11, 5], dtz: [14, 7], 'telc-b1-2': [13, 6], 'telc-b1': [18, 8], 'telc-b2-2': [8, 4], 'telc-b2': [10, 5] };   // [minutes, MB] – written by tools/sim/build_listening_mp3.py
+  const MP3_INFO = { 'dtb-b1-2': [17, 8], 'dtb-b1-3': [13, 6], 'dtb-b1-4': [14, 7], 'dtb-b1': [17, 8], 'dtb-b2-2': [15, 7], 'dtb-b2-3': [13, 6], 'dtb-b2-4': [13, 6], 'dtb-b2-5': [14, 7], 'dtb-b2': [18, 9], 'dtz-2': [12, 6], 'dtz-3': [11, 5], dtz: [14, 7], 'telc-b1-2': [13, 6], 'telc-b1': [18, 8], 'telc-b2-2': [8, 4], 'telc-b2': [10, 5] };   // [minutes, MB] – written by tools/sim/build_listening_mp3.py
   const hasPaper = id => id === 'lid' || id in MP3_INFO;
   const dlLink = ([href, label, kind]) => `<a class="dm-btn dm-btn-quiet" href="${href}?v=${V}" download${kind === 'mp3' ? '' : ' target="_blank" rel="noopener"'}>${label}</a>`;
   /* compact row (running exam) */
@@ -66,7 +66,7 @@
   };
   /* full card (start page) */
   const paperCard = (id, ex) => `<section class="dm-card sim-paper" id="sim-paper"><h2>📄 Auf Papier üben</h2>
-      <p>${id === 'lid' ? 'Zwei feste Probetests zum Ausdrucken. Danach trägst du deine Kreuze hier ein und bekommst sofort dein Ergebnis.' : `Drucke das Heft aus und übe ohne Bildschirm. Das Hörverstehen gibt es als eine MP3 – sie läuft wie in der Prüfung: Signalton, Zeit zum Lesen, ${playsText(ex)}. Im Heft steht bei jedem Hörtext, ab welcher Minute er beginnt.`}</p>
+      ${ex.digital ? '<p><b>Nur als Zusatz:</b> Die Prüfung ist ab dem 01.05.2027 am Computer.</p>' : ''}<p>${id === 'lid' ? 'Zwei feste Probetests zum Ausdrucken. Danach trägst du deine Kreuze hier ein und bekommst sofort dein Ergebnis.' : `Drucke das Heft aus und übe ohne Bildschirm. Das Hörverstehen gibt es als eine MP3 – sie läuft wie in der Prüfung: Signalton, Zeit zum Lesen, ${playsText(ex)}. Im Heft steht bei jedem Hörtext, ab welcher Minute er beginnt.`}</p>
       <div class="sim-pdf">${downloads(id).map(dlLink).join('')}</div>
       ${id === 'lid' ? '' : `<p class="dm-small">MP3: ca. ${MP3_INFO[id][0]} Minuten, ca. ${MP3_INFO[id][1]} MB – am besten im WLAN laden.</p>`}
       <a class="dm-btn" href="#simulation/${id}/pruefen">✓ Papier-Antworten eintragen und prüfen lassen</a></section>`;
@@ -277,7 +277,7 @@
       return `<a class="sim-card dm-g-${m.g}" href="#simulation/${id}"><span class="dm-tag">${e(m.who)}</span><b>${e(m.title)}</b><span class="sim-dur">${blockTimes(m)}</span><span class="sim-tests">${id === 'lid' ? 'Fragen jedes Mal neu gemischt' : `${count(id)} Modelltests${family(id).some(v => knownTest(v)) ? ` · ${family(id).filter(v => knownTest(v)).length} schon gemacht` : ''}`}</span><span class="sim-secs">${m.secs.map(([t, min, prep]) => `<i>${e(t)} · ${min} Min.${prep ? ` (+${prep} Vorb.)` : ''}</i>`).join('')}</span>${status}</a>`;
     };
     DM.page(`${DM.crumbs([['Prüfungstraining', '#pruefung'], ['Prüfungssimulationen']])}
-      <div class="dm-head"><h1>Prüfungssimulationen</h1><p class="dm-lead"><b>${ORDER.length} Prüfungen · ${TOTAL_TESTS()} Modelltests.</b> DTB B1 und DTB B2 haben je vier Modelltests, der DTZ drei, telc B1 und telc B2 je zwei. Beim Test „Leben in Deutschland“ werden die Fragen jedes Mal neu gemischt. Alles mit der echten Zeit für jeden Prüfungsteil. Am Ende siehst du deine Punkte, ob du bestanden hättest und alle Lösungen mit Erklärung.</p></div>
+      <div class="dm-head"><h1>Prüfungssimulationen</h1><p class="dm-lead"><b>${ORDER.length} Prüfungen · ${TOTAL_TESTS()} Modelltests.</b> Der DTB B2 hat fünf Modelltests, der DTB B1 vier, der DTZ drei, telc B1 und telc B2 je zwei. Beim Test „Leben in Deutschland“ werden die Fragen jedes Mal neu gemischt. Alles mit der echten Zeit für jeden Prüfungsteil. Am Ende siehst du deine Punkte, ob du bestanden hättest und alle Lösungen mit Erklärung.</p></div>
       ${infoLink()}
       <div class="sim-grid">${ORDER.map(card).join('')}</div>
       <section class="dm-card sim-how"><h2>So läuft eine Simulation</h2>
@@ -338,7 +338,7 @@
       <h2 class="dm-vh">Prüfung starten</h2>
       <div class="sim-startgrid">${startCard('written')}${hasOral ? startCard('oral') : ''}</div>
       <p class="sim-startlead">${hasOral ? 'Starte die schriftliche und die mündliche Prüfung getrennt – wie am Prüfungstag. Sobald du startest, läuft <b>eine Uhr für die gesamte schriftliche bzw. mündliche Prüfung</b>. Die Zeit teilst du dir selbst ein; ist sie um, wird automatisch abgegeben.' : 'Sobald du startest, läuft die Uhr für den gesamten Test. Ist sie um, wird automatisch abgegeben.'}</p>
-      <p class="dm-lead">${e(ex.intro)}</p>
+      <p class="dm-lead">${e(ex.intro)}</p>${ex.digital ? `<div class="dm-card" style="margin:16px 0"><h3>${e(ex.digital.h)}</h3><ul>${ex.digital.list.map(t => `<li>${e(t)}</li>`).join('')}</ul><p><a href="#pruefungsinfo/dtb-digital">Der DTB wird digital: Was ändert sich?</a></p></div>` : ''}
       ${testTabs(id)}
       ${id === 'lid' ? '' : `<p class="sim-testno">Du bist bei <b>Test ${testNo(id)} von ${count(base(id))}</b>.${knownTest(id) ? ' Diesen Test hast du schon gemacht.' : ''}</p>`}
       ${infoLink(id)}
@@ -708,7 +708,7 @@
     const tasks = p.options.map((o, i) => `<div class="sim-wtask dm-card" data-wtask="${p._key}" data-i="${i}" ${i === sel ? '' : 'hidden'}>${o.h && p.options.length > 1 ? `<h3>${e(o.h)}</h3>` : ''}${o.situation ? `<div class="sim-situation">${para(o.situation)}</div>` : ''}${para(o.task)}${o.points?.length ? `<ul class="sim-points">${o.points.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}</div>`).join('');
     return `${materialHTML(p)}${audio}${choose}${tasks}
       <label class="sim-wlabel" for="w-${p._key}">Dein Text</label>
-      <textarea id="w-${p._key}" class="sim-textarea" data-w="${p._key}" rows="12" spellcheck="false" autocomplete="off" autocapitalize="sentences">${e(w.text || '')}</textarea>
+      <textarea id="w-${p._key}" class="sim-textarea" data-w="${p._key}" rows="12" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="sentences">${e(w.text || '')}</textarea>
       <p class="sim-wc">Wörter: <b data-wc="${p._key}">${words(w.text)}</b>${p.minWords ? ` · ${p.minStrict ? 'mindestens' : 'Richtwert ca.'} ${p.minWords}` : ''}</p>`;
   }
 

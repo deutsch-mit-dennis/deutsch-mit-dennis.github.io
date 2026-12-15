@@ -239,6 +239,11 @@
         {"href": "/simulation/dtb-b2-2/", "t": "DTB B2 Modelltest 2", "d": "Neue Aufgaben aus dem Berufsalltag."},
         {"href": "/simulation/dtb-b2-3/", "t": "DTB B2 Modelltest 3", "d": "Noch ein kompletter Durchgang."},
         {"href": "/simulation/dtb-b2-4/", "t": "DTB B2 Modelltest 4", "d": "Neu: mit Hörtexten, PDF und MP3."},
+        {
+          "href": "/simulation/dtb-b2-5/",
+          "t": "DTB B2 Modelltest 5",
+          "d": "Neu: üben wie in der Prüfung am Computer."
+        },
         {"href": "/material/simulation/dtb-b2-schriftlich.pdf", "t": "DTB B2 schriftlich als PDF", "d": "Zum Ausdrucken."},
         {"href": "/vorbereitung/dtb-b1/", "t": "Gezielte Vorbereitung DTB B1", "d": "Aufbau, Zeiten und Strategien."},
         {"href": "/vorbereitung/dtb-b2/", "t": "Gezielte Vorbereitung DTB B2", "d": "Aufbau, Zeiten und Strategien."},
