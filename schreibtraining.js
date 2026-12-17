@@ -72,7 +72,7 @@
         // compare with the closest correct version
         const best = [t.good, ...(t.alt || [])].map(s => ({ s, d: DM.diktatDiff(s, ta.value) })).sort((p, q) => p.d.filter(w => !w.ok).length - q.d.filter(w => !w.ok).length)[0];
         // punctuation is ignored, but an ordinal needs its point ("im 5. Stock")
-        const noPoint = (t.good.match(/\d+(?=\.\s)/g) || []).some(n => new RegExp(`(^|\\D)${n}(?!\\d|\\.)`).test(ta.value));
+        const noPoint = (t.good.match(/\d+(?=\.\s)/g) || []).find(n => new RegExp(`(^|\\D)${n}(?!\\d|\\.)`).test(ta.value));
         const ok = best.d.every(w => w.ok) && !noPoint;
         const finish = good => {
           if (good) { right++; st('vb', true)[t.id] = 1; }
@@ -83,7 +83,7 @@
         const others = [t.good, ...(t.alt || [])].filter(s => s !== best.s);
         $('#st-res').innerHTML = `<p class="${ok ? 'dk-ok' : 'dk-no'}"><b>${ok ? '✓ Richtig!' : 'Vergleiche mit dem Muster.'}</b></p>
           ${ok ? '' : `<p class="dk-diff" lang="de">${best.d.map(w => w.extra ? `<del><span class="dm-sr">falsch: </span>${x(w.extra)}</del>` : w.ok ? x(w.w) : `${w.bad ? `<del><span class="dm-sr">falsch: </span>${x(w.bad)}</del> ` : ''}<mark><span class="dm-sr">richtig: </span>${x(w.w)}</mark>`).join(' ')}</p>`}
-          ${noPoint ? '<p class="dm-small">Nach einer Ordnungszahl steht ein Punkt: <b>im 5. Stock</b> (gesprochen: im fünften Stock).</p>' : ''}<p class="dm-small">Richtig:</p><p class="dk-sol" lang="de">${x(best.s)}</p>
+          ${noPoint ? `<p class="dm-small">Nach einer Ordnungszahl steht ein Punkt: <b>${noPoint}.</b> – zum Beispiel „im 5. Stock“, „am 2. Mai“.</p>` : ''}<p class="dm-small">Richtig:</p><p class="dk-sol" lang="de">${x(best.s)}</p>
           ${others.length ? `<p class="dm-small">Auch richtig: ${others.map(s => `<span lang="de">${x(s)}</span>`).join(' · ')}</p>` : ''}
           ${ok ? '' : '<p class="dm-small">Satzzeichen zählen hier nicht. Ist dein Satz trotzdem richtig, zum Beispiel mit einer anderen Wortstellung? Dann tippe auf „Mein Satz ist auch richtig“.</p>'}
           <p class="dm-actions"><button type="button" class="dm-btn" id="st-next">Weiter</button>${ok ? '' : ' <button type="button" class="dm-btn dm-btn-quiet" id="st-self">Mein Satz ist auch richtig</button>'}</p>`;

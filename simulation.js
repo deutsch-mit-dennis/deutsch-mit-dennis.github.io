@@ -351,7 +351,7 @@
       ${ruleBox(ex)}
       ${id === 'lid' ? (window.DM && DM.lidLandPicker ? DM.lidLandPicker() : '') : ''}
       ${ex.sections.length > 1 ? `<details class="sim-more dm-card"><summary>Andere Möglichkeiten: Teil für Teil oder nur einen Teil üben</summary>
-        <p>Bei <b>Teil für Teil</b> hat jeder Prüfungsteil seine eigene Uhr, mit Pause dazwischen. Du kannst auch nur einen einzelnen Teil üben.</p>
+        <p>Bei <b>Teil für Teil</b> mit Uhr hat jeder Prüfungsteil seine eigene Uhr, mit Pause dazwischen – oder du übst ohne Uhr. Du kannst auch nur einen einzelnen Teil üben.</p>
         <button type="button" class="dm-btn dm-btn-quiet" id="sim-go">▶ Ganze Prüfung Teil für Teil (${e(m.total)})</button>
         <ol class="sim-steps">${rows}</ol></details>` : ''}
       ${PREP.includes(base(id)) ? `<div class="dm-row sim-start"><a class="dm-btn dm-btn-quiet" href="#vorbereitung/${base(id)}">Gezielte Vorbereitung</a></div>` : ''}

@@ -73,7 +73,14 @@ def seo_title(t):
 def seo_desc(d, n=154):
     '''meta description under 155 characters, cut at a word boundary.'''
     d = " ".join(d.split())
-    return d if len(d) <= n else d[: n - 1].rsplit(" ", 1)[0].rstrip(",;:–-") + "…"
+    if len(d) <= n: return d
+    # prefer a whole sentence (no "…" in the search result) when it keeps enough text
+    head = d[:n]
+    # a real sentence end: not after a digit ("am 8. Mai") or an abbreviation ("z. B.", "ca.", "Nr.")
+    ends = [m.end() for m in re.finditer(r'(?<![\d])(?<!\b\w)(?<!\b\w\w)(?<!\bca)(?<!\bbzw)(?<!\busw)(?<!\bggf)(?<!\bevtl)(?<!\bNr)[.!?]“?(?= [A-ZÄÖÜ„])', head)]
+    ends = [e for e in ends if e >= 105]
+    if ends: return head[:ends[-1]]
+    return d[: n - 1].rsplit(" ", 1)[0].rstrip(",;:–-") + "…"
 
 
 def breadcrumbs(route, title):
@@ -212,7 +219,7 @@ SECTIONS = [
     ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–B2', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
     ('bild', 'Bildbeschreibung DTZ: Beispiele, Redemittel', 'Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.'),
     ('challenge', 'Tages-Challenge: 10 Aufgaben, jeden Tag neu', 'Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?'),
-    ('diktat', 'Deutsch Diktat online üben: A1 bis B2', 'Diktat zum Anhören für Deutschlernende: Sätze von A1 bis B2 hören, schreiben und sofort kontrollieren. Kostenlos, ohne Anmeldung, auf dem Handy.'),
+    ('diktat', 'Deutsch Diktat online üben: A1 bis B2', 'Diktat für Deutschlernende: Sätze von A1 bis B2 hören, schreiben und sofort kontrollieren – für B1 und B2 auch mit Mikrofon. Kostenlos, ohne Anmeldung.'),
     ('berufe', 'Berufe auf Deutsch A1: Liste mit Artikel und Plural', 'Was sind Sie von Beruf? 30 Berufe auf Deutsch für A1 mit der/die, Plural, Arbeitsort und Beispielsatz – mit Ton, Dialog und Quiz. Kostenlos.'),
     ('verben', 'Unregelmäßige Verben: Liste mit Perfekt', '132 unregelmäßige Verben von A1 bis B2 mit Präsens, Präteritum, Perfekt (haben oder sein) und Beispielsatz – mit Suche und Quiz. Kostenlos.'),
     ('lid', 'Leben in Deutschland Test & Einbürgerungstest: 310 Fragen', 'Kostenlos üben für den Einbürgerungstest und den Test „Leben in Deutschland“: alle 310 Fragen mit Lösung, Lernmodus und Testsimulation mit 33 Fragen.'),
@@ -417,6 +424,7 @@ EXTRA['verben'] = (f'\n<p>Unregelmäßige Verben ändern den Vokal oder haben be
 EXTRA['diktat'] = (f'\n<p>So geht das Diktat: Du hörst einen Satz so oft, wie du willst. Dann schreibst du den ganzen Satz oder nur die fehlenden Wörter. Du siehst sofort, welches Wort falsch ist. Es gibt {sum(len(l) for l in DV["d"].values())} Sätze. Eine Runde hat 5 Sätze. Satzzeichen zählen nicht, große und kleine Buchstaben schon. Die Aufnahmen sind mit KI-Stimmen gesprochen.</p>\n'
     + ''.join(f'<h2>Diktat {lv}: Beispiele</h2>\n<ul>' + ''.join(f'<li>{esc(t)}</li>' for t, _ in l[:6]) + f'</ul>\n<p><a href="/#diktat/{lv}">Diktat {lv} starten</a> ({len(l)} Sätze)</p>\n' for lv, l in DV['d'].items())
     + '<h2>Nachsprechen</h2>\n<p>Nach jedem Satz kannst du ihn laut nachsprechen. Mit „Sprechen“ zeigt die Seite, was sie verstanden hat – ohne Note, denn die Spracherkennung irrt sich manchmal. Dafür kann dein Browser deine Stimme an seinen Anbieter senden (Chrome: Google, Edge: Microsoft, Safari: Apple). Mit „Aufnehmen“ bleibt deine Aufnahme auf deinem Gerät, und du vergleichst selbst.</p>\n'
+    + '<h2>Mikrofon-Diktat B1 und B2</h2>\n<p>Im Modus „Mit Mikrofon“ hörst du den Satz und sprichst ihn laut nach. Die Seite zeigt, was die Spracherkennung deines Browsers verstanden hat, und nennt die Wörter, die du noch einmal üben solltest. Das ist keine Note, denn die Erkennung irrt sich manchmal. Ohne Spracherkennung nimmst du dich auf und vergleichst selbst. Start: <a href="/#diktat/B1/sprechen">Mikrofon-Diktat B1</a> · <a href="/#diktat/B2/sprechen">Mikrofon-Diktat B2</a>.</p>\n'
     + '<h2>Rechtschreibung und Tippfehler</h2>\n<p>Zählt das Diktat Groß- und Kleinschreibung als Fehler, zeigt die Seite einen Link zur Regel: <a href="/grammatik/rechtschreibung/">das oder dass, groß oder klein, ss oder ß</a> (<a href="/antworten/das-oder-dass-regel/">kurz erklärt</a>). Für B1 und B2 gibt es dazu <a href="/diktat/tippfehler/">Finde die Tippfehler: Arbeits-Mails ohne Rechtschreibhilfe verbessern</a> (digitaler DTB).</p>\n'
     + '<p>Mehr dazu: <a href="/antworten/deutsch-diktat-online-ueben/">Wie übe ich Deutsch mit Diktaten?</a> · <a href="/hoeren/">Hören üben</a> · <a href="/laute/">Laute und Buchstaben</a></p>\n')
 EXTRA_LD['verben'] = [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': 'Unregelmäßige Verben Deutsch: Liste und Quiz', 'url': f'{SITE}/verben/', 'inLanguage': 'de', 'isAccessibleForFree': True, 'learningResourceType': ['Liste', 'Quiz'], 'educationalLevel': 'A1–B2', 'teaches': 'Unregelmäßige Verben im Präsens, Präteritum und Perfekt', 'author': {'@type': 'Person', '@id': f'{SITE}/#dennis', 'name': 'Dennis Prudnikau', 'url': f'{SITE}/ueber-mich/'}, 'provider': {'@type': 'EducationalOrganization', '@id': f'{SITE}/#org', 'name': 'Deutsch mit Dennis', 'url': f'{SITE}/'}}]

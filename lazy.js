@@ -97,7 +97,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "sim": [
-    "simulation.js?v=20261217st2"
+    "simulation.js?v=20261217st3"
   ],
   "lidt": [
     "lid-trainer.js?v=20261118c"
@@ -119,11 +119,11 @@ window.DMLazy = (() => {
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",
-    "diktat.js?v=20261217hv"
+    "diktat.js?v=20261217ml"
   ],
   "schreibplus": [
-    "diktat.js?v=20261217hv",
-    "schreibtraining.js?v=20261217sb"
+    "diktat.js?v=20261217ml",
+    "schreibtraining.js?v=20261217sc"
   ],
   "verben": [
     "verben-data.js?v=20261124c",

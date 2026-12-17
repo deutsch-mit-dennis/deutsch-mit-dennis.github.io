@@ -44,7 +44,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Deutsch im Beruf B2](https://deutsch-mit-dennis.de/beruf-b2/): 8 Themen für den Berufssprachkurs B2 (Bewerbung, Arbeitsvertrag, Krankmeldung, Arbeitssicherheit, Besprechung, Beschwerde, Team, Abläufe) mit Wörtern, Redemitteln und 128 Übungen mit Lösungen
 - [Uhrzeit offiziell und im Alltag](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): 9:30 = neun Uhr dreißig = halb zehn (A1)
 - [Unregelmäßige Verben](https://deutsch-mit-dennis.de/verben/): Verben A1–B2 mit Präsens, Präteritum, Perfekt, Beispielsatz und Quiz
-- [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle und zum Nachsprechen
+- [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle; für B1 und B2 auch als Mikrofon-Diktat (hören und nachsprechen, die Seite zeigt, was die Spracherkennung verstanden hat)
 - [Tippfehler finden](https://deutsch-mit-dennis.de/diktat/tippfehler/): 5 Arbeits-E-Mails ohne Rechtschreibhilfe verbessern (B1–B2, digitaler DTB)
 - [Telefonnotiz-Trainer](https://deutsch-mit-dennis.de/hoeren/telefonnotiz/): Anruf hören und Notiz mit vier Feldern schreiben (DTB B1–B2), mit Musternotiz
 - [Schreiben A2 und B1](https://deutsch-mit-dennis.de/ueben/schreiben/): Sätze verbessern und Nachrichten beantworten, mit Muster zum Vergleichen

@@ -73,7 +73,14 @@ def seo_title(t):
 def seo_desc(d, n=154):
     """meta description under 155 characters, cut at a word boundary."""
     d = " ".join(d.split())
-    return d if len(d) <= n else d[: n - 1].rsplit(" ", 1)[0].rstrip(",;:–-") + "…"
+    if len(d) <= n: return d
+    # prefer a whole sentence (no "…" in the search result) when it keeps enough text
+    head = d[:n]
+    # a real sentence end: not after a digit ("am 8. Mai") or an abbreviation ("z. B.", "ca.", "Nr.")
+    ends = [m.end() for m in re.finditer(r'(?<![\d])(?<!\b\w)(?<!\b\w\w)(?<!\bca)(?<!\bbzw)(?<!\busw)(?<!\bggf)(?<!\bevtl)(?<!\bNr)[.!?]“?(?= [A-ZÄÖÜ„])', head)]
+    ends = [e for e in ends if e >= 105]
+    if ends: return head[:ends[-1]]
+    return d[: n - 1].rsplit(" ", 1)[0].rstrip(",;:–-") + "…"
 
 
 def cut(t, n):

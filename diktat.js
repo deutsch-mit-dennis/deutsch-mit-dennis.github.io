@@ -69,12 +69,12 @@
     return [...new Set(miss)].slice(0, 3);
   }
   DM.diktatSayHint = sayHint; // for tests
-  const sayHTML = () => `<details class="dk-say" id="dk-say"><summary>🎤 Nachsprechen</summary>
+  const sayHTML = (open = false) => `<details class="dk-say" id="dk-say"${open ? ' open' : ''}><summary>🎤 Nachsprechen</summary>
       <p>Hör den Satz und sprich ihn laut nach.</p>
       <p class="dm-actions">${SRec ? '<button type="button" class="dm-btn" id="dk-sr">🎤 Sprechen</button> ' : ''}<button type="button" class="dm-btn dm-btn-quiet" id="dk-rec">⏺ Aufnehmen</button> <button type="button" class="dm-btn dm-btn-quiet" id="dk-cmp" disabled>Vergleichen</button></p>
       <p class="dk-heard" id="dk-heard" role="status" aria-live="polite"></p>
       <p class="dm-small">${SRec ? '„Sprechen“: Die Seite zeigt, was sie verstanden hat – ohne Note, denn die Erkennung irrt sich manchmal. Dafür kann dein Browser deine Stimme an seinen Anbieter senden (Chrome: Google, Edge: Microsoft, Safari: Apple). ' : ''}„Aufnehmen“: Deine Aufnahme bleibt auf deinem Gerät. Du hörst zuerst das Vorbild, dann dich. <a href="/datenschutz/">Datenschutz</a></p></details>`;
-  function bindSay(text, key) {
+  function bindSay(text, key, onGood) {
     const box = $('#dk-say'), out = $('#dk-heard'), srBtn = $('#dk-sr'), recBtn = $('#dk-rec'), cmpBtn = $('#dk-cmp');
     if (!box) return;
     let url = null;
@@ -102,6 +102,7 @@
         if (!heard || sayState !== me) return;
         me.got = true;
         const miss = sayHint(text, heard);
+        if (!miss.length && onGood) onGood();
         tell(`Das habe ich verstanden: <q lang="de">${x(heard)}</q>${miss.length ? `<br>Übe ${miss.length === 1 ? 'das Wort' : 'die Wörter'} ${miss.map(w => `<b lang="de">${x(w)}</b>`).join(', ')} noch einmal.` : '<br>Das passt zum Satz. 👍'}`);
       };
       sr.onerror = e => {
@@ -166,13 +167,15 @@
       <div class="lh-levels">${Object.keys(LV).map(l => { const all = DM.diktat[l], ok = all.filter(([, k]) => st().ok[k]).length; return `<a class="dm-card" href="#diktat/${l}"><b>${l}</b><span>${LV[l]}</span><small>${ok} von ${all.length} Sätzen richtig</small></a>`; }).join('')}</div>
       <p class="dm-small">Die Sätze sind mit KI-Stimmen aufgenommen.</p><p class="dm-small">Satzzeichen zählen nicht, große und kleine Buchstaben schon.</p>`, 'lh-page');
   }
+  const SPEAK = ['B1', 'B2']; // levels with the microphone dictation (#diktat/B1/sprechen)
   function setup(lv) {
-    const mode = st().mode || (lv === 'A1' ? 'gap' : 'full');
+    let mode = st().mode || (lv === 'A1' ? 'gap' : 'full');
+    if (mode === 'speak' && !SPEAK.includes(lv)) mode = lv === 'A1' ? 'gap' : 'full';
     DM.page(`${crumbs(lv)}
       <div class="dm-head"><h1>Diktat ${lv}</h1><p class="dm-lead">Du kannst jeden Satz so oft hören, wie du willst.</p><p>Schreib Zahlen als Wörter.</p></div>
       <fieldset class="dm-card lh-mode"><legend>Wie möchtest du üben?</legend>
         <label><input type="radio" name="lh-m" value="gap"${mode === 'gap' ? ' checked' : ''}> <span>Leicht: nur ein paar Wörter schreiben</span></label>
-        <label><input type="radio" name="lh-m" value="full"${mode === 'full' ? ' checked' : ''}> <span>Schwer: den ganzen Satz schreiben</span></label></fieldset>
+        <label><input type="radio" name="lh-m" value="full"${mode === 'full' ? ' checked' : ''}> <span>Schwer: den ganzen Satz schreiben</span></label>${SPEAK.includes(lv) ? `<label><input type="radio" name="lh-m" value="speak"${mode === 'speak' ? ' checked' : ''}> <span>🎤 Mit Mikrofon: hören und nachsprechen</span></label>` : ''}</fieldset>
       <p class="dm-actions"><button type="button" class="dm-btn" id="dk-go">Diktat starten</button> <a class="dm-btn dm-btn-quiet" href="#diktat">Anderes Niveau</a></p>
       ${(lv === 'B1' || lv === 'B2') && DM.tippfehler ? '<section class="dm-card tf-teaser"><h2>Finde die Tippfehler</h2><p>Arbeits-Mails ohne Rechtschreibhilfe verbessern – wie im digitalen DTB.</p><a class="dm-btn dm-btn-quiet" href="#diktat/tippfehler">Mails verbessern</a></section>' : ''}`, 'lh-page');
     $('#dk-go').onclick = () => { st(true).mode = $('input[name=lh-m]:checked').value; DM.save(); run(lv, st().mode); const h = $('main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
@@ -187,6 +190,7 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (n >= round.length) return end();
       const [text, key] = round[n], words = text.split(' ');
+      if (mode === 'speak') return speakStep(text, key);
       let gaps = [];
       if (mode === 'gap') {
         const cand = words.map((w, i) => i).filter(i => toks(words[i]).length === 1 && toks(words[i])[0].length > 2);
@@ -258,14 +262,34 @@
         show(); setTimeout(show, 250); // again when the translations under the German text are in
       };
     };
+    /* Microphone dictation: hear the sentence, say it, see what the browser understood; the text is shown on request */
+    const speakStep = (text, key) => {
+      const at = n;
+      let good = false;
+      DM.page(`${crumbs(lv)}
+        <section class="dm-card dk-card"><h1 class="dk-h">Satz ${n + 1} von ${round.length}</h1><div class="dk-bar" aria-hidden="true"><i style="width:${n / round.length * 100}%"></i></div>
+        <p class="dm-small">Hör den Satz. Sprich ihn dann laut nach.</p>
+        <p class="dm-actions"><button type="button" class="dm-btn" id="dk-play">▶ Anhören</button> <button type="button" class="dm-btn dm-btn-quiet" id="dk-slow">Langsam</button></p>
+        ${sayHTML(true)}
+        <p class="dm-actions"><button type="button" class="dm-btn dm-btn-quiet" id="dk-show" aria-expanded="false" aria-controls="dk-sol">Satz zeigen</button></p>
+        <p class="dk-sol" id="dk-sol" lang="de" hidden>${x(text)}</p>
+        <p class="dm-actions"><button type="button" class="dm-btn" id="dk-next">Weiter</button></p></section>`, 'lh-page');
+      const play = rate => DM.speak(text, { key, rate });
+      $('#dk-play').onclick = () => play(1);
+      $('#dk-slow').onclick = () => play(0.8);
+      $('#dk-show').onclick = () => { const s = $('#dk-sol'); s.hidden = !s.hidden; $('#dk-show').setAttribute('aria-expanded', String(!s.hidden)); };
+      bindSay(text, key, () => { if (!good && n === at) { good = true; right++; } });
+      $('#dk-next').onclick = () => { if (!good) wrong.push(round[n]); n++; step(); focusH(); };
+      (DM.ttsReady || Promise.resolve()).then(() => { if ($('#dk-play') && n === at) play(1); });
+    };
     const end = () => {
       sayStop();
       if (DM.stopSpeaking) DM.stopSpeaking();
       st(true).day = new Date().toDateString();
       DM.save();
-      DM.page(`${crumbs(lv)}<section class="dm-card lh-card"><h1>${right === round.length ? 'Super!' : 'Gut geübt!'}</h1><p class="lh-big">${right} von ${round.length} richtig</p>${skipped ? `<p>${skipped} übersprungen</p>` : ''}
-        ${wrong.length ? '<p>Die falschen Sätze findest du in „<a href="#fehler">Meine Fehler</a>“.</p>' : ''}
-        <p class="dm-actions">${wrong.length ? '<button type="button" class="dm-btn" id="dk-again">Falsche Sätze noch einmal</button> ' : ''}<button type="button" class="dm-btn${wrong.length ? ' dm-btn-quiet' : ''}" id="dk-new">Neue Sätze</button> <a class="dm-btn dm-btn-quiet" href="#diktat">Anderes Niveau</a></p></section>`, 'lh-page');
+      DM.page(`${crumbs(lv)}<section class="dm-card lh-card"><h1>${right === round.length || (mode === 'speak' && !SRec) ? 'Super!' : 'Gut geübt!'}</h1><p class="lh-big">${mode === 'speak' && !SRec ? `${round.length} Sätze nachgesprochen` : `${right} von ${round.length} ${mode === 'speak' ? 'gut verstanden' : 'richtig'}`}</p>${mode === 'speak' && SRec ? '<p class="dm-small">„Gut verstanden“ heißt: Die Spracherkennung hat deinen Satz erkannt. Sie irrt sich manchmal – das ist keine Note.</p>' : ''}${skipped ? `<p>${skipped} übersprungen</p>` : ''}
+        ${wrong.length && mode !== 'speak' ? '<p>Die falschen Sätze findest du in „<a href="#fehler">Meine Fehler</a>“.</p>' : ''}
+        <p class="dm-actions">${wrong.length ? `<button type="button" class="dm-btn" id="dk-again">${mode === 'speak' ? 'Diese Sätze noch einmal' : 'Falsche Sätze noch einmal'}</button> ` : ''}<button type="button" class="dm-btn${wrong.length ? ' dm-btn-quiet' : ''}" id="dk-new">Neue Sätze</button> <a class="dm-btn dm-btn-quiet" href="#diktat">Anderes Niveau</a></p></section>`, 'lh-page');
       if (right === round.length && DM.celebrate) DM.celebrate($('.lh-card'));
       $('#dk-new').onclick = () => run(lv, mode);
       const ag = $('#dk-again');
@@ -358,5 +382,5 @@
       $('#tf-res').scrollIntoView({ block: 'start', behavior: 'smooth' });
     };
   }
-  DM.routes.diktat = p => { if (p[1] === 'tippfehler' && DM.tippfehler) return tippfehler(p[2]); const lv = String(p[1] || '').toUpperCase(); if (DM.diktat[lv]) setup(lv); else hub(); };
+  DM.routes.diktat = p => { if (p[1] === 'tippfehler' && DM.tippfehler) return tippfehler(p[2]); const lv = String(p[1] || '').toUpperCase(); if (DM.diktat[lv] && p[2] === 'sprechen' && SPEAK.includes(lv)) { st(true).mode = 'speak'; DM.save(); setup(lv); } else if (DM.diktat[lv]) setup(lv); else hub(); };
 })();

@@ -3,6 +3,8 @@
    Usage (repo root):  py -X utf8 tools/tts/voice_local.py mikula        -> voices spiele/tts-mikula.json
                        py -X utf8 tools/tts/voice_local.py grammatik:a1-trennbare-verben,a2-trennbare-verben
                        py -X utf8 tools/tts/voice_local.py sim:dtb-b2-5   -> listening texts and speaking prompts of one model test
+                       py -X utf8 tools/tts/voice_local.py keys:qa-out/list.json -> entries whose keys are listed
+                       add --replace to re-voice gemini/google takes of those entries with ElevenLabs
                        py -X utf8 tools/tts/voice_local.py mikula --dry  -> only counts characters (no cost)
    Writes audio/tts/<key>.mp3 and updates audio/tts/index.json + usage.json. Needs ffmpeg."""
 import glob, json, os, sys, time
@@ -32,12 +34,17 @@ elif name.startswith('sim:'):  # one model test, see tools/sim/sync-sim-audio.mj
     js = "global.window={};require('./sim/%s.js');const o=[];Object.values(window.SIM)[0].sections.forEach(s=>s.parts.forEach(p=>{(p.audio||[]).forEach(a=>o.push(a.lines.map(l=>l.t).join(' ')));(p.prompts||[]).forEach(t=>o.push(t))}));process.stdout.write(JSON.stringify(o))" % name[4:]
     out = subprocess.run(['node', '-e', js], capture_output=True, check=True, cwd=ROOT).stdout
     keys = {fnv(t) for t in json.loads(out.decode('utf-8'))}
+elif name.startswith('keys:'):  # JSON list of {key, text} (e.g. dictation sentences with fixed keys)
+    keys = {it['key'] for it in json.load(open(os.path.join(ROOT, name[5:]), encoding='utf-8'))}
 else:
     keys = {fnv(it['text']) for it in json.load(open(os.path.join(ROOT, 'spiele', f'tts-{name}.json'), encoding='utf-8'))}
 entries = [e for e in json.load(open(g.MANIFEST, encoding='utf-8'))['entries'] if e['key'] in keys]
 try: index = json.load(open(g.INDEX, encoding='utf-8'))
 except Exception: index = {'files': {}}
 files = {k: {**v, 'sig': v.get('sig') or v.get('v')} for k, v in index.get('files', {}).items()}
+if '--replace' in sys.argv:  # replace gemini/google takes of these entries (never voicestudio/manual takes chosen by Dennis)
+    for e in entries:
+        if files.get(e['key'], {}).get('engine') in ('gemini', 'google', 'piper'): files.pop(e['key'], None)
 todo = [e for e in entries if not (os.path.exists(os.path.join(g.OUT, e['key'] + '.mp3')) and files.get(e['key'], {}).get('sig') == g.signature(e, 'elevenlabs'))]
 chars = sum(len((s.get('say') or s['text']).strip()) for e in todo for s in e['segments'])
 print(f'{name}: {len(entries)} Sätze im Manifest, {len(todo)} zu vertonen, {chars} Zeichen (≈ {chars} ElevenLabs-Credits)')

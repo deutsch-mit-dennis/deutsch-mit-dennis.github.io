@@ -6021,7 +6021,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "sim": [
-    "simulation.js?v=20261217st2"
+    "simulation.js?v=20261217st3"
   ],
   "lidt": [
     "lid-trainer.js?v=20261118c"
@@ -6043,11 +6043,11 @@ window.DMLazy = (() => {
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",
-    "diktat.js?v=20261217hv"
+    "diktat.js?v=20261217ml"
   ],
   "schreibplus": [
-    "diktat.js?v=20261217hv",
-    "schreibtraining.js?v=20261217sb"
+    "diktat.js?v=20261217ml",
+    "schreibtraining.js?v=20261217sc"
   ],
   "verben": [
     "verben-data.js?v=20261124c",
@@ -8573,7 +8573,7 @@ try {
         <section class="dm-card dm-hub-card"><h2>✍️ Schreiben</h2><p>Plane deinen Text, schreib ihn und vergleiche mit einem Muster. Dein Entwurf bleibt auf deinem Gerät gespeichert.</p>${levelLinks('ueben/schreiben')}<a class="dm-inline-link" href="#schreiben/bausteine">Schreib-Bausteine: Anrede, Gruß, Verbindungswörter</a><a class="dm-inline-link" href="/dtz-schreiben/">DTZ Schreiben: Vorbereitungspaket zur neuen A2-Regel</a></section>
         <section class="dm-card dm-hub-card"><h2>🎧 Hören</h2><p>Hörtraining für DTZ und DTB B2 mit natürlichen Stimmen – plus kurze Texte zum Einstieg.</p><div class="dm-pills"><a href="#hoeren/dtz-1"><b>DTZ</b><small>5 Übungssätze</small></a><a href="#hoeren/b2-1"><b>DTB B2</b><small>4 Übungssätze</small></a><a href="#hoeren"><b>Alle</b><small>Übersicht</small></a></div></section>
         <section class="dm-card dm-hub-card"><h2>📖 Lesen</h2><p>Mitteilungen, Anzeigen, E-Mails und Artikel verstehen – mit Fragen und Erklärungen.</p><div class="dm-pills"><a href="#lesen/alltag"><b>Alltag</b><small>A2–B1 · DTZ</small></a><a href="#lesen/beruf"><b>Beruf</b><small>B1–B2 · DTB</small></a></div></section>
-        <section class="dm-card dm-hub-card"><h2>👂 Diktat und Aussprache</h2><p>Satz hören und schreiben – oder Laute und Satzmelodie üben.</p><div class="dm-pills">${LEVELS.map(k => `<a href="#diktat/${k}"><b>${k}</b></a>`).join('')}</div><p class="dm-row"><a class="dm-btn dm-btn-quiet" href="#laute">🗣️ Aussprache üben</a></p></section>
+        <section class="dm-card dm-hub-card"><h2>👂 Diktat und Aussprache</h2><p>Satz hören und schreiben, mit dem Mikrofon nachsprechen – oder Laute und Satzmelodie üben.</p><div class="dm-pills">${LEVELS.map(k => `<a href="#diktat/${k}"><b>${k}</b></a>`).join('')}</div><p class="dm-row"><a class="dm-btn dm-btn-quiet" href="#diktat/B1/sprechen">🎤 Mikrofon-Diktat B1</a> <a class="dm-btn dm-btn-quiet" href="#diktat/B2/sprechen">🎤 Mikrofon-Diktat B2</a> <a class="dm-btn dm-btn-quiet" href="#laute">🗣️ Aussprache üben</a></p></section>
         <section class="dm-card dm-hub-card"><h2>🔤 Verben und Wörter</h2><p>Unregelmäßige Verben nachschlagen und üben. Eigene Wörter merken und wiederholen.</p><div class="dm-pills"><a href="#verben"><b>Verben</b></a><a href="#meine-woerter"><b>Meine Wörter</b></a></div></section>
         <section class="dm-card dm-hub-card"><h2>🎮 Lernspiele</h2><p>23 Spiele, neu: „Mikula sucht den Weg nach Hause“ (A1–B1), das Story-Abenteuer „Neu in Deutschland“ in 8 Kapiteln und das Jump’n’Run „Lino läuft“ – beide von A1 bis C1. Dazu Grammatik, Alltag, DTB B2 Beruf und „Leben in Deutschland“.</p><a class="dm-btn dm-btn-quiet" href="#spiele">Zu den Lernspielen</a></section>
         <section class="dm-card dm-hub-card"><h2>🖼 Bild beschreiben</h2><p>Adjektivendungen und Relativsätze an Bildern üben – wie im DTZ, Teil Sprechen 2.</p><a class="dm-btn dm-btn-quiet" href="#bild">Zum Bild-Trainer</a></section>
