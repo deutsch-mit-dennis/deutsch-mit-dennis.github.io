@@ -1,0 +1,82 @@
+[
+ {
+  "text": "Hallo Mira! Am Samstag feiert Emil seinen Geburtstag. Kommt Lina auch? Wann holst du sie ab? Und isst sie Fleisch? Liebe Grüße, Jana",
+  "voice": "f1",
+  "segments": [
+   {
+    "voice": "f1",
+    "text": "Hallo Mira! Am Samstag feiert Emil seinen Geburtstag. Kommt Lina auch? Wann holst du sie ab? Und isst sie Fleisch? Liebe Grüße, Jana"
+   }
+  ]
+ },
+ {
+  "text": "Guten Tag Frau Ahmadi, am Dienstag kommt ein Handwerker und repariert Ihre Heizung. Sind Sie am Vormittag zu Hause? Wenn nicht: Bei welchem Nachbarn kann er den Schlüssel holen? Und funktioniert die Heizung im Bad noch? Viele Grüße, Peter Schulz",
+  "voice": "m1",
+  "segments": [
+   {
+    "voice": "m1",
+    "text": "Guten Tag Frau Ahmadi, am Dienstag kommt ein Handwerker und repariert Ihre Heizung. Sind Sie am Vormittag zu Hause? Wenn nicht: Bei welchem Nachbarn kann er den Schlüssel holen? Und funktioniert die Heizung im Bad noch? Viele Grüße, Peter Schulz"
+   }
+  ]
+ },
+ {
+  "text": "Hallo! Leider bin ich krank. Kannst du morgen meine Spätschicht übernehmen? Dafür arbeite ich am Freitag für dich. Weißt du, wo der Schlüssel für das Lager ist? Und sagst du dem Chef Bescheid, oder soll ich ihn anrufen? Danke! Sarah",
+  "voice": "f1",
+  "segments": [
+   {
+    "voice": "f1",
+    "text": "Hallo! Leider bin ich krank. Kannst du morgen meine Spätschicht übernehmen? Dafür arbeite ich am Freitag für dich. Weißt du, wo der Schlüssel für das Lager ist? Und sagst du dem Chef Bescheid, oder soll ich ihn anrufen? Danke! Sarah"
+   }
+  ]
+ },
+ {
+  "text": "Liebe Kursteilnehmerinnen und Kursteilnehmer, am Freitag machen wir ein Picknick im Park. Wer kommt mit? Können Sie etwas zum Essen mitbringen? Bitte schreiben Sie mir auch, ob Ihre Kinder mitkommen. Viele Grüße, Barbara Roth",
+  "voice": "f1",
+  "segments": [
+   {
+    "voice": "f1",
+    "text": "Liebe Kursteilnehmerinnen und Kursteilnehmer, am Freitag machen wir ein Picknick im Park. Wer kommt mit? Können Sie etwas zum Essen mitbringen? Bitte schreiben Sie mir auch, ob Ihre Kinder mitkommen. Viele Grüße, Barbara Roth"
+   }
+  ]
+ },
+ {
+  "text": "Liebe Frau Yilmaz, nächsten Samstag feiern wir im Hof ein Sommerfest für alle Nachbarn. Haben Sie Lust mitzufeiern? Könnten Sie vielleicht etwas zum Buffet beitragen? Außerdem suchen wir noch Helfer für den Aufbau ab 14 Uhr. Hätten Sie Zeit? Herzliche Grüße, Monika Keller",
+  "voice": "f1",
+  "segments": [
+   {
+    "voice": "f1",
+    "text": "Liebe Frau Yilmaz, nächsten Samstag feiern wir im Hof ein Sommerfest für alle Nachbarn. Haben Sie Lust mitzufeiern? Könnten Sie vielleicht etwas zum Buffet beitragen? Außerdem suchen wir noch Helfer für den Aufbau ab 14 Uhr. Hätten Sie Zeit? Herzliche Grüße, Monika Keller"
+   }
+  ]
+ },
+ {
+  "text": "Liebe Eltern, am 12. Juni machen wir einen Ausflug in den Zoo. Bitte teilen Sie uns mit, ob Ihr Kind mitfahren darf. Hat Ihr Kind eine Allergie oder muss es Medikamente nehmen? Wir suchen außerdem zwei Mütter oder Väter, die uns begleiten. Könnten Sie mitkommen? Viele Grüße, Lisa Brandt",
+  "voice": "f1",
+  "segments": [
+   {
+    "voice": "f1",
+    "text": "Liebe Eltern, am 12. Juni machen wir einen Ausflug in den Zoo. Bitte teilen Sie uns mit, ob Ihr Kind mitfahren darf. Hat Ihr Kind eine Allergie oder muss es Medikamente nehmen? Wir suchen außerdem zwei Mütter oder Väter, die uns begleiten. Könnten Sie mitkommen? Viele Grüße, Lisa Brandt"
+   }
+  ]
+ },
+ {
+  "text": "Hallo Herr Novak, wir planen die Urlaubszeiten für den Sommer. In welchen Wochen möchten Sie Urlaub nehmen? Wäre es möglich, dass Sie im August zwei Wochen lang die Frühschicht übernehmen? Und noch eine Frage: Möchten Sie im Herbst an der Schulung für den Gabelstaplerschein teilnehmen? Viele Grüße, Jens Hoffmann",
+  "voice": "m1",
+  "segments": [
+   {
+    "voice": "m1",
+    "text": "Hallo Herr Novak, wir planen die Urlaubszeiten für den Sommer. In welchen Wochen möchten Sie Urlaub nehmen? Wäre es möglich, dass Sie im August zwei Wochen lang die Frühschicht übernehmen? Und noch eine Frage: Möchten Sie im Herbst an der Schulung für den Gabelstaplerschein teilnehmen? Viele Grüße, Jens Hoffmann"
+   }
+  ]
+ },
+ {
+  "text": "Hallo Nina, ich habe eine neue Stelle in Hamburg und ziehe Anfang März um. Kannst du mir am Samstag beim Packen helfen? Hast du vielleicht noch Umzugskartons für mich? Und noch etwas: Du hast doch letztes Jahr lange eine Wohnung gesucht. Wie hast du sie am Ende gefunden? Liebe Grüße, Tomasz",
+  "voice": "m1",
+  "segments": [
+   {
+    "voice": "m1",
+    "text": "Hallo Nina, ich habe eine neue Stelle in Hamburg und ziehe Anfang März um. Kannst du mir am Samstag beim Packen helfen? Hast du vielleicht noch Umzugskartons für mich? Und noch etwas: Du hast doch letztes Jahr lange eine Wohnung gesucht. Wie hast du sie am Ende gefunden? Liebe Grüße, Tomasz"
+   }
+  ]
+ }
+]

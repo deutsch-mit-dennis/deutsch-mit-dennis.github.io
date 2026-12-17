@@ -155,6 +155,7 @@
       <nav class="dm-tabs dm-tabs-small" aria-label="Nachricht wählen">${list.map((q, j) => `<a href="${base}/${j + 1}"${j === i ? ' aria-current="page"' : ''}><b>${done[q.id] ? '✓ ' : ''}${j + 1}</b></a>`).join('')}</nav>
       <section class="dm-card st-card"><p class="dm-small">${x(t.role)}</p>
         <div class="st-bubble" lang="de"><b>${x(t.from)}</b><p>${x(t.msg)}</p></div>
+        <p class="dm-actions"><button type="button" class="dm-btn dm-btn-quiet" id="st-say"><span aria-hidden="true">🔊</span> Nachricht anhören</button></p>
         <h2 class="st-h">1. Was möchte ${x(who)} von dir wissen?</h2><p class="dm-small">Tippe alle passenden Punkte an.</p>
         <div class="st-chips" role="group" aria-label="Punkte">${opts.map((o, k) => `<button type="button" class="st-chip" aria-pressed="false" data-k="${k}">${x(o)}</button>`).join('')}</div>
         <p class="dm-actions"><button type="button" class="dm-btn" id="st-pts">Prüfen</button></p>
@@ -168,6 +169,7 @@
         </div></section>`, 'lh-page');
     const chips = [...document.querySelectorAll('.st-chip')];
     chips.forEach(c => { c.onclick = () => { if (c.disabled) return; c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }; });
+    $('#st-say').onclick = e => { const btn = e.currentTarget; if (btn.classList.contains('is-playing')) { DM.stopSpeaking(); btn.classList.remove('is-playing'); return; } if (DM.speak(t.msg, { onend: () => btn.classList.remove('is-playing') })) btn.classList.add('is-playing'); };
     $('#st-pts').onclick = () => {
       const picked = chips.filter(c => c.getAttribute('aria-pressed') === 'true');
       if (!picked.length) { $('#st-pres').innerHTML = '<p class="dm-warn">Tippe zuerst einen Punkt an.</p>'; return; }

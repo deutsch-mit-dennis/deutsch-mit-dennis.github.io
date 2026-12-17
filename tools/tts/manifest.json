@@ -44746,6 +44746,1032 @@
      "say": "Ü."
     }
    ]
+  },
+  {
+   "key": "t5414d257",
+   "prio": 1,
+   "ord": 928,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Können Sie mir sagen, wann der Deutschkurs beginnt?"
+    }
+   ]
+  },
+  {
+   "key": "t3af7482c",
+   "prio": 1,
+   "ord": 929,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Wissen Sie, wo hier eine Apotheke ist?"
+    }
+   ]
+  },
+  {
+   "key": "tfb57986f",
+   "prio": 1,
+   "ord": 930,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Darf ich fragen, wie viel die Wohnung kostet?"
+    }
+   ]
+  },
+  {
+   "key": "teca1bd61",
+   "prio": 1,
+   "ord": 931,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mir sagen, ob ich einen Termin brauche?"
+    }
+   ]
+  },
+  {
+   "key": "t6957a93f",
+   "prio": 1,
+   "ord": 932,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich möchte wissen, ob der Zug pünktlich ankommt."
+    }
+   ]
+  },
+  {
+   "key": "tc24cc853",
+   "prio": 1,
+   "ord": 933,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Können Sie mir sagen, wann der Kurs beginnt?"
+    }
+   ]
+  },
+  {
+   "key": "t0379c527",
+   "prio": 1,
+   "ord": 934,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wissen Sie, ob der Bus hier hält?"
+    }
+   ]
+  },
+  {
+   "key": "tef7d3e6d",
+   "prio": 1,
+   "ord": 935,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mir sagen, wo das Bürgeramt ist?"
+    }
+   ]
+  },
+  {
+   "key": "t21ae6d9f",
+   "prio": 1,
+   "ord": 936,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Wissen Sie, was die Fahrkarte kostet?"
+    }
+   ]
+  },
+  {
+   "key": "te8c87583",
+   "prio": 1,
+   "ord": 937,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Können Sie mir sagen, wann der Zug abfährt?"
+    }
+   ]
+  },
+  {
+   "key": "ta7eab7d4",
+   "prio": 1,
+   "ord": 938,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich möchte wissen, ob ich mit Karte zahlen kann."
+    }
+   ]
+  },
+  {
+   "key": "t44019d9f",
+   "prio": 1,
+   "ord": 939,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mir sagen, wann die Praxis öffnet?"
+    }
+   ]
+  },
+  {
+   "key": "ta784efc4",
+   "prio": 1,
+   "ord": 940,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Wissen Sie, ob Herr Weber heute im Büro ist?"
+    }
+   ]
+  },
+  {
+   "key": "t8853546e",
+   "prio": 1,
+   "ord": 941,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Entschuldigung, wissen Sie, wie ich zum Bahnhof komme?"
+    }
+   ]
+  },
+  {
+   "key": "t04a00472",
+   "prio": 1,
+   "ord": 942,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich weiß nicht, ob der Laden geöffnet ist."
+    }
+   ]
+  },
+  {
+   "key": "ted4f7f9c",
+   "prio": 1,
+   "ord": 943,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mir sagen, ob dieser Platz noch frei ist?"
+    }
+   ]
+  },
+  {
+   "key": "tbbac279f",
+   "prio": 1,
+   "ord": 944,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Darf ich fragen, wie lange die Reparatur dauert?"
+    }
+   ]
+  },
+  {
+   "key": "tb6744b02",
+   "prio": 1,
+   "ord": 945,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Können Sie mir sagen, wann der Film anfängt?"
+    }
+   ]
+  },
+  {
+   "key": "t9213ecb7",
+   "prio": 1,
+   "ord": 946,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wissen Sie, wo ich hier parken kann?"
+    }
+   ]
+  },
+  {
+   "key": "t6bcb791b",
+   "prio": 1,
+   "ord": 947,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wissen Sie, wo man hier einen Parkschein kaufen kann?"
+    }
+   ]
+  },
+  {
+   "key": "t5508a8db",
+   "prio": 1,
+   "ord": 948,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich möchte wissen, ob ich den Antrag online stellen kann."
+    }
+   ]
+  },
+  {
+   "key": "t30027086",
+   "prio": 1,
+   "ord": 949,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Bitte teilen Sie mir mit, wann ich den Ausweis abholen kann."
+    }
+   ]
+  },
+  {
+   "key": "tdeff8074",
+   "prio": 1,
+   "ord": 950,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Der Bus ist ausgefallen. Deshalb komme ich zu spät."
+    }
+   ]
+  },
+  {
+   "key": "t7b4c50a1",
+   "prio": 1,
+   "ord": 951,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die Wohnung ist teuer. Trotzdem nehmen wir sie."
+    }
+   ]
+  },
+  {
+   "key": "td5ae11e0",
+   "prio": 1,
+   "ord": 952,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Obwohl sie müde ist, lernt sie noch eine Stunde."
+    }
+   ]
+  },
+  {
+   "key": "t2f23d045",
+   "prio": 1,
+   "ord": 953,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich habe wenig Zeit. Ich helfe dir trotzdem.",
+     "say": "Ich habe wenig Zeit. Ich hel-fe dir trotzdem."
+    }
+   ]
+  },
+  {
+   "key": "t875f09c0",
+   "prio": 1,
+   "ord": 954,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Er spricht gut Deutsch, obwohl er erst seit zwei Jahren hier lebt."
+    }
+   ]
+  },
+  {
+   "key": "t0ea78c0b",
+   "prio": 1,
+   "ord": 955,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Es regnet. Trotzdem gehe ich spazieren."
+    }
+   ]
+  },
+  {
+   "key": "t5d674bfc",
+   "prio": 1,
+   "ord": 956,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Der Bus kommt nicht. Deshalb nehme ich ein Taxi."
+    }
+   ]
+  },
+  {
+   "key": "tc9cfd7aa",
+   "prio": 1,
+   "ord": 957,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Ich gehe zur Arbeit, obwohl ich Kopfschmerzen habe."
+    }
+   ]
+  },
+  {
+   "key": "te39e7379",
+   "prio": 1,
+   "ord": 958,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wir haben wenig Geld. Deshalb fahren wir dieses Jahr nicht in den Urlaub."
+    }
+   ]
+  },
+  {
+   "key": "t22581bca",
+   "prio": 1,
+   "ord": 959,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich bin müde. Trotzdem lerne ich noch."
+    }
+   ]
+  },
+  {
+   "key": "t95704346",
+   "prio": 1,
+   "ord": 960,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Obwohl es kalt ist, gehen die Kinder in den Park."
+    }
+   ]
+  },
+  {
+   "key": "t6790e6ae",
+   "prio": 1,
+   "ord": 961,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Sie spricht sehr gut Deutsch, obwohl sie erst ein Jahr hier wohnt."
+    }
+   ]
+  },
+  {
+   "key": "t95b49559",
+   "prio": 1,
+   "ord": 962,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich habe den Termin vergessen. Deshalb rufe ich jetzt in der Praxis an."
+    }
+   ]
+  },
+  {
+   "key": "ta5db0f2e",
+   "prio": 1,
+   "ord": 963,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Obwohl das Wetter schlecht ist, fahren wir ans Meer."
+    }
+   ]
+  },
+  {
+   "key": "tbda1dcd4",
+   "prio": 1,
+   "ord": 964,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Der Zug hatte Verspätung. Deshalb habe ich den Termin verpasst."
+    }
+   ]
+  },
+  {
+   "key": "t50c5aa2e",
+   "prio": 1,
+   "ord": 965,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Er hat lange gesucht. Trotzdem hat er keine Wohnung gefunden."
+    }
+   ]
+  },
+  {
+   "key": "t834e139d",
+   "prio": 1,
+   "ord": 966,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich habe keinen Hunger, trotzdem esse ich ein Stück Kuchen."
+    }
+   ]
+  },
+  {
+   "key": "t7ac7364f",
+   "prio": 1,
+   "ord": 967,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich trinke noch einen Kaffee, obwohl es schon spät ist."
+    }
+   ]
+  },
+  {
+   "key": "t8d6a1d84",
+   "prio": 1,
+   "ord": 968,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich lerne jeden Tag, obwohl ich wenig Zeit habe."
+    }
+   ]
+  },
+  {
+   "key": "t3763ce74",
+   "prio": 1,
+   "ord": 969,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Obwohl der Kurs teuer ist, mache ich ihn."
+    }
+   ]
+  },
+  {
+   "key": "tdae55788",
+   "prio": 1,
+   "ord": 970,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Max war krank. Er hat trotzdem die Prüfung bestanden.",
+     "say": "Macks war krank. Er hat trotzdem die Prüfung bestanden."
+    }
+   ]
+  },
+  {
+   "key": "t2e906464",
+   "prio": 1,
+   "ord": 971,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich konnte nicht anrufen, weil mein Handy kaputt war."
+    }
+   ]
+  },
+  {
+   "key": "t2af1ced4",
+   "prio": 1,
+   "ord": 972,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Die Miete ist hoch. Trotzdem wollen wir in der Stadt wohnen."
+    }
+   ]
+  },
+  {
+   "key": "tbd75271c",
+   "prio": 1,
+   "ord": 973,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Der Mietvertrag liegt auf dem Tisch."
+    }
+   ]
+  },
+  {
+   "key": "tf73ca3a7",
+   "prio": 1,
+   "ord": 974,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Bitte schließ die Haustür."
+    }
+   ]
+  },
+  {
+   "key": "tc7541a1a",
+   "prio": 1,
+   "ord": 975,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Das Kinderzimmer ist klein, aber hell."
+    }
+   ]
+  },
+  {
+   "key": "ta89370d3",
+   "prio": 1,
+   "ord": 976,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich suche einen Arbeitsplatz in der Nähe."
+    }
+   ]
+  },
+  {
+   "key": "t58c5aec4",
+   "prio": 1,
+   "ord": 977,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Die Krankenversicherung bezahlt den Arzt."
+    }
+   ]
+  },
+  {
+   "key": "t2e3b1d58",
+   "prio": 1,
+   "ord": 978,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Miete + der Vertrag = der Mietvertrag",
+     "say": "Die Miete und der Vertrag – das ist der Mietvertrag."
+    }
+   ]
+  },
+  {
+   "key": "tc2c1b0f7",
+   "prio": 1,
+   "ord": 979,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "das Haus + die Tür = die Haustür",
+     "say": "Das Haus und die Tür – das ist die Haustür."
+    }
+   ]
+  },
+  {
+   "key": "t92de37e7",
+   "prio": 1,
+   "ord": 980,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Der Schlüssel liegt im Briefkasten."
+    }
+   ]
+  },
+  {
+   "key": "t8431f307",
+   "prio": 1,
+   "ord": 981,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "die Kinder + der Garten = der Kindergarten",
+     "say": "Die Kinder und der Garten – das ist der Kindergarten."
+    }
+   ]
+  },
+  {
+   "key": "t32c4acb7",
+   "prio": 1,
+   "ord": 982,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich brauche einen neuen Kühlschrank."
+    }
+   ]
+  },
+  {
+   "key": "t04d4be90",
+   "prio": 1,
+   "ord": 983,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Arbeit + der Platz = der Arbeitsplatz",
+     "say": "Die Arbeit und der Platz – das ist der Arbeitsplatz."
+    }
+   ]
+  },
+  {
+   "key": "t7ff348d1",
+   "prio": 1,
+   "ord": 984,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Die Krankenversicherung hat einen Brief geschickt."
+    }
+   ]
+  },
+  {
+   "key": "t4774303b",
+   "prio": 1,
+   "ord": 985,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "die Straße + die Bahn = die Straßenbahn",
+     "say": "Die Straße und die Bahn – das ist die Straßenbahn."
+    }
+   ]
+  },
+  {
+   "key": "t6dc745d5",
+   "prio": 1,
+   "ord": 986,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Geburtstag + das Geschenk = das Geburtstagsgeschenk",
+     "say": "Der Geburtstag und das Geschenk – das ist das Geburtstagsgeschenk."
+    }
+   ]
+  },
+  {
+   "key": "t098e4535",
+   "prio": 1,
+   "ord": 987,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wo ist die nächste Bushaltestelle?"
+    }
+   ]
+  },
+  {
+   "key": "t16e79439",
+   "prio": 1,
+   "ord": 988,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Mein Sohn ist drei. Wir suchen einen Kitaplatz für ihn."
+    }
+   ]
+  },
+  {
+   "key": "t83977b2a",
+   "prio": 1,
+   "ord": 989,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Wir brauchen eine größere Waschmaschine."
+    }
+   ]
+  },
+  {
+   "key": "t3504d6d1",
+   "prio": 1,
+   "ord": 990,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Bitte bringen Sie Ihre Lohnabrechnung mit."
+    }
+   ]
+  },
+  {
+   "key": "t241bfcde",
+   "prio": 1,
+   "ord": 991,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich glaube, dass der Termin morgen ist."
+    }
+   ]
+  },
+  {
+   "key": "ted098ecc",
+   "prio": 1,
+   "ord": 992,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Das ist das Formular, das ich ausfüllen muss."
+    }
+   ]
+  },
+  {
+   "key": "tba03f7e1",
+   "prio": 1,
+   "ord": 993,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Beim Essen sprechen wir über die Arbeit."
+    }
+   ]
+  },
+  {
+   "key": "t27aed833",
+   "prio": 1,
+   "ord": 994,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich wünsche dir alles Gute."
+    }
+   ]
+  },
+  {
+   "key": "t4de5a581",
+   "prio": 1,
+   "ord": 995,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wir wohnen in einer großen Straße am Fluss."
+    }
+   ]
+  },
+  {
+   "key": "tec562e7d",
+   "prio": 1,
+   "ord": 996,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Ich glaube, dass der Kurs morgen beginnt."
+    }
+   ]
+  },
+  {
+   "key": "t8c4c6c3e",
+   "prio": 1,
+   "ord": 997,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Das ist das Buch, das ich gerade lese."
+    }
+   ]
+  },
+  {
+   "key": "t9f75af65",
+   "prio": 1,
+   "ord": 998,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ich glaube, dass das Haus zu teuer ist."
+    }
+   ]
+  },
+  {
+   "key": "t8cae859f",
+   "prio": 1,
+   "ord": 999,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Das Haus, das wir gesehen haben, ist zu teuer."
+    }
+   ]
+  },
+  {
+   "key": "tf041daa4",
+   "prio": 1,
+   "ord": 1000,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Am Wochenende gehen wir einkaufen."
+    }
+   ]
+  },
+  {
+   "key": "t1ea2c934",
+   "prio": 1,
+   "ord": 1001,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Richtig geschrieben? Wir wohnen in der Hauptstraße 5."
+    }
+   ]
+  },
+  {
+   "key": "t6e26e876",
+   "prio": 1,
+   "ord": 1002,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wir essen um sieben Uhr."
+    }
+   ]
+  },
+  {
+   "key": "t2cc92599",
+   "prio": 1,
+   "ord": 1003,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich hoffe, dass du bald gesund wirst."
+    }
+   ]
+  },
+  {
+   "key": "t746f6e1f",
+   "prio": 1,
+   "ord": 1004,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Meine Kollegin sagt, dass sie heute später kommt."
+    }
+   ]
+  },
+  {
+   "key": "t72ead775",
+   "prio": 1,
+   "ord": 1005,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Ich wünsche dir alles Gute zum Geburtstag."
+    }
+   ]
+  },
+  {
+   "key": "t6669da48",
+   "prio": 1,
+   "ord": 1006,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ist das dein Fahrrad?"
+    }
+   ]
+  },
+  {
+   "key": "t4266b52f",
+   "prio": 1,
+   "ord": 1007,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Mein Kaffee ist noch zu heiß."
+    }
+   ]
+  },
+  {
+   "key": "t2de057c2",
+   "prio": 1,
+   "ord": 1008,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Frau Berg, können Sie mir bitte helfen?"
+    }
+   ]
+  },
+  {
+   "key": "td4ad8687",
+   "prio": 1,
+   "ord": 1009,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Es ist wichtig, dass alle pünktlich sind."
+    }
+   ]
+  },
+  {
+   "key": "t323c2161",
+   "prio": 1,
+   "ord": 1010,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Weißt du, dass der Supermarkt heute geschlossen ist?"
+    }
+   ]
+  },
+  {
+   "key": "t001e1714",
+   "prio": 1,
+   "ord": 1011,
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Das Lernen macht mir Spaß."
+    }
+   ]
+  },
+  {
+   "key": "tf7eabe3a",
+   "prio": 1,
+   "ord": 1012,
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Das Kind, das dort spielt, ist mein Sohn."
+    }
+   ]
+  },
+  {
+   "key": "t73a1b851",
+   "prio": 1,
+   "ord": 1013,
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Ich weiß, dass das Essen gut ist."
+    }
+   ]
+  },
+  {
+   "key": "t58f00a11",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Hallo Mira! Am Samstag feiert Emil seinen Geburtstag. Kommt Lina auch? Wann holst du sie ab? Und isst sie Fleisch? Liebe Grüße, Jana"
+    }
+   ]
+  },
+  {
+   "key": "tb77ca77c",
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Guten Tag Frau Ahmadi, am Dienstag kommt ein Handwerker und repariert Ihre Heizung. Sind Sie am Vormittag zu Hause? Wenn nicht: Bei welchem Nachbarn kann er den Schlüssel holen? Und funktioniert die Heizung im Bad noch? Viele Grüße, Peter Schulz"
+    }
+   ]
+  },
+  {
+   "key": "t0f961e99",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Hallo! Leider bin ich krank. Kannst du morgen meine Spätschicht übernehmen? Dafür arbeite ich am Freitag für dich. Weißt du, wo der Schlüssel für das Lager ist? Und sagst du dem Chef Bescheid, oder soll ich ihn anrufen? Danke! Sarah"
+    }
+   ]
+  },
+  {
+   "key": "t1c9c38b0",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Liebe Kursteilnehmerinnen und Kursteilnehmer, am Freitag machen wir ein Picknick im Park. Wer kommt mit? Können Sie etwas zum Essen mitbringen? Bitte schreiben Sie mir auch, ob Ihre Kinder mitkommen. Viele Grüße, Barbara Roth"
+    }
+   ]
+  },
+  {
+   "key": "tf675ef09",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Liebe Frau Yilmaz, nächsten Samstag feiern wir im Hof ein Sommerfest für alle Nachbarn. Haben Sie Lust mitzufeiern? Könnten Sie vielleicht etwas zum Buffet beitragen? Außerdem suchen wir noch Helfer für den Aufbau ab 14 Uhr. Hätten Sie Zeit? Herzliche Grüße, Monika Keller"
+    }
+   ]
+  },
+  {
+   "key": "t1d559a92",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Liebe Eltern, am 12. Juni machen wir einen Ausflug in den Zoo. Bitte teilen Sie uns mit, ob Ihr Kind mitfahren darf. Hat Ihr Kind eine Allergie oder muss es Medikamente nehmen? Wir suchen außerdem zwei Mütter oder Väter, die uns begleiten. Könnten Sie mitkommen? Viele Grüße, Lisa Brandt"
+    }
+   ]
+  },
+  {
+   "key": "t19746001",
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Hallo Herr Novak, wir planen die Urlaubszeiten für den Sommer. In welchen Wochen möchten Sie Urlaub nehmen? Wäre es möglich, dass Sie im August zwei Wochen lang die Frühschicht übernehmen? Und noch eine Frage: Möchten Sie im Herbst an der Schulung für den Gabelstaplerschein teilnehmen? Viele Grüße, Jens Hoffmann"
+    }
+   ]
+  },
+  {
+   "key": "t85d6d731",
+   "segments": [
+    {
+     "voice": "m1",
+     "text": "Hallo Nina, ich habe eine neue Stelle in Hamburg und ziehe Anfang März um. Kannst du mir am Samstag beim Packen helfen? Hast du vielleicht noch Umzugskartons für mich? Und noch etwas: Du hast doch letztes Jahr lange eine Wohnung gesucht. Wie hast du sie am Ende gefunden? Liebe Grüße, Tomasz"
+    }
+   ]
   }
  ]
 }

@@ -123,7 +123,7 @@ window.DMLazy = (() => {
   ],
   "schreibplus": [
     "diktat.js?v=20261217hu",
-    "schreibtraining.js?v=20261217sd"
+    "schreibtraining.js?v=20261217sa"
   ],
   "verben": [
     "verben-data.js?v=20261124c",
