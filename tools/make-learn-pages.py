@@ -985,6 +985,7 @@ if FK:
         f'<h2>{e(b["h"])}</h2><ul class="list">{"".join(f"<li>{e(t)}</li>" for t in b["list"])}</ul>'
         + (f'<p><a class="btn" href="{e(b["cta"][1])}" target="_blank" rel="noopener noreferrer">{e(b["cta"][0])}</a></p><p class="small">{e(b["cta"][2])}</p>' if b.get("cta") else "")
         + (f'<p><a class="btn" href="/{e(b["own"][1])}/">{e(b["own"][0])}</a></p><p class="small">{e(b["own"][2])}</p>' if b.get("own") else "")
+        + "".join(f'<p><a class="btn" href="/#{e(m[1])}">{e(m[0])}</a></p>' for m in b.get("more", []))
         + src_line(b.get("src"), DIG["stand"])
         for b in DIG["blocks"]
     )

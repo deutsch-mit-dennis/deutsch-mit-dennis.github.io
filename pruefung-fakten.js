@@ -749,6 +749,8 @@
         h: "Das sollte man jetzt üben",
         // own practice test on this site (internal link)
         own: ["Am Computer üben: DTB B2 Modelltest 5", "simulation/dtb-b2-5", "Eigene Übung von Deutsch mit Dennis im Stil der Prüfung, nicht das Programm von telc."],
+        // more own practice (app route), shown as quiet buttons under "own"
+        more: [["Tippfehler finden: 5 Arbeits-Mails ohne Rechtschreibhilfe", "diktat/tippfehler"]],
         list: [
           "Auf einer richtigen Tastatur schreiben und mit der Maus arbeiten. An manchen Geräten gibt es zusätzlich ein Touchpad.",
           "Längere Texte am Bildschirm lesen. Im Text kann man nichts markieren und keine Notizen machen.",
@@ -838,7 +840,7 @@
       ${x.blocks
         .map(
           (b) =>
-            `<section class="dm-card pf-block"><h2>${e(b.h)}</h2><ul>${b.list.map((t) => `<li>${e(t)}</li>`).join("")}</ul>${b.cta ? `<div class="dm-row"><a class="dm-btn" href="${b.cta[1]}" target="_blank" rel="noopener noreferrer">${e(b.cta[0])}</a></div><p class="dm-small">${e(b.cta[2])}</p>` : ""}${b.own ? `<div class="dm-row"><a class="dm-btn" href="#${b.own[1]}">${e(b.own[0])}</a></div><p class="dm-small">${e(b.own[2])}</p>` : ""}${srcLine(b.src, x.stand)}</section>`,
+            `<section class="dm-card pf-block"><h2>${e(b.h)}</h2><ul>${b.list.map((t) => `<li>${e(t)}</li>`).join("")}</ul>${b.cta ? `<div class="dm-row"><a class="dm-btn" href="${b.cta[1]}" target="_blank" rel="noopener noreferrer">${e(b.cta[0])}</a></div><p class="dm-small">${e(b.cta[2])}</p>` : ""}${b.own ? `<div class="dm-row"><a class="dm-btn" href="#${b.own[1]}">${e(b.own[0])}</a></div><p class="dm-small">${e(b.own[2])}</p>` : ""}${b.more ? `<div class="dm-row">${b.more.map((m) => `<a class="dm-btn dm-btn-quiet" href="#${m[1]}">${e(m[0])}</a>`).join("")}</div>` : ""}${srcLine(b.src, x.stand)}</section>`,
         )
         .join("")}
       <section class="dm-card pf-cta"><h2>Aufgaben üben</h2><p>Die Probeprüfungen hier sind eigene Übungen im Stil der Prüfung. Sie sehen anders aus als die Plattform von telc.</p>

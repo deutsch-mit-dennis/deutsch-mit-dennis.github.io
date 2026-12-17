@@ -5991,7 +5991,7 @@ window.DMLazy = (() => {
     "muster-data.js?v=20261215mt5"
   ],
   "fakten": [
-    "pruefung-fakten.js?v=20261216a"
+    "pruefung-fakten.js?v=20261217sd"
   ],
   "b230": [
     "b2-30.js?v=20261113g2"
@@ -6041,8 +6041,12 @@ window.DMLazy = (() => {
     "lieder-data.js?v=20261210a"
   ],
   "diktat": [
-    "diktat-data.js?v=20261124c",
-    "diktat.js?v=20261217gr"
+    "diktat-data.js?v=20261217sd",
+    "diktat.js?v=20261217sd"
+  ],
+  "schreibplus": [
+    "diktat.js?v=20261217sd",
+    "schreibtraining.js?v=20261217sd"
   ],
   "verben": [
     "verben-data.js?v=20261124c",
@@ -6056,7 +6060,7 @@ window.DMLazy = (() => {
     "berufe.js?v=20261126d"
   ]
 };
-  const NEED = { spiele: ['spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], 'beruf-b2': ['beruf2'], laute: ['laute'], lid: ['lidx', 'lidt'], simulation: ['lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidx', 'muster', 'lidt', 'sim'], ueben: ['muster'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'] };
+  const NEED = { spiele: ['spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], 'beruf-b2': ['beruf2'], laute: ['laute'], lid: ['lidx', 'lidt'], simulation: ['lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidx', 'muster', 'lidt', 'sim'], ueben: ['muster', 'schreibplus'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'] };
   const done = {}, busy = {}, loaded = {};
   const one = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = () => res(); s.onerror = () => { s.remove(); rej(new Error('not loaded: ' + src)); }; document.head.appendChild(s); });
   // all scripts of a group are inserted at once with async=false: the browser downloads them in parallel
@@ -8370,7 +8374,7 @@ try {
         let imp; try { imp = JSON.parse(v) || {}; } catch { return; }
         ['visited', 'done', 'drafts'].forEach(g => { mem[g] = Object.assign({}, imp[g] || {}, mem[g] || {}); });
         // course, mistakes notebook, grammar, lessons …: merge one level deep, existing entries win
-        ['kurs', 'fehler', 'grammatik', 'beruf-b2', 'lektion', 'laute', 'lid', 'sim', 'diktat'].forEach(g => { if (imp[g] && typeof imp[g] === 'object' && mem[g] && typeof mem[g] === 'object' && !Array.isArray(mem[g])) Object.keys(imp[g]).forEach(k2 => { if (mem[g][k2] === undefined) mem[g][k2] = imp[g][k2]; else if (imp[g][k2] && typeof imp[g][k2] === 'object' && !Array.isArray(imp[g][k2]) && typeof mem[g][k2] === 'object' && !Array.isArray(mem[g][k2])) mem[g][k2] = Object.assign({}, imp[g][k2], mem[g][k2]); }); });
+        ['kurs', 'fehler', 'grammatik', 'beruf-b2', 'lektion', 'laute', 'lid', 'sim', 'diktat', 'schreibtraining'].forEach(g => { if (imp[g] && typeof imp[g] === 'object' && mem[g] && typeof mem[g] === 'object' && !Array.isArray(mem[g])) Object.keys(imp[g]).forEach(k2 => { if (mem[g][k2] === undefined) mem[g][k2] = imp[g][k2]; else if (imp[g][k2] && typeof imp[g][k2] === 'object' && !Array.isArray(imp[g][k2]) && typeof mem[g][k2] === 'object' && !Array.isArray(mem[g][k2])) mem[g][k2] = Object.assign({}, imp[g][k2], mem[g][k2]); }); });
         // word notebook and mistakes: lists are joined, entries that exist on this device win
         if (Array.isArray(imp.mw) && window.DMWoerter) DMWoerter.merge(imp.mw);
         const a = mem.fehler && mem.fehler.items, b = imp.fehler && imp.fehler.items;
@@ -8531,6 +8535,7 @@ try {
         <div class="dm-switch" role="group" aria-label="Übungsart"><a href="#ueben/sprechen/${sel}/${n}" ${!writing ? 'aria-current="page"' : ''}>💬 Sprechen</a><a href="#ueben/schreiben/${sel}/${writeIdx}" ${writing ? 'aria-current="page"' : ''}>✍️ Schreiben</a></div></div>
       <nav class="dm-tabs dm-tabs-small" aria-label="Niveau">${LEVELS.map(k => `<a href="#ueben/${mode}/${k}" ${k === sel ? 'aria-current="page"' : ''}><b>${k}</b></a>`).join('')}</nav>
       <nav class="dm-scenes" aria-label="Situation wählen">${vis.map((i, k) => { const sc = scenes[i], g = examGroup(sc.title), head = g && g !== examGroup(k ? scenes[vis[k - 1]].title : '') ? `<span class="dm-scenes-group" style="flex:none;align-self:center;font-size:14px;font-weight:700;padding:0 2px 0 8px;white-space:nowrap">${EXAM_GROUP[g]}:</span>` : ''; return `${head}<a href="#ueben/${mode}/${sel}/${i}" ${i === n ? 'aria-current="page"' : ''}>${x(sc.title)}</a>`; }).join('')}</nav>
+      ${writing && ['A2', 'B1'].includes(sel) && DM.schreibPlus ? `<p class="dm-row st-quick"><a class="dm-btn dm-btn-quiet" href="#ueben/schreiben/${sel}/verbessern">✏️ Verbessere den Satz</a><a class="dm-btn dm-btn-quiet" href="#ueben/schreiben/${sel}/antworten">💬 Antworte auf eine Nachricht</a></p>` : ''}
       <div class="dm-practice">
         <section class="dm-card">
           <p class="dm-path-meta">Situation ${pos + 1} von ${vis.length}</p>
@@ -9734,7 +9739,7 @@ try {
     lernweg: p => p[1] ? pathPage(p[1]) : paths(),
     wegweiser: () => wegweiser(),
     lernen: p => lessonsPage(p[1]),
-    ueben: p => p[1] ? practice(p[1], p[2], p[3]) : practiceHub(),
+    ueben: p => p[1] === 'schreiben' && DM.schreibPlus && Object.prototype.hasOwnProperty.call(DM.schreibPlus, p[3] || '') ? DM.schreibPlus[p[3]](String(p[2] || '').toUpperCase(), p[4]) : p[1] ? practice(p[1], p[2], p[3]) : practiceHub(),
     schreiben: () => toolkit(),
     hoeren: p => p[1] ? listening(p[1], p[2]) : listeningHub(),
     lesen: p => p[1] === 'buch' && DM.lesebuch ? DM.lesebuch.route(p) : p[1] === 'training' ? readingHub() : p[1] ? reading(p[1], p[2]) : DM.lesebuch ? DM.lesebuch.shelf(trainingLink()) : readingHub(),

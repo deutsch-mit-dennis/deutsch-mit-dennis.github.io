@@ -1,4 +1,5 @@
 /* Dictation trainer: #diktat, #diktat/<A1|A2|B1|B2>. Sentences: diktat-data.js (all with finished recordings).
+   Also the typo trainer #diktat/tippfehler[/<n>] (work e-mails, DM.tippfehler in diktat-data.js).
    Two modes: gaps (two or three missing words) and the whole sentence. Wrong sentences go to the mistakes notebook. */
 (function () {
   'use strict';
@@ -14,7 +15,7 @@
   // Sie/sie, Ihr/ihr … sound the same: both spellings count inside a sentence
   const POLITE = /^(Sie|Ihr|Ihre|Ihrem|Ihren|Ihrer|Ihres|Ihnen)$/;
   /* word alignment (edit distance; a wrong word is one substitution) */
-  function diff(target, typed) {
+  function diff(target, typed, strict) { // strict: Sie/sie count as different words (typo trainer)
     const a = toks(target), b = toks(typed), m = a.length, n = b.length, same = (i, j) => low(a[i]) === low(b[j]);
     const D = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
     for (let i = m; i >= 0; i--) for (let j = n; j >= 0; j--) {
@@ -25,7 +26,7 @@
     const out = [];
     let i = 0, j = 0;
     while (i < m || j < n) {
-      if (i < m && j < n && same(i, j) && D[i][j] === D[i + 1][j + 1]) { const ok = a[i] === b[j] || (i > 0 && POLITE.test(a[i])); out.push({ w: a[i], ok, cs: !ok, bad: ok ? '' : b[j] }); i++; j++; }
+      if (i < m && j < n && same(i, j) && D[i][j] === D[i + 1][j + 1]) { const ok = a[i] === b[j] || (!strict && i > 0 && POLITE.test(a[i])); out.push({ w: a[i], ok, cs: !ok, bad: ok ? '' : b[j] }); i++; j++; }
       else if (i < m && j < n && D[i][j] === D[i + 1][j + 1] + 1) { out.push({ w: a[i], bad: b[j] }); i++; j++; }
       else if (i < m && D[i][j] === D[i + 1][j] + 1) { out.push({ w: a[i], miss: true }); i++; }
       else { out.push({ extra: b[j] }); j++; }
@@ -59,7 +60,8 @@
       <fieldset class="dm-card lh-mode"><legend>Wie möchtest du üben?</legend>
         <label><input type="radio" name="lh-m" value="gap"${mode === 'gap' ? ' checked' : ''}> <span>Leicht: nur ein paar Wörter schreiben</span></label>
         <label><input type="radio" name="lh-m" value="full"${mode === 'full' ? ' checked' : ''}> <span>Schwer: den ganzen Satz schreiben</span></label></fieldset>
-      <p class="dm-actions"><button type="button" class="dm-btn" id="dk-go">Diktat starten</button> <a class="dm-btn dm-btn-quiet" href="#diktat">Anderes Niveau</a></p>`, 'lh-page');
+      <p class="dm-actions"><button type="button" class="dm-btn" id="dk-go">Diktat starten</button> <a class="dm-btn dm-btn-quiet" href="#diktat">Anderes Niveau</a></p>
+      ${(lv === 'B1' || lv === 'B2') && DM.tippfehler ? '<section class="dm-card tf-teaser"><h2>Finde die Tippfehler</h2><p>Arbeits-Mails ohne Rechtschreibhilfe verbessern – wie im digitalen DTB.</p><a class="dm-btn dm-btn-quiet" href="#diktat/tippfehler">Mails verbessern</a></section>' : ''}`, 'lh-page');
     $('#dk-go').onclick = () => { st(true).mode = $('input[name=lh-m]:checked').value; DM.save(); run(lv, st().mode); const h = $('main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
   }
   function run(lv, mode, only) {
@@ -155,5 +157,90 @@
     };
     step();
   }
-  DM.routes.diktat = p => { const lv = String(p[1] || '').toUpperCase(); if (DM.diktat[lv]) setup(lv); else hub(); };
+  /* ---------- "Finde die Tippfehler": correct a work e-mail without spell check (digital DTB, B1–B2) ----------
+     Mails: DM.tippfehler in diktat-data.js ({ id, lv, title, wrong, right }). Error spots = the words in which
+     "wrong" differs from "right" (neighbouring words form one spot, e.g. word order). The learner's text is compared
+     word by word with "right": a spot is found when all its words are right now; words that were right before and
+     are wrong now are new mistakes. Progress: DM.store.diktat.tf[id] = 1 (ids, never indexes). */
+  const tfStore = write => { const s = st(write); if (!obj(s.tf)) s.tf = {}; return s.tf; };
+  // per word of "right": is it wrong in "typed", and what was written there (incl. extra words before it)
+  function tfMarks(right, typed) {
+    const n = toks(right).length, bad = new Array(n).fill(false), got = Array.from({ length: n }, () => []);
+    let i = 0;
+    diff(right, typed, true).forEach(t => {
+      if (t.extra) { const k = Math.min(i, n - 1); bad[k] = true; got[k].push(t.extra); return; }
+      if (!t.ok) bad[i] = true;
+      if (!t.miss) got[i].push(t.ok ? t.w : t.bad);
+      i++;
+    });
+    return { bad, got };
+  }
+  const runs = flags => { const out = []; flags.forEach((f, k) => { if (!f) return; const l = out[out.length - 1]; if (l && l[l.length - 1] === k - 1) l.push(k); else out.push([k]); }); return out; };
+  function tfCheck(m, typed) {
+    const spots = runs(tfMarks(m.right, m.wrong).bad), me = tfMarks(m.right, typed);
+    const inSpot = new Set(spots.flat());
+    const found = spots.filter(g => g.every(k => !me.bad[k])), missed = spots.filter(g => g.some(k => me.bad[k]));
+    const fresh = runs(me.bad.map((b, k) => b && !inSpot.has(k)));
+    return { spots, found, missed, fresh, got: me.got };
+  }
+  DM.tippfehlerCheck = tfCheck; // for tests
+  // the correct mail with marks: found (green), missed (marker + what is still written), new mistakes (red)
+  function tfRender(m, r) {
+    const cls = {}, del = {};
+    r.found.forEach(g => g.forEach(k => { cls[k] = 'tf-ok'; }));
+    [[r.missed, 'tf-miss'], [r.fresh, 'tf-new']].forEach(([list, c]) => list.forEach(g => {
+      g.forEach(k => { cls[k] = c; });
+      const w = g.flatMap(k => r.got[k]).join(' ');
+      if (w) del[g[0]] = w;
+    }));
+    const SR = { 'tf-ok': 'gefunden: ', 'tf-miss': 'übersehen, richtig: ', 'tf-new': 'neuer Fehler, richtig: ' };
+    let k = 0;
+    return m.right.split(/(\s+)/).map(part => {
+      if (!part) return '';
+      if (/^\s+$/.test(part)) return part.includes('\n') ? '<br>'.repeat((part.match(/\n/g) || []).length) : ' ';
+      const idx = toks(part).map(() => k++), c = idx.map(i => cls[i]).find(Boolean), d = idx.map(i => del[i]).find(Boolean);
+      if (!c) return x(part);
+      return `${d ? `<del><span class="dm-sr">du hast geschrieben: </span>${x(d)}</del> ` : ''}<span class="${c}"><span class="dm-sr">${SR[c]}</span>${x(part)}</span>`;
+    }).join('');
+  }
+  function tippfehler(num) {
+    const list = DM.tippfehler || [], done = tfStore();
+    let i = Number(num) - 1;
+    if (!(i >= 0 && i < list.length)) { i = list.findIndex(m => !done[m.id]); if (i < 0) i = 0; }
+    const m = list[i], count = runs(tfMarks(m.right, m.wrong).bad).length;
+    const attr = 'lang="de" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" data-no-check';
+    DM.page(`${DM.crumbs([['Üben', '#ueben'], ['Diktat', '#diktat'], ['Tippfehler']])}
+      <div class="dm-head"><h1>Finde die Tippfehler</h1><p class="dm-lead">Eine E-Mail aus dem Arbeitsalltag mit ${count} Fehlern. Verbessere sie direkt im Text – ohne Rechtschreibhilfe, wie in der digitalen Prüfung (DTB).</p></div>
+      <nav class="dm-tabs dm-tabs-small" aria-label="Mail wählen">${list.map((q, j) => `<a href="#diktat/tippfehler/${j + 1}"${j === i ? ' aria-current="page"' : ''}><b>${done[q.id] ? '✓ ' : ''}Mail ${j + 1}</b></a>`).join('')}</nav>
+      <section class="dm-card tf-card"><p class="dm-path-meta">${x(m.lv)} · ${x(m.title)}</p>
+        <form id="tf-f"><label class="dk-l">Die E-Mail – verbessere ${count} Fehler<textarea id="tf-t" class="tf-text" rows="12" ${attr}>${x(m.wrong)}</textarea></label>
+        <p class="dk-keys" role="group" aria-label="Sonderzeichen">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('')}</p>
+        <p class="dm-actions"><button type="submit" class="dm-btn" id="tf-check">Prüfen</button> <button type="button" class="dm-btn dm-btn-quiet" id="tf-reset">Mail zurücksetzen</button></p></form>
+        <p class="dm-small">Achte auf die Rechtschreibung, die Groß- und Kleinschreibung und die Wortstellung. Satzzeichen zählen nicht.</p>
+        <div id="tf-res" role="status" aria-live="polite"></div></section>
+      <p class="dm-actions"><a class="dm-btn dm-btn-quiet" href="#diktat/B2">Diktat B2</a> <a class="dm-btn dm-btn-quiet" href="#pruefungsinfo/dtb-digital">Der DTB wird digital</a></p>`, 'lh-page');
+    const ta = $('#tf-t');
+    document.querySelectorAll('.tf-card .dk-keys button').forEach(b => {
+      b.onmousedown = e => e.preventDefault();
+      b.onclick = () => { const s = ta.selectionStart ?? ta.value.length; ta.value = ta.value.slice(0, s) + b.dataset.c + ta.value.slice(ta.selectionEnd ?? s); ta.focus(); ta.setSelectionRange(s + 1, s + 1); };
+    });
+    $('#tf-reset').onclick = () => { ta.value = m.wrong; $('#tf-res').innerHTML = ''; ta.disabled = false; $('#tf-check').hidden = false; ta.focus(); };
+    $('#tf-f').onsubmit = e => {
+      e.preventDefault();
+      const r = tfCheck(m, ta.value), all = r.found.length === r.spots.length && !r.fresh.length;
+      if (all) { tfStore(true)[m.id] = 1; DM.save(); }
+      ta.disabled = true; $('#tf-check').hidden = true;
+      const next = list.findIndex((q, j) => j > i && !tfStore()[q.id]), nx = next >= 0 ? next : (i + 1) % list.length;
+      $('#tf-res').innerHTML = `<p class="${all ? 'dk-ok' : 'dk-no'}"><b>${all ? '✓ Super! Alle Fehler gefunden.' : `Du hast ${r.found.length} von ${r.spots.length} Fehlern gefunden.`}</b></p>
+        ${r.fresh.length ? `<p class="dk-no">${r.fresh.length === 1 ? 'Ein Wort war vorher richtig und ist jetzt falsch.' : `${r.fresh.length} Wörter waren vorher richtig und sind jetzt falsch.`}</p>` : ''}
+        <p class="dm-small tf-legend"><span class="tf-ok">grün</span> = gefunden${r.missed.length ? ' · <span class="tf-miss">gelb</span> = übersehen' : ''}${r.fresh.length ? ' · <span class="tf-new">rot</span> = neuer Fehler' : ''}</p>
+        <p class="dm-small">So ist die Mail richtig:</p><div class="dk-sol tf-sol" lang="de">${tfRender(m, r)}</div>
+        <p class="dm-actions"><a class="dm-btn" id="tf-next" href="#diktat/tippfehler/${nx + 1}">Nächste Mail</a> <button type="button" class="dm-btn dm-btn-quiet" id="tf-again">Noch einmal</button></p>`;
+      if (all && DM.celebrate) DM.celebrate($('.tf-card'));
+      $('#tf-again').onclick = () => $('#tf-reset').click();
+      $('#tf-next').focus({ preventScroll: true });
+      $('#tf-res').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
+  }
+  DM.routes.diktat = p => { if (p[1] === 'tippfehler' && DM.tippfehler) return tippfehler(p[2]); const lv = String(p[1] || '').toUpperCase(); if (DM.diktat[lv]) setup(lv); else hub(); };
 })();

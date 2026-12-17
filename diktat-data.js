@@ -176,3 +176,24 @@ DM.diktat = {
     ["Was halten Sie von dem Argument, dass Jugendliche das Verbot sowieso umgehen?", "t86e150a5"],
   ],
 };
+
+/* "Finde die Tippfehler" (#diktat/tippfehler): work e-mails with mistakes, corrected without spell check (digital DTB).
+   Own examples in the style of the exam. Each mail: wrong text and the one correct version; the error spots are
+   computed from the word difference (diktat.js). Only append new mails (progress is stored by id). */
+DM.tippfehler = [
+  { id: 'tf-krank', lv: 'B1', title: 'Krankmeldung an die Chefin',
+    wrong: 'Sehr geerhte Frau Wolf,\n\nleider kann ich am montag nicht zur Schullung kommen, weil ich krank bin. Das Atest schicke ich ihnen heute.\n\nMit freundlichen Grüßen\nAnna Petrova',
+    right: 'Sehr geehrte Frau Wolf,\n\nleider kann ich am Montag nicht zur Schulung kommen, weil ich krank bin. Das Attest schicke ich Ihnen heute.\n\nMit freundlichen Grüßen\nAnna Petrova' },
+  { id: 'tf-lieferung', lv: 'B1', title: 'Beschädigte Lieferung',
+    wrong: 'Hallo Herr Kaya,\n\nvielen dank für ihre Nachricht. Die Ware ist gestern angekomen, aber zwei Kartons waren beschedigt. Können Sie uns bitte neue Kartons schiken? Die Fotos sende ich Ihnen im Anhang.\n\nViele Grüße\nMarta Nowak',
+    right: 'Hallo Herr Kaya,\n\nvielen Dank für Ihre Nachricht. Die Ware ist gestern angekommen, aber zwei Kartons waren beschädigt. Können Sie uns bitte neue Kartons schicken? Die Fotos sende ich Ihnen im Anhang.\n\nViele Grüße\nMarta Nowak' },
+  { id: 'tf-urlaub', lv: 'B1', title: 'Urlaubsantrag',
+    wrong: 'Hallo Frau Demir,\n\nich möchte gern vom 3. bis zum 14. august Urlaub nehmen. Meine Kolegin Frau Berger übernimt in dieser Zeit meine Aufgaben. Könnten Sie mir bitte kurz mitteillen, ob das möglich ist?\n\nVielen Dank und viele grüße\nPeter Simon',
+    right: 'Hallo Frau Demir,\n\nich möchte gern vom 3. bis zum 14. August Urlaub nehmen. Meine Kollegin Frau Berger übernimmt in dieser Zeit meine Aufgaben. Könnten Sie mir bitte kurz mitteilen, ob das möglich ist?\n\nVielen Dank und viele Grüße\nPeter Simon' },
+  { id: 'tf-meeting', lv: 'B2', title: 'Teammeeting verschoben',
+    wrong: 'Liebe Kolleginen und Kollegen,\n\ndas Teammeeting am donnerstag muss leider auf Freitag um 10 Uhr verschoben werden. Bitte bereiten Sie bis dahin ihre Zahlen für das lezte Quartal vor. Falls Sie keine Zeit haben, geben Sie mir bitte bis morgen bescheid.\n\nBeste Grüße\nJonas Becker',
+    right: 'Liebe Kolleginnen und Kollegen,\n\ndas Teammeeting am Donnerstag muss leider auf Freitag um 10 Uhr verschoben werden. Bitte bereiten Sie bis dahin Ihre Zahlen für das letzte Quartal vor. Falls Sie keine Zeit haben, geben Sie mir bitte bis morgen Bescheid.\n\nBeste Grüße\nJonas Becker' },
+  { id: 'tf-kunde', lv: 'B2', title: 'Antwort an einen Kunden',
+    wrong: 'Sehr geehrter Herr Lindner,\n\nvielen Dank für Ihre Anfrage. Leider ist das Gerät zurzeit nicht liefebar. Wir gehen davon aus, das es Ende des Monats wieder verfügbar ist. Gern informieren wir sie, sobald die Ware eingetrofen ist.\n\nMit freundlichen Grüssen\nSara Haddad\nKundenservice',
+    right: 'Sehr geehrter Herr Lindner,\n\nvielen Dank für Ihre Anfrage. Leider ist das Gerät zurzeit nicht lieferbar. Wir gehen davon aus, dass es Ende des Monats wieder verfügbar ist. Gern informieren wir Sie, sobald die Ware eingetroffen ist.\n\nMit freundlichen Grüßen\nSara Haddad\nKundenservice' },
+];
