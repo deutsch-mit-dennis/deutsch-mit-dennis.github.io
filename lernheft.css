@@ -116,3 +116,27 @@ main h1.dk-h{font-size:21px;margin:0 0 8px}
 .st-chip.is-off{opacity:.6;color:var(--dm-muted)}
 #st-a{width:100%;box-sizing:border-box;min-height:160px;padding:10px 14px;border:2px solid var(--dm-line);border-radius:12px;font:inherit;font-size:17px;line-height:1.5}
 .st-card .dm-model{white-space:pre-line}
+/* Diktat: Nachsprechen (diktat.js) */
+.dk-say{margin:14px 0;padding:10px 14px;border:2px solid var(--dm-line);border-radius:14px;background:var(--dm-surface)}
+.dk-say summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.dk-heard{font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.dk-heard q{font-style:italic}
+/* Hören: Noch einmal genau hören + Telefonnotiz (hoeren-extra.js) */
+.hg-box{margin-top:16px}
+.hg-box summary{min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;cursor:pointer}
+.hg-text{font-size:18px;line-height:2.4;overflow-wrap:anywhere}
+.hg-gap{font-size:18px;min-height:40px}
+.hg-gap.is-ok{border-bottom-color:var(--dm-gruen);background:#DDF3EA}
+.hg-gap.is-no{border-bottom-color:var(--dm-rot);background:#FBE0DE}
+.hg-notes{margin:6px 0 10px;padding-left:20px;line-height:1.6}
+.tn-form input,.tn-form textarea{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:2px solid var(--dm-line);border-radius:12px;background:var(--dm-surface);color:var(--dm-ink);font:inherit;font-size:17px}
+.tn-h{font-size:20px;margin:18px 0 6px}
+.tn-field{margin-top:12px}
+.tn-field small{font-weight:400;color:var(--dm-muted)}
+.tn-fb{margin:4px 0 0;font-size:15px;overflow-wrap:anywhere}
+.tn-fb:empty{display:none}
+.tn-model{margin:12px 0;padding:12px 16px;border-left:5px solid var(--dm-tinte);border-radius:12px;background:var(--dm-tinte-soft)}
+.tn-model dl{margin:0}
+.tn-model dt{font-weight:700;margin-top:8px}
+.tn-model dd{margin:2px 0 0;overflow-wrap:anywhere}
+.tn-trans p{margin:6px 0}

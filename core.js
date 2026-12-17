@@ -5957,7 +5957,8 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261203b"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261216a"
+    "hoeren-data.js?v=20261216a",
+    "hoeren-extra.js?v=20261217hu"
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
@@ -6042,10 +6043,10 @@ window.DMLazy = (() => {
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",
-    "diktat.js?v=20261217sd"
+    "diktat.js?v=20261217hu"
   ],
   "schreibplus": [
-    "diktat.js?v=20261217sd",
+    "diktat.js?v=20261217hu",
     "schreibtraining.js?v=20261217sd"
   ],
   "verben": [
@@ -8687,7 +8688,7 @@ try {
       ${group('telcb1').length ? `<section class="dm-section"><div class="dm-section-head"><h2>telc B1 Hören – allgemein</h2><p>B1 · Radiomeldungen, Interview, Durchsagen – richtig oder falsch</p></div>
         <div class="dm-paths">${group('telcb1').map(([id, s]) => setCard(id, s, 'sky')).join('')}</div></section>` : ''}
       ${group('dtbb1').length ? `<section class="dm-section"><div class="dm-section-head"><h2>DTB B1 Hören – Beruf</h2><p>B1 Beruf · Mailbox, Durchsagen im Betrieb, Gespräche im Team</p></div>
-        <div class="dm-paths">${group('dtbb1').map(([id, s]) => setCard(id, s, 'ink')).join('')}</div></section>` : ''}
+        <div class="dm-paths">${group('dtbb1').map(([id, s]) => setCard(id, s, 'ink')).join('')}${DM.telNotizCard ? DM.telNotizCard() : ''}</div></section>` : ''}
       <section class="dm-section"><div class="dm-section-head"><h2>DTB B2 Hören – Beruf</h2><p>B2 · Mailbox, Besprechung, Kundengespräch, Radio</p></div>
         <div class="dm-paths">${group('b2').map(([id, s]) => setCard(id, s, 'ink')).join('')}</div></section>
       <p class="dm-small">Alle Hörtexte sind eigene Übungstexte im Stil der Prüfungen, keine offiziellen Prüfungsaufgaben. Die Stimmen sind künstlich erzeugt (KI).</p>`);
@@ -8743,7 +8744,7 @@ try {
       e.preventDefault(); const f = new FormData(e.target); let ok = 0, filled = 0;
       item.questions.forEach((q, i) => { const v = f.get('q' + i), el = $('#dm-f' + i), good = v !== null && Number(v) === q.answer; if (v !== null) filled++; if (good) ok++; el.className = 'dm-feedback ' + (v === null ? '' : good ? 'good' : 'bad'); el.textContent = v === null ? 'Wähle bitte eine Antwort.' : `${good ? 'Richtig.' : 'Noch nicht richtig.'} ${q.why}`; });
       $('#dm-lq-score').textContent = filled === item.questions.length ? `${ok} von ${item.questions.length} richtig.${ok < item.questions.length ? ' Lies den Text mit und hör noch einmal.' : ' 🎉'}` : 'Bitte beantworte alle Fragen.';
-      if (filled === item.questions.length) { mem.done[`hoeren:${setId}:${n}`] = ok; save(); if (ok === item.questions.length) celebrate(e.target); }
+      if (filled === item.questions.length) { mem.done[`hoeren:${setId}:${n}`] = ok; save(); if (ok === item.questions.length) celebrate(e.target); DM.hoerenNachCheck?.(item, e.target); }
     };
     $('#dm-lq-reset').onclick = () => { $('#dm-lq').reset(); $$('.dm-feedback').forEach(el => { el.textContent = ''; el.className = 'dm-feedback'; }); $('#dm-lq-score').textContent = ''; };
   }
@@ -9741,7 +9742,7 @@ try {
     lernen: p => lessonsPage(p[1]),
     ueben: p => p[1] === 'schreiben' && DM.schreibPlus && Object.prototype.hasOwnProperty.call(DM.schreibPlus, p[3] || '') ? DM.schreibPlus[p[3]](String(p[2] || '').toUpperCase(), p[4]) : p[1] ? practice(p[1], p[2], p[3]) : practiceHub(),
     schreiben: () => toolkit(),
-    hoeren: p => p[1] ? listening(p[1], p[2]) : listeningHub(),
+    hoeren: p => p[1] === 'telefonnotiz' && DM.telNotiz ? DM.telNotiz(p[2]) : p[1] ? listening(p[1], p[2]) : listeningHub(),
     lesen: p => p[1] === 'buch' && DM.lesebuch ? DM.lesebuch.route(p) : p[1] === 'training' ? readingHub() : p[1] ? reading(p[1], p[2]) : DM.lesebuch ? DM.lesebuch.shelf(trainingLink()) : readingHub(),
     pruefung: p => exam(p[1]),
     videos: p => videos(p[1], p[2]),

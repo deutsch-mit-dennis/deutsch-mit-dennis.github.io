@@ -1,6 +1,7 @@
 /* Dictation trainer: #diktat, #diktat/<A1|A2|B1|B2>. Sentences: diktat-data.js (all with finished recordings).
    Also the typo trainer #diktat/tippfehler[/<n>] (work e-mails, DM.tippfehler in diktat-data.js).
-   Two modes: gaps (two or three missing words) and the whole sentence. Wrong sentences go to the mistakes notebook. */
+   Two modes: gaps (two or three missing words) and the whole sentence. Wrong sentences go to the mistakes notebook.
+   After checking, "Nachsprechen" lets the learner repeat the sentence aloud (speech recognition or record and compare). */
 (function () {
   'use strict';
   const x = DM.esc, $ = (s, r = document) => r.querySelector(s), N = 5;
@@ -46,6 +47,118 @@
   }
   DM.diktatSpellHint = spellHint; // for tests
 
+  /* ---------- "Hören und nachsprechen": after checking a sentence, repeat it aloud ----------
+     With speech recognition (Chrome, Edge, Safari): shows "Das habe ich verstanden: …" and the words to practise, no grade
+     (recognition makes mistakes). Always also: record and compare (MediaRecorder, the recording stays on the device). */
+  const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let sayState = null; // the running recognition/recording of the visible sentence
+  function sayStop() {
+    const s = sayState; sayState = null;
+    if (!s) return;
+    clearTimeout(s.timer);
+    try { s.rec && s.rec.state !== 'inactive' && s.rec.stop(); } catch { /* ignore */ }
+    try { s.sr && s.sr.abort(); } catch { /* ignore */ }
+    if (s.stream) s.stream.getTracks().forEach(t => t.stop());
+  }
+  window.addEventListener('hashchange', sayStop);
+  // words of the sentence the recognition heard differently (digits are skipped: "drei" may come back as "3")
+  function sayHint(text, heard) {
+    // also skipped: words with digits ("18:30") and "Uhr" next to them – "halb sieben" for "18:30 Uhr" is not a mistake
+    const timeUhr = /\d\s*Uhr\b/.test(text);
+    const miss = diff(text, heard).filter(t => !t.extra && !t.ok && !t.cs && !(t.bad && /\d/.test(t.bad)) && !/\d/.test(t.w) && !(timeUhr && t.w === 'Uhr')).map(t => t.w);
+    return [...new Set(miss)].slice(0, 3);
+  }
+  DM.diktatSayHint = sayHint; // for tests
+  const sayHTML = () => `<details class="dk-say" id="dk-say"><summary>🎤 Nachsprechen</summary>
+      <p>Hör den Satz und sprich ihn laut nach.</p>
+      <p class="dm-actions">${SRec ? '<button type="button" class="dm-btn" id="dk-sr">🎤 Sprechen</button> ' : ''}<button type="button" class="dm-btn dm-btn-quiet" id="dk-rec">⏺ Aufnehmen</button> <button type="button" class="dm-btn dm-btn-quiet" id="dk-cmp" disabled>Vergleichen</button></p>
+      <p class="dk-heard" id="dk-heard" role="status" aria-live="polite"></p>
+      <p class="dm-small">${SRec ? '„Sprechen“: Die Seite zeigt, was sie verstanden hat – ohne Note, denn die Erkennung irrt sich manchmal. Dafür kann dein Browser deine Stimme an seinen Anbieter senden (Chrome: Google, Edge: Microsoft, Safari: Apple). ' : ''}„Aufnehmen“: Deine Aufnahme bleibt auf deinem Gerät. Du hörst zuerst das Vorbild, dann dich. <a href="/datenschutz/">Datenschutz</a></p></details>`;
+  function bindSay(text, key) {
+    const box = $('#dk-say'), out = $('#dk-heard'), srBtn = $('#dk-sr'), recBtn = $('#dk-rec'), cmpBtn = $('#dk-cmp');
+    if (!box) return;
+    let url = null;
+    const tell = (h, cls = '') => { if (out.isConnected) { out.className = 'dk-heard ' + cls; out.innerHTML = h; } };
+    const idle = () => { if (srBtn) srBtn.textContent = '🎤 Sprechen'; recBtn.textContent = '⏺ Aufnehmen'; };
+    if (srBtn) srBtn.onclick = () => {
+      if (sayState && sayState.sr) {
+        // "■ Fertig": stop() (not abort()) so the recognition still delivers what it heard; onend resets the state
+        const s = sayState;
+        if (s.stopping) return;
+        s.stopping = true;
+        try { s.sr.stop(); } catch { sayStop(); idle(); return; }
+        srBtn.textContent = '… Einen Moment';
+        s.timer = setTimeout(() => { if (sayState === s) { sayStop(); idle(); if (!s.got) tell('Ich habe nichts verstanden. Probiere es noch einmal.', 'dk-no'); } }, 5000);
+        return;
+      }
+      if (sayState) { sayStop(); idle(); }
+      if (DM.stopSpeaking) DM.stopSpeaking();
+      let sr;
+      try { sr = new SRec(); } catch { tell('Die Spracherkennung geht in diesem Browser nicht. Nutze „Aufnehmen“.', 'dk-no'); return; }
+      sr.lang = 'de-DE'; sr.interimResults = false; sr.continuous = false; sr.maxAlternatives = 1;
+      const me = sayState = { sr, got: false };
+      sr.onresult = e => {
+        const heard = Array.from(e.results).map(r => r[0].transcript).join(' ').replace(/\s+/g, ' ').trim();
+        if (!heard || sayState !== me) return;
+        me.got = true;
+        const miss = sayHint(text, heard);
+        tell(`Das habe ich verstanden: <q lang="de">${x(heard)}</q>${miss.length ? `<br>Übe ${miss.length === 1 ? 'das Wort' : 'die Wörter'} ${miss.map(w => `<b lang="de">${x(w)}</b>`).join(', ')} noch einmal.` : '<br>Das passt zum Satz. 👍'}`);
+      };
+      sr.onerror = e => {
+        if (sayState !== me) return;
+        me.got = true;
+        const why = e && e.error;
+        tell(why === 'no-speech' ? 'Ich habe nichts gehört. Sprich lauter oder näher am Mikrofon.'
+          : why === 'not-allowed' || why === 'service-not-allowed' ? 'Das Mikrofon oder die Spracherkennung ist nicht erlaubt. Erlaube es im Browser (Schloss-Symbol oben) – oder nutze „Aufnehmen“.'
+          : 'Die Spracherkennung geht gerade nicht (zum Beispiel ohne Internet). Nutze „Aufnehmen“ und vergleiche selbst.', 'dk-no');
+      };
+      sr.onend = () => { if (sayState === me) { clearTimeout(me.timer); sayState = null; idle(); if (!me.got) tell('Ich habe nichts verstanden. Probiere es noch einmal.', 'dk-no'); } };
+      try { sr.start(); } catch { sayState = null; tell('Die Spracherkennung geht in diesem Browser nicht. Nutze „Aufnehmen“.', 'dk-no'); return; }
+      srBtn.textContent = '■ Fertig';
+      tell('Ich höre zu … Sprich jetzt den Satz.');
+    };
+    recBtn.onclick = async () => {
+      if (sayState) { const was = sayState.rec; sayStop(); idle(); if (was) return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { tell('Dein Browser kann hier nicht aufnehmen. Kein Problem: Hör den Satz und sprich laut nach.', 'dk-no'); return; }
+      if (DM.stopSpeaking) DM.stopSpeaking();
+      let stream, rec;
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+      catch { tell('Das Mikrofon ist nicht erlaubt. Erlaube es im Browser (Schloss-Symbol oben). Oder übe ohne Aufnahme: Hör zu und sprich laut nach.', 'dk-no'); return; }
+      if (!box.isConnected) { stream.getTracks().forEach(t => t.stop()); return; }
+      try { rec = new MediaRecorder(stream); } catch { stream.getTracks().forEach(t => t.stop()); tell('Die Aufnahme geht in diesem Browser leider nicht. Sprich einfach laut nach.', 'dk-no'); return; }
+      const chunks = [], me = sayState = { rec, stream };
+      rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        if (sayState === me) sayState = null;
+        idle();
+        if (!box.isConnected) return;
+        if (!chunks.length) { tell('Ich habe nichts gehört. Probiere es noch einmal.', 'dk-no'); return; }
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }));
+        cmpBtn.disabled = false;
+        tell('Fertig! Tippe jetzt auf „Vergleichen“.', 'dk-ok');
+      };
+      rec.start();
+      me.timer = setTimeout(() => { if (sayState === me) { sayStop(); } }, 10000);
+      recBtn.textContent = '■ Stopp';
+      tell('Aufnahme läuft … Sprich jetzt. Tippe dann auf „Stopp“.');
+    };
+    cmpBtn.onclick = () => {
+      if (!url) return;
+      sayStop(); idle();
+      const mine = () => {
+        if (!box.isConnected) return;
+        tell('Jetzt du: deine Aufnahme.');
+        const a = new Audio(url);
+        a.onended = a.onerror = () => tell('Klingt es gleich? Wenn nicht: Hör den Satz noch einmal und sprich langsam nach.');
+        a.play().catch(() => a.onerror());
+      };
+      tell('Zuerst das Vorbild …');
+      DM.speak(text, { key, rate: 1, onend: () => setTimeout(mine, 300) });
+    };
+  }
+
   const crumbs = lv => DM.crumbs([['Üben', '#ueben'], ['Diktat', '#diktat'], [lv]]);
   function hub() {
     DM.page(`${DM.crumbs([['Üben', '#ueben'], ['Diktat']])}
@@ -70,6 +183,7 @@
     const focusH = () => { const h = $('main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
     let n = 0, right = 0, skipped = 0;
     const step = () => {
+      sayStop();
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (n >= round.length) return end();
       const [text, key] = round[n], words = text.split(' ');
@@ -135,7 +249,8 @@
         $('#dk-check').hidden = $('#dk-skip').hidden = true;
         $('#dk-res').innerHTML = `<p class="${ok ? 'dk-ok' : 'dk-no'}"><b>${ok ? '✓ Richtig!' : 'Noch nicht ganz richtig.'}</b></p>
           ${ok ? '' : `<p class="dk-diff" lang="de">${d.map(t => t.extra ? `<del><span class="dm-sr">falsch: </span>${x(t.extra)}</del>` : t.ok ? x(t.w) : `${t.bad && t.bad !== '___' ? `<del><span class="dm-sr">falsch: </span>${x(t.bad)}</del> ` : ''}<mark><span class="dm-sr">richtig: </span>${x(t.w)}</mark>`).join(' ')}</p>${spellHint(d)}`}
-          <p class="dm-small">Richtiger Satz:</p><p class="dk-sol" lang="de">${x(text)}</p><p class="dm-actions"><button type="button" class="dm-btn" id="dk-next">Weiter</button></p>`;
+          <p class="dm-small">Richtiger Satz:</p><p class="dk-sol" lang="de">${x(text)}</p>${sayHTML()}<p class="dm-actions"><button type="button" class="dm-btn" id="dk-next">Weiter</button></p>`;
+        bindSay(text, key);
         $('#dk-next').onkeydown = e => { if (e.repeat) e.preventDefault(); };
         $('#dk-next').onclick = () => { n++; step(); focusH(); };
         $('#dk-next').focus({ preventScroll: true });
@@ -144,6 +259,7 @@
       };
     };
     const end = () => {
+      sayStop();
       if (DM.stopSpeaking) DM.stopSpeaking();
       st(true).day = new Date().toDateString();
       DM.save();

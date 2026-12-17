@@ -33,7 +33,8 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261203b"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261216a"
+    "hoeren-data.js?v=20261216a",
+    "hoeren-extra.js?v=20261217hu"
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
@@ -118,10 +119,10 @@ window.DMLazy = (() => {
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",
-    "diktat.js?v=20261217sd"
+    "diktat.js?v=20261217hu"
   ],
   "schreibplus": [
-    "diktat.js?v=20261217sd",
+    "diktat.js?v=20261217hu",
     "schreibtraining.js?v=20261217sd"
   ],
   "verben": [
