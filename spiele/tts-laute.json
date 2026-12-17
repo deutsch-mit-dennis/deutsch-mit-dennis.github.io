@@ -1,0 +1,2163 @@
+[
+ {
+  "text": "A",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "A",
+    "say": "Ah."
+   }
+  ]
+ },
+ {
+  "text": "Apfel",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Apfel"
+   }
+  ]
+ },
+ {
+  "text": "B",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "B",
+    "say": "Beh."
+   }
+  ]
+ },
+ {
+  "text": "Beet",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Beet"
+   }
+  ]
+ },
+ {
+  "text": "Bett",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Bett"
+   }
+  ]
+ },
+ {
+  "text": "Bruder",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Bruder"
+   }
+  ]
+ },
+ {
+  "text": "Brüder",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Brüder"
+   }
+  ]
+ },
+ {
+  "text": "C",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "C",
+    "say": "Zeh."
+   }
+  ]
+ },
+ {
+  "text": "D",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "D",
+    "say": "Deh."
+   }
+  ]
+ },
+ {
+  "text": "Das ist dein Buch.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Das ist dein Buch."
+   }
+  ]
+ },
+ {
+  "text": "Das ist dein Buch?",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Das ist dein Buch?"
+   }
+  ]
+ },
+ {
+  "text": "Der Bus fährt um acht.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Der Bus fährt um acht."
+   }
+  ]
+ },
+ {
+  "text": "Der Bus fährt um acht?",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Der Bus fährt um acht?"
+   }
+  ]
+ },
+ {
+  "text": "Der Ofen ist offen.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Der Ofen ist offen."
+   }
+  ]
+ },
+ {
+  "text": "Der Student ruft die Polizei an.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Der Student ruft die Polizei an."
+   }
+  ]
+ },
+ {
+  "text": "Der Zug fährt um zehn nach sieben.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Der Zug fährt um zehn nach sieben."
+   }
+  ]
+ },
+ {
+  "text": "Die Schule ist in der Bachstraße.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Die Schule ist in der Bachstraße."
+   }
+  ]
+ },
+ {
+  "text": "Die Tür ist grün.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Die Tür ist grün."
+   }
+  ]
+ },
+ {
+  "text": "Du wohnst hier.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Du wohnst hier."
+   }
+  ]
+ },
+ {
+  "text": "Du wohnst hier?",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Du wohnst hier?"
+   }
+  ]
+ },
+ {
+  "text": "E",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "E",
+    "say": "Eh."
+   }
+  ]
+ },
+ {
+  "text": "Eis",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Eis"
+   }
+  ]
+ },
+ {
+  "text": "Er kommt heute.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Er kommt heute."
+   }
+  ]
+ },
+ {
+  "text": "Er kommt heute?",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Er kommt heute?"
+   }
+  ]
+ },
+ {
+  "text": "Eszett",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Eszett"
+   }
+  ]
+ },
+ {
+  "text": "F",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "F",
+    "say": "Eff."
+   }
+  ]
+ },
+ {
+  "text": "Feier",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Feier"
+   }
+  ]
+ },
+ {
+  "text": "Feuer",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Feuer"
+   }
+  ]
+ },
+ {
+  "text": "Fichte",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Fichte"
+   }
+  ]
+ },
+ {
+  "text": "Fische",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Fische"
+   }
+  ]
+ },
+ {
+  "text": "Fünf Brötchen, bitte.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Fünf Brötchen, bitte."
+   }
+  ]
+ },
+ {
+  "text": "G",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "G",
+    "say": "Geh."
+   }
+  ]
+ },
+ {
+  "text": "H",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "H",
+    "say": "Hah."
+   }
+  ]
+ },
+ {
+  "text": "Halle",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Halle"
+   }
+  ]
+ },
+ {
+  "text": "Haus",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Haus"
+   }
+  ]
+ },
+ {
+  "text": "Haus. aus.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Haus. aus."
+   }
+  ]
+ },
+ {
+  "text": "Heute kaufe ich neue Schuhe.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Heute kaufe ich neue Schuhe."
+   }
+  ]
+ },
+ {
+  "text": "Hund",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Hund"
+   }
+  ]
+ },
+ {
+  "text": "Hüte",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Hüte"
+   }
+  ]
+ },
+ {
+  "text": "Hütte",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Hütte"
+   }
+  ]
+ },
+ {
+  "text": "I",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "I",
+    "say": "Ih."
+   }
+  ]
+ },
+ {
+  "text": "Ich heiße Mai.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ich heiße Mai."
+   }
+  ]
+ },
+ {
+  "text": "Ich komme mit.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ich komme mit."
+   }
+  ]
+ },
+ {
+  "text": "Ich spreche Deutsch.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ich spreche Deutsch."
+   }
+  ]
+ },
+ {
+  "text": "Ich zahle die Miete.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ich zahle die Miete."
+   }
+  ]
+ },
+ {
+  "text": "Ihr habt Zeit.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ihr habt Zeit."
+   }
+  ]
+ },
+ {
+  "text": "Ihr habt Zeit?",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ihr habt Zeit?"
+   }
+  ]
+ },
+ {
+  "text": "Ist das dein Buch?",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ist das dein Buch?"
+   }
+  ]
+ },
+ {
+  "text": "J",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "J",
+    "say": "Jott."
+   }
+  ]
+ },
+ {
+  "text": "K",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "K",
+    "say": "Kah."
+   }
+  ]
+ },
+ {
+  "text": "Kasse",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Kasse"
+   }
+  ]
+ },
+ {
+  "text": "Katze",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Katze"
+   }
+  ]
+ },
+ {
+  "text": "Kirche",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Kirche"
+   }
+  ]
+ },
+ {
+  "text": "Kirsche",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Kirsche"
+   }
+  ]
+ },
+ {
+  "text": "Kommst du mit?",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Kommst du mit?"
+   }
+  ]
+ },
+ {
+  "text": "Kuchen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Kuchen"
+   }
+  ]
+ },
+ {
+  "text": "Küchen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Küchen"
+   }
+  ]
+ },
+ {
+  "text": "L",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "L",
+    "say": "Ell."
+   }
+  ]
+ },
+ {
+  "text": "Laute",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Laute"
+   }
+  ]
+ },
+ {
+  "text": "Leid",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Leid"
+   }
+  ]
+ },
+ {
+  "text": "Leute",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Leute"
+   }
+  ]
+ },
+ {
+  "text": "Liebe",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Liebe"
+   }
+  ]
+ },
+ {
+  "text": "Lied",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Lied"
+   }
+  ]
+ },
+ {
+  "text": "M",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "M",
+    "say": "Emm."
+   }
+  ]
+ },
+ {
+  "text": "Mein Vater trinkt Wasser.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Mein Vater trinkt Wasser."
+   }
+  ]
+ },
+ {
+  "text": "Meine Mutter ist Lehrerin.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Meine Mutter ist Lehrerin."
+   }
+  ]
+ },
+ {
+  "text": "Menschen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Menschen"
+   }
+  ]
+ },
+ {
+  "text": "Mitte",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Mitte"
+   }
+  ]
+ },
+ {
+  "text": "Musik",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Musik"
+   }
+  ]
+ },
+ {
+  "text": "Mutter",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Mutter"
+   }
+  ]
+ },
+ {
+  "text": "Männchen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Männchen"
+   }
+  ]
+ },
+ {
+  "text": "Mütter",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Mütter"
+   }
+  ]
+ },
+ {
+  "text": "N",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "N",
+    "say": "Enn."
+   }
+  ]
+ },
+ {
+  "text": "Nacht",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Nacht"
+   }
+  ]
+ },
+ {
+  "text": "O",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "O",
+    "say": "Oh."
+   }
+  ]
+ },
+ {
+  "text": "Ofen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ofen"
+   }
+  ]
+ },
+ {
+  "text": "P",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "P",
+    "say": "Peh."
+   }
+  ]
+ },
+ {
+  "text": "Q",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Q",
+    "say": "Kuh."
+   }
+  ]
+ },
+ {
+  "text": "R",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "R",
+    "say": "Err."
+   }
+  ]
+ },
+ {
+  "text": "Reis",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Reis"
+   }
+  ]
+ },
+ {
+  "text": "Reise",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Reise"
+   }
+  ]
+ },
+ {
+  "text": "Riese",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Riese"
+   }
+  ]
+ },
+ {
+  "text": "S",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "S",
+    "say": "Ess."
+   }
+  ]
+ },
+ {
+  "text": "Sie arbeitet morgen.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Sie arbeitet morgen."
+   }
+  ]
+ },
+ {
+  "text": "Sie arbeitet morgen?",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Sie arbeitet morgen?"
+   }
+  ]
+ },
+ {
+  "text": "Staat",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Staat"
+   }
+  ]
+ },
+ {
+  "text": "Staat. Stadt.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Staat. Stadt."
+   }
+  ]
+ },
+ {
+  "text": "Stadt",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Stadt"
+   }
+  ]
+ },
+ {
+  "text": "Student",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Student"
+   }
+  ]
+ },
+ {
+  "text": "T",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "T",
+    "say": "Teh."
+   }
+  ]
+ },
+ {
+  "text": "Tisch",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Tisch"
+   }
+  ]
+ },
+ {
+  "text": "Tochter",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Tochter"
+   }
+  ]
+ },
+ {
+  "text": "Töchter",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Töchter"
+   }
+  ]
+ },
+ {
+  "text": "U",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "U",
+    "say": "Uh."
+   }
+  ]
+ },
+ {
+  "text": "V",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "V",
+    "say": "Fau."
+   }
+  ]
+ },
+ {
+  "text": "Vetter",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Vetter",
+    "say": "Fetter."
+   }
+  ]
+ },
+ {
+  "text": "W",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "W",
+    "say": "Weh."
+   }
+  ]
+ },
+ {
+  "text": "Wein",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Wein"
+   }
+  ]
+ },
+ {
+  "text": "Wein. Wien.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Wein. Wien."
+   }
+  ]
+ },
+ {
+  "text": "Wetter",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Wetter"
+   }
+  ]
+ },
+ {
+  "text": "Wien",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Wien"
+   }
+  ]
+ },
+ {
+  "text": "Wir gehen um vier Uhr nach Hause.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Wir gehen um vier Uhr nach Hause."
+   }
+  ]
+ },
+ {
+  "text": "Wo wohnst du?",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Wo wohnst du?"
+   }
+  ]
+ },
+ {
+  "text": "X",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "X",
+    "say": "Iks."
+   }
+  ]
+ },
+ {
+  "text": "Ypsilon",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ypsilon"
+   }
+  ]
+ },
+ {
+  "text": "Z",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Z",
+    "say": "Zett."
+   }
+  ]
+ },
+ {
+  "text": "Zeit",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Zeit"
+   }
+  ]
+ },
+ {
+  "text": "Zeit. seit.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Zeit. seit."
+   }
+  ]
+ },
+ {
+  "text": "Zoo",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Zoo"
+   }
+  ]
+ },
+ {
+  "text": "acht",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "acht"
+   }
+  ]
+ },
+ {
+  "text": "alle",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "alle"
+   }
+  ]
+ },
+ {
+  "text": "anrufen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "anrufen"
+   }
+  ]
+ },
+ {
+  "text": "arbeiten",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "arbeiten"
+   }
+  ]
+ },
+ {
+  "text": "auch",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "auch"
+   }
+  ]
+ },
+ {
+  "text": "aufstehen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "aufstehen"
+   }
+  ]
+ },
+ {
+  "text": "aus",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "aus"
+   }
+  ]
+ },
+ {
+  "text": "besuchen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "besuchen"
+   }
+  ]
+ },
+ {
+  "text": "bezahlen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "bezahlen"
+   }
+  ]
+ },
+ {
+  "text": "bitte",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "bitte"
+   }
+  ]
+ },
+ {
+  "text": "bitter",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "bitter"
+   }
+  ]
+ },
+ {
+  "text": "das Baby",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "das Baby"
+   }
+  ]
+ },
+ {
+  "text": "das Beet",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "das Beet"
+   }
+  ]
+ },
+ {
+  "text": "das Buch",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "das Buch"
+   }
+  ]
+ },
+ {
+  "text": "das Essen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "das Essen"
+   }
+  ]
+ },
+ {
+  "text": "das Obst",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "das Obst"
+   }
+  ]
+ },
+ {
+  "text": "das Taxi",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "das Taxi"
+   }
+  ]
+ },
+ {
+  "text": "das Visum",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "das Visum"
+   }
+  ]
+ },
+ {
+  "text": "das Wasser",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "das Wasser"
+   }
+  ]
+ },
+ {
+  "text": "das Öl",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "das Öl"
+   }
+  ]
+ },
+ {
+  "text": "der Bruder",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Bruder"
+   }
+  ]
+ },
+ {
+  "text": "der Computer",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Computer"
+   }
+  ]
+ },
+ {
+  "text": "der Euro",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Euro"
+   }
+  ]
+ },
+ {
+  "text": "der Ofen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Ofen"
+   }
+  ]
+ },
+ {
+  "text": "der Sport",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Sport"
+   }
+  ]
+ },
+ {
+  "text": "der Staat",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Staat"
+   }
+  ]
+ },
+ {
+  "text": "der Student",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Student"
+   }
+  ]
+ },
+ {
+  "text": "der Vater",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Vater"
+   }
+  ]
+ },
+ {
+  "text": "der Vogel",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Vogel"
+   }
+  ]
+ },
+ {
+  "text": "der Zug",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "der Zug"
+   }
+  ]
+ },
+ {
+  "text": "dich",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "dich"
+   }
+  ]
+ },
+ {
+  "text": "die Arbeit",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Arbeit"
+   }
+  ]
+ },
+ {
+  "text": "die Frau",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Frau"
+   }
+  ]
+ },
+ {
+  "text": "die Häuser",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Häuser"
+   }
+  ]
+ },
+ {
+  "text": "die Information",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Information"
+   }
+  ]
+ },
+ {
+  "text": "die Insel",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Insel"
+   }
+  ]
+ },
+ {
+  "text": "die Liebe",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Liebe"
+   }
+  ]
+ },
+ {
+  "text": "die Mitte",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Mitte"
+   }
+  ]
+ },
+ {
+  "text": "die Musik",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Musik"
+   }
+  ]
+ },
+ {
+  "text": "die Mutter",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Mutter"
+   }
+  ]
+ },
+ {
+  "text": "die Mütter",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Mütter"
+   }
+  ]
+ },
+ {
+  "text": "die Polizei",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Polizei"
+   }
+  ]
+ },
+ {
+  "text": "die Quittung",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Quittung"
+   }
+  ]
+ },
+ {
+  "text": "die Schule",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Schule"
+   }
+  ]
+ },
+ {
+  "text": "die Sonne",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Sonne"
+   }
+  ]
+ },
+ {
+  "text": "die Stadt",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Stadt"
+   }
+  ]
+ },
+ {
+  "text": "die Straße",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Straße"
+   }
+  ]
+ },
+ {
+  "text": "die Uhr",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Uhr"
+   }
+  ]
+ },
+ {
+  "text": "die Zeit",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "die Zeit"
+   }
+  ]
+ },
+ {
+  "text": "drei",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "drei"
+   }
+  ]
+ },
+ {
+  "text": "einkaufen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "einkaufen"
+   }
+  ]
+ },
+ {
+  "text": "einkaufen. besuchen.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "einkaufen. besuchen."
+   }
+  ]
+ },
+ {
+  "text": "fein",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "fein"
+   }
+  ]
+ },
+ {
+  "text": "fühlen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "fühlen"
+   }
+  ]
+ },
+ {
+  "text": "füllen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "füllen"
+   }
+  ]
+ },
+ {
+  "text": "fünf",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "fünf"
+   }
+  ]
+ },
+ {
+  "text": "für",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "für"
+   }
+  ]
+ },
+ {
+  "text": "gehen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "gehen"
+   }
+  ]
+ },
+ {
+  "text": "heiß",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "heiß"
+   }
+  ]
+ },
+ {
+  "text": "heute",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "heute"
+   }
+  ]
+ },
+ {
+  "text": "hier",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "hier"
+   }
+  ]
+ },
+ {
+  "text": "hieß",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "hieß"
+   }
+  ]
+ },
+ {
+  "text": "ich",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "ich"
+   }
+  ]
+ },
+ {
+  "text": "ich. auch.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "ich. auch."
+   }
+  ]
+ },
+ {
+  "text": "ihn",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "ihn"
+   }
+  ]
+ },
+ {
+  "text": "ihr",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "ihr"
+   }
+  ]
+ },
+ {
+  "text": "in",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "in"
+   }
+  ]
+ },
+ {
+  "text": "leise",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "leise"
+   }
+  ]
+ },
+ {
+  "text": "lesen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "lesen"
+   }
+  ]
+ },
+ {
+  "text": "lieber",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "lieber",
+    "say": "Lie-ber."
+   }
+  ]
+ },
+ {
+  "text": "mein",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "mein"
+   }
+  ]
+ },
+ {
+  "text": "nackt",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "nackt"
+   }
+  ]
+ },
+ {
+  "text": "nein",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "nein"
+   }
+  ]
+ },
+ {
+  "text": "neu",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "neu"
+   }
+  ]
+ },
+ {
+  "text": "neun",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "neun"
+   }
+  ]
+ },
+ {
+  "text": "offen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "offen"
+   }
+  ]
+ },
+ {
+  "text": "reich",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "reich"
+   }
+  ]
+ },
+ {
+  "text": "reisen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "reisen"
+   }
+  ]
+ },
+ {
+  "text": "reißen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "reißen"
+   }
+  ]
+ },
+ {
+  "text": "rot",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "rot"
+   }
+  ]
+ },
+ {
+  "text": "schon",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "schon"
+   }
+  ]
+ },
+ {
+  "text": "schon. schön.",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "schon. schön."
+   }
+  ]
+ },
+ {
+  "text": "schön",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "schön"
+   }
+  ]
+ },
+ {
+  "text": "seit",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "seit"
+   }
+  ]
+ },
+ {
+  "text": "sieben",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "sieben"
+   }
+  ]
+ },
+ {
+  "text": "so",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "so",
+    "say": "So."
+   }
+  ]
+ },
+ {
+  "text": "spielen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "spielen"
+   }
+  ]
+ },
+ {
+  "text": "sprechen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "sprechen"
+   }
+  ]
+ },
+ {
+  "text": "und",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "und"
+   }
+  ]
+ },
+ {
+  "text": "verstehen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "verstehen"
+   }
+  ]
+ },
+ {
+  "text": "vier",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "vier"
+   }
+  ]
+ },
+ {
+  "text": "wen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "wen"
+   }
+  ]
+ },
+ {
+  "text": "wenn",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "wenn"
+   }
+  ]
+ },
+ {
+  "text": "wie",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "wie"
+   }
+  ]
+ },
+ {
+  "text": "wir",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "wir"
+   }
+  ]
+ },
+ {
+  "text": "wo",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "wo"
+   }
+  ]
+ },
+ {
+  "text": "wohnen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "wohnen"
+   }
+  ]
+ },
+ {
+  "text": "zahlen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "zahlen"
+   }
+  ]
+ },
+ {
+  "text": "zehn",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "zehn"
+   }
+  ]
+ },
+ {
+  "text": "zählen",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "zählen"
+   }
+  ]
+ },
+ {
+  "text": "Ä",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ä",
+    "say": "Ä."
+   }
+  ]
+ },
+ {
+  "text": "Äpfel",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Äpfel"
+   }
+  ]
+ },
+ {
+  "text": "Ö",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ö",
+    "say": "Ö."
+   }
+  ]
+ },
+ {
+  "text": "Ü",
+  "voice": "f2",
+  "segments": [
+   {
+    "voice": "f2",
+    "text": "Ü",
+    "say": "Ü."
+   }
+  ]
+ }
+]

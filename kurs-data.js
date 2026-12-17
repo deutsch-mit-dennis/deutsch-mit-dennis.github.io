@@ -226,6 +226,7 @@
             "Sprechen",
             10,
           ),
+          S("Aussprache: Welche Silbe ist stark?", "#laute/wortakzent", "Aussprache", 10),
         ]),
         U("Gesundheit und Termine", [
           S("Lektion 2: Gute Besserung!", "#lektion/gesundheit", "Lektion", 20),
@@ -384,6 +385,7 @@
             "Schreiben",
             20,
           ),
+          S("Aussprache: Satzmelodie – Aussage oder Frage?", "#laute/satzmelodie", "Aussprache", 10),
         ]),
         U("Meinung sagen", [
           S("Lektion 2: Ich sehe das so.", "#lektion/meinung", "Lektion", 25),
