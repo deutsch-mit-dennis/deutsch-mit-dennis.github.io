@@ -509,6 +509,7 @@
     $$("[data-del]").forEach(
       (b) =>
         (b.onclick = () => {
+          if (!confirm("Diesen Fehler aus der Liste löschen?")) return;
           api.remove(b.dataset.del);
           const open = !!$(".fh-list")?.open;
           home();

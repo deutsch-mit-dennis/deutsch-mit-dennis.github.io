@@ -1946,7 +1946,7 @@
 "text": "Frau Popescu, Ihre Probezeit endet ja Ende des Monats. Deshalb wollte ich kurz mit Ihnen zurückblicken. Wie geht es Ihnen im Team? – Eigentlich sehr gut. Die Kolleginnen haben mir viel geholfen. Am Anfang war das Abrechnungsprogramm schwierig, aber inzwischen komme ich gut zurecht. – Das sehe ich auch so. Ihre Abrechnungen sind sehr sorgfältig, und die Kunden loben Ihre freundliche Art am Telefon. Ein Punkt, an dem wir noch arbeiten sollten: Manchmal übernehmen Sie zu viele Aufgaben gleichzeitig und sagen nicht Bescheid, wenn es zu viel wird. – Ja, das stimmt. Ich wollte am Anfang niemanden enttäuschen. – Das verstehe ich. Aber es ist völlig in Ordnung, Nein zu sagen oder Prioritäten mit mir abzusprechen. Was wünschen Sie sich für die nächsten Monate? – Ich würde gern eine Fortbildung zum Thema Mahnwesen machen. Da fühle ich mich noch unsicher. – Gute Idee. Schauen Sie doch mal ins Programm der IHK, und schicken Sie mir einen Vorschlag. Und um es offiziell zu sagen: Wir übernehmen Sie sehr gerne.",
 "questions": [
 {
-"q": "Herr Albers kritisiert Fehler in den Abrechnungen von Frau Popescu.",
+"q": "Der Vorgesetzte kritisiert Fehler in den Abrechnungen von Frau Popescu.",
 "options": [
 "richtig",
 "falsch"
@@ -2714,7 +2714,7 @@
 "falsch"
 ],
 "answer": 1,
-"why": "Frau Haddad sagt: „Aber den braucht man für die Straßenbahn gar nicht.“ Nur für den Bus braucht man einen."
+"why": "Frau Haddad sagt: „Aber den braucht man für die Straßenbahn gar nicht.“ Achtung: Das gilt nur für diesen Hörtext. Viele Verkehrsbetriebe verlangen den Führerschein Klasse B."
 },
 {
 "q": "Die Ausbildung hat ein Jahr gedauert.",

@@ -739,7 +739,7 @@
         h: "Kostenloser Modelltest B2",
         list: [
           "telc bietet einen kostenlosen digitalen Modelltest für den DTB B2 an. So lernt man die Prüfung am Computer schon vorher kennen.",
-          "Den aktuellen Zugangscode finden Sie auf der telc-Seite.",
+          "Den aktuellen Zugangscode findet man auf der telc-Seite.",
           "Modelltests für andere Niveaustufen folgen schrittweise.",
         ],
         cta: ["Digitalen Modelltest B2 ausprobieren (telc)", "https://www.telc.net/sprachpruefungen/deutsch-tests-fuer-den-beruf-digital/", "Externer Link, Angebot von telc. Öffnet in einem neuen Tab."],
@@ -763,7 +763,7 @@
       {
         h: "Welches Gerät braucht man?",
         list: [
-          "Zum Üben reicht ein Smartphone oder ein Tablet ohne Tastatur nicht. Besser ist ein Computer oder Laptop mit Tastatur und Maus.",
+          "Ein Smartphone oder ein Tablet ohne Tastatur reicht zum Üben nicht. Besser ist ein Computer oder Laptop mit Tastatur und Maus.",
           "In der Prüfung benutzt man nur Geräte der Prüfungsstelle. Private Geräte sind nicht erlaubt.",
         ],
         src: ["bamfTrs18"],

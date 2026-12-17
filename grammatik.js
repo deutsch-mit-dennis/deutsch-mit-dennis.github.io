@@ -595,8 +595,8 @@
       `<div class="dm-card gr-result${pass ? " is-pass" : ""}"><h2 id="gr-res-h" tabindex="-1">Dein Ergebnis</h2>
       <div class="gr-score">${ring(pct, pass)}<p><b>${R.right} von ${total}</b> richtig (${pct} %)</p></div>
       <p class="gr-msg">${esc(msg)}${pass && !wasDone ? ' <span aria-hidden="true">🎉</span>' : ""}</p>
-      ${wrong.length ? `<div class="gr-review"><h3>Das war noch schwer</h3><ul>${wrong.map((it) => `<li><span lang="de">${esc(clockTag(it))}${it.t === "mc" || it.t === "gap" ? ((it.q.match(/___/g) || []).length === 1 && !/…/.test(solution(it)) ? blankHtml(it.q, solution(it)) : esc(it.q) + " → <b>" + esc(solution(it)) + "</b>") : esc(solution(it))}</span><small>${esc(it.why)}</small></li>`).join("")}</ul>${window.DMFehler ? '<p class="dm-small">Diese Aufgaben stehen jetzt in <a href="#fehler">Meine Fehler</a>. Dort kannst du sie wiederholen.</p>' : ""}</div>` : ""}
       <div class="dm-row gr-result-actions">${pass ? next + again : again + next}</div>
+      ${wrong.length ? `<div class="gr-review"><h3>Das war noch schwer</h3><ul>${wrong.map((it) => `<li><span lang="de">${esc(clockTag(it))}${it.t === "mc" || it.t === "gap" ? ((it.q.match(/___/g) || []).length === 1 && !/…/.test(solution(it)) ? blankHtml(it.q, solution(it)) : esc(it.q) + " → <b>" + esc(solution(it)) + "</b>") : esc(solution(it))}</span><small>${esc(it.why)}</small></li>`).join("")}</ul>${window.DMFehler ? '<p class="dm-small">Diese Aufgaben stehen jetzt in <a href="#fehler">Meine Fehler</a>. Dort kannst du sie wiederholen.</p>' : ""}</div>` : ""}
       <p class="dm-small gr-result-links"><a href="#${K.route}/${t.id}">${K.toRule}</a> · <a href="#${K.route}">Alle Themen</a></p></div>
       ${related(t, false)}`;
     $("#gr-again").onclick = () => {

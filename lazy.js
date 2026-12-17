@@ -33,10 +33,10 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261203b"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261122a"
+    "hoeren-data.js?v=20261216a"
   ],
   "lesen": [
-    "lesen-data.js?v=20261111m",
+    "lesen-data.js?v=20261216a",
     "lesebuch.js?v=20261211b"
   ],
   "erste": [
@@ -48,13 +48,13 @@ window.DMLazy = (() => {
     "bild.js?v=20261113q"
   ],
   "grammatik": [
-    "grammatik-data.js?v=20261210tv1",
+    "grammatik-data.js?v=20261216a",
     "grammatik-links.js?v=20261210tv1",
-    "grammatik.js?v=20261215b3"
+    "grammatik.js?v=20261216a"
   ],
   "beruf2": [
-    "beruf-b2-data.js?v=20261215b3",
-    "grammatik.js?v=20261215b3"
+    "beruf-b2-data.js?v=20261216a",
+    "grammatik.js?v=20261216a"
   ],
   "laute": [
     "laute.js?v=20261111n"
@@ -67,7 +67,7 @@ window.DMLazy = (() => {
     "muster-data.js?v=20261215mt5"
   ],
   "fakten": [
-    "pruefung-fakten.js?v=20261215mt5"
+    "pruefung-fakten.js?v=20261216a"
   ],
   "b230": [
     "b2-30.js?v=20261113g2"

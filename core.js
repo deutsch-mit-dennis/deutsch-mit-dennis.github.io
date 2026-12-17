@@ -256,7 +256,7 @@ const legacyQuiz=quiz,legacyBindQuiz=bindQuiz,legacyWriting=writing;
 quiz=function(qs,id){if(!grammarBank[id])return legacyQuiz(qs,id);let r=currentPractice(id);return `<div class="practice-switch"><label class="muted" for="difficulty">Schwierigkeit</label><select id="difficulty"><option value="easy" ${r.difficulty==='easy'?'selected':''}>Leichter</option><option value="same" ${r.difficulty==='same'?'selected':''}>Gleich schwer</option><option value="hard" ${r.difficulty==='hard'?'selected':''}>Schwieriger</option></select><button class="btn secondary" id="new-practice" type="button">Andere Übung ↻</button></div><p class="round-note">Übungsrunde ${r.round} · Neue Situation und Aufgaben zum selben Thema</p><form id="quiz" novalidate>${r.questions.map((q,i)=>`<fieldset><legend>${i+1}. ${esc(q.q)}</legend>${q.type==='choice'?q.opts.map(o=>`<label class="option"><input type="radio" name="q${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join(''):`<label class="muted" for="answer-${i}">Deine Antwort</label><input class="input-answer" id="answer-${i}" type="text" name="q${i}" autocomplete="off">`}<div id="f${i}" class="feedback"></div></fieldset>`).join('')}<div class="actions"><button class="btn" type="submit">Antworten prüfen</button><button class="btn secondary" id="reset" type="button">Neu versuchen</button></div><p id="score" role="status" aria-live="polite"></p><button class="btn secondary" hidden id="next-round" type="button">Fertig? Neue Runde →</button></form>`;};
 bindQuiz=function(qs,id){if(!grammarBank[id])return legacyBindQuiz(qs,id);let f=document.querySelector('#quiz');if(!f)return;let r=currentPractice(id);const change=()=>{freshPractice(id,document.querySelector('#difficulty').value);route();};document.querySelector('#new-practice').onclick=change;document.querySelector('#difficulty').onchange=change;document.querySelector('#next-round').onclick=change;const les=lessons.find(l=>l.id===id)||{};const slot=()=>{const st=plStore(id);if(!st)return null;if(!st.practice||st.practice.r!==r)st.practice={r,values:null};return st.practice;};const values=()=>{const fd=new FormData(f);return r.questions.map((_,i)=>String(fd.get('q'+i)||''));};
 /* silent = show saved feedback again after a reload (no new notebook entries) */
-const evaluate=silent=>{let points=0,filled=0;const vals=values();r.questions.forEach((q,i)=>{const value=vals[i],el=document.querySelector('#f'+i);if(!value.trim()){el.className='feedback bad';el.textContent='Bitte gib eine Antwort ein.';return;}filled++;const c=q.type==='input'?answerCheck(value,q.a,i===1?r.g.options:[]):{ok:normal(value)===normal(q.a),kind:normal(value)===normal(q.a)?'exact':'wrong'};if(c.ok)points++;const sol=q.a+(/[.!?]$/.test(q.a)?'':'.');el.className='feedback '+(c.ok?'good':c.kind==='near'?'near':'bad');el.textContent=c.kind==='spelling'?`Richtig! Schreibweise: ${sol} ${q.why}`:c.kind==='near'?`Fast richtig – achte auf die Schreibweise: ${sol} ${q.why}`:`${c.ok?'Richtig.':'Noch nicht richtig.'} ${q.type==='input'?'Lösung: '+sol+' ':''}${q.why}`;if(!silent&&c.kind==='wrong'&&window.DMFehler)DMFehler.add({q:q.q,a:q.a,src:'Lektion: '+(les.title||id),level:les.level,hint:q.why,opts:q.type==='choice'||i<2?q.opts:undefined,ctx:i===0||(i===2&&r.difficulty==='easy')?r.text:undefined});});document.querySelector('#score').textContent=filled<3?`${filled} von 3 Aufgaben beantwortet.`:`${points} von 3 richtig. Du kannst weiterüben oder eine neue Runde beginnen.`;document.querySelector('#next-round').hidden=filled<3;return{points,filled};};
+const evaluate=silent=>{let points=0,filled=0;const vals=values();r.questions.forEach((q,i)=>{const value=vals[i],el=document.querySelector('#f'+i);if(!value.trim()){el.className='feedback bad';el.textContent='Bitte gib eine Antwort ein.';return;}filled++;const c=q.type==='input'?answerCheck(value,q.a,i===1?r.g.options:[]):{ok:normal(value)===normal(q.a),kind:normal(value)===normal(q.a)?'exact':'wrong'};if(c.ok)points++;const sol=q.a+(/[.!?]$/.test(q.a)?'':'.');const why=q.type==='input'&&String(q.why).startsWith('Eine passende Lösung lautet')?'':q.why;el.className='feedback '+(c.ok?'good':c.kind==='near'?'near':'bad');el.textContent=(c.kind==='spelling'?`Richtig! Schreibweise: ${sol} ${why}`:c.kind==='near'?`Fast richtig – achte auf die Schreibweise: ${sol} ${why}`:`${c.ok?'Richtig.':'Noch nicht richtig.'} ${q.type==='input'?'Lösung: '+sol+' ':''}${why}`).trim();if(!silent&&c.kind==='wrong'&&window.DMFehler)DMFehler.add({q:q.q,a:q.a,src:'Lektion: '+(les.title||id),level:les.level,hint:q.why,opts:q.type==='choice'||i<2?q.opts:undefined,ctx:i===0||(i===2&&r.difficulty==='easy')?r.text:undefined});});document.querySelector('#score').textContent=filled<3?`${filled} von 3 Aufgaben beantwortet.`:`${points} von 3 richtig. Du kannst weiterüben oder eine neue Runde beginnen.`;document.querySelector('#next-round').hidden=filled<3;return{points,filled};};
 f.oninput=()=>{const p=slot();if(p){p.values=values();p.checked=false;plSaveSoon();}};
 f.onsubmit=e=>{e.preventDefault();const res=evaluate(false),p=slot();if(p){p.values=values();p.checked=true;p.points=res.points;}if(res.filled===3)plStepDone(id,4);plSave();};
 {const p=slot();if(p&&Array.isArray(p.values)){r.questions.forEach((q,i)=>{const v=p.values[i]||'';if(q.type==='choice'){const b=[...f.querySelectorAll('input[name="q'+i+'"]')].find(x=>x.value===v);if(b)b.checked=true;}else{const b=f.querySelector('[name="q'+i+'"]');if(b)b.value=v;}});if(p.checked)evaluate(true);}}
@@ -426,7 +426,7 @@ const oralPlanCases=[
  {title:'Beim Umzug helfen',task:'Eine Person aus eurem Kurs zieht in eine neue Wohnung. Ihr möchtet helfen.',points:['Passender Termin','Fahrzeug und Transport','Kartons und Werkzeug','Aufgabenverteilung','Essen für die Helfer'],twist:'Das ausgeliehene Auto steht nur vormittags zur Verfügung.'},
  {title:'Eine Abschiedsfeier planen',task:'Eine Person aus eurem Kurs zieht in eine andere Stadt. Ihr plant eine kleine Feier.',points:['Ort und Termin','Einladungen','Essen und Getränke','Geschenk und Budget','Vorbereitung und Aufräumen'],twist:'Der gewünschte Raum ist an diesem Tag schon belegt.'},
  {title:'Gemeinsam ins Kino gehen',task:'Ihr möchtet mit Freunden einen Film auf Deutsch sehen.',points:['Film auswählen','Tag und Vorstellung','Treffpunkt und Anreise','Karten kaufen','Etwas nach dem Film unternehmen'],twist:'Ein Freund kann erst ab 19 Uhr kommen.'},
- {title:'Einen Kursraum verschönern',task:'Euer Kursraum soll freundlicher werden. Ihr organisiert einen gemeinsamen Nachmittag.',points:['Termin','Ideen für den Raum','Material und Kosten','Aufgaben verteilen','Raum anschließend aufräumen'],twist:'Ihr dürft nichts an die Wände kleben oder bohren.'},
+ {title:'Einen Kursraum verschönern',task:'Euer Kursraum soll freundlicher werden. Ihr organisiert einen gemeinsamen Nachmittag.',points:['Termin','Ideen für den Raum','Material und Kosten','Aufgaben verteilen','Raum anschließend aufräumen'],twist:'Ihr dürft nichts an die Wände kleben und nicht in die Wände bohren.'},
  {title:'Einen Ausflug machen',task:'Ihr plant mit dem Kurs einen Tagesausflug in eine Nachbarstadt.',points:['Ziel und Aktivitäten','Hin- und Rückfahrt','Treffpunkt','Verpflegung','Gemeinsames Budget'],twist:'Eine Person kann nicht lange zu Fuß gehen.'},
  {title:'Eine Lerngruppe gründen',task:'Ihr möchtet euch regelmäßig außerhalb des Kurses auf die DTZ-Prüfung vorbereiten.',points:['Tag und Dauer','Treffpunkt','Materialien','Themen und Aufgaben','Kontakt bei Absagen'],twist:'Eine Person kann nur von zu Hause aus teilnehmen.'},
  {title:'Einen Geburtstag vorbereiten',task:'Eine Freundin hat bald Geburtstag. Ihr organisiert gemeinsam eine Überraschung.',points:['Termin und Ort','Gäste einladen','Geschenk','Essen und Getränke','Aufgaben verteilen'],twist:'Die Freundin hat am Geburtstag selbst keine Zeit.'}
@@ -1636,7 +1636,7 @@ DM.extraScenes = {
   ],
   B2: [
     { title: 'Eine Weiterbildung beantragen', image: 'beruf', task: 'Du möchtest an einer zweitägigen Weiterbildung teilnehmen. Schreib deiner Vorgesetzten. Begründe den Nutzen für das Team und kläre die Vertretung.', prompts: ['Welche Weiterbildung, wann und wo?', 'Welchen Nutzen hat sie für das Team?', 'Wer übernimmt deine Aufgaben?'], starters: ['Ich möchte Sie bitten, …', 'Die Weiterbildung wäre für unser Team hilfreich, da …', 'Meine Aufgaben würde in dieser Zeit … übernehmen.', 'Für Rückfragen stehe ich gern zur Verfügung.'], model: 'Sehr geehrte Frau Krüger,\nich möchte Sie bitten, mir die Teilnahme an der Weiterbildung „Professionell telefonieren mit Kunden“ am 14. und 15. November zu genehmigen. Die Schulung findet bei der IHK in Hagen statt und kostet 280 Euro.\nDie Weiterbildung wäre für unser Team hilfreich, da wir zunehmend Anfragen per Telefon bekommen und ich die Inhalte anschließend an die Kolleginnen und Kollegen weitergeben könnte. Meine Aufgaben würde in dieser Zeit Herr Aydın übernehmen; ich habe das bereits mit ihm abgesprochen.\nFür Rückfragen stehe ich Ihnen gern zur Verfügung.\nMit freundlichen Grüßen\nMila Petrova', reply: 'Die Weiterbildung klingt sinnvoll. Das Budget für dieses Jahr ist aber fast aufgebraucht. Gibt es eine günstigere Alternative?', checks: ['Ich nenne alle wichtigen Angaben (Titel, Datum, Ort, Kosten).', 'Ich begründe den Nutzen für das Team.', 'Ich kläre die Vertretung.', 'Mein Ton ist höflich und sachlich.', 'Ich verwende Konjunktiv II für Höflichkeit.'], lesson: 'bewerbung-b2' },
-    { title: 'Forumsbeitrag: Homeoffice für alle?', image: 'beruf', task: 'Im Mitarbeiterforum wird diskutiert: Soll es für alle Abteilungen zwei Tage Homeoffice pro Woche geben? Schreib einen Beitrag mit deiner Meinung, Argumenten und einem Beispiel.', prompts: ['Was ist deine Position?', 'Welche zwei Argumente hast du?', 'Welches Gegenargument nimmst du auf?'], starters: ['Meiner Ansicht nach …', 'Ein wichtiges Argument dafür ist, dass …', 'Man könnte zwar einwenden, dass …, allerdings …', 'Abschließend möchte ich vorschlagen, …'], model: 'Liebe Kolleginnen und Kollegen,\nmeiner Ansicht nach ist Homeoffice eine gute Möglichkeit – allerdings nicht für alle Abteilungen in gleichem Umfang. Ein wichtiges Argument dafür ist, dass viele von uns lange Fahrtwege haben. Wer zu Hause arbeitet, spart Zeit und kann sich oft besser konzentrieren. In unserer Buchhaltung hat das in der Testphase gut funktioniert.\nMan könnte zwar einwenden, dass die Zusammenarbeit leidet, allerdings lässt sich das mit festen Teamtagen lösen. In der Produktion oder im Lager ist Homeoffice dagegen kaum möglich. Abschließend möchte ich vorschlagen, dass jede Abteilung selbst eine passende Regelung entwickelt.\nViele Grüße\nMila', reply: 'Ich finde, dann entsteht eine Ungerechtigkeit zwischen den Abteilungen. Wie sollen wir damit umgehen?', checks: ['Meine Position ist klar.', 'Ich nenne mindestens zwei Argumente.', 'Ich gehe auf ein Gegenargument ein.', 'Ich gebe ein Beispiel.', 'Ich verbinde meine Sätze mit Konnektoren.'], lesson: 'forum-b2' },
+    { title: 'Forumsbeitrag: Homeoffice für alle?', image: 'beruf', task: 'Im Mitarbeiterforum wird diskutiert: Soll es für alle Abteilungen zwei Tage Homeoffice pro Woche geben? Schreib einen Beitrag mit deiner Meinung, Argumenten und einem Beispiel.', speak: 'Im Betrieb wird diskutiert: Soll es für alle Abteilungen zwei Tage Homeoffice pro Woche geben? Sag in der Teambesprechung deine Meinung. Nenne Argumente und ein Beispiel.', prompts: ['Was ist deine Position?', 'Welche zwei Argumente hast du?', 'Welches Gegenargument nimmst du auf?'], starters: ['Meiner Ansicht nach …', 'Ein wichtiges Argument dafür ist, dass …', 'Man könnte zwar einwenden, dass …, allerdings …', 'Abschließend möchte ich vorschlagen, …'], model: 'Liebe Kolleginnen und Kollegen,\nmeiner Ansicht nach ist Homeoffice eine gute Möglichkeit – allerdings nicht für alle Abteilungen in gleichem Umfang. Ein wichtiges Argument dafür ist, dass viele von uns lange Fahrtwege haben. Wer zu Hause arbeitet, spart Zeit und kann sich oft besser konzentrieren. In unserer Buchhaltung hat das in der Testphase gut funktioniert.\nMan könnte zwar einwenden, dass die Zusammenarbeit leidet, allerdings lässt sich das mit festen Teamtagen lösen. In der Produktion oder im Lager ist Homeoffice dagegen kaum möglich. Abschließend möchte ich vorschlagen, dass jede Abteilung selbst eine passende Regelung entwickelt.\nViele Grüße\nMila', reply: 'Ich finde, dann entsteht eine Ungerechtigkeit zwischen den Abteilungen. Wie sollen wir damit umgehen?', checks: ['Meine Position ist klar.', 'Ich nenne mindestens zwei Argumente.', 'Ich gehe auf ein Gegenargument ein.', 'Ich gebe ein Beispiel.', 'Ich verbinde meine Sätze mit Konnektoren.'], lesson: 'forum-b2' },
     /* B2 exam speaking tasks (telc B2 Mündlich, DTB B2 Sprechen) in exam format, own content */
     {"title": "telc B2 · Teil 1: Eine wichtige Entscheidung", "image": "beruf", "task": "telc Deutsch B2, Mündlich Teil 1 – Über Erfahrungen sprechen. Thema: „Eine wichtige Entscheidung in meinem Leben“. Halte eine kurze Präsentation und erzähle von deinen Erfahrungen. In der Prüfung bereitest du dein Thema zu Hause vor; danach stellt dir deine Partnerin oder dein Partner Fragen. Zeit: höchstens 1½ Minuten.", "prompts": ["Welche Entscheidung war es, und in welcher Situation hast du sie getroffen?", "Wie bist du zu der Entscheidung gekommen – wer oder was hat dir geholfen?", "Was hat sich dadurch verändert, positiv und negativ?", "Was würdest du heute anders machen?"], "starters": ["Ich möchte heute über … sprechen.", "Damals stand ich vor der Frage, ob …", "Den Ausschlag gegeben hat schließlich, dass …", "Rückblickend muss ich sagen, dass …", "Wenn ich noch einmal entscheiden müsste, würde ich …"], "model": "Ich möchte heute über eine Entscheidung sprechen, die mein Leben ziemlich verändert hat: meinen Berufswechsel. Ich habe acht Jahre als Buchhalterin gearbeitet, aber irgendwann hat mir die Arbeit keinen Spaß mehr gemacht. Ich saß den ganzen Tag allein vor Zahlen. Damals stand ich vor der Frage, ob ich eine sichere Stelle aufgeben soll, um eine Ausbildung zur Pflegefachfrau zu machen. Meine Familie war am Anfang skeptisch, vor allem wegen des Geldes. Den Ausschlag gegeben hat schließlich ein Praktikum in einem Pflegeheim. Da habe ich gemerkt, wie gut mir der Kontakt mit Menschen tut. Natürlich war die Ausbildung anstrengend: Schichtdienst, Prüfungen und weniger Einkommen. Rückblickend muss ich aber sagen, dass es die richtige Entscheidung war. Ich gehe heute viel lieber zur Arbeit. Wenn ich noch einmal entscheiden müsste, würde ich mich früher beraten lassen und nicht so lange zögern.", "reply": "Hattest du nie Angst, dass du den Wechsel bereust? Und was sagt deine Familie heute dazu?", "checks": ["Ich nenne das Thema und gliedere meine Präsentation.", "Ich erzähle von eigenen Erfahrungen mit Beispielen.", "Ich vergleiche oder bewerte und ziehe ein Fazit.", "Ich spreche frei und höchstens 1½ Minuten."]},
     {"title": "telc B2 · Teil 1: Lernen mit Handy und Internet", "image": "sprechen/medien", "task": "telc Deutsch B2, Mündlich Teil 1 – Über Erfahrungen sprechen. Thema: „Lernen mit dem Handy und im Internet“. Halte eine kurze Präsentation und erzähle von deinen Erfahrungen. In der Prüfung bereitest du dein Thema zu Hause vor; danach stellt dir deine Partnerin oder dein Partner Fragen. Zeit: höchstens 1½ Minuten.", "prompts": ["Wie und wofür nutzt du Apps, Videos oder Online-Kurse zum Lernen?", "Welche Erfahrungen hast du damit gemacht – gute und schlechte?", "Wie hast du früher gelernt, zum Beispiel in der Schule in deinem Herkunftsland?", "Was würdest du anderen empfehlen?"], "starters": ["In meiner Präsentation geht es um …", "Ich persönlich nutze vor allem …", "Eine gute Erfahrung war, als …", "Im Vergleich zu früher …", "Ein Nachteil ist allerdings, dass …", "Deshalb würde ich empfehlen, …"], "model": "In meiner Präsentation geht es um das Lernen mit dem Handy und im Internet. Ich persönlich nutze vor allem eine Vokabel-App und Videos auf YouTube. Die App benutze ich jeden Morgen in der Straßenbahn, ungefähr zehn Minuten. Eine gute Erfahrung war, als ich mich auf ein Vorstellungsgespräch vorbereitet habe: Ich habe mir Beispielgespräche angesehen und die Sätze laut nachgesprochen. Das hat mir viel Sicherheit gegeben. Im Vergleich zu früher ist das ein großer Unterschied. In meiner Schulzeit in Syrien haben wir fast nur mit dem Lehrbuch gearbeitet und vieles auswendig gelernt. Ein Nachteil ist allerdings, dass man im Internet schnell abgelenkt wird. Man will nur ein Video sehen, und plötzlich ist eine Stunde vorbei. Außerdem fehlt manchmal das Gespräch mit echten Menschen. Deshalb würde ich empfehlen, Apps als Ergänzung zu nutzen, aber regelmäßig auch mit anderen zu sprechen, zum Beispiel in einem Kurs oder in einem Sprachcafé.", "reply": "Wie schaffst du es, dich beim Lernen am Handy nicht ablenken zu lassen?", "checks": ["Ich nenne das Thema und gliedere meine Präsentation.", "Ich erzähle von eigenen Erfahrungen mit Beispielen.", "Ich vergleiche oder bewerte und ziehe ein Fazit.", "Ich spreche frei und höchstens 1½ Minuten."]},
@@ -3767,6 +3767,7 @@ try {
     $$("[data-del]").forEach(
       (b) =>
         (b.onclick = () => {
+          if (!confirm("Diesen Fehler aus der Liste löschen?")) return;
           api.remove(b.dataset.del);
           const open = !!$(".fh-list")?.open;
           home();
@@ -5954,10 +5955,10 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261203b"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261122a"
+    "hoeren-data.js?v=20261216a"
   ],
   "lesen": [
-    "lesen-data.js?v=20261111m",
+    "lesen-data.js?v=20261216a",
     "lesebuch.js?v=20261211b"
   ],
   "erste": [
@@ -5969,13 +5970,13 @@ window.DMLazy = (() => {
     "bild.js?v=20261113q"
   ],
   "grammatik": [
-    "grammatik-data.js?v=20261210tv1",
+    "grammatik-data.js?v=20261216a",
     "grammatik-links.js?v=20261210tv1",
-    "grammatik.js?v=20261215b3"
+    "grammatik.js?v=20261216a"
   ],
   "beruf2": [
-    "beruf-b2-data.js?v=20261215b3",
-    "grammatik.js?v=20261215b3"
+    "beruf-b2-data.js?v=20261216a",
+    "grammatik.js?v=20261216a"
   ],
   "laute": [
     "laute.js?v=20261111n"
@@ -5988,7 +5989,7 @@ window.DMLazy = (() => {
     "muster-data.js?v=20261215mt5"
   ],
   "fakten": [
-    "pruefung-fakten.js?v=20261215mt5"
+    "pruefung-fakten.js?v=20261216a"
   ],
   "b230": [
     "b2-30.js?v=20261113g2"
@@ -8515,21 +8516,25 @@ try {
     if (!LEVELS.includes(sel)) sel = 'A1';
     const scenes = allScenes(sel);
     if (!scenes.length) return practiceHub();
-    const n = Math.max(0, Math.min(scenes.length - 1, Number(raw) || 0)), s = scenes[n], writing = mode === 'schreiben';
+    const writing = mode === 'schreiben';
+    // Oral exam parts (telc/DTB) are speaking-only: hide them in writing mode. Links and drafts keep the original scene index.
+    const vis = scenes.map((_, i) => i).filter(i => !(writing && examGroup(scenes[i].title)));
+    const n0 = Math.max(0, Math.min(scenes.length - 1, Number(raw) || 0)), n = vis.includes(n0) ? n0 : vis[0], s = scenes[n];
+    const pos = vis.indexOf(n), firstWrite = scenes.findIndex(sc => !examGroup(sc.title)), writeIdx = examGroup(s.title) ? Math.max(0, firstWrite) : n;
     const key = `${mode}/${sel}/${n}`;
     const goals = { A1: '2–3 kurze Sätze.', A2: 'Eine kurze Nachricht mit 4–6 Sätzen.', B1: 'Ein zusammenhängender Text mit etwa 6–9 Sätzen.', B2: 'Ein klar gegliederter Text: Anliegen, Begründung, Lösung, Abschluss.' };
     const checks = writing ? s.checks : (sel === 'A1' ? ['Ich sage einen passenden Satz.', 'Ich antworte auf eine Frage.'] : ['Ich gehe auf die Situation ein.', 'Ich spreche möglichst frei.', 'Ich reagiere auf mein Gegenüber.', 'Ich stelle selbst eine Frage.']);
     page(`${crumbs([['Üben', '#ueben'], [writing ? 'Schreiben' : 'Sprechen'], [`${sel}: ${s.title}`]])}
       <div class="dm-head dm-head-row"><div><h1>${writing ? 'Schreiben' : 'Sprechen'} · ${sel}</h1><p class="dm-lead">${writing ? 'Planen, schreiben, vergleichen, verbessern.' : 'Erst mit Hilfen, dann frei. Allein oder zu zweit.'}</p></div>
-        <div class="dm-switch" role="group" aria-label="Übungsart"><a href="#ueben/sprechen/${sel}/${n}" ${!writing ? 'aria-current="page"' : ''}>💬 Sprechen</a><a href="#ueben/schreiben/${sel}/${n}" ${writing ? 'aria-current="page"' : ''}>✍️ Schreiben</a></div></div>
+        <div class="dm-switch" role="group" aria-label="Übungsart"><a href="#ueben/sprechen/${sel}/${n}" ${!writing ? 'aria-current="page"' : ''}>💬 Sprechen</a><a href="#ueben/schreiben/${sel}/${writeIdx}" ${writing ? 'aria-current="page"' : ''}>✍️ Schreiben</a></div></div>
       <nav class="dm-tabs dm-tabs-small" aria-label="Niveau">${LEVELS.map(k => `<a href="#ueben/${mode}/${k}" ${k === sel ? 'aria-current="page"' : ''}><b>${k}</b></a>`).join('')}</nav>
-      <nav class="dm-scenes" aria-label="Situation wählen">${scenes.map((sc, i) => { const g = examGroup(sc.title), head = g && g !== examGroup(i ? scenes[i - 1].title : '') ? `<span class="dm-scenes-group" style="flex:none;align-self:center;font-size:14px;font-weight:700;padding:0 2px 0 8px;white-space:nowrap">${EXAM_GROUP[g]}:</span>` : ''; return `${head}<a href="#ueben/${mode}/${sel}/${i}" ${i === n ? 'aria-current="page"' : ''}>${x(sc.title)}</a>`; }).join('')}</nav>
+      <nav class="dm-scenes" aria-label="Situation wählen">${vis.map((i, k) => { const sc = scenes[i], g = examGroup(sc.title), head = g && g !== examGroup(k ? scenes[vis[k - 1]].title : '') ? `<span class="dm-scenes-group" style="flex:none;align-self:center;font-size:14px;font-weight:700;padding:0 2px 0 8px;white-space:nowrap">${EXAM_GROUP[g]}:</span>` : ''; return `${head}<a href="#ueben/${mode}/${sel}/${i}" ${i === n ? 'aria-current="page"' : ''}>${x(sc.title)}</a>`; }).join('')}</nav>
       <div class="dm-practice">
         <section class="dm-card">
-          <p class="dm-path-meta">Situation ${n + 1} von ${scenes.length}</p>
+          <p class="dm-path-meta">Situation ${pos + 1} von ${vis.length}</p>
           <h2>${x(s.title)}</h2>
           <figure class="dm-scene-img"><img src="assets/${x(s.image)}.webp" alt="" loading="lazy" onerror="this.parentNode.remove()"></figure>
-          <p class="dm-task">${x(s.task)}</p>
+          <p class="dm-task">${x(!writing && s.speak || s.task)}</p>
           <h3>${writing ? '1. Plane deinen Text' : '1. Sprich laut'}</h3>
           <ul class="dm-list">${s.prompts.map(t => `<li>${x(t)}</li>`).join('')}</ul>
           <details ${sel === 'A1' ? 'open' : ''}><summary>Satzanfänge helfen</summary><ul class="dm-starters">${s.starters.map(t => `<li>${x(t)}</li>`).join('')}</ul></details>
@@ -8551,8 +8556,8 @@ try {
       </div>
       ${writing ? '' : speechCoach()}
       <div class="dm-row dm-next">
-        <a class="dm-btn" href="#ueben/${mode}/${sel}/${(n + 1) % scenes.length}">Nächste Situation</a>
-        <a class="dm-btn dm-btn-quiet" href="#ueben/${writing ? 'sprechen' : 'schreiben'}/${sel}/${n}">${writing ? 'Diese Situation sprechen' : 'Diese Situation schreiben'}</a>
+        <a class="dm-btn" href="#ueben/${mode}/${sel}/${vis[(pos + 1) % vis.length]}">Nächste Situation</a>
+        <a class="dm-btn dm-btn-quiet" href="#ueben/${writing ? 'sprechen' : 'schreiben'}/${sel}/${writing ? n : writeIdx}">${writing ? 'Diese Situation sprechen' : 'Diese Situation schreiben'}</a>
         ${s.lesson ? `<a href="#lektion/${s.lesson}">Passende Lektion</a>` : ''}${writing ? ' · <a href="#schreiben/bausteine">Schreib-Bausteine</a>' : ''}
       </div>`);
     const curScene = $('.dm-scenes [aria-current]');
@@ -8670,7 +8675,7 @@ try {
       <div class="dm-head dm-head-art"><div><h1>Hören</h1><p class="dm-lead">Ansagen, Mailbox-Nachrichten, Gespräche und Radiobeiträge – mit Fragen und Lösungen. Die Texte sind mit natürlich klingenden KI-Stimmen vertont, verschiedene Figuren sprechen.</p></div><span class="dm-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
       <section class="dm-section"><div class="dm-section-head"><h2>Für den Anfang: kurze Hörtexte</h2><p>A1 bis B1 · Alltag und Beruf · ohne Prüfungsdruck</p></div>
         <div class="dm-paths">${Object.entries(DM.listening).map(([id, set]) => setCard(id, set, id === 'beruf' ? 'sky' : 'mint')).join('')}</div></section>
-      <section class="dm-section"><div class="dm-section-head"><h2>DTZ Hören – Übungssätze</h2><p>A2–B1 · alle vier Teile wie in der Prüfung</p></div>
+      <section class="dm-section"><div class="dm-section-head"><h2>DTZ Hören – Übungssätze</h2><p>A2–B1 · Sätze 1–4 mit allen vier Teilen wie in der Prüfung, Satz 5 wird noch ergänzt</p></div>
         <div class="dm-paths">${group('dtz').map(([id, s]) => setCard(id, s, 'sun')).join('')}</div></section>
       ${group('telcb1').length ? `<section class="dm-section"><div class="dm-section-head"><h2>telc B1 Hören – allgemein</h2><p>B1 · Radiomeldungen, Interview, Durchsagen – richtig oder falsch</p></div>
         <div class="dm-paths">${group('telcb1').map(([id, s]) => setCard(id, s, 'sky')).join('')}</div></section>` : ''}

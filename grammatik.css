@@ -514,6 +514,10 @@
   margin: 14px 0 0;
   line-height: 2;
 }
+.gr-result-links a {
+  display: inline-block;
+  padding: 12px 6px;
+}
 @media (max-width: 480px) {
   /* keep card text clear of the floating help button (#site-helper) */
   .gr-themes .gr-card {
