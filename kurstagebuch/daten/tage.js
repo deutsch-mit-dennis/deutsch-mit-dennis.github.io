@@ -1,5 +1,7 @@
 // Kurstagebuch – list of lesson days (newest first). Data contract: /kurstagebuch/SCHEMA.md
 window.KT_TAGE = [
+  { date: "2026-12-17", nr: 9, title: "Meine Familie – beim Arzt, zum Friseur, war und hatte", level: "A1",
+    teaser: "Das ist meine Familie: Eltern, Geschwister und Großeltern, sein oder ihr, mit und seit, wo, wohin und woher, beim Arzt oder zum Friseur, können und müssen, war und hatte." },
   { date: "2026-12-11", nr: 8, title: "Essen, Einkaufen, Einladung – Artikel und Fragen", level: "A1",
     teaser: "Was isst du gern? Regeln für der, die und das, W-Fragen und Ja/Nein-Fragen, wer oder wen, Essen und Trinken, einkaufen, den Tisch decken und Komplimente beim Essen." },
   { date: "2026-12-10", nr: 7, title: "Trennbare Verben – auf, zu, an, aus", level: "A1",
