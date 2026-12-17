@@ -5918,7 +5918,7 @@ T({
     "Das ist *das* Formular, *das* ich ausfüllen muss.",
     "Beim *E*ssen sprechen wir über die Arbeit.",
     "Ich wünsche dir alles *G*ute.",
-    "Wir wohnen in einer gro*ß*en Stra*ß*e am Flu*ss*.",
+    "Wir wohnen an einer gro*ß*en Stra*ß*e am Flu*ss*.",
   ],
   fehler: [
     ["Ich hoffe, das du Zeit hast.", "Ich hoffe, dass du Zeit hast.", "Hier werden zwei Sätze verbunden. „welches“ passt nicht → dass."],

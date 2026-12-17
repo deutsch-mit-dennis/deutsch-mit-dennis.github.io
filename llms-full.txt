@@ -290,7 +290,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (681 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (683 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ## Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2: Lieder hören, im Kurs lernen, Lernspiele, Prüfung üben (DTZ, telc, DTB, Leben in Deutschland). Ohne Anmeldung.
@@ -463,6 +463,8 @@ Automatisch aus der Sitemap erzeugt (681 Seiten, dazu 179 Arbeitsblätter als PD
 - [Übungen Tag 7: Trennbare Verben – auf, zu, an, aus](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-10/ueben/): Übungen zum Kurstag vom 10.12.2026 (A1): Trennbare Verben – auf, zu, an, aus. Mit sofortiger Rückmeldung, ideal für das Handy.
 - [Tag 8: Essen, Einkaufen, Einladung – Artikel und Fragen](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-11/): Kurstagebuch A1, Tag 8 (11.12.2026): Essen, Einkaufen, Einladung – Artikel und Fragen. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.
 - [Übungen Tag 8: Essen, Einkaufen, Einladung (A1)](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-11/ueben/): Übungen zum Kurstag vom 11.12.2026 (A1): Essen, Einkaufen, Einladung – Artikel und Fragen. Mit sofortiger Rückmeldung, ideal für das Handy.
+- [Tag 9: Meine Familie – beim Arzt, zum Friseur, war und hatte](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-17/): Kurstagebuch A1, Tag 9 (17.12.2026): Meine Familie – beim Arzt, zum Friseur, war und hatte. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.
+- [Übungen Tag 9: Meine Familie, beim Arzt, war und hatte (A1)](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-17/ueben/): Übungen zum Kurstag vom 17.12.2026 (A1): Meine Familie – beim Arzt, zum Friseur, war und hatte. Mit sofortiger Rückmeldung, ideal für das Handy.
 - [Kurstagebuch Integrationskurs A1 | Deutsch mit Dennis](https://deutsch-mit-dennis.de/kurstagebuch/): Kurstagebuch für den Integrationskurs A1: Protokoll jedes Kurstags mit Übersetzungen in 8 Sprachen und Übungen für das Handy. Kostenlos.
 
 ## laute
