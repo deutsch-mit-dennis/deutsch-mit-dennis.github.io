@@ -115,7 +115,7 @@ window.DMLazy = (() => {
     "dtz30.js?v=20261112a"
   ],
   "lieder": [
-    "lieder-data.js?v=20261210a"
+    "lieder-data.js?v=20261217a"
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",

@@ -1,0 +1,482 @@
+[
+ {
+  "id": "a1-16-mit-dem-bus-mit-der-bahn",
+  "level": "A1",
+  "title": "Mit dem Bus, mit der Bahn",
+  "theme": "Der Weg zur Arbeit: Verkehrsmittel, Uhrzeit, pünktlich sein",
+  "grammar": "Wie kommst du …? – mit + Dativ bei Verkehrsmitteln (mit dem Bus, mit der Bahn, mit dem Fahrrad), zu Fuß; fahren mit Vokalwechsel (ich fahre, du fährst, er fährt)",
+  "intro": "Montagmorgen, sieben Uhr – schnell zur Arbeit! Aber wie? In diesem Lied singst du: mit dem Bus, mit der Bahn, mit dem Fahrrad oder zu Fuß. Du übst auch: ich fahre, du fährst, er fährt.",
+  "lyrics": "[Verse 1]\nAm Montagmorgen, sieben Uhr,\nich muss los, ich habe keine Zeit.\nDie Tasche, der Schlüssel, die Jacke –\ndie Arbeit ist nicht weit.\n\n[Chorus]\nWie kommst du zur Arbeit?\nMit dem Bus, mit der Bahn!\nMit dem Auto, mit dem Fahrrad –\noder kommst du zu Fuß an?\nWie kommst du zur Arbeit?\nMit dem Bus, mit der Bahn!\nIch fahre, du fährst, er fährt –\nkomm, wir fangen an!\n\n[Verse 2]\nMeine Kollegin Anna\nfährt mit dem Fahrrad, auch im Regen.\nMein Kollege Sami\nfährt mit der U-Bahn – das geht schnell.\nUnd Frau Weber wohnt ganz nah,\nsie geht zu Fuß – nur zehn Minuten.\nUnd ich? Ich nehme heute den Bus,\nden Bus um sieben Uhr.\n\n[Chorus]\nWie kommst du zur Arbeit?\nMit dem Bus, mit der Bahn!\nMit dem Auto, mit dem Fahrrad –\noder kommst du zu Fuß an?\nWie kommst du zur Arbeit?\nMit dem Bus, mit der Bahn!\nIch fahre, du fährst, er fährt –\nkomm, wir fangen an!\n\n[Bridge]\nDer Bus kommt nicht. Oh nein!\nDie Bahn ist voll. Oh nein!\nKein Problem – ich nehme das Fahrrad.\nIch bin pünktlich, ich bin da!\nMit dem Zug, mit der Straßenbahn,\nmit dem Taxi, mit dem Bus,\nmit dem Fahrrad, mit dem Auto –\nund manchmal ganz zu Fuß.\n\n[Chorus]\nWie kommst du zur Arbeit?\nMit dem Bus, mit der Bahn!\nMit dem Auto, mit dem Fahrrad –\noder kommst du zu Fuß an?\nWie kommst du zur Arbeit?\nMit dem Bus, mit der Bahn!\nIch fahre, du fährst, er fährt –\nkomm, wir fangen an!\n\n[Outro]\nUnd wie kommst du nach Hause?\nMit dem Bus, mit der Bahn.\nGute Nacht – und morgen\nfangen wir wieder an.",
+  "vocab": [
+   [
+    "der Schlüssel, die Schlüssel",
+    "Damit macht man die Tür auf und zu."
+   ],
+   [
+    "Ich muss los!",
+    "Ich muss jetzt gehen."
+   ],
+   [
+    "weit",
+    "nicht nah; der Weg ist lang"
+   ],
+   [
+    "der Kollege, die Kollegen / die Kollegin, die Kolleginnen",
+    "Person, die mit dir zusammenarbeitet"
+   ],
+   [
+    "das Fahrrad, die Fahrräder",
+    "hat zwei Räder und keinen Motor"
+   ],
+   [
+    "die U-Bahn, die U-Bahnen",
+    "ein Zug in der Stadt, er fährt oft unter der Erde"
+   ],
+   [
+    "zu Fuß gehen",
+    "gehen, ohne Bus, Bahn, Auto oder Fahrrad"
+   ],
+   [
+    "voll",
+    "Es ist kein Platz mehr frei."
+   ],
+   [
+    "pünktlich",
+    "genau zur richtigen Zeit, nicht zu spät"
+   ],
+   [
+    "anfangen (wir fangen an)",
+    "beginnen"
+   ]
+  ],
+  "tf": [
+   [
+    "Die Person muss am Montag um sieben Uhr los.",
+    true,
+    ""
+   ],
+   [
+    "Anna fährt mit dem Auto zur Arbeit.",
+    false,
+    "Sie fährt mit dem Fahrrad, auch im Regen."
+   ],
+   [
+    "Sami fährt mit der U-Bahn.",
+    true,
+    ""
+   ],
+   [
+    "Frau Weber wohnt weit weg von der Arbeit.",
+    false,
+    "Sie wohnt ganz nah und geht zu Fuß."
+   ],
+   [
+    "Der Bus kommt nicht, aber die Person ist pünktlich.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Bright ska-pop, 112 BPM, cheerful male lead, group shouts, offbeat guitar, horns, organ, bass. German lyrics, very clear articulation, every word understandable. Simple catchy chorus.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Die Tasche, der ___, die Jacke –",
+    "fährt mit dem ___, auch im Regen.",
+    "fährt mit der U-Bahn – das geht ___.",
+    "sie geht zu ___ – nur zehn Minuten.",
+    "Die Bahn ist ___. Oh nein!"
+   ],
+   "solutions": [
+    "Schlüssel",
+    "Fahrrad",
+    "schnell",
+    "Fuß",
+    "voll"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – mit dem, mit der oder zu Fuß?",
+   "instruction": "Ergänze mit dem, mit der oder zu. der Bus, der Zug, das Auto, das Fahrrad: mit dem. die Bahn, die U-Bahn, die Straßenbahn: mit der. Ohne Verkehrsmittel: zu Fuß.",
+   "items": [
+    "Ich fahre ___ Bus zur Arbeit.",
+    "Anna fährt ___ Fahrrad.",
+    "Sami fährt ___ U-Bahn.",
+    "Frau Weber geht ___ Fuß.",
+    "Wir fahren ___ Straßenbahn in die Stadt.",
+    "Er kommt ___ Zug aus Berlin."
+   ],
+   "solutions": [
+    "Ich fahre mit dem Bus zur Arbeit.",
+    "Anna fährt mit dem Fahrrad.",
+    "Sami fährt mit der U-Bahn.",
+    "Frau Weber geht zu Fuß.",
+    "Wir fahren mit der Straßenbahn in die Stadt.",
+    "Er kommt mit dem Zug aus Berlin."
+   ]
+  },
+  "suno": "5f6894ce-ea2c-4dcf-b078-2eece4cea615"
+ },
+ {
+  "id": "a2-16-den-blauen-oder-den-roten",
+  "level": "A2",
+  "title": "Den blauen oder den roten?",
+  "theme": "Im Kaufhaus: Kleidung aussuchen, anprobieren und umtauschen",
+  "grammar": "Adjektivdeklination nach dem bestimmten Artikel im Nominativ und Akkusativ (der blaue Pullover – den blauen Pullover, die grüne Mütze, das weiße Hemd, die schwarzen Schuhe); Fragewort welcher/welchen/welche/welches",
+  "intro": "Samstag im Kaufhaus: Der blaue Pullover ist weich, der rote ist warm – welchen nehme ich? Mit diesem Lied übst du Adjektive nach der, die, das: der blaue Pullover, aber: Ich nehme den blauen Pullover.",
+  "lyrics": "[Verse 1]\nSamstag im Kaufhaus, so viele Farben,\nich suche einen Pullover für den Winter.\nDa hängen zwei: Der blaue ist weich,\nder rote ist schön, aber teurer.\nDie Verkäuferin fragt: „Welcher gefällt Ihnen?\nProbieren Sie doch beide an!“\nIch stehe lange in der Kabine:\nWelchen nehme ich dann?\n\n[Chorus]\nDen blauen oder den roten?\nDen dicken oder den dünnen?\nDer blaue Pullover ist so weich,\nder rote Pullover ist so warm.\nWelchen nehme ich? Welchen nehme ich?\nIch kann mich nicht entscheiden!\nDen blauen oder den roten?\nAch, ich nehme einfach beide!\n\n[Verse 2]\nAm Montag bin ich wieder da\nmit der Tüte und dem Kassenbon.\n„Der rote Pullover ist leider zu eng.\nKann ich ihn bitte umtauschen?“\nUnd dann sehe ich die grüne Mütze,\nden grauen Schal, das weiße Hemd …\nDie Verkäuferin lacht: „Welche Mütze?\nWelchen Schal? Welches Hemd?“\n\n[Chorus]\nDen blauen oder den roten?\nDen dicken oder den dünnen?\nDer blaue Pullover ist so weich,\nder rote Pullover ist so warm.\nWelchen nehme ich? Welchen nehme ich?\nIch kann mich nicht entscheiden!\nDen blauen oder den roten?\nAch, ich nehme einfach beide!\n\n[Bridge]\nDer blaue, die grüne, das weiße –\nden blauen, die grüne, das weiße.\nDie neuen Schuhe, die alten Schuhe –\ndie schwarzen Schuhe passen gut!\n\n[Chorus]\nDen blauen oder den roten?\nDen dicken oder den dünnen?\nDer blaue Pullover ist so weich,\nder rote Pullover ist so warm.\nWelchen nehme ich? Welchen nehme ich?\nIch kann mich nicht entscheiden!\nDen blauen oder den roten?\nAch, ich nehme einfach beide!\n\n[Outro]\nDen blauen oder den roten?\nHeute trage ich den blauen.\nUnd den roten?\nDen roten tausche ich um.",
+  "vocab": [
+   [
+    "das Kaufhaus, die Kaufhäuser",
+    "ein großes Geschäft mit vielen Abteilungen, z. B. Kleidung, Schuhe, Spielzeug"
+   ],
+   [
+    "weich",
+    "nicht hart; angenehm auf der Haut"
+   ],
+   [
+    "anprobieren (probiert an)",
+    "Kleidung anziehen und testen, ob sie passt"
+   ],
+   [
+    "die Kabine, die Kabinen",
+    "kleiner Raum im Geschäft: Hier probiert man Kleidung an."
+   ],
+   [
+    "sich entscheiden (entscheidet sich)",
+    "aus mehreren Dingen eins wählen"
+   ],
+   [
+    "die Tüte, die Tüten",
+    "Tasche aus Papier oder Plastik für den Einkauf"
+   ],
+   [
+    "der Kassenbon, die Kassenbons",
+    "kleiner Zettel von der Kasse: Was hast du gekauft? Was hat es gekostet?"
+   ],
+   [
+    "eng",
+    "zu klein, nicht bequem"
+   ],
+   [
+    "umtauschen (tauscht um)",
+    "etwas Gekauftes zurückbringen und etwas anderes oder das Geld bekommen"
+   ],
+   [
+    "der Schal, die Schals",
+    "Man trägt ihn im Winter um den Hals."
+   ]
+  ],
+  "tf": [
+   [
+    "Die Person sucht einen Pullover für den Sommer.",
+    false,
+    "Sie sucht einen Pullover für den Winter."
+   ],
+   [
+    "Der rote Pullover ist teurer als der blaue.",
+    true,
+    ""
+   ],
+   [
+    "Die Verkäuferin sagt: Probieren Sie beide an!",
+    true,
+    ""
+   ],
+   [
+    "Am Montag ist der blaue Pullover zu eng.",
+    false,
+    "Der rote Pullover ist zu eng."
+   ],
+   [
+    "Die Person tauscht den roten Pullover um.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Retro 60s beat pop, 124 BPM, playful female lead, doo-wop backing vocals, twangy guitar, organ, handclaps. German lyrics, very clear articulation, every word understandable. Fun, catchy.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Der blaue ist ___,",
+    "Ich stehe lange in der ___:",
+    "mit der Tüte und dem ___.",
+    "Und dann sehe ich die grüne ___,",
+    "die schwarzen ___ passen gut!"
+   ],
+   "solutions": [
+    "weich",
+    "Kabine",
+    "Kassenbon",
+    "Mütze",
+    "Schuhe"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – der blaue Pullover, den blauen Pullover",
+   "instruction": "Ergänze die Endung -e oder -en. Nach der, die, das (Nominativ) und nach die, das (Akkusativ): -e. Nach den (Akkusativ maskulin) und im Plural: -en.",
+   "items": [
+    "Der blau___ Pullover ist sehr weich.",
+    "Ich nehme den rot___ Pullover.",
+    "Die grün___ Mütze gefällt mir.",
+    "Ich kaufe das weiß___ Hemd.",
+    "Wie findest du den grau___ Schal?",
+    "Die schwarz___ Schuhe passen gut."
+   ],
+   "solutions": [
+    "Der blaue Pullover ist sehr weich.",
+    "Ich nehme den roten Pullover.",
+    "Die grüne Mütze gefällt mir.",
+    "Ich kaufe das weiße Hemd.",
+    "Wie findest du den grauen Schal?",
+    "Die schwarzen Schuhe passen gut."
+   ]
+  },
+  "suno": "ebaf3df0-8981-4f1d-9371-48ba1f589e3b"
+ },
+ {
+  "id": "b1-16-unser-neuer-kollege",
+  "level": "B1",
+  "title": "Unser neuer Kollege",
+  "theme": "Erster Arbeitstag im Lager: einen neuen Kollegen begrüßen, einarbeiten, im Team helfen",
+  "grammar": "N-Deklination (der Kollege – den Kollegen – dem Kollegen – des Kollegen; der Kunde, der Praktikant, der Nachbar, der Mensch; Herr – Herrn)",
+  "intro": "Erster Arbeitstag im Lager: Herr Haddad ist neu, und das ganze Team hilft ihm. Mit diesem Lied übst du die n-Deklination: der Kollege, den Kollegen, dem Kollegen, des Kollegen.",
+  "lyrics": "[Verse 1]\nHeute früh um sechs im Lager\nwartet jemand an der Tür.\nDer Chef sagt: „Darf ich vorstellen? Herr Haddad,\nunser neuer Kollege. Er ist ab heute hier.“\nIch gebe dem Kollegen die Hand,\nich zeige dem Kollegen den Raum,\ndie Spinde, die Kaffeemaschine –\ner ist nervös, doch man sieht es kaum.\n\n[Chorus]\nWillkommen, willkommen bei uns im Team!\nWir zeigen dem Kollegen, wie alles geht.\nFrag den Kollegen, frag den Nachbarn,\nwir sind für dich da, früh und spät.\nJeder Mensch war einmal neu,\nkein Anfang ist wirklich leicht.\nGib dem Menschen neben dir die Hand –\ndann ist das Ziel bald erreicht.\n\n[Verse 2]\nAm Mittag kommt noch ein Praktikant,\nein Schüler, ruhig und noch jung.\nUnd wer erklärt dem Praktikanten den Scanner?\nDer neue Kollege – mit viel Schwung!\nAm Nachmittag ruft ein Kunde an,\ner spricht sehr schnell und ist nicht froh.\nHerr Haddad hört dem Kunden zu,\nbleibt freundlich, ruhig und hilft ihm so.\n\n[Chorus]\nWillkommen, willkommen bei uns im Team!\nWir zeigen dem Kollegen, wie alles geht.\nFrag den Kollegen, frag den Nachbarn,\nwir sind für dich da, früh und spät.\nJeder Mensch war einmal neu,\nkein Anfang ist wirklich leicht.\nGib dem Menschen neben dir die Hand –\ndann ist das Ziel bald erreicht.\n\n[Bridge]\nDer Kollege – den Kollegen – dem Kollegen,\nder Kunde – den Kunden – dem Kunden,\nder Mensch – den Menschen – dem Menschen:\nimmer mit n, immer mit n!\n„Danke, Herr Haddad!“ – Wir danken Herrn Haddad.\n\n[Chorus]\nWillkommen, willkommen bei uns im Team!\nWir zeigen dem Kollegen, wie alles geht.\nFrag den Kollegen, frag den Nachbarn,\nwir sind für dich da, früh und spät.\nJeder Mensch war einmal neu,\nkein Anfang ist wirklich leicht.\nGib dem Menschen neben dir die Hand –\ndann ist das Ziel bald erreicht.\n\n[Outro]\nUm zwei Uhr ist Feierabend.\nDas Fahrrad des Kollegen steht neben meinem Rad.\nIch sage dem Kollegen: „Bis morgen!“ –\nUnd er sagt: „Danke für den Tag.“",
+  "vocab": [
+   [
+    "das Lager, die Lager",
+    "großer Raum oder große Halle: Hier liegen Waren, bevor sie verschickt werden."
+   ],
+   [
+    "jemanden vorstellen (stellt vor)",
+    "sagen, wer eine Person ist: „Darf ich vorstellen? Das ist …“"
+   ],
+   [
+    "der Spind, die Spinde",
+    "kleiner Schrank bei der Arbeit für Jacke und Tasche"
+   ],
+   [
+    "nervös",
+    "unruhig, ein bisschen ängstlich"
+   ],
+   [
+    "der Praktikant, die Praktikanten / die Praktikantin",
+    "Person, die für kurze Zeit in einem Betrieb arbeitet und lernt"
+   ],
+   [
+    "mit viel Schwung",
+    "mit viel Energie und guter Laune"
+   ],
+   [
+    "der Kunde, die Kunden / die Kundin",
+    "Person, die etwas kauft oder bestellt"
+   ],
+   [
+    "jemandem zuhören (hört zu)",
+    "genau hören, was eine Person sagt"
+   ],
+   [
+    "ein Ziel erreichen",
+    "schaffen, was man geplant hat"
+   ],
+   [
+    "der Feierabend",
+    "das Ende des Arbeitstages"
+   ]
+  ],
+  "tf": [
+   [
+    "Herr Haddad ist der neue Chef im Lager.",
+    false,
+    "Er ist der neue Kollege. Der Chef stellt ihn vor."
+   ],
+   [
+    "Herr Haddad ist nervös, aber man sieht es kaum.",
+    true,
+    ""
+   ],
+   [
+    "Der Praktikant erklärt Herrn Haddad den Scanner.",
+    false,
+    "Herr Haddad erklärt dem Praktikanten den Scanner."
+   ],
+   [
+    "Ein Kunde ruft an und ist nicht froh.",
+    true,
+    ""
+   ],
+   [
+    "Um zwei Uhr ist Feierabend.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Warm Afro-pop, 102 BPM, friendly male and female duet, highlife guitar, light percussion, bass, choir in chorus. German lyrics, very clear articulation, every word understandable. Uplifting.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Heute früh um sechs im ___",
+    "die ___, die Kaffeemaschine –",
+    "kein ___ ist wirklich leicht.",
+    "Am Mittag kommt noch ein ___,",
+    "Um zwei Uhr ist ___."
+   ],
+   "solutions": [
+    "Lager",
+    "Spinde",
+    "Anfang",
+    "Praktikant",
+    "Feierabend"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – n-Deklination: der Kollege, den Kollegen",
+   "instruction": "Ergänze das Nomen in der richtigen Form. Diese maskulinen Nomen bekommen im Akkusativ, Dativ und Genitiv -n oder -en: der Kollege, den Kollegen, dem Kollegen, des Kollegen. Genauso: Kunde, Praktikant, Nachbar, Mensch, Herr (Herrn).",
+   "items": [
+    "Frag doch den ___! (Nachbar)",
+    "Herr Haddad hört dem ___ zu. (Kunde)",
+    "Wer erklärt dem ___ den Scanner? (Praktikant)",
+    "Gib dem ___ neben dir die Hand. (Mensch)",
+    "Wir danken ___ Haddad. (Herr)",
+    "Das Fahrrad des ___ steht neben meinem Rad. (Kollege)"
+   ],
+   "solutions": [
+    "Frag doch den Nachbarn!",
+    "Herr Haddad hört dem Kunden zu.",
+    "Wer erklärt dem Praktikanten den Scanner?",
+    "Gib dem Menschen neben dir die Hand.",
+    "Wir danken Herrn Haddad.",
+    "Das Fahrrad des Kollegen steht neben meinem Rad."
+   ]
+  },
+  "suno": "336e1982-ce74-4709-8ac8-343afdc3f7cd"
+ },
+ {
+  "id": "b2-16-indem-ich-weitergehe",
+  "level": "B2",
+  "title": "Indem ich weitergehe",
+  "theme": "Anerkennung des ausländischen Berufsabschlusses: Antrag, Anpassungslehrgang, Fachsprache, Neustart im Beruf",
+  "grammar": "Modale und instrumentale Nebensätze und Infinitivkonstruktionen (indem, dadurch dass, ohne dass / ohne … zu, anstatt … zu); Fragen mit wie und wodurch",
+  "intro": "Zwölf Jahre Pflegefachkraft – und in Deutschland ist das Diplom nicht anerkannt. Aufgeben? Nein. Mit diesem Lied übst du Sätze mit indem, dadurch dass, ohne … zu und anstatt … zu.",
+  "lyrics": "[Verse 1]\nZwölf Jahre lang war ich Pflegefachkraft,\nin meiner Stadt kannte man mein Gesicht.\nHier lag mein Diplom in einer Mappe –\ngestempelt, übersetzt, doch anerkannt war es nicht.\nIch hätte aufgeben können, ganz leise,\nohne dass es irgendwem aufgefallen wäre.\nDoch ich habe angefangen, indem ich fragte:\nWo stelle ich den Antrag? Wer erklärt mir den Weg?\n\n[Chorus]\nIndem ich weitergehe, wird der Weg zu meinem Weg.\nDadurch, dass ich falle, lerne ich, wie man aufsteht.\nIch gehe, ohne zu wissen, wie lange es dauert,\nstatt zu warten, bis mich jemand trägt.\nIndem ich weitergehe, Schritt für Schritt,\nnehme ich mein altes Leben mit.\n\n[Verse 2]\nEin Jahr lang Anpassungslehrgang,\nmorgens Station, abends Fachvokabular.\nDadurch, dass meine Kollegin mich korrigierte,\nwurde mir vieles von Woche zu Woche klar.\nAnstatt mich für meine Fehler zu schämen,\nhabe ich sie aufgeschrieben, Nacht für Nacht.\nUnd eines Morgens lag der Bescheid im Briefkasten:\n„Anerkannt.“ – Ich habe geweint und gelacht.\n\n[Chorus]\nIndem ich weitergehe, wird der Weg zu meinem Weg.\nDadurch, dass ich falle, lerne ich, wie man aufsteht.\nIch gehe, ohne zu wissen, wie lange es dauert,\nstatt zu warten, bis mich jemand trägt.\nIndem ich weitergehe, Schritt für Schritt,\nnehme ich mein altes Leben mit.\n\n[Bridge]\nWie schafft man das? – Indem man nicht allein bleibt.\nWodurch wird es leichter? – Dadurch, dass man fragt.\nMan kommt nicht an, ohne einmal zu stolpern,\ndoch wer stolpert, der hat schon etwas gewagt.\n\n[Chorus]\nIndem ich weitergehe, wird der Weg zu meinem Weg.\nDadurch, dass ich falle, lerne ich, wie man aufsteht.\nIch gehe, ohne zu wissen, wie lange es dauert,\nstatt zu warten, bis mich jemand trägt.\nIndem ich weitergehe, Schritt für Schritt,\nnehme ich mein altes Leben mit.\n\n[Outro]\nHeute stehe ich auf Station,\ndie neue Kollegin sieht mich fragend an.\nIch sage: „Du schaffst das – indem du weitergehst.“\nUnd sie fängt an.",
+  "vocab": [
+   [
+    "die Pflegefachkraft, die Pflegefachkräfte",
+    "ausgebildete Person, die kranke oder alte Menschen pflegt"
+   ],
+   [
+    "anerkennen (erkennt an, hat anerkannt)",
+    "offiziell bestätigen, dass ein Abschluss aus dem Ausland hier gilt"
+   ],
+   [
+    "aufgeben (gibt auf)",
+    "nicht mehr weitermachen, ein Ziel nicht mehr verfolgen"
+   ],
+   [
+    "einen Antrag stellen",
+    "bei einer Behörde schriftlich um etwas bitten"
+   ],
+   [
+    "der Anpassungslehrgang, die Anpassungslehrgänge",
+    "Kurs mit Praxis, der fehlende Teile einer ausländischen Ausbildung ausgleicht"
+   ],
+   [
+    "die Station, die Stationen",
+    "Abteilung im Krankenhaus, z. B. die Kinderstation"
+   ],
+   [
+    "sich schämen für + Akk.",
+    "sich schlecht fühlen, weil man einen Fehler gemacht hat"
+   ],
+   [
+    "der Bescheid, die Bescheide",
+    "offizielle schriftliche Antwort einer Behörde"
+   ],
+   [
+    "stolpern (ist gestolpert)",
+    "mit dem Fuß an etwas hängen bleiben und fast fallen; hier auch: einen Fehler machen"
+   ],
+   [
+    "etwas wagen",
+    "etwas tun, obwohl es schwierig oder riskant ist"
+   ]
+  ],
+  "tf": [
+   [
+    "Die Person war zwölf Jahre lang Pflegefachkraft.",
+    true,
+    ""
+   ],
+   [
+    "In Deutschland wurde ihr Diplom sofort anerkannt.",
+    false,
+    "Das Diplom war übersetzt und gestempelt, aber nicht anerkannt."
+   ],
+   [
+    "Der Anpassungslehrgang dauerte ein Jahr.",
+    true,
+    ""
+   ],
+   [
+    "Sie hat sich für ihre Fehler geschämt und nicht mehr darüber gesprochen.",
+    false,
+    "Anstatt sich zu schämen, hat sie ihre Fehler aufgeschrieben."
+   ],
+   [
+    "Am Ende macht sie einer neuen Kollegin Mut.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Cinematic alt-pop ballad, 84 BPM, strong female lead, piano, strings, building drums, anthem chorus. German lyrics, very clear articulation, every word understandable. Hopeful, emotional.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Hier lag mein ___ in einer Mappe –",
+    "Wo stelle ich den ___?",
+    "morgens Station, abends ___.",
+    "Und eines Morgens lag der ___ im Briefkasten:",
+    "Man kommt nicht an, ohne einmal zu ___,"
+   ],
+   "solutions": [
+    "Diplom",
+    "Antrag",
+    "Fachvokabular",
+    "Bescheid",
+    "stolpern"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – indem, dadurch dass, ohne … zu, anstatt … zu",
+   "instruction": "Verbinde die zwei Sätze mit dem Wort in Klammern. indem / dadurch dass: Wie? Wodurch? (das Mittel). ohne … zu / ohne dass: Etwas passiert nicht. anstatt … zu: Man tut etwas anderes. Den Infinitiv mit zu benutzt man nur, wenn beide Sätze dasselbe Subjekt haben.",
+   "items": [
+    "Sie hat angefangen. Sie hat gefragt. (indem)",
+    "Meine Kollegin korrigiert mich. Ich lerne viel. (dadurch, dass)",
+    "Ich gehe weiter. Ich weiß nicht, wie lange es dauert. (ohne … zu)",
+    "Sie wartet nicht. Sie stellt den Antrag. (anstatt … zu)",
+    "Er ist gegangen. Niemand hat es gemerkt. (ohne dass)",
+    "Wie schafft man das? Man bleibt nicht allein. (indem)"
+   ],
+   "solutions": [
+    "Sie hat angefangen, indem sie gefragt hat.",
+    "Dadurch, dass meine Kollegin mich korrigiert, lerne ich viel.",
+    "Ich gehe weiter, ohne zu wissen, wie lange es dauert.",
+    "Anstatt zu warten, stellt sie den Antrag.",
+    "Er ist gegangen, ohne dass es jemand gemerkt hat.",
+    "Man schafft das, indem man nicht allein bleibt."
+   ]
+  },
+  "suno": "946fde45-68d5-4aef-899e-760594f5a798"
+ }
+]

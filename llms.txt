@@ -8,7 +8,7 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 
 ## Startseite: sechs Bereiche
 Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1, meist am Handy):
-- [Musik hören](https://deutsch-mit-dennis.de/lieder/): 75 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen; Texte von Dennis, Musik und Gesang mit KI erstellt
+- [Musik hören](https://deutsch-mit-dennis.de/lieder/): 79 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen; Texte von Dennis, Musik und Gesang mit KI erstellt
 - [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0–B2 in kleinen Schritten; Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten)
 - [Üben](https://deutsch-mit-dennis.de/grammatik/): Grammatik gezielt üben, mit Erklärung und Aufgaben
 - [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Bücher mit Geschichten zum Lesen und Lernen
@@ -71,7 +71,7 @@ Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
 - [Tages-Challenge](https://deutsch-mit-dennis.de/challenge/): tägliche Kurzübung
 
 ## Lieder
-- [Deutsch mit Liedern](https://deutsch-mit-dennis.de/lieder/): 75 eigene Lernlieder A1–C1 mit Text, Aufgaben und Lösungen
+- [Deutsch mit Liedern](https://deutsch-mit-dennis.de/lieder/): 79 eigene Lernlieder A1–C1 mit Text, Aufgaben und Lösungen
 - [Alle Lieder](https://deutsch-mit-dennis.de/lieder/alle/): Gesamtübersicht
 
 ## Material und Lernpakete
