@@ -13,11 +13,12 @@
   const THEMES = [
     { key: "verben", name: "Verben", ids: ["a1-praesens", "a1-haben-sein", "a1-trennbare-verben", "a1-modalverben", "a1-imperativ", "a2-trennbare-verben", "a2-reflexive-verben", "b1-konjunktiv2", "b1-passiv"] },
     { key: "zeiten", name: "Zeiten: gestern, heute, morgen", ids: ["uhrzeit", "zeitangaben", "a1-perfekt", "a2-praeteritum-war-hatte", "futur", "b1-praeteritum", "plusquamperfekt"] },
-    { key: "artikel", name: "Artikel, Nomen und Fälle", ids: ["artikel-genus", "personalpronomen", "a1-plural", "a1-possessiv", "a2-kasus", "b1-genitiv"] },
+    { key: "artikel", name: "Artikel, Nomen und Fälle", ids: ["artikel-genus", "personalpronomen", "a1-plural", "a1-possessiv", "a2-kasus", "b1-genitiv", "a2-komposita"] },
     { key: "praep", name: "Präpositionen", ids: ["a1-lokale-praepositionen", "a2-praepositionen-dativ-akkusativ", "a2-wechselpraepositionen", "b1-verben-praepositionen"] },
-    { key: "fragen", name: "Fragen und Nein sagen", ids: ["a1-fragen", "a1-negation"] },
-    { key: "saetze", name: "Sätze bauen und verbinden", ids: ["wortstellung", "a1-konnektoren", "a2-dass-wenn", "a2-weil-denn", "b1-als-wenn", "b1-relativsatz", "b1-um-zu-damit", "infinitiv-zu"] },
+    { key: "fragen", name: "Fragen und Nein sagen", ids: ["a1-fragen", "a1-negation", "b1-indirekte-fragen"] },
+    { key: "saetze", name: "Sätze bauen und verbinden", ids: ["wortstellung", "a1-konnektoren", "a2-dass-wenn", "a2-weil-denn", "b1-als-wenn", "b1-relativsatz", "b1-um-zu-damit", "infinitiv-zu", "b1-obwohl-trotzdem"] },
     { key: "adj", name: "Adjektive und Vergleiche", ids: ["a2-komparativ", "a2-adjektivendungen", "b2-partizipialattribute"] },
+    { key: "schreiben", name: "Richtig schreiben", ids: ["rechtschreibung"] },
     { key: "profi", name: "Für Fortgeschrittene", ids: ["b2-indirekte-rede", "b2-nominalisierung", "b2-passiv-modalverb"] },
   ];
   const themeOf = (id) =>

@@ -33,6 +33,17 @@
     return out;
   }
   DM.diktatDiff = diff; // for tests
+  /* spelling mistakes the grammar topic "rechtschreibung" explains: upper/lower case, das/dass, ss/ß */
+  const RULE = '#grammatik/rechtschreibung';
+  const ssKey = s => low(s).replace(/ß/g, 'ss');
+  function spellHint(d) {
+    const cs = d.some(t => t.cs);
+    const other = d.some(t => t.bad && t.bad !== '___' && low(t.bad) !== low(t.w) &&
+      ((/^dass?$/.test(low(t.w)) && /^dass?$/.test(low(t.bad))) || ssKey(t.w) === ssKey(t.bad)));
+    if (!cs && !other) return '';
+    return `<p class="dm-small">${cs ? 'Achte auf große und kleine Buchstaben. ' : ''}<a href="${RULE}">Regel ansehen: das/dass, groß/klein, ss/ß</a></p>`;
+  }
+  DM.diktatSpellHint = spellHint; // for tests
 
   const crumbs = lv => DM.crumbs([['Üben', '#ueben'], ['Diktat', '#diktat'], [lv]]);
   function hub() {
@@ -121,7 +132,7 @@
         fields.concat(...document.querySelectorAll('.dk-keys button')).forEach(el => { el.disabled = true; });
         $('#dk-check').hidden = $('#dk-skip').hidden = true;
         $('#dk-res').innerHTML = `<p class="${ok ? 'dk-ok' : 'dk-no'}"><b>${ok ? '✓ Richtig!' : 'Noch nicht ganz richtig.'}</b></p>
-          ${ok ? '' : `<p class="dk-diff" lang="de">${d.map(t => t.extra ? `<del><span class="dm-sr">falsch: </span>${x(t.extra)}</del>` : t.ok ? x(t.w) : `${t.bad && t.bad !== '___' ? `<del><span class="dm-sr">falsch: </span>${x(t.bad)}</del> ` : ''}<mark><span class="dm-sr">richtig: </span>${x(t.w)}</mark>`).join(' ')}</p>${d.some(t => t.cs) ? '<p class="dm-small">Achte auf große und kleine Buchstaben.</p>' : ''}`}
+          ${ok ? '' : `<p class="dk-diff" lang="de">${d.map(t => t.extra ? `<del><span class="dm-sr">falsch: </span>${x(t.extra)}</del>` : t.ok ? x(t.w) : `${t.bad && t.bad !== '___' ? `<del><span class="dm-sr">falsch: </span>${x(t.bad)}</del> ` : ''}<mark><span class="dm-sr">richtig: </span>${x(t.w)}</mark>`).join(' ')}</p>${spellHint(d)}`}
           <p class="dm-small">Richtiger Satz:</p><p class="dk-sol" lang="de">${x(text)}</p><p class="dm-actions"><button type="button" class="dm-btn" id="dk-next">Weiter</button></p>`;
         $('#dk-next').onkeydown = e => { if (e.repeat) e.preventDefault(); };
         $('#dk-next').onclick = () => { n++; step(); focusH(); };

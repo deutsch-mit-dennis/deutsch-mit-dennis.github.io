@@ -48,13 +48,13 @@ window.DMLazy = (() => {
     "bild.js?v=20261113q"
   ],
   "grammatik": [
-    "grammatik-data.js?v=20261216a",
-    "grammatik-links.js?v=20261210tv1",
-    "grammatik.js?v=20261216a"
+    "grammatik-data.js?v=20261217gr",
+    "grammatik-links.js?v=20261217gr",
+    "grammatik.js?v=20261217gr"
   ],
   "beruf2": [
     "beruf-b2-data.js?v=20261216a",
-    "grammatik.js?v=20261216a"
+    "grammatik.js?v=20261217gr"
   ],
   "laute": [
     "laute.js?v=20261111n"
@@ -118,7 +118,7 @@ window.DMLazy = (() => {
   ],
   "diktat": [
     "diktat-data.js?v=20261124c",
-    "diktat.js?v=20261124c"
+    "diktat.js?v=20261217gr"
   ],
   "verben": [
     "verben-data.js?v=20261124c",

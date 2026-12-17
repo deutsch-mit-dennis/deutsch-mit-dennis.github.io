@@ -64,6 +64,10 @@ KW = {
     "b2-passiv-modalverb": r"Passiv mit Modalverb|Passiversatz",
     "b2-partizipialattribute": r"^Partizip I und|^Partizipialattribute",
     "uhrzeit": r"^Uhrzeit",
+    "b1-indirekte-fragen": r"^Indirekte Fragen",
+    "b1-obwohl-trotzdem": r"deshalb, deswegen, trotzdem|obwohl, trotzdem|weil, dass, wenn, obwohl",
+    "a2-komposita": r"Komposita|zusammengesetzte Nomen",
+    "rechtschreibung": r"Rechtschreibung|das oder dass",
 }
 
 # manual extras: games (spiele/<id>), Erste-Schritte topics, other site pages
@@ -90,6 +94,7 @@ PAGE = {  # other existing pages: (href, icon, kind, label)
     "a2-trennbare-verben": ("#grammatik/a1-trennbare-verben", "◀", "Teil 1 (A1)", "Trennbare Verben: Ich stehe auf."),
     "a1-perfekt": ("#verben", "📋", "Liste", "Unregelmäßige Verben"),
     "b1-praeteritum": ("#verben", "📋", "Liste", "Unregelmäßige Verben"),
+    "rechtschreibung": ("#diktat", "✍️", "Weiter üben", "Diktat: Hör zu und schreib richtig"),
 }
 # PIN: force a song id / worksheet file, or None to show no song / worksheet for that topic
 PIN_SONG = {
