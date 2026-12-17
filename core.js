@@ -6405,7 +6405,7 @@ try {
       tile_learn: "Lernen",
       tile_learn_s: "Kurs Schritt für Schritt",
       tile_practice: "Üben",
-      tile_practice_s: "Grammatik gezielt",
+      tile_practice_s: "Grammatik, Diktat, Schreiben",
       tile_play: "Spielen",
       tile_play_s: "Lino, Mikula und mehr",
       tile_exam: "Prüfung",
@@ -6476,7 +6476,7 @@ try {
       tile_learn: "Learn",
       tile_learn_s: "Course step by step",
       tile_practice: "Practice",
-      tile_practice_s: "Grammar by topic",
+      tile_practice_s: "Grammar, dictation, writing",
       tile_play: "Play",
       tile_play_s: "Lino, Mikula and more",
       tile_exam: "Exam",
@@ -6547,7 +6547,7 @@ try {
       tile_learn: "Вчитися",
       tile_learn_s: "Курс крок за кроком",
       tile_practice: "Вправи",
-      tile_practice_s: "Граматика за темами",
+      tile_practice_s: "Граматика, диктант, письмо",
       tile_play: "Грати",
       tile_play_s: "Lino, Mikula та інше",
       tile_exam: "Іспит",
@@ -6618,7 +6618,7 @@ try {
       tile_learn: "Учиться",
       tile_learn_s: "Курс шаг за шагом",
       tile_practice: "Упражнения",
-      tile_practice_s: "Грамматика по темам",
+      tile_practice_s: "Грамматика, диктант, письмо",
       tile_play: "Играть",
       tile_play_s: "Lino, Mikula и другие",
       tile_exam: "Экзамен",
@@ -6689,7 +6689,7 @@ try {
       tile_learn: "تعلّم",
       tile_learn_s: "دورة خطوة بخطوة",
       tile_practice: "تمارين",
-      tile_practice_s: "القواعد حسب الموضوع",
+      tile_practice_s: "القواعد، الإملاء، الكتابة",
       tile_play: "العب",
       tile_play_s: "Lino وMikula والمزيد",
       tile_exam: "الامتحان",
@@ -6760,7 +6760,7 @@ try {
       tile_learn: "Öğren",
       tile_learn_s: "Adım adım kurs",
       tile_practice: "Alıştırma",
-      tile_practice_s: "Konuya göre dilbilgisi",
+      tile_practice_s: "Dilbilgisi, dikte, yazma",
       tile_play: "Oyna",
       tile_play_s: "Lino, Mikula ve fazlası",
       tile_exam: "Sınav",
@@ -6831,7 +6831,7 @@ try {
       tile_learn: "یادگیری",
       tile_learn_s: "دوره قدم به قدم",
       tile_practice: "تمرین",
-      tile_practice_s: "دستور زبان بر اساس موضوع",
+      tile_practice_s: "دستور زبان، دیکته، نوشتن",
       tile_play: "بازی",
       tile_play_s: "Lino، Mikula و بیشتر",
       tile_exam: "آزمون",
@@ -6902,7 +6902,7 @@ try {
       tile_learn: "Aprender",
       tile_learn_s: "Curso paso a paso",
       tile_practice: "Practicar",
-      tile_practice_s: "Gramática por temas",
+      tile_practice_s: "Gramática, dictado, escritura",
       tile_play: "Jugar",
       tile_play_s: "Lino, Mikula y más",
       tile_exam: "Examen",
@@ -6973,7 +6973,7 @@ try {
       tile_learn: "Impara",
       tile_learn_s: "Corso passo dopo passo",
       tile_practice: "Esercitarsi",
-      tile_practice_s: "Grammatica per argomenti",
+      tile_practice_s: "Grammatica, dettato, scrittura",
       tile_play: "Gioca",
       tile_play_s: "Lino, Mikula e altro",
       tile_exam: "Esame",
@@ -8271,7 +8271,7 @@ try {
   const HOME_TILES = [
     ['music', '#lieder/playlist/alle/start', 'kopfhoerer', 'Musik hören', 'Lieder zum Mitsingen'],
     ['learn', null, 'kompass', 'Lernen', 'Kurs Schritt für Schritt'],
-    ['practice', '#grammatik', 'klemmbrett', 'Üben', 'Grammatik gezielt'],
+    ['practice', '#ueben', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
     ['play', '#spiele', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
     ['exam', '#pruefung', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.'],
     ['read', '#lesen', 'buecher', 'Lesen', '4 Bücher mit Geschichten']
@@ -8568,12 +8568,12 @@ try {
       ${window.DMChallenge ? DMChallenge.teaser() : ''}
       <div class="dm-hub">
         <section class="dm-card dm-hub-card"><h2>🧩 Grammatik nach Thema</h2><p>Ein Thema wählen, kurze Regel lesen, dann üben. Ohne Niveau.</p><a class="dm-btn" href="#grammatik">Grammatik üben</a></section>
+        <section class="dm-card dm-hub-card"><h2>👂 Diktat und Aussprache</h2><p>Satz hören und schreiben, mit dem Mikrofon nachsprechen – oder Laute und Satzmelodie üben.</p><div class="dm-pills">${LEVELS.map(k => `<a href="#diktat/${k}"><b>${k}</b></a>`).join('')}</div><p class="dm-row"><a class="dm-btn dm-btn-quiet" href="#diktat/B1/sprechen">🎤 Mikrofon-Diktat B1</a> <a class="dm-btn dm-btn-quiet" href="#diktat/B2/sprechen">🎤 Mikrofon-Diktat B2</a> <a class="dm-btn dm-btn-quiet" href="#laute">🗣️ Aussprache üben</a></p></section>
         <section class="dm-card dm-hub-card"><h2>💼 Deutsch im Beruf B2</h2><p>8 Themen aus dem Berufssprachkurs: Bewerbung, Arbeitsvertrag, Besprechung, Beschwerde und mehr.</p><a class="dm-btn" href="#beruf-b2">Beruf B2 üben</a></section>
         <section class="dm-card dm-hub-card"><h2>💬 Sprechen</h2><p>Kurze Situationen aus dem Alltag und Beruf. Mit Satzanfängen, Rückfrage und Beispiel zum Anhören.</p>${levelLinks('ueben/sprechen')}</section>
         <section class="dm-card dm-hub-card"><h2>✍️ Schreiben</h2><p>Plane deinen Text, schreib ihn und vergleiche mit einem Muster. Dein Entwurf bleibt auf deinem Gerät gespeichert.</p>${levelLinks('ueben/schreiben')}<a class="dm-inline-link" href="#schreiben/bausteine">Schreib-Bausteine: Anrede, Gruß, Verbindungswörter</a><a class="dm-inline-link" href="/dtz-schreiben/">DTZ Schreiben: Vorbereitungspaket zur neuen A2-Regel</a></section>
         <section class="dm-card dm-hub-card"><h2>🎧 Hören</h2><p>Hörtraining für DTZ und DTB B2 mit natürlichen Stimmen – plus kurze Texte zum Einstieg.</p><div class="dm-pills"><a href="#hoeren/dtz-1"><b>DTZ</b><small>5 Übungssätze</small></a><a href="#hoeren/b2-1"><b>DTB B2</b><small>4 Übungssätze</small></a><a href="#hoeren"><b>Alle</b><small>Übersicht</small></a></div></section>
         <section class="dm-card dm-hub-card"><h2>📖 Lesen</h2><p>Mitteilungen, Anzeigen, E-Mails und Artikel verstehen – mit Fragen und Erklärungen.</p><div class="dm-pills"><a href="#lesen/alltag"><b>Alltag</b><small>A2–B1 · DTZ</small></a><a href="#lesen/beruf"><b>Beruf</b><small>B1–B2 · DTB</small></a></div></section>
-        <section class="dm-card dm-hub-card"><h2>👂 Diktat und Aussprache</h2><p>Satz hören und schreiben, mit dem Mikrofon nachsprechen – oder Laute und Satzmelodie üben.</p><div class="dm-pills">${LEVELS.map(k => `<a href="#diktat/${k}"><b>${k}</b></a>`).join('')}</div><p class="dm-row"><a class="dm-btn dm-btn-quiet" href="#diktat/B1/sprechen">🎤 Mikrofon-Diktat B1</a> <a class="dm-btn dm-btn-quiet" href="#diktat/B2/sprechen">🎤 Mikrofon-Diktat B2</a> <a class="dm-btn dm-btn-quiet" href="#laute">🗣️ Aussprache üben</a></p></section>
         <section class="dm-card dm-hub-card"><h2>🔤 Verben und Wörter</h2><p>Unregelmäßige Verben nachschlagen und üben. Eigene Wörter merken und wiederholen.</p><div class="dm-pills"><a href="#verben"><b>Verben</b></a><a href="#meine-woerter"><b>Meine Wörter</b></a></div></section>
         <section class="dm-card dm-hub-card"><h2>🎮 Lernspiele</h2><p>23 Spiele, neu: „Mikula sucht den Weg nach Hause“ (A1–B1), das Story-Abenteuer „Neu in Deutschland“ in 8 Kapiteln und das Jump’n’Run „Lino läuft“ – beide von A1 bis C1. Dazu Grammatik, Alltag, DTB B2 Beruf und „Leben in Deutschland“.</p><a class="dm-btn dm-btn-quiet" href="#spiele">Zu den Lernspielen</a></section>
         <section class="dm-card dm-hub-card"><h2>🖼 Bild beschreiben</h2><p>Adjektivendungen und Relativsätze an Bildern üben – wie im DTZ, Teil Sprechen 2.</p><a class="dm-btn dm-btn-quiet" href="#bild">Zum Bild-Trainer</a></section>
