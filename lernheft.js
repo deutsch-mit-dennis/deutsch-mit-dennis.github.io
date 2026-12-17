@@ -88,6 +88,41 @@
     };
     m.querySelectorAll('.lh-del').forEach(b => { b.onclick = () => { const i = list()[+b.dataset.k]; if (i && confirm(`„${i.w}“ löschen?`)) { const k = +b.dataset.k; remove(i.w); page(); const d = document.querySelectorAll('.lh-del'); (d[k] || d[d.length - 1] || $('#lh-w'))?.focus(); } }; });
   }
+  /* Typing mode (from the second repetition on): article and word are checked separately. */
+  const ARTRE = /^(der|die|das)\s+(.+)$/i;
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const gap = (b, core) => {
+    const re = new RegExp('(^|[^\\p{L}])' + esc(core) + '(?![\\p{L}])', 'iu');
+    return re.test(b) ? b.replace(re, (m, a) => a + '___') : '';
+  };
+  // returns { native, sentence } or null when no clue exists (then the card is only flipped)
+  function typeClue(i) {
+    const m = ARTRE.exec(i.w), core = m ? m[2] : i.w;
+    const sentence = i.b ? gap(i.b, core) : '';
+    // word groups ("die Miete bezahlen") fit the gap without an article: do not ask for one
+    const art = m && !/\s/.test(core) ? m[1].toLowerCase() : '';
+    const hint = i.n ? '' : `Das Wort beginnt mit „${core.charAt(0)}“ und hat ${core.replace(/\s/g, '').length} Buchstaben.`;
+    return i.n || sentence ? { native: i.n || '', sentence, art, core, hint, group: !!m && !art } : null;
+  }
+  const norm = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+  // compares what was typed with the card; art/word are checked separately
+  function checkTyped(input, c) {
+    const t = norm(input), m = ARTRE.exec(t);
+    const same = (a, b) => a === b || a.toLocaleLowerCase('de') === b.toLocaleLowerCase('de');
+    // no article required (word group or card without article): a typed article is simply ignored
+    const strip = !c.art && m && !same(t, c.core);
+    const gArt = c.art ? (m ? m[1].toLowerCase() : '') : '', gWord = (c.art || strip) && m ? m[2] : t;
+    const wordOk = same(gWord, c.core);
+    const caseOnly = wordOk && gWord !== c.core && /^\p{Lu}/u.test(c.core);
+    const artOk = !c.art || gArt === c.art;
+    const right = (c.art ? c.art + ' ' : '') + c.core;
+    let msg;
+    if (wordOk && artOk) msg = 'Richtig!' + (caseOnly ? ` Nomen schreibt man groß: ${c.core}.` : '');
+    else if (wordOk) msg = (gArt ? `Das Wort ist richtig. Der Artikel ist „${c.art}“.` : `Das Wort ist richtig. Es fehlt der Artikel: „${c.art}“.`) + (caseOnly ? ` Nomen schreibt man groß: ${c.core}.` : '');
+    else if (c.art && artOk) msg = `Der Artikel ist richtig. Das Wort schreibt man: ${c.core}.`;
+    else msg = `Nicht ganz. Richtig ist: ${right}.`;
+    return { ok: wordOk && artOk, msg };
+  }
   const CR = () => DM.crumbs([['Meine Wörter', '#meine-woerter'], ['Wiederholen']]);
   function train() {
     const d = due(), all = list();
@@ -102,24 +137,56 @@
         if (good === round.length && DM.celebrate) DM.celebrate($('.lh-card'));
         return;
       }
-      const i = round[k], art = /^(der|die|das) (.+)$/.exec(i.w);
-      DM.page(`${CR()}<section class="dm-card lh-card"><h1 class="dk-h">Karte ${k + 1} von ${round.length}</h1>
-        <p class="lh-word">${i.n ? `<span dir="auto" data-no-i18n>${x(i.n)}</span>` : `<span lang="de">${x(art ? art[2] : i.w)}</span>`}</p><p class="lh-q">${i.n ? 'Wie heißt das auf Deutsch?' : art ? 'der, die oder das? Sag einen Satz.' : 'Was bedeutet das? Sag einen Satz.'}</p>
-        <div id="lh-side" hidden><p class="lh-sol"><b lang="de">${x(i.w)}</b> ${sayBtn(i.w)}</p>${i.f ? `<p lang="de">${x(i.f)}</p>` : ''}${i.b ? `<p lang="de">${x(i.b)} ${sayBtn(i.b)}</p>` : ''}</div>
-        <p class="dm-actions" id="lh-act"><button type="button" class="dm-btn" id="lh-turn">Umdrehen</button></p><p><a href="#meine-woerter">Beenden</a></p></section>`, 'lh-page');
-      bindSay($('main'));
+      const i = round[k], art = /^(der|die|das) (.+)$/.exec(i.w), clue = i.box >= 1 ? typeClue(i) : null;
+      const answer = `<div id="lh-side" hidden><p class="lh-sol"><b lang="de">${x(i.w)}</b> ${sayBtn(i.w)}</p>${i.f ? `<p lang="de">${x(i.f)}</p>` : ''}${i.b ? `<p lang="de">${x(i.b)} ${sayBtn(i.b)}</p>` : ''}</div>`;
       const done = () => { k++; save(); step(); };
-      $('#lh-turn').onclick = () => {
+      // same Leitner step as "Kann ich" / "Noch üben"
+      const mark = yes => {
+        if (!yes) { i.box = 0; i.known = 0; i.due = Date.now(); return; }
+        good++;
+        if (!i.known && i.due <= Date.now()) { if (i.box >= IV.length - 1) i.known = 1; else i.box++; i.due = Date.now() + IV[i.box] * DAY; }
+      };
+      const flip = () => {
         $('#lh-side').hidden = false;
+        const f = $('#lh-type'); if (f) f.hidden = true;
         $('#lh-act').innerHTML = '<button type="button" class="dm-btn dm-btn-quiet" id="lh-no">Noch üben</button> <button type="button" class="dm-btn" id="lh-yes">Kann ich</button>';
-        $('#lh-no').onclick = () => { i.box = 0; i.known = 0; i.due = Date.now(); done(); };
-        $('#lh-yes').onclick = () => {
-          good++;
-          if (!i.known && i.due <= Date.now()) { if (i.box >= IV.length - 1) i.known = 1; else i.box++; i.due = Date.now() + IV[i.box] * DAY; }
-          done();
-        };
+        $('#lh-no').onclick = () => { mark(false); done(); };
+        $('#lh-yes').onclick = () => { mark(true); done(); };
         $('#lh-yes').focus({ preventScroll: true });
       };
+      if (clue) {
+        DM.page(`${CR()}<section class="dm-card lh-card"><h1 class="dk-h">Karte ${k + 1} von ${round.length}</h1>
+          ${clue.native ? `<p class="lh-word"><span dir="auto" data-no-i18n>${x(clue.native)}</span></p>` : ''}${clue.sentence ? `<p class="lh-sent" lang="de">${x(clue.sentence)}</p>` : ''}
+          <p class="lh-q">${clue.art ? 'Schreibe das Wort mit Artikel (der, die oder das).' : 'Schreibe das Wort auf Deutsch.'}</p>${clue.hint ? `<p class="dm-small lh-hint" lang="de">${x(clue.hint)}</p>` : ''}
+          <form id="lh-type" class="lh-type" autocomplete="off"><label class="lh-lab" for="lh-ans">Deine Antwort</label><input id="lh-ans" lang="de" maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${clue.art ? 'z. B. der Termin' : ''}"><button type="submit" class="dm-btn" id="lh-chk">Prüfen</button></form>
+          <p class="lh-fb" id="lh-fb" role="status" aria-live="polite"></p>${answer}
+          <p class="dm-actions" id="lh-act"><button type="button" class="dm-btn dm-btn-quiet" id="lh-turn">Umdrehen</button></p><p><a href="#meine-woerter">Beenden</a></p></section>`, 'lh-page');
+        bindSay($('main'));
+        $('#lh-type').onsubmit = e => {
+          e.preventDefault();
+          if (!norm($('#lh-ans').value)) { $('#lh-fb').textContent = 'Schreibe zuerst dein Wort.'; $('#lh-fb').className = 'lh-fb'; return; }
+          const r = checkTyped($('#lh-ans').value, clue);
+          $('#lh-fb').className = 'lh-fb ' + (r.ok ? 'lh-ok' : 'lh-bad');
+          $('#lh-fb').textContent = (r.ok ? '✓ ' : '✗ ') + r.msg;
+          // only a sentence as clue can fit several words: a wrong answer does not reset the card, the learner decides
+          if (!r.ok && !clue.native) { flip(); return; }
+          mark(r.ok);
+          $('#lh-type').hidden = true;
+          $('#lh-side').hidden = false;
+          $('#lh-act').innerHTML = '<button type="button" class="dm-btn" id="lh-next">Weiter</button>';
+          $('#lh-next').onclick = done;
+          $('#lh-next').focus({ preventScroll: true });
+        };
+        $('#lh-turn').onclick = flip;
+        $('#lh-ans').focus({ preventScroll: true });
+        return;
+      }
+      DM.page(`${CR()}<section class="dm-card lh-card"><h1 class="dk-h">Karte ${k + 1} von ${round.length}</h1>
+        <p class="lh-word">${i.n ? `<span dir="auto" data-no-i18n>${x(i.n)}</span>` : `<span lang="de">${x(art ? art[2] : i.w)}</span>`}</p><p class="lh-q">${i.n ? 'Wie heißt das auf Deutsch?' : art ? 'der, die oder das? Sag einen Satz.' : 'Was bedeutet das? Sag einen Satz.'}</p>
+        ${answer}
+        <p class="dm-actions" id="lh-act"><button type="button" class="dm-btn" id="lh-turn">Umdrehen</button></p><p><a href="#meine-woerter">Beenden</a></p></section>`, 'lh-page');
+      bindSay($('main'));
+      $('#lh-turn').onclick = flip;
       $('#lh-turn').focus({ preventScroll: true });
     };
     step();

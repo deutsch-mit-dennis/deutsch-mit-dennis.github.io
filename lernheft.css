@@ -140,3 +140,13 @@ main h1.dk-h{font-size:21px;margin:0 0 8px}
 .tn-model dt{font-weight:700;margin-top:8px}
 .tn-model dd{margin:2px 0 0;overflow-wrap:anywhere}
 .tn-trans p{margin:6px 0}
+.lh-sent{font-size:20px;line-height:1.4;margin:10px 0;overflow-wrap:anywhere}
+.lh-type{display:grid;gap:10px;margin:14px 0 4px;text-align:left}
+.lh-lab{font-weight:700;font-size:16px}
+.lh-type input{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:2px solid var(--dm-line);border-radius:12px;background:var(--dm-surface);color:var(--dm-ink);font:inherit;font-size:18px}
+.lh-type .dm-btn{justify-self:stretch}
+.lh-fb{margin:10px 0;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.lh-fb:empty{display:none}
+.lh-ok{color:var(--dm-gruen)}
+.lh-bad{color:var(--dm-rot)}
+.lh-hint{margin:-4px 0 10px}

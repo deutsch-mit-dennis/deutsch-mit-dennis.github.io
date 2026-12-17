@@ -302,3 +302,17 @@
 .sim-prep>summary::before{display:none}
 .sim-prep>summary .sim-prep-t small{margin:0;text-align:left;justify-self:start}
 .sim-prep-g{margin:22px 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--dm-muted,#526078)}
+/* calm start: choice before the clock + all downloads under one button */
+.sim-choicebox{display:grid;gap:12px;margin:0 0 20px;border-top:5px solid var(--dm-tinte)}
+.sim-choicebox h2{margin:0;font-size:21px}
+.sim-choicebox p{margin:0}
+.sim-choicebtns{display:grid;gap:10px}
+.sim-choicebtns>.dm-btn{width:100%;justify-content:center;text-align:center;min-height:48px;white-space:normal;height:auto}
+.sim-choicebtns small{font-weight:400;opacity:.85}
+.sim-noclock{font-size:15px;min-width:0;padding:8px 10px;font-weight:700}
+.sim-print{margin:12px 0 4px}
+.sim-print>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px}
+.sim-print>summary::-webkit-details-marker{display:none}
+.sim-print[open]>summary{margin-bottom:4px}
+.sim-run>.sim-print{margin:10px 0 4px}
+@media (max-width:480px){.sim-print>summary{width:100%;justify-content:center;box-sizing:border-box}}
