@@ -479,7 +479,7 @@
       ],
       partner: [
         "Also, ich würde einfach einen Zettel in den Hausflur hängen, das reicht doch.",
-        "Grillen? Hm, da beschweren sich bestimmt die Leute im Erdgeschoss wegen dem Rauch.",
+        "Grillen? Hm, da beschweren sich bestimmt die Leute im Erdgeschoss wegen des Rauchs.",
         "Jeder bringt was mit, oder? Dann müssen wir nichts kaufen.",
         "Bis wann soll das gehen? Um zehn ist ja eigentlich Nachtruhe.",
       ],

@@ -19,7 +19,7 @@
 .sp-satzbau-ph{flex:1 1 auto;color:#8a93a8;font-size:15px;line-height:1.35}
 .sp-satzbau-end{font:800 26px/1 var(--dm-font);color:#55607a;align-self:flex-end;padding:0 2px 10px}
 .sp-satzbau-pool{justify-content:center;min-height:46px}
-.sp-satzbau .ch-chip{max-width:100%;font-size:18px;line-height:1.25;overflow-wrap:anywhere;touch-action:manipulation;transition:transform .08s}
+.sp-satzbau .ch-chip{max-width:100%;min-width:44px;text-align:center;font-size:18px;line-height:1.25;overflow-wrap:anywhere;touch-action:manipulation;transition:transform .08s}
 .sp-satzbau .ch-chip:active:not(:disabled){transform:scale(.96)}
 .sp-satzbau .ch-chip:disabled{cursor:default;color:var(--dm-ink);opacity:1}
 .sp-satzbau .ch-chip.sp-satzbau-good{border-color:#1f9d55;background:#e8f6ec}

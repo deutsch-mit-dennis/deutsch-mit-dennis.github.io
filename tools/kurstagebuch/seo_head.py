@@ -2,7 +2,7 @@
 """Rebuild the <head> SEO block and the crawler header (.kt-seo) of all Kurstagebuch pages.
 
 Run after adding a day (data in kurstagebuch/daten/tage.js):  py -X utf8 tools/kurstagebuch/seo_head.py
-Writes per page: title (<=60), description (120-155), canonical, Open Graph, Twitter card,
+Writes per page: title (<60), description (120-155), canonical, Open Graph, Twitter card,
 JSON-LD (BreadcrumbList + Article / LearningResource / CollectionPage), body data-updated
 (= last real change of the day's data file, from git) and a short-answer paragraph + byline + links
 inside <header class="kt-seo"> (kt.js removes that header when the live page renders)."""
@@ -52,7 +52,17 @@ def days():
     return out
 
 
-def first_fit(cands, lo=0, hi=60):
+def trim(t, n):
+    """Drop trailing ', …' / ' – …' parts of a day title until it is at most n characters long."""
+    while len(t) > n:
+        cut = max(t.rfind(", "), t.rfind(" – "))
+        if cut <= 0:
+            break
+        t = t[:cut]
+    return t
+
+
+def first_fit(cands, lo=0, hi=59):  # titles must stay < 60 characters (tools/seo-audit.py)
     for c in cands:
         if lo <= len(c) <= hi:
             return c
@@ -126,7 +136,7 @@ def main():
         # protocol page
         upd = changed(f"kurstagebuch/daten/{date}.js")
         title = first_fit([f"Tag {nr}: {t} – Kurstagebuch {lv}", f"Tag {nr}: {t} | Kurstagebuch", f"Kurstagebuch {lv} Tag {nr}: {t}",
-                           f"Tag {nr}: {t}", f"Kurstagebuch {lv} Tag {nr}: {short}"])
+                           f"Tag {nr}: {t}", f"Tag {nr}: {trim(t, 59 - len(f'Tag {nr}: '))}", f"Kurstagebuch {lv} Tag {nr}: {short}"])
         desc = fill_desc(f"Kurstagebuch {lv}, Tag {nr} ({de(date)}): {t}.", [" Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.",
                                                                             " Mit Übungen für das Handy.", " Kostenlos."])
         if len(desc) > 155:
@@ -151,7 +161,8 @@ def main():
         # exercise page
         updu = changed(f"kurstagebuch/daten/{date}-ueben.js")
         url = base + "ueben/"
-        titleu = first_fit([f"Übungen Tag {nr}: {t}", f"Übungen Tag {nr}: {short} ({lv})", f"Übungen Tag {nr}: {short}"])
+        titleu = first_fit([f"Übungen Tag {nr}: {t}", f"Übungen Tag {nr}: {trim(t, 59 - len(f'Übungen Tag {nr}: '))}",
+                            f"Übungen Tag {nr}: {short} ({lv})", f"Übungen Tag {nr}: {short}"])
         descu = fill_desc(f"Übungen zum Kurstag vom {de(date)} ({lv}): {t}. Mit sofortiger Rückmeldung, ideal für das Handy.",
                           [" Kostenlos und ohne Anmeldung.", " Kostenlos."])
         ldu = [crumbs([("Start", "/"), ("Kurstagebuch", "/kurstagebuch/"), (f"Tag {nr}", f"/kurstagebuch/{date}/"), ("Übungen", f"/kurstagebuch/{date}/ueben/")]),

@@ -833,6 +833,13 @@ if FK:
         links = " · ".join(f'<a href="{e(SRC[k][1])}" rel="noopener nofollow">{e(SRC[k][0])}</a>' for k in (keys or []) if k in SRC)
         return f'<p class="small">Quelle: {links} · Stand: {e(stand or STAND)}</p>' if links else f'<p class="small">Stand: {e(stand or STAND)}</p>'
 
+    def newest(*fids):  # newest check date of the given exams (STAND or a later per-block/per-exam "stand")
+        ds = [STAND]
+        for f in fids:
+            x0 = FK["data"].get(f) or {}
+            ds += [x0.get("stand")] + [b.get("stand") for b in x0.get("blocks") or []]
+        return max((d for d in ds if d), key=lambda d: tuple(reversed(d.split("."))))
+
     # Short facts + FAQ per exam. Every sentence is taken from pruefung-fakten.js (no extra facts);
     # questions whose answer is missing there ("Bitte beim Prüfungszentrum fragen") are left out.
     KURZ = {
@@ -962,7 +969,7 @@ if FK:
         kurz_html = (
             '<section class="box kurz" aria-label="Das Wichtigste in Kürze"><h2>Das Wichtigste in Kürze</h2><ul class="list">'
             + "".join(f"<li>{e(t)}</li>" for t in kurz)
-            + f'</ul><p class="small">Stand: {e(STAND)} · Quelle: {src_names}</p></section>'
+            + f'</ul><p class="small">Stand: {e(newest(fid))} · Quelle: {src_names}</p></section>'
         ) if kurz else ""
         st = STATS["seiten"].get(fid)
         stat_html = ""
@@ -979,7 +986,7 @@ if FK:
         faq_html = (
             '<h2>Häufige Fragen</h2>'
             + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq)
-            + f'<p class="small">Stand: {e(STAND)} · Quelle: {src_names}</p>'
+            + f'<p class="small">Stand: {e(newest(fid))} · Quelle: {src_names}</p>'
         ) if faq else ""
         faq_ld = {
             "@context": "https://schema.org",
@@ -989,7 +996,7 @@ if FK:
             ],
         } if faq else None
         body = f"""<h1>{e(x["title"])}: Aufbau, Punkte, Anmeldung</h1>
-<p><span class="tag">{e(x["tag"])}</span><span class="tag">Stand: {e(STAND)}</span></p>
+<p><span class="tag">{e(x["tag"])}</span><span class="tag">Stand: {e(newest(fid))}</span></p>
 <p class="lead">{e(x["lead"])}</p>
 {kurz_html}
 {stat_html}
@@ -1003,11 +1010,11 @@ if FK:
 {'<p>Alle Fragen mit Antworten: <a href="/lid/fragen/">300 allgemeine Fragen und die Fragen für dein Bundesland</a></p>' if fid == "lid" else ""}{answer_html(fid)}<p class="muted">Alle Angaben ohne Gewähr. Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung.</p>
 <p>Weitere Prüfungen: {others}</p>"""
         title = f"{x['short']}: Aufbau, Dauer, Punkte und Anmeldung"
-        desc = f"{x['lead']} Teile, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle, Stand {STAND}."
+        desc = f"{x['lead']} Teile, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle, Stand {newest(fid)}."
         ld_list = [learning_resource(path, title, seo_desc(desc), EXAM_LEVEL.get(fid, ""), "Exam information")]
         if faq_ld:
             ld_list.append(faq_ld)
-        urls.append(page(path, title, desc, body, [("Prüfungsinfos", "pruefungsinfo"), (x["short"], path)], "pruefung", ld_list, stand=STAND))
+        urls.append(page(path, title, desc, body, [("Prüfungsinfos", "pruefungsinfo"), (x["short"], path)], "pruefung", ld_list, stand=newest(fid)))
     dig_blocks = "".join(
         f'<h2>{e(b["h"])}</h2><ul class="list">{"".join(f"<li>{e(t)}</li>" for t in b["list"])}</ul>'
         + (f'<p><a class="btn" href="{e(b["cta"][1])}" target="_blank" rel="noopener noreferrer">{e(b["cta"][0])}</a></p><p class="small">{e(b["cta"][2])}</p>' if b.get("cta") else "")
@@ -1057,7 +1064,7 @@ if FK:
         return (
             f'<div style="overflow-x:auto"><table><caption>{e(caption)}</caption><thead><tr><th scope="col">Merkmal</th>{head}</tr></thead>'
             f"<tbody>{body_rows}</tbody></table></div>"
-            f'<p class="small">Stand: {e(STAND)} · Quellen: {links}</p>'
+            f'<p class="small">Stand: {e(newest(*ids))} · Quellen: {links}</p>'
         )
 
     cmp_html = ""
@@ -1100,8 +1107,8 @@ if FK:
     cards += f'<li><a href="/{DIG_PATH}/"><b>{e(DIG["title"])}</b><small>{e(DIG["teaser"])}</small></a></li>'
     urls.append(page("pruefungsinfo", "Deutschprüfungen: Aufbau, Punkte, Anmeldung",
                      "DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland: Aufbau, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle und Stand.",
-                     f'<h1>Deutschprüfungen im Überblick</h1><p class="lead">Aufbau, Dauer, Punkte, Bestehensregeln und Anmeldung für sechs Prüfungen. Jede Angabe hat eine Quelle und ein Datum (Stand: {e(STAND)}).</p><ul class="grid">{cards}</ul>{answer_html("pruefung", "Häufige Fragen kurz erklärt")}{cmp_html}<p><a class="btn" href="/simulation/">Zu den Probeprüfungen</a></p>',
-                     [("Prüfungsinfos", "pruefungsinfo")], "pruefung", stand=STAND))
+                     f'<h1>Deutschprüfungen im Überblick</h1><p class="lead">Aufbau, Dauer, Punkte, Bestehensregeln und Anmeldung für sechs Prüfungen. Jede Angabe hat eine Quelle und ein Datum (Stand: {e(newest(*FK["ids"]))}).</p><ul class="grid">{cards}</ul>{answer_html("pruefung", "Häufige Fragen kurz erklärt")}{cmp_html}<p><a class="btn" href="/simulation/">Zu den Probeprüfungen</a></p>',
+                     [("Prüfungsinfos", "pruefungsinfo")], "pruefung", stand=newest(*FK["ids"])))
 
 # ---------------- worksheets /material/ + /material/<niveau>/ (DM.materials, site-data.js) ----------------
 MATS = D.get("materials") or []

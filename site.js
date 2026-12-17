@@ -46,7 +46,9 @@
   // and load index.json?v=<hash> with normal browser caching; without version.json fall back to the old no-cache request
   const ttsReady = fetch('audio/tts/version.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)
     .then(ver => { const v = ver && /^[\w-]{4,40}$/.test(ver.v || '') ? ver.v : ''; return fetch(v ? 'audio/tts/index.json?v=' + v : 'audio/tts/index.json', v ? {} : { cache: 'no-cache' }); })
-    .then(r => r.ok ? r.json() : {}).then(j => { ttsFiles = j.files || {}; }).catch(() => {});
+    .then(r => r.ok ? r.json() : {}).then(j => { ttsFiles = j.files || {}; }).catch(() => {}).finally(() => { ttsLoaded = true; });
+  // until the list is loaded, speak() waits for it (max. 3 s) instead of using the device voice for texts that have a recording
+  let ttsLoaded = false, ttsGaveUp = false, speakSeq = 0;
   const ttsSrc = key => ttsFiles[key] ? `audio/tts/${key}.mp3?v=${ttsFiles[key].v || ''}` : null;
   const hasRecording = (text, key) => !!ttsSrc(key || fnv(text));
   DM.ttsSrc = ttsSrc; DM.ttsReady = ttsReady;
@@ -64,9 +66,27 @@
     player.play().catch(e => fail(e && e.name === 'NotAllowedError' ? 'blocked' : e && e.name === 'AbortError' ? 'stopped' : 'load'));
     return true;
   }
-  function speak(text, { rate = 0.92, onend, dialogue = false, key } = {}) {
+  function speak(text, opts = {}) {
+    const my = ++speakSeq;
+    if (!ttsLoaded && !ttsGaveUp && !ttsSrc(opts.key || fnv(text))) {
+      const hash = location.hash;
+      Promise.race([ttsReady, new Promise(r => setTimeout(r, 3000))]).then(() => {
+        if (!ttsLoaded) ttsGaveUp = true;
+        // stopped, replaced by a newer text or the page was left in the meantime: say nothing
+        if (my === speakSeq && location.hash === hash) speakNow(text, opts, true);
+      });
+      return true;
+    }
+    return speakNow(text, opts);
+  }
+  function speakNow(text, { rate = 0.92, onend, dialogue = false, key } = {}, waited = false) {
     const src = ttsSrc(key || fnv(text));
-    if (src) { try { synth?.cancel(); } catch {} return playRecording(src, rate, onend); }
+    if (src) {
+      try { synth?.cancel(); } catch {}
+      // after the wait the browser may block playback (no fresh tap): then read with the device voice
+      const end = waited ? (ok, why) => { if (!ok && why === 'blocked' && synth) speakNow(text, { rate, onend, dialogue, key: '-' }); else onend?.(ok, why); } : onend;
+      return playRecording(src, rate, end);
+    }
     if (!synth) { onend?.(false); return false; }
     synth.cancel();
     const parts = dialogue ? String(text).split(/\s+–\s+/) : [String(text)];
@@ -81,7 +101,7 @@
     });
     return true;
   }
-  const stopSpeaking = () => { try { synth?.cancel(); } catch {} try { player?.pause(); } catch {} };
+  const stopSpeaking = () => { speakSeq++; try { synth?.cancel(); } catch {} try { player?.pause(); } catch {} };
   function bindSpeakButtons(root = mainEl) {
     $$('[data-speak]', root).forEach(b => {
       b.onclick = () => {
@@ -904,7 +924,8 @@
     const player = !sg.suno ? `<div class="dm-song-soon"><span aria-hidden="true">🎵</span><p><b>Die Aufnahme folgt in Kürze.</b> Den Text und die Aufgaben kannst du schon jetzt bearbeiten.</p></div>`
       : sunoConsent() ? `<div class="dm-suno"><iframe src="https://suno.com/embed/${x(sg.suno)}" title="${x(sg.title)}" loading="lazy" allow="autoplay; encrypted-media"></iframe></div><a class="dm-btn dm-btn-sun dm-pl-from" href="#lieder/playlist/alle/${x(sg.id)}">♫ Ab hier automatisch weiterhören</a><p class="dm-small"><a href="https://suno.com/song/${x(sg.suno)}" target="_blank" rel="noopener noreferrer">Bei Suno öffnen ↗</a></p>`
       : `<div class="dm-consent"><p><b>Das Lied wird von Suno geladen.</b> Beim Abspielen überträgt dein Browser Daten (zum Beispiel deine IP-Adresse) an Suno. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p><div class="dm-row"><button type="button" class="dm-btn" id="dm-suno-ok">▶ Lied hier abspielen</button><a class="dm-btn dm-btn-quiet" href="https://suno.com/song/${x(sg.suno)}" target="_blank" rel="noopener noreferrer">Bei Suno öffnen ↗</a></div></div>`;
-    const gap = sg.gap;
+    const gap = sg.gap, tf = Array.isArray(sg.tf) && sg.tf.length ? sg.tf : null, gram = sg.gram && Array.isArray(sg.gram.items) ? sg.gram : null;
+    const gramItems = gram ? gram.items.map((it, k) => songGramItem(it, gram.solutions[k] || '')) : [];
     page(`${crumbs([['Deutsch mit Liedern', '#lieder/' + sg.level], [sg.title]])}
       <div class="dm-head"><p class="dm-path-meta">Niveau ${sg.level} · ${x(sg.theme)}</p><h1>${x(sg.title)}</h1><p class="dm-lead">${x(sg.intro)}</p><p class="dm-small"><b>Grammatik:</b> ${x(sg.grammar)}</p></div>
       <div class="dm-practice">
@@ -916,17 +937,67 @@
           <h2>Wichtige Wörter</h2><dl class="dm-vocab">${sg.vocab.map(([w, d]) => `<dt>${x(w)}</dt><dd>${x(d)}</dd>`).join('')}</dl>
           ${gap ? `<h2>Lückentext</h2><p>${x(gap.instruction)}</p><form id="dm-gap" class="dm-gap">${gap.items.map((it, k) => `<p>${k + 1}. ${x(it).replace('___', `<input type="text" data-k="${k}" aria-label="Lücke ${k + 1}" autocomplete="off" spellcheck="false" data-nocheck>`)}</p>`).join('')}
             <div class="dm-row"><button class="dm-btn">Prüfen</button><button type="button" class="dm-btn dm-btn-quiet" id="dm-gap-show">Lösungen zeigen</button></div><p id="dm-gap-res" role="status"></p></form>` : ''}
+          ${tf ? `<h2>Richtig oder falsch?</h2><p>Lies die Aussagen zum Lied. Sind sie richtig oder falsch?</p><ol class="dm-song-tf">${tf.map((t, k) => `<li data-k="${k}"><p>${x(t[0])}</p><div class="dm-row"><button type="button" class="dm-btn dm-btn-quiet" data-tf="1">richtig</button><button type="button" class="dm-btn dm-btn-quiet" data-tf="0">falsch</button></div><p class="dm-small dm-tf-res" role="status"></p></li>`).join('')}</ol>` : ''}
+          ${gram ? `<h2>${x(gram.title)}</h2><p>${x(gram.instruction)}</p><form id="dm-gram" class="dm-gap">${gramItems.map((g, k) => g.task
+            ? `<p>${k + 1}. ${g.ctx ? `${x(g.ctx)} → ` : ''}${g.task.split('___').map((t, j) => x(t) + (j < g.ans.length ? `<input type="text" data-k="${k}" data-j="${j}" aria-label="Aufgabe ${k + 1}, Lücke ${j + 1}" autocomplete="off" spellcheck="false" data-nocheck>` : '')).join('')}${g.hint ? ` <span class="dm-small">(${x(g.hint)})</span>` : ''}</p>`
+            : `<p>${k + 1}. ${x(g.item)}<br><input type="text" class="dm-gram-free" data-k="${k}" aria-label="Aufgabe ${k + 1}: dein Satz" autocomplete="off" spellcheck="false" data-nocheck></p>`).join('')}
+            <div class="dm-row"><button class="dm-btn">Prüfen</button><button type="button" class="dm-btn dm-btn-quiet" id="dm-gram-show">Lösungen zeigen</button></div><p id="dm-gram-res" role="status"></p><ol id="dm-gram-sol" class="dm-small" hidden>${gram.solutions.map(t => `<li>${x(t)}</li>`).join('')}</ol></form>` : ''}
         </section>
       </div>
       <div class="dm-row dm-next">${next ? `<a class="dm-btn" href="#lieder/${next.id}">Nächstes Lied: „${x(next.title)}“</a>` : ''}${prev ? `<a class="dm-btn dm-btn-quiet" href="#lieder/${prev.id}">Vorheriges Lied</a>` : ''}<a class="dm-btn dm-btn-quiet" href="#lieder/${sg.level}">Alle Lieder ${sg.level}</a></div>`);
     $('#dm-suno-ok') && ($('#dm-suno-ok').onclick = () => { mem.sunoConsent = true; save(); songPage(id); });
+    // marks one input: 'good', 'case' (only capital/small letters differ) or 'bad'; returns the result
+    const mark = (inp, ...answers) => {
+      const rs = answers.map(a => songCmp(inp.value, a)), r = rs.includes('good') ? 'good' : rs.includes('case') ? 'case' : 'bad';
+      inp.classList.toggle('is-good', r === 'good'); inp.classList.toggle('is-case', r === 'case'); inp.classList.toggle('is-bad', r === 'bad' && !!inp.value.trim());
+      return r;
+    };
+    const caseTip = n => n ? ` Achte auf große und kleine Buchstaben (${n}×).` : '';
     const f = $('#dm-gap');
     if (f && gap) {
-      const norm = v => v.trim().toLowerCase().replace(/[.,!?]/g, '');
-      f.onsubmit = e => { e.preventDefault(); let ok = 0; $$('input', f).forEach(inp => { const good = norm(inp.value) === norm(gap.solutions[inp.dataset.k] || ''); inp.classList.toggle('is-good', good); inp.classList.toggle('is-bad', !good && !!inp.value.trim()); if (good) ok++; });
-        $('#dm-gap-res').textContent = `${ok} von ${gap.items.length} richtig.${ok === gap.items.length ? ' Super!' : ' Hör noch einmal genau hin.'}`; if (ok === gap.items.length) { mem.done['lied:' + sg.id] = Date.now(); save(); celebrate(f); } };
+      f.onsubmit = e => { e.preventDefault(); let ok = 0, cs = 0; $$('input', f).forEach(inp => { const r = mark(inp, gap.solutions[inp.dataset.k] || ''); if (r === 'good') ok++; if (r === 'case') cs++; });
+        $('#dm-gap-res').textContent = `${ok} von ${gap.items.length} richtig.${ok === gap.items.length ? ' Super!' : caseTip(cs) + (ok + cs < gap.items.length ? ' Hör noch einmal genau hin.' : '')}`; if (ok === gap.items.length) { mem.done['lied:' + sg.id] = Date.now(); save(); celebrate(f); } };
       $('#dm-gap-show').onclick = () => $$('input', f).forEach(inp => { inp.value = gap.solutions[inp.dataset.k] || ''; inp.classList.add('is-shown'); });
     }
+    $$('.dm-song-tf li').forEach(li => $$('[data-tf]', li).forEach(btn => btn.onclick = () => {
+      const t = tf[li.dataset.k], said = btn.dataset.tf === '1', right = said === !!t[1];
+      $$('[data-tf]', li).forEach(o => o.classList.toggle('is-chosen', o === btn));
+      li.classList.toggle('is-good', right); li.classList.toggle('is-bad', !right);
+      $('.dm-tf-res', li).textContent = (right ? '✓ Genau. ' : '✗ Nein. ') + (t[1] ? 'Die Aussage ist richtig.' : `Die Aussage ist falsch. ${t[2] || ''}`);
+    }));
+    const g = $('#dm-gram');
+    if (g && gram) {
+      g.onsubmit = e => { e.preventDefault(); let ok = 0, cs = 0, n = 0, free = 0;
+        $$('input', g).forEach(inp => { const it = gramItems[inp.dataset.k];
+          // free sentences can be right in another word order: only an exact match is marked (green), never red
+          if (!it.task) { if (inp.value.trim()) free++; if (mark(inp, ...it.sols) === 'bad') inp.classList.remove('is-bad'); return; }
+          n++; const j = inp.dataset.j, r = mark(inp, it.ans[j], ...(it.alt ? [it.alt[j]] : [])); if (r === 'good') ok++; if (r === 'case') cs++; });
+        $('#dm-gram-res').textContent = ((n ? `${ok} von ${n} Lücken richtig.${ok === n ? ' Super!' : caseTip(cs)}` : '') + (free || !n ? ' Vergleiche deine Sätze mit der Lösung.' : '')).trim();
+        if (free || !n) $('#dm-gram-sol').hidden = false; };
+      $('#dm-gram-show').onclick = () => { $$('input', g).forEach(inp => { const it = gramItems[inp.dataset.k]; if (it.task) { inp.value = it.ans[inp.dataset.j] || ''; inp.classList.add('is-shown'); } }); $('#dm-gram-sol').hidden = false; };
+    }
+  }
+  /* Song exercises (lieder-data.js: gap, tf, gram). Answers are compared without punctuation;
+     capital/small letters count, but only-case mistakes get their own hint ('case'). */
+  const songStrip = v => String(v || '').replace(/[.,!?;:„“”"‚‘»«]/g, '').replace(/\s+/g, ' ').trim();
+  function songCmp(v, want) {
+    const a = songStrip(v), b = songStrip(want);
+    if (!a || !b) return 'bad';
+    return a === b ? 'good' : a.toLowerCase() === b.toLowerCase() ? 'case' : 'bad';
+  }
+  // grammar item 'context → task with ___ (hint)' + solution sentence → the words for each gap (also for '(auch: …)' variants);
+  // items without ___ (or not matching the solution) are free sentences, compared with the whole solution
+  function songGramItem(item, sol) {
+    const main = sol.replace(/\s*\(auch:[^)]*\)\s*$/, '').trim(), alsoW = ((sol.match(/\(auch:\s*([^)]*)\)/) || [])[1] || '').split(/\s+/).filter(Boolean);
+    const alt = alsoW.length ? main.split(' ').map(w => { const o = alsoW.find(a => a.slice(0, 3).toLowerCase() === w.slice(0, 3).toLowerCase()); return o ? o + (w.match(/[.!?]$/) || [''])[0] : w; }).join(' ') : '';
+    const free = { item, sols: [main, ...(alt ? [alt] : [])] };
+    if (!item.includes('___')) return free;
+    const at = item.lastIndexOf('→ '), rest = at >= 0 ? item.slice(at + 2) : item;
+    const hint = (rest.match(/\(([^()]*)\)\s*$/) || [])[1] || '', task = rest.replace(/\s*\([^()]*\)\s*$/, '').trim();
+    const re = new RegExp('^' + task.split('___').map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('(.+?)') + '$');
+    const m = main.match(re), m2 = alt && alt.match(re);
+    if (!m) return free;
+    return { item, task, hint, ctx: at >= 0 ? item.slice(0, at).trim() : '', ans: m.slice(1), alt: m2 ? m2.slice(1) : null };
   }
 
 

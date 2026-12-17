@@ -22,7 +22,7 @@ window.DMLazy = (() => {
     "spiele/nid.js?v=20261203b",
     "spiele/mikula.js?v=20261203b",
     "spiele/endungen.js?v=20261118a",
-    "spiele/satzbau.js?v=20261209bf1",
+    "spiele/satzbau.js?v=20261217a",
     "berufe-data.js?v=20261126b",
     "spiele/berufe-a1.js?v=20261126c",
     "spiele/uhrzeit.js?v=20261118a",
@@ -75,7 +75,7 @@ window.DMLazy = (() => {
   ],
   "b2t": [
     "sprachbausteine-data.js?v=20261117y",
-    "telc-b2-sprechen-data.js?v=20261117y",
+    "telc-b2-sprechen-data.js?v=20261217a",
     "b2-training.js?v=20261117z"
   ],
   "b130": [
@@ -134,7 +134,7 @@ window.DMLazy = (() => {
   ],
   "berufe": [
     "berufe-data.js?v=20261126b",
-    "berufe.js?v=20261126d"
+    "berufe.js?v=20261217a"
   ]
 };
   const NEED = { spiele: ['spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], 'beruf-b2': ['beruf2'], laute: ['laute'], lid: ['lidx', 'lidt'], simulation: ['lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidx', 'muster', 'lidt', 'sim'], ueben: ['muster', 'schreibplus'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'] };

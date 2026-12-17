@@ -25,6 +25,7 @@
 .bf-sec{margin:22px 0}
 .bf-sec>h2{font-size:22px;margin:0 0 10px}
 .bf-video{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bf-video a{display:inline-flex;align-items:center;min-height:44px}
 .bf-video-box{margin-top:12px}
 .bf-rm{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .bf-rm li{display:flex;gap:10px;align-items:flex-start}

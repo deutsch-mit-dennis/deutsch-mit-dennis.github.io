@@ -10,7 +10,7 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1, meist am Handy):
 - [Musik hören](https://deutsch-mit-dennis.de/lieder/): 79 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen; Texte von Dennis, Musik und Gesang mit KI erstellt
 - [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0–B2 in kleinen Schritten; Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten)
-- [Üben](https://deutsch-mit-dennis.de/grammatik/): Grammatik gezielt üben, mit Erklärung und Aufgaben
+- [Üben](https://deutsch-mit-dennis.de/ueben/): Grammatik, Diktat, Sprechen, Schreiben, Hören und Lesen an einem Ort; dazu [Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/) mit Erklärung und Aufgaben
 - [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Bücher mit Geschichten zum Lesen und Lernen
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 32 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland), darunter drei Spiele mit Geschichte
 - [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, Leben in Deutschland/Einbürgerungstest, telc B1/B2, DTB B1/B2; eigene Aufgaben im Stil der Prüfung
@@ -459,12 +459,12 @@ Automatisch aus der Sitemap erzeugt (687 Seiten, dazu 179 Arbeitsblätter als PD
 - [Übungen Tag 5: Im Café – bestellen und bezahlen](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-03/ueben/): Übungen zum Kurstag vom 03.12.2026 (A1): Im Café – bestellen und bezahlen. Mit sofortiger Rückmeldung, ideal für das Handy.
 - [Tag 6: Wie geht's? Kursfest, der-Wörter und Plural](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-04/): Kurstagebuch A1, Tag 6 (04.12.2026): Wie geht's? Kursfest, der-Wörter und Plural. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.
 - [Übungen Tag 6: Wie geht's? Kursfest, der-Wörter und Plural](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-04/ueben/): Übungen zum Kurstag vom 04.12.2026 (A1): Wie geht's? Kursfest, der-Wörter und Plural. Mit sofortiger Rückmeldung, ideal für das Handy.
-- [Tag 7: Trennbare Verben – auf, zu, an, aus – Kurstagebuch A1](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-10/): Kurstagebuch A1, Tag 7 (10.12.2026): Trennbare Verben – auf, zu, an, aus. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.
+- [Tag 7: Trennbare Verben – auf, zu, an, aus | Kurstagebuch](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-10/): Kurstagebuch A1, Tag 7 (10.12.2026): Trennbare Verben – auf, zu, an, aus. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.
 - [Übungen Tag 7: Trennbare Verben – auf, zu, an, aus](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-10/ueben/): Übungen zum Kurstag vom 10.12.2026 (A1): Trennbare Verben – auf, zu, an, aus. Mit sofortiger Rückmeldung, ideal für das Handy.
 - [Tag 8: Essen, Einkaufen, Einladung – Artikel und Fragen](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-11/): Kurstagebuch A1, Tag 8 (11.12.2026): Essen, Einkaufen, Einladung – Artikel und Fragen. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.
-- [Übungen Tag 8: Essen, Einkaufen, Einladung (A1)](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-11/ueben/): Übungen zum Kurstag vom 11.12.2026 (A1): Essen, Einkaufen, Einladung – Artikel und Fragen. Mit sofortiger Rückmeldung, ideal für das Handy.
-- [Tag 9: Meine Familie – beim Arzt, zum Friseur, war und hatte](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-17/): Kurstagebuch A1, Tag 9 (17.12.2026): Meine Familie – beim Arzt, zum Friseur, war und hatte. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.
-- [Übungen Tag 9: Meine Familie, beim Arzt, war und hatte (A1)](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-17/ueben/): Übungen zum Kurstag vom 17.12.2026 (A1): Meine Familie – beim Arzt, zum Friseur, war und hatte. Mit sofortiger Rückmeldung, ideal für das Handy.
+- [Übungen Tag 8: Essen, Einkaufen, Einladung](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-11/ueben/): Übungen zum Kurstag vom 11.12.2026 (A1): Essen, Einkaufen, Einladung – Artikel und Fragen. Mit sofortiger Rückmeldung, ideal für das Handy.
+- [Tag 9: Meine Familie – beim Arzt, zum Friseur](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-17/): Kurstagebuch A1, Tag 9 (17.12.2026): Meine Familie – beim Arzt, zum Friseur, war und hatte. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.
+- [Übungen Tag 9: Meine Familie – beim Arzt, zum Friseur](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-17/ueben/): Übungen zum Kurstag vom 17.12.2026 (A1): Meine Familie – beim Arzt, zum Friseur, war und hatte. Mit sofortiger Rückmeldung, ideal für das Handy.
 - [Kurstagebuch Integrationskurs A1 | Deutsch mit Dennis](https://deutsch-mit-dennis.de/kurstagebuch/): Kurstagebuch für den Integrationskurs A1: Protokoll jedes Kurstags mit Übersetzungen in 8 Sprachen und Übungen für das Handy. Kostenlos.
 
 ## laute
@@ -1050,7 +1050,7 @@ Automatisch aus der Sitemap erzeugt (687 Seiten, dazu 179 Arbeitsblätter als PD
 - [Sprechen üben für telc Deutsch B2 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/telc-b2-sprechen/): Mündliche Prüfung telc B2 üben: Präsentation, Diskussion und gemeinsam etwas planen – mit immer neuen Aufgaben, Timer, Redemitteln und Checkliste.
 
 ## Üben
-- [Deutsch üben: Sprechen und Schreiben kostenlos](https://deutsch-mit-dennis.de/ueben/): Sprechen und Schreiben online üben mit Sofort-Korrektur, Satzanfängen und Mustertexten – für Alltag und Prüfung. Kostenlos, ohne Anmeldung.
+- [Deutsch üben: Grammatik, Diktat, Sprechen, Schreiben](https://deutsch-mit-dennis.de/ueben/): Alle Übungen an einem Ort: Grammatik nach Thema, Diktat, Sprechen und Schreiben mit Sofort-Korrektur, Hören und Lesen – kostenlos, ohne Anmeldung.
 - [Schreiben A2 und B1: Satz verbessern, Nachricht beantworten](https://deutsch-mit-dennis.de/ueben/schreiben/): Schreiben für DTZ und telc B1 üben: 20 Sätze verbessern, 8 Nachrichten beantworten, mit Muster zum Vergleichen. Kostenlos.
 - [telc B2 mündliche Prüfung und DTB B2 Sprechen: Beispiele](https://deutsch-mit-dennis.de/ueben/sprechen/b2/): 24 Sprechaufgaben B2 mit Musterantwort: Beispiele für die mündliche Prüfung telc Deutsch B2 (Teil 1–3) und DTB B2 Sprechen – kostenlos.
 

@@ -129,8 +129,9 @@ def audit():
         probs = []
         if p.lang != "de":
             probs.append(f"lang={p.lang!r}")
-        # app pages (start page copies) get their H1 from JavaScript; the <noscript> H1 is their fallback
-        h1 = p.h1 or (1 if p.h1_noscript == 1 and '<base href="/">' in open(os.path.join(R, rel), encoding="utf-8").read() else 0)
+        # app pages (the start page and its copies) get their H1 from JavaScript; the <noscript> H1 is their fallback
+        app = rel == "index.html" or '<base href="/">' in open(os.path.join(R, rel), encoding="utf-8").read()
+        h1 = p.h1 or (1 if p.h1_noscript == 1 and app else 0)
         if h1 != 1:
             probs.append(f"{p.h1} × H1")
         t = " ".join(p.title.split())

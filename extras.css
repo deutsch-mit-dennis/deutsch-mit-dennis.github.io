@@ -215,10 +215,16 @@ li.sc-sp .sc-cat{background:#FDE3DC;color:#A3281E}li.sc-gr .sc-cat{background:#D
 .dm-vocab dd{margin:0;color:var(--dm-muted);min-width:0;overflow-wrap:break-word;hyphens:auto}
 @media (max-width:400px){.dm-vocab{grid-template-columns:minmax(0,1fr);gap:2px}.dm-vocab dd{margin-bottom:10px}}
 .dm-gap p{line-height:2.1;margin:0 0 4px}
-.dm-gap input{display:inline-block!important;height:auto!important;min-height:0!important;width:9em!important;max-width:60%;padding:2px 8px;margin:0 4px;border:0;border-bottom:2px solid var(--dm-tinte);background:var(--dm-tinte-soft);border-radius:6px 6px 0 0;font:inherit}
+.dm-gap input{display:inline-block!important;height:auto!important;min-height:44px!important;width:9em!important;max-width:60%;padding:2px 8px;margin:0 4px;border:0;border-bottom:2px solid var(--dm-tinte);background:var(--dm-tinte-soft);border-radius:6px 6px 0 0;font:inherit}
 .dm-gap input.is-good{border-color:var(--dm-gruen);background:#DDF4EA}
 .dm-gap input.is-bad{border-color:var(--dm-rot);background:#FDE3DC}
 .dm-gap input.is-shown{border-color:#9AA3B5}
+.dm-gap input.is-case{border-color:#d9a400;background:#fff4cc}
+.dm-gap input.dm-gram-free{width:100%!important;max-width:100%;margin:4px 0 0}
+.dm-song-tf{padding-left:1.4em}.dm-song-tf li{margin:0 0 10px}.dm-song-tf li>p:first-child{margin:0 0 4px}
+.dm-song-tf .dm-btn.is-chosen{border-color:var(--dm-tinte);background:var(--dm-tinte-soft)}
+.dm-song-tf li.is-good .dm-tf-res{color:var(--dm-gruen)}.dm-song-tf li.is-bad .dm-tf-res{color:var(--dm-rot)}
+#dm-gram-sol{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.dm-song:hover .dm-song-disc{animation:none}}
 
 /* Lernpakete: Bild, Detailseite, Kaufbox */

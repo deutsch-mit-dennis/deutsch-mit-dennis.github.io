@@ -363,7 +363,7 @@ textarea#dm-draft:focus{border-color:var(--dm-tinte);outline:none}
 /* ---------- Fußzeile ---------- */
 footer.dm-footer{display:block!important;background:var(--dm-ink)!important;color:#C9D0E0;padding:48px clamp(16px,4vw,48px) 32px!important;margin:0;border:0}
 .dm-footer-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:28px}
-.dm-footer .logo{display:inline-flex;gap:.3em;align-items:baseline;color:#fff;text-decoration:none;font-weight:700;font-size:22px}
+.dm-footer .logo{display:inline-flex;gap:.3em;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-weight:700;font-size:22px}
 .dm-footer .logo span{font-family:var(--dm-hand);font-size:1.45em;color:var(--dm-marker);transform:rotate(-3deg);display:inline-block}
 .dm-footer h2{font-size:15px;color:#fff;margin:4px 0 10px;letter-spacing:0}
 .dm-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
