@@ -44,11 +44,16 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Deutsch im Beruf B2](https://deutsch-mit-dennis.de/beruf-b2/): 8 Themen für den Berufssprachkurs B2 (Bewerbung, Arbeitsvertrag, Krankmeldung, Arbeitssicherheit, Besprechung, Beschwerde, Team, Abläufe) mit Wörtern, Redemitteln und 128 Übungen mit Lösungen
 - [Uhrzeit offiziell und im Alltag](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): 9:30 = neun Uhr dreißig = halb zehn (A1)
 - [Unregelmäßige Verben](https://deutsch-mit-dennis.de/verben/): Verben A1–B2 mit Präsens, Präteritum, Perfekt, Beispielsatz und Quiz
-- [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle
+- [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle und zum Nachsprechen
+- [Tippfehler finden](https://deutsch-mit-dennis.de/diktat/tippfehler/): 5 Arbeits-E-Mails ohne Rechtschreibhilfe verbessern (B1–B2, digitaler DTB)
+- [Telefonnotiz-Trainer](https://deutsch-mit-dennis.de/hoeren/telefonnotiz/): Anruf hören und Notiz mit vier Feldern schreiben (DTB B1–B2), mit Musternotiz
+- [Schreiben A2 und B1](https://deutsch-mit-dennis.de/ueben/schreiben/): Sätze verbessern und Nachrichten beantworten, mit Muster zum Vergleichen
+- [Rechtschreibung: das oder dass, groß oder klein, ss oder ß](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): Regel mit Probe und Übungen (B1)
+- [Indirekte Fragen: höflich fragen](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/), [obwohl, trotzdem, deshalb](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/), [Lange Wörter (Komposita)](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): neue Grammatik-Themen B1 und A2 mit je 18 Übungen
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
 - [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Lesebücher und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
-- [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute üben
+- [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute und Wortakzent üben, mit Hörquiz und Nachsprechen
 
 ## Lesebücher „Holunderhof 7“ (kostenlos, je 10 Kapitel, Worterklärungen, Übungen, Lösungen, PDF)
 Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
@@ -92,6 +97,9 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [„Was sind Sie von Beruf?“ – Wie sage ich meinen Beruf auf Deutsch?](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/)
 - [Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/)
 - [Wie läuft der Deutsch-Test für den Beruf (DTB B1 und B2) ab?](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/)
+- [Wie bildet man indirekte Fragen auf Deutsch?](https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/)
+- [Was ist der Unterschied zwischen obwohl, trotzdem und deshalb?](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/)
+- [Wann schreibt man „das“ und wann „dass“?](https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/)
 
 Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die Behörde. Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.
 <!-- antworten:end -->

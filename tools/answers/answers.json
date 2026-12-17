@@ -12,7 +12,10 @@
     "dtz-geruest": {"text": "Briefgerüst: Anrede, Einleitung, Leitpunkte, Bitte oder Frage, Schluss, Gruß und Name.", "page": "/dtz-schreiben/", "name": "Deutsch mit Dennis – DTZ Schreiben"},
     "berufe": {"text": "{n:berufe} Berufe für A1 mit der/die, Plural, Arbeitsort und Beispielsatz. Beruf ohne Artikel: Ich bin Lehrerin. Die weibliche Form meistens mit -in, oft mit Umlaut: der Arzt → die Ärztin. Dialoge mit Sie und du.", "page": "/berufe/", "name": "Deutsch mit Dennis – Berufe A1", "stand": "2026-11-26"},
     "berufe-quiz": {"text": "Berufe-Quiz A1: Bild, Tätigkeit, Arbeitsort und „Ich bin …“ – 10 Fragen pro Runde.", "page": "/spiele/berufe-a1/", "name": "Deutsch mit Dennis – Berufe-Quiz A1", "stand": "2026-11-26"},
-    "uhrzeit": {"text": "Uhrzeit offiziell (Radio, Bahn, Termin): erst die Stunde, dann die Minuten. Im Alltag: nach, vor, Viertel, halb. 7:05 = sieben Uhr fünf = fünf nach sieben; 7:15 = sieben Uhr fünfzehn = Viertel nach sieben; 7:30 = sieben Uhr dreißig = halb acht; 7:45 = sieben Uhr fünfundvierzig = Viertel vor acht; 7:50 = sieben Uhr fünfzig = zehn vor acht; 9:30 = neun Uhr dreißig = halb zehn; 1:00 = ein Uhr (nicht „eins Uhr“), ohne „Uhr“: Es ist eins. halb zehn ist die halbe Stunde VOR zehn. Fragen: Wie spät ist es? / Wie viel Uhr ist es? Offiziell zählt man nach zwölf weiter: dreizehn Uhr, vierzehn Uhr … bis dreiundzwanzig Uhr; vierzehn Uhr fünfzehn, im Alltag Viertel nach zwei (nachmittags). Im Osten und Süden auch: viertel acht (Viertel nach sieben), dreiviertel acht (Viertel vor acht).", "page": "/grammatik/uhrzeit/", "name": "Deutsch mit Dennis – Die Uhrzeit: offiziell und im Alltag (Grammatik A1)", "stand": "2026-12-09"}
+    "uhrzeit": {"text": "Uhrzeit offiziell (Radio, Bahn, Termin): erst die Stunde, dann die Minuten. Im Alltag: nach, vor, Viertel, halb. 7:05 = sieben Uhr fünf = fünf nach sieben; 7:15 = sieben Uhr fünfzehn = Viertel nach sieben; 7:30 = sieben Uhr dreißig = halb acht; 7:45 = sieben Uhr fünfundvierzig = Viertel vor acht; 7:50 = sieben Uhr fünfzig = zehn vor acht; 9:30 = neun Uhr dreißig = halb zehn; 1:00 = ein Uhr (nicht „eins Uhr“), ohne „Uhr“: Es ist eins. halb zehn ist die halbe Stunde VOR zehn. Fragen: Wie spät ist es? / Wie viel Uhr ist es? Offiziell zählt man nach zwölf weiter: dreizehn Uhr, vierzehn Uhr … bis dreiundzwanzig Uhr; vierzehn Uhr fünfzehn, im Alltag Viertel nach zwei (nachmittags). Im Osten und Süden auch: viertel acht (Viertel nach sieben), dreiviertel acht (Viertel vor acht).", "page": "/grammatik/uhrzeit/", "name": "Deutsch mit Dennis – Die Uhrzeit: offiziell und im Alltag (Grammatik A1)", "stand": "2026-12-09"},
+    "indirekte-fragen": {"text": "Höflich fragen mit einer indirekten Frage: Können Sie mir sagen, wann der Kurs beginnt? Wissen Sie, wo das Bürgeramt ist? Einleitungen: Können Sie mir sagen, … · Wissen Sie, … · Ich möchte wissen, … · Darf ich fragen, … Bei W-Fragen bleibt das Fragewort (wann, wo, wie viel). Bei Ja/Nein-Fragen steht ob: Können Sie mir sagen, ob der Bus hier hält? Das Verb steht am Ende. Mit Modalverb steht das Modalverb ganz am Ende: wo ich parken kann. Ein trennbares Verb steht am Ende zusammen: wann der Film anfängt. Nicht dass bei Ja/Nein-Fragen: ob. Nicht wenn bei der Zeit: wann.", "page": "/grammatik/b1-indirekte-fragen/", "name": "Deutsch mit Dennis – Höflich fragen: indirekte Fragen (Grammatik B1)", "stand": "2026-12-17"},
+    "obwohl-trotzdem": {"text": "obwohl nennt einen Gegensatz und beginnt einen Nebensatz, das Verb steht am Ende: Ich gehe spazieren, obwohl es regnet. trotzdem nennt auch einen Gegensatz, steht aber im Hauptsatz: Es regnet. Trotzdem gehe ich spazieren. deshalb nennt eine Folge: Es regnet. Deshalb nehme ich den Bus. deshalb und trotzdem stehen oft auf Platz 1, dann kommt sofort das Verb (Es regnet. Trotzdem gehe ich spazieren.), oder sie stehen direkt nach dem Verb (Ich gehe trotzdem spazieren.). Steht der obwohl-Satz vorn, kommt danach sofort das Verb: Obwohl es regnet, gehe ich spazieren.", "page": "/grammatik/b1-obwohl-trotzdem/", "name": "Deutsch mit Dennis – obwohl, trotzdem, deshalb (Grammatik B1)", "stand": "2026-12-17"},
+    "das-dass": {"text": "dass verbindet zwei Sätze: Ich glaube, dass er kommt. das ist Artikel (das Haus) oder bedeutet welches oder dieses: das Haus, das wir kaufen. Probe: Passt welches oder dieses? Dann schreibt man das. Groß schreibt man Nomen, den Satzanfang und die Anrede Sie. Auch Verben und Adjektive als Nomen sind groß: beim Essen, alles Gute. Nach langem Vokal und nach ei, au, eu steht ß (die Straße, heißen), nach kurzem Vokal ss (der Fluss, essen).", "page": "/grammatik/rechtschreibung/", "name": "Deutsch mit Dennis – das oder dass, groß oder klein, ss oder ß (Grammatik B1)", "stand": "2026-12-17"}
   },
   "pages": [
     {
@@ -1069,6 +1072,342 @@
           "a": "Ja. Ab dem 01.05.2027 finden die DTB-Prüfungen für A2, B1, B2 und C1 nur noch am Computer statt. Aufgaben, Inhalte und Struktur bleiben gleich.",
           "ref": [
             "digital.blocks.0"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "indirekte-fragen-deutsch",
+      "og": "start",
+      "crumb": "Indirekte Fragen",
+      "h1": "Wie bildet man indirekte Fragen auf Deutsch?",
+      "title": "Indirekte Fragen Deutsch: Regel und Beispiele (B1)",
+      "desc": "Indirekte Fragen auf Deutsch: Können Sie mir sagen, wann der Kurs beginnt? Regel mit Fragewort und ob, Verb am Ende, Beispiele und Übungen für B1.",
+      "answer": "Eine indirekte Frage beginnt mit einem Einleitungssatz wie „Können Sie mir sagen, …“ oder „Wissen Sie, …“. Bei W-Fragen bleibt das Fragewort: „Können Sie mir sagen, wann der Kurs beginnt?“ Bei Ja/Nein-Fragen steht „ob“: „Wissen Sie, ob der Bus hier hält?“ Das Verb steht am Ende. So fragst du höflich, zum Beispiel am Telefon oder beim Amt.",
+      "refs": [
+        "site:indirekte-fragen"
+      ],
+      "facts": [
+        {
+          "k": "Einleitung",
+          "v": "Können Sie mir sagen, … · Wissen Sie, … · Ich möchte wissen, … · Darf ich fragen, …",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        },
+        {
+          "k": "W-Frage",
+          "v": "Das Fragewort bleibt: Wann beginnt der Kurs? → Können Sie mir sagen, wann der Kurs beginnt?",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        },
+        {
+          "k": "Ja/Nein-Frage",
+          "v": "ob kommt dazu: Hält der Bus hier? → Können Sie mir sagen, ob der Bus hier hält?",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        },
+        {
+          "k": "Verb",
+          "v": "steht am Ende · mit Modalverb steht das Modalverb ganz am Ende: wo ich parken kann · ein trennbares Verb steht zusammen: wann der Film anfängt",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        },
+        {
+          "k": "Typische Fehler",
+          "v": "nicht dass bei Ja/Nein-Fragen, sondern ob · nicht wenn bei der Zeit, sondern wann",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So übst du indirekte Fragen",
+        "ref": "site:indirekte-fragen",
+        "list": [
+          "Schreib die direkte Frage auf: Wann beginnt der Kurs?",
+          "Setz einen Einleitungssatz davor: Können Sie mir sagen, …",
+          "Bei einer W-Frage bleibt das Fragewort. Bei einer Ja/Nein-Frage setzt du ob davor.",
+          "Schieb das Verb ans Ende: … wann der Kurs beginnt.",
+          "Sprich den Satz laut und schreib ihn noch einmal auf."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/grammatik/b1-indirekte-fragen/",
+          "t": "Höflich fragen (Grammatik B1)",
+          "d": "Regel, Beispiele, typische Fehler und Übungen mit Lösungen."
+        },
+        {
+          "href": "/ueben/schreiben/",
+          "t": "Schreiben A2 und B1",
+          "d": "Falsche Sätze verbessern und Nachrichten beantworten."
+        },
+        {
+          "href": "/grammatik/a2-dass-wenn/",
+          "t": "Sätze mit dass und wenn",
+          "d": "Auch hier steht das Verb am Ende."
+        },
+        {
+          "href": "/kurs/b1/",
+          "t": "Kurs B1",
+          "d": "Schritt für Schritt weiterlernen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Steht das Verb in der indirekten Frage am Ende?",
+          "a": "Ja. Im Satzteil nach dem Fragewort oder nach „ob“ steht das konjugierte Verb am Ende: „Können Sie mir sagen, wann der Kurs beginnt?“ Nicht: „… wann beginnt der Kurs?“",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        },
+        {
+          "q": "Wann benutze ich „ob“?",
+          "a": "Bei Fragen ohne Fragewort, auf die man mit Ja oder Nein antwortet: „Hält der Bus hier?“ wird zu „Können Sie mir sagen, ob der Bus hier hält?“",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        },
+        {
+          "q": "Was mache ich mit einem Modalverb?",
+          "a": "Das Modalverb steht ganz am Ende: „Können Sie mir sagen, wo ich parken kann?“",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        },
+        {
+          "q": "Und mit einem trennbaren Verb?",
+          "a": "Das Verb steht am Ende wieder zusammen: „Wissen Sie, wann der Film anfängt?“ Nicht: „… wann fängt der Film an?“",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        },
+        {
+          "q": "Sagt man „wenn“ oder „wann“?",
+          "a": "Wer nach der Zeit fragt, sagt „wann“: „Wissen Sie, wann der Bus kommt?“ „wenn“ steht dagegen bei Bedingungen: „Wenn ich Zeit habe, komme ich.“",
+          "ref": [
+            "site:indirekte-fragen"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "obwohl-trotzdem-deshalb-unterschied",
+      "og": "start",
+      "crumb": "obwohl, trotzdem, deshalb",
+      "h1": "Was ist der Unterschied zwischen obwohl, trotzdem und deshalb?",
+      "title": "obwohl, trotzdem, deshalb: Unterschied und Regeln",
+      "desc": "obwohl, trotzdem oder deshalb? Der Unterschied einfach erklärt: Gegensatz und Folge, wo das Verb steht, mit Beispielen und Übungen für B1.",
+      "answer": "obwohl und trotzdem nennen einen Gegensatz, deshalb nennt eine Folge. obwohl beginnt einen Nebensatz, das Verb steht am Ende: „Ich gehe spazieren, obwohl es regnet.“ trotzdem und deshalb stehen im Hauptsatz, oft auf Platz 1, dann kommt sofort das Verb: „Es regnet. Trotzdem gehe ich spazieren.“ Sie können auch direkt nach dem Verb stehen: „Ich nehme deshalb den Bus.“",
+      "refs": [
+        "site:obwohl-trotzdem"
+      ],
+      "facts": [
+        {
+          "k": "obwohl",
+          "v": "Gegensatz, Nebensatz, das Verb steht am Ende: Ich gehe spazieren, obwohl es regnet.",
+          "ref": [
+            "site:obwohl-trotzdem"
+          ]
+        },
+        {
+          "k": "trotzdem",
+          "v": "Gegensatz, Hauptsatz: Es regnet. Trotzdem gehe ich spazieren.",
+          "ref": [
+            "site:obwohl-trotzdem"
+          ]
+        },
+        {
+          "k": "deshalb",
+          "v": "Folge, Hauptsatz: Es regnet. Deshalb nehme ich den Bus.",
+          "ref": [
+            "site:obwohl-trotzdem"
+          ]
+        },
+        {
+          "k": "Verb",
+          "v": "deshalb und trotzdem stehen oft auf Platz 1, dann kommt sofort das Verb; sie können auch direkt nach dem Verb stehen (Ich gehe trotzdem spazieren.) · steht der obwohl-Satz vorn, kommt danach sofort das Verb: Obwohl es regnet, gehe ich spazieren.",
+          "ref": [
+            "site:obwohl-trotzdem"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So übst du den Unterschied",
+        "ref": "site:obwohl-trotzdem",
+        "list": [
+          "Frag dich: Ist es eine normale Folge (deshalb) oder ein Gegensatz (obwohl, trotzdem)?",
+          "Bei einem Gegensatz im Nebensatz nimmst du obwohl und schiebst das Verb ans Ende.",
+          "Bei einem Gegensatz in einem neuen Hauptsatz nimmst du trotzdem. Das Verb steht direkt danach.",
+          "Bei einer Folge nimmst du deshalb. Das Verb steht auch hier direkt danach.",
+          "Schreib zu jedem Wort einen eigenen Satz."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/grammatik/b1-obwohl-trotzdem/",
+          "t": "obwohl, trotzdem, deshalb (Grammatik B1)",
+          "d": "Regel, Beispiele, typische Fehler und Übungen mit Lösungen."
+        },
+        {
+          "href": "/grammatik/a2-weil-denn/",
+          "t": "weil und denn",
+          "d": "Gründe nennen, Verb am Ende."
+        },
+        {
+          "href": "/ueben/schreiben/",
+          "t": "Schreiben A2 und B1",
+          "d": "Falsche Sätze verbessern."
+        },
+        {
+          "href": "/kurs/b1/",
+          "t": "Kurs B1",
+          "d": "Schritt für Schritt weiterlernen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Steht das Verb nach „trotzdem“ am Ende?",
+          "a": "Nein. „trotzdem“ steht im Hauptsatz, oft auf Platz 1, dann kommt sofort das Verb: „Trotzdem gehe ich spazieren.“ Es kann auch direkt nach dem Verb stehen: „Ich gehe trotzdem spazieren.“",
+          "ref": [
+            "site:obwohl-trotzdem"
+          ]
+        },
+        {
+          "q": "Wo steht das Verb nach „obwohl“?",
+          "a": "Am Ende des Nebensatzes: „Ich gehe spazieren, obwohl es regnet.“",
+          "ref": [
+            "site:obwohl-trotzdem"
+          ]
+        },
+        {
+          "q": "Wann nehme ich „deshalb“?",
+          "a": "Wenn der zweite Satz die Folge nennt: „Ich habe Hunger. Deshalb esse ich.“ Bei einem Gegensatz passt „deshalb“ nicht.",
+          "ref": [
+            "site:obwohl-trotzdem"
+          ]
+        },
+        {
+          "q": "Kann der „obwohl“-Satz vorn stehen?",
+          "a": "Ja. Danach kommt sofort das Verb des Hauptsatzes: „Obwohl es regnet, gehe ich spazieren.“",
+          "ref": [
+            "site:obwohl-trotzdem"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "das-oder-dass-regel",
+      "og": "diktat",
+      "crumb": "das oder dass",
+      "h1": "Wann schreibt man „das“ und wann „dass“?",
+      "title": "das oder dass? Die Regel mit einfacher Probe (B1)",
+      "desc": "das oder dass? Die Regel einfach erklärt: dass verbindet zwei Sätze, bei das passt welches oder dieses. Dazu groß oder klein, ss oder ß.",
+      "answer": "„dass“ mit ss verbindet zwei Sätze: „Ich glaube, dass er kommt.“ „das“ mit einem s ist ein Artikel (das Haus) oder bedeutet „welches“ oder „dieses“: „das Haus, das wir kaufen“. Mit der Probe findest du es heraus: Passt „welches“ oder „dieses“? Dann schreibst du „das“.",
+      "refs": [
+        "site:das-dass"
+      ],
+      "facts": [
+        {
+          "k": "dass",
+          "v": "verbindet zwei Sätze: Ich glaube, dass er kommt.",
+          "ref": [
+            "site:das-dass"
+          ]
+        },
+        {
+          "k": "das",
+          "v": "Artikel (das Haus) oder „welches“ / „dieses“: das Haus, das wir kaufen",
+          "ref": [
+            "site:das-dass"
+          ]
+        },
+        {
+          "k": "Probe",
+          "v": "Passt „welches“ oder „dieses“? Dann schreibt man das.",
+          "ref": [
+            "site:das-dass"
+          ]
+        },
+        {
+          "k": "Groß oder klein",
+          "v": "Nomen, Satzanfang und die Anrede Sie schreibt man groß · auch Verben und Adjektive als Nomen: beim Essen, alles Gute",
+          "ref": [
+            "site:das-dass"
+          ]
+        },
+        {
+          "k": "ss oder ß",
+          "v": "nach langem Vokal und nach ei, au, eu steht ß (die Straße, heißen) · nach kurzem Vokal ss (der Fluss, essen)",
+          "ref": [
+            "site:das-dass"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So übst du die Rechtschreibung",
+        "ref": "site:das-dass",
+        "list": [
+          "Setz „welches“ oder „dieses“ an die Stelle: Passt es, schreibst du das mit einem s.",
+          "Passt es nicht, und der Satz verbindet zwei Sätze, schreibst du dass mit ss.",
+          "Mach beim Diktat die Probe bei jedem das und dass.",
+          "Schreib jeden Tag ein kurzes Diktat und kontrolliere die Groß- und Kleinschreibung.",
+          "Falsche Sätze wiederholst du im Fehlerheft."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/grammatik/rechtschreibung/",
+          "t": "das oder dass? Groß oder klein? ss oder ß?",
+          "d": "Regel, Beispiele, typische Fehler und Übungen mit Lösungen."
+        },
+        {
+          "href": "/diktat/",
+          "t": "Diktat A1–B2",
+          "d": "Hören, schreiben und sofort kontrollieren."
+        },
+        {
+          "href": "/diktat/tippfehler/",
+          "t": "Tippfehler finden",
+          "d": "Arbeits-Mails ohne Rechtschreibhilfe verbessern."
+        },
+        {
+          "href": "/grammatik/a2-dass-wenn/",
+          "t": "Sätze mit dass und wenn",
+          "d": "dass im Satz richtig benutzen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie finde ich schnell heraus, ob es „das“ oder „dass“ heißt?",
+          "a": "Mach die Probe: Setz „welches“ oder „dieses“ ein. Passt eines davon, schreibst du „das“. Sonst ist es meistens „dass“.",
+          "ref": [
+            "site:das-dass"
+          ]
+        },
+        {
+          "q": "Wann schreibt man „dass“?",
+          "a": "Wenn es zwei Sätze verbindet: „Ich glaube, dass er kommt.“",
+          "ref": [
+            "site:das-dass"
+          ]
+        },
+        {
+          "q": "Wann schreibt man Wörter groß?",
+          "a": "Nomen, den Satzanfang und die Anrede „Sie“. Auch Verben und Adjektive als Nomen schreibt man groß: „beim Essen“, „alles Gute“.",
+          "ref": [
+            "site:das-dass"
+          ]
+        },
+        {
+          "q": "Wann schreibt man ß und wann ss?",
+          "a": "Nach langem Vokal und nach ei, au, eu steht ß: „die Straße“, „heißen“. Nach kurzem Vokal steht ss: „der Fluss“, „essen“.",
+          "ref": [
+            "site:das-dass"
           ]
         }
       ]

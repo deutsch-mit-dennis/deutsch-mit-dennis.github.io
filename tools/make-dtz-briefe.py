@@ -145,7 +145,7 @@ s = open(hub, encoding="utf-8").read()
 items = "".join(f'<li><a style="display:inline-flex;align-items:center;min-height:44px;font-weight:700" href="/dtz-schreiben/{b["slug"]}/">{e(b["name"])}</a></li>' for b in D)
 block = (f'<!--briefe:start-->\n  <section class="card noprint" id="briefe">\n    <h2>Musterbriefe nach Thema</h2>\n'
          f'    <p>Je eine Aufgabe mit Redemitteln, Musterbrief A2 und B1 und typischen Fehlern.</p>\n'
-         f'    <ul>{items}</ul>\n  </section>\n  <!--briefe:end-->')
+         f'    <ul>{items}</ul>\n    <p>Kurze Übungen dazu: <a href="/ueben/schreiben/">Satz verbessern und Nachricht beantworten (A2, B1)</a></p>\n  </section>\n  <!--briefe:end-->')
 if "<!--briefe:start-->" in s:
     s = re.sub(r"<!--briefe:start-->.*?<!--briefe:end-->", lambda _: block, s, flags=re.S)
 else:

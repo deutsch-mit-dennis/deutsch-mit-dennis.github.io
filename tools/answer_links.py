@@ -23,6 +23,9 @@ ANSWERS = {  # slug -> short link text
     'was-sind-sie-von-beruf': 'Was sind Sie von Beruf? So antwortest du',
     'dtb-b1-b2-ablauf': 'Wie läuft der DTB B1/B2 ab?',
     'uhrzeit-offiziell-inoffiziell': 'Uhrzeit offiziell und inoffiziell sagen',
+    'indirekte-fragen-deutsch': 'Indirekte Fragen: Regel und Beispiele',
+    'obwohl-trotzdem-deshalb-unterschied': 'obwohl, trotzdem, deshalb: Unterschied',
+    'das-oder-dass-regel': 'das oder dass? Die Regel mit Probe',
 }
 # exam / section id -> matching answer pages
 TOPIC = {
@@ -36,6 +39,9 @@ TOPIC = {
                  'telc-b1-modelltest-kostenlos', 'telc-b2-pruefung-ueben', 'dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf', 'dtz-schreiben-brief-muster'],
     'berufe': ['was-sind-sie-von-beruf'],
     'uhrzeit': ['uhrzeit-offiziell-inoffiziell'],
+    'b1-indirekte-fragen': ['indirekte-fragen-deutsch'],
+    'b1-obwohl-trotzdem': ['obwohl-trotzdem-deshalb-unterschied'],
+    'rechtschreibung': ['das-oder-dass-regel'],
 }
 
 

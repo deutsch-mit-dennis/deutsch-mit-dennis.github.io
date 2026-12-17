@@ -44,11 +44,16 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Deutsch im Beruf B2](https://deutsch-mit-dennis.de/beruf-b2/): 8 Themen für den Berufssprachkurs B2 (Bewerbung, Arbeitsvertrag, Krankmeldung, Arbeitssicherheit, Besprechung, Beschwerde, Team, Abläufe) mit Wörtern, Redemitteln und 128 Übungen mit Lösungen
 - [Uhrzeit offiziell und im Alltag](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): 9:30 = neun Uhr dreißig = halb zehn (A1)
 - [Unregelmäßige Verben](https://deutsch-mit-dennis.de/verben/): Verben A1–B2 mit Präsens, Präteritum, Perfekt, Beispielsatz und Quiz
-- [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle
+- [Diktat](https://deutsch-mit-dennis.de/diktat/): Sätze A1–B2 zum Hören und Schreiben mit sofortiger Kontrolle und zum Nachsprechen
+- [Tippfehler finden](https://deutsch-mit-dennis.de/diktat/tippfehler/): 5 Arbeits-E-Mails ohne Rechtschreibhilfe verbessern (B1–B2, digitaler DTB)
+- [Telefonnotiz-Trainer](https://deutsch-mit-dennis.de/hoeren/telefonnotiz/): Anruf hören und Notiz mit vier Feldern schreiben (DTB B1–B2), mit Musternotiz
+- [Schreiben A2 und B1](https://deutsch-mit-dennis.de/ueben/schreiben/): Sätze verbessern und Nachrichten beantworten, mit Muster zum Vergleichen
+- [Rechtschreibung: das oder dass, groß oder klein, ss oder ß](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): Regel mit Probe und Übungen (B1)
+- [Indirekte Fragen: höflich fragen](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/), [obwohl, trotzdem, deshalb](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/), [Lange Wörter (Komposita)](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): neue Grammatik-Themen B1 und A2 mit je 18 Übungen
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
 - [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Lesebücher und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
-- [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute üben
+- [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute und Wortakzent üben, mit Hörquiz und Nachsprechen
 
 ## Lesebücher „Holunderhof 7“ (kostenlos, je 10 Kapitel, Worterklärungen, Übungen, Lösungen, PDF)
 Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
@@ -92,6 +97,9 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [„Was sind Sie von Beruf?“ – Wie sage ich meinen Beruf auf Deutsch?](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/)
 - [Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/)
 - [Wie läuft der Deutsch-Test für den Beruf (DTB B1 und B2) ab?](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/)
+- [Wie bildet man indirekte Fragen auf Deutsch?](https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/)
+- [Was ist der Unterschied zwischen obwohl, trotzdem und deshalb?](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/)
+- [Wann schreibt man „das“ und wann „dass“?](https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/)
 
 Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die Behörde. Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.
 <!-- antworten:end -->
@@ -112,13 +120,16 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Wie übe ich kostenlos für die Prüfung telc Deutsch B2?](https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/): Für telc Deutsch B2 übst du auf Deutsch mit Dennis kostenlos mit 2 kompletten Modelltests im Stil der Prüfung, dazu mit einem Training für Sprachbausteine und für das Sprechen. Die Prüfung hat 300 Punkte: Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten). Alle Hörtexte hörst du nur einmal.
 - [Wie übe ich für den Deutsch-Test für den Beruf (DTB B1 und B2)?](https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/): Auf Deutsch mit Dennis übst du kostenlos mit 4 Modelltests für DTB B1 und 5 Modelltests für DTB B2 – mit Zeitvorgabe und eigenen Aufgaben im Stil der Prüfung. Beide Tests haben 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du ab 144 Punkten, wenn mindestens drei Teile „über 60 Prozent“ (36 Punkte) haben und der vierte mindestens 24 Punkte.
 - [Einbürgerung: Welche Deutschkenntnisse und welchen Test brauche ich?](https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/): Für die Einbürgerung braucht man in der Regel Deutsch auf dem Niveau B1. Wissen über Deutschland zeigst du in der Regel mit dem Einbürgerungstest: 33 Fragen, bestanden ab 17 richtigen Antworten. Als B1-Nachweis kannst du zum Beispiel das „Zertifikat Integrationskurs“ benutzen – dafür brauchst du im DTZ das Ergebnis B1 und den bestandenen Test „Leben in Deutschland“. Ob dein Nachweis reicht, entscheidet immer die Behörde.
-- [Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/): Auf Deutsch mit Dennis lernst du kostenlos und ohne Konto Deutsch – vom ersten Wort (A0) bis B2. Es gibt Kurse für jedes Niveau, einen Einstufungstest, 34 Grammatik-Themen mit Übungen, 21 Themen-Lektionen, Hörtexte, Lesetexte, Lernspiele und 17 Probeprüfungen. Dein Lernstand bleibt nur im Browser auf deinem Gerät.
+- [Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/): Auf Deutsch mit Dennis lernst du kostenlos und ohne Konto Deutsch – vom ersten Wort (A0) bis B2. Es gibt Kurse für jedes Niveau, einen Einstufungstest, 37 Grammatik-Themen mit Übungen, 21 Themen-Lektionen, Hörtexte, Lesetexte, Lernspiele und 17 Probeprüfungen. Dein Lernstand bleibt nur im Browser auf deinem Gerät.
 - [Wie schreibe ich den Brief im DTZ? Muster, Punkte und Tipps](https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/): Im DTZ schreibst du in 30 Minuten einen Text. Du wählst Aufgabe A oder B. Es gibt 20 Punkte: B1 hast du mit 15–20 Punkten, A2 mit 7–14 Punkten. Seit 1. November 2026 zählt das Schreiben für B1 immer mit – ein leeres Blatt reicht nicht mehr.
 - [Wie lerne ich unregelmäßige Verben – und wann heißt es „ist“ oder „hat“?](https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/): Lerne bei jedem Verb drei Formen zusammen: Präsens (er geht), Präteritum (er ging) und Perfekt (er ist gegangen). Das Perfekt mit „sein“ bilden vor allem Verben der Bewegung und der Veränderung sowie sein, bleiben und werden; die meisten anderen Verben nehmen „haben“. Auf Deutsch mit Dennis gibt es dazu eine kostenlose Liste mit 132 Verben von A1 bis B2 und ein Quiz.
 - [Wie kann ich Deutsch mit Diktaten online üben?](https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/): Auf Deutsch mit Dennis übst du Diktate kostenlos und ohne Konto: Du hörst einen Satz, schreibst ihn und siehst sofort, welches Wort falsch ist. Es gibt 165 Sätze von A1 bis B2 und 5 Sätze pro Runde. Anfänger schreiben nur die fehlenden Wörter, Fortgeschrittene den ganzen Satz.
 - [„Was sind Sie von Beruf?“ – Wie sage ich meinen Beruf auf Deutsch?](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/): Den Beruf sagt man auf Deutsch ohne Artikel: „Ich bin Lehrer.“ oder „Ich bin Lehrerin.“ Die Frage heißt „Was sind Sie von Beruf?“ (förmlich) oder „Was bist du von Beruf?“ (locker). Die männliche Form hat den Artikel der. Die weibliche Form endet meistens auf -in und hat den Artikel die: der Arzt – die Ärztin. Im Plural ist der Artikel immer die: die Ärzte, die Ärztinnen. Auf Deutsch mit Dennis übst du das kostenlos mit einer Liste von 30 Berufen, Ton, Dialog und Quiz.
 - [Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/): Auf Deutsch gibt es zwei Arten, die Uhrzeit zu sagen. Offiziell (Radio, Bahn, Termin) sagt man erst die Stunde, dann die Minuten: 9:30 = neun Uhr dreißig, 7:15 = sieben Uhr fünfzehn. Im Alltag (inoffiziell) sagt man nach, vor, Viertel und halb: 9:30 = halb zehn, 7:15 = Viertel nach sieben, 7:45 = Viertel vor acht. Wichtig: „halb zehn“ ist die halbe Stunde vor zehn, also 9:30.
 - [Wie läuft der Deutsch-Test für den Beruf (DTB B1 und B2) ab?](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/): Der DTB hat eine schriftliche und eine mündliche Prüfung. Die schriftliche Prüfung hat fünf Teile: Lesen, Lesen und Schreiben, Hören, Hören und Schreiben sowie Sprachbausteine und Schreiben. Im DTB B2 dauert sie 125 Minuten. Die mündliche Prüfung machst du zu zweit, ohne Vorbereitungszeit, ca. 16 Minuten. Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Den Termin und den genauen Ablauf erfährst du vom Träger deines Berufssprachkurses.
+- [Wie bildet man indirekte Fragen auf Deutsch?](https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/): Eine indirekte Frage beginnt mit einem Einleitungssatz wie „Können Sie mir sagen, …“ oder „Wissen Sie, …“. Bei W-Fragen bleibt das Fragewort: „Können Sie mir sagen, wann der Kurs beginnt?“ Bei Ja/Nein-Fragen steht „ob“: „Wissen Sie, ob der Bus hier hält?“ Das Verb steht am Ende. So fragst du höflich, zum Beispiel am Telefon oder beim Amt.
+- [Was ist der Unterschied zwischen obwohl, trotzdem und deshalb?](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/): obwohl und trotzdem nennen einen Gegensatz, deshalb nennt eine Folge. obwohl beginnt einen Nebensatz, das Verb steht am Ende: „Ich gehe spazieren, obwohl es regnet.“ trotzdem und deshalb stehen im Hauptsatz, oft auf Platz 1, dann kommt sofort das Verb: „Es regnet. Trotzdem gehe ich spazieren.“ Sie können auch direkt nach dem Verb stehen: „Ich nehme deshalb den Bus.“
+- [Wann schreibt man „das“ und wann „dass“?](https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/): „dass“ mit ss verbindet zwei Sätze: „Ich glaube, dass er kommt.“ „das“ mit einem s ist ein Artikel (das Haus) oder bedeutet „welches“ oder „dieses“: „das Haus, das wir kaufen“. Mit der Probe findest du es heraus: Passt „welches“ oder „dieses“? Dann schreibst du „das“.
 
 ### Wichtige Fakten nach Thema (jede Zahl aus der genannten Quelle)
 
@@ -199,7 +210,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Kosten: kostenlos, kein Konto, keine Anmeldung (Quelle: deutsch-mit-dennis.de/datenschutz/)
 - Lernstand: bleibt im Browser auf deinem Gerät (localStorage) (Quelle: deutsch-mit-dennis.de/datenschutz/)
 - Niveaus: A0, A1, A2, B1 und B2 – jedes mit eigenem Kurs (Quelle: deutsch-mit-dennis.de/kurs/)
-- Grammatik: 34 Themen mit Erklärung und Übungen (Quelle: deutsch-mit-dennis.de/grammatik/)
+- Grammatik: 37 Themen mit Erklärung und Übungen (Quelle: deutsch-mit-dennis.de/grammatik/)
 - Lektionen: 21 Themen, zum Beispiel Wohnen, Arbeit, Gesundheit, Amt (Quelle: deutsch-mit-dennis.de/lektionen/)
 - Probeprüfungen: 17 Simulationen für DTZ, telc B1, telc B2, DTB B1, DTB B2 und Leben in Deutschland (Quelle: deutsch-mit-dennis.de/simulation/)
 - Wer macht die Seite?: Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB (Quelle: deutsch-mit-dennis.de/ueber-mich/)
@@ -253,13 +264,33 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Am Prüfungstag: auf jeden Fall den Ausweis mitbringen · alles Weitere sagt dir dein Kursträger (Quelle: BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF))
 - Neu: am Computer: ab dem 01.05.2027 nur noch am Computer (A2 bis C1) · Aufgaben und Struktur bleiben gleich (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026); BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit); telc – Deutsch-Tests für den Beruf (DTB) digital)
 
+#### Indirekte Fragen – Stand: 17.12.2026 – https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/
+- Einleitung: Können Sie mir sagen, … · Wissen Sie, … · Ich möchte wissen, … · Darf ich fragen, … (Quelle: deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/)
+- W-Frage: Das Fragewort bleibt: Wann beginnt der Kurs? → Können Sie mir sagen, wann der Kurs beginnt? (Quelle: deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/)
+- Ja/Nein-Frage: ob kommt dazu: Hält der Bus hier? → Können Sie mir sagen, ob der Bus hier hält? (Quelle: deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/)
+- Verb: steht am Ende · mit Modalverb steht das Modalverb ganz am Ende: wo ich parken kann · ein trennbares Verb steht zusammen: wann der Film anfängt (Quelle: deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/)
+- Typische Fehler: nicht dass bei Ja/Nein-Fragen, sondern ob · nicht wenn bei der Zeit, sondern wann (Quelle: deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/)
+
+#### obwohl, trotzdem, deshalb – Stand: 17.12.2026 – https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/
+- obwohl: Gegensatz, Nebensatz, das Verb steht am Ende: Ich gehe spazieren, obwohl es regnet. (Quelle: deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/)
+- trotzdem: Gegensatz, Hauptsatz: Es regnet. Trotzdem gehe ich spazieren. (Quelle: deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/)
+- deshalb: Folge, Hauptsatz: Es regnet. Deshalb nehme ich den Bus. (Quelle: deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/)
+- Verb: deshalb und trotzdem stehen oft auf Platz 1, dann kommt sofort das Verb; sie können auch direkt nach dem Verb stehen (Ich gehe trotzdem spazieren.) · steht der obwohl-Satz vorn, kommt danach sofort das Verb: Obwohl es regnet, gehe ich spazieren. (Quelle: deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/)
+
+#### das oder dass – Stand: 17.12.2026 – https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/
+- dass: verbindet zwei Sätze: Ich glaube, dass er kommt. (Quelle: deutsch-mit-dennis.de/grammatik/rechtschreibung/)
+- das: Artikel (das Haus) oder „welches“ / „dieses“: das Haus, das wir kaufen (Quelle: deutsch-mit-dennis.de/grammatik/rechtschreibung/)
+- Probe: Passt „welches“ oder „dieses“? Dann schreibt man das. (Quelle: deutsch-mit-dennis.de/grammatik/rechtschreibung/)
+- Groß oder klein: Nomen, Satzanfang und die Anrede Sie schreibt man groß · auch Verben und Adjektive als Nomen: beim Essen, alles Gute (Quelle: deutsch-mit-dennis.de/grammatik/rechtschreibung/)
+- ss oder ß: nach langem Vokal und nach ei, au, eu steht ß (die Straße, heißen) · nach kurzem Vokal ss (der Fluss, essen) (Quelle: deutsch-mit-dennis.de/grammatik/rechtschreibung/)
+
 Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die Behörde. Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.
 
 ---
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (675 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (681 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ## Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2: Lieder hören, im Kurs lernen, Lernspiele, Prüfung üben (DTZ, telc, DTB, Leben in Deutschland). Ohne Anmeldung.
@@ -268,6 +299,7 @@ Automatisch aus der Sitemap erzeugt (675 Seiten, dazu 179 Arbeitsblätter als PD
 - [A1-Wörter nach Alltagsthemen: Karteikarten](https://deutsch-mit-dennis.de/a1-woerter/): Die ersten wichtigen Wörter auf Deutsch als Karteikarten: Familie, Wohnen, Essen, Einkaufen, Stadt, Arbeit, Gesundheit, Freizeit. Mit Artikel, Plural…
 
 ## Antworten auf häufige Fragen
+- [das oder dass? Die Regel mit einfacher Probe (B1)](https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/): das oder dass? Die Regel einfach erklärt: dass verbindet zwei Sätze, bei das passt welches oder dieses. Dazu groß oder klein, ss oder ß.
 - [Deutsch Diktat online üben: kostenlos, A1 bis B2](https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/): Diktate zum Deutschlernen: Sätze hören, schreiben und sofort kontrollieren, von A1 bis B2. Kostenlos, ohne Anmeldung, mit Tipps zum Üben.
 - [Deutsch lernen kostenlos ohne Anmeldung: A0 bis B2](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/): Deutsch kostenlos und ohne Anmeldung lernen: Kurse von A0 bis B2, Einstufungstest, Grammatik, Lektionen, Hören, Lesen, Lernspiele und Probeprüfungen.
 - [DTB B1 und B2: Ablauf der Prüfung Schritt für Schritt](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/): So läuft der DTB B1/B2 ab: schriftlich Lesen, Hören, Sprachbausteine und Schreiben, dann Sprechen zu zweit (ca. 16 Min.). Mit Zeiten und Quellen.
@@ -277,7 +309,9 @@ Automatisch aus der Sitemap erzeugt (675 Seiten, dazu 179 Arbeitsblätter als PD
 - [DTZ Schreiben: Brief-Muster, Punkte und Tipps](https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/): DTZ Schreiben: 30 Minuten, Aufgabe A oder B, 20 Punkte (B1 ab 15, A2 ab 7). Musterbriefe, Briefgerüst und Checkliste – kostenlos.
 - [Einbürgerung: Welches Deutsch-Niveau, welcher Test?](https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/): Einbürgerung: In der Regel Deutsch B1 und der Einbürgerungstest (ab 17 von 33 Fragen). Welche Nachweise gelten, was der Test kostet – mit Quellen.
 - [Antworten: DTZ, telc, DTB, LiD und Einbürgerung](https://deutsch-mit-dennis.de/antworten/): Kurze Antworten mit Quellen: DTZ, telc B1/B2, DTB, Leben in Deutschland, Einbürgerung und kostenlos Deutsch lernen – von einem lizenzierten Prüfer.
+- [Indirekte Fragen Deutsch: Regel und Beispiele (B1)](https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/): Indirekte Fragen auf Deutsch: Können Sie mir sagen, wann der Kurs beginnt? Regel mit Fragewort und ob, Verb am Ende, Beispiele und Übungen für B1.
 - [Leben in Deutschland Test kostenlos online üben](https://deutsch-mit-dennis.de/antworten/leben-in-deutschland-test-kostenlos-ueben/): Leben in Deutschland Test kostenlos üben: alle 300 Fragen plus 10 Fragen zu deinem Bundesland, Probetest mit 33 Fragen und 60 Minuten. Ohne Anmeldung.
+- [obwohl, trotzdem, deshalb: Unterschied und Regeln](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/): obwohl, trotzdem oder deshalb? Der Unterschied einfach erklärt: Gegensatz und Folge, wo das Verb steht, mit Beispielen und Übungen für B1.
 - [telc B1 Modelltest kostenlos: wo, wie, wie viele Punkte?](https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/): telc Deutsch B1 Modelltest kostenlos online: Probeprüfungen mit echter Zeit, Aufbau, Punkte und Bestehensregel – mit Quellen. Ohne Anmeldung.
 - [telc Deutsch B2 Prüfung üben – kostenlos online](https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/): telc Deutsch B2 kostenlos üben: Modelltests mit Uhr, Sprachbausteine, Sprechen und Schreiben. Aufbau, Punkte und Bestehensregel mit Quellen.
 - [Uhrzeit auf Deutsch: offiziell und inoffiziell](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/): 9:30 = neun Uhr dreißig (offiziell) oder halb zehn (im Alltag): So sagst du die Uhrzeit auf Deutsch – mit Tabelle, Beispielen und Übungen für A1.
@@ -321,6 +355,7 @@ Automatisch aus der Sitemap erzeugt (675 Seiten, dazu 179 Arbeitsblätter als PD
 
 ## diktat
 - [Deutsch Diktat online üben: A1 bis B2 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/diktat/): Diktat zum Anhören für Deutschlernende: Sätze von A1 bis B2 hören, schreiben und sofort kontrollieren. Kostenlos, ohne Anmeldung, auf dem Handy.
+- [Tippfehler finden: Arbeits-Mails verbessern (DTB digital)](https://deutsch-mit-dennis.de/diktat/tippfehler/): Rechtschreibung am Computer üben: 5 Arbeits-Mails mit Tippfehlern ohne Rechtschreibhilfe verbessern, B1 und B2, kostenlos – für den digitalen DTB.
 
 ## dtz-30-tage
 - [DTZ Prüfung vorbereiten: 30-Tage-Lernplan](https://deutsch-mit-dennis.de/dtz-30-tage/): Lernplan für den Deutsch-Test für Zuwanderer: 30 Tage, täglich 20–40 Minuten, sechs Probeprüfungen mit Uhr. Kostenlos, von einem DTZ-Prüfer.
@@ -357,7 +392,7 @@ Automatisch aus der Sitemap erzeugt (675 Seiten, dazu 179 Arbeitsblätter als PD
 - [Sätze mit dass und wenn A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a2-dass-wenn/): Sätze mit dass und wenn A2: kostenlos erklärt, mit 20 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Nach dass und wenn steht das Verb ganz am…
 - [Nominativ, Akkusativ, Dativ A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a2-kasus/): Nominativ, Akkusativ, Dativ A2: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Der Kasus zeigt die Rolle im Satz.…
 - [Vergleichen A2: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/a2-komparativ/): Vergleichen A2: kostenlos erklärt, mit 20 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Vergleichen: Adjektiv + -er + als: Der Bus ist schneller…
-- [Lange Wörter verstehen und bauen A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): Lange Wörter verstehen und bauen A2: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Deutsch baut lange Wörter aus…
+- [Lange Wörter auf Deutsch verstehen: Komposita (A2)](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): Mietvertrag, Haustür, Arbeitsplatz: So verstehst du lange Wörter. Das letzte Wort gibt den Artikel. 18 Übungen mit Lösungen, A2.
 - [Präpositionen A2: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/a2-praepositionen-dativ-akkusativ/): Präpositionen A2: kostenlos erklärt, mit 20 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Nach mit, bei, zu, von, nach, aus, seit: der/das →…
 - [Präteritum war und hatte A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a2-praeteritum-war-hatte/): Präteritum A2: kostenlos erklärt, mit 19 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Für gestern und früher: sein → ich war, haben → ich…
 - [Reflexive Verben A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a2-reflexive-verben/): Reflexive Verben A2: kostenlos erklärt, mit 20 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Manche Verben brauchen ein kleines Wort dazu: mich…
@@ -367,9 +402,9 @@ Automatisch aus der Sitemap erzeugt (675 Seiten, dazu 179 Arbeitsblätter als PD
 - [Artikel A1: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/artikel-genus/): Artikel A1: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Jedes Nomen hat einen Artikel: der Tisch, die Lampe, das…
 - [Als oder wenn? Über früher erzählen B1: Übungen](https://deutsch-mit-dennis.de/grammatik/b1-als-wenn/): Als oder wenn? Über früher erzählen B1: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. als: ein einmaliges Ereignis…
 - [Genitiv B1: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/b1-genitiv/): Genitiv B1: kostenlos erklärt, mit 19 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Der Genitiv antwortet auf „Wessen?“ – zu wem gehört etwas?…
-- [Höflich fragen B1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/): Höflich fragen B1: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Höflich fragen: Beginne mit Können Sie mir sagen, ……
+- [Indirekte Fragen B1: Können Sie mir sagen, wann …?](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/): Indirekte Fragen: Können Sie mir sagen, wann der Kurs beginnt? Regel, Verb am Ende, typische Fehler und 18 Übungen mit Lösungen, B1, kostenlos.
 - [Konjunktiv II B1: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/b1-konjunktiv2/): Konjunktiv II B1: kostenlos erklärt, mit 20 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Mit würde, wäre, hätte, könnte bist du höflich oder…
-- [Obwohl, trotzdem, deshalb B1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/): Obwohl, trotzdem, deshalb B1: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. deshalb nennt eine Folge: Es regnet.…
+- [obwohl, trotzdem, deshalb: Regel und Übungen (B1)](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/): obwohl, trotzdem oder deshalb? Wo das Verb steht, Beispiele, typische Fehler und 18 Übungen mit Lösungen. B1, kostenlos.
 - [Passiv B1: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/b1-passiv/): Passiv B1: kostenlos erklärt, mit 19 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Im Passiv ist wichtig, was passiert – nicht, wer es macht.…
 - [Präteritum ging, kam, machte B1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/b1-praeteritum/): Präteritum B1: kostenlos erklärt, mit 20 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Das Präteritum liest und schreibst du oft in Berichten…
 - [Relativsätze B1: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/b1-relativsatz/): Relativsätze B1: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Ein Relativsatz erklärt ein Nomen genauer. Das…
@@ -384,7 +419,7 @@ Automatisch aus der Sitemap erzeugt (675 Seiten, dazu 179 Arbeitsblätter als PD
 - [Infinitiv mit zu B1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/infinitiv-zu/): Infinitiv mit zu B1: kostenlos erklärt, mit 17 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Nach vielen Verben und Ausdrücken kommt ein…
 - [Personalpronomen ich – mich – mir A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/personalpronomen/): Personalpronomen A2: kostenlos erklärt, mit 17 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Pronomen ersetzen Nomen. Ihre Form hängt vom Kasus…
 - [Plusquamperfekt B1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/plusquamperfekt/): Plusquamperfekt B1: kostenlos erklärt, mit 17 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Das Plusquamperfekt zeigt: Etwas ist vor einer…
-- [Das oder dass? Groß oder klein? ss oder ß? B1: Übungen](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): Das oder dass? Groß oder klein? ss oder ß? B1: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. dass verbindet zwei…
+- [Das oder dass? Groß oder klein? ss oder ß? (B1)](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): das oder dass, groß oder klein, ss oder ß: die Regeln mit einfacher Probe, typische Fehler und 18 Übungen mit Lösungen. Kostenlos, ohne Anmeldung, B1.
 - [Uhrzeit auf Deutsch: offiziell und inoffiziell (A1)](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): Uhrzeit auf Deutsch: offiziell (neun Uhr dreißig) und im Alltag (halb zehn). Regel, Tabelle, Bild-Uhr zum Anhören und 20 Übungen mit Lösungen.
 - [Wortstellung A1: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/wortstellung/): Wortstellung A1: kostenlos erklärt, mit 17 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Im Aussagesatz steht das Verb immer auf Platz 2. Auf…
 - [Zeitangaben A2: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/zeitangaben/): Zeitangaben A2: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Tage, Datum und Tageszeiten mit am: am Montag, am 3.…
@@ -395,6 +430,7 @@ Automatisch aus der Sitemap erzeugt (675 Seiten, dazu 179 Arbeitsblätter als PD
 - [Hörverstehen A2–B1 im Alltag mit Lösungen](https://deutsch-mit-dennis.de/hoeren/alltag/): 8 Hörtexte Deutsch A2–B1 zum kostenlosen Üben: im Alltag – mit Fragen, Text zum Mitlesen und Lösungen. Ohne Anmeldung, auch auf dem Handy.
 - [Hörverstehen B1–B2 im Beruf mit Lösungen](https://deutsch-mit-dennis.de/hoeren/beruf/): 5 Hörtexte Deutsch B1–B2 zum kostenlosen Üben: im Beruf – mit Fragen, Text zum Mitlesen und Lösungen. Ohne Anmeldung, auch auf dem Handy.
 - [Hörverstehen üben: DTZ, DTB B1 und B2 online](https://deutsch-mit-dennis.de/hoeren/): Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.
+- [Telefonnotiz schreiben: Anruf hören, Notiz (DTB B1, B2)](https://deutsch-mit-dennis.de/hoeren/telefonnotiz/): Telefonnotiz üben für den DTB B1 und B2: 4 Anrufe hören, Wer? Rückruf? Worum geht es? Bis wann? notieren und mit der Musternotiz vergleichen.
 
 ## Impressum
 - [Impressum – Deutsch mit Dennis](https://deutsch-mit-dennis.de/impressum/): Impressum von Deutsch mit Dennis: Anbieterkennzeichnung nach § 5 DDG, Kontakt, Haftung für Links und Urheberrecht.
@@ -1009,6 +1045,7 @@ Automatisch aus der Sitemap erzeugt (675 Seiten, dazu 179 Arbeitsblätter als PD
 
 ## Üben
 - [Deutsch üben: Sprechen und Schreiben kostenlos](https://deutsch-mit-dennis.de/ueben/): Sprechen und Schreiben online üben mit Sofort-Korrektur, Satzanfängen und Mustertexten – für Alltag und Prüfung. Kostenlos, ohne Anmeldung.
+- [Schreiben A2 und B1: Satz verbessern, Nachricht beantworten](https://deutsch-mit-dennis.de/ueben/schreiben/): Schreiben für DTZ und telc B1 üben: 20 Sätze verbessern, 8 Nachrichten beantworten, mit Muster zum Vergleichen. Kostenlos.
 - [telc B2 mündliche Prüfung und DTB B2 Sprechen: Beispiele](https://deutsch-mit-dennis.de/ueben/sprechen/b2/): 24 Sprechaufgaben B2 mit Musterantwort: Beispiele für die mündliche Prüfung telc Deutsch B2 (Teil 1–3) und DTB B2 Sprechen – kostenlos.
 
 ## Über mich

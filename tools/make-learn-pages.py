@@ -269,6 +269,26 @@ def g_item(it):
 APP_FWD = '<script>if(location.hash.indexOf("#ueben")===0)location.replace("/#%s"+location.hash.slice(6))</script>' + chr(10)
 # hand-written title/description/teaches where the generic pattern misses how people search (2026-12-09)
 G_SEO = {
+    "b1-indirekte-fragen": (
+        "Indirekte Fragen B1: Können Sie mir sagen, wann …?",
+        "Indirekte Fragen: Können Sie mir sagen, wann der Kurs beginnt? Regel, Verb am Ende, typische Fehler und {n} Übungen mit Lösungen, B1, kostenlos.",
+        "Höfliche indirekte Fragen mit Fragewort und ob (Verb am Ende)",
+    ),
+    "b1-obwohl-trotzdem": (
+        "obwohl, trotzdem, deshalb: Regel und Übungen (B1)",
+        "obwohl, trotzdem oder deshalb? Wo das Verb steht, Beispiele, typische Fehler und {n} Übungen mit Lösungen. B1, kostenlos.",
+        "Gegensatz und Folge mit obwohl, trotzdem und deshalb",
+    ),
+    "a2-komposita": (
+        "Lange Wörter auf Deutsch verstehen: Komposita (A2)",
+        "Mietvertrag, Haustür, Arbeitsplatz: So verstehst du lange Wörter. Das letzte Wort gibt den Artikel. {n} Übungen mit Lösungen, A2.",
+        "Zusammengesetzte Nomen (Komposita) verstehen und bilden",
+    ),
+    "rechtschreibung": (
+        "Das oder dass? Groß oder klein? ss oder ß? (B1)",
+        "das oder dass, groß oder klein, ss oder ß: die Regeln mit einfacher Probe, typische Fehler und {n} Übungen mit Lösungen. Kostenlos, ohne Anmeldung, B1.",
+        "Rechtschreibung: das oder dass, Groß- und Kleinschreibung, ss oder ß",
+    ),
     "uhrzeit": (
         "Uhrzeit auf Deutsch: offiziell und inoffiziell (A1)",
         "Uhrzeit auf Deutsch: offiziell (neun Uhr dreißig) und im Alltag (halb zehn). Regel, Tabelle, Bild-Uhr zum Anhören und {n} Übungen mit Lösungen.",
@@ -770,7 +790,7 @@ for sid, st in D["listening"].items():
 <p><span class="tag">Niveau {e(st["level"])}</span><span class="tag">{len(st["items"])} Hörtexte</span><span class="tag">Mit Text und Lösungen</span></p>
 <p class="lead">{e(st.get("intro", "Kurze Hörtexte aus dem Alltag mit Fragen, Text zum Mitlesen und Lösungen."))}</p>
 <p><a class="btn" href="/#hoeren/{e(sid)}">▶ Hörtexte in der App anhören</a></p>
-{parts}
+{parts}{'<p>Dazu passt: <a href="/hoeren/telefonnotiz/">Telefonnotiz-Trainer – einen Anruf hören und eine Notiz mit vier Feldern schreiben</a>.</p>' if sid == "beruf" else ""}
 <p class="muted">Alle Hörtexte sind eigene Übungstexte, keine offiziellen Prüfungsaufgaben.</p>"""
     lv, th = st["level"], theme_of(st["title"])
     base = f"Hörverstehen {lv} {th}" if th.startswith("im ") else f"Hörverstehen {lv}: {th}"
@@ -985,7 +1005,7 @@ if FK:
         f'<h2>{e(b["h"])}</h2><ul class="list">{"".join(f"<li>{e(t)}</li>" for t in b["list"])}</ul>'
         + (f'<p><a class="btn" href="{e(b["cta"][1])}" target="_blank" rel="noopener noreferrer">{e(b["cta"][0])}</a></p><p class="small">{e(b["cta"][2])}</p>' if b.get("cta") else "")
         + (f'<p><a class="btn" href="/{e(b["own"][1])}/">{e(b["own"][0])}</a></p><p class="small">{e(b["own"][2])}</p>' if b.get("own") else "")
-        + "".join(f'<p><a class="btn" href="/#{e(m[1])}">{e(m[0])}</a></p>' for m in b.get("more", []))
+        + "".join(f'<p><a class="btn" href="/{e(m[1])}/">{e(m[0])}</a></p>' if os.path.isfile(os.path.join(R, m[1], "index.html")) else f'<p><a class="btn" href="/#{e(m[1])}">{e(m[0])}</a></p>' for m in b.get("more", []))
         + src_line(b.get("src"), DIG["stand"])
         for b in DIG["blocks"]
     )
@@ -1489,6 +1509,141 @@ if SCENES:
             learning_resource("ueben/sprechen/b2", "Sprechaufgaben B2 mit Musterantwort", f"{len(SCENES)} Sprechaufgaben für telc Deutsch B2 und DTB B2 mit Musterantwort.", "B2", "Speaking exercise"),
         )
     )
+# ---------------- practice tools of 2026-12-17: readable twins of #diktat/tippfehler, #hoeren/telefonnotiz, #ueben/schreiben ----------------
+import difflib
+
+TOOLJS = r"""
+const fs=require('fs'),vm=require('vm');
+const c={console:{log(){},warn(){},error(){}}};c.window=c;c.DM={};vm.createContext(c);
+const run=(f,x)=>vm.runInContext(fs.readFileSync(f,'utf8')+(x||''),c,{filename:f});
+run('diktat-data.js');run('schreibtraining.js');
+const src=fs.readFileSync('hoeren-extra.js','utf8');
+const a=src.indexOf('const CALLS = ['),b=src.indexOf('const FIELDS');
+const calls=vm.runInContext(src.slice(a+'const CALLS = '.length,b).trim().replace(/;$/,''),c);
+const gaps=vm.runInContext('('+src.slice(src.indexOf('const GAPS = ')+'const GAPS = '.length,src.indexOf('// the text in pieces')).trim().replace(/;$/,'')+')',c);
+process.stdout.write(JSON.stringify({tf:c.DM.tippfehler,sp:c.DM.schreibPlusData,calls:calls.map(x=>({id:x.id,lv:x.lv,src:x.src,kind:x.kind,sit:x.sit,for:x.for,model:x.model})),gaps:Object.keys(gaps).length}));
+"""
+TL = json.loads(subprocess.run(["node", "-e", TOOLJS], cwd=R, capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+OWN_NOTE = '<p class="muted">Alle Aufgaben sind eigene Übungen „im Stil der Prüfung“, keine offiziellen Aufgaben von telc, g.a.s.t. oder BAMF. Unabhängiges Lernangebot.</p>'
+
+
+def word_fixes(wrong, right):
+    """[(wrong word(s), right word(s))] of a typo mail, punctuation ignored (difflib on the words)."""
+    strip = lambda s: [w.strip(".,;:!?") for w in s.split() if w.strip(".,;:!?")]
+    a, b = strip(wrong), strip(right)
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op != "equal":
+            out.append((" ".join(a[i1:i2]), " ".join(b[j1:j2])))
+    return out
+
+
+# --- /diktat/tippfehler/ ---
+TF = TL["tf"]
+if TF:
+    m0 = TF[0]
+    fixes = word_fixes(m0["wrong"], m0["right"])
+    nb1, nb2 = sum(1 for m in TF if m["lv"] == "B1"), sum(1 for m in TF if m["lv"] == "B2")
+    body = f"""<h1>Finde die Tippfehler: Arbeits-Mails ohne Rechtschreibhilfe verbessern</h1>
+<p><span class="tag">Niveau B1–B2</span><span class="tag">{len(TF)} E-Mails</span><span class="tag">Für den digitalen DTB</span><span class="tag">Kostenlos</span></p>
+<p class="lead"><b>Kurz gesagt:</b> Du bekommst eine kurze Arbeits-E-Mail mit Fehlern und verbesserst sie direkt im Textfeld – ohne Rechtschreibhilfe, wie bei der Prüfung am Computer. Danach zeigt die Seite, welche Fehler du gefunden und welche du übersehen hast.</p>
+<p><a class="btn" href="/#diktat/tippfehler">▶ Tippfehler finden (App)</a> <a class="btn ghost" href="/pruefungsinfo/dtb-digital/">Der DTB wird digital</a></p>
+<h2>So funktioniert es</h2>
+<ol class="list"><li>Lies die E-Mail im Textfeld. Es gibt keine automatische Rechtschreibhilfe.</li><li>Ändere jedes falsche Wort direkt im Text. Auf die Rechtschreibung, die Groß- und Kleinschreibung und die Wortstellung kommt es an. Satzzeichen zählen nicht.</li><li>Tippe auf „Prüfen“. Grün = gefunden, gelb = übersehen, rot = ein Wort, das vorher richtig war und jetzt falsch ist.</li><li>Mit den Knöpfen ä, ö, ü und ß schreibst du die Sonderzeichen auch am Handy.</li></ol>
+<h2>Beispiel: Krankmeldung an die Chefin</h2>
+<div class="box"><p class="bad">✗ {e(m0["wrong"]).replace(chr(10) + chr(10), "<br>").replace(chr(10), "<br>")}</p></div>
+<p>Das sind die Korrekturen:</p>
+<ul class="list">{"".join(f"<li><b>{e(a)}</b> → <b>{e(b)}</b></li>" for a, b in fixes)}</ul>
+<div class="box"><p class="good">✓ {e(m0["right"]).replace(chr(10) + chr(10), "<br>").replace(chr(10), "<br>")}</p></div>
+<h2>Welche Fehler kommen vor?</h2>
+<ul class="list"><li>Buchstaben fehlen, sind doppelt oder vertauscht (geerhte → geehrte, Kolegin → Kollegin, mitteillen → mitteilen).</li><li>Nomen, Wochentage und Monate klein geschrieben (montag → Montag, august → August).</li><li>Höfliche Anrede klein geschrieben (ihnen → Ihnen, sie → Sie) – <a href="/grammatik/rechtschreibung/">Regel: groß oder klein</a>.</li><li>das oder dass (das → dass) – <a href="/antworten/das-oder-dass-regel/">die Regel mit Probe</a>.</li><li>ss oder ß (Grüssen → Grüßen).</li></ul>
+<h2>Die {len(TF)} E-Mails</h2>
+<ul class="list">{"".join(f"<li>{e(m['lv'])}: {e(m['title'])}</li>" for m in TF)}</ul>
+<p>{nb1} E-Mails sind für B1, {nb2} für B2. Dein Fortschritt wird nur in deinem Browser gespeichert.</p>
+<p>Mehr dazu: <a href="/diktat/">Diktat A1–B2</a> · <a href="/pruefungsinfo/dtb-digital/">DTB digital: Was ändert sich?</a> · <a href="/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/">DTB B1/B2 üben</a> · <a href="/simulation/">Modelltests am Computer</a></p>
+{OWN_NOTE}"""
+    urls.append(
+        page(
+            "diktat/tippfehler",
+            "Tippfehler finden: Arbeits-Mails verbessern (DTB digital)",
+            f"Rechtschreibung am Computer üben: {len(TF)} Arbeits-Mails mit Tippfehlern ohne Rechtschreibhilfe verbessern, B1 und B2, kostenlos – für den digitalen DTB.",
+            body,
+            [("Diktat", "diktat"), ("Tippfehler finden", "diktat/tippfehler")],
+            "diktat",
+            learning_resource("diktat/tippfehler", "Finde die Tippfehler: Arbeits-Mails verbessern", f"{len(TF)} Arbeits-E-Mails mit Tippfehlern ohne Rechtschreibhilfe verbessern.", "B1-B2", "Exercise", "Rechtschreibung und Wortstellung in Arbeits-E-Mails"),
+        )
+    )
+
+# --- /hoeren/telefonnotiz/ ---
+CL = TL["calls"]
+if CL:
+    c0 = CL[0]
+    mfields = [("wer", "Wer?", "Name und Firma"), ("tel", "Rückruf unter?", "Telefonnummer in Ziffern"), ("was", "Worum geht es?", "das Wichtigste in Stichpunkten"), ("bis", "Bis wann?", "was zu tun ist – und bis wann")]
+    body = f"""<h1>Telefonnotiz schreiben: Anruf hören, vier Felder ausfüllen (DTB B1–B2)</h1>
+<p><span class="tag">Niveau B1–B2 Beruf</span><span class="tag">{len(CL)} Anrufe</span><span class="tag">Mit Musternotiz</span><span class="tag">Kostenlos</span></p>
+<p class="lead"><b>Kurz gesagt:</b> Du hörst einen Anruf oder eine Mailbox-Nachricht und schreibst eine kurze Notiz für die Kollegin oder den Kollegen. Dafür gibt es vier Felder: Wer? Rückruf unter? Worum geht es? Bis wann? Danach vergleichst du deine Notiz mit einer Musternotiz.</p>
+<p><a class="btn" href="/#hoeren/telefonnotiz">▶ Telefonnotiz üben (App)</a> <a class="btn ghost" href="/antworten/dtb-b1-b2-ablauf/">Ablauf DTB B1 und B2</a></p>
+<h2>Die vier Felder</h2>
+<table><tr><th>Feld</th><th>Was schreibst du?</th></tr>{"".join(f"<tr><td><b>{e(t)}</b></td><td>{e(h)[:1].upper() + e(h)[1:]}</td></tr>" for _, t, h in mfields)}</table>
+<h2>So übst du</h2>
+<ol class="list"><li>Lies die Situation: Wer bist du, für wen schreibst du die Notiz?</li><li>Hör den Anruf. Du kannst ihn so oft hören, wie du willst – in der echten Prüfung ist das anders.</li><li>Schreib in jedes Feld nur das Wichtige: keine ganzen Sätze, die Telefonnummer in Ziffern.</li><li>Prüfe: Die Seite zeigt je Feld, ob die wichtige Information drinsteht, und danach die Musternotiz.</li></ol>
+<h2>Beispiel: {e(c0["kind"])} im Hotel ({e(c0["lv"])})</h2>
+<p class="muted">{e(c0["sit"])}</p>
+<div class="box"><p><b>Musternotiz für {e(c0["for"])}</b></p><ul class="list"><li><b>Wer?</b> {e(c0["model"]["wer"])}</li><li><b>Rückruf unter?</b> {e(c0["model"]["tel"])}</li><li><b>Worum geht es?</b> {e(c0["model"]["was"])}</li><li><b>Bis wann?</b> {e(c0["model"]["bis"])}</li></ul></div>
+<p>Den Anruf selbst hörst du in der App. Hier steht nur die Musternotiz.</p>
+<h2>Die {len(CL)} Anrufe</h2>
+<ul class="list">{"".join(f"<li>{e(c['lv'])} · {e(c['kind'])}: {e(c['for'])} (aus {e(c['src'])})</li>" for c in CL)}</ul>
+<p>Die Anrufe stammen aus den eigenen Modelltests auf dieser Seite. Deine Notizen werden nicht gespeichert und nicht verschickt, nur dein Fortschritt (erledigt oder nicht) bleibt in deinem Browser.</p>
+<p>Mehr dazu: <a href="/hoeren/beruf/">Hören im Beruf (DTB)</a> · <a href="/simulation/">DTB-Modelltests mit Uhr</a> · <a href="/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/">DTB B1/B2 üben</a> · <a href="/pruefungsinfo/dtb-b1/">Prüfungsinfo DTB B1</a> · <a href="/pruefungsinfo/dtb-b2/">DTB B2</a></p>
+{OWN_NOTE}"""
+    urls.append(
+        page(
+            "hoeren/telefonnotiz",
+            "Telefonnotiz schreiben: Anruf hören, Notiz (DTB B1, B2)",
+            f"Telefonnotiz üben für den DTB B1 und B2: {len(CL)} Anrufe hören, Wer? Rückruf? Worum geht es? Bis wann? notieren und mit der Musternotiz vergleichen.",
+            body,
+            [("Hören", "hoeren"), ("Telefonnotiz", "hoeren/telefonnotiz")],
+            "hoeren",
+            learning_resource("hoeren/telefonnotiz", "Telefonnotiz-Trainer (DTB B1–B2)", f"{len(CL)} Anrufe hören und eine Telefonnotiz mit vier Feldern schreiben.", "B1-B2", "Listening exercise", "Eine Telefonnotiz nach einem Anruf schreiben"),
+        )
+    )
+
+# --- /ueben/schreiben/ ---
+SPD = TL["sp"]
+if SPD:
+    vb_rows = "".join(
+        f'<tr><td class="bad">✗ {e(v["bad"])}</td><td class="good">✓ {e(v["good"])}</td><td>{e(v.get("hint", ""))}</td></tr>'
+        for lv in ("A2", "B1") for v in SPD["VB"][lv][:4]
+    )
+    an = SPD["AN"]["A2"][0]
+    n_vb = sum(len(v) for v in SPD["VB"].values())
+    n_an = sum(len(v) for v in SPD["AN"].values())
+    body = f"""<h1>Schreiben üben A2 und B1: „Verbessere den Satz“ und „Antworte auf eine Nachricht“</h1>
+<p><span class="tag">Niveau A2–B1</span><span class="tag">{n_vb} Sätze</span><span class="tag">{n_an} Nachrichten</span><span class="tag">Kostenlos</span></p>
+<p class="lead"><b>Kurz gesagt:</b> Zwei kurze Übungen für die Briefe im DTZ und im telc B1: Bei „Verbessere den Satz“ schreibst du einen Satz mit typischem Fehler richtig. Bei „Antworte auf diese Nachricht“ findest du erst die Fragen der Person und schreibst dann die Antwort. Beides vergleichst du mit einem Muster.</p>
+<p><a class="btn" href="/#ueben/schreiben/A2/verbessern">▶ Verbessere den Satz A2</a> <a class="btn" href="/#ueben/schreiben/B1/verbessern">▶ B1</a> <a class="btn ghost" href="/#ueben/schreiben/A2/antworten">Antworte auf eine Nachricht</a></p>
+<h2>Verbessere den Satz</h2>
+<p>Du siehst einen falschen Satz und schreibst ihn neu. Meistens geht es um die Wortstellung: Das Verb steht im Hauptsatz auf Platz 2 und im Nebensatz (weil, wenn, dass) am Ende. Die Seite markiert die Wörter, die vom Muster abweichen. Ist dein Satz trotz anderer Wortstellung richtig, tippst du auf „Mein Satz ist auch richtig“. Satzzeichen zählen nicht.</p>
+<table><tr><th>Falsch</th><th>Richtig</th><th>Tipp</th></tr>{vb_rows}</table>
+<p>Die Regeln dazu: <a href="/grammatik/wortstellung/">Wortstellung</a> · <a href="/grammatik/a2-weil-denn/">weil und denn</a> · <a href="/grammatik/a2-dass-wenn/">dass und wenn</a> · <a href="/grammatik/b1-obwohl-trotzdem/">obwohl, trotzdem, deshalb</a></p>
+<h2>Antworte auf diese Nachricht</h2>
+<p>Du liest eine Nachricht wie in der Prüfung und tippst zuerst an, was die Person wissen will. Rot markiert die App, wonach die Person nicht fragt. Dann schreibst du die Antwort auf alle Punkte und vergleichst mit einem Muster. Deine Antwort wird nicht automatisch bewertet. Du prüfst selbst, ob jeder Punkt drinsteht.</p>
+<div class="box"><p><b>Nachricht von {e(an["from"])}</b></p><p>{e(an["msg"])}</p><p><b>Das will die Person wissen:</b></p><ul class="list">{"".join(f"<li>{e(a)}</li>" for a in an["ask"])}</ul><p><b>Eine mögliche Antwort:</b></p><p>{e(an["model"]).replace(chr(10), "<br>")}</p></div>
+<p class="muted">Andere Antworten sind auch richtig. Wichtig ist: Du gehst auf alle Punkte ein und schreibst Anrede und Gruß.</p>
+<p>Mehr dazu: <a href="/dtz-schreiben/">DTZ-Briefe schreiben (Muster)</a> · <a href="/antworten/dtz-schreiben-brief-muster/">Den Brief im DTZ schreiben</a> · <a href="/ueben/">Sprechen und Schreiben</a> · <a href="/diktat/">Diktat</a></p>
+{OWN_NOTE}"""
+    urls.append(
+        page(
+            "ueben/schreiben",
+            "Schreiben A2 und B1: Satz verbessern, Nachricht beantworten",
+            f"Schreiben für DTZ und telc B1 üben: {n_vb} Sätze verbessern, {n_an} Nachrichten beantworten, mit Muster zum Vergleichen. Kostenlos.",
+            body,
+            [("Üben", "ueben"), ("Schreiben A2 und B1", "ueben/schreiben")],
+            "ueben",
+            learning_resource("ueben/schreiben", "Schreiben A2–B1: Satz verbessern und Nachricht beantworten", f"{n_vb} Sätze verbessern und {n_an} Nachrichten beantworten, mit Muster.", "A2-B1", "Exercise", "Wortstellung im Satz und eine Antwort auf eine Nachricht schreiben"),
+        )
+    )
+
 if missing_pdf:
     print("WARNUNG – PDF fehlt, nicht verlinkt:", ", ".join(sorted(set(missing_pdf))))
 
@@ -1522,8 +1677,12 @@ urls.append(
 <h2>Themen</h2>
 <ul class="list"><li>Lange und kurze Vokale: Staat – Stadt, Miete – Mitte</li><li>Umlaute ä, ö, ü: schon – schön, Mutter – Mütter</li><li>ei, ie, eu, äu, au</li><li>ch und sch, sp und st am Wortanfang</li><li>r, die Endung -er und das h</li><li>z, s, ß, v, w und f</li><li>Wortakzent: einkaufen, besuchen</li><li>Satzmelodie: Aussage und Frage</li><li>Das Alphabet mit Beispielwörtern</li></ul>
 <p>Zu jedem Thema gibt es ein Hörquiz („Welches Wort hörst du?“) und Nachsprechen mit eigener Aufnahme. Die Aussprache wird nicht automatisch bewertet – du hörst dich selbst und vergleichst.</p>
-<p><a href="/kurs/a0/">Zum Kurs A0</a></p>""",
+<h2>Ganze Sätze nachsprechen</h2>
+<p>Im <a href="/diktat/">Diktat A1–B2</a> kannst du nach jedem Satz auf „Nachsprechen“ tippen: Du hörst den Satz und sprichst ihn nach. Mit „Sprechen“ zeigt die Seite, was sie verstanden hat – ohne Note, denn die Erkennung irrt sich manchmal. Dabei kann dein Browser deine Stimme an seinen Anbieter senden. Mit „Aufnehmen“ bleibt deine Aufnahme auf deinem Gerät, und du vergleichst selbst.</p>
+<p><a href="/kurs/a0/">Zum Kurs A0</a> · <a href="/diktat/">Diktat und Nachsprechen</a> · <a href="/antworten/das-oder-dass-regel/">das oder dass? Die Regel</a></p>""",
         [("Aussprache", "laute")],
+        "ueben",
+        learning_resource("laute", "Deutsche Aussprache üben: Laute und Buchstaben", "Lange und kurze Vokale, Umlaute, ei und ie, ch und sch, Wortakzent und Satzmelodie mit Audio, Hörquiz und Nachsprechen.", "A0-A1", "Exercise", "Deutsche Laute und Wortakzent"),
     )
 )
 urls.append(
