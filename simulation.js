@@ -341,7 +341,7 @@
       <h2 class="dm-vh">Prüfung starten</h2>
       <div class="sim-startgrid">${startCard('written')}${hasOral ? startCard('oral') : ''}</div>
       <div id="sim-choice"></div>
-      <p class="sim-startlead">${hasOral ? 'Starte die schriftliche und die mündliche Prüfung getrennt – wie am Prüfungstag. Mit Uhr läuft <b>eine Uhr für die gesamte schriftliche bzw. mündliche Prüfung</b>; die Zeit teilst du dir selbst ein, und ist sie um, wird automatisch abgegeben. Ohne Uhr wird nichts von allein abgegeben.' : 'Mit Uhr läuft die Uhr für den gesamten Test; ist sie um, wird automatisch abgegeben. Ohne Uhr wird nichts von allein abgegeben.'}</p>
+      <p class="sim-startlead">${hasOral ? 'Starte die schriftliche und die mündliche Prüfung getrennt – wie am Prüfungstag. Mit Uhr gilt <b>eine Zeit für die gesamte schriftliche bzw. mündliche Prüfung</b>; die Zeit teilst du dir selbst ein, und ist sie um, wird automatisch abgegeben. Ohne Uhr wird nichts von allein abgegeben.' : 'Mit Uhr läuft die Uhr für den gesamten Test; ist sie um, wird automatisch abgegeben. Ohne Uhr wird nichts von allein abgegeben.'}</p>
       <p class="dm-lead">${e(ex.intro)}</p>${ex.digital ? `<div class="dm-card" style="margin:16px 0"><h3>${e(ex.digital.h)}</h3><ul>${ex.digital.list.map(t => `<li>${e(t)}</li>`).join('')}</ul><p><a href="#pruefungsinfo/dtb-digital">Der DTB wird digital: Was ändert sich?</a></p></div>` : ''}
       ${testTabs(id)}
       ${id === 'lid' ? '' : `<p class="sim-testno">Du bist bei <b>Test ${testNo(id)} von ${count(base(id))}</b>.${knownTest(id) ? ' Diesen Test hast du schon gemacht.' : ''}</p>`}
@@ -368,21 +368,31 @@
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       box.querySelector('a').focus({ preventScroll: true });
     };
-    $('#sim-go')?.addEventListener('click', () => startOrAsk('full'));
+    $('#sim-go')?.addEventListener('click', () => {
+      const box = $('#sim-choice');
+      box.innerHTML = `<aside class="dm-card sim-choicebox" role="group" aria-labelledby="sim-go-h"><h2 id="sim-go-h">Ganze Prüfung Teil für Teil: Wie möchtest du üben?</h2>
+        <div class="sim-choicebtns"><button type="button" class="dm-btn" id="sim-go-free">Ohne Uhr</button><button type="button" class="dm-btn dm-btn-quiet" id="sim-go-clock">Mit Uhr</button></div>
+        <p class="dm-small">Ohne Uhr gibt es keinen Zeitdruck und nichts wird von allein abgegeben.</p><p><button type="button" class="dm-btn dm-btn-quiet" id="sim-go-x">Abbrechen</button></p></aside>`;
+      $('#sim-go-free').onclick = () => startOrAsk('full', true);
+      $('#sim-go-clock').onclick = () => startOrAsk('full', false);
+      $('#sim-go-x').onclick = () => { box.innerHTML = ''; $('#sim-go')?.focus({ preventScroll: true }); };
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('#sim-go-free').focus({ preventScroll: true });
+    });
     /* Calm start: before any clock runs, ask what the learner wants (part first). */
     const choose = g => {
       const idx = groupIdx(ex, g), mins = groupMin(ex, g);
       const picks = ex.sections.length < 2 ? '' : idx.flatMap(si => {
         const s = ex.sections[si];
-        return isOralSec(s) ? s.parts.map((p, pi) => p.kind !== 'speak' ? '' : `<button type="button" class="dm-btn dm-btn-quiet" data-cpart="${si}.${pi}">${e(p.title)}${p.minutes ? ` (${p.minutes} Min.)` : ''}</button>`)
-          : [`<button type="button" class="dm-btn dm-btn-quiet" data-csec="${si}">${e(s.title)} (${s.minutes} Min.)</button>`];
+        return isOralSec(s) ? s.parts.map((p, pi) => p.kind !== 'speak' ? '' : `<button type="button" class="dm-btn dm-btn-quiet" data-cpart="${si}.${pi}">${e(p.title)}${p.minutes ? ` (${p.minutes}&nbsp;Min.)` : ''}</button>`)
+          : [`<button type="button" class="dm-btn dm-btn-quiet" data-csec="${si}">${e(s.title)} (${s.minutes}&nbsp;Min.)</button>`];
       }).join('');
       const box = $('#sim-choice');
       box.innerHTML = `<aside class="dm-card sim-choicebox" role="group" aria-labelledby="sim-ch-h"><h2 id="sim-ch-h">${id === 'lid' ? 'Test „Leben in Deutschland“' : e(GROUP[g].name)}: Wie möchtest du üben?</h2>
         <div class="sim-choicebtns">
           ${picks ? '<button type="button" class="dm-btn" id="sim-c-part" aria-expanded="false" aria-controls="sim-c-parts">Nur einen Teil üben</button><div id="sim-c-parts" class="sim-partbtns" hidden>' + picks + '</div>' : ''}
           <button type="button" class="dm-btn${picks ? ' dm-btn-quiet' : ''}" id="sim-c-free">Ganzer Test ohne Uhr</button>
-          <button type="button" class="dm-btn dm-btn-quiet" id="sim-c-clock">Ganzer Test mit Uhr (${mins} Min.)</button>
+          <button type="button" class="dm-btn dm-btn-quiet" id="sim-c-clock">Ganzer Test mit Uhr (${mins}&nbsp;Min.)</button>
         </div><p class="dm-small">Ohne Uhr gibt es keinen Zeitdruck und nichts wird von allein abgegeben. Mit Uhr läuft die Zeit wie in der Prüfung.</p>
         <p><button type="button" class="dm-btn dm-btn-quiet" id="sim-c-x">Abbrechen</button></p></aside>`;
       const pb = $('#sim-c-part');

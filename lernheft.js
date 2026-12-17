@@ -101,7 +101,8 @@
     const sentence = i.b ? gap(i.b, core) : '';
     // word groups ("die Miete bezahlen") fit the gap without an article: do not ask for one
     const art = m && !/\s/.test(core) ? m[1].toLowerCase() : '';
-    const hint = i.n ? '' : `Das Wort beginnt mit „${core.charAt(0)}“ und hat ${core.replace(/\s/g, '').length} Buchstaben.`;
+    const words = core.split(/\s+/);
+    const hint = i.n ? '' : words.length > 1 ? `Es sind ${words.length} Wörter. Das erste beginnt mit „${core.charAt(0)}“.` : `Das Wort beginnt mit „${core.charAt(0)}“ und hat ${core.replace(/[^\p{L}]/gu, "").length} Buchstaben.`;
     return i.n || sentence ? { native: i.n || '', sentence, art, core, hint, group: !!m && !art } : null;
   }
   const norm = s => String(s ?? '').replace(/\s+/g, ' ').trim();

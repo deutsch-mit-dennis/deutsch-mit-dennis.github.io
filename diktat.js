@@ -332,7 +332,7 @@
         <form id="tf-f"><label class="dk-l">Die E-Mail – verbessere ${count} Fehler<textarea id="tf-t" class="tf-text" rows="12" ${attr}>${x(m.wrong)}</textarea></label>
         <p class="dk-keys" role="group" aria-label="Sonderzeichen">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('')}</p>
         <p class="dm-actions"><button type="submit" class="dm-btn" id="tf-check">Prüfen</button> <button type="button" class="dm-btn dm-btn-quiet" id="tf-reset">Mail zurücksetzen</button></p></form>
-        <p class="dm-small">Achte auf die Rechtschreibung, die Groß- und Kleinschreibung und die Wortstellung. Satzzeichen zählen nicht.</p>
+        <p class="dm-small">Achte auf die Rechtschreibung und die Groß- und Kleinschreibung. Satzzeichen zählen nicht.</p>
         <div id="tf-res" role="status" aria-live="polite"></div></section>
       <p class="dm-actions"><a class="dm-btn dm-btn-quiet" href="#diktat/B2">Diktat B2</a> <a class="dm-btn dm-btn-quiet" href="#pruefungsinfo/dtb-digital">Der DTB wird digital</a></p>`, 'lh-page');
     const ta = $('#tf-t');

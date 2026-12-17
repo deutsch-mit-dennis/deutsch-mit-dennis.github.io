@@ -71,7 +71,9 @@
         checked = true;
         // compare with the closest correct version
         const best = [t.good, ...(t.alt || [])].map(s => ({ s, d: DM.diktatDiff(s, ta.value) })).sort((p, q) => p.d.filter(w => !w.ok).length - q.d.filter(w => !w.ok).length)[0];
-        const ok = best.d.every(w => w.ok);
+        // punctuation is ignored, but an ordinal needs its point ("im 5. Stock")
+        const noPoint = (t.good.match(/\d+(?=\.\s)/g) || []).some(n => new RegExp(`(^|\\D)${n}(?!\\d|\\.)`).test(ta.value));
+        const ok = best.d.every(w => w.ok) && !noPoint;
         const finish = good => {
           if (good) { right++; st('vb', true)[t.id] = 1; }
           else if (window.DMFehler) DMFehler.add({ q: `Verbessere den Satz: ${t.bad}`, a: t.good, src: 'Schreiben: Verbessere den Satz', level: lv, hint: t.hint });
@@ -81,7 +83,7 @@
         const others = [t.good, ...(t.alt || [])].filter(s => s !== best.s);
         $('#st-res').innerHTML = `<p class="${ok ? 'dk-ok' : 'dk-no'}"><b>${ok ? '✓ Richtig!' : 'Vergleiche mit dem Muster.'}</b></p>
           ${ok ? '' : `<p class="dk-diff" lang="de">${best.d.map(w => w.extra ? `<del><span class="dm-sr">falsch: </span>${x(w.extra)}</del>` : w.ok ? x(w.w) : `${w.bad ? `<del><span class="dm-sr">falsch: </span>${x(w.bad)}</del> ` : ''}<mark><span class="dm-sr">richtig: </span>${x(w.w)}</mark>`).join(' ')}</p>`}
-          <p class="dm-small">Richtig:</p><p class="dk-sol" lang="de">${x(best.s)}</p>
+          ${noPoint ? '<p class="dm-small">Nach einer Ordnungszahl steht ein Punkt: <b>im 5. Stock</b> (gesprochen: im fünften Stock).</p>' : ''}<p class="dm-small">Richtig:</p><p class="dk-sol" lang="de">${x(best.s)}</p>
           ${others.length ? `<p class="dm-small">Auch richtig: ${others.map(s => `<span lang="de">${x(s)}</span>`).join(' · ')}</p>` : ''}
           ${ok ? '' : '<p class="dm-small">Satzzeichen zählen hier nicht. Ist dein Satz trotzdem richtig, zum Beispiel mit einer anderen Wortstellung? Dann tippe auf „Mein Satz ist auch richtig“.</p>'}
           <p class="dm-actions"><button type="button" class="dm-btn" id="st-next">Weiter</button>${ok ? '' : ' <button type="button" class="dm-btn dm-btn-quiet" id="st-self">Mein Satz ist auch richtig</button>'}</p>`;
@@ -118,7 +120,7 @@
         msg: 'Hallo! Leider bin ich krank. Kannst du morgen meine Spätschicht übernehmen? Dafür arbeite ich am Freitag für dich. Weißt du, wo der Schlüssel für das Lager ist? Und sagst du dem Chef Bescheid, oder soll ich ihn anrufen? Danke! Sarah',
         ask: ['Übernehme ich morgen die Spätschicht?', 'Wo ist der Schlüssel für das Lager?', 'Wer sagt dem Chef Bescheid?'], not: ['Wer arbeitet am Sonntag?', 'Wann beginnt die Spätschicht?'],
         model: 'Hallo Sarah,\ngute Besserung! Ja, ich übernehme morgen gern deine Spätschicht. Der Schlüssel für das Lager liegt im Büro in der obersten Schublade. Ich sage dem Chef Bescheid, du musst ihn nicht anrufen.\nViele Grüße\nAnna' },
-      { id: 'a2-picknick', from: 'Frau Roth (Kursleiterin)', role: 'Du besuchst einen Deutschkurs. Du hast zwei Kinder.',
+      { id: 'a2-picknick', from: 'Frau Roth (Kursleiterin)', role: 'Du bist Olena Kovalenko. Du besuchst einen Deutschkurs. Du hast zwei Kinder.',
         msg: 'Liebe Kursteilnehmerinnen und Kursteilnehmer, am Freitag machen wir ein Picknick im Park. Wer kommt mit? Können Sie etwas zum Essen mitbringen? Bitte schreiben Sie mir auch, ob Ihre Kinder mitkommen. Viele Grüße, Barbara Roth',
         ask: ['Komme ich mit?', 'Was bringe ich zum Essen mit?', 'Kommen meine Kinder mit?'], not: ['Wo ist der Park?', 'Wann beginnt das Picknick?'],
         model: 'Liebe Frau Roth,\nvielen Dank für die Einladung. Ich komme gern zum Picknick mit. Ich bringe einen Nudelsalat mit. Meine zwei Kinder kommen auch mit.\nViele Grüße\nOlena Kovalenko' },
