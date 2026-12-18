@@ -10,6 +10,7 @@
 (() => {
   if (!window.DMGame) return;
   const css = `
+.ar-ready{text-align:center;padding:24px 8px;display:flex;flex-direction:column;align-items:center;gap:10px}.ar-ready .ch-go{min-height:48px;min-width:200px;font-size:1.1rem}.ar-ready p{margin:0;overflow-wrap:break-word}
 .ar-prompt{text-align:center;margin:0 0 10px;min-height:56px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .ar-prompt .ar-tag{align-self:center;background:var(--dm-tinte-soft,#e8ecff);color:var(--dm-tinte-dark,#1e2a78);font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px}
 .ar-prompt .ar-q{font:800 clamp(17px,4.6vw,22px)/1.35 var(--dm-font);color:var(--dm-ink);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
@@ -117,6 +118,7 @@
 
   /* Gemeinsame Spielrunde: Leben, Punkte, Fehlerliste, Ende */
   function session(api, cfg, total) {
+    if (!api._ready && !cfg.noReady) console.warn('[spiele] timed game started without ready card');
     const S = {
       score: 0,
       right: 0,
@@ -817,5 +819,29 @@
     round();
   }
 
-  window.DMArcade = { catcher, sorter, whack, ladder, order };
+  /* Ready card: timed games never start by themselves – the learner taps "Los geht's" first (id sp-los). */
+  const READY = {
+    catcher: ['Fangen', 'Antworten fallen von oben. Tippe auf die Bahn mit der richtigen Antwort.'],
+    sorter: ['Sortieren', 'Eine Karte fällt herunter. Tippe auf den richtigen Korb, bevor sie unten ankommt.'],
+    whack: ['Schnell tippen', 'Antworten tauchen auf. Tippe schnell auf die richtige. Die Zeit läuft.'],
+    ladder: ['Quiz-Leiter', 'Beantworte die Fragen Stufe für Stufe. Für jede Frage hast du wenig Zeit.'],
+  };
+  function gated(kind, fn) {
+    return (api, cfg) => {
+      const [t, d] = READY[kind];
+      api._ready = true;
+      api.hud({ step: 'Bereit?' });
+      api.el.innerHTML = `<div class="ar-ready"><p class="ar-ready-t"><b>${api.esc(t)}</b></p><p>${api.esc(d)}</p><p class="dm-small">Das Spiel startet erst, wenn du tippst.</p><button type="button" class="dm-btn ch-go" id="sp-los">Los geht\u2019s</button></div>`;
+      const b = api.el.querySelector('#sp-los');
+      b.onclick = () => { if (api.el.isConnected) fn(api, cfg); };
+      b.focus({ preventScroll: true });
+    };
+  }
+  window.DMArcade = {
+    catcher: gated('catcher', catcher),
+    sorter: gated('sorter', sorter),
+    whack: gated('whack', whack),
+    ladder: gated('ladder', ladder),
+    order: (api, cfg) => { api._ready = true; return order(api, cfg); },
+  };
 })();

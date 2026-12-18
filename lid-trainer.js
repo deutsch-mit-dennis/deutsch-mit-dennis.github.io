@@ -203,7 +203,7 @@
         <span class="lid-bar lid-bar-big"><i style="width:${Math.round((ok / all) * 100)}%"></i></span>
       </section>
       <div class="lid-actions">
-        <a class="dm-btn" id="lid-go" href="#simulation/lid/schriftlich">⏱ Probetest starten<small> · 33 Fragen · 60 Min.</small></a>
+        <a class="dm-btn" id="lid-go" href="#simulation/lid/schriftlich">⏱ Probetest starten<small>33 Fragen · 60 Min.</small></a>
         <a class="dm-btn dm-btn-quiet" href="#lid/lernen/${nb}">${resume ? `Weiterlernen: Fragen ${from}–${to}` : "Fragen lernen"}</a>
         ${wrong ? `<a class="dm-btn dm-btn-quiet" href="#lid/fehler">Fehler wiederholen (${wrong})</a>` : ""}
       </div>
@@ -548,7 +548,7 @@
     if (p[1] === "zufall")
       return learn(shuffle(pool()).slice(0, 10), "10 zufällige Fragen", "#lid");
     if (p[1] === "liste") return list(p[2]);
-    if (p[1] === "test") return test && !test.done ? drawTest() : startIntro();
+    if (p[1] === "test") { location.replace("#simulation/lid/schriftlich"); return; }
     hub();
   };
 })();
