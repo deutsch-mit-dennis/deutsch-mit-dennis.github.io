@@ -1,5 +1,7 @@
 // Kurstagebuch – list of lesson days (newest first). Data contract: /kurstagebuch/SCHEMA.md
 window.KT_TAGE = [
+  { date: "2026-12-18", nr: 10, title: "Ein großer Tisch, eine schwarze Jacke – Adjektive und Farben", level: "A1",
+    teaser: "Der Tisch ist weiß, ein weißer Tisch: Adjektive mit der richtigen Endung im Nominativ, Akkusativ und Dativ, Farben und Kleidung, meine Lieblingsfarbe, Sachen im Kursraum und Wörter mit ä, ö und ü." },
   { date: "2026-12-17", nr: 9, title: "Meine Familie – beim Arzt, zum Friseur, war und hatte", level: "A1",
     teaser: "Das ist meine Familie: Eltern, Geschwister und Großeltern, sein oder ihr, mit und seit, wo, wohin und woher, beim Arzt oder zum Friseur, können und müssen, war und hatte." },
   { date: "2026-12-11", nr: 8, title: "Essen, Einkaufen, Einladung – Artikel und Fragen", level: "A1",
