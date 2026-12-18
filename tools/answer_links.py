@@ -58,3 +58,42 @@ def answer_html(topic, lead='Kurz erklärt'):
         return ''
     more = ' · <a href="/antworten/">Alle Antworten</a>' if exists() else ''
     return f'<p>{lead}: ' + ' · '.join(links) + more + '</p>\n'
+
+
+# --- paid-package hint at the end of an answer page (one calm box, internal link only) ---
+# slug -> package id in site-data.js (DM.packages). Pages without a sensible match get no box.
+PACKAGE_FOR = {
+    'dtz-schreiben-brief-muster': 'dtz-schreiben-20-briefe',
+    'dtz-pruefung-online-ueben': 'dtz-komplettpaket',
+    'dtz-ergebnis-und-wiederholung': 'dtz-komplettpaket',
+    'leben-in-deutschland-test-kostenlos-ueben': 'lid-lernheft',
+    'einbuergerung-deutschkenntnisse-test': 'lid-lernheft',
+    'dtb-deutsch-test-fuer-den-beruf-ueben': 'b2-beruf-redemittel',
+    'dtb-b1-b2-ablauf': 'b2-beruf-redemittel',
+}
+_PKG = None
+
+
+def _packages():
+    global _PKG
+    if _PKG is None:
+        import json
+        import subprocess
+        out = subprocess.run(['node', '-e', "global.window={};require('./site-data.js');console.log(JSON.stringify(window.DM.packages))"],
+                             cwd=R, capture_output=True, text=True)
+        _PKG = {k['id']: k for k in json.loads(out.stdout)}
+    return _PKG
+
+
+def package_box(slug):
+    """HTML box for the answer page <slug>, or '' (no mapping / package missing / data incomplete). Facts only from site-data.js."""
+    k = _packages().get(PACKAGE_FOR.get(slug, ''))
+    if not k or not k.get('price') or not k.get('pages'):
+        return ''
+    import re
+    first = re.split(r'(?<=[.!?])\s+', k['desc'].strip())[0]
+    e = html.escape
+    return (f'<aside class="pkgbox" aria-label="Passendes Lernpaket"><p class="pkgbox-k">Passendes Lernpaket (PDF)</p>'
+            f'<h2>{e(k["title"])}</h2><p>{e(first)}</p>'
+            f'<p class="small">{k["pages"]} Seiten · {e(k["price"])}</p>'
+            f'<p><a class="pkgbox-a" href="/lernpakete/{e(k["id"])}/">Zum Lernpaket</a></p></aside>')

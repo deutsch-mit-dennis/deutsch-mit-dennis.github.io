@@ -1223,3 +1223,5 @@ a.dm-pr-row:hover,.dm-pr-group>summary:hover{border-color:var(--dm-tinte)}
 .dm-mt-item>summary::before,.dm-pr-group>summary::before{content:none;display:none}
 .dm-mt-item>summary,.dm-pr-group>summary{color:var(--dm-ink);font-weight:400}
 .dm-mt-t b,.dm-pr-t b{color:var(--dm-ink);font-weight:800}
+.dm-home a.dm-daily-go{text-decoration:none}
+.dm-home .dm-hcont{font-weight:600;font-size:.9rem}

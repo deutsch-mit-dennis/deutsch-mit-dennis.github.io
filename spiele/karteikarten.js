@@ -305,6 +305,8 @@
           R.q.shift();
           if (n < 3) { e[1] = t; R.q.splice(Math.min(R.q.length, n === 1 ? 4 : 8), 0, c.id); } else { e[1] = t + 1; R.done++; }
           S.d[k] = e; push(lv, c, 0);
+          // same q/a as the manual "Ins Fehlerheft" button, so DMFehler dedupes by id
+          if (window.DMFehler) DMFehler.add({ q: `${KIND[c.k] || 'Wort'}: ${plain(c.w, c.k === 'F')}${c.k === 'F' ? ' …' : ''}`, a: `${plain(c.w)}${c.f ? ' – ' + plain(c.f) : ''}`, hint: c.b, src: 'Wörter wischen ' + LAB[lv], level: LAB[lv], speak: plain(c.w) });
           R.again = R.again.filter(x => x !== c.id).concat(c.id); R.ok = R.ok.filter(x => x !== c.id);
         }
         save();

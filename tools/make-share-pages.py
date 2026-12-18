@@ -705,8 +705,31 @@ EXTRA['ueben'] = ('\n<h2>Sprechen und Schreiben</h2>\n' + link_list([('/bild/', 
 EXTRA['lernpakete'] = '\n<h2>Alle Lernpakete</h2>\n<ul>' + ''.join(f'<li><a href="/lernpakete/{k["id"]}/">{esc(k["title"])}</a> ({esc(k["level"])}, {k["pages"]} Seiten PDF{", " + esc(k["price"]) if k.get("price") else ""}) – {esc(k["desc"])}</li>\n' for k in P) + '</ul>\n'
 
 
+def pack_buy(k):
+    """Static buy button (+ sample link) from site-data.js; only when buy AND price exist (nothing invented)."""
+    if not (k.get('buy') and k.get('price')):
+        return ''
+    out = f'<p class="pkg-cta"><a class="btn" href="{esc(k["buy"])}" rel="nofollow noopener">Jetzt kaufen – {esc(k["price"])}</a>'
+    if k.get('preview'):
+        out += f' <a class="btn ghost" href="/{esc(k["preview"])}">Leseprobe (PDF)</a>'
+    return out + '</p>\n<p class="small">Verkauf und Bezahlung über Digistore24 (Endpreis inkl. MwSt., einmalige Zahlung).</p>\n'
+
+
+def pack_ld(k):
+    """schema.org Product + Offer – no rating, no reviews."""
+    if not (k.get('buy') and k.get('price')):
+        return []
+    price = re.sub(r'[^\d,.]', '', k['price']).replace(',', '.')
+    img = k.get('img', '')
+    return [{'@context': 'https://schema.org', '@type': 'Product', 'name': k['title'], 'description': k['desc'],
+             **({'image': f'{SITE}/{img}'} if img else {}),
+             'brand': {'@type': 'Brand', 'name': 'Deutsch mit Dennis'},
+             'offers': {'@type': 'Offer', 'price': price, 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock',
+                        'url': k['buy']}}]
+
+
 def pack_html(k):
-    out = f'\n<p><b>Niveau:</b> {esc(k["level"])} · <b>Ziel:</b> {esc(k["target"])} · {k["pages"]} Seiten PDF' + (f' · {esc(k["price"])}' if k.get('price') else '') + '</p>\n'
+    out = pack_buy(k) + f'\n<p><b>Niveau:</b> {esc(k["level"])} · <b>Ziel:</b> {esc(k["target"])} · {k["pages"]} Seiten PDF' + (f' · {esc(k["price"])}' if k.get('price') else '') + '</p>\n'
     if k.get('contents'):
         out += '<h2>Inhalt</h2>\n<ul>' + ''.join(f'<li>{esc(c)}</li>' for c in k['contents']) + '</ul>\n'
     if k.get('note'):
@@ -779,7 +802,7 @@ for g in GAMES:
 for k in P:
     sub = f"{k['level']} · {k['target']} · {k['pages']} Seiten PDF" + (f" · {k['price']}" if k.get('price') else '')
     card(k['title'], sub, os.path.join(R, O, 'paket-' + k['id'] + '.jpg'), pic=os.path.join(R, k['img']), kicker='Lernpaket' if k['group'] != 'lehrende' else 'Für Lehrkräfte')
-    urls.append(stub('lernpakete/' + k['id'], k['title'], k['desc'], f"{O}/paket-{k['id']}.jpg", pack_html(k)))
+    urls.append(stub('lernpakete/' + k['id'], k['title'], k['desc'], f"{O}/paket-{k['id']}.jpg", pack_html(k), pack_ld(k)))
 # robots.txt: everyone may crawl; AI search/answer crawlers are named explicitly (GEO/AEO)
 AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
            'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot']

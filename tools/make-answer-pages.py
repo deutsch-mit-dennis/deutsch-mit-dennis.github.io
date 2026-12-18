@@ -37,6 +37,7 @@ STYLE_NOTE = "Die Probeprüfungen auf Deutsch mit Dennis sind eigene Übungsaufg
 
 sys.path.insert(0, os.path.join(R, "tools"))
 from page_write import write_page  # noqa: E402
+from answer_links import package_box  # noqa: E402
 
 # ---------------- data ----------------
 NODE = r"""
@@ -67,6 +68,7 @@ def _css():
 .byline{color:var(--muted);font-size:.92rem;margin:4px 0 12px}table.facts{background:#fff;border:1px solid var(--line);border-radius:12px;display:table}
 table.facts caption{text-align:left;font-weight:700;padding:0 0 6px}table.facts .src{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}
 .grid a{overflow-wrap:anywhere}ol.steps li{margin:6px 0}
+.pkgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:22px 0 8px}.pkgbox h2{font-size:1.1rem;margin:2px 0 6px}.pkgbox p{margin:6px 0}.pkgbox-k{color:var(--muted);font-size:.85rem;font-weight:700}.pkgbox-a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--blue);border-radius:10px;font-weight:700;text-decoration:none}
 .pills{display:flex;flex-wrap:wrap;gap:8px}.pills a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:#fff;text-decoration:none}"""
 CSS = _css()
 
@@ -277,6 +279,7 @@ def build(p):
 <h2>Häufige Fragen</h2>
 {"".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faqs)}
 {"".join(n for n in notes if not (p.get("legal") and "Rechtsberatung" in n))}
+{package_box(slug)}
 <p class="muted">{e(ENTITY)}. Alle Angaben ohne Gewähr. {e(INDEPENDENT)}</p>
 <p>Mehr Antworten: <a href="/{BASE}/">alle Fragen im Überblick</a> · <a href="/pruefungsinfo/">Prüfungsinfos mit Quellen</a></p>"""
 

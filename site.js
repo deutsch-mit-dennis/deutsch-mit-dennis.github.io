@@ -280,31 +280,37 @@
     el.removeAttribute('data-i18n');
     el.textContent = tr('course_of', 'Kurs {lv}: Schritt {n} von {total}').replace('{lv}', lv).replace('{n}', Math.min((c.done || 0) + 1, c.total || 1)).replace('{total}', c.total || '');
   }
-  /* "Continue" row for returning visitors only: last page + due mistakes */
-  function homeContinue() {
-    const last = mem.last && mem.last.route && mem.last.title ? mem.last : null;
-    let due = 0; try { const d = window.DMFehler && DMFehler.due ? DMFehler.due() : 0; due = Array.isArray(d) ? d.length : Number(d) || 0; } catch { due = 0; }
-    if (!last && !due) return '';
-    return `<p class="dm-hcont" data-i18n-dir>`
-      + (last ? `<a href="#${x(last.route)}"><span aria-hidden="true">↩</span>&nbsp;<span data-i18n="go_cont">Weitermachen</span>:&nbsp;<span lang="de">${x(last.title)}</span></a>` : '')
-      + (due ? `<a href="#fehler"><span aria-hidden="true">🔁</span>&nbsp;<span data-i18n="errors_l">Meine Fehler</span>&nbsp;(${due})</a>` : '')
-      + `</p>`;
-  }
-  /* "3 Fragen für heute": one compact row on the start page (mini.js, loaded only when tapped). × hides it until tomorrow. */
+  /* ONE "today" block under the tiles (one button + at most one small link). Priority: due mistakes > 3 daily questions > continue. × hides it until tomorrow. */
   const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-  function homeDaily() {
+  function homeToday() {
     const t = mem.daily || {}, d = dayKey();
     if (t.hide === d) return '';
     const n = t.d === d ? t.n || 0 : 0;
-    return `<section class="dm-daily" id="dm-daily" aria-label="3 Fragen für heute" data-i18n-dir><div class="dm-daily-top">
-      <button type="button" class="dm-daily-go" id="dm-daily-go" aria-expanded="false" aria-controls="dm-daily-body"><span class="dm-daily-ic" aria-hidden="true">☀️</span><span class="dm-daily-t"><b data-i18n="daily_h">3 Fragen für heute</b><small data-i18n="daily_s">1 Minute: Lied, Leben in Deutschland, Verben</small></span><span class="dm-daily-n" id="dm-daily-n">${n >= 3 ? '✓' : n + '/3'}</span></button>
-      <button type="button" class="dm-daily-x" id="dm-daily-x" aria-label="Für heute ausblenden" title="Für heute ausblenden">×</button></div>
-      <div class="dm-daily-body dd-body" id="dm-daily-body" hidden></div></section>`;
+    const last = mem.last && mem.last.route && mem.last.title ? mem.last : null;
+    let due = 0; try { const v = window.DMFehler && DMFehler.due ? DMFehler.due() : 0; due = Array.isArray(v) ? v.length : Number(v) || 0; } catch { due = 0; }
+    const contLink = last ? `<a href="#${x(last.route)}"><span aria-hidden="true">↩</span>&nbsp;<span data-i18n="go_cont">Weitermachen</span>:&nbsp;<span lang="de">${x(last.title)}</span></a>` : '';
+    const x_ = `<button type="button" class="dm-daily-x" id="dm-daily-x" aria-label="Für heute ausblenden" title="Für heute ausblenden">×</button>`;
+    if (due > 0) {
+      return `<section class="dm-daily" id="dm-daily" aria-label="Heute" data-i18n-dir><div class="dm-daily-top">
+      <a class="dm-daily-go" href="#fehler"><span class="dm-daily-ic" aria-hidden="true">🔁</span><span class="dm-daily-t"><b>${due}&nbsp;<span data-i18n="errors_l">Meine Fehler wiederholen</span></b></span></a>${x_}</div></section>`
+        + (contLink ? `<p class="dm-hcont" data-i18n-dir>${contLink}</p>` : '');
+    }
+    if (n < 3) {
+      return `<section class="dm-daily" id="dm-daily" aria-label="3 Fragen für heute" data-i18n-dir><div class="dm-daily-top">
+      <button type="button" class="dm-daily-go" id="dm-daily-go" aria-expanded="false" aria-controls="dm-daily-body"><span class="dm-daily-ic" aria-hidden="true">☀️</span><span class="dm-daily-t"><b data-i18n="daily_h">3 Fragen für heute</b><small data-i18n="daily_s">1 Minute: Lied, Leben in Deutschland, Verben</small></span><span class="dm-daily-n" id="dm-daily-n">${n}/3</span></button>
+      ${x_}</div>
+      <div class="dm-daily-body dd-body" id="dm-daily-body" hidden></div></section>`
+        + (contLink ? `<p class="dm-hcont" data-i18n-dir>${contLink}</p>` : '');
+    }
+    if (last) {
+      return `<section class="dm-daily" id="dm-daily" aria-label="Weitermachen" data-i18n-dir><div class="dm-daily-top">
+      <a class="dm-daily-go" href="#${x(last.route)}"><span class="dm-daily-ic" aria-hidden="true">↩</span><span class="dm-daily-t"><b><span data-i18n="go_cont">Weitermachen</span>:</b><small lang="de">${x(last.title)}</small></span></a>${x_}</div></section>`;
+    }
+    return '';
   }
   function wireDaily() {
-    const go = $('#dm-daily-go'), body = $('#dm-daily-body'); if (!go) return;
+    const go = $('#dm-daily-go'), body = $('#dm-daily-body'), xb = $('#dm-daily-x'); if (xb) xb.onclick = () => { mem.daily = Object.assign({}, mem.daily, { hide: dayKey() }); save(); $('#dm-daily').remove(); const c = $('.dm-hcont', mainEl); if (c) c.remove(); }; if (!go || !body) return;
     const num = () => { const t = mem.daily || {}, n = t.d === dayKey() ? t.n || 0 : 0; $('#dm-daily-n').textContent = n >= 3 ? '✓' : n + '/3'; };
-    $('#dm-daily-x').onclick = () => { mem.daily = Object.assign({}, mem.daily, { hide: dayKey() }); save(); $('#dm-daily').remove(); };
     go.onclick = () => {
       const open = go.getAttribute('aria-expanded') !== 'true';
       go.setAttribute('aria-expanded', String(open)); body.hidden = !open;
@@ -340,8 +346,7 @@
     <header class="dm-hhead"><h1>Deutsch lernen mit Dennis</h1><p class="dm-hsub" data-i18n="free2" data-i18n-dir>Kostenlos · ohne Anmeldung</p></header>
     <nav class="dm-tiles" aria-labelledby="dm-tiles-h" data-i18n-dir><h2 id="dm-tiles-h" class="dm-vh" data-i18n="tiles_h">Was möchtest du machen?</h2><ul>${tiles}</ul></nav>
     <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="#lieder">Alle Lieder</a></p>
-    ${homeDaily()}
-    ${homeContinue()}
+    ${homeToday()}
     <p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>
     ${langRow()}
     <a class="dm-htrust" href="#ueber-mich"><img src="assets/dennis-112.webp" alt="Dennis Prudnikau" width="56" height="56" loading="lazy"><span>Dennis – Deutschlehrer, DTZ- und telc-Prüfer · <b>Über mich →</b></span></a>

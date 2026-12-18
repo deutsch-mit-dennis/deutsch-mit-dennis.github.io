@@ -91,6 +91,7 @@
         document.querySelectorAll(".szp-chip").forEach((b) => { b.disabled = true; });
         built.classList.add(ok ? "is-good" : "is-bad");
         if (ok) good++;
+        else if (window.DMFehler) DMFehler.add({ q: "Bilde den Satz: " + order.map((i) => parts[i]).join(" / "), a: sentence, src: "Satz-Puzzle " + lv, level: lv });
         const res = $("#szp-res");
         res.className = "szp-res " + (ok ? "good" : "near");
         res.textContent = ok ? "✓ Richtig!" : "Nicht ganz. So steht der Satz im Text:";
@@ -153,9 +154,10 @@
       if (T.n >= qs.length) return done();
       const it = qs[T.n], top = `<p class="dm-path-meta">Frage ${T.n + 1} von ${qs.length}</p>`;
       let answered = false;
-      const finish = (ok, html) => {
+      const finish = (ok, html, rec) => {
         if (answered) return;
         answered = true;
+        if (!ok && rec && window.DMFehler) DMFehler.add(Object.assign({ src: "3 Fragen für heute" }, rec));
         T.n++; if (ok) T.ok++; save(); onState && onState();
         box.querySelector(".dd-fb").innerHTML = html;
         const nx = document.createElement("div");
@@ -178,7 +180,7 @@
           const r = cmp(inp.value, sol);
           inp.readOnly = true; inp.classList.add(r === "good" ? "is-good" : r === "near" ? "is-case" : "is-bad");
           box.querySelector(".dd-form .dm-btn").hidden = true;
-          finish(r === "good", `<p class="szp-res ${r}">${r === "good" ? "✓ Richtig!" : r === "near" ? `Fast richtig – nur 1 Rechtschreibfehler: „${x(sol)}“` : `Richtig ist: „${x(sol)}“`}</p><p class="dm-small"><a href="#lieder/${x(id)}">Zum Lied →</a></p>`);
+          finish(r === "good", `<p class="szp-res ${r}">${r === "good" ? "✓ Richtig!" : r === "near" ? `Fast richtig – nur 1 Rechtschreibfehler: „${x(sol)}“` : `Richtig ist: „${x(sol)}“`}</p><p class="dm-small"><a href="#lieder/${x(id)}">Zum Lied →</a></p>`, r === "bad" ? { q: "Lied-Lücke („" + title + "“): " + item, a: sol } : null);
         };
       } else if (it.kind === "lid") {
         const q = it.q;
@@ -188,7 +190,7 @@
           if (answered) return;
           const i = Number(b.dataset.i), ok = i === q.s;
           box.querySelectorAll(".dd-opt").forEach((o, j) => { o.disabled = true; if (j === q.s) o.classList.add("is-right"); else if (j === i) o.classList.add("is-wrong"); });
-          finish(ok, `<p class="szp-res ${ok ? "good" : "bad"}">${ok ? "✓ Richtig!" : "Leider falsch. Die richtige Antwort ist grün."}</p><p class="dm-small"><a href="#lid">Alle Fragen üben →</a></p>`);
+          finish(ok, `<p class="szp-res ${ok ? "good" : "bad"}">${ok ? "✓ Richtig!" : "Leider falsch. Die richtige Antwort ist grün."}</p><p class="dm-small"><a href="#lid">Alle Fragen üben →</a></p>`, { q: q.q, a: q.a[q.s], opts: q.a });
         }));
       } else {
         const v = it.v;
@@ -198,7 +200,7 @@
           if (answered) return;
           const ok = b.dataset.o === it.sol;
           box.querySelectorAll(".dd-opt").forEach((o) => { o.disabled = true; if (o.dataset.o === it.sol) o.classList.add("is-right"); else if (o === b) o.classList.add("is-wrong"); });
-          finish(ok, `<p class="szp-res ${ok ? "good" : "bad"}">${ok ? "✓ Richtig!" : `Richtig ist: „${x(it.sol)}“`}</p><p class="dm-small" lang="de">${x(v.ex)}</p><p class="dm-small"><a href="#verben">Alle Verben →</a></p>`);
+          finish(ok, `<p class="szp-res ${ok ? "good" : "bad"}">${ok ? "✓ Richtig!" : `Richtig ist: „${x(it.sol)}“`}</p><p class="dm-small" lang="de">${x(v.ex)}</p><p class="dm-small"><a href="#verben">Alle Verben →</a></p>`, { q: "Perfekt von " + v.inf + ": er/sie …", a: it.sol, opts: it.opts });
         }));
       }
     };
