@@ -538,7 +538,7 @@
       if (r === "sprachbausteine") { const pre = { telcb2: "telc", dtbb2: "dtb" }[id] || (id ? id + "|" : ""); return Object.keys(mem.sb || {}).some((k) => k.startsWith(pre)); }
       if (r === "b2-woerter") return !!Object.keys((mem.b2w && mem.b2w.s) || {}).length;
       if (r === "b1-30-tage") return !!Object.keys((mem.b1_30 && mem.b1_30[id] && mem.b1_30[id].done) || {}).length;
-      if (/^(a1|dtz|b1)-woerter$/.test(r)) { const w = mem["w_" + r.split("-")[0]]; return !!Object.keys((w && w.s) || {}).length; }
+      if (/^(a1|dtz|b1|c1)-woerter$/.test(r)) { const w = mem["w_" + r.split("-")[0]]; return !!Object.keys((w && w.s) || {}).length; }
       if (r === "dtz-30-tage") return !!Object.keys((mem.dtz30 && mem.dtz30.done) || {}).length;
     } catch {}
     return false;
@@ -670,7 +670,7 @@
           "Wortschatz",
           [
             ...(["A1", "A2", "B1", "B2"].includes(lv) ? [tile("#spiele/karteikarten/" + lv.toLowerCase(), "🃏", `▶ Wörter wischen ${lv} – als Wischspiel üben`, "Karteikarten mit Wiederholung · gleicher Stand wie die Wörter-Seiten")] : []),
-            ...(lv === "B2" ? [tile("#b2-woerter", "🗂️", "B2-Wörter nach Prüfungsthemen – Karteikarten", "8 Themen · Wort, Artikel, Plural, Beispielsatz")] : []),
+            ...(lv === "B2" ? [tile("#b2-woerter", "🗂️", "B2-Wörter nach Prüfungsthemen – Karteikarten", "8 Themen · Wort, Artikel, Plural, Beispielsatz"), tile("#c1-woerter", "🗂️", "Weiter mit C1: C1-Wörter nach Themen – Karteikarten", "8 Themen · Erklärung auf Deutsch, Beispielsatz")] : []),
             ...(lv === "B1" ? [tile("#b1-woerter", "🗂️", "B1-Wörter nach Prüfungsthemen – Karteikarten", "telc B1 und DTB B1 · 8 Themen mit Beispielsatz")] : []),
             ...(lv === "A2" || lv === "B1" ? [fmtLi(tile("#dtz-woerter", "🗂️", "DTZ-Wörter nach Prüfungsthemen – Karteikarten", "Wohnen, Arbeit, Ämter, Gesundheit … · mit Beispielsatz"), lv === "B1" ? "dtz" : "")] : []),
             ...(lv === "A1" ? [tile("#a1-woerter", "🗂️", "A1-Wörter nach Alltagsthemen – Karteikarten", "8 Themen · Wort, Artikel, Plural, Beispielsatz"), tile("#berufe", "👩‍🔧", "Berufe A1 – 30 Berufe mit Ton, Dialog und Quiz", "der/die, Plural, Arbeitsort, Beispielsatz")] : []),

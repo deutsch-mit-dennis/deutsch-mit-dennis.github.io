@@ -278,6 +278,28 @@
       "Ja: ein Lehrerpaket mit 16 Stunden für A1–A2 und Pakete zu DTZ-Briefen, DTB-B2-Briefen, DTZ-Sprechen und DTZ Hören und Lesen."
     ]
   ],
+  "c1-woerter": [
+    [
+      "Welche Wörter lerne ich auf der Seite C1-Wörter?",
+      "200 Wörter und feste Wendungen für Niveau C1 in 8 Themen: Arbeit und Führung, Wissenschaft und Forschung, Gesellschaft und Politik, Umwelt und Nachhaltigkeit, Medien und Öffentlichkeit, Recht und Verwaltung, Nomen-Verb-Verbindungen und gehobene Konnektoren. Jede Karte hat eine kurze Erklärung auf Deutsch und einen Beispielsatz."
+    ],
+    [
+      "Was sind Nomen-Verb-Verbindungen?",
+      "Feste Verbindungen aus einem Nomen und einem Verb, zum Beispiel „in Betracht ziehen“ (als Möglichkeit berücksichtigen) oder „zur Sprache bringen“ (ein Thema ansprechen). Vorne auf der Karte fehlt das Verb – du überlegst, welches passt."
+    ],
+    [
+      "Was sind gehobene Konnektoren?",
+      "Verbindungswörter für anspruchsvolle Texte, zum Beispiel „infolgedessen“ oder „andernfalls“. Auf der Rückseite steht, wo das Verb im Satz steht, dazu eine Erklärung und ein Beispielsatz."
+    ],
+    [
+      "Wie lerne ich mit den Karteikarten?",
+      "Tippe auf die Karte, um sie umzudrehen. Markiere jedes Wort mit „Kann ich“ oder „Noch üben“. Dein Stand bleibt auf deinem Gerät und gilt auch im Spiel „Wörter wischen“. Mit dem Filter siehst du nur die Wörter, die du noch üben willst."
+    ],
+    [
+      "Kostet das etwas?",
+      "Nein. Die Karteikarten sind kostenlos und brauchen keine Anmeldung."
+    ]
+  ],
   "_kurz": {
     "pruefung": {
       "text": "Hier übst du kostenlos für sechs Deutschprüfungen: DTZ, „Leben in Deutschland“ und Einbürgerungstest, telc Deutsch B1 und B2 sowie DTB B1 und B2. Es gibt Modelltests mit echter Zeit, Punkten und Lösungen, Lernpläne für 30 Tage und Infos zu Aufbau und Bestehen. Alle Aufgaben sind eigene Aufgaben im Stil der Prüfung.",
@@ -389,6 +411,10 @@
     },
     "kurs": {
       "text": "Die Deutschkurse von Deutsch mit Dennis sind fünf kostenlose Online-Kurse von A0 bis B2. Sie führen dich in fester Reihenfolge durch Wörter, Lektionen, Grammatik, Hören, Lesen, Sprechen, Schreiben und Wiederholung. Jeder Kurs zeigt dir immer den nächsten Schritt. Du brauchst kein Konto, alles läuft im Browser auf Handy und Computer. Den passenden Kurs findest du mit dem Einstufungstest.",
+      "stand": "18.12.2026"
+    },
+    "c1-woerter": {
+      "text": "„C1-Wörter nach Themen“ sind 200 kostenlose Karteikarten für Deutsch auf Niveau C1 in 8 Themen: Arbeit und Führung, Wissenschaft und Forschung, Gesellschaft und Politik, Umwelt und Nachhaltigkeit, Medien und Öffentlichkeit, Recht und Verwaltung, Nomen-Verb-Verbindungen und gehobene Konnektoren. Jede Karte hat eine kurze Erklärung auf Deutsch und einen Beispielsatz. Dein Stand gilt auch im Spiel „Wörter wischen“.",
       "stand": "18.12.2026"
     }
   }

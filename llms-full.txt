@@ -75,6 +75,7 @@ Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
 
 ## Wortschatz und Spiele
 - [A1-Wortschatz](https://deutsch-mit-dennis.de/a1-woerter/), [B1-Wortschatz](https://deutsch-mit-dennis.de/b1-woerter/), [B2-Wortschatz](https://deutsch-mit-dennis.de/b2-woerter/), [DTZ-Wortschatz](https://deutsch-mit-dennis.de/dtz-woerter/): Wortlisten
+- [C1-Wortschatz](https://deutsch-mit-dennis.de/c1-woerter/): 200 Karteikarten in 8 Themen (Arbeit und Führung, Wissenschaft, Politik, Umwelt, Medien, Recht, Nomen-Verb-Verbindungen, gehobene Konnektoren), jede mit Erklärung auf Deutsch und Beispielsatz; Lernstand gemeinsam mit „Wörter wischen“ (Stand 18.12.2026)
 - [Lernspiele](https://deutsch-mit-dennis.de/spiele/): Spiele zu Artikeln, Verben, Zahlen und mehr
 - [Wörter wischen – Vokabeln mit Karteikarten A1–C1](https://deutsch-mit-dennis.de/spiele/karteikarten/): 1315 Karteikarten (232 A1, 307 A2, 298 B1, 278 B2, 200 C1) mit Artikel, Plural oder Formen und Beispielsatz; nach rechts wischen = kann ich, nach links = noch mal, Wiederholung an den nächsten Tagen (Stand 18.12.2026)
 - [Lino läuft](https://deutsch-mit-dennis.de/spiele/lino/): Jump’n’Run zum Deutschlernen, A1–C1, an jedem Tor eine Deutschfrage
@@ -292,7 +293,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (690 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (691 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ## Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2: Lieder hören, im Kurs lernen, Lernspiele, Prüfung üben (DTZ, telc, DTB, Leben in Deutschland). Ohne Anmeldung.
@@ -346,6 +347,9 @@ Automatisch aus der Sitemap erzeugt (690 Seiten, dazu 179 Arbeitsblätter als PD
 
 ## Bild beschreiben (DTZ)
 - [Bildbeschreibung DTZ: Beispiele, Redemittel](https://deutsch-mit-dennis.de/bild/): Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.
+
+## c1-woerter
+- [C1-Wörter nach Themen: Karteikarten – Deutsch mit Dennis](https://deutsch-mit-dennis.de/c1-woerter/): 200 C1-Karteikarten in 8 Themen: Arbeit, Wissenschaft, Politik, Umwelt, Medien, Recht, Nomen-Verb-Verbindungen, Konnektoren – mit Erklärung, kostenlos.
 
 ## Tages-Challenge
 - [Tages-Challenge: 10 Aufgaben, jeden Tag neu](https://deutsch-mit-dennis.de/challenge/): Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?

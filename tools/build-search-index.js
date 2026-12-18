@@ -8,13 +8,13 @@ const cut = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') +
 
 const c = { console: { log() {} } };
 c.window = c; c.DM = {}; vm.createContext(c);
-for (const f of ['site-data.js', 'b2-woerter-data.js', 'b1-woerter-data.js', 'dtz-woerter-data.js', 'a1-woerter-data.js', 'verben-data.js']) vm.runInContext(read(f), c, { filename: f });
+for (const f of ['site-data.js', 'b2-woerter-data.js', 'b1-woerter-data.js', 'dtz-woerter-data.js', 'a1-woerter-data.js', 'c1-woerter-data.js', 'verben-data.js']) vm.runInContext(read(f), c, { filename: f });
 const DM = c.DM;
 
 // readable pages that have a richer twin inside the app: link straight to the app route
 const APP = [[/^grammatik\/([\w-]+)$/, '#grammatik/$1'], [/^beruf-b2\/([\w-]+)$/, '#beruf-b2/$1'], [/^lektion\/([\w-]+)$/, '#lektion/$1'], [/^spiele\/([\w-]+)$/, '#spiele/$1'], [/^simulation\/([\w-]+)$/, '#simulation/$1'], [/^lieder\/([a-z]\d-\d\d-[\w-]+)$/, '#lieder/$1'], [/^hoeren\/([\w-]+)$/, '#hoeren/$1'], [/^lesen\/([\w-]+)$/, '#lesen/$1'], [/^pruefungsinfo\/([\w-]+)$/, '#pruefungsinfo/$1'], [/^vorbereitung\/([\w-]+)$/, '#vorbereitung/$1'], [/^lernpakete\/([\w-]+)$/, '#lernpakete/$1'],
   [/^kurs\/(\w\d)$/, (_, l) => '#kurs/' + l.toUpperCase()], [/^niveau\/(\w\d)$/, (_, l) => '#niveau/' + l.toUpperCase()], [/^material\/(\w\d)$/, (_, l) => '#material/alle/' + l.toUpperCase()],
-  [/^(kurs|grammatik|beruf-b2|spiele|simulation|lieder|hoeren|lesen|pruefungsinfo|vorbereitung|lernpakete|material|ueben|lid|pruefung|bild|challenge|laute|kahoot|videos|witz|mikula|ueber-mich|diktat|verben|berufe|[ab]\d-woerter|dtz-woerter|[ab]\d-30-tage|dtz-30-tage|sprachbausteine|telc-b2-sprechen)$/, '#$1'],
+  [/^(kurs|grammatik|beruf-b2|spiele|simulation|lieder|hoeren|lesen|pruefungsinfo|vorbereitung|lernpakete|material|ueben|lid|pruefung|bild|challenge|laute|kahoot|videos|witz|mikula|ueber-mich|diktat|verben|berufe|[abc]\d-woerter|dtz-woerter|[ab]\d-30-tage|dtz-30-tage|sprachbausteine|telc-b2-sprechen)$/, '#$1'],
   [/^diktat\/tippfehler$/, '#diktat/tippfehler'], [/^hoeren\/telefonnotiz$/, '#hoeren/telefonnotiz'], [/^ueben\/schreiben$/, '#ueben/schreiben/A2'],
   [/^einstufungstest$/, '#einstufung'], [/^lektionen$/, '#lernen'], [/^fehlerheft$/, '#fehler']];
 const url = p => { for (const [re, to] of APP) if (re.test(p)) return p.replace(re, to); return '/' + p + '/'; };
@@ -38,7 +38,7 @@ for (const [, id, level, title] of read('grammatik-data.js').matchAll(/\n\s+id: 
 pages.push(['Meine Wörter – dein Wörterheft', 'Wörter merken, mit Karten wiederholen und ab der zweiten richtigen Wiederholung mit Artikel schreiben.', '#meine-woerter', 'ueben'], ['Lernstand sichern', 'Deinen Fortschritt speichern und auf ein anderes Gerät mitnehmen.', '#lernstand', 'seite'], ['Schreib-Bausteine', 'Anrede, Gruß, Redemittel für Nachrichten, Briefe und E-Mails.', '#schreiben', 'ueben']);
 const words = [], ws = new Set();
 const add = (w, f, b) => { w = w.replace(/<\/?[a-z]+>/g, ''); if (!ws.has(w)) { ws.add(w); words.push([w, String(f || '').replace(/<\/?[a-z]+>/g, ''), b]); } };
-for (const W of [DM.woerter.a1, DM.woerter.dtz, DM.woerter.b1, DM.b2Woerter]) for (const t of W.themes) for (const w of t.words) add(w.w, w.f, w.b);
+for (const W of [DM.woerter.a1, DM.woerter.dtz, DM.woerter.b1, DM.b2Woerter, DM.woerter.c1].filter(Boolean)) for (const t of W.themes) for (const w of t.words) add(w.w, w.f, w.b);
 for (const v of DM.verben) { const i = words.findIndex(w => w[0] === v.inf); if (i >= 0) { words.splice(i, 1); ws.delete(v.inf); } add(v.inf, `${v.pr} – ${v.prt} – ${v.perf}`, v.ex); }
 const out = JSON.stringify({ p: pages, w: words });
 fs.writeFileSync(path.join(ROOT, 'such-index.json'), out);

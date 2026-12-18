@@ -6,13 +6,13 @@
    Progress: DM.store.kk = { lv, d: { "<lv>|<id>": [box, dueDay, seen, sync] }, day: {d, n}, tl, ap, bak }
      box: null = new (reset), -1 = known at first sight, 0..4 = Leitner box, 5 = learned; dueDay = local day number;
      sync = last value exchanged with the word page (1/0), so a newer mark on the word page wins.
-   Two-way sync with the word pages: DM.store.<w_a1|w_dtz|w_b1|b2w>.s["<ti>|<w>"] = 1 (Kann ich) / 0 (Noch üben);
-   only cards whose src is a word list (a1, dtz, b1, b2) have a word page. sw.js is not involved (no offline cache). */
+   Two-way sync with the word pages: DM.store.<w_a1|w_dtz|w_b1|b2w|w_c1>.s["<ti>|<w>"] = 1 (Kann ich) / 0 (Noch üben);
+   only cards whose src is a word list (a1, dtz, b1, b2, c1) have a word page. sw.js is not involved (no offline cache). */
 (() => {
   if (!window.DMGame) return;
   const DAY = 864e5, IV = [0, 1, 3, 7, 21], ROUND = 20, MAXSW = 40;
   const LVS = ['a1', 'a2', 'b1', 'b2', 'c1'], LAB = { a1: 'A1', a2: 'A2', b1: 'B1', b2: 'B2', c1: 'C1' };
-  const STORE = { a1: 'w_a1', dtz: 'w_dtz', b1: 'w_b1', b2: 'b2w' };  // word pages only (C1 has none: its progress stays in the game)
+  const STORE = { a1: 'w_a1', dtz: 'w_dtz', b1: 'w_b1', b2: 'b2w', c1: 'w_c1' };  // word pages only (cards from lessons/verbs stay in the game)
   const LANG = { en: 'English', ru: 'Русский', uk: 'Українська', ar: 'العربية', tr: 'Türkçe', fa: 'فارسی', es: 'Español', it: 'Italiano', zh: '中文' };
   const KIND = { N: 'Nomen', V: 'Verb', A: 'Adjektiv', F: 'Feste Verbindung', K: 'Konnektor' };
   const ART = { der: ['kk-der', 'm'], die: ['kk-die', 'f'], das: ['kk-das', 'n'] };

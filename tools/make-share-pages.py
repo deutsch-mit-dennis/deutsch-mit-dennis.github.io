@@ -235,11 +235,11 @@ SECTIONS = [
 # readable content (<noscript>) for app sections that are otherwise empty without JavaScript: data read from the app files
 NODE = r"""
 const fs=require('fs'),vm=require('vm');const c={console:{log(){}}};c.window=c;c.DM={};c.localStorage={getItem(){return null},setItem(){}};vm.createContext(c);
-for(const f of ['b2','b1','dtz','a1'])vm.runInContext(fs.readFileSync(f+'-woerter-data.js','utf8'),c);
+for(const f of ['b2','b1','dtz','a1','c1'])vm.runInContext(fs.readFileSync(f+'-woerter-data.js','utf8'),c);
 vm.runInContext(fs.readFileSync('b2-30.js','utf8').replace('const PLANS = {','const PLANS = DM.__b2plans = {'),c);
 vm.runInContext(fs.readFileSync('b1-30.js','utf8').replace('const PLANS = {','const PLANS = DM.__b1plans = {'),c);
 const W=c.DM.woerter||{};
-process.stdout.write(JSON.stringify({words:c.DM.b2Woerter||null,plans:c.DM.__b2plans||null,plans1:c.DM.__b1plans||null,w:{'b1-woerter':W.b1,'dtz-woerter':W.dtz,'a1-woerter':W.a1}}));
+process.stdout.write(JSON.stringify({words:c.DM.b2Woerter||null,plans:c.DM.__b2plans||null,plans1:c.DM.__b1plans||null,w:{'b1-woerter':W.b1,'dtz-woerter':W.dtz,'a1-woerter':W.a1,'c1-woerter':W.c1}}));
 """
 X = json.loads(subprocess.run(['node', '-e', NODE], cwd=R, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
 esc = html.escape
@@ -292,9 +292,10 @@ plain = lambda t: re.sub(r'<[^>]+>', '', t)
 
 
 def words_html(W, more):
-    return (f'\n<p>Alle Wörter auch als <a href="/{esc(W["pdf"])}">Wortliste zum Ausdrucken (PDF)</a>. {more}</p>\n'
+    # C1 has no PDF yet; its entries carry a short German explanation e (shown before the example sentence)
+    return ((f'\n<p>Alle Wörter auch als <a href="/{esc(W["pdf"])}">Wortliste zum Ausdrucken (PDF)</a>. {more}</p>\n' if W.get('pdf') else f'\n<p>{more}</p>\n')
             + ''.join(f'<h2>{esc(t["name"])} ({len(t["words"])} Wörter)</h2>\n<ul>'
-                      + ''.join(f'<li><b>{esc(plain(w["w"]))}</b>{" (" + esc(plain(w["f"])) + ")" if w.get("f") else ""}: {esc(w.get("b", ""))}</li>' for w in t['words'])
+                      + ''.join(f'<li><b>{esc(plain(w["w"]))}</b>{" (" + esc(plain(w["f"])) + ")" if w.get("f") else ""}: {esc(w["e"]) + " – " if w.get("e") else ""}{esc(w.get("b", ""))}</li>' for w in t['words'])
                       + '</ul>\n' for t in W['themes']))
 
 
@@ -302,10 +303,18 @@ if X.get('words'):
     EXTRA['b2-woerter'] = words_html(X['words'], 'Mehr für B2: <a href="/niveau/b2/">alles für B2</a> · <a href="/ueben/sprechen/b2/">Sprechaufgaben B2</a> · <a href="/beruf-b2/">Deutsch im Beruf B2</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.')
 MORE = {'b1-woerter': 'Mehr für B1: <a href="/niveau/b1/">alles für B1</a> · <a href="/b1-30-tage/">B1 in 30 Tagen</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.',
         'dtz-woerter': 'Mehr für den DTZ: <a href="/dtz-30-tage/">DTZ in 30 Tagen</a> · <a href="/niveau/a2/">alles für A2</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.',
+        'c1-woerter': 'Mehr für C1: <a href="/lesen/buch/c1/">Lesebuch C1 „Lebenswege am Holunderhof“</a> · <a href="/b2-woerter/">B2-Wörter</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.',
         'a1-woerter': 'Mehr für Anfänger: <a href="/niveau/a1/">alles für A1</a> · <a href="/berufe/">Berufe A1 mit der/die und Plural</a> · <a href="/niveau/a0/">ganz neu anfangen (A0)</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.'}
 for r, W in (X.get('w') or {}).items():
     if W:
         EXTRA[r] = words_html(W, MORE[r])
+# C1 word page (#c1-woerter, 2026-12-18): counts and theme names come from c1-woerter-data.js
+_C1 = (X.get('w') or {}).get('c1-woerter')
+if _C1:
+    _c1n = sum(len(t['words']) for t in _C1['themes'])
+    SECTIONS.append(('c1-woerter', 'C1-Wörter nach Themen: Karteikarten',
+                     f'{_c1n} C1-Karteikarten in {len(_C1["themes"])} Themen: Arbeit, Wissenschaft, Politik, Umwelt, Medien, Recht, '
+                     'Nomen-Verb-Verbindungen, Konnektoren – mit Erklärung, kostenlos.'))
 # --- learning games: one readable page per game (/spiele/<id>/) ---
 # search phrase in front of the game name: what learners type into Google
 GAME_KW = {
@@ -405,7 +414,7 @@ GAME_SEO = {
 KK = json.load(open(os.path.join(R, 'spiele', 'karten', 'index.json'), encoding='utf-8'))['levels']
 KK_LV = [l for l in ('a1', 'a2', 'b1', 'b2', 'c1') if l in KK]
 KK_RANGE = f'{KK_LV[0].upper()}–{KK_LV[-1].upper()}'
-KK_PAGES = {'a1': ('/a1-woerter/', 'A1-Wörter nach Alltagsthemen'), 'a2': ('/dtz-woerter/', 'DTZ-Wörter (A2)'), 'b1': ('/b1-woerter/', 'B1-Wörter nach Prüfungsthemen'), 'b2': ('/b2-woerter/', 'B2-Wörter nach Prüfungsthemen')}
+KK_PAGES = {'a1': ('/a1-woerter/', 'A1-Wörter nach Alltagsthemen'), 'a2': ('/dtz-woerter/', 'DTZ-Wörter (A2)'), 'b1': ('/b1-woerter/', 'B1-Wörter nach Prüfungsthemen'), 'b2': ('/b2-woerter/', 'B2-Wörter nach Prüfungsthemen'), 'c1': ('/c1-woerter/', 'C1-Wörter nach Themen')}
 
 
 def kk_html():
@@ -414,7 +423,7 @@ def kk_html():
         cards = json.load(open(os.path.join(R, 'spiele', 'karten', l + '.json'), encoding='utf-8'))['cards']
         words = [re.sub(r'</?[a-z]+>', '', c['w']) for c in cards[::max(1, len(cards) // 15)][:15]]
         out += (f'<h2>Wörter für {l.upper()}{" (Alltag + DTZ)" if l == "a2" else ""}: {len(cards)} Karteikarten</h2>\n<p>Beispiele: {esc(", ".join(words))}.</p>\n'
-                + (f'<p>Als Liste mit Themen und PDF: <a href="{KK_PAGES[l][0]}">{esc(KK_PAGES[l][1])}</a> · <a href="/#spiele/karteikarten/{l}">▶ {l.upper()} wischen</a></p>\n' if l in KK_PAGES
+                + (f'<p>Als Liste mit Themen{" und deutscher Erklärung (noch ohne PDF)" if l == "c1" else " und PDF"}: <a href="{KK_PAGES[l][0]}">{esc(KK_PAGES[l][1])}</a> · <a href="/#spiele/karteikarten/{l}">▶ {l.upper()} wischen</a></p>\n' if l in KK_PAGES
                    else f'<p>Mit deutscher Erklärung auf jeder Karte (ohne Übersetzung) · <a href="/#spiele/karteikarten/{l}">▶ {l.upper()} wischen</a></p>\n'))
     return out
 
@@ -656,7 +665,7 @@ _lands = sorted(d for d in os.listdir(os.path.join(R, 'lid')) if d.startswith('f
 _land = lambda d: 'Nordrhein-Westfalen' if d == 'fragen-nrw' else d[7:].replace('ae', 'ä').replace('ue', 'ü').replace('oe', 'ö').replace('-', ' ').title().replace(' ', '-')
 LANDS = ('\n<h2>Fragen für dein Bundesland</h2>\n<p>Alle Fragen mit Antworten: <a href="/lid/fragen/">Übersicht</a></p>\n<ul>' + ''.join(f'<li><a href="/lid/{d}/">Einbürgerungstest {esc(_land(d))}</a></li>' for d in _lands) + '</ul>\n') if _lands else ''
 EXTRA['lid'] += LANDS
-WORDS = [('/a1-woerter/', 'A1-Wörter'), ('/dtz-woerter/', 'DTZ-Wörter (A2–B1)'), ('/b1-woerter/', 'B1-Wörter'), ('/b2-woerter/', 'B2-Wörter')]
+WORDS = [('/a1-woerter/', 'A1-Wörter'), ('/dtz-woerter/', 'DTZ-Wörter (A2–B1)'), ('/b1-woerter/', 'B1-Wörter'), ('/b2-woerter/', 'B2-Wörter'), ('/c1-woerter/', 'C1-Wörter')]
 EXTRA['hoeren'] = '\n<h2>Hörtexte nach Niveau</h2>\n' + link_list([('/hoeren/a1/', 'Hören A1'), ('/hoeren/a2/', 'Hören A2'), ('/hoeren/alltag/', 'Hören im Alltag (DTZ)'), ('/hoeren/beruf/', 'Hören im Beruf (DTB)'), ('/diktat/', 'Diktat'), ('/lieder/alle/', 'Deutsch mit Liedern')])
 EXTRA['hoeren'] += ('<h2>Genauer hören</h2>\n<p><b>Noch einmal genau hören (B1–B2):</b> Nach den Fragen zu einem Hörtext kannst du denselben Text noch einmal hören und sechs Lücken ausfüllen. So hörst du auch die kleinen Wörter. Das gibt es bei fünf Texten (telc B1, DTB B1 und DTB B2).</p>\n'
                     '<p><b>Telefonnotiz (DTB B1–B2):</b> <a href="/hoeren/telefonnotiz/">Einen Anruf hören und eine Notiz mit vier Feldern schreiben</a> – Wer? Rückruf unter? Worum geht es? Bis wann? – und mit der Musternotiz vergleichen.</p>\n')
