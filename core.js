@@ -1906,7 +1906,7 @@ try {
   const BIG = [
     ['lino', '#spiele/lino', '🏃', 'Lino läuft', 'Laufen, springen, Deutsch lernen'],
     ['mikula', '#spiele/mikula', '🧔', 'Mikula sucht den Weg', 'Abenteuer in deutschen Städten'],
-    ['artikel', '#spiele/artikel', '👆', 'Der, die, das', 'Wischen: Artikel üben'],
+    ['karteikarten', '#spiele/karteikarten', '🃏', 'Wörter wischen', 'Karteikarten A1–C1 mit Wiederholung'],   // 'Der, die, das' moved to "Alle Spiele" (2026-12-18)
     ['challenge', '#challenge/start', '⚡', 'Tages-Challenge', '10 Aufgaben, 3 Minuten – jeden Tag neu']
   ];
   const fits = (g, lv) => { const m = String(g.level || '').match(/[ABC][12]/g); if (!m) return true; const all = [...LV, 'C1', 'C2'], i = all.indexOf(lv); return all.indexOf(m[0]) <= i && i <= all.indexOf(m[m.length - 1]); };
@@ -2052,7 +2052,12 @@ try {
 
   window.DMGame = { register: g => { const i = games.findIndex(x => x.id === g.id); i >= 0 ? games.splice(i, 1, g) : games.push(g); }, list: () => games };
   DM.routes ||= {};
-  DM.routes.spiele = p => { const g = games.find(x => x.id === p[1]); g ? intro(g, p[2] === 'regeln') : hub(CATS.some(k => k.id === p[1]) ? p[1] : null); };
+  // #spiele/<id>/regeln = rules + choice; #spiele/<id>/<option> (option id or g.routeOpts) starts that option directly
+  DM.routes.spiele = p => {
+    const g = games.find(x => x.id === p[1]);
+    if (g && p[2] && p[2] !== 'regeln' && (g.routeOpts || (g.options || []).map(o => o.id)).includes(p[2])) return play(g, p[2]);
+    g ? intro(g, p[2] === 'regeln') : hub(CATS.some(k => k.id === p[1]) ? p[1] : null);
+  };
 })();
 ;
 } catch (e) { setTimeout(() => { throw e; }); }
@@ -5267,6 +5272,7 @@ window.DMLazy = (() => {
     "spiele/brief.js?v=20261008e",
     "spiele/verben.js?v=20261008e",
     "spiele/artikel.js?v=20261111m",
+    "spiele/karteikarten.js?v=20261218m",
     "spiele/memory.js?v=20261111m",
     "spiele/kit.js?v=20261014d",
     "spiele/arcade.js?v=20261028f",
@@ -5296,7 +5302,7 @@ window.DMLazy = (() => {
   ],
   "erste": [
     "erste-schritte-data.js?v=20261208uz1",
-    "erste-schritte.js?v=20261215mt5"
+    "erste-schritte.js?v=20261218kk"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -5336,7 +5342,7 @@ window.DMLazy = (() => {
     "b1-30.js?v=20261117w"
   ],
   "wcore": [
-    "b2-woerter.js?v=20261124c"
+    "b2-woerter.js?v=20261218kk"
   ],
   "wb2": [
     "b2-woerter-data.js?v=20261117w"

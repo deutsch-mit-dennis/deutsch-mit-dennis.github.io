@@ -290,7 +290,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (687 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (688 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ## Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2: Lieder hören, im Kurs lernen, Lernspiele, Prüfung üben (DTZ, telc, DTB, Leben in Deutschland). Ohne Anmeldung.
@@ -1027,7 +1027,8 @@ Automatisch aus der Sitemap erzeugt (687 Seiten, dazu 179 Arbeitsblätter als PD
 - [DTZ Brief schreiben üben: Brief-Baukasten](https://deutsch-mit-dennis.de/spiele/brief/): DTZ Schreiben: Baue eine E-Mail aus Satzbausteinen – formell oder informell. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
 - [Deutsch sprechen im Alltag: Dialog-Simulator](https://deutsch-mit-dennis.de/spiele/dialog/): Telefonieren, reklamieren, planen: Wähle die passende Antwort im Alltagsgespräch. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
 - [Adjektivendungen üben: Endungs-Blitz – Deutsch mit Dennis](https://deutsch-mit-dennis.de/spiele/endungen/): Adjektivendungen im Eiltempo: -e, -en, -er, -es oder -em? 60 Sekunden. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
-- [Deutsch lernen mit Spielen: Lernspiele A1–B2](https://deutsch-mit-dennis.de/spiele/): 32 kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.
+- [Deutsch lernen mit Spielen: Lernspiele A1–B2](https://deutsch-mit-dennis.de/spiele/): 33 kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.
+- [Vokabeln lernen mit Karteikarten A1–C1: Wörter wischen](https://deutsch-mit-dennis.de/spiele/karteikarten/): Deutsche Vokabeln A1–C1 mit Karteikarten wischen: 1315 Karteikarten mit Artikel, Plural und Beispielsatz, Wiederholung nach Plan.
 - [Einbürgerungstest Quiz – Lernspiel – Deutsch mit Dennis](https://deutsch-mit-dennis.de/spiele/lid-pruefung/): Echte Katalogfragen wie in einer Quizshow: Stufe für Stufe nach oben – mit Zeitlimit und drei Jokern. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch…
 - [Politik in Deutschland üben: Wer macht was im Staat?](https://deutsch-mit-dennis.de/spiele/lid-staat/): Maulwurf, Sortierkörbe und Fangspiel: Staatsorgane, Bund/Land/Gemeinde und Landeshauptstädte. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem…
 - [Deutsche Geschichte üben: Zeitstrahl Deutschland](https://deutsch-mit-dennis.de/spiele/lid-zeitstrahl/): Bring Mauerbau, Grundgesetz und Wiedervereinigung in die richtige Reihenfolge – gegen die Uhr. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem…

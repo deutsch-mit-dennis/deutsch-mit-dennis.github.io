@@ -19,6 +19,7 @@ window.DMLazy = (() => {
     "spiele/brief.js?v=20261008e",
     "spiele/verben.js?v=20261008e",
     "spiele/artikel.js?v=20261111m",
+    "spiele/karteikarten.js?v=20261218m",
     "spiele/memory.js?v=20261111m",
     "spiele/kit.js?v=20261014d",
     "spiele/arcade.js?v=20261028f",
@@ -48,7 +49,7 @@ window.DMLazy = (() => {
   ],
   "erste": [
     "erste-schritte-data.js?v=20261208uz1",
-    "erste-schritte.js?v=20261215mt5"
+    "erste-schritte.js?v=20261218kk"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -88,7 +89,7 @@ window.DMLazy = (() => {
     "b1-30.js?v=20261117w"
   ],
   "wcore": [
-    "b2-woerter.js?v=20261124c"
+    "b2-woerter.js?v=20261218kk"
   ],
   "wb2": [
     "b2-woerter-data.js?v=20261117w"

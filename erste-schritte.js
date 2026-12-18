@@ -669,6 +669,7 @@
           "wort",
           "Wortschatz",
           [
+            ...(["A1", "A2", "B1", "B2"].includes(lv) ? [tile("#spiele/karteikarten/" + lv.toLowerCase(), "🃏", `▶ Wörter wischen ${lv} – als Wischspiel üben`, "Karteikarten mit Wiederholung · gleicher Stand wie die Wörter-Seiten")] : []),
             ...(lv === "B2" ? [tile("#b2-woerter", "🗂️", "B2-Wörter nach Prüfungsthemen – Karteikarten", "8 Themen · Wort, Artikel, Plural, Beispielsatz")] : []),
             ...(lv === "B1" ? [tile("#b1-woerter", "🗂️", "B1-Wörter nach Prüfungsthemen – Karteikarten", "telc B1 und DTB B1 · 8 Themen mit Beispielsatz")] : []),
             ...(lv === "A2" || lv === "B1" ? [fmtLi(tile("#dtz-woerter", "🗂️", "DTZ-Wörter nach Prüfungsthemen – Karteikarten", "Wohnen, Arbeit, Ämter, Gesundheit … · mit Beispielsatz"), lv === "B1" ? "dtz" : "")] : []),

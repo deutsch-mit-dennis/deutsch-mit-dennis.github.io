@@ -1,0 +1,123 @@
+{
+ "_note": "Exceptions for tools/build-karten.py: \"<src>|<id>\": {\"say\": spoken version (numbers written out), \"b\"/\"f\"/\"q\": corrections, \"skip\": true}. Permanent word fixes go to tools/pdf/arbeitsblaetter/.",
+ "a1|der vater": {
+  "say": "Mein Vater ist sechzig Jahre alt."
+ },
+ "a1|die miete": {
+  "say": "Die Miete ist sechshundert Euro."
+ },
+ "a1|der supermarkt": {
+  "say": "Der Supermarkt ist bis zwanzig Uhr offen."
+ },
+ "a1|die jacke": {
+  "say": "Die Jacke kostet fünfzig Euro."
+ },
+ "a1|abfahren": {
+  "say": "Der Zug fährt um neun Uhr ab."
+ },
+ "lek-a1|die oma": {
+  "say": "Meine Oma ist zweiundachtzig Jahre alt."
+ },
+ "dtz|laut": {
+  "say": "Nach zweiundzwanzig Uhr darf es nicht mehr laut sein."
+ },
+ "dtz|die teilzeit": {
+  "say": "Ich arbeite in Teilzeit, zwanzig Stunden pro Woche."
+ },
+ "dtz|die frist": {
+  "say": "Die Frist endet am dreißigsten Juni."
+ },
+ "dtz|der notfall": {
+  "say": "Im Notfall rufen Sie die eins eins zwei an."
+ },
+ "dtz|der elternabend": {
+  "say": "Der Elternabend ist am Donnerstag um neunzehn Uhr."
+ },
+ "dtz|die betreuung": {
+  "say": "Die Betreuung dauert bis sechzehn Uhr."
+ },
+ "dtz|abholen": {
+  "say": "Ich hole die Kinder um fünfzehn Uhr ab."
+ },
+ "dtz|die größe": {
+  "say": "Haben Sie die Hose auch in Größe vierzig?"
+ },
+ "dtz|geld abheben": {
+  "say": "Ich hebe am Automaten fünfzig Euro ab."
+ },
+ "dtz|eine rechnung bezahlen": {
+  "say": "Bitte bezahlen Sie die Rechnung innerhalb von vierzehn Tagen."
+ },
+ "dtz|das gleis": {
+  "say": "Der Zug fährt heute von Gleis fünf ab."
+ },
+ "dtz|die verspätung": {
+  "say": "Der Zug hat zwanzig Minuten Verspätung."
+ },
+ "dtz|die ankunft": {
+  "say": "Die Ankunft ist für zehn Uhr geplant."
+ },
+ "dtz|die veranstaltung": {
+  "say": "Die Veranstaltung beginnt um achtzehn Uhr."
+ },
+ "dtz|die pause": {
+  "say": "Die Pause dauert fünfzehn Minuten."
+ },
+ "lek-a2|die nummer": {
+  "say": "Ich habe die Nummer siebenundzwanzig."
+ },
+ "lek-a2|der schalter": {
+  "say": "Gehen Sie bitte zu Schalter drei."
+ },
+ "b1|die warmmiete": {
+  "say": "Die Warmmiete beträgt achthundertfünfzig Euro."
+ },
+ "b1|einziehen": {
+  "say": "Wir sind am ersten März eingezogen."
+ },
+ "b1|die wohnung kündigen": {
+  "say": "Wir haben die Wohnung zum einunddreißigsten Mai gekündigt."
+ },
+ "b1|das niveau": {
+  "say": "Der Kurs ist auf B-eins-Niveau."
+ },
+ "b1|die kursgebühr": {
+  "say": "Die Kursgebühr beträgt zweihundert Euro."
+ },
+ "b1|die übernachtung": {
+  "say": "Eine Übernachtung mit Frühstück kostet achtzig Euro."
+ },
+ "b1|der fahrplan": {
+  "say": "Laut Fahrplan kommt der Bus um sieben Uhr fünfzehn."
+ },
+ "b1|die rücksendung": {
+  "say": "Die Rücksendung ist innerhalb von vierzehn Tagen kostenlos."
+ },
+ "b2|eine stelle antreten": {
+  "say": "Ich trete die neue Stelle am ersten April an."
+ },
+ "b2|die anfrage": {
+  "say": "Vielen Dank für Ihre Anfrage vom dritten Mai."
+ },
+ "b2|erreichbar": {
+  "say": "Ich bin ab vierzehn Uhr telefonisch erreichbar."
+ },
+ "b2|die frist": {
+  "say": "Die Frist endet am dreißigsten Juni."
+ },
+ "b2|die unterschrift": {
+  "say": "Auf Seite drei fehlt noch Ihre Unterschrift."
+ },
+ "b2|in kraft treten": {
+  "say": "Der neue Vertrag tritt am ersten Januar in Kraft."
+ },
+ "b2|die hausordnung": {
+  "say": "Laut Hausordnung ist ab zweiundzwanzig Uhr Ruhe."
+ },
+ "b2|die sendung": {
+  "say": "Die Sendung läuft jeden Sonntag um zwanzig Uhr."
+ },
+ "b2|sich vorbereiten (auf + akk.)": {
+  "say": "Ich bereite mich auf die B-zwei-Prüfung vor."
+ }
+}

@@ -6,10 +6,10 @@
 (function () {
   const DM = window.DM, x = DM.esc;
   const SETS = {
-    "b2-woerter": { data: () => DM.b2Woerter, store: "b2w", crumb: ["Niveau B2", "#niveau/B2"], short: "B2-Wörter", kicker: "Wortschatz B2 · telc Deutsch B2 und DTB B2", title: "B2-Wörter nach Prüfungsthemen" },
-    "b1-woerter": { data: () => DM.woerter && DM.woerter.b1, store: "w_b1", crumb: ["Niveau B1", "#niveau/B1"], short: "B1-Wörter", kicker: "Wortschatz B1 · telc Deutsch B1 und DTB B1", title: "B1-Wörter nach Prüfungsthemen" },
-    "dtz-woerter": { data: () => DM.woerter && DM.woerter.dtz, store: "w_dtz", crumb: ["Niveau A2", "#niveau/A2"], short: "DTZ-Wörter", kicker: "Wortschatz A2–B1 · Deutsch-Test für Zuwanderer", title: "DTZ-Wörter nach Prüfungsthemen" },
-    "a1-woerter": { data: () => DM.woerter && DM.woerter.a1, store: "w_a1", crumb: ["Niveau A1", "#niveau/A1"], short: "A1-Wörter", kicker: "Wortschatz A1 · die ersten wichtigen Wörter", title: "A1-Wörter nach Alltagsthemen" },
+    "b2-woerter": { lv: "b2", data: () => DM.b2Woerter, store: "b2w", crumb: ["Niveau B2", "#niveau/B2"], short: "B2-Wörter", kicker: "Wortschatz B2 · telc Deutsch B2 und DTB B2", title: "B2-Wörter nach Prüfungsthemen" },
+    "b1-woerter": { lv: "b1", data: () => DM.woerter && DM.woerter.b1, store: "w_b1", crumb: ["Niveau B1", "#niveau/B1"], short: "B1-Wörter", kicker: "Wortschatz B1 · telc Deutsch B1 und DTB B1", title: "B1-Wörter nach Prüfungsthemen" },
+    "dtz-woerter": { lv: "a2", data: () => DM.woerter && DM.woerter.dtz, store: "w_dtz", crumb: ["Niveau A2", "#niveau/A2"], short: "DTZ-Wörter", kicker: "Wortschatz A2–B1 · Deutsch-Test für Zuwanderer", title: "DTZ-Wörter nach Prüfungsthemen" },
+    "a1-woerter": { lv: "a1", data: () => DM.woerter && DM.woerter.a1, store: "w_a1", crumb: ["Niveau A1", "#niveau/A1"], short: "A1-Wörter", kicker: "Wortschatz A1 · die ersten wichtigen Wörter", title: "A1-Wörter nach Alltagsthemen" },
   };
   let D = null, C = null;
   const $ = (s, r = document) => r.querySelector(s);
@@ -65,7 +65,8 @@
 
     DM.page(`${DM.crumbs([C.crumb, [C.short]])}
       <div class="dm-head"><p class="dm-kicker">${x(C.kicker)}</p><h1>${x(C.title)}</h1>
-      <p class="dm-lead">${total} Karteikarten in ${D.themes.length} Themen. Tippe auf die Karte: Hinten stehen Artikel, Plural oder Formen und ein Beispielsatz.</p></div>
+      <p class="dm-lead">${total} Karteikarten in ${D.themes.length} Themen. Tippe auf die Karte: Hinten stehen Artikel, Plural oder Formen und ein Beispielsatz.</p>
+      <p class="b2w-play"><a class="dm-btn" href="#spiele/karteikarten/${C.lv}">▶ Als Wischspiel üben</a> <small>Dein Stand „Kann ich“ / „Noch üben“ gilt in beiden.</small></p></div>
       <section class="b2w-themes" aria-labelledby="b2w-th"><h2 id="b2w-th" class="b2w-h">Thema wählen</h2>
         <div class="b2w-tgrid">${D.themes
           .map((t, i) => `<button type="button" class="b2w-tb" data-t="${i}" aria-pressed="${i === S.t}"><b>${i + 1} · ${x(t.short)}</b><small class="b2w-tb-s"></small><span class="b2w-mini" aria-hidden="true"><span></span></span></button>`)

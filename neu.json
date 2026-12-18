@@ -3,6 +3,12 @@
  "items": [
   {
    "date": "2026-12-18",
+   "type": "neu",
+   "title": "Neu: Wörter wischen – Vokabeln als Karteikarten A1 bis C1: nach rechts wischen = kann ich, nach links = noch mal",
+   "link": "#spiele/karteikarten"
+  },
+  {
+   "date": "2026-12-18",
    "type": "uebung",
    "title": "Neu: Satz-Puzzle – Sätze aus Liedern, Hörtexten und dem Kurstagebuch in die richtige Reihenfolge bringen",
    "link": "#satzpuzzle"

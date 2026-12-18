@@ -398,12 +398,44 @@ GAME_SEO = {
         ]},
 }
 
+# "Wörter wischen" (spiele/karteikarten.js): facts from the built cards (tools/build-karten.py) - levels, counts, 15 sample words each
+KK = json.load(open(os.path.join(R, 'spiele', 'karten', 'index.json'), encoding='utf-8'))['levels']
+KK_LV = [l for l in ('a1', 'a2', 'b1', 'b2', 'c1') if l in KK]
+KK_RANGE = f'{KK_LV[0].upper()}–{KK_LV[-1].upper()}'
+KK_PAGES = {'a1': ('/a1-woerter/', 'A1-Wörter nach Alltagsthemen'), 'a2': ('/dtz-woerter/', 'DTZ-Wörter (A2)'), 'b1': ('/b1-woerter/', 'B1-Wörter nach Prüfungsthemen'), 'b2': ('/b2-woerter/', 'B2-Wörter nach Prüfungsthemen')}
+
+
+def kk_html():
+    out = ''
+    for l in KK_LV:
+        cards = json.load(open(os.path.join(R, 'spiele', 'karten', l + '.json'), encoding='utf-8'))['cards']
+        words = [re.sub(r'</?[a-z]+>', '', c['w']) for c in cards[::max(1, len(cards) // 15)][:15]]
+        out += (f'<h2>Wörter für {l.upper()}{" (Alltag + DTZ)" if l == "a2" else ""}: {len(cards)} Karteikarten</h2>\n<p>Beispiele: {esc(", ".join(words))}.</p>\n'
+                + (f'<p>Als Liste mit Themen und PDF: <a href="{KK_PAGES[l][0]}">{esc(KK_PAGES[l][1])}</a> · <a href="/#spiele/karteikarten/{l}">▶ {l.upper()} wischen</a></p>\n' if l in KK_PAGES
+                   else f'<p>Mit deutscher Erklärung auf jeder Karte (ohne Übersetzung) · <a href="/#spiele/karteikarten/{l}">▶ {l.upper()} wischen</a></p>\n'))
+    return out
+
+
+GAME_SEO['karteikarten'] = {
+    'title': f'Vokabeln lernen mit Karteikarten {KK_RANGE}: Wörter wischen',
+    'desc': f'Deutsche Vokabeln {KK_RANGE} mit Karteikarten wischen: {sum(KK[l]["n"] for l in KK_LV)} Karteikarten mit Artikel, Plural und Beispielsatz, Wiederholung nach Plan. Kostenlos, ohne Anmeldung.',
+    'lead': f'„Wörter wischen“ ist ein kostenloses Karteikarten-Spiel für deutsche Vokabeln {KK_RANGE}: Wisch nach rechts, was du kannst, nach links, was du noch übst. Wörter, die du noch übst, kommen in der Runde und an den nächsten Tagen wieder.',
+    'faq': [
+        ('Wie funktioniert das Wischen?', 'Tippe auf die Karte, dann siehst du Artikel, Plural oder Formen und einen Beispielsatz. Nach rechts wischen heißt „Kann ich“, nach links „Noch mal“. Es gibt auch Knöpfe und Tasten (Pfeil links und rechts).'),
+        ('Wie viele Wörter gibt es?', f'{sum(KK[l]["n"] for l in KK_LV)} Karteikarten: ' + ', '.join(f'{KK[l]["n"]} für {l.upper()}' for l in KK_LV) + '. Eine Runde hat 20 Karten.'),
+        ('Gibt es Audio?', 'Ja. Jedes Wort und jeder Beispielsatz wird vorgelesen – mit einer KI-Aufnahme, wo es sie schon gibt, sonst mit der Stimme deines Geräts.'),
+        ('Muss ich mich anmelden?', 'Nein. Das Spiel ist kostenlos und ohne Anmeldung. Dein Lernstand bleibt auf deinem Gerät und gilt auch auf den Wörter-Seiten.'),
+    ],
+    'extra': kk_html,
+}
+GAME_KW['karteikarten'] = 'Vokabeln lernen mit Karteikarten'
+
 
 def game_seo_html(gid):
     S = GAME_SEO[gid]
     if 'spiele/' + gid in KURZ:  # the lead is already the short answer under the H1
-        return ''
-    return f'<p>{esc(S["lead"])}</p>\n'  # FAQ via stub(faq=...): folded on the live page too (+ <noscript> + FAQPage)
+        return S['extra']() if S.get('extra') else ''
+    return f'<p>{esc(S["lead"])}</p>\n' + (S['extra']() if S.get('extra') else '')  # FAQ via stub(faq=...): folded on the live page too (+ <noscript> + FAQPage)
 
 
 def game_seo_ld(g):
