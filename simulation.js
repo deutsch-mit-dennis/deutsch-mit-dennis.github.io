@@ -947,6 +947,9 @@
       its.forEach(it => { if (st.ans[it._n] != null && st.ans[it._n] !== it.a) lidWrong++; });
       if (!st.lidSynced) {
         its.forEach(it => { const v = st.ans[it._n]; if (v == null || !it.lid) return; const s2 = (L[it.lid] ||= { r: 0, f: 0, last: null }); const ok = v === it.a; ok ? s2.r++ : s2.f++; s2.last = ok; });
+        // best score + test history (DM.store.lid._best / _tests = array of {d, s}, same shape as lid-trainer.js); unanswered counts as not correct
+        const right = its.filter(it => st.ans[it._n] === it.a).length;
+        L._best = Math.max(L._best || 0, right); (L._tests ||= []).push({ d: Date.now(), s: right }); L._tests = L._tests.slice(-20);
         st.lidSynced = true; save();
       }
     }

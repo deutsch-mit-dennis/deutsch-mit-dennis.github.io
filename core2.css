@@ -766,3 +766,28 @@ html body header.dm-header .logo{display:inline-flex;align-items:center;min-heig
 /* static start page in index.html (first paint before core.js): only when the head script set .dm-sh (start page, German) */
 #dm-static{display:none}
 .dm-sh #dm-static{display:block}
+/* header: 6 main links (= start-page tiles) + a smaller row with 3 secondary links (Videos, Materialien, Lernpakete) */
+header.dm-header nav .dm-nav-more{display:flex;align-items:center;gap:0;margin-left:4px;padding-left:4px;border-left:1px solid var(--dm-line)}
+header.dm-header nav .dm-nav-more a{font-size:14px;font-weight:600;padding:10px 7px}
+header.dm-header nav .dm-nav-more a:not(.active){color:var(--dm-muted,#526078)}
+@media (max-width:1180px){
+header.dm-header nav .dm-nav-more{flex-wrap:wrap;gap:4px;margin:6px 0 0;padding:10px 0 0;border-left:0;border-top:1px solid var(--dm-line)}
+header.dm-header nav .dm-nav-more a{flex:1 1 auto;text-align:center;min-height:44px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;padding:8px 12px;border-radius:10px}
+}
+@media (min-width:1181px){
+header.dm-header nav .dm-nav-more{margin-left:2px;padding-left:2px;flex:none}
+header.dm-header nav .dm-nav-more a{font-size:13.5px;padding:8px 5px;white-space:nowrap}
+header.dm-header nav .dm-nav-more .ui-tr{display:none}
+}
+/* 1181-1439 px: 6 main + 3 secondary links must stay on one line even with long labels (RU, UK, TR): tighter header */
+@media (min-width:1181px) and (max-width:1439px){
+header.dm-header{padding-left:20px;padding-right:20px}
+header.dm-header nav a{font-size:14px;padding:10px 6px}
+header.dm-header nav .dm-nav-more a{font-size:13px;padding:8px 4px}
+}
+@media (min-width:1181px) and (max-width:1279px){
+header.dm-header{gap:6px}
+header.dm-header nav{gap:0}
+header.dm-header nav a{padding:10px 4px}
+header.dm-header nav .dm-nav-more a{padding:8px 3px}
+}

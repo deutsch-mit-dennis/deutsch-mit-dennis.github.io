@@ -113,8 +113,8 @@
   const head = (
     title,
     lead,
-  ) => `${DM.crumbs([["Prüfungstraining", "#pruefung/lid"], ["Leben in Deutschland", title ? "#lid" : null], ...(title ? [[title]] : [])])}
-    <div class="dm-head"><h1>${title || "Leben in Deutschland und Einbürgerungstest: alle 310 Fragen"}</h1>${lead ? `<p class="dm-lead">${lead}</p>` : ""}</div>${!title && window.lidHubNav ? lidHubNav("#lid") : ""}`;
+  ) => `${DM.crumbs([["Prüfung", "#pruefung"], ["Einbürgerungstest", title ? "#lid" : null], ...(title ? [[title]] : [])])}
+    <div class="dm-head"><h1>${title || "Leben in Deutschland und Einbürgerungstest: alle 310 Fragen"}</h1>${lead ? `<p class="dm-lead">${lead}</p>` : ""}</div>${!title && DM.examTabs ? DM.examTabs("lid") : ""}`;
   /* One source line for all pages with catalogue questions: LID_QUELLE_HTML (lid-katalog.js). */
   const WARUM_NOTE = "Erklärungen: Deutsch mit Dennis – nicht vom BAMF.";
   const foot = () =>
@@ -167,7 +167,8 @@
       P = pool(),
       all = P.length,
       ok = P.filter(known).length,
-      wrong = wrongList().length;
+      wrong = wrongList().length,
+      best = mem()._best;
     const blockCard = (n) => {
       const qs = blockOf(n),
         done = qs.filter(known).length;
@@ -176,38 +177,79 @@
     const landBlock = l
       ? blockCard("land")
       : `<a class="lid-block lid-block-ask" href="#lid" data-pick><b>Dein Bundesland (10 Fragen)</b><small>Wähle zuerst dein Bundesland.</small></a>`;
+    // the next block that is not fully known yet (no progress at all: "Fragen lernen" = block 1)
+    let nb = 0;
+    for (let n = 1; n <= BLOCKS && !nb; n++) {
+      const qs = blockOf(n);
+      if (qs.filter(known).length < qs.length) nb = n;
+    }
+    const resume = hadProgress(mem()) && nb;
+    nb = nb || 1;
+    const from = (nb - 1) * BLOCK + 1,
+      to = Math.min(nb * BLOCK, GEN.length);
+    // Bundesland: asked once (select with a real label); afterwards one line "Bundesland: X ändern"
+    const pickBox = (cur) =>
+      `<section class="dm-lid-pick lid-land-pick${cur ? "" : " is-ask"}" id="lid-land"><label for="lid-land-hub"><b>Wo wohnst du?</b><small>Im Test sind 3 Fragen zu deinem Bundesland.</small></label><select id="lid-land-hub"><option value="">Bundesland wählen …</option>${Object.entries(laender()).map(([c, v]) => `<option value="${c}"${c === cur ? " selected" : ""}>${e(v.name)}</option>`).join("")}</select></section>`;
+    const landBox = l
+      ? `<p class="lid-land-line" id="lid-land">Bundesland: <b>${e(l.name)}</b> <button type="button" class="dm-linkbtn" id="lid-land-edit">ändern</button></p>`
+      : pickBox("");
     DM.page(
-      `${head("", "Alle 300 allgemeinen Fragen und die 10 Fragen für dein Bundesland. Die Fragen und Antworten stammen aus dem offiziellen Gesamtfragenkatalog des Bundesamts für Migration und Flüchtlinge (BAMF). Lerne in Blöcken, wiederhole deine Fehler und mach den Test unter echten Bedingungen.")}
-      ${landCard()}
+      `${head("", "Alle 300 allgemeinen Fragen und die 10 Fragen für dein Bundesland. Die Fragen und Antworten stammen aus dem offiziellen Gesamtfragenkatalog des Bundesamts für Migration und Flüchtlinge (BAMF).")}
+      ${landBox}
+      <p class="dm-small lid-need" id="lid-need" hidden>Zuerst dein Bundesland wählen</p>
       <section class="lid-stats dm-card">
         <div><b>${ok}</b><span>von ${all} Fragen sicher</span></div>
-        <div><b>${wrong}</b><span>Fragen zum Wiederholen</span></div>
-        <div><b>${mem()._best ?? "–"}</b><span>beste Testpunktzahl (von 33)</span></div>
+        <div><b>${best != null ? best + "/33" : "–"}</b><span>Bestwert</span></div>
         <span class="lid-bar lid-bar-big"><i style="width:${Math.round((ok / all) * 100)}%"></i></span>
       </section>
       <div class="lid-actions">
-        <a class="dm-btn" href="#lid/test">⏱ Test simulieren (33 Fragen, 60 Min.)</a>
-        <a class="dm-btn dm-btn-quiet" href="#lid/fehler" ${wrong ? "" : 'aria-disabled="true"'}>Fehler wiederholen (${wrong})</a>
-        <a class="dm-btn dm-btn-quiet" href="#lid/zufall">10 zufällige Fragen</a>
-        <a class="dm-btn dm-btn-quiet" href="#lid/liste/1">Fragen mit Lösungen lesen</a>
+        <a class="dm-btn" id="lid-go" href="#simulation/lid/schriftlich">⏱ Probetest starten<small> · 33 Fragen · 60 Min.</small></a>
+        <a class="dm-btn dm-btn-quiet" href="#lid/lernen/${nb}">${resume ? `Weiterlernen: Fragen ${from}–${to}` : "Fragen lernen"}</a>
+        ${wrong ? `<a class="dm-btn dm-btn-quiet" href="#lid/fehler">Fehler wiederholen (${wrong})</a>` : ""}
       </div>
-      <h2 class="lid-h2">Lernen in Blöcken</h2>
-      <div class="lid-blocks">${Array.from({ length: BLOCKS }, (_, i) => blockCard(i + 1)).join("")}${landBlock}</div>
-      <details class="dm-card lid-info"><summary>So funktioniert der Test „Leben in Deutschland“</summary>
+      <details class="dm-card lid-more"><summary>Alle Blöcke (${BLOCKS + 1})</summary>
+        <div class="lid-blocks">${Array.from({ length: BLOCKS }, (_, i) => blockCard(i + 1)).join("")}${landBlock}</div></details>
+      <details class="dm-card lid-info"><summary>Infos, Verstehen und Spiele</summary>
         <p>Der Test hat <b>33 Fragen</b>: 30 aus den 300 allgemeinen Fragen und 3 aus den 10 Fragen zu deinem Bundesland${l ? ` (hier: ${e(l.name)})` : ""}. Pro Frage ist genau eine von vier Antworten richtig. Du hast <b>60 Minuten</b> Zeit.</p>
         <p>Mit <b>mindestens 15 richtigen Antworten</b> hast du den Test bestanden (Orientierungskurs). Für die <b>Einbürgerung</b> brauchst du <b>mindestens 17</b>.</p>
-        <p>Tipp von Dennis: Lerne jeden Tag einen Block. Mach am Ende des Blocks „Fehler wiederholen“, bis die Liste leer ist. Wenn du im Test dreimal hintereinander über 28 Punkte hast, bist du gut vorbereitet.</p></details>
+        <p>Tipp von Dennis: Lerne jeden Tag einen Block. Mach am Ende des Blocks „Fehler wiederholen“, bis die Liste leer ist. Wenn du im Test dreimal hintereinander über 28 Punkte hast, bist du gut vorbereitet.</p>
+        <p class="lid-more-links"><a href="#lid/zufall">10 zufällige Fragen</a> · <a href="#lid/liste/1">Fragen mit Lösungen lesen</a> · <a href="#orientierungskurs">Deutschland verstehen</a> · <a href="#spiele/lid">Spiele</a> · <a href="#videos/orientierung">Videos</a> · <a href="#lernweg/lid">Lernweg</a></p></details>
       <p class="dm-small"><button type="button" class="dm-linkbtn" id="lid-reset">Fortschritt zurücksetzen</button> – dein Fortschritt bleibt nur auf diesem Gerät.</p>
       ${foot()}`,
       "lid-page",
     );
-    bindLand(hub);
+    const sel = $("#lid-land-hub"),
+      box = $("#lid-land");
+    const onPick = (s) =>
+      (s.onchange = () => {
+        if (s.value && setLand(s.value)) hub();
+      });
+    if (sel) onPick(sel);
+    const edit = $("#lid-land-edit");
+    if (edit)
+      edit.onclick = () => {
+        box.outerHTML = pickBox(landCode());
+        const s2 = $("#lid-land-hub");
+        onPick(s2);
+        s2.focus();
+      };
+    // no Bundesland yet: tapping "Probetest starten" points to the select first (same behaviour as the exam page)
+    const go = $("#lid-go");
+    go.addEventListener("click", (ev) => {
+      if (landCode()) return;
+      ev.preventDefault();
+      const b = $("#lid-land");
+      b.classList.add("is-need");
+      $("#lid-need").hidden = false;
+      b.scrollIntoView({ block: "center", behavior: "smooth" });
+      $("#lid-land-hub")?.focus({ preventScroll: true });
+    });
     const pick = $("[data-pick]");
     if (pick)
       pick.onclick = (ev) => {
         ev.preventDefault();
         $("#lid-land")?.scrollIntoView({ block: "center" });
-        $(".lid-land-btn")?.focus({ preventScroll: true });
+        $("#lid-land-hub")?.focus({ preventScroll: true });
       };
     $("#lid-reset").onclick = () => {
       if (!confirmReset()) return;
@@ -321,6 +363,7 @@
   /* ---------- Testsimulation ---------- */
   let test = null,
     timer = null;
+  /* DEPRECATED (2026-12): the hub now starts the simulation (#simulation/lid, simulation.js); kept for old links to #lid/test */
   function startTest() {
     const qs = [...shuffle(GEN).slice(0, 30), ...shuffle(LAND()).slice(0, 3)];
     test = {
@@ -348,6 +391,7 @@
     el.classList.toggle("is-low", left < 5 * 60000);
     if (left <= 0) finishTest(true);
   }
+  /* DEPRECATED, see startTest */
   function drawTest() {
     if (!test || test.done) return startIntro();
     const N = test.qs.length,
@@ -398,6 +442,7 @@
     clearInterval(timer);
     timer = setInterval(tick, 1000);
   }
+  /* DEPRECATED, see startTest */
   function finishTest(timeout) {
     clearInterval(timer);
     test.done = true;
@@ -431,6 +476,7 @@
     );
     $("#lid-new").onclick = startTest;
   }
+  /* DEPRECATED, see startTest */
   function startIntro() {
     const l = land();
     if (!l) {

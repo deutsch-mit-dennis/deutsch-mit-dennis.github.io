@@ -108,11 +108,11 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261217st3"
+    "simulation.js?v=20261218a"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
-    "lid-trainer.js?v=20261118c"
+    "lid-trainer.js?v=20261218a"
   ],
   "witz": [
     "witz.js?v=20261211kz1"
@@ -163,7 +163,7 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261218r",
-    "ui-i18n-rows.js?v=20261218r"
+    "ui-i18n-rows.js?v=20261218s"
   ],
   "mini": [
     "mini-data.js?v=20261218m",

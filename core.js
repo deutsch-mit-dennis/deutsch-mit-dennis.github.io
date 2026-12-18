@@ -407,7 +407,7 @@ const lidPDF='https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerun
 function lidShuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function lidHubNav(active){const L=[['#lid','📚','310 Fragen lernen'],['#orientierungskurs','🧭','Deutschland verstehen'],['#spiele/lid','🎮','Spiele'],['#videos/orientierung','▶','Videos'],['#simulation/lid','⏱','Probetest'],['#lernweg/lid','🗺','Lernweg']];return `<div class="sp-filter-wrap lid-hub"><nav class="sp-tabs" aria-label="Leben in Deutschland – Bereiche">${L.map(([h,i,t])=>`<a href="${h}"${h===active?' aria-current="page"':''}><span aria-hidden="true">${i}</span> ${t}</a>`).join('')}</nav></div>`;}
 window.lidHubNav=lidHubNav;
-function lidHeader(title,sub){const cr=window.DM&&DM.crumbs?DM.crumbs([['Prüfungstraining','#pruefung/lid'],['Leben in Deutschland','#lid'],['Deutschland verstehen',location.hash.replace(/\/$/,'')==='#orientierungskurs'?null:'#orientierungskurs']]):'';return `${cr}<div class="lid-heading"><img class="dm-3d dm-3d-float lid-3d" src="assets/3d/gebaeude.webp" alt="" width="192" height="192" aria-hidden="true"><span class="tape-label">Leben in Deutschland · Deutschland verstehen</span><h1>${title}</h1><p>${sub}</p></div>${lidHubNav('#orientierungskurs')}<nav class="sp-tabs lid-subnav" aria-label="Deutschland verstehen"><a href="#orientierungskurs">Lernmissionen</a><a href="#orientierungskurs/mix">Wissensrunde</a><a href="#orientierungskurs/match">Begriffe verbinden</a><a href="#orientierungskurs/time">Zeitreise</a></nav>`;}
+function lidHeader(title,sub){const cr=window.DM&&DM.crumbs?DM.crumbs([['Prüfung','#pruefung'],['Einbürgerungstest','#lid'],['Deutschland verstehen',location.hash.replace(/\/$/,'')==='#orientierungskurs'?null:'#orientierungskurs']]):'';return `${cr}<div class="lid-heading"><img class="dm-3d dm-3d-float lid-3d" src="assets/3d/gebaeude.webp" alt="" width="192" height="192" aria-hidden="true"><span class="tape-label">Leben in Deutschland · Deutschland verstehen</span><h1>${title}</h1><p>${sub}</p></div>${lidHubNav('#orientierungskurs')}<nav class="sp-tabs lid-subnav" aria-label="Deutschland verstehen"><a href="#orientierungskurs">Lernmissionen</a><a href="#orientierungskurs/mix">Wissensrunde</a><a href="#orientierungskurs/match">Begriffe verbinden</a><a href="#orientierungskurs/time">Zeitreise</a></nav>`;}
 function lidFooter(){return `<div class="lid-source"><p>Eigene Lernübungen nach dem Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum Einbürgerungstest. Quelle: Bundesamt für Migration und Flüchtlinge (BAMF)${lidStandText()?'; Datensatz abgerufen am '+lidStandText():''}. ${window.LID_HINWEIS_TEXT||''} Keine vollständige Prüfungssimulation. Die Aufgaben wechseln innerhalb eines festen Übungspools.</p><a href="${lidPDF}" download>Gesamten Fragenkatalog als PDF herunterladen ↓</a> · <a href="https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/OnlineTestcenter/online-testcenter-node.html" target="_blank" rel="noopener">Alle offiziellen Fragen beim BAMF üben ↗</a><p>Deine Lernsterne bleiben auf diesem Gerät gespeichert. Eine angefangene Aufgabe beginnt nach dem Neuladen neu.</p></div>`;}
 function lidLangControl(){return `<label for="lid-lang">Erklärungen übersetzen</label><select id="lid-lang">${Object.entries(lidLangs).map(([k,v])=>`<option value="${k}" ${lidState.lang===k?'selected':''}>${v}</option>`).join('')}</select>`;}
 function lidBindLang(render){lidBindHint();document.querySelector('#lid-lang')?.addEventListener('change',e=>{lidState.lang=e.target.value;lidPersist();render();document.querySelector('#lid-lang')?.focus({preventScroll:true});});}
@@ -4782,6 +4782,7 @@ try {
       <div class="dm-head"><h1>${esc(t("kurs_h", null, "de"))}</h1></div>
       ${tsHtml()}
       <ul class="ku-picks">${picks}</ul>
+      <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#lernen">Alle Lektionen nach Thema →</a></p>
       <details class="dm-more ku-more"><summary>Mehr Niveaus und Sprachen<small>A0 bis B2 · Hilfe in deiner Sprache</small></summary>
       <p class="dm-lead ku-bi">${bi("kurs_lead")}</p>
       ${langRow()}
@@ -4851,6 +4852,7 @@ try {
         })
         .join("")}
       <p class="dm-small ku-auto ku-bi">${bi("auto")}</p>
+      <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#lernen"><span aria-hidden="true">📖</span> Alle Lektionen nach Thema</a></p>
       <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#niveau/${lv}"><span aria-hidden="true">📚</span> ${esc(allMat(lv))}</a></p>
       <p class="ku-foot"><a class="dm-btn dm-btn-quiet ku-bi" href="#kurs"><span>${bi("other")}</span></a>${exams.length && nx ? exams.map(([lab, href]) => `<a class="dm-btn dm-btn-quiet" href="${href}">${esc(lab)}</a>`).join("") : ""}</p>`);
     tsWire(lv);
@@ -5361,11 +5363,11 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261217st3"
+    "simulation.js?v=20261218a"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
-    "lid-trainer.js?v=20261118c"
+    "lid-trainer.js?v=20261218a"
   ],
   "witz": [
     "witz.js?v=20261211kz1"
@@ -5416,7 +5418,7 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261218r",
-    "ui-i18n-rows.js?v=20261218r"
+    "ui-i18n-rows.js?v=20261218s"
   ],
   "mini": [
     "mini-data.js?v=20261218m",
@@ -7781,6 +7783,11 @@ try {
   }
 
   /* ---------- Prüfung ---------- */
+  // exam picker strip (#pruefung and #lid): the LiD tab leads to #lid (own hub), the others to #pruefung/<key>
+  const EXAM_TABS = [['dtz', 'DTZ'], ['lid', 'Einbürgerung / LiD'], ['telcb1', 'telc B1'], ['telcb2', 'telc B2'], ['dtbb1', 'DTB B1'], ['dtbb2', 'DTB B2']];
+  function examTabs(cur) {
+    return `<nav class="dm-examtabs dm-exampick" aria-label="Welche Prüfung?">${EXAM_TABS.map(([k, label]) => `<a href="${k === 'lid' ? '#lid' : '#pruefung/' + k}"${k === cur ? ' aria-current="page"' : ''}>${x(label)}</a>`).join('')}</nav>`;
+  }
   function exam(tab) {
     /* Since 2026-12-09: 1) "Modelltests" – every model test of the chosen exam; a tap shows "Schriftlich" / "Mündlich",
        the next tap starts the exam with the clock (#simulation/<id>/schriftlich|muendlich, simulation.js).
@@ -7845,7 +7852,8 @@ try {
           ['🔤', 'Wörter', [['#beruf-b2', 'Deutsch im Beruf B2', '8 Themen: Wörter, Sätze, Aufgaben'], ['#b2-woerter', 'B2-Wörter: Karteikarten', 'Arbeit, Kunden, Medien, Gesundheit'], ['#spiele/b2', 'Lernspiele B2', 'Nomen-Verb, Präpositionen, Konnektoren']]],
           ['📅', 'Lernplan und Tipps', [['#vorbereitung/dtb-b2', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#pruefungsinfo/dtb-digital', 'Der DTB wird digital', 'Ab 01.05.2027 nur noch am Computer – was man üben sollte'], ['#b2-30-tage/dtb', 'B2 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B2', 'DTB B2 als PDF', '13 Blätter zu allen Teilen – mit Lösungen']]]] }
     };
-    if (!T[tab]) tab = T[mem.examTab] ? mem.examTab : 'dtz';
+    if (!T[tab]) tab = (T[mem.examTab] && mem.examTab !== 'lid') ? mem.examTab : 'dtz';
+    if (tab === 'lid') { location.replace('#lid'); return; }   // LiD has its own hub (lid-trainer.js); only an explicit #pruefung/lid is sent there
     if (mem.examTab !== tab) { mem.examTab = tab; save(); }
     const t = T[tab], S = DM.sim;   // DM.sim: simulation.js (lazy group "sim", loaded for this route)
     // materials and videos only exist for some exams; match them by the exam name in the title
@@ -7894,7 +7902,7 @@ try {
 
     page(`${crumbs([['Prüfungstraining']])}
       <div class="dm-head"><h1>Prüfungstraining</h1></div>
-      <nav class="dm-examtabs dm-exampick" aria-label="Welche Prüfung?">${Object.entries(T).map(([k2, v]) => `<a href="#pruefung/${k2}"${k2 === tab ? ' aria-current="page"' : ''}>${x(v.label)}</a>`).join('')}</nav>
+      ${examTabs(tab)}
       <section class="dm-exam-block dm-g-${t.color}" aria-labelledby="ex-h">
         <div class="dm-exam-head"><h2 id="ex-h">${x(t.h)}</h2><p>${x(t.p)}</p></div>
         <h3 class="dm-exam-sub" id="mt-h">${tab === 'lid' ? 'Probetest mit Uhr' : 'Modelltests mit Uhr'}<small>${tab === 'lid' ? 'wie im echten Test' : 'Test wählen, dann schriftlich oder mündlich'}</small></h3>
@@ -8490,7 +8498,7 @@ try {
     training: p => { if (!p[1]) return notFound(); training(p[1]); updateDownloadButtons(); },
     quellen: () => info()
   };
-  const NAV = { '': 'start', satzpuzzle: 'ueben', diktat: 'ueben', verben: 'ueben', berufe: 'ueben', 'meine-woerter': 'ueben', lernweg: 'wege', wegweiser: 'wege', lernen: 'lernen', lektion: 'lernen', wortschatz: 'lernen', wort: 'lernen', ueben: 'ueben', schreiben: 'ueben', hoeren: 'ueben', lesen: 'ueben', kahoot: 'ueben', challenge: 'spiele', spiele: 'spiele', bild: 'pruefung', pruefung: 'pruefung', training: 'pruefung', orientierungskurs: 'pruefung', lid: 'pruefung', quellen: 'pruefung', simulation: 'pruefung', vorbereitung: 'pruefung', videos: 'videos', 'ueber-mich': 'ueber', material: 'material', lernpakete: 'pakete', lieder: 'lieder', niveau: 'lernen', 'erste-schritte': 'lernen', kurs: 'wege', einstufung: 'wege', fehler: 'wege', grammatik: 'ueben', 'beruf-b2': 'ueben', laute: 'lernen', pruefungsinfo: 'pruefung' };
+  const NAV = { '': 'start', lieder: 'music', musik: 'music', lernen: 'learn', lektion: 'learn', wortschatz: 'learn', wort: 'learn', niveau: 'learn', 'erste-schritte': 'learn', laute: 'learn', kurs: 'learn', einstufung: 'learn', lernweg: 'learn', wegweiser: 'learn', fehler: 'learn', satzpuzzle: 'practice', diktat: 'practice', verben: 'practice', berufe: 'practice', 'meine-woerter': 'practice', ueben: 'practice', schreiben: 'practice', hoeren: 'practice', kahoot: 'practice', grammatik: 'practice', 'beruf-b2': 'practice', 'a1-woerter': 'practice', 'c1-woerter': 'practice', challenge: 'play', spiele: 'play', mikula: 'play', bild: 'exam', pruefung: 'exam', training: 'exam', orientierungskurs: 'exam', lid: 'exam', quellen: 'exam', simulation: 'exam', vorbereitung: 'exam', pruefungsinfo: 'exam', sprachbausteine: 'exam', 'telc-b2-sprechen': 'exam', 'dtz-30-tage': 'exam', 'b1-30-tage': 'exam', 'b2-30-tage': 'exam', 'dtz-woerter': 'exam', 'b1-woerter': 'exam', 'b2-woerter': 'exam', lesen: 'read', 'mikula-buch': 'read', videos: 'videos', material: 'material', lernpakete: 'pakete' };
   const TITLES = { '': 'Deutsch lernen mit Dennis', satzpuzzle: 'Satz-Puzzle', suche: 'Suche', diktat: 'Diktat', verben: 'Verben', berufe: 'Berufe A1', 'meine-woerter': 'Meine Wörter', lernstand: 'Lernstand sichern', hallo: 'Dennis in deiner Sprache', lernweg: 'Mein Lernweg', wegweiser: 'Welcher Weg passt?', lernen: 'Lektionen', lektion: 'Lektion', wortschatz: 'Wortschatz', wort: 'Wortkarte', ueben: 'Üben', schreiben: 'Schreib-Bausteine', hoeren: 'Hören', lesen: 'Lesen', kahoot: 'Kahoot-Quiz', challenge: 'Tages-Challenge', spiele: 'Lernspiele', bild: 'Bild beschreiben', pruefung: 'Prüfungstraining', training: 'Prüfungstraining', orientierungskurs: 'Deutschland verstehen', lid: 'Leben in Deutschland – 310 Fragen', quellen: 'Prüfungsinfos & Quellen', simulation: 'Prüfungssimulationen', vorbereitung: 'Gezielte Vorbereitung', videos: 'Videos', 'ueber-mich': 'Über mich', impressum: 'Impressum', datenschutz: 'Datenschutz', pinnwand: 'Deine Meinung', material: 'Materialien', lernpakete: 'Lernpakete', lieder: 'Deutsch mit Liedern', musik: 'Musik zum Lernen', niveau: 'Materialien nach Niveau', 'erste-schritte': 'Erste Schritte', kurs: 'Mein Kurs', einstufung: 'Einstufungstest', fehler: 'Meine Fehler', grammatik: 'Grammatik üben', 'beruf-b2': 'Deutsch im Beruf B2', laute: 'Laute und Buchstaben', pruefungsinfo: 'Prüfungsinfos' };
   const OWN = {
     '': () => home(),
@@ -8634,7 +8642,7 @@ try {
   /* Footer-Jahr */
   const y = $('#dm-year'); if (y) y.textContent = new Date().getFullYear();
 
-  DM.levelBar = levelBar; DM.page = page; DM.celebrate = celebrate; DM.art3d = art3d; DM.speechCoach = speechCoach; DM.bindSpeechCoach = bindSpeechCoach; DM.crumbs = crumbs; DM.note = note; DM.esc = x;
+  DM.levelBar = levelBar; DM.page = page; DM.celebrate = celebrate; DM.art3d = art3d; DM.speechCoach = speechCoach; DM.bindSpeechCoach = bindSpeechCoach; DM.crumbs = crumbs; DM.note = note; DM.esc = x; DM.examTabs = examTabs;
   route();
   ttsReady.then(() => { if (/^#(hoeren|ueben)/.test(location.hash)) route(); });
   DM.speak = speak; DM.stopSpeaking = stopSpeaking; DM.loadVideos = loadVideos;

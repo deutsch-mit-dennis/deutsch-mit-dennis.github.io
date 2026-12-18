@@ -703,6 +703,7 @@
       <div class="dm-head"><h1>${esc(t("kurs_h", null, "de"))}</h1></div>
       ${tsHtml()}
       <ul class="ku-picks">${picks}</ul>
+      <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#lernen">Alle Lektionen nach Thema →</a></p>
       <details class="dm-more ku-more"><summary>Mehr Niveaus und Sprachen<small>A0 bis B2 · Hilfe in deiner Sprache</small></summary>
       <p class="dm-lead ku-bi">${bi("kurs_lead")}</p>
       ${langRow()}
@@ -772,6 +773,7 @@
         })
         .join("")}
       <p class="dm-small ku-auto ku-bi">${bi("auto")}</p>
+      <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#lernen"><span aria-hidden="true">📖</span> Alle Lektionen nach Thema</a></p>
       <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#niveau/${lv}"><span aria-hidden="true">📚</span> ${esc(allMat(lv))}</a></p>
       <p class="ku-foot"><a class="dm-btn dm-btn-quiet ku-bi" href="#kurs"><span>${bi("other")}</span></a>${exams.length && nx ? exams.map(([lab, href]) => `<a class="dm-btn dm-btn-quiet" href="${href}">${esc(lab)}</a>`).join("") : ""}</p>`);
     tsWire(lv);
