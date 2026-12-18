@@ -78,6 +78,12 @@
  "b1|die wohnung kündigen": {
   "say": "Wir haben die Wohnung zum einunddreißigsten Mai gekündigt."
  },
+ "a1|der arzt / die ärztin": {
+  "say": "Mein Arzt heißt Doktor Wang."
+ },
+ "b1|energie sparen": {
+  "b": "Mit neuen Lampen kann man Energie sparen."
+ },
  "b1|das niveau": {
   "say": "Der Kurs ist auf B-eins-Niveau."
  },
