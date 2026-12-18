@@ -162,7 +162,7 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261218q",
+    "home-i18n-more.js?v=20261218r",
     "ui-i18n-rows.js?v=20261218r"
   ],
   "mini": [
