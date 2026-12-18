@@ -1,28 +1,12 @@
 {
- "run": "2026-12-18T06:39:51Z",
+ "run": "2026-12-18T09:41:16Z",
  "runs": [
   {
-   "engine": "gemini",
-   "created": 0,
-   "open": 0,
-   "chars_this_month": 397,
-   "monthly_limit": 160000,
-   "errors": []
-  },
-  {
    "engine": "elevenlabs",
-   "created": 0,
+   "created": 619,
    "open": 0,
-   "chars_this_month": 39508,
-   "monthly_limit": 121003,
-   "errors": []
-  },
-  {
-   "engine": "google",
-   "created": 0,
-   "open": 0,
-   "chars_this_month": 0,
-   "monthly_limit": 600000,
+   "chars_this_month": 45866,
+   "monthly_limit": 66738,
    "errors": []
   }
  ]

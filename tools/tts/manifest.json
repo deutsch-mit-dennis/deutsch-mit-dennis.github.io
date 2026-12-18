@@ -45783,6 +45783,6815 @@
      "text": "Wir wohnen an einer großen Straße am Fluss."
     }
    ]
+  },
+  {
+   "key": "tb6d56c02",
+   "prio": 2,
+   "ord": 1015,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Familie"
+    }
+   ]
+  },
+  {
+   "key": "ta5e73b53",
+   "prio": 2,
+   "ord": 1016,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Name"
+    }
+   ]
+  },
+  {
+   "key": "t2ac9de69",
+   "prio": 2,
+   "ord": 1017,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Eltern"
+    }
+   ]
+  },
+  {
+   "key": "t1e19c703",
+   "prio": 2,
+   "ord": 1018,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Schwester"
+    }
+   ]
+  },
+  {
+   "key": "t58debf9b",
+   "prio": 2,
+   "ord": 1019,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Kind"
+    }
+   ]
+  },
+  {
+   "key": "t77fc1150",
+   "prio": 2,
+   "ord": 1020,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Sohn"
+    }
+   ]
+  },
+  {
+   "key": "t3b89c3ae",
+   "prio": 2,
+   "ord": 1021,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Mann"
+    }
+   ]
+  },
+  {
+   "key": "ta2cb2150",
+   "prio": 2,
+   "ord": 1022,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "heißen"
+    }
+   ]
+  },
+  {
+   "key": "tbb0808e6",
+   "prio": 2,
+   "ord": 1023,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kommen"
+    }
+   ]
+  },
+  {
+   "key": "te31cabea",
+   "prio": 2,
+   "ord": 1024,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verheiratet"
+    }
+   ]
+  },
+  {
+   "key": "t1d5f1159",
+   "prio": 2,
+   "ord": 1025,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Geburtstag"
+    }
+   ]
+  },
+  {
+   "key": "tf41f19e3",
+   "prio": 2,
+   "ord": 1026,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Deutsch"
+    }
+   ]
+  },
+  {
+   "key": "t7f270eed",
+   "prio": 2,
+   "ord": 1027,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Frage"
+    }
+   ]
+  },
+  {
+   "key": "tda32ab6b",
+   "prio": 2,
+   "ord": 1028,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Küche"
+    }
+   ]
+  },
+  {
+   "key": "tbd1601f0",
+   "prio": 2,
+   "ord": 1029,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Bad"
+    }
+   ]
+  },
+  {
+   "key": "t35b9cb20",
+   "prio": 2,
+   "ord": 1030,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Schlafzimmer"
+    }
+   ]
+  },
+  {
+   "key": "t2b318204",
+   "prio": 2,
+   "ord": 1031,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Schrank"
+    }
+   ]
+  },
+  {
+   "key": "t9611e1cb",
+   "prio": 2,
+   "ord": 1032,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Nachbar"
+    }
+   ]
+  },
+  {
+   "key": "t54e7c21d",
+   "prio": 2,
+   "ord": 1033,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "suchen"
+    }
+   ]
+  },
+  {
+   "key": "tfff7e7ef",
+   "prio": 2,
+   "ord": 1034,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "putzen"
+    }
+   ]
+  },
+  {
+   "key": "t45008433",
+   "prio": 2,
+   "ord": 1035,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "groß"
+    }
+   ]
+  },
+  {
+   "key": "tdf9c5d56",
+   "prio": 2,
+   "ord": 1036,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "teuer"
+    }
+   ]
+  },
+  {
+   "key": "t7384ad5c",
+   "prio": 2,
+   "ord": 1037,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Müll"
+    }
+   ]
+  },
+  {
+   "key": "te6715a5b",
+   "prio": 2,
+   "ord": 1038,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Licht"
+    }
+   ]
+  },
+  {
+   "key": "tfe50c719",
+   "prio": 2,
+   "ord": 1039,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Fleisch"
+    }
+   ]
+  },
+  {
+   "key": "t51304128",
+   "prio": 2,
+   "ord": 1040,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Frühstück"
+    }
+   ]
+  },
+  {
+   "key": "t7b8011ce",
+   "prio": 2,
+   "ord": 1041,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Restaurant"
+    }
+   ]
+  },
+  {
+   "key": "t906db1ad",
+   "prio": 2,
+   "ord": 1042,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "essen"
+    }
+   ]
+  },
+  {
+   "key": "t5f1085c6",
+   "prio": 2,
+   "ord": 1043,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "trinken"
+    }
+   ]
+  },
+  {
+   "key": "td74a9ff7",
+   "prio": 2,
+   "ord": 1044,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kochen"
+    }
+   ]
+  },
+  {
+   "key": "t9bfdfec5",
+   "prio": 2,
+   "ord": 1045,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bestellen"
+    }
+   ]
+  },
+  {
+   "key": "tb1fad699",
+   "prio": 2,
+   "ord": 1046,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "satt"
+    }
+   ]
+  },
+  {
+   "key": "t57d0fb9e",
+   "prio": 2,
+   "ord": 1047,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Hunger"
+    }
+   ]
+  },
+  {
+   "key": "t3cc38867",
+   "prio": 2,
+   "ord": 1048,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Durst"
+    }
+   ]
+  },
+  {
+   "key": "t02427eb0",
+   "prio": 2,
+   "ord": 1049,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Frühstück"
+    }
+   ]
+  },
+  {
+   "key": "t8ce5c85e",
+   "prio": 2,
+   "ord": 1050,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Supermarkt"
+    }
+   ]
+  },
+  {
+   "key": "t7104c7eb",
+   "prio": 2,
+   "ord": 1051,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Bäckerei"
+    }
+   ]
+  },
+  {
+   "key": "t6a1c2608",
+   "prio": 2,
+   "ord": 1052,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Geschäft"
+    }
+   ]
+  },
+  {
+   "key": "t8c304b69",
+   "prio": 2,
+   "ord": 1053,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Preis"
+    }
+   ]
+  },
+  {
+   "key": "te59c4fbd",
+   "prio": 2,
+   "ord": 1054,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Tüte"
+    }
+   ]
+  },
+  {
+   "key": "t2b4e062d",
+   "prio": 2,
+   "ord": 1055,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Flasche"
+    }
+   ]
+  },
+  {
+   "key": "t51da3768",
+   "prio": 2,
+   "ord": 1056,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Kilo"
+    }
+   ]
+  },
+  {
+   "key": "t9df7e23d",
+   "prio": 2,
+   "ord": 1057,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kaufen"
+    }
+   ]
+  },
+  {
+   "key": "t21e2c5d3",
+   "prio": 2,
+   "ord": 1058,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kosten"
+    }
+   ]
+  },
+  {
+   "key": "t0b4b4b13",
+   "prio": 2,
+   "ord": 1059,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "brauchen"
+    }
+   ]
+  },
+  {
+   "key": "t781b0058",
+   "prio": 2,
+   "ord": 1060,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "billig"
+    }
+   ]
+  },
+  {
+   "key": "t8744b17c",
+   "prio": 2,
+   "ord": 1061,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mit Karte"
+    }
+   ]
+  },
+  {
+   "key": "t2f0497b7",
+   "prio": 2,
+   "ord": 1062,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Hose"
+    }
+   ]
+  },
+  {
+   "key": "t803374d8",
+   "prio": 2,
+   "ord": 1063,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "an der Kasse"
+    }
+   ]
+  },
+  {
+   "key": "t2eb572be",
+   "prio": 2,
+   "ord": 1064,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Bus"
+    }
+   ]
+  },
+  {
+   "key": "t1483a29e",
+   "prio": 2,
+   "ord": 1065,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Haltestelle"
+    }
+   ]
+  },
+  {
+   "key": "te088aa3d",
+   "prio": 2,
+   "ord": 1066,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Fahrkarte"
+    }
+   ]
+  },
+  {
+   "key": "t6155240e",
+   "prio": 2,
+   "ord": 1067,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Auto"
+    }
+   ]
+  },
+  {
+   "key": "t3b17f711",
+   "prio": 2,
+   "ord": 1068,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Fahrrad"
+    }
+   ]
+  },
+  {
+   "key": "tae1070f9",
+   "prio": 2,
+   "ord": 1069,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Bank"
+    }
+   ]
+  },
+  {
+   "key": "t33dc6205",
+   "prio": 2,
+   "ord": 1070,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Post"
+    }
+   ]
+  },
+  {
+   "key": "t63b28ca5",
+   "prio": 2,
+   "ord": 1071,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Weg"
+    }
+   ]
+  },
+  {
+   "key": "t8fec8185",
+   "prio": 2,
+   "ord": 1072,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "fahren"
+    }
+   ]
+  },
+  {
+   "key": "t933c72ca",
+   "prio": 2,
+   "ord": 1073,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "abfahren"
+    }
+   ]
+  },
+  {
+   "key": "t01ad1025",
+   "prio": 2,
+   "ord": 1074,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ankommen"
+    }
+   ]
+  },
+  {
+   "key": "t49603808",
+   "prio": 2,
+   "ord": 1075,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umsteigen"
+    }
+   ]
+  },
+  {
+   "key": "td6a882dc",
+   "prio": 2,
+   "ord": 1076,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "weit"
+    }
+   ]
+  },
+  {
+   "key": "t0c7bb41f",
+   "prio": 2,
+   "ord": 1077,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zu Fuß"
+    }
+   ]
+  },
+  {
+   "key": "tf27007dd",
+   "prio": 2,
+   "ord": 1078,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mit dem Bus"
+    }
+   ]
+  },
+  {
+   "key": "ta81b8036",
+   "prio": 2,
+   "ord": 1079,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Fahrkarte"
+    }
+   ]
+  },
+  {
+   "key": "t3c50e24e",
+   "prio": 2,
+   "ord": 1080,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Beruf"
+    }
+   ]
+  },
+  {
+   "key": "t308c1e72",
+   "prio": 2,
+   "ord": 1081,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Firma"
+    }
+   ]
+  },
+  {
+   "key": "tc42f953e",
+   "prio": 2,
+   "ord": 1082,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kollege, die Kollegin"
+    }
+   ]
+  },
+  {
+   "key": "t7a375c79",
+   "prio": 2,
+   "ord": 1083,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Chef, die Chefin"
+    }
+   ]
+  },
+  {
+   "key": "t4821b15c",
+   "prio": 2,
+   "ord": 1084,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Stunde"
+    }
+   ]
+  },
+  {
+   "key": "t79aa4465",
+   "prio": 2,
+   "ord": 1085,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Woche"
+    }
+   ]
+  },
+  {
+   "key": "t19b32d37",
+   "prio": 2,
+   "ord": 1086,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Wochenende"
+    }
+   ]
+  },
+  {
+   "key": "tb6df65ba",
+   "prio": 2,
+   "ord": 1087,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Montag"
+    }
+   ]
+  },
+  {
+   "key": "tb6356343",
+   "prio": 2,
+   "ord": 1088,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "anfangen"
+    }
+   ]
+  },
+  {
+   "key": "td20feb14",
+   "prio": 2,
+   "ord": 1089,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "warten"
+    }
+   ]
+  },
+  {
+   "key": "t2a43ac7d",
+   "prio": 2,
+   "ord": 1090,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "pünktlich"
+    }
+   ]
+  },
+  {
+   "key": "t44f9bf2d",
+   "prio": 2,
+   "ord": 1091,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Pause"
+    }
+   ]
+  },
+  {
+   "key": "t0a4d453e",
+   "prio": 2,
+   "ord": 1092,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Urlaub"
+    }
+   ]
+  },
+  {
+   "key": "tc2b2ab87",
+   "prio": 2,
+   "ord": 1093,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Arzt, die Ärztin"
+    }
+   ]
+  },
+  {
+   "key": "t5fb3719a",
+   "prio": 2,
+   "ord": 1094,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Apotheke"
+    }
+   ]
+  },
+  {
+   "key": "t4bccc7cc",
+   "prio": 2,
+   "ord": 1095,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Medikament"
+    }
+   ]
+  },
+  {
+   "key": "tf6d7cbb8",
+   "prio": 2,
+   "ord": 1096,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kopf"
+    }
+   ]
+  },
+  {
+   "key": "t0f986d23",
+   "prio": 2,
+   "ord": 1097,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Bauch"
+    }
+   ]
+  },
+  {
+   "key": "t6d5af580",
+   "prio": 2,
+   "ord": 1098,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Rücken"
+    }
+   ]
+  },
+  {
+   "key": "t96e7e204",
+   "prio": 2,
+   "ord": 1099,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Fieber"
+    }
+   ]
+  },
+  {
+   "key": "t09b5fd7a",
+   "prio": 2,
+   "ord": 1100,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wehtun"
+    }
+   ]
+  },
+  {
+   "key": "taa9fae4b",
+   "prio": 2,
+   "ord": 1101,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "helfen"
+    }
+   ]
+  },
+  {
+   "key": "t9cded71f",
+   "prio": 2,
+   "ord": 1102,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schlafen"
+    }
+   ]
+  },
+  {
+   "key": "t5ecbd47c",
+   "prio": 2,
+   "ord": 1103,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "krank"
+    }
+   ]
+  },
+  {
+   "key": "tce796ed4",
+   "prio": 2,
+   "ord": 1104,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "müde"
+    }
+   ]
+  },
+  {
+   "key": "t077d0674",
+   "prio": 2,
+   "ord": 1105,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zum Arzt"
+    }
+   ]
+  },
+  {
+   "key": "t1e630770",
+   "prio": 2,
+   "ord": 1106,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Kopfschmerzen"
+    }
+   ]
+  },
+  {
+   "key": "t9ef4d8e1",
+   "prio": 2,
+   "ord": 1107,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Tablette"
+    }
+   ]
+  },
+  {
+   "key": "t4ef582fd",
+   "prio": 2,
+   "ord": 1108,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Freizeit"
+    }
+   ]
+  },
+  {
+   "key": "ta2e0d15f",
+   "prio": 2,
+   "ord": 1109,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Hobby"
+    }
+   ]
+  },
+  {
+   "key": "t51deb496",
+   "prio": 2,
+   "ord": 1110,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Kino"
+    }
+   ]
+  },
+  {
+   "key": "t4e082808",
+   "prio": 2,
+   "ord": 1111,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Park"
+    }
+   ]
+  },
+  {
+   "key": "t96a24e39",
+   "prio": 2,
+   "ord": 1112,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Regen"
+    }
+   ]
+  },
+  {
+   "key": "t1e253912",
+   "prio": 2,
+   "ord": 1113,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Schnee"
+    }
+   ]
+  },
+  {
+   "key": "t685c4507",
+   "prio": 2,
+   "ord": 1114,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Sommer"
+    }
+   ]
+  },
+  {
+   "key": "t4a734c3c",
+   "prio": 2,
+   "ord": 1115,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schwimmen"
+    }
+   ]
+  },
+  {
+   "key": "t202e78cd",
+   "prio": 2,
+   "ord": 1116,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "treffen"
+    }
+   ]
+  },
+  {
+   "key": "t81fa6638",
+   "prio": 2,
+   "ord": 1117,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "warm"
+    }
+   ]
+  },
+  {
+   "key": "t3a5f259f",
+   "prio": 2,
+   "ord": 1118,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Fußball"
+    }
+   ]
+  },
+  {
+   "key": "t38b26e87",
+   "prio": 2,
+   "ord": 1119,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Spaß"
+    }
+   ]
+  },
+  {
+   "key": "tc9a9df2c",
+   "prio": 2,
+   "ord": 1120,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Vorname"
+    }
+   ]
+  },
+  {
+   "key": "tcccab478",
+   "prio": 2,
+   "ord": 1121,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Familienname"
+    }
+   ]
+  },
+  {
+   "key": "tfe0b17c4",
+   "prio": 2,
+   "ord": 1122,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Land"
+    }
+   ]
+  },
+  {
+   "key": "t846792e1",
+   "prio": 2,
+   "ord": 1123,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Sprache"
+    }
+   ]
+  },
+  {
+   "key": "t9e6475e1",
+   "prio": 2,
+   "ord": 1124,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "lernen"
+    }
+   ]
+  },
+  {
+   "key": "t5a63e17e",
+   "prio": 2,
+   "ord": 1125,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sein"
+    }
+   ]
+  },
+  {
+   "key": "t1b25585c",
+   "prio": 2,
+   "ord": 1126,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "alt"
+    }
+   ]
+  },
+  {
+   "key": "t80415d3f",
+   "prio": 2,
+   "ord": 1127,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "jung"
+    }
+   ]
+  },
+  {
+   "key": "t8b825049",
+   "prio": 2,
+   "ord": 1128,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "freundlich"
+    }
+   ]
+  },
+  {
+   "key": "t543549c7",
+   "prio": 2,
+   "ord": 1129,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gut"
+    }
+   ]
+  },
+  {
+   "key": "ta31eda03",
+   "prio": 2,
+   "ord": 1130,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "international"
+    }
+   ]
+  },
+  {
+   "key": "t51a3c434",
+   "prio": 2,
+   "ord": 1131,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "nehmen"
+    }
+   ]
+  },
+  {
+   "key": "t999d5f4a",
+   "prio": 2,
+   "ord": 1132,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "frisch"
+    }
+   ]
+  },
+  {
+   "key": "ta4021172",
+   "prio": 2,
+   "ord": 1133,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "günstig"
+    }
+   ]
+  },
+  {
+   "key": "tfa7a389f",
+   "prio": 2,
+   "ord": 1134,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "süß"
+    }
+   ]
+  },
+  {
+   "key": "t30a97377",
+   "prio": 2,
+   "ord": 1135,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "lecker"
+    }
+   ]
+  },
+  {
+   "key": "t3e4a0af0",
+   "prio": 2,
+   "ord": 1136,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Tag"
+    }
+   ]
+  },
+  {
+   "key": "t39b2e0fb",
+   "prio": 2,
+   "ord": 1137,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Minute"
+    }
+   ]
+  },
+  {
+   "key": "t05bffc63",
+   "prio": 2,
+   "ord": 1138,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "haben"
+    }
+   ]
+  },
+  {
+   "key": "t7ea90b73",
+   "prio": 2,
+   "ord": 1139,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "beginnen"
+    }
+   ]
+  },
+  {
+   "key": "t6e921ad4",
+   "prio": 2,
+   "ord": 1140,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "dauern"
+    }
+   ]
+  },
+  {
+   "key": "t0108fcfa",
+   "prio": 2,
+   "ord": 1141,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "fragen"
+    }
+   ]
+  },
+  {
+   "key": "t9caac658",
+   "prio": 2,
+   "ord": 1142,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vereinbaren"
+    }
+   ]
+  },
+  {
+   "key": "tfe3b9de2",
+   "prio": 2,
+   "ord": 1143,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "früh"
+    }
+   ]
+  },
+  {
+   "key": "t9296897f",
+   "prio": 2,
+   "ord": 1144,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "spät"
+    }
+   ]
+  },
+  {
+   "key": "t95b3e88f",
+   "prio": 2,
+   "ord": 1145,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "frei"
+    }
+   ]
+  },
+  {
+   "key": "tbfe353f5",
+   "prio": 2,
+   "ord": 1146,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kurz"
+    }
+   ]
+  },
+  {
+   "key": "t70ea3b55",
+   "prio": 2,
+   "ord": 1147,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "lang"
+    }
+   ]
+  },
+  {
+   "key": "t01a4cf79",
+   "prio": 2,
+   "ord": 1148,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "finden"
+    }
+   ]
+  },
+  {
+   "key": "t9c42ae01",
+   "prio": 2,
+   "ord": 1149,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "öffnen"
+    }
+   ]
+  },
+  {
+   "key": "t10ff4eb0",
+   "prio": 2,
+   "ord": 1150,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schließen"
+    }
+   ]
+  },
+  {
+   "key": "tbc1f7c4e",
+   "prio": 2,
+   "ord": 1151,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "klein"
+    }
+   ]
+  },
+  {
+   "key": "t1c7177e6",
+   "prio": 2,
+   "ord": 1152,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "hell"
+    }
+   ]
+  },
+  {
+   "key": "ta6bd209c",
+   "prio": 2,
+   "ord": 1153,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "dunkel"
+    }
+   ]
+  },
+  {
+   "key": "tdc8cef0c",
+   "prio": 2,
+   "ord": 1154,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ruhig"
+    }
+   ]
+  },
+  {
+   "key": "t54bdb025",
+   "prio": 2,
+   "ord": 1155,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sauber"
+    }
+   ]
+  },
+  {
+   "key": "tbc4a7c5e",
+   "prio": 2,
+   "ord": 1156,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Oma"
+    }
+   ]
+  },
+  {
+   "key": "ta0c35ff2",
+   "prio": 2,
+   "ord": 1157,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Opa"
+    }
+   ]
+  },
+  {
+   "key": "t17a80e4b",
+   "prio": 2,
+   "ord": 1158,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "leben"
+    }
+   ]
+  },
+  {
+   "key": "tcac4fe27",
+   "prio": 2,
+   "ord": 1159,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "telefonieren"
+    }
+   ]
+  },
+  {
+   "key": "t76917073",
+   "prio": 2,
+   "ord": 1160,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "heiraten"
+    }
+   ]
+  },
+  {
+   "key": "t8f8512c6",
+   "prio": 2,
+   "ord": 1161,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "lieben"
+    }
+   ]
+  },
+  {
+   "key": "t04c3e389",
+   "prio": 2,
+   "ord": 1162,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vermissen"
+    }
+   ]
+  },
+  {
+   "key": "tcbf289da",
+   "prio": 2,
+   "ord": 1163,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ledig"
+    }
+   ]
+  },
+  {
+   "key": "t5cbf8844",
+   "prio": 2,
+   "ord": 1164,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "nett"
+    }
+   ]
+  },
+  {
+   "key": "t16cfdba1",
+   "prio": 2,
+   "ord": 1165,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "lieb"
+    }
+   ]
+  },
+  {
+   "key": "t0f37b36b",
+   "prio": 2,
+   "ord": 1166,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "glücklich"
+    }
+   ]
+  },
+  {
+   "key": "tff8dd98c",
+   "prio": 2,
+   "ord": 1167,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ähnlich"
+    }
+   ]
+  },
+  {
+   "key": "tddd88015",
+   "prio": 2,
+   "ord": 1168,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ball"
+    }
+   ]
+  },
+  {
+   "key": "t411c5bd5",
+   "prio": 2,
+   "ord": 1169,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "tanzen"
+    }
+   ]
+  },
+  {
+   "key": "ta2d000c7",
+   "prio": 2,
+   "ord": 1170,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "hören"
+    }
+   ]
+  },
+  {
+   "key": "t3dabde40",
+   "prio": 2,
+   "ord": 1171,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "können"
+    }
+   ]
+  },
+  {
+   "key": "t2db5b0a3",
+   "prio": 2,
+   "ord": 1172,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "interessant"
+    }
+   ]
+  },
+  {
+   "key": "tf992e680",
+   "prio": 2,
+   "ord": 1173,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "langweilig"
+    }
+   ]
+  },
+  {
+   "key": "t134267b1",
+   "prio": 2,
+   "ord": 1174,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "lustig"
+    }
+   ]
+  },
+  {
+   "key": "t674eb96d",
+   "prio": 2,
+   "ord": 1175,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sportlich"
+    }
+   ]
+  },
+  {
+   "key": "td5852118",
+   "prio": 2,
+   "ord": 1176,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "aktiv"
+    }
+   ]
+  },
+  {
+   "key": "t41920f60",
+   "prio": 2,
+   "ord": 1177,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Hausmeister"
+    }
+   ]
+  },
+  {
+   "key": "t374c8fa5",
+   "prio": 2,
+   "ord": 1178,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Heizung"
+    }
+   ]
+  },
+  {
+   "key": "t81a40d0b",
+   "prio": 2,
+   "ord": 1179,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "klingeln"
+    }
+   ]
+  },
+  {
+   "key": "t5fdd549f",
+   "prio": 2,
+   "ord": 1180,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "laut"
+    }
+   ]
+  },
+  {
+   "key": "t9438786a",
+   "prio": 2,
+   "ord": 1181,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Wohnung"
+    }
+   ]
+  },
+  {
+   "key": "tb13ef496",
+   "prio": 2,
+   "ord": 1182,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "auf die Ruhezeiten"
+    }
+   ]
+  },
+  {
+   "key": "t1d873a3f",
+   "prio": 2,
+   "ord": 1183,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Lohn"
+    }
+   ]
+  },
+  {
+   "key": "t5e39928c",
+   "prio": 2,
+   "ord": 1184,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Chef"
+    }
+   ]
+  },
+  {
+   "key": "t32f78401",
+   "prio": 2,
+   "ord": 1185,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kollege"
+    }
+   ]
+  },
+  {
+   "key": "t4852f917",
+   "prio": 2,
+   "ord": 1186,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Urlaub"
+    }
+   ]
+  },
+  {
+   "key": "teb222b25",
+   "prio": 2,
+   "ord": 1187,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Teilzeit"
+    }
+   ]
+  },
+  {
+   "key": "t184bd51d",
+   "prio": 2,
+   "ord": 1188,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Jobcenter"
+    }
+   ]
+  },
+  {
+   "key": "t062d1ed8",
+   "prio": 2,
+   "ord": 1189,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich krankmelden"
+    }
+   ]
+  },
+  {
+   "key": "tdcfddf07",
+   "prio": 2,
+   "ord": 1190,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "arbeitslos"
+    }
+   ]
+  },
+  {
+   "key": "t12ac1641",
+   "prio": 2,
+   "ord": 1191,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Vollzeit"
+    }
+   ]
+  },
+  {
+   "key": "t7a951d8d",
+   "prio": 2,
+   "ord": 1192,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Amt"
+    }
+   ]
+  },
+  {
+   "key": "tcf1081ff",
+   "prio": 2,
+   "ord": 1193,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ausweis"
+    }
+   ]
+  },
+  {
+   "key": "t092778f0",
+   "prio": 2,
+   "ord": 1194,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Wartenummer"
+    }
+   ]
+  },
+  {
+   "key": "t527ab036",
+   "prio": 2,
+   "ord": 1195,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Anmeldung"
+    }
+   ]
+  },
+  {
+   "key": "t570d65e3",
+   "prio": 2,
+   "ord": 1196,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ausländerbehörde"
+    }
+   ]
+  },
+  {
+   "key": "t94e3e5dc",
+   "prio": 2,
+   "ord": 1197,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mitbringen"
+    }
+   ]
+  },
+  {
+   "key": "t701fbd65",
+   "prio": 2,
+   "ord": 1198,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Antrag"
+    }
+   ]
+  },
+  {
+   "key": "ta56b549d",
+   "prio": 2,
+   "ord": 1199,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Arzt"
+    }
+   ]
+  },
+  {
+   "key": "t8a99b17e",
+   "prio": 2,
+   "ord": 1200,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Krankenkasse"
+    }
+   ]
+  },
+  {
+   "key": "t59d66358",
+   "prio": 2,
+   "ord": 1201,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Krankmeldung"
+    }
+   ]
+  },
+  {
+   "key": "t2115d7e4",
+   "prio": 2,
+   "ord": 1202,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Notfall"
+    }
+   ]
+  },
+  {
+   "key": "t1f15ee2e",
+   "prio": 2,
+   "ord": 1203,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Erkältung"
+    }
+   ]
+  },
+  {
+   "key": "tf56e0d4e",
+   "prio": 2,
+   "ord": 1204,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einnehmen"
+    }
+   ]
+  },
+  {
+   "key": "t3fc04e14",
+   "prio": 2,
+   "ord": 1205,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich fühlen"
+    }
+   ]
+  },
+  {
+   "key": "tc7c0efb5",
+   "prio": 2,
+   "ord": 1206,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verletzt"
+    }
+   ]
+  },
+  {
+   "key": "t7431464c",
+   "prio": 2,
+   "ord": 1207,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Fieber"
+    }
+   ]
+  },
+  {
+   "key": "t3d57302c",
+   "prio": 2,
+   "ord": 1208,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "im Bett"
+    }
+   ]
+  },
+  {
+   "key": "td8dd052a",
+   "prio": 2,
+   "ord": 1209,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Blut"
+    }
+   ]
+  },
+  {
+   "key": "t3fcd1976",
+   "prio": 2,
+   "ord": 1210,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gute Besserung"
+    }
+   ]
+  },
+  {
+   "key": "t85963524",
+   "prio": 2,
+   "ord": 1211,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kindergarten"
+    }
+   ]
+  },
+  {
+   "key": "t34e52acf",
+   "prio": 2,
+   "ord": 1212,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kita-Platz"
+    }
+   ]
+  },
+  {
+   "key": "t597f32d4",
+   "prio": 2,
+   "ord": 1213,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Erzieherin"
+    }
+   ]
+  },
+  {
+   "key": "t178ef739",
+   "prio": 2,
+   "ord": 1214,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Grundschule"
+    }
+   ]
+  },
+  {
+   "key": "t9c8c5765",
+   "prio": 2,
+   "ord": 1215,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Hausaufgabe"
+    }
+   ]
+  },
+  {
+   "key": "te3166428",
+   "prio": 2,
+   "ord": 1216,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Klasse"
+    }
+   ]
+  },
+  {
+   "key": "t42cbeddf",
+   "prio": 2,
+   "ord": 1217,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Schuljahr"
+    }
+   ]
+  },
+  {
+   "key": "t25daaaf8",
+   "prio": 2,
+   "ord": 1218,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ferien"
+    }
+   ]
+  },
+  {
+   "key": "t59f49e93",
+   "prio": 2,
+   "ord": 1219,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Entschuldigung"
+    }
+   ]
+  },
+  {
+   "key": "tde2f0d8e",
+   "prio": 2,
+   "ord": 1220,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Betreuung"
+    }
+   ]
+  },
+  {
+   "key": "t9822c72a",
+   "prio": 2,
+   "ord": 1221,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "abholen"
+    }
+   ]
+  },
+  {
+   "key": "t9190ef0f",
+   "prio": 2,
+   "ord": 1222,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "anmelden"
+    }
+   ]
+  },
+  {
+   "key": "tfc6f5c99",
+   "prio": 2,
+   "ord": 1223,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erziehen"
+    }
+   ]
+  },
+  {
+   "key": "t94c77e1b",
+   "prio": 2,
+   "ord": 1224,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "fehlen"
+    }
+   ]
+  },
+  {
+   "key": "tecfdf5c2",
+   "prio": 2,
+   "ord": 1225,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schulpflichtig"
+    }
+   ]
+  },
+  {
+   "key": "ta4d60e9f",
+   "prio": 2,
+   "ord": 1226,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Hausaufgaben"
+    }
+   ]
+  },
+  {
+   "key": "t9223406e",
+   "prio": 2,
+   "ord": 1227,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in die Schule"
+    }
+   ]
+  },
+  {
+   "key": "te734cdcc",
+   "prio": 2,
+   "ord": 1228,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Gespräch"
+    }
+   ]
+  },
+  {
+   "key": "t68833795",
+   "prio": 2,
+   "ord": 1229,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "am Elternabend"
+    }
+   ]
+  },
+  {
+   "key": "tded4e228",
+   "prio": 2,
+   "ord": 1230,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kassenbon"
+    }
+   ]
+  },
+  {
+   "key": "t7f2ba5d6",
+   "prio": 2,
+   "ord": 1231,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Bargeld"
+    }
+   ]
+  },
+  {
+   "key": "t2de8c0d7",
+   "prio": 2,
+   "ord": 1232,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die EC-Karte"
+    }
+   ]
+  },
+  {
+   "key": "td980e686",
+   "prio": 2,
+   "ord": 1233,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Konto"
+    }
+   ]
+  },
+  {
+   "key": "t7f163172",
+   "prio": 2,
+   "ord": 1234,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Umtausch"
+    }
+   ]
+  },
+  {
+   "key": "t8ef69552",
+   "prio": 2,
+   "ord": 1235,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Garantie"
+    }
+   ]
+  },
+  {
+   "key": "tb3f30014",
+   "prio": 2,
+   "ord": 1236,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Größe"
+    }
+   ]
+  },
+  {
+   "key": "t6cda2dca",
+   "prio": 2,
+   "ord": 1237,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Kleingeld"
+    }
+   ]
+  },
+  {
+   "key": "t9b981d90",
+   "prio": 2,
+   "ord": 1238,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umtauschen"
+    }
+   ]
+  },
+  {
+   "key": "t4aca0a0c",
+   "prio": 2,
+   "ord": 1239,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "anprobieren"
+    }
+   ]
+  },
+  {
+   "key": "t0553d0ed",
+   "prio": 2,
+   "ord": 1240,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ausgeben"
+    }
+   ]
+  },
+  {
+   "key": "t56182672",
+   "prio": 2,
+   "ord": 1241,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kaputt"
+    }
+   ]
+  },
+  {
+   "key": "tc587de26",
+   "prio": 2,
+   "ord": 1242,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Konto"
+    }
+   ]
+  },
+  {
+   "key": "tf32c82f1",
+   "prio": 2,
+   "ord": 1243,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Geld"
+    }
+   ]
+  },
+  {
+   "key": "t3dd076b2",
+   "prio": 2,
+   "ord": 1244,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Raten"
+    }
+   ]
+  },
+  {
+   "key": "tb7474776",
+   "prio": 2,
+   "ord": 1245,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Rechnung"
+    }
+   ]
+  },
+  {
+   "key": "te703baa9",
+   "prio": 2,
+   "ord": 1246,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Gleis"
+    }
+   ]
+  },
+  {
+   "key": "t239b9952",
+   "prio": 2,
+   "ord": 1247,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Anschluss"
+    }
+   ]
+  },
+  {
+   "key": "t1ecb66b9",
+   "prio": 2,
+   "ord": 1248,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Abfahrt"
+    }
+   ]
+  },
+  {
+   "key": "t80ee4c64",
+   "prio": 2,
+   "ord": 1249,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ankunft"
+    }
+   ]
+  },
+  {
+   "key": "tae83fa2c",
+   "prio": 2,
+   "ord": 1250,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Baustelle"
+    }
+   ]
+  },
+  {
+   "key": "t3c67ea22",
+   "prio": 2,
+   "ord": 1251,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Gepäck"
+    }
+   ]
+  },
+  {
+   "key": "t54ca43b5",
+   "prio": 2,
+   "ord": 1252,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Unterkunft"
+    }
+   ]
+  },
+  {
+   "key": "t90061815",
+   "prio": 2,
+   "ord": 1253,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Stau"
+    }
+   ]
+  },
+  {
+   "key": "t674b9202",
+   "prio": 2,
+   "ord": 1254,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Deutschlandticket"
+    }
+   ]
+  },
+  {
+   "key": "t4ccb6a84",
+   "prio": 2,
+   "ord": 1255,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verpassen"
+    }
+   ]
+  },
+  {
+   "key": "t6f3fdc04",
+   "prio": 2,
+   "ord": 1256,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "buchen"
+    }
+   ]
+  },
+  {
+   "key": "t6ffaa584",
+   "prio": 2,
+   "ord": 1257,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "direkt"
+    }
+   ]
+  },
+  {
+   "key": "t6db499a6",
+   "prio": 2,
+   "ord": 1258,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Führerschein"
+    }
+   ]
+  },
+  {
+   "key": "t849f2e1b",
+   "prio": 2,
+   "ord": 1259,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in den Bus"
+    }
+   ]
+  },
+  {
+   "key": "t5951e11d",
+   "prio": 2,
+   "ord": 1260,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Koffer"
+    }
+   ]
+  },
+  {
+   "key": "t3e9a9d54",
+   "prio": 2,
+   "ord": 1261,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mit Verspätung"
+    }
+   ]
+  },
+  {
+   "key": "tce64a47f",
+   "prio": 2,
+   "ord": 1262,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Verein"
+    }
+   ]
+  },
+  {
+   "key": "te51f6045",
+   "prio": 2,
+   "ord": 1263,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Fitnessstudio"
+    }
+   ]
+  },
+  {
+   "key": "tc8504985",
+   "prio": 2,
+   "ord": 1264,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Veranstaltung"
+    }
+   ]
+  },
+  {
+   "key": "t920b10ea",
+   "prio": 2,
+   "ord": 1265,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Volkshochschule"
+    }
+   ]
+  },
+  {
+   "key": "t352aa964",
+   "prio": 2,
+   "ord": 1266,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Integrationskurs"
+    }
+   ]
+  },
+  {
+   "key": "t62792c10",
+   "prio": 2,
+   "ord": 1267,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Lehrkraft"
+    }
+   ]
+  },
+  {
+   "key": "td5531190",
+   "prio": 2,
+   "ord": 1268,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Wörterbuch"
+    }
+   ]
+  },
+  {
+   "key": "t2ce138d8",
+   "prio": 2,
+   "ord": 1269,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Anwesenheit"
+    }
+   ]
+  },
+  {
+   "key": "t155b1574",
+   "prio": 2,
+   "ord": 1270,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Zertifikat"
+    }
+   ]
+  },
+  {
+   "key": "t325b805c",
+   "prio": 2,
+   "ord": 1271,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich treffen"
+    }
+   ]
+  },
+  {
+   "key": "t26779138",
+   "prio": 2,
+   "ord": 1272,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich interessieren"
+    }
+   ]
+  },
+  {
+   "key": "t52fba971",
+   "prio": 2,
+   "ord": 1273,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wiederholen"
+    }
+   ]
+  },
+  {
+   "key": "t3682070f",
+   "prio": 2,
+   "ord": 1274,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kostenlos"
+    }
+   ]
+  },
+  {
+   "key": "t0792527c",
+   "prio": 2,
+   "ord": 1275,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Pause"
+    }
+   ]
+  },
+  {
+   "key": "t50ac661c",
+   "prio": 2,
+   "ord": 1276,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Morgen"
+    }
+   ]
+  },
+  {
+   "key": "t05cc32a0",
+   "prio": 2,
+   "ord": 1277,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Abend"
+    }
+   ]
+  },
+  {
+   "key": "t49edba3f",
+   "prio": 2,
+   "ord": 1278,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Einkauf"
+    }
+   ]
+  },
+  {
+   "key": "t811f357e",
+   "prio": 2,
+   "ord": 1279,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wach"
+    }
+   ]
+  },
+  {
+   "key": "td7453a52",
+   "prio": 2,
+   "ord": 1280,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "fertig"
+    }
+   ]
+  },
+  {
+   "key": "ta3f67279",
+   "prio": 2,
+   "ord": 1281,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "beschäftigt"
+    }
+   ]
+  },
+  {
+   "key": "t706c6d41",
+   "prio": 2,
+   "ord": 1282,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zufrieden"
+    }
+   ]
+  },
+  {
+   "key": "tc38bf568",
+   "prio": 2,
+   "ord": 1283,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sollen"
+    }
+   ]
+  },
+  {
+   "key": "tf653bbf2",
+   "prio": 2,
+   "ord": 1284,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "müssen"
+    }
+   ]
+  },
+  {
+   "key": "t8cf49d8b",
+   "prio": 2,
+   "ord": 1285,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gesund"
+    }
+   ]
+  },
+  {
+   "key": "t7a2b25ee",
+   "prio": 2,
+   "ord": 1286,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "stark"
+    }
+   ]
+  },
+  {
+   "key": "t846a6d52",
+   "prio": 2,
+   "ord": 1287,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schwach"
+    }
+   ]
+  },
+  {
+   "key": "t2635c07e",
+   "prio": 2,
+   "ord": 1288,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wichtig"
+    }
+   ]
+  },
+  {
+   "key": "te6bcfa02",
+   "prio": 2,
+   "ord": 1289,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kreuzung"
+    }
+   ]
+  },
+  {
+   "key": "t59172ad5",
+   "prio": 2,
+   "ord": 1290,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "aussteigen"
+    }
+   ]
+  },
+  {
+   "key": "t96fe06bf",
+   "prio": 2,
+   "ord": 1291,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zeigen"
+    }
+   ]
+  },
+  {
+   "key": "t298f0a48",
+   "prio": 2,
+   "ord": 1292,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "nah"
+    }
+   ]
+  },
+  {
+   "key": "t2a9ef665",
+   "prio": 2,
+   "ord": 1293,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "richtig"
+    }
+   ]
+  },
+  {
+   "key": "t6f720506",
+   "prio": 2,
+   "ord": 1294,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "falsch"
+    }
+   ]
+  },
+  {
+   "key": "t72be0342",
+   "prio": 2,
+   "ord": 1295,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "voll"
+    }
+   ]
+  },
+  {
+   "key": "t2a51cdfd",
+   "prio": 2,
+   "ord": 1296,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "leer"
+    }
+   ]
+  },
+  {
+   "key": "t0a3000c2",
+   "prio": 2,
+   "ord": 1297,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Lehrerin"
+    }
+   ]
+  },
+  {
+   "key": "t5e1488d8",
+   "prio": 2,
+   "ord": 1298,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Aufgabe"
+    }
+   ]
+  },
+  {
+   "key": "td051ea64",
+   "prio": 2,
+   "ord": 1299,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Heft"
+    }
+   ]
+  },
+  {
+   "key": "te17d6cce",
+   "prio": 2,
+   "ord": 1300,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Frage"
+    }
+   ]
+  },
+  {
+   "key": "t60dcadf0",
+   "prio": 2,
+   "ord": 1301,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schreiben"
+    }
+   ]
+  },
+  {
+   "key": "t8706b2df",
+   "prio": 2,
+   "ord": 1302,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erklären"
+    }
+   ]
+  },
+  {
+   "key": "tf9a38b38",
+   "prio": 2,
+   "ord": 1303,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "entschuldigen"
+    }
+   ]
+  },
+  {
+   "key": "ta1a4123f",
+   "prio": 2,
+   "ord": 1304,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bitten"
+    }
+   ]
+  },
+  {
+   "key": "t8de00654",
+   "prio": 2,
+   "ord": 1305,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "höflich"
+    }
+   ]
+  },
+  {
+   "key": "tc1ae401a",
+   "prio": 2,
+   "ord": 1306,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schwierig"
+    }
+   ]
+  },
+  {
+   "key": "td87463f2",
+   "prio": 2,
+   "ord": 1307,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "leicht"
+    }
+   ]
+  },
+  {
+   "key": "t6e09cf8c",
+   "prio": 2,
+   "ord": 1308,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verständlich"
+    }
+   ]
+  },
+  {
+   "key": "t09eac143",
+   "prio": 2,
+   "ord": 1309,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Nummer"
+    }
+   ]
+  },
+  {
+   "key": "td855fbc2",
+   "prio": 2,
+   "ord": 1310,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Sachbearbeiterin"
+    }
+   ]
+  },
+  {
+   "key": "tff8ef93d",
+   "prio": 2,
+   "ord": 1311,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Öffnungszeit"
+    }
+   ]
+  },
+  {
+   "key": "t7a8d9eaf",
+   "prio": 2,
+   "ord": 1312,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "abgeben"
+    }
+   ]
+  },
+  {
+   "key": "t1377a22e",
+   "prio": 2,
+   "ord": 1313,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ziehen"
+    }
+   ]
+  },
+  {
+   "key": "t3c35a30c",
+   "prio": 2,
+   "ord": 1314,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wissen"
+    }
+   ]
+  },
+  {
+   "key": "t98d9238b",
+   "prio": 2,
+   "ord": 1315,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "aufrufen"
+    }
+   ]
+  },
+  {
+   "key": "tbbf8094d",
+   "prio": 2,
+   "ord": 1316,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sicher"
+    }
+   ]
+  },
+  {
+   "key": "tf2163034",
+   "prio": 2,
+   "ord": 1317,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vollständig"
+    }
+   ]
+  },
+  {
+   "key": "tba50bb56",
+   "prio": 2,
+   "ord": 1318,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "geduldig"
+    }
+   ]
+  },
+  {
+   "key": "tfe2b28de",
+   "prio": 2,
+   "ord": 1319,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "nervös"
+    }
+   ]
+  },
+  {
+   "key": "t00efab8f",
+   "prio": 2,
+   "ord": 1320,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "deutlich"
+    }
+   ]
+  },
+  {
+   "key": "tdb79a1ac",
+   "prio": 2,
+   "ord": 1321,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Geburtstag"
+    }
+   ]
+  },
+  {
+   "key": "tf4e76553",
+   "prio": 2,
+   "ord": 1322,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Geschenk"
+    }
+   ]
+  },
+  {
+   "key": "t8b5efe46",
+   "prio": 2,
+   "ord": 1323,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Einladung"
+    }
+   ]
+  },
+  {
+   "key": "t227f803f",
+   "prio": 2,
+   "ord": 1324,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Torte"
+    }
+   ]
+  },
+  {
+   "key": "td64720eb",
+   "prio": 2,
+   "ord": 1325,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Gast"
+    }
+   ]
+  },
+  {
+   "key": "t72a21df2",
+   "prio": 2,
+   "ord": 1326,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Glückwunsch"
+    }
+   ]
+  },
+  {
+   "key": "te3f49928",
+   "prio": 2,
+   "ord": 1327,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schenken"
+    }
+   ]
+  },
+  {
+   "key": "t56f5e0b3",
+   "prio": 2,
+   "ord": 1328,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gratulieren"
+    }
+   ]
+  },
+  {
+   "key": "t1d8bcccf",
+   "prio": 2,
+   "ord": 1329,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gefallen"
+    }
+   ]
+  },
+  {
+   "key": "tb3f0f737",
+   "prio": 2,
+   "ord": 1330,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einladen"
+    }
+   ]
+  },
+  {
+   "key": "t3f40d796",
+   "prio": 2,
+   "ord": 1331,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "feiern"
+    }
+   ]
+  },
+  {
+   "key": "t123e250e",
+   "prio": 2,
+   "ord": 1332,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "danken"
+    }
+   ]
+  },
+  {
+   "key": "tc46c3932",
+   "prio": 2,
+   "ord": 1333,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "herzlich"
+    }
+   ]
+  },
+  {
+   "key": "t289a5d44",
+   "prio": 2,
+   "ord": 1334,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "fröhlich"
+    }
+   ]
+  },
+  {
+   "key": "t3c97eb7d",
+   "prio": 2,
+   "ord": 1335,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "großzügig"
+    }
+   ]
+  },
+  {
+   "key": "t8b42ffed",
+   "prio": 2,
+   "ord": 1336,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "traurig"
+    }
+   ]
+  },
+  {
+   "key": "t25a5f81f",
+   "prio": 2,
+   "ord": 1337,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "festlich"
+    }
+   ]
+  },
+  {
+   "key": "t5d56083d",
+   "prio": 2,
+   "ord": 1338,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Arbeitsplatz"
+    }
+   ]
+  },
+  {
+   "key": "t90cb7651",
+   "prio": 2,
+   "ord": 1339,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Arbeitszeit"
+    }
+   ]
+  },
+  {
+   "key": "t94bd0eb1",
+   "prio": 2,
+   "ord": 1340,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Feierabend"
+    }
+   ]
+  },
+  {
+   "key": "t43e617eb",
+   "prio": 2,
+   "ord": 1341,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Gehaltserhöhung"
+    }
+   ]
+  },
+  {
+   "key": "tf3946485",
+   "prio": 2,
+   "ord": 1342,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Stellenanzeige"
+    }
+   ]
+  },
+  {
+   "key": "t2f086895",
+   "prio": 2,
+   "ord": 1343,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Betrieb"
+    }
+   ]
+  },
+  {
+   "key": "tbb0508ad",
+   "prio": 2,
+   "ord": 1344,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Mitarbeiter, die Mitarbeiterin"
+    }
+   ]
+  },
+  {
+   "key": "tad4bed24",
+   "prio": 2,
+   "ord": 1345,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Team"
+    }
+   ]
+  },
+  {
+   "key": "t310fa4de",
+   "prio": 2,
+   "ord": 1346,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kunde, die Kundin"
+    }
+   ]
+  },
+  {
+   "key": "t98480d14",
+   "prio": 2,
+   "ord": 1347,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Unternehmen"
+    }
+   ]
+  },
+  {
+   "key": "tdbd7b985",
+   "prio": 2,
+   "ord": 1348,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Fachkraft"
+    }
+   ]
+  },
+  {
+   "key": "t66c53328",
+   "prio": 2,
+   "ord": 1349,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "leiten"
+    }
+   ]
+  },
+  {
+   "key": "t57f30f70",
+   "prio": 2,
+   "ord": 1350,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erledigen"
+    }
+   ]
+  },
+  {
+   "key": "t991a5ce6",
+   "prio": 2,
+   "ord": 1351,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vertreten"
+    }
+   ]
+  },
+  {
+   "key": "tef97a04a",
+   "prio": 2,
+   "ord": 1352,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich verstehen"
+    }
+   ]
+  },
+  {
+   "key": "t5a106c43",
+   "prio": 2,
+   "ord": 1353,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verantwortlich"
+    }
+   ]
+  },
+  {
+   "key": "t11f307ee",
+   "prio": 2,
+   "ord": 1354,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "selbstständig"
+    }
+   ]
+  },
+  {
+   "key": "t5c0a0358",
+   "prio": 2,
+   "ord": 1355,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Rente"
+    }
+   ]
+  },
+  {
+   "key": "t42ec9773",
+   "prio": 2,
+   "ord": 1356,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Kontakt"
+    }
+   ]
+  },
+  {
+   "key": "tc6beecaf",
+   "prio": 2,
+   "ord": 1357,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Praktikum"
+    }
+   ]
+  },
+  {
+   "key": "t6e955c49",
+   "prio": 2,
+   "ord": 1358,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Entscheidung"
+    }
+   ]
+  },
+  {
+   "key": "t03898a43",
+   "prio": 2,
+   "ord": 1359,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Wohnungsanzeige"
+    }
+   ]
+  },
+  {
+   "key": "tbe070d69",
+   "prio": 2,
+   "ord": 1360,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Besichtigung"
+    }
+   ]
+  },
+  {
+   "key": "tc6767814",
+   "prio": 2,
+   "ord": 1361,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Warmmiete"
+    }
+   ]
+  },
+  {
+   "key": "te7b21a84",
+   "prio": 2,
+   "ord": 1362,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Lage"
+    }
+   ]
+  },
+  {
+   "key": "tf79f1708",
+   "prio": 2,
+   "ord": 1363,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Stadtteil"
+    }
+   ]
+  },
+  {
+   "key": "t026e226b",
+   "prio": 2,
+   "ord": 1364,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Umgebung"
+    }
+   ]
+  },
+  {
+   "key": "t3c48bd3b",
+   "prio": 2,
+   "ord": 1365,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Erdgeschoss"
+    }
+   ]
+  },
+  {
+   "key": "t50d4a936",
+   "prio": 2,
+   "ord": 1366,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Aufzug"
+    }
+   ]
+  },
+  {
+   "key": "t2d9201aa",
+   "prio": 2,
+   "ord": 1367,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Lärm"
+    }
+   ]
+  },
+  {
+   "key": "tc3aac4c5",
+   "prio": 2,
+   "ord": 1368,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Mehrfamilienhaus"
+    }
+   ]
+  },
+  {
+   "key": "t01ccd243",
+   "prio": 2,
+   "ord": 1369,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ausziehen"
+    }
+   ]
+  },
+  {
+   "key": "td1d18595",
+   "prio": 2,
+   "ord": 1370,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "aufräumen"
+    }
+   ]
+  },
+  {
+   "key": "t0806c529",
+   "prio": 2,
+   "ord": 1371,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gießen"
+    }
+   ]
+  },
+  {
+   "key": "t6be849d8",
+   "prio": 2,
+   "ord": 1372,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einrichten"
+    }
+   ]
+  },
+  {
+   "key": "t272d60f4",
+   "prio": 2,
+   "ord": 1373,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "hilfsbereit"
+    }
+   ]
+  },
+  {
+   "key": "t97a3d463",
+   "prio": 2,
+   "ord": 1374,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Anzeige"
+    }
+   ]
+  },
+  {
+   "key": "tfa37f8c6",
+   "prio": 2,
+   "ord": 1375,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Nachmieter"
+    }
+   ]
+  },
+  {
+   "key": "t89aa9d6c",
+   "prio": 2,
+   "ord": 1376,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Hausmeister"
+    }
+   ]
+  },
+  {
+   "key": "tb942d703",
+   "prio": 2,
+   "ord": 1377,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Hausarzt, die Hausärztin"
+    }
+   ]
+  },
+  {
+   "key": "t9f2e7188",
+   "prio": 2,
+   "ord": 1378,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Krankheit"
+    }
+   ]
+  },
+  {
+   "key": "t77b3bb6b",
+   "prio": 2,
+   "ord": 1379,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Verletzung"
+    }
+   ]
+  },
+  {
+   "key": "t78738a4c",
+   "prio": 2,
+   "ord": 1380,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Allergie"
+    }
+   ]
+  },
+  {
+   "key": "t9836309d",
+   "prio": 2,
+   "ord": 1381,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Impfung"
+    }
+   ]
+  },
+  {
+   "key": "tc286420b",
+   "prio": 2,
+   "ord": 1382,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Husten"
+    }
+   ]
+  },
+  {
+   "key": "t4581d7b3",
+   "prio": 2,
+   "ord": 1383,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Gesundheit"
+    }
+   ]
+  },
+  {
+   "key": "t506b8640",
+   "prio": 2,
+   "ord": 1384,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Operation"
+    }
+   ]
+  },
+  {
+   "key": "t87c644d1",
+   "prio": 2,
+   "ord": 1385,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Bewegung"
+    }
+   ]
+  },
+  {
+   "key": "t5b7cac50",
+   "prio": 2,
+   "ord": 1386,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Wartezeit"
+    }
+   ]
+  },
+  {
+   "key": "t24e4525d",
+   "prio": 2,
+   "ord": 1387,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich verletzen"
+    }
+   ]
+  },
+  {
+   "key": "t1a41867f",
+   "prio": 2,
+   "ord": 1388,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schaden"
+    }
+   ]
+  },
+  {
+   "key": "tdc844997",
+   "prio": 2,
+   "ord": 1389,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich ernähren"
+    }
+   ]
+  },
+  {
+   "key": "t083a611d",
+   "prio": 2,
+   "ord": 1390,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zunehmen"
+    }
+   ]
+  },
+  {
+   "key": "tca7e8f2f",
+   "prio": 2,
+   "ord": 1391,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "abnehmen"
+    }
+   ]
+  },
+  {
+   "key": "t6bf5fdc7",
+   "prio": 2,
+   "ord": 1392,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "allergisch"
+    }
+   ]
+  },
+  {
+   "key": "tcac48201",
+   "prio": 2,
+   "ord": 1393,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schwanger"
+    }
+   ]
+  },
+  {
+   "key": "ted31cfbc",
+   "prio": 2,
+   "ord": 1394,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich Sorgen"
+    }
+   ]
+  },
+  {
+   "key": "t8712d42d",
+   "prio": 2,
+   "ord": 1395,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Rezept"
+    }
+   ]
+  },
+  {
+   "key": "t1ae625ba",
+   "prio": 2,
+   "ord": 1396,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Krankenwagen"
+    }
+   ]
+  },
+  {
+   "key": "t7aa68f53",
+   "prio": 2,
+   "ord": 1397,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "auf die Gesundheit"
+    }
+   ]
+  },
+  {
+   "key": "tbac9b0b4",
+   "prio": 2,
+   "ord": 1398,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ausbildungsplatz"
+    }
+   ]
+  },
+  {
+   "key": "t432367a3",
+   "prio": 2,
+   "ord": 1399,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Azubi"
+    }
+   ]
+  },
+  {
+   "key": "t8b1dea9d",
+   "prio": 2,
+   "ord": 1400,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Universität"
+    }
+   ]
+  },
+  {
+   "key": "tc84ae8b3",
+   "prio": 2,
+   "ord": 1401,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Fach"
+    }
+   ]
+  },
+  {
+   "key": "t96687323",
+   "prio": 2,
+   "ord": 1402,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Note"
+    }
+   ]
+  },
+  {
+   "key": "t03b8a230",
+   "prio": 2,
+   "ord": 1403,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Unterricht"
+    }
+   ]
+  },
+  {
+   "key": "t477bbb6b",
+   "prio": 2,
+   "ord": 1404,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Niveau"
+    }
+   ]
+  },
+  {
+   "key": "t6f41e227",
+   "prio": 2,
+   "ord": 1405,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kursgebühr"
+    }
+   ]
+  },
+  {
+   "key": "t62a77067",
+   "prio": 2,
+   "ord": 1406,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Schulabschluss"
+    }
+   ]
+  },
+  {
+   "key": "tea32dcfa",
+   "prio": 2,
+   "ord": 1407,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Fehler"
+    }
+   ]
+  },
+  {
+   "key": "tf1b982d2",
+   "prio": 2,
+   "ord": 1408,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Übung"
+    }
+   ]
+  },
+  {
+   "key": "t40f0ca9e",
+   "prio": 2,
+   "ord": 1409,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "studieren"
+    }
+   ]
+  },
+  {
+   "key": "t6fa3d1eb",
+   "prio": 2,
+   "ord": 1410,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "üben"
+    }
+   ]
+  },
+  {
+   "key": "t9464e2dc",
+   "prio": 2,
+   "ord": 1411,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich merken"
+    }
+   ]
+  },
+  {
+   "key": "tec4d3c5e",
+   "prio": 2,
+   "ord": 1412,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "nachschlagen"
+    }
+   ]
+  },
+  {
+   "key": "t11983178",
+   "prio": 2,
+   "ord": 1413,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verbessern"
+    }
+   ]
+  },
+  {
+   "key": "t56dfdd9f",
+   "prio": 2,
+   "ord": 1414,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erfolgreich"
+    }
+   ]
+  },
+  {
+   "key": "tefd80eb7",
+   "prio": 2,
+   "ord": 1415,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich Notizen"
+    }
+   ]
+  },
+  {
+   "key": "te4272cac",
+   "prio": 2,
+   "ord": 1416,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Studium"
+    }
+   ]
+  },
+  {
+   "key": "t9dd961aa",
+   "prio": 2,
+   "ord": 1417,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Fehler"
+    }
+   ]
+  },
+  {
+   "key": "td2ed1102",
+   "prio": 2,
+   "ord": 1418,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Flughafen"
+    }
+   ]
+  },
+  {
+   "key": "t948823de",
+   "prio": 2,
+   "ord": 1419,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Flug"
+    }
+   ]
+  },
+  {
+   "key": "t4bd96f73",
+   "prio": 2,
+   "ord": 1420,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Buchung"
+    }
+   ]
+  },
+  {
+   "key": "t76636f31",
+   "prio": 2,
+   "ord": 1421,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Verbindung"
+    }
+   ]
+  },
+  {
+   "key": "tc8a3e90d",
+   "prio": 2,
+   "ord": 1422,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Reisepass"
+    }
+   ]
+  },
+  {
+   "key": "ta1a3a604",
+   "prio": 2,
+   "ord": 1423,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Sehenswürdigkeit"
+    }
+   ]
+  },
+  {
+   "key": "t32809cb7",
+   "prio": 2,
+   "ord": 1424,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Übernachtung"
+    }
+   ]
+  },
+  {
+   "key": "t65bd903c",
+   "prio": 2,
+   "ord": 1425,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Fahrplan"
+    }
+   ]
+  },
+  {
+   "key": "t6e5f8347",
+   "prio": 2,
+   "ord": 1426,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Verkehr"
+    }
+   ]
+  },
+  {
+   "key": "tacf8b38a",
+   "prio": 2,
+   "ord": 1427,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Unfall"
+    }
+   ]
+  },
+  {
+   "key": "t6f44c6f7",
+   "prio": 2,
+   "ord": 1428,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "reservieren"
+    }
+   ]
+  },
+  {
+   "key": "tf8106f10",
+   "prio": 2,
+   "ord": 1429,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einsteigen"
+    }
+   ]
+  },
+  {
+   "key": "td79fd594",
+   "prio": 2,
+   "ord": 1430,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "übernachten"
+    }
+   ]
+  },
+  {
+   "key": "tb134958f",
+   "prio": 2,
+   "ord": 1431,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "landen"
+    }
+   ]
+  },
+  {
+   "key": "tf380e07a",
+   "prio": 2,
+   "ord": 1432,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ausgebucht"
+    }
+   ]
+  },
+  {
+   "key": "t9468233d",
+   "prio": 2,
+   "ord": 1433,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "öffentlich"
+    }
+   ]
+  },
+  {
+   "key": "taf44f899",
+   "prio": 2,
+   "ord": 1434,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Ausflug"
+    }
+   ]
+  },
+  {
+   "key": "t80b4d64a",
+   "prio": 2,
+   "ord": 1435,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Reise"
+    }
+   ]
+  },
+  {
+   "key": "tcfeec1f5",
+   "prio": 2,
+   "ord": 1436,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Zimmer"
+    }
+   ]
+  },
+  {
+   "key": "t07b12156",
+   "prio": 2,
+   "ord": 1437,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Zug"
+    }
+   ]
+  },
+  {
+   "key": "tdf499484",
+   "prio": 2,
+   "ord": 1438,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Bestellung"
+    }
+   ]
+  },
+  {
+   "key": "t6ced806f",
+   "prio": 2,
+   "ord": 1439,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Onlineshop"
+    }
+   ]
+  },
+  {
+   "key": "ta22e49fe",
+   "prio": 2,
+   "ord": 1440,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ware"
+    }
+   ]
+  },
+  {
+   "key": "t0c263c58",
+   "prio": 2,
+   "ord": 1441,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Mangel"
+    }
+   ]
+  },
+  {
+   "key": "t19489704",
+   "prio": 2,
+   "ord": 1442,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Hersteller"
+    }
+   ]
+  },
+  {
+   "key": "t37ded574",
+   "prio": 2,
+   "ord": 1443,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Rücksendung"
+    }
+   ]
+  },
+  {
+   "key": "te289d164",
+   "prio": 2,
+   "ord": 1444,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kundenservice"
+    }
+   ]
+  },
+  {
+   "key": "t8de89769",
+   "prio": 2,
+   "ord": 1445,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ersatz"
+    }
+   ]
+  },
+  {
+   "key": "t4ab263c0",
+   "prio": 2,
+   "ord": 1446,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Lieferzeit"
+    }
+   ]
+  },
+  {
+   "key": "ta7d3afee",
+   "prio": 2,
+   "ord": 1447,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Gerät"
+    }
+   ]
+  },
+  {
+   "key": "tc4941810",
+   "prio": 2,
+   "ord": 1448,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "liefern"
+    }
+   ]
+  },
+  {
+   "key": "t4220f65b",
+   "prio": 2,
+   "ord": 1449,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zurückschicken"
+    }
+   ]
+  },
+  {
+   "key": "t5b6171ec",
+   "prio": 2,
+   "ord": 1450,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "reklamieren"
+    }
+   ]
+  },
+  {
+   "key": "tf681f77b",
+   "prio": 2,
+   "ord": 1451,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erstatten"
+    }
+   ]
+  },
+  {
+   "key": "td9fea4fd",
+   "prio": 2,
+   "ord": 1452,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "beschädigt"
+    }
+   ]
+  },
+  {
+   "key": "t29e011fc",
+   "prio": 2,
+   "ord": 1453,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "defekt"
+    }
+   ]
+  },
+  {
+   "key": "tbb41b59d",
+   "prio": 2,
+   "ord": 1454,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Bestellung"
+    }
+   ]
+  },
+  {
+   "key": "t21879cdc",
+   "prio": 2,
+   "ord": 1455,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Beschwerde"
+    }
+   ]
+  },
+  {
+   "key": "t7f5cd17a",
+   "prio": 2,
+   "ord": 1456,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Gutschein"
+    }
+   ]
+  },
+  {
+   "key": "ta39df11b",
+   "prio": 2,
+   "ord": 1457,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Anspruch"
+    }
+   ]
+  },
+  {
+   "key": "t6484ea7a",
+   "prio": 2,
+   "ord": 1458,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Smartphone"
+    }
+   ]
+  },
+  {
+   "key": "t7b9f43b6",
+   "prio": 2,
+   "ord": 1459,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die App"
+    }
+   ]
+  },
+  {
+   "key": "t99156134",
+   "prio": 2,
+   "ord": 1460,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Internet"
+    }
+   ]
+  },
+  {
+   "key": "tad0b5f1d",
+   "prio": 2,
+   "ord": 1461,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Zeitung"
+    }
+   ]
+  },
+  {
+   "key": "tbad612d3",
+   "prio": 2,
+   "ord": 1462,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Fernsehen"
+    }
+   ]
+  },
+  {
+   "key": "t3c51a5a8",
+   "prio": 2,
+   "ord": 1463,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Anruf"
+    }
+   ]
+  },
+  {
+   "key": "teba3be7e",
+   "prio": 2,
+   "ord": 1464,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Sprachnachricht"
+    }
+   ]
+  },
+  {
+   "key": "t4f66e83b",
+   "prio": 2,
+   "ord": 1465,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Anhang"
+    }
+   ]
+  },
+  {
+   "key": "t0353b660",
+   "prio": 2,
+   "ord": 1466,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Passwort"
+    }
+   ]
+  },
+  {
+   "key": "tcb667225",
+   "prio": 2,
+   "ord": 1467,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Empfänger, die Empfängerin"
+    }
+   ]
+  },
+  {
+   "key": "t722c4356",
+   "prio": 2,
+   "ord": 1468,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Meinung"
+    }
+   ]
+  },
+  {
+   "key": "t5b6a266a",
+   "prio": 2,
+   "ord": 1469,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "speichern"
+    }
+   ]
+  },
+  {
+   "key": "ta8b1dfc3",
+   "prio": 2,
+   "ord": 1470,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "löschen"
+    }
+   ]
+  },
+  {
+   "key": "t4f13bde1",
+   "prio": 2,
+   "ord": 1471,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "antworten"
+    }
+   ]
+  },
+  {
+   "key": "tf8195c9c",
+   "prio": 2,
+   "ord": 1472,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich unterhalten"
+    }
+   ]
+  },
+  {
+   "key": "t2c7962da",
+   "prio": 2,
+   "ord": 1473,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erreichen"
+    }
+   ]
+  },
+  {
+   "key": "t8f73308a",
+   "prio": 2,
+   "ord": 1474,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "online"
+    }
+   ]
+  },
+  {
+   "key": "t4053c1ce",
+   "prio": 2,
+   "ord": 1475,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "persönlich"
+    }
+   ]
+  },
+  {
+   "key": "t43591c12",
+   "prio": 2,
+   "ord": 1476,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Nachricht"
+    }
+   ]
+  },
+  {
+   "key": "t2fdefbaa",
+   "prio": 2,
+   "ord": 1477,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Diskussion"
+    }
+   ]
+  },
+  {
+   "key": "t771e8b59",
+   "prio": 2,
+   "ord": 1478,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Umwelt"
+    }
+   ]
+  },
+  {
+   "key": "tca90f497",
+   "prio": 2,
+   "ord": 1479,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Klima"
+    }
+   ]
+  },
+  {
+   "key": "tf54e76e7",
+   "prio": 2,
+   "ord": 1480,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Strom"
+    }
+   ]
+  },
+  {
+   "key": "t2ebda6a3",
+   "prio": 2,
+   "ord": 1481,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Plastik"
+    }
+   ]
+  },
+  {
+   "key": "t35cdd24e",
+   "prio": 2,
+   "ord": 1482,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Biomüll"
+    }
+   ]
+  },
+  {
+   "key": "tb96a1570",
+   "prio": 2,
+   "ord": 1483,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Gesellschaft"
+    }
+   ]
+  },
+  {
+   "key": "tc8579eb5",
+   "prio": 2,
+   "ord": 1484,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Ehrenamt"
+    }
+   ]
+  },
+  {
+   "key": "tadd76196",
+   "prio": 2,
+   "ord": 1485,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Gleichberechtigung"
+    }
+   ]
+  },
+  {
+   "key": "tcdb70821",
+   "prio": 2,
+   "ord": 1486,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Generation"
+    }
+   ]
+  },
+  {
+   "key": "tb71f6083",
+   "prio": 2,
+   "ord": 1487,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Wahl"
+    }
+   ]
+  },
+  {
+   "key": "ta0ddb93f",
+   "prio": 2,
+   "ord": 1488,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Bürger, die Bürgerin"
+    }
+   ]
+  },
+  {
+   "key": "tf0ea4efa",
+   "prio": 2,
+   "ord": 1489,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wählen"
+    }
+   ]
+  },
+  {
+   "key": "tc28a8235",
+   "prio": 2,
+   "ord": 1490,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich engagieren"
+    }
+   ]
+  },
+  {
+   "key": "tf329cb34",
+   "prio": 2,
+   "ord": 1491,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verbrauchen"
+    }
+   ]
+  },
+  {
+   "key": "tbfdf9e8d",
+   "prio": 2,
+   "ord": 1492,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wegwerfen"
+    }
+   ]
+  },
+  {
+   "key": "t4eab20d9",
+   "prio": 2,
+   "ord": 1493,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich verändern"
+    }
+   ]
+  },
+  {
+   "key": "t441b7651",
+   "prio": 2,
+   "ord": 1494,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gerecht"
+    }
+   ]
+  },
+  {
+   "key": "t8dbafa77",
+   "prio": 2,
+   "ord": 1495,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sozial"
+    }
+   ]
+  },
+  {
+   "key": "te1d20306",
+   "prio": 2,
+   "ord": 1496,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "an einer Demonstration"
+    }
+   ]
+  },
+  {
+   "key": "t6df8ebc6",
+   "prio": 2,
+   "ord": 1497,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zur Wahl"
+    }
+   ]
+  },
+  {
+   "key": "t0a774cd7",
+   "prio": 2,
+   "ord": 1498,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Lösung"
+    }
+   ]
+  },
+  {
+   "key": "tc3154b31",
+   "prio": 2,
+   "ord": 1499,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "prüfen"
+    }
+   ]
+  },
+  {
+   "key": "taf9b3afb",
+   "prio": 2,
+   "ord": 1500,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erwarten"
+    }
+   ]
+  },
+  {
+   "key": "tb3f1e2c8",
+   "prio": 2,
+   "ord": 1501,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unzufrieden"
+    }
+   ]
+  },
+  {
+   "key": "tea385eee",
+   "prio": 2,
+   "ord": 1502,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "möglich"
+    }
+   ]
+  },
+  {
+   "key": "t5a3655a0",
+   "prio": 2,
+   "ord": 1503,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "notwendig"
+    }
+   ]
+  },
+  {
+   "key": "t92a60909",
+   "prio": 2,
+   "ord": 1504,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Vorteil"
+    }
+   ]
+  },
+  {
+   "key": "t585a1020",
+   "prio": 2,
+   "ord": 1505,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Nachteil"
+    }
+   ]
+  },
+  {
+   "key": "t85c4e07a",
+   "prio": 2,
+   "ord": 1506,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Grund"
+    }
+   ]
+  },
+  {
+   "key": "t0a77dec2",
+   "prio": 2,
+   "ord": 1507,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Beispiel"
+    }
+   ]
+  },
+  {
+   "key": "tdb33c01c",
+   "prio": 2,
+   "ord": 1508,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Entscheidung"
+    }
+   ]
+  },
+  {
+   "key": "t24d542b5",
+   "prio": 2,
+   "ord": 1509,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Vorschlag"
+    }
+   ]
+  },
+  {
+   "key": "t950a29df",
+   "prio": 2,
+   "ord": 1510,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "meinen"
+    }
+   ]
+  },
+  {
+   "key": "tc08209db",
+   "prio": 2,
+   "ord": 1511,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "begründen"
+    }
+   ]
+  },
+  {
+   "key": "teb246f83",
+   "prio": 2,
+   "ord": 1512,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zustimmen"
+    }
+   ]
+  },
+  {
+   "key": "t95d5328c",
+   "prio": 2,
+   "ord": 1513,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ablehnen"
+    }
+   ]
+  },
+  {
+   "key": "tf5b00354",
+   "prio": 2,
+   "ord": 1514,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "diskutieren"
+    }
+   ]
+  },
+  {
+   "key": "t850d016f",
+   "prio": 2,
+   "ord": 1515,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vergleichen"
+    }
+   ]
+  },
+  {
+   "key": "t73f707c6",
+   "prio": 2,
+   "ord": 1516,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sinnvoll"
+    }
+   ]
+  },
+  {
+   "key": "t62cfdcef",
+   "prio": 2,
+   "ord": 1517,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "überzeugend"
+    }
+   ]
+  },
+  {
+   "key": "t9c11d3f9",
+   "prio": 2,
+   "ord": 1518,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unterschiedlich"
+    }
+   ]
+  },
+  {
+   "key": "t7ebab5b7",
+   "prio": 2,
+   "ord": 1519,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gemeinsam"
+    }
+   ]
+  },
+  {
+   "key": "t75694926",
+   "prio": 2,
+   "ord": 1520,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vorbereiten"
+    }
+   ]
+  },
+  {
+   "key": "tad468248",
+   "prio": 2,
+   "ord": 1521,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "flexibel"
+    }
+   ]
+  },
+  {
+   "key": "t77b76c2e",
+   "prio": 2,
+   "ord": 1522,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erfahren"
+    }
+   ]
+  },
+  {
+   "key": "t752d8175",
+   "prio": 2,
+   "ord": 1523,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Treffen"
+    }
+   ]
+  },
+  {
+   "key": "t18edb86a",
+   "prio": 2,
+   "ord": 1524,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Liste"
+    }
+   ]
+  },
+  {
+   "key": "tdea800c1",
+   "prio": 2,
+   "ord": 1525,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Hilfe"
+    }
+   ]
+  },
+  {
+   "key": "t9e915ce1",
+   "prio": 2,
+   "ord": 1526,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "planen"
+    }
+   ]
+  },
+  {
+   "key": "t313064b1",
+   "prio": 2,
+   "ord": 1527,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vorschlagen"
+    }
+   ]
+  },
+  {
+   "key": "tee2962bd",
+   "prio": 2,
+   "ord": 1528,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "organisieren"
+    }
+   ]
+  },
+  {
+   "key": "t5e484076",
+   "prio": 2,
+   "ord": 1529,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "praktisch"
+    }
+   ]
+  },
+  {
+   "key": "tb588c925",
+   "prio": 2,
+   "ord": 1530,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gemütlich"
+    }
+   ]
+  },
+  {
+   "key": "t57a425b5",
+   "prio": 2,
+   "ord": 1531,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Pullover"
+    }
+   ]
+  },
+  {
+   "key": "t719c3071",
+   "prio": 2,
+   "ord": 1532,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Farbe"
+    }
+   ]
+  },
+  {
+   "key": "t7efc54a4",
+   "prio": 2,
+   "ord": 1533,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "tragen"
+    }
+   ]
+  },
+  {
+   "key": "t573cc10b",
+   "prio": 2,
+   "ord": 1534,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "passen"
+    }
+   ]
+  },
+  {
+   "key": "tf2eb4c8f",
+   "prio": 2,
+   "ord": 1535,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "aussehen"
+    }
+   ]
+  },
+  {
+   "key": "t29376e73",
+   "prio": 2,
+   "ord": 1536,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "beschreiben"
+    }
+   ]
+  },
+  {
+   "key": "te6e494f8",
+   "prio": 2,
+   "ord": 1537,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bequem"
+    }
+   ]
+  },
+  {
+   "key": "t698e7417",
+   "prio": 2,
+   "ord": 1538,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eng"
+    }
+   ]
+  },
+  {
+   "key": "tccd220ed",
+   "prio": 2,
+   "ord": 1539,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "elegant"
+    }
+   ]
+  },
+  {
+   "key": "t6c3e5e0a",
+   "prio": 2,
+   "ord": 1540,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bunt"
+    }
+   ]
+  },
+  {
+   "key": "t8c45a911",
+   "prio": 2,
+   "ord": 1541,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schwarz"
+    }
+   ]
+  },
+  {
+   "key": "t076ba2a4",
+   "prio": 2,
+   "ord": 1542,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "behalten"
+    }
+   ]
+  },
+  {
+   "key": "t5ada7f84",
+   "prio": 2,
+   "ord": 1543,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "beraten"
+    }
+   ]
+  },
+  {
+   "key": "t449d5881",
+   "prio": 2,
+   "ord": 1544,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "besitzen"
+    }
+   ]
+  },
+  {
+   "key": "tf015c36a",
+   "prio": 2,
+   "ord": 1545,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bieten"
+    }
+   ]
+  },
+  {
+   "key": "ta4c60ec4",
+   "prio": 2,
+   "ord": 1546,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "brechen"
+    }
+   ]
+  },
+  {
+   "key": "t1327082f",
+   "prio": 2,
+   "ord": 1547,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "brennen"
+    }
+   ]
+  },
+  {
+   "key": "t28d9a051",
+   "prio": 2,
+   "ord": 1548,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "entscheiden"
+    }
+   ]
+  },
+  {
+   "key": "t99a4b58e",
+   "prio": 2,
+   "ord": 1549,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erhalten"
+    }
+   ]
+  },
+  {
+   "key": "tecbef7c0",
+   "prio": 2,
+   "ord": 1550,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "frieren"
+    }
+   ]
+  },
+  {
+   "key": "t0984af26",
+   "prio": 2,
+   "ord": 1551,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gelten"
+    }
+   ]
+  },
+  {
+   "key": "t8c697e62",
+   "prio": 2,
+   "ord": 1552,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "genießen"
+    }
+   ]
+  },
+  {
+   "key": "t6a7c37a3",
+   "prio": 2,
+   "ord": 1553,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "geschehen"
+    }
+   ]
+  },
+  {
+   "key": "te34e66af",
+   "prio": 2,
+   "ord": 1554,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "heben"
+    }
+   ]
+  },
+  {
+   "key": "t3b68b38d",
+   "prio": 2,
+   "ord": 1555,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "laden"
+    }
+   ]
+  },
+  {
+   "key": "t6dd1c036",
+   "prio": 2,
+   "ord": 1556,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "lügen"
+    }
+   ]
+  },
+  {
+   "key": "t2eced0b2",
+   "prio": 2,
+   "ord": 1557,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "messen"
+    }
+   ]
+  },
+  {
+   "key": "t9ed71edb",
+   "prio": 2,
+   "ord": 1558,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "nennen"
+    }
+   ]
+  },
+  {
+   "key": "tc22ea22b",
+   "prio": 2,
+   "ord": 1559,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "raten"
+    }
+   ]
+  },
+  {
+   "key": "tca23b8a0",
+   "prio": 2,
+   "ord": 1560,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schieben"
+    }
+   ]
+  },
+  {
+   "key": "t07bfbf80",
+   "prio": 2,
+   "ord": 1561,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schlagen"
+    }
+   ]
+  },
+  {
+   "key": "t070a7588",
+   "prio": 2,
+   "ord": 1562,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schreien"
+    }
+   ]
+  },
+  {
+   "key": "td176a2a1",
+   "prio": 2,
+   "ord": 1563,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sinken"
+    }
+   ]
+  },
+  {
+   "key": "t375067a6",
+   "prio": 2,
+   "ord": 1564,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "stehlen"
+    }
+   ]
+  },
+  {
+   "key": "t7c048bce",
+   "prio": 2,
+   "ord": 1565,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "steigen"
+    }
+   ]
+  },
+  {
+   "key": "t34a86a7a",
+   "prio": 2,
+   "ord": 1566,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sterben"
+    }
+   ]
+  },
+  {
+   "key": "t3e29b081",
+   "prio": 2,
+   "ord": 1567,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "streiten"
+    }
+   ]
+  },
+  {
+   "key": "tad865e0e",
+   "prio": 2,
+   "ord": 1568,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "treiben"
+    }
+   ]
+  },
+  {
+   "key": "t6da42e79",
+   "prio": 2,
+   "ord": 1569,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verbieten"
+    }
+   ]
+  },
+  {
+   "key": "t36778e86",
+   "prio": 2,
+   "ord": 1570,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verbinden"
+    }
+   ]
+  },
+  {
+   "key": "td9123899",
+   "prio": 2,
+   "ord": 1571,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verbringen"
+    }
+   ]
+  },
+  {
+   "key": "td49dcef0",
+   "prio": 2,
+   "ord": 1572,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verlassen"
+    }
+   ]
+  },
+  {
+   "key": "tdf4571a5",
+   "prio": 2,
+   "ord": 1573,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verschwinden"
+    }
+   ]
+  },
+  {
+   "key": "t38cf0eb0",
+   "prio": 2,
+   "ord": 1574,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "versprechen"
+    }
+   ]
+  },
+  {
+   "key": "t58f02728",
+   "prio": 2,
+   "ord": 1575,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wachsen"
+    }
+   ]
+  },
+  {
+   "key": "t7a45beaa",
+   "prio": 2,
+   "ord": 1576,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "werfen"
+    }
+   ]
+  },
+  {
+   "key": "tcba20c62",
+   "prio": 2,
+   "ord": 1577,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wiegen"
+    }
+   ]
+  },
+  {
+   "key": "t72bb5775",
+   "prio": 2,
+   "ord": 1578,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Verantwortung"
+    }
+   ]
+  },
+  {
+   "key": "te4e2fb59",
+   "prio": 2,
+   "ord": 1579,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ansprechpartner, die Ansprechpartnerin"
+    }
+   ]
+  },
+  {
+   "key": "te8c771d8",
+   "prio": 2,
+   "ord": 1580,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rücksprache"
+    }
+   ]
+  },
+  {
+   "key": "t9dac1e04",
+   "prio": 2,
+   "ord": 1581,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Auskunft"
+    }
+   ]
+  },
+  {
+   "key": "ta6ac3355",
+   "prio": 2,
+   "ord": 1582,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Mieter, die Mieterin"
+    }
+   ]
+  },
+  {
+   "key": "t1cc8b40f",
+   "prio": 2,
+   "ord": 1583,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Vermieter, die Vermieterin"
+    }
+   ]
+  },
+  {
+   "key": "td92fd201",
+   "prio": 2,
+   "ord": 1584,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Wohngemeinschaft"
+    }
+   ]
+  },
+  {
+   "key": "t751ec625",
+   "prio": 2,
+   "ord": 1585,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rücksicht"
+    }
+   ]
+  },
+  {
+   "key": "t1df459bf",
+   "prio": 2,
+   "ord": 1586,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Facharzt, die Fachärztin"
+    }
+   ]
+  },
+  {
+   "key": "t337ab846",
+   "prio": 2,
+   "ord": 1587,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Behandlung"
+    }
+   ]
+  },
+  {
+   "key": "t87b279ed",
+   "prio": 2,
+   "ord": 1588,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Nutzer, die Nutzerin"
+    }
+   ]
+  },
+  {
+   "key": "tfc26755d",
+   "prio": 2,
+   "ord": 1589,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Kritik"
+    }
+   ]
+  },
+  {
+   "key": "tac44a8ee",
+   "prio": 2,
+   "ord": 1590,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Einfluss"
+    }
+   ]
+  },
+  {
+   "key": "t8b6cb19d",
+   "prio": 2,
+   "ord": 1591,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Frage"
+    }
+   ]
+  },
+  {
+   "key": "t6d2874b2",
+   "prio": 2,
+   "ord": 1592,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Beitrag"
+    }
+   ]
+  },
+  {
+   "key": "t5917b80f",
+   "prio": 2,
+   "ord": 1593,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wert"
+    }
+   ]
+  },
+  {
+   "key": "ta6f291ac",
+   "prio": 2,
+   "ord": 1594,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Qualifikation"
+    }
+   ]
+  },
+  {
+   "key": "t1f0a5aff",
+   "prio": 2,
+   "ord": 1595,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Verantwortung"
+    }
+   ]
+  },
+  {
+   "key": "t32468a3e",
+   "prio": 2,
+   "ord": 1596,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "übernehmen"
+    }
+   ]
+  },
+  {
+   "key": "td9b96ccf",
+   "prio": 2,
+   "ord": 1597,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verfügen"
+    }
+   ]
+  },
+  {
+   "key": "t272e40d1",
+   "prio": 2,
+   "ord": 1598,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "überzeugen"
+    }
+   ]
+  },
+  {
+   "key": "t83ec963b",
+   "prio": 2,
+   "ord": 1599,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "teamfähig"
+    }
+   ]
+  },
+  {
+   "key": "t06126d29",
+   "prio": 2,
+   "ord": 1600,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kunde"
+    }
+   ]
+  },
+  {
+   "key": "t67f137c6",
+   "prio": 2,
+   "ord": 1601,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kundin"
+    }
+   ]
+  },
+  {
+   "key": "t361076e2",
+   "prio": 2,
+   "ord": 1602,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Erstattung"
+    }
+   ]
+  },
+  {
+   "key": "t30136e6c",
+   "prio": 2,
+   "ord": 1603,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Maßnahme"
+    }
+   ]
+  },
+  {
+   "key": "te4424e57",
+   "prio": 2,
+   "ord": 1604,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Vereinbarung"
+    }
+   ]
+  },
+  {
+   "key": "t9afa0df7",
+   "prio": 2,
+   "ord": 1605,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "reagieren"
+    }
+   ]
+  },
+  {
+   "key": "t19feb570",
+   "prio": 2,
+   "ord": 1606,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bearbeiten"
+    }
+   ]
+  },
+  {
+   "key": "tb70a8347",
+   "prio": 2,
+   "ord": 1607,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "lösungsorientiert"
+    }
+   ]
+  },
+  {
+   "key": "t8981fb09",
+   "prio": 2,
+   "ord": 1608,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verbindlich"
+    }
+   ]
+  },
+  {
+   "key": "tae7ce565",
+   "prio": 2,
+   "ord": 1609,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "angemessen"
+    }
+   ]
+  },
+  {
+   "key": "t548cf9d8",
+   "prio": 2,
+   "ord": 1610,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zeitnah"
+    }
+   ]
+  },
+  {
+   "key": "tafe34731",
+   "prio": 2,
+   "ord": 1611,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "transparent"
+    }
+   ]
+  },
+  {
+   "key": "t2df893d6",
+   "prio": 2,
+   "ord": 1612,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Regelung"
+    }
+   ]
+  },
+  {
+   "key": "t058c6136",
+   "prio": 2,
+   "ord": 1613,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Belastung"
+    }
+   ]
+  },
+  {
+   "key": "tdd3d6980",
+   "prio": 2,
+   "ord": 1614,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kompromiss"
+    }
+   ]
+  },
+  {
+   "key": "tdfd5caba",
+   "prio": 2,
+   "ord": 1615,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Zustimmung"
+    }
+   ]
+  },
+  {
+   "key": "tc5cd6aaf",
+   "prio": 2,
+   "ord": 1616,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "berücksichtigen"
+    }
+   ]
+  },
+  {
+   "key": "tc8805b0a",
+   "prio": 2,
+   "ord": 1617,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ermöglichen"
+    }
+   ]
+  },
+  {
+   "key": "t00535833",
+   "prio": 2,
+   "ord": 1618,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "fair"
+    }
+   ]
+  },
+  {
+   "key": "t6571e3a8",
+   "prio": 2,
+   "ord": 1619,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wirtschaftlich"
+    }
+   ]
+  },
+  {
+   "key": "t4ba1ac7f",
+   "prio": 2,
+   "ord": 1620,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "langfristig"
+    }
+   ]
+  },
+  {
+   "key": "tee56ea99",
+   "prio": 2,
+   "ord": 1621,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Umsetzung"
+    }
+   ]
+  },
+  {
+   "key": "t29f3f25d",
+   "prio": 2,
+   "ord": 1622,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Ziel"
+    }
+   ]
+  },
+  {
+   "key": "t80f27dfa",
+   "prio": 2,
+   "ord": 1623,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ursache"
+    }
+   ]
+  },
+  {
+   "key": "t4144eabd",
+   "prio": 2,
+   "ord": 1624,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Zuständigkeit"
+    }
+   ]
+  },
+  {
+   "key": "t8bf7837f",
+   "prio": 2,
+   "ord": 1625,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ablauf"
+    }
+   ]
+  },
+  {
+   "key": "t99665e06",
+   "prio": 2,
+   "ord": 1626,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Qualität"
+    }
+   ]
+  },
+  {
+   "key": "t45ce80aa",
+   "prio": 2,
+   "ord": 1627,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umsetzen"
+    }
+   ]
+  },
+  {
+   "key": "t68a73932",
+   "prio": 2,
+   "ord": 1628,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "festlegen"
+    }
+   ]
+  },
+  {
+   "key": "tf68e4bdc",
+   "prio": 2,
+   "ord": 1629,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "lösen"
+    }
+   ]
+  },
+  {
+   "key": "td1761de5",
+   "prio": 2,
+   "ord": 1630,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kontrollieren"
+    }
+   ]
+  },
+  {
+   "key": "tf0511daf",
+   "prio": 2,
+   "ord": 1631,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "effizient"
+    }
+   ]
+  },
+  {
+   "key": "tbe3dcbba",
+   "prio": 2,
+   "ord": 1632,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umsetzbar"
+    }
+   ]
+  },
+  {
+   "key": "t46e16384",
+   "prio": 2,
+   "ord": 1633,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "realistisch"
+    }
+   ]
   }
  ]
 }
