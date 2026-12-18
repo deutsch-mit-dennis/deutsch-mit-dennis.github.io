@@ -88,6 +88,7 @@
       tile_read_s: "4 Bücher mit Geschichten",
       change_lv: "Niveau ändern",
       errors_l: "Meine Fehler wiederholen",
+      errors_n: "{n} Fehler wiederholen",
       backup_l: "Lernstand sichern",
       daily_h: "3 Fragen für heute",
       daily_s: "1 Minute: Lied, Leben in Deutschland, Verben",
@@ -116,7 +117,8 @@
   function apply(root) {
     root = root || document;
     root.querySelectorAll("[data-i18n]").forEach((el) => {
-      const txt = t(el.dataset.i18n);
+      let txt = t(el.dataset.i18n);
+      if (txt && el.dataset.n != null) txt = txt.replace("{n}", el.dataset.n);
       if (txt && el.textContent !== txt) el.textContent = txt;
       el.lang = cur;
     });

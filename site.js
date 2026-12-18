@@ -292,7 +292,7 @@
     const x_ = `<button type="button" class="dm-daily-x" id="dm-daily-x" aria-label="Für heute ausblenden" title="Für heute ausblenden">×</button>`;
     if (due > 0) {
       return `<section class="dm-daily" id="dm-daily" aria-label="Heute" data-i18n-dir><div class="dm-daily-top">
-      <a class="dm-daily-go" href="#fehler"><span class="dm-daily-ic" aria-hidden="true">🔁</span><span class="dm-daily-t"><b>${due}&nbsp;<span data-i18n="errors_l">Meine Fehler wiederholen</span></b></span></a>${x_}</div></section>`
+      <a class="dm-daily-go" href="#fehler"><span class="dm-daily-ic" aria-hidden="true">🔁</span><span class="dm-daily-t"><b><span data-i18n="errors_n" data-n="${due}">${due} Fehler wiederholen</span></b></span></a>${x_}</div></section>`
         + (contLink ? `<p class="dm-hcont" data-i18n-dir>${contLink}</p>` : '');
     }
     if (n < 3) {
