@@ -83,7 +83,7 @@
       tile_play: "Spielen",
       tile_play_s: "Lino, Mikula und mehr",
       tile_exam: "Prüfung",
-      tile_exam_s: "DTZ · telc · Leben in D.",
+      tile_exam_s: "DTZ · telc · Einbürgerungstest",
       tile_read: "Lesen",
       tile_read_s: "4 Bücher mit Geschichten",
       change_lv: "Niveau ändern",

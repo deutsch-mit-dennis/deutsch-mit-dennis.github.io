@@ -719,7 +719,7 @@ if K:
     kkurz_html = f'<p class="kurz"><b>Kurz gesagt:</b> {e(kkurz["text"])}</p>\n' if kkurz else ""
     body = f"""<h1>Kostenlose Deutschkurse online: A0 bis B2</h1>
 {kkurz_html or '<p class="lead">Fünf Kurse mit fester Reihenfolge: vom ersten Wort bis zur Prüfung B2. Jeder Kurs zeigt dir den nächsten Schritt.</p>'}
-<p><a class="btn" href="/einstufungstest/">Einstufungstest (5 Minuten)</a> <a class="btn ghost" href="/#kurs">Kurse in der App</a></p>
+<p><a class="btn" href="/#kurs">Kurs starten</a> <a class="btn ghost" href="/einstufungstest/">Einstufungstest (5 Minuten)</a></p>
 <ul class="grid">{cards}</ul>
 <h2>Für wen sind die Kurse?</h2>
 <p>Für alle, die in Deutschland leben und Deutsch für Alltag, Integrationskurs, Beruf oder Prüfung brauchen. Du brauchst kein Konto. Die Kurse laufen am Handy und am Computer.</p>"""

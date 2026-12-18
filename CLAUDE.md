@@ -29,7 +29,7 @@ Arbeitsanleitung für Claude Code. Wird bei jeder Sitzung in diesem Repository a
 
 ## Prüfen vor jedem Push (Pflicht)
 ```bash
-python3 -m http.server 8765 &            # Website lokal starten
+py -X utf8 tools/qa/serve.py 8765 &           # Website lokal starten (Mehrfaden-Server; nicht "-m http.server", der verliert Anfragen)
 python3 tools/qa/crawl.py                # alle Seiten: JS-Fehler, 404, leere Seiten, Überlauf
 python3 tools/qa/games.py [spiel-id]     # Spiele bis zum Ergebnis durchspielen (390 + 320 px)
 python3 tools/qa/audiocheck.py           # MP3s: fehlend, abgeschnitten, verrauscht, Anbieter

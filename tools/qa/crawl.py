@@ -3,7 +3,7 @@
 JS errors, HTTP errors, "Nicht gefunden" pages, horizontal page overflow and missing local files.
 
 Usage (from repo root):
-  python3 -m http.server 8765 &          # serve the site locally
+  py -X utf8 tools/qa/serve.py 8765 &      # serve the site locally (threaded; -m http.server drops requests)
   python3 tools/qa/crawl.py [base_url] [width]
 Before crawling it runs the fast text checks (content-lint.py, lid-check.py, i18n-style.py) and prints their summary.
 Results: qa-out/crawl.json (+ summary on stdout). Needs: pip install playwright && playwright install chromium

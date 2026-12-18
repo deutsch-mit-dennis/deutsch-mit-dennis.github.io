@@ -321,7 +321,7 @@
     ['learn', null, 'kompass', 'Lernen', 'Kurs Schritt für Schritt'],
     ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
     ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
-    ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.'],
+    ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Einbürgerungstest'],
     ['read', '/lesen/', 'buecher', 'Lesen', '4 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
@@ -626,8 +626,8 @@
         <section class="dm-card dm-hub-card"><h2>✍️ Schreiben</h2><p>Plane deinen Text, schreib ihn und vergleiche mit einem Muster. Dein Entwurf bleibt auf deinem Gerät gespeichert.</p>${levelLinks('ueben/schreiben')}<a class="dm-inline-link" href="#schreiben/bausteine">Schreib-Bausteine: Anrede, Gruß, Verbindungswörter</a><a class="dm-inline-link" href="/dtz-schreiben/">DTZ Schreiben: Vorbereitungspaket zur neuen A2-Regel</a></section>
         <section class="dm-card dm-hub-card"><h2>🎧 Hören</h2><p>Hörtraining für DTZ und DTB B2 mit natürlichen Stimmen – plus kurze Texte zum Einstieg.</p><div class="dm-pills"><a href="#hoeren/dtz-1"><b>DTZ</b><small>5 Übungssätze</small></a><a href="#hoeren/b2-1"><b>DTB B2</b><small>4 Übungssätze</small></a><a href="#hoeren"><b>Alle</b><small>Übersicht</small></a></div></section>
         <section class="dm-card dm-hub-card"><h2>📖 Lesen</h2><p>Mitteilungen, Anzeigen, E-Mails und Artikel verstehen – mit Fragen und Erklärungen.</p><div class="dm-pills"><a href="#lesen/alltag"><b>Alltag</b><small>A2–B1 · DTZ</small></a><a href="#lesen/beruf"><b>Beruf</b><small>B1–B2 · DTB</small></a></div></section>
-        <section class="dm-card dm-hub-card"><h2>🔤 Verben und Wörter</h2><p>Unregelmäßige Verben nachschlagen und üben. Eigene Wörter merken und wiederholen.</p><div class="dm-pills"><a href="#verben"><b>Verben</b></a><a href="#meine-woerter"><b>Meine Wörter</b></a><a href="#c1-woerter"><b>C1-Wörter</b><small>Karteikarten</small></a></div></section>
-        <section class="dm-card dm-hub-card"><h2>🎮 Lernspiele</h2><p>23 Spiele, neu: „Mikula sucht den Weg nach Hause“ (A1–B1), das Story-Abenteuer „Neu in Deutschland“ in 8 Kapiteln und das Jump’n’Run „Lino läuft“ – beide von A1 bis C1. Dazu Grammatik, Alltag, DTB B2 Beruf und „Leben in Deutschland“.</p><a class="dm-btn dm-btn-quiet" href="#spiele">Zu den Lernspielen</a></section>
+        <section class="dm-card dm-hub-card"><h2>🔤 Verben und Wörter</h2><p>Unregelmäßige Verben nachschlagen und üben. Eigene Wörter merken und wiederholen.</p><div class="dm-pills"><a href="#verben"><b>Verben</b></a><a href="#meine-woerter"><b>Meine Wörter</b></a><a href="#spiele/karteikarten"><b>Wörter wischen</b><small>A1–C1</small></a></div></section>
+        <section class="dm-card dm-hub-card"><h2>🎮 Lernspiele</h2><p>Über 30 Spiele – z. B. „Lino läuft“, „Mikula sucht den Weg nach Hause“ und „Neu in Deutschland“. Dazu Grammatik, Alltag, DTB B2 Beruf und „Leben in Deutschland“.</p><a class="dm-btn dm-btn-quiet" href="#spiele">Zu den Lernspielen</a></section>
         <section class="dm-card dm-hub-card"><h2>🖼 Bild beschreiben</h2><p>Adjektivendungen und Relativsätze an Bildern üben – wie im DTZ, Teil Sprechen 2.</p><a class="dm-btn dm-btn-quiet" href="#bild">Zum Bild-Trainer</a></section>
         <section class="dm-card dm-hub-card"><h2>🎲 Gemeinsam spielen</h2><p>Kahoot-Quiz für den Kurs oder zu Hause. Wörter und Redemittel festigen.</p><a class="dm-btn dm-btn-quiet" href="#kahoot">Zu den Kahoot-Quiz</a></section>
       </div>`);
@@ -949,10 +949,11 @@
   function songsHub(sel) {
     if (!SONG_LEVELS.includes(sel)) sel = mem.songLevel && SONG_LEVELS.includes(mem.songLevel) ? mem.songLevel : 'A1';
     mem.songLevel = sel; save();
+    const newestLv = ((DM.songs || []).filter(songIsNew).sort((a, b) => new Date(b.added) - new Date(a.added))[0] || {}).level;   // only the level of the newest song gets the chip badge
     const list = (DM.songs || []).filter(sg => sg.level === sel).sort((a, b) => (songIsNew(b) ? 1 : 0) - (songIsNew(a) ? 1 : 0));
     page(`${crumbs([['Deutsch mit Liedern']])}
       ${songStage(true, SONG_LEVELS.includes(sel) ? sel : '')}
-      <nav class="dm-tabs" aria-label="Niveau">${SONG_LEVELS.map(k => `<a href="#lieder/${k}" ${k === sel ? 'aria-current="page"' : ''}><b>${k}</b><small>${(DM.songs || []).filter(sg => sg.level === k).length} Lieder${(DM.songs || []).some(sg => sg.level === k && songIsNew(sg)) ? ' · <em class="dm-song-new">neu</em>' : ''}</small></a>`).join('')}</nav>
+      <nav class="dm-tabs" aria-label="Niveau">${SONG_LEVELS.map(k => `<a href="#lieder/${k}" ${k === sel ? 'aria-current="page"' : ''}><b>${k}</b><small>${(DM.songs || []).filter(sg => sg.level === k).length} Lieder${k === newestLv ? ' · <em class="dm-song-new">neu</em>' : ''}</small></a>`).join('')}</nav>
       <div class="dm-songs">${list.map(songCard).join('')}</div>
       <aside class="dm-card dm-song-how"><p>${(DM.songs || []).length} eigene Lieder von A1 bis C1 – über Wohnung, Arzt, Arbeit, Gefühle und Grammatik. Hör zu, sing mit und lerne die Wörter mit Aufgaben und Lösungen.</p><p class="dm-small">🤖 Texte von mir, Musik und Gesang mit KI erstellt (Suno).</p><h2>So lernst du mit einem Lied</h2><ol class="dm-list"><li>Hör das Lied einmal nur zu. Worum geht es?</li><li>Lies die wichtigen Wörter und mach die Lückenaufgabe.</li><li>Hör noch einmal und lies den Text mit.</li><li>Sing mit – das trainiert Aussprache und Satzmelodie.</li><li>Lade das PDF herunter: Liedtext, Aufgaben und Lösungen.</li></ol><p><a href="/lieder/alle/">Alle Liedtexte als Liste (A1–C1)</a></p></aside>
       `);
@@ -1275,7 +1276,7 @@
           ['🗣', 'Sprechen', [['#training/dtz-vorstellen', 'Teil 1: Sich vorstellen', 'Steckbrief und Nachfragen'], ['#training/dtz-bild', 'Teil 2: Bild beschreiben', 'Beschreiben und erzählen'], ['#bild', 'Teil 2: Bild-Trainer', '4 Bilder Schritt für Schritt – mit Musterbeschreibung'], ['#training/dtz-sprechen', 'Teil 3: Gemeinsam planen', 'Vorschlagen und einigen']]],
           ['🔤', 'Wörter', [['#dtz-woerter', 'DTZ-Wörter: Karteikarten', '8 Prüfungsthemen · Artikel, Plural, Beispielsatz']]],
           ['📅', 'Lernplan', [['#dtz-30-tage', 'DTZ in 30 Tagen', 'Fester Lernplan, jeden Tag 20–40 Minuten'], ['#lernweg/dtz', 'Mein Lernweg DTZ', 'Schritt für Schritt zur Prüfung']]]] },
-      lid: { label: 'Leben in D.', h: 'Test „Leben in Deutschland“', p: 'Orientierungskurs und Einbürgerung · 33 Fragen in 60 Minuten', path: 'lid', color: 'mint', sim: 'lid',
+      lid: { label: 'Einbürgerung / LiD', h: 'Test „Leben in Deutschland“', p: 'Orientierungskurs und Einbürgerung · 33 Fragen in 60 Minuten', path: 'lid', color: 'mint', sim: 'lid',
         groups: () => [
           ['📚', 'Alle Fragen lernen', [['#lid', 'LiD-Trainer: alle 310 Fragen', 'Block für Block lernen, Fehler wiederholen']]],
           ['🧭', 'Verstehen', [['#orientierungskurs', 'Deutschland verstehen', 'Demokratie, Geschichte, Zusammenleben – mit Missionen'], ['#videos/orientierung', 'LiD einfach erklärt (Videos)', 'Wahlen, Grundrechte, Bundestag']]],
@@ -1594,11 +1595,30 @@
 
   /* Download-Links zu Dateien, die (noch) nicht auf dem Server liegen, ausblenden */
   const fileOk = new Map();
+  // only links that scroll into view are checked, max. 4 HEAD requests at a time, results cached per session
+  const headQ = []; let headBusy = 0;
+  const headNext = () => {
+    while (headBusy < 4 && headQ.length) {
+      const [href, done] = headQ.shift(); headBusy++;
+      fetch(href, { method: 'HEAD' }).then(r => r.ok).catch(() => true).then(ok => { headBusy--; try { sessionStorage.setItem('dm-fok:' + href, ok ? '1' : '0'); } catch {} done(ok); headNext(); });
+    }
+  };
+  const checkFile = href => {
+    if (!fileOk.has(href)) {
+      let c = null; try { c = sessionStorage.getItem('dm-fok:' + href); } catch {}
+      fileOk.set(href, c !== null ? Promise.resolve(c === '1') : new Promise(res => { headQ.push([href, res]); headNext(); }));
+    }
+    return fileOk.get(href);
+  };
   function hideMissingDownloads() {
+    const hide = a => { a.hidden = true; a.setAttribute('aria-hidden', 'true'); };
+    const io = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const a = e.target; checkFile(a.getAttribute('href')).then(ok => { if (!ok) hide(a); });
+    }), { rootMargin: '300px' }) : null;
     $$('main a[href^="material/"], main a[href^="./material/"]').forEach(a => {
-      const href = a.getAttribute('href');
-      if (!fileOk.has(href)) fileOk.set(href, fetch(href, { method: 'HEAD' }).then(r => r.ok).catch(() => true));
-      fileOk.get(href).then(ok => { if (!ok) { a.hidden = true; a.setAttribute('aria-hidden', 'true'); } });
+      if (io) io.observe(a); else checkFile(a.getAttribute('href')).then(ok => { if (!ok) hide(a); });
     });
   }
 

@@ -663,7 +663,7 @@
     });
     return out;
   };
-  const tsHtml = () => (DM.themenSuche ? DM.themenSuche.html({ id: "ku-ts", label: "Was möchtest du lernen?" }) : "");
+  const tsHtml = () => (DM.themenSuche ? DM.themenSuche.html({ id: "ku-ts", label: "Thema suchen …" }) : "");
   // grammar topics as fallback hits when no course step fits ("Artikel" -> Grammatik üben).
   // Short copy of grammatik-data.js [id, level, title], so the course page needs no 290 KB; the full list wins once it is loaded.
   // New grammar topic? Regenerate with node: window.DMGrammatik.map(t => [t.id, t.level, t.title]).
@@ -695,8 +695,8 @@
     const picks = [
       mine && has(mine)
         ? big(`#kurs/${mine}`, "▶", `Mein Kurs ${mine}`, esc(DM.kurs[mine].title), "is-mine")
-        : big("#kurs/A1", "🌱", "Ich fange neu an", "Kurs A1 – Schritt für Schritt", "is-mine"),
-      has("A2") && mine !== "A2" ? big("#kurs/A2", "📗", "Ich kann schon etwas", "Kurs A2 – danach B1") : "",
+        : has("A0") ? big("#kurs/A0", "🌱", "Ich fange ganz neu an", "Kurs A0 – Alphabet, Zahlen, erste Wörter", "is-mine") : big("#kurs/A1", "🌱", "Ich fange neu an", "Kurs A1 – Schritt für Schritt", "is-mine"),
+      has("A0") && has("A1") && mine !== "A1" ? big("#kurs/A1", "📗", "Ich kann schon ein bisschen", "Kurs A1 – Schritt für Schritt") : "",
       big("#einstufung", "🎯", "Niveau testen", "Einstufungstest – 5 Minuten"),
     ].join("");
     page(`${lvBar(mine)}${crumbs([["Kurs"]])}
