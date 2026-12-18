@@ -1694,7 +1694,7 @@ urls.append(
 <p><a class="btn" href="/#laute">▶ Aussprache üben</a></p>
 <h2>Themen</h2>
 <ul class="list"><li>Lange und kurze Vokale: Staat – Stadt, Miete – Mitte</li><li>Umlaute ä, ö, ü: schon – schön, Mutter – Mütter</li><li>ei, ie, eu, äu, au</li><li>ch und sch, sp und st am Wortanfang</li><li>r, die Endung -er und das h</li><li>z, s, ß, v, w und f</li><li>Wortakzent: einkaufen, besuchen</li><li>Satzmelodie: Aussage und Frage</li><li>Das Alphabet mit Beispielwörtern</li></ul>
-<p>Zu jedem Thema gibt es ein Hörquiz („Welches Wort hörst du?“) und Nachsprechen mit eigener Aufnahme. Die Aussprache wird nicht automatisch bewertet – du hörst dich selbst und vergleichst.</p>
+<p>Zu jedem Thema gibt es ein Hörquiz („Welches Wort hörst du?“), danach „Hör und schreib das Wort“ (z. B. Staat – Stadt, Miete – Mitte) und Nachsprechen mit eigener Aufnahme. Die Aussprache wird nicht automatisch bewertet – du hörst dich selbst und vergleichst.</p>
 <h2>Ganze Sätze nachsprechen</h2>
 <p>Im <a href="/diktat/">Diktat A1–B2</a> kannst du nach jedem Satz auf „Nachsprechen“ tippen: Du hörst den Satz und sprichst ihn nach. Mit „Sprechen“ zeigt die Seite, was sie verstanden hat – ohne Note, denn die Erkennung irrt sich manchmal. Dabei kann dein Browser deine Stimme an seinen Anbieter senden. Mit „Aufnehmen“ bleibt deine Aufnahme auf deinem Gerät, und du vergleichst selbst.</p>
 <p><a href="/kurs/a0/">Zum Kurs A0</a> · <a href="/diktat/">Diktat und Nachsprechen</a> · <a href="/antworten/das-oder-dass-regel/">das oder dass? Die Regel</a></p>""",

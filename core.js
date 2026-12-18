@@ -5272,7 +5272,7 @@ window.DMLazy = (() => {
     "spiele/brief.js?v=20261008e",
     "spiele/verben.js?v=20261008e",
     "spiele/artikel.js?v=20261111m",
-    "spiele/karteikarten.js?v=20261218m",
+    "spiele/karteikarten.js?v=20261218s",
     "spiele/memory.js?v=20261111m",
     "spiele/kit.js?v=20261014d",
     "spiele/arcade.js?v=20261028f",
@@ -6830,10 +6830,10 @@ try {
   const HOME_TILES = [
     ['music', '#lieder/playlist/alle/start', 'kopfhoerer', 'Musik hören', 'Lieder zum Mitsingen'],
     ['learn', null, 'kompass', 'Lernen', 'Kurs Schritt für Schritt'],
-    ['practice', '#ueben', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
-    ['play', '#spiele', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
-    ['exam', '#pruefung', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.'],
-    ['read', '#lesen', 'buecher', 'Lesen', '4 Bücher mit Geschichten']
+    ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
+    ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
+    ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.'],
+    ['read', '/lesen/', 'buecher', 'Lesen', '4 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
   function homeStand() {

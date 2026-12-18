@@ -35,7 +35,7 @@
     ],
     [
       "Für welches Niveau sind die Spiele?",
-      "Für A1 bis B2, Lino läuft und Neu in Deutschland bis C1. Bei jedem Spiel steht das Niveau."
+      "Für A1 bis B2, Lino läuft, Neu in Deutschland und Wörter wischen bis C1. Bei jedem Spiel steht das Niveau."
     ],
     [
       "Kosten die Spiele etwas?",
@@ -103,7 +103,7 @@
     ],
     [
       "Wie viel Zeit brauche ich pro Tag?",
-      "Meist 20 bis 40 Minuten. Jeder Tag hat kleine Aufgaben mit Zeitangabe und einen Tipp. Dazu kommen sechs Probeprüfungen mit Uhr."
+      "Meist 20 bis 40 Minuten. Jeder Tag hat kleine Aufgaben mit Zeitangabe und einen Tipp. Dazu kommen drei komplette Probeprüfungen mit Uhr, jeweils schriftlich und mündlich."
     ]
   ],
   "b1-30-tage": [
@@ -216,6 +216,10 @@
     [
       "Wie lerne ich unregelmäßige Verben am besten?",
       "Lerne immer drei Formen zusammen: Präsens (er/sie), Präteritum und Perfekt mit haben oder sein. Übe danach mit dem Quiz."
+    ],
+    [
+      "Was ist der Unterschied zwischen liegen und legen?",
+      "liegen, stehen, sitzen, hängen (hing) sagen, wo etwas ist (wo? + Dativ). legen, stellen, setzen, hängen (hängte) sagen, wohin man etwas bringt (wohin? + Akkusativ): Das Buch liegt auf dem Tisch. Ich lege das Buch auf den Tisch."
     ]
   ],
   "diktat": [
@@ -249,7 +253,7 @@
   "ueben": [
     [
       "Was kann ich hier üben?",
-      "Sprechen und Schreiben: Bilder beschreiben und Briefe schreiben im Stil des DTZ, Sprechaufgaben B2 mit Musterantworten, Sprechen für telc B2 und das Spiel „Gemeinsam planen“."
+      "Satz-Puzzle, Grammatik nach Thema, Diktat (auch mit Mikrofon), Aussprache mit Hör-Diktat, Hören, Lesen, Sprechen und Schreiben im Stil von DTZ, telc und DTB."
     ],
     [
       "Kostet das Üben etwas?",
@@ -284,13 +288,13 @@
       "stand": "11.12.2026"
     },
     "dtz-30-tage": {
-      "text": "„DTZ in 30 Tagen“ ist ein kostenloser Lernplan für den Deutsch-Test für Zuwanderer (A2–B1). Du lernst 30 Tage lang täglich 20 bis 40 Minuten und übst Hören, Lesen, Schreiben und Sprechen im Stil der Prüfung. Dazu kommen sechs Probeprüfungen mit Uhr. Den Plan hat ein DTZ-Prüfer geschrieben.",
+      "text": "„DTZ in 30 Tagen“ ist ein kostenloser Lernplan für den Deutsch-Test für Zuwanderer (A2–B1). Du lernst 30 Tage lang täglich 20 bis 40 Minuten und übst Hören, Lesen, Schreiben und Sprechen im Stil der Prüfung. Dazu kommen drei komplette Probeprüfungen mit Uhr, jeweils schriftlich und mündlich. Den Plan hat ein DTZ-Prüfer geschrieben.",
       "ld": {
         "@type": "Course",
         "name": "DTZ in 30 Tagen: Lernplan für den Deutsch-Test für Zuwanderer",
         "educationalLevel": "A2–B1"
       },
-      "stand": "11.12.2026"
+      "stand": "18.12.2026"
     },
     "b1-30-tage": {
       "text": "„B1 in 30 Tagen“ ist ein kostenloser Lernplan für telc Deutsch B1 oder den Deutsch-Test für den Beruf B1. Du lernst meist 30 bis 60 Minuten am Tag, beginnst mit einem Einstiegstest und endest mit einer Generalprobe mit Uhr. Jeder Tag hat konkrete Aufgaben und einen Tipp. Den Plan hat ein telc-Prüfer geschrieben.",
@@ -368,8 +372,8 @@
       "stand": "11.12.2026"
     },
     "spiele": {
-      "text": "Die Lernspiele von Deutsch mit Dennis sind kurze Online-Spiele zum Deutschlernen. Es gibt über 30 kostenlose Spiele: Du übst der, die, das, Satzbau, Uhrzeit, Verben und Fragen zum Einbürgerungstest. Alle laufen im Browser auf Handy und Computer, ohne Anmeldung. Dazu kommen drei Spiele mit Geschichte: Lino läuft, Neu in Deutschland und Mikula.",
-      "stand": "11.12.2026"
+      "text": "Die Lernspiele von Deutsch mit Dennis sind kurze Online-Spiele zum Deutschlernen. Es gibt über 30 kostenlose Spiele: Du übst der, die, das, Satzbau, Uhrzeit, Verben und Fragen zum Einbürgerungstest. Neu: „Wörter wischen“ mit Karteikarten A1–C1. Alle laufen im Browser auf Handy und Computer, ohne Anmeldung. Dazu kommen drei Spiele mit Geschichte: Lino läuft, Neu in Deutschland und Mikula.",
+      "stand": "18.12.2026"
     },
     "lernpakete": {
       "text": "Die Lernpakete von Deutsch mit Dennis sind ausführliche PDF-Hefte zum Ausdrucken. Es gibt Pakete für Lernende (DTZ, B2 Beruf, „Leben in Deutschland“) und für Lehrkräfte, jeweils mit Musterlösungen. Auf jeder Paketseite stehen Niveau, Seitenzahl, Preis und Inhalt. Die Übungen auf der Website bleiben unabhängig davon kostenlos.",

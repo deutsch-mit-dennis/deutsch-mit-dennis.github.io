@@ -218,7 +218,7 @@ SECTIONS = [
     ('ueben', 'Deutsch üben: Grammatik, Diktat, Sprechen, Schreiben', 'Alle Übungen an einem Ort: Grammatik nach Thema, Diktat, Sprechen und Schreiben mit Sofort-Korrektur, Hören und Lesen – kostenlos, ohne Anmeldung.'),
     ('hoeren', 'Hörverstehen üben: DTZ, DTB B1 und B2 online', 'Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.'),
     ('lesen', 'Deutsch lesen: 4 Lesebücher A1–C1 und Lesetraining', '4 kostenlose Lesebücher mit Geschichten aus einem Haus in Essen (A1–A2, B1, B2, C1) – mit Worterklärungen, Übungen, Lösungen und PDF. Dazu Lesetraining wie im DTZ und DTB.'),
-    ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–B2', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
+    ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–C1', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
     ('bild', 'Bildbeschreibung DTZ: Beispiele, Redemittel', 'Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.'),
     ('challenge', 'Tages-Challenge: 10 Aufgaben, jeden Tag neu', 'Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?'),
     ('diktat', 'Deutsch Diktat online üben: A1 bis B2', 'Diktat für Deutschlernende: Sätze von A1 bis B2 hören, schreiben und sofort kontrollieren – für B1 und B2 auch mit Mikrofon. Kostenlos, ohne Anmeldung.'),
@@ -299,10 +299,10 @@ def words_html(W, more):
 
 
 if X.get('words'):
-    EXTRA['b2-woerter'] = words_html(X['words'], 'Mehr für B2: <a href="/niveau/b2/">alles für B2</a> · <a href="/ueben/sprechen/b2/">Sprechaufgaben B2</a> · <a href="/beruf-b2/">Deutsch im Beruf B2</a>.')
-MORE = {'b1-woerter': 'Mehr für B1: <a href="/niveau/b1/">alles für B1</a> · <a href="/b1-30-tage/">B1 in 30 Tagen</a>.',
-        'dtz-woerter': 'Mehr für den DTZ: <a href="/dtz-30-tage/">DTZ in 30 Tagen</a> · <a href="/niveau/a2/">alles für A2</a>.',
-        'a1-woerter': 'Mehr für Anfänger: <a href="/niveau/a1/">alles für A1</a> · <a href="/berufe/">Berufe A1 mit der/die und Plural</a> · <a href="/niveau/a0/">ganz neu anfangen (A0)</a>.'}
+    EXTRA['b2-woerter'] = words_html(X['words'], 'Mehr für B2: <a href="/niveau/b2/">alles für B2</a> · <a href="/ueben/sprechen/b2/">Sprechaufgaben B2</a> · <a href="/beruf-b2/">Deutsch im Beruf B2</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.')
+MORE = {'b1-woerter': 'Mehr für B1: <a href="/niveau/b1/">alles für B1</a> · <a href="/b1-30-tage/">B1 in 30 Tagen</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.',
+        'dtz-woerter': 'Mehr für den DTZ: <a href="/dtz-30-tage/">DTZ in 30 Tagen</a> · <a href="/niveau/a2/">alles für A2</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.',
+        'a1-woerter': 'Mehr für Anfänger: <a href="/niveau/a1/">alles für A1</a> · <a href="/berufe/">Berufe A1 mit der/die und Plural</a> · <a href="/niveau/a0/">ganz neu anfangen (A0)</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.'}
 for r, W in (X.get('w') or {}).items():
     if W:
         EXTRA[r] = words_html(W, MORE[r])
@@ -319,7 +319,10 @@ GAME_KW = {
     'lid-staat': 'Politik in Deutschland üben', 'alltag-formular': 'Formulare ausfüllen üben',
     'berufe-a1': 'Berufe auf Deutsch üben',
 }
-GAME_OG = {'berufe-a1': 'berufe.jpg'}  # own preview image instead of spiele.jpg
+GAME_OG = {'berufe-a1': 'berufe.jpg', 'karteikarten': 'karteikarten.jpg'}  # own preview image instead of spiele.jpg
+_kk_n = sum(v['n'] for v in json.load(open(os.path.join(R, 'spiele', 'karten', 'index.json'), encoding='utf-8'))['levels'].values())
+card('Wörter wischen: Karteikarten A1–C1', f'{_kk_n} deutsche Vokabeln mit Artikel, Plural und Beispielsatz. Nach rechts: kann ich. Nach links: noch mal. Kostenlos.',
+     os.path.join(R, O, 'karteikarten.jpg'), kicker='Lernspiel · Deutsch mit Dennis')
 GAME_BACK = {'berufe-a1': ('/berufe/', 'Zuerst die Liste: Berufe mit Artikel und Plural')}
 CAT_TXT = {'basis': 'Wörter und Grammatik', 'alltag': 'Alltag: Reisen, Einkaufen, Ämter', 'dtz': 'Prüfung DTZ',
            'b2': 'Beruf und Prüfung B1–B2', 'lid': 'Test „Leben in Deutschland“ und Einbürgerungstest', 'abenteuer': 'Abenteuer'}
@@ -454,7 +457,8 @@ SECTIONS = [(r, t, re.sub(r'^\d+ unregelm', f'{len(DV["v"])} unregelm', d)) for 
 EXTRA['verben'] = (f'\n<p>Unregelmäßige Verben ändern den Vokal oder haben besondere Formen: gehen – ging – ist gegangen. Lerne immer drei Formen zusammen: Präsens (er/sie), Präteritum und Perfekt mit haben oder sein. Hier stehen {len(DV["v"])} wichtige Verben nach Niveau, dazu ein Quiz mit 10 Aufgaben.</p>\n'
     + ''.join(f'<h2>Unregelmäßige Verben {lv}</h2>\n<table><thead><tr><th>Infinitiv</th><th>Präsens (er/sie)</th><th>Präteritum</th><th>Perfekt</th><th>Beispiel</th></tr></thead><tbody>'
               + ''.join(f'<tr><td>{esc(v["inf"])}</td><td>{esc(v["pr"])}</td><td>{esc(v["prt"])}</td><td>{esc(v["perf"])}</td><td>{esc(v["ex"])}</td></tr>' for v in DV['v'] if v['level'] == lv) + '</tbody></table>\n' for lv in ('A1', 'A2', 'B1', 'B2'))
-    + '<p>Regeln dazu: <a href="/grammatik/a1-perfekt/">Perfekt</a> · <a href="/grammatik/b1-praeteritum/">Präteritum</a> · <a href="/antworten/unregelmaessige-verben-lernen/">Wie lernt man unregelmäßige Verben?</a></p>\n')
+    + '<p>Regeln dazu: <a href="/grammatik/a1-perfekt/">Perfekt</a> · <a href="/grammatik/b1-praeteritum/">Präteritum</a> · <a href="/antworten/unregelmaessige-verben-lernen/">Wie lernt man unregelmäßige Verben?</a></p>\n'
+    + '<p>liegen oder legen, stehen oder stellen? <a href="/antworten/liegen-oder-legen-unterschied/">Der Unterschied kurz erklärt</a> · <a href="/grammatik/a2-wechselpraepositionen/">Wechselpräpositionen: wo? und wohin?</a> · <a href="/spiele/wowohin/">Spiel: Wo oder wohin?</a></p>\n')
 EXTRA['diktat'] = (f'\n<p>So geht das Diktat: Du hörst einen Satz so oft, wie du willst. Dann schreibst du den ganzen Satz oder nur die fehlenden Wörter. Du siehst sofort, welches Wort falsch ist. Es gibt {sum(len(l) for l in DV["d"].values())} Sätze. Eine Runde hat 5 Sätze. Satzzeichen zählen nicht, große und kleine Buchstaben schon. Die Aufnahmen sind mit KI-Stimmen gesprochen.</p>\n'
     + ''.join(f'<h2>Diktat {lv}: Beispiele</h2>\n<ul>' + ''.join(f'<li>{esc(t)}</li>' for t, _ in l[:6]) + f'</ul>\n<p><a href="/#diktat/{lv}">Diktat {lv} starten</a> ({len(l)} Sätze)</p>\n' for lv, l in DV['d'].items())
     + '<h2>Nachsprechen</h2>\n<p>Nach jedem Satz kannst du ihn laut nachsprechen. Mit „Sprechen“ zeigt die Seite, was sie verstanden hat – ohne Note, denn die Spracherkennung irrt sich manchmal. Dafür kann dein Browser deine Stimme an seinen Anbieter senden (Chrome: Google, Edge: Microsoft, Safari: Apple). Mit „Aufnehmen“ bleibt deine Aufnahme auf deinem Gerät, und du vergleichst selbst.</p>\n'
@@ -688,7 +692,7 @@ def lb_og(b):
     card(b['title'], f'Lesebuch Deutsch {b["level"]}: 10 Geschichten mit Worterklärungen, Übungen und PDF. Kostenlos.', out, pic=sq, kicker='Lesebuch · Holunderhof 7')
 EXTRA['vorbereitung'] = '\n<h2>Deine Prüfung</h2>\n' + link_list([('/vorbereitung/telc-b1/', 'telc Deutsch B1'), ('/vorbereitung/telc-b2/', 'telc Deutsch B2'), ('/vorbereitung/dtb-b1/', 'DTB B1'), ('/vorbereitung/dtb-b2/', 'DTB B2'), ('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2')]) + answer_html('pruefung', 'Häufige Fragen kurz erklärt')
 EXTRA['ueben'] = ('\n<h2>Sprechen und Schreiben</h2>\n' + link_list([('/bild/', 'Bildbeschreibung (DTZ)'), ('/dtz-schreiben/', 'Briefe schreiben (DTZ)'), ('/ueben/schreiben/', 'Schreiben A2 und B1: Satz verbessern, Nachricht beantworten'), ('/ueben/sprechen/b2/', 'Sprechaufgaben B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2'), ('/spiele/planen/', 'Gemeinsam planen (Spiel)')])
-                  + '<h2>Wörter, Hören und Grammatik</h2>\n' + link_list(WORDS + [('/diktat/', 'Diktat'), ('/verben/', 'Unregelmäßige Verben'), ('/hoeren/', 'Hören'), ('/lesen/', 'Lesen'), ('/grammatik/', 'Grammatik')]))
+                  + '<h2>Wörter, Hören und Grammatik</h2>\n' + link_list(WORDS + [('/spiele/karteikarten/', 'Wörter wischen: Karteikarten A1–C1'), ('/diktat/', 'Diktat'), ('/diktat/tippfehler/', 'Tippfehler finden (B1–B2)'), ('/verben/', 'Unregelmäßige Verben'), ('/laute/', 'Aussprache mit Hör-Diktat'), ('/hoeren/', 'Hören'), ('/hoeren/telefonnotiz/', 'Telefonnotiz (DTB)'), ('/lesen/', 'Lesen'), ('/grammatik/', 'Grammatik'), ('/grammatik/rechtschreibung/', 'Rechtschreibung: das/dass, ss/ß')]))
 EXTRA['lernpakete'] = '\n<h2>Alle Lernpakete</h2>\n<ul>' + ''.join(f'<li><a href="/lernpakete/{k["id"]}/">{esc(k["title"])}</a> ({esc(k["level"])}, {k["pages"]} Seiten PDF{", " + esc(k["price"]) if k.get("price") else ""}) – {esc(k["desc"])}</li>\n' for k in P) + '</ul>\n'
 
 

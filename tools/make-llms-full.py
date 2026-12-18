@@ -20,6 +20,13 @@ NAMES = {
     'hoeren': 'Hören', 'lesen': 'Lesen', 'lesebuch': 'Lesebücher', 'ueben': 'Üben', 'spiele': 'Lernspiele', 'lieder': 'Lieder',
     'lid': 'Leben in Deutschland (Einbürgerungstest)', 'lernpakete': 'Lernpakete', 'material': 'Arbeitsblätter',
     'kurstagebuch': 'Kurstagebuch', 'ueber-mich': 'Über mich', 'impressum': 'Impressum', 'datenschutz': 'Datenschutz',
+    'a1-woerter': 'Wortschatz', 'b1-woerter': 'Wortschatz', 'b2-woerter': 'Wortschatz', 'dtz-woerter': 'Wortschatz',
+    'b1-30-tage': 'Lernpläne 30 Tage', 'b2-30-tage': 'Lernpläne 30 Tage', 'dtz-30-tage': 'Lernpläne 30 Tage',
+    'laute': 'Aussprache', 'verben': 'Unregelmäßige Verben', 'diktat': 'Diktat', 'berufe': 'Berufe A1',
+    'beruf-b2': 'Deutsch im Beruf B2', 'bild': 'Bild beschreiben (DTZ)', 'challenge': 'Tages-Challenge',
+    'einstufungstest': 'Einstufungstest', 'fehlerheft': 'Fehlerheft', 'kahoot': 'Kahoot-Quiz', 'mikula': 'Mikula',
+    'mikula-buch': 'Mikula', 'sprachbausteine': 'Sprachbausteine (telc)', 'telc-b2-sprechen': 'telc B2 Sprechen',
+    'videos': 'Videos', 'witz': 'Witz des Tages',
 }
 
 
@@ -48,16 +55,19 @@ def main():
         if not title:
             continue
         top = rel.split('/')[0] if '/' in rel else ''
-        groups.setdefault(top, []).append((title, u, desc))
+        # group by readable name, so folders with the same name (lektion, lektionen) form one section
+        groups.setdefault(NAMES.get(top, top), []).append((title, u, desc))
     base = open(os.path.join(R, 'llms.txt'), encoding='utf-8').read().rstrip()
     # answers with facts and sources (long, so not in llms.txt): written by tools/make-answer-pages.py
     fa = os.path.join(R, 'tools', 'llms-antworten.md')
     facts = ['---', '', open(fa, encoding='utf-8').read().rstrip(), ''] if os.path.exists(fa) else []
+    if facts:  # the short answer list in llms.txt would repeat the detailed one from llms-antworten.md
+        base = re.sub(r'\n*<!-- antworten:start.*?<!-- antworten:end -->\n*', '\n\n', base, flags=re.S).strip()
     out = [base, ''] + facts + ['---', '', '# Alle Seiten (vollständige Liste)', '',
            f'Automatisch aus der Sitemap erzeugt ({sum(len(v) for v in groups.values())} Seiten, dazu {pdfs} Arbeitsblätter als PDF). '
            'Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.', '']
-    for top, items in groups.items():
-        out.append(f'## {NAMES.get(top, top)}')
+    for name, items in groups.items():
+        out.append(f'## {name}')
         out += [f'- [{t}]({u})' + (f': {d}' if d else '') for t, u, d in items]
         out.append('')
     text = '\n'.join(out).rstrip() + '\n'

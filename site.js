@@ -319,10 +319,10 @@
   const HOME_TILES = [
     ['music', '#lieder/playlist/alle/start', 'kopfhoerer', 'Musik hören', 'Lieder zum Mitsingen'],
     ['learn', null, 'kompass', 'Lernen', 'Kurs Schritt für Schritt'],
-    ['practice', '#ueben', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
-    ['play', '#spiele', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
-    ['exam', '#pruefung', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.'],
-    ['read', '#lesen', 'buecher', 'Lesen', '4 Bücher mit Geschichten']
+    ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
+    ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
+    ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Leben in D.'],
+    ['read', '/lesen/', 'buecher', 'Lesen', '4 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
   function homeStand() {

@@ -18,6 +18,8 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Wie bildet man indirekte Fragen auf Deutsch?](https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/): Eine indirekte Frage beginnt mit einem Einleitungssatz wie „Können Sie mir sagen, …“ oder „Wissen Sie, …“. Bei W-Fragen bleibt das Fragewort: „Können Sie mir sagen, wann der Kurs beginnt?“ Bei Ja/Nein-Fragen steht „ob“: „Wissen Sie, ob der Bus hier hält?“ Das Verb steht am Ende. So fragst du höflich, zum Beispiel am Telefon oder beim Amt.
 - [Was ist der Unterschied zwischen obwohl, trotzdem und deshalb?](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/): obwohl und trotzdem nennen einen Gegensatz, deshalb nennt eine Folge. obwohl beginnt einen Nebensatz, das Verb steht am Ende: „Ich gehe spazieren, obwohl es regnet.“ trotzdem und deshalb stehen im Hauptsatz, oft auf Platz 1, dann kommt sofort das Verb: „Es regnet. Trotzdem gehe ich spazieren.“ Sie können auch direkt nach dem Verb stehen: „Ich nehme deshalb den Bus.“
 - [Wann schreibt man „das“ und wann „dass“?](https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/): „dass“ mit ss verbindet zwei Sätze: „Ich glaube, dass er kommt.“ „das“ mit einem s ist ein Artikel (das Haus) oder bedeutet „welches“ oder „dieses“: „das Haus, das wir kaufen“. Mit der Probe findest du es heraus: Passt „welches“ oder „dieses“? Dann schreibst du „das“.
+- [Liegen oder legen, stehen oder stellen – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/liegen-oder-legen-unterschied/): liegen, stehen, sitzen und hängen (hing) sagen, wo etwas ist: Frage „wo?“, danach Dativ – „Das Buch liegt auf dem Tisch.“ legen, stellen, setzen und hängen (hängte) sagen, wohin man etwas bringt: Frage „wohin?“, danach Akkusativ – „Ich lege das Buch auf den Tisch.“ Kurz: Wer etwas bewegt, braucht legen, stellen, setzen oder hängen (hängte).
+- [Wie lerne ich deutsche Vokabeln am besten?](https://deutsch-mit-dennis.de/antworten/deutsche-vokabeln-lernen-karteikarten/): Lerne jedes Nomen mit Artikel und Plural (der Tisch, die Tische) und jedes Wort in einem Beispielsatz. Übe in kurzen Runden und wiederhole die schwierigen Wörter an den nächsten Tagen – so wie mit einem Karteikasten. Kostenlos geht das auf Deutsch mit Dennis mit „Wörter wischen“: 1315 Karteikarten von A1 bis C1, ohne Anmeldung.
 
 ### Wichtige Fakten nach Thema (jede Zahl aus der genannten Quelle)
 
@@ -171,5 +173,18 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Probe: Passt „welches“ oder „dieses“? Dann schreibt man das. (Quelle: deutsch-mit-dennis.de/grammatik/rechtschreibung/)
 - Groß oder klein: Nomen, Satzanfang und die Anrede Sie schreibt man groß · auch Verben und Adjektive als Nomen: beim Essen, alles Gute (Quelle: deutsch-mit-dennis.de/grammatik/rechtschreibung/)
 - ss oder ß: nach langem Vokal und nach ei, au, eu steht ß (die Straße, heißen) · nach kurzem Vokal ss (der Fluss, essen) (Quelle: deutsch-mit-dennis.de/grammatik/rechtschreibung/)
+
+#### liegen oder legen – Stand: 18.12.2026 – https://deutsch-mit-dennis.de/antworten/liegen-oder-legen-unterschied/
+- liegen – legen: Das Buch liegt auf dem Tisch (hat gelegen, wo? + Dativ) · Ich lege das Buch auf den Tisch (habe gelegt, wohin? + Akkusativ) (Quelle: deutsch-mit-dennis.de/grammatik/a2-wechselpraepositionen/)
+- stehen – stellen: Das Rad steht vor dem Haus (hat gestanden, wo?) · Ich stelle das Rad vor das Haus (habe gestellt, wohin?) (Quelle: deutsch-mit-dennis.de/grammatik/a2-wechselpraepositionen/)
+- sitzen – setzen: Ich sitze neben meiner Kollegin (habe gesessen, wo?) · Ich setze mich neben meine Kollegin (habe mich gesetzt, wohin?) (Quelle: deutsch-mit-dennis.de/grammatik/a2-wechselpraepositionen/)
+- hängen – hängen: Die Uhr hängt über dem Sofa (hing, hat gehangen, wo?) · Ich hänge die Uhr über das Sofa (hängte, habe gehängt, wohin?) (Quelle: deutsch-mit-dennis.de/grammatik/a2-wechselpraepositionen/)
+
+#### Vokabeln lernen – Stand: 18.12.2026 – https://deutsch-mit-dennis.de/antworten/deutsche-vokabeln-lernen-karteikarten/
+- Nomen: immer mit Artikel und Plural lernen: der Tisch, die Tische (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
+- Beispielsatz: jedes Wort in einem Satz lernen, nicht allein (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
+- Kurze Runden: eine Runde in „Wörter wischen“ hat 20 Karten (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
+- Wiederholung: Wörter, die du noch übst, kommen in der Runde und an den nächsten Tagen wieder (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
+- Karteikarten: 1315 Karten: 232 für A1, 307 für A2, 298 für B1, 278 für B2, 200 für C1 (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
 
 Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die Behörde. Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.

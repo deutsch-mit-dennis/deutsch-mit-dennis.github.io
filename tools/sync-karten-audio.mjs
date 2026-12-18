@@ -23,8 +23,14 @@ const WRITE = process.argv.includes('--write'), PAKET = arg('paket', '1'), MAX =
 const norm = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const fnv = s => { let h = 0x811c9dc5; for (const b of Buffer.from(norm(s), 'utf8')) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return 't' + h.toString(16).padStart(8, '0'); };
 const plain = (s, hide) => norm(String(s ?? '').replace(/<v>.*?<\/v>/g, m => hide ? '' : m).replace(/<\/?[a-z]+>/g, ''));
-const front = c => c.k === 'F' ? plain(c.w, true) : plain(c.w);
-const backT = c => `${plain(c.w)}. ${c.say || c.b}`;
+// Spoken form - keep identical to spoken() in spiele/karteikarten.js (the game looks the recording up by fnv(spoken text)):
+// drop grammar hints "(aus + Dat.)" / "(WG)" and "…"; "der Kollege / die Kollegin" -> "der Kollege, die Kollegin";
+// other alternatives ("in Frage / infrage stellen") -> the first one.
+const spoken = s => { const t = String(s ?? '').replace(/\s*\([^)]*\)/g, '').replace(/…/g, ' ').replace(/\s+/g, ' ').trim(); const p = t.split(/\s*\/\s*/); return (p.every(x => /^(der|die|das) /.test(x)) ? p.join(', ') : p[0]).trim(); };
+// A fallback recording only counts when its text is already clean (an old "kommen (aus + Dat.)" recording is re-voiced).
+const clean = t => t === spoken(t);
+const front = c => spoken(c.k === 'F' ? plain(c.w, true) : plain(c.w));
+const backT = c => `${spoken(plain(c.w))}. ${c.say || c.b}`;
 
 const PLAN = { '1': { levels: ['a1', 'a2', 'b1', 'b2'], rec: [1] }, '2a': { levels: ['a1', 'b1'], rec: [2] }, '2b': { levels: ['a2', 'c1'], rec: [2], c1both: true } };
 const plan = PLAN[PAKET]; if (!plan) throw new Error('unknown --paket ' + PAKET);
@@ -39,7 +45,7 @@ for (const lv of levels) {
     const recs = lv === 'c1' && plan.c1both ? [1, 2] : plan.rec;
     for (const r of recs) {
       const text = r === 1 ? front(c) : backT(c);
-      const alt = r === 1 ? [c.q || '', plain(c.w)] : [`${plain(c.w)}. ${c.b}`];
+      const alt = (r === 1 ? [c.q || '', plain(c.w)] : [`${plain(c.w)}. ${c.b}`]).filter(t => r === 1 ? clean(t) : clean(plain(c.w)));
       total++;
       if ([text, ...alt].filter(Boolean).some(t => have.has(fnv(t)))) { covered++; continue; }
       const key = fnv(text); if (seen.has(key)) continue; seen.add(key);

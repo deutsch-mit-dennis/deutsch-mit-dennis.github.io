@@ -19,7 +19,7 @@ window.DMLazy = (() => {
     "spiele/brief.js?v=20261008e",
     "spiele/verben.js?v=20261008e",
     "spiele/artikel.js?v=20261111m",
-    "spiele/karteikarten.js?v=20261218m",
+    "spiele/karteikarten.js?v=20261218s",
     "spiele/memory.js?v=20261111m",
     "spiele/kit.js?v=20261014d",
     "spiele/arcade.js?v=20261028f",

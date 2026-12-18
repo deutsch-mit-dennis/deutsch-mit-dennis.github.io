@@ -18,6 +18,10 @@
   const ART = { der: ['kk-der', 'm'], die: ['kk-die', 'f'], das: ['kk-das', 'n'] };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const plain = (s, hide) => String(s ?? '').replace(/<v>.*?<\/v>/g, m => hide ? '' : m).replace(/<\/?[a-z]+>/g, '').replace(/\s+/g, ' ').trim();
+  // Spoken form for the recordings (keep identical to spoken() in tools/sync-karten-audio.mjs, else the key differs):
+  // drop grammar hints "(aus + Dat.)" / "(WG)" and "…"; "der Kollege / die Kollegin" -> "der Kollege, die Kollegin";
+  // other alternatives ("in Frage / infrage stellen") -> the first one.
+  const spoken = s => { const t = String(s ?? '').replace(/\s*\([^)]*\)/g, '').replace(/…/g, ' ').replace(/\s+/g, ' ').trim(); const p = t.split(/\s*\/\s*/); return (p.every(x => /^(der|die|das) /.test(x)) ? p.join(', ') : p[0]).trim(); };
   const fnv = s => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(String(s ?? '').replace(/\s+/g, ' ').trim())) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return 't' + h.toString(16).padStart(8, '0'); };
   const nK = n => n === 1 ? '1 Karte' : n + ' Karten';
   const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / DAY);
@@ -116,9 +120,9 @@
 
   // card text helpers
   const nounHtml = w => w.split(' / ').map(p => { const [a, ...r] = p.split(' '); return ART[a] ? `<span class="${ART[a][0]}">${esc(a)}<sup aria-hidden="true">${ART[a][1]}</sup></span> ${esc(r.join(' '))}` : esc(p); }).join(' / ');
-  const phrase = (w, hide) => esc(w).replace(/&lt;n&gt;(.*?)&lt;\/n&gt;/g, '$1').replace(/&lt;v&gt;(.*?)&lt;\/v&gt;/g, hide ? '<span class="kk-gap" aria-label="Lücke"></span>' : '<b class="kk-v">$1</b>');
-  const frontText = c => c.k === 'F' ? plain(c.w, true) : plain(c.w);
-  const backText = c => `${plain(c.w)}. ${c.say || c.b}`;
+  const phrase = (w, hide) => esc(hide ? w.replace(/\s+\/\s+[^<]*$/, '') : w).replace(/&lt;n&gt;(.*?)&lt;\/n&gt;/g, '$1').replace(/&lt;v&gt;(.*?)&lt;\/v&gt;/g, hide ? '<span class="kk-gap" aria-label="Lücke"></span>' : '<b class="kk-v">$1</b>');
+  const frontText = c => spoken(c.k === 'F' ? plain(c.w, true) : plain(c.w));
+  const backText = c => `${spoken(plain(c.w))}. ${c.say || c.b}`;
   const recKey = list => { for (const t of list) { const k = fnv(t); if (DM.ttsSrc && DM.ttsSrc(k)) return k; } return null; };
   const frontKey = c => recKey([frontText(c), c.q || '', plain(c.w)].filter(Boolean));
   const backKey = c => recKey([backText(c), `${plain(c.w)}. ${c.b}`]);

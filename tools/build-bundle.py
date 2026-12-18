@@ -137,7 +137,7 @@ def static_home(html):
         if t not in site:
             raise SystemExit('site.js home() changed – update HOME_TEXTS in tools/build-bundle.py:\n  ' + t[:90])
     li = ''.join(
-        f'<li><a class="dm-tile dm-tile-{k}" href="{href.strip(chr(39)) if href != "null" else "#kurs"}"'
+        f'<li><a class="dm-tile dm-tile-{k}" href="{href.strip(chr(39)) if href != "null" else "/kurs/"}"'
         + (" data-music-go onclick=\"try{sessionStorage.setItem('dmd.sunoSession','1')}catch(e){}\"" if k == 'music' else '')
         + f'><img src="assets/3d/{img}.webp" srcset="assets/3d/96/{img}.webp 96w, assets/3d/{img}.webp 192w" sizes="(min-width: 820px) 110px, 80px"'
         + f' alt="" width="96" height="96" aria-hidden="true" {"fetchpriority=" + chr(34) + "high" + chr(34) if i == 0 else "loading=" + chr(34) + "eager" + chr(34)}>'

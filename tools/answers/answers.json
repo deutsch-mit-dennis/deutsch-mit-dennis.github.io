@@ -15,7 +15,9 @@
     "uhrzeit": {"text": "Uhrzeit offiziell (Radio, Bahn, Termin): erst die Stunde, dann die Minuten. Im Alltag: nach, vor, Viertel, halb. 7:05 = sieben Uhr fünf = fünf nach sieben; 7:15 = sieben Uhr fünfzehn = Viertel nach sieben; 7:30 = sieben Uhr dreißig = halb acht; 7:45 = sieben Uhr fünfundvierzig = Viertel vor acht; 7:50 = sieben Uhr fünfzig = zehn vor acht; 9:30 = neun Uhr dreißig = halb zehn; 1:00 = ein Uhr (nicht „eins Uhr“), ohne „Uhr“: Es ist eins. halb zehn ist die halbe Stunde VOR zehn. Fragen: Wie spät ist es? / Wie viel Uhr ist es? Offiziell zählt man nach zwölf weiter: dreizehn Uhr, vierzehn Uhr … bis dreiundzwanzig Uhr; vierzehn Uhr fünfzehn, im Alltag Viertel nach zwei (nachmittags). Im Osten und Süden auch: viertel acht (Viertel nach sieben), dreiviertel acht (Viertel vor acht).", "page": "/grammatik/uhrzeit/", "name": "Deutsch mit Dennis – Die Uhrzeit: offiziell und im Alltag (Grammatik A1)", "stand": "2026-12-09"},
     "indirekte-fragen": {"text": "Höflich fragen mit einer indirekten Frage: Können Sie mir sagen, wann der Kurs beginnt? Wissen Sie, wo das Bürgeramt ist? Einleitungen: Können Sie mir sagen, … · Wissen Sie, … · Ich möchte wissen, … · Darf ich fragen, … Bei W-Fragen bleibt das Fragewort (wann, wo, wie viel). Bei Ja/Nein-Fragen steht ob: Können Sie mir sagen, ob der Bus hier hält? Das Verb steht am Ende. Mit Modalverb steht das Modalverb ganz am Ende: wo ich parken kann. Ein trennbares Verb steht am Ende zusammen: wann der Film anfängt. Nicht dass bei Ja/Nein-Fragen: ob. Nicht wenn bei der Zeit: wann.", "page": "/grammatik/b1-indirekte-fragen/", "name": "Deutsch mit Dennis – Höflich fragen: indirekte Fragen (Grammatik B1)", "stand": "2026-12-17"},
     "obwohl-trotzdem": {"text": "obwohl nennt einen Gegensatz und beginnt einen Nebensatz, das Verb steht am Ende: Ich gehe spazieren, obwohl es regnet. trotzdem nennt auch einen Gegensatz, steht aber im Hauptsatz: Es regnet. Trotzdem gehe ich spazieren. deshalb nennt eine Folge: Es regnet. Deshalb nehme ich den Bus. deshalb und trotzdem stehen oft auf Platz 1, dann kommt sofort das Verb (Es regnet. Trotzdem gehe ich spazieren.), oder sie stehen direkt nach dem Verb (Ich gehe trotzdem spazieren.). Steht der obwohl-Satz vorn, kommt danach sofort das Verb: Obwohl es regnet, gehe ich spazieren.", "page": "/grammatik/b1-obwohl-trotzdem/", "name": "Deutsch mit Dennis – obwohl, trotzdem, deshalb (Grammatik B1)", "stand": "2026-12-17"},
-    "das-dass": {"text": "dass verbindet zwei Sätze: Ich glaube, dass er kommt. das ist Artikel (das Haus) oder bedeutet welches oder dieses: das Haus, das wir kaufen. Probe: Passt welches oder dieses? Dann schreibt man das. Groß schreibt man Nomen, den Satzanfang und die Anrede Sie. Auch Verben und Adjektive als Nomen sind groß: beim Essen, alles Gute. Nach langem Vokal und nach ei, au, eu steht ß (die Straße, heißen), nach kurzem Vokal ss (der Fluss, essen).", "page": "/grammatik/rechtschreibung/", "name": "Deutsch mit Dennis – das oder dass, groß oder klein, ss oder ß (Grammatik B1)", "stand": "2026-12-17"}
+    "das-dass": {"text": "dass verbindet zwei Sätze: Ich glaube, dass er kommt. das ist Artikel (das Haus) oder bedeutet welches oder dieses: das Haus, das wir kaufen. Probe: Passt welches oder dieses? Dann schreibt man das. Groß schreibt man Nomen, den Satzanfang und die Anrede Sie. Auch Verben und Adjektive als Nomen sind groß: beim Essen, alles Gute. Nach langem Vokal und nach ei, au, eu steht ß (die Straße, heißen), nach kurzem Vokal ss (der Fluss, essen).", "page": "/grammatik/rechtschreibung/", "name": "Deutsch mit Dennis – das oder dass, groß oder klein, ss oder ß (Grammatik B1)", "stand": "2026-12-17"},
+    "karteikarten": {"text": "Wörter wischen: 1315 Karteikarten von A1 bis C1 (232 für A1, 307 für A2, 298 für B1, 278 für B2, 200 für C1) mit Artikel, Plural oder Formen und Beispielsatz. Eine Runde hat 20 Karten. Nach rechts wischen heißt „Kann ich“, nach links „Noch mal“. Wörter, die du noch übst, kommen in der Runde und an den nächsten Tagen wieder. Der Lernstand gilt auch auf den Wörter-Seiten.", "page": "/spiele/karteikarten/", "name": "Deutsch mit Dennis – Wörter wischen (Karteikarten A1–C1)", "stand": "2026-12-18"},
+    "wo-wohin": {"text": "Wo? → Dativ: Das Rad steht vor dem Haus. Wohin? → Akkusativ: Ich stelle das Rad vor das Haus. stehen, liegen, sitzen = Wo? · stellen, legen, sich setzen = Wohin? · hängen = Wo? oder Wohin? Der Brief liegt neben der Lampe. – Ich lege ihn neben die Lampe. Die Uhr hängt über dem Sofa. – Ich hänge sie über das Sofa.", "page": "/grammatik/a2-wechselpraepositionen/", "name": "Deutsch mit Dennis – Wechselpräpositionen: Wo? oder Wohin? (Grammatik A2)", "stand": "2026-12-18"}
   },
   "pages": [
     {
@@ -1408,6 +1410,209 @@
           "a": "Nach langem Vokal und nach ei, au, eu steht ß: „die Straße“, „heißen“. Nach kurzem Vokal steht ss: „der Fluss“, „essen“.",
           "ref": [
             "site:das-dass"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "liegen-oder-legen-unterschied",
+      "og": "verben",
+      "crumb": "liegen oder legen",
+      "h1": "Liegen oder legen, stehen oder stellen – was ist der Unterschied?",
+      "title": "liegen oder legen? stehen oder stellen? Einfach erklärt",
+      "desc": "liegen oder legen, stehen oder stellen, sitzen oder setzen, hängen: Wo? mit Dativ, wohin? mit Akkusativ – mit Perfekt, Beispielsätzen und Übungen.",
+      "answer": "liegen, stehen, sitzen und hängen (hing) sagen, wo etwas ist: Frage „wo?“, danach Dativ – „Das Buch liegt auf dem Tisch.“ legen, stellen, setzen und hängen (hängte) sagen, wohin man etwas bringt: Frage „wohin?“, danach Akkusativ – „Ich lege das Buch auf den Tisch.“ Kurz: Wer etwas bewegt, braucht legen, stellen, setzen oder hängen (hängte).",
+      "refs": [
+        "site:wo-wohin"
+      ],
+      "facts": [
+        {
+          "k": "liegen – legen",
+          "v": "Das Buch liegt auf dem Tisch (hat gelegen, wo? + Dativ) · Ich lege das Buch auf den Tisch (habe gelegt, wohin? + Akkusativ)",
+          "ref": [
+            "site:wo-wohin"
+          ]
+        },
+        {
+          "k": "stehen – stellen",
+          "v": "Das Rad steht vor dem Haus (hat gestanden, wo?) · Ich stelle das Rad vor das Haus (habe gestellt, wohin?)",
+          "ref": [
+            "site:wo-wohin"
+          ]
+        },
+        {
+          "k": "sitzen – setzen",
+          "v": "Ich sitze neben meiner Kollegin (habe gesessen, wo?) · Ich setze mich neben meine Kollegin (habe mich gesetzt, wohin?)",
+          "ref": [
+            "site:wo-wohin"
+          ]
+        },
+        {
+          "k": "hängen – hängen",
+          "v": "Die Uhr hängt über dem Sofa (hing, hat gehangen, wo?) · Ich hänge die Uhr über das Sofa (hängte, habe gehängt, wohin?)",
+          "ref": [
+            "site:wo-wohin"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So findest du das richtige Verb",
+        "ref": "site:wo-wohin",
+        "list": [
+          "Frag bei jedem Satz: Bewegt jemand etwas? Dann legen, stellen, setzen oder hängen (hängte).",
+          "Steht etwas nur an einem Ort? Dann liegen, stehen, sitzen oder hängen (hing).",
+          "Nach wo? kommt der Dativ (auf dem Tisch), nach wohin? der Akkusativ (auf den Tisch).",
+          "Lerne immer das Paar zusammen: liegen – legen, stehen – stellen.",
+          "Übe danach mit dem Spiel „Wo oder wohin?“ und den Übungen zu den Wechselpräpositionen."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/grammatik/a2-wechselpraepositionen/",
+          "t": "Wechselpräpositionen: Wo? oder Wohin?",
+          "d": "Regel, typische Fehler und Übungen mit Lösungen (A2)."
+        },
+        {
+          "href": "/spiele/wowohin/",
+          "t": "Spiel: Wo oder wohin?",
+          "d": "Räum das Zimmer auf und ergänze die Sätze."
+        },
+        {
+          "href": "/verben/",
+          "t": "Unregelmäßige Verben",
+          "d": "Liste mit Präsens, Präteritum, Perfekt und Quiz."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Heißt es „Ich lege das Handy auf den Tisch“ oder „auf dem Tisch“?",
+          "a": "„Ich lege das Handy auf den Tisch.“ legen heißt: Ich bringe es dorthin (wohin?), also Akkusativ. Danach sagst du: „Das Handy liegt auf dem Tisch.“ (wo?, Dativ)",
+          "ref": [
+            "site:wo-wohin"
+          ]
+        },
+        {
+          "q": "Ist „stehen“ oder „stellen“ richtig: „Ich … den Stuhl ans Fenster“?",
+          "a": "„Ich stelle den Stuhl ans Fenster.“ Du bewegst den Stuhl, also stellen. „stehen“ sagt nur, wo etwas ist: „Der Stuhl steht am Fenster.“",
+          "ref": [
+            "site:wo-wohin"
+          ]
+        },
+        {
+          "q": "Warum gibt es bei hängen zwei Formen?",
+          "a": "hängen ohne Objekt sagt, wo etwas ist: „Das Bild hing an der Wand.“ hängen mit Objekt sagt, wohin man etwas bringt: „Ich hängte das Bild an die Wand.“ Im Perfekt: hat gehangen und habe gehängt.",
+          "ref": [
+            "site:wo-wohin"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "deutsche-vokabeln-lernen-karteikarten",
+      "og": "spiele",
+      "crumb": "Vokabeln lernen",
+      "h1": "Wie lerne ich deutsche Vokabeln am besten?",
+      "title": "Deutsche Vokabeln lernen: so klappt es mit Karteikarten",
+      "desc": "Deutsche Vokabeln lernen: Nomen mit Artikel und Plural, Wörter im Beispielsatz, kurze Runden, Wiederholung nach Plan – kostenlos mit Karteikarten A1–C1.",
+      "answer": "Lerne jedes Nomen mit Artikel und Plural (der Tisch, die Tische) und jedes Wort in einem Beispielsatz. Übe in kurzen Runden und wiederhole die schwierigen Wörter an den nächsten Tagen – so wie mit einem Karteikasten. Kostenlos geht das auf Deutsch mit Dennis mit „Wörter wischen“: 1315 Karteikarten von A1 bis C1, ohne Anmeldung.",
+      "refs": [
+        "site:karteikarten"
+      ],
+      "facts": [
+        {
+          "k": "Nomen",
+          "v": "immer mit Artikel und Plural lernen: der Tisch, die Tische",
+          "ref": [
+            "site:karteikarten"
+          ]
+        },
+        {
+          "k": "Beispielsatz",
+          "v": "jedes Wort in einem Satz lernen, nicht allein",
+          "ref": [
+            "site:karteikarten"
+          ]
+        },
+        {
+          "k": "Kurze Runden",
+          "v": "eine Runde in „Wörter wischen“ hat 20 Karten",
+          "ref": [
+            "site:karteikarten"
+          ]
+        },
+        {
+          "k": "Wiederholung",
+          "v": "Wörter, die du noch übst, kommen in der Runde und an den nächsten Tagen wieder",
+          "ref": [
+            "site:karteikarten"
+          ]
+        },
+        {
+          "k": "Karteikarten",
+          "v": "1315 Karten: 232 für A1, 307 für A2, 298 für B1, 278 für B2, 200 für C1",
+          "ref": [
+            "site:karteikarten"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So lernst du Vokabeln mit Karteikarten",
+        "ref": "site:karteikarten",
+        "list": [
+          "Wähle dein Niveau in „Wörter wischen“.",
+          "Sag das Wort laut, bevor du die Karte umdrehst.",
+          "Wisch nach rechts, wenn du es kannst, nach links, wenn du es noch übst.",
+          "Mach jeden Tag eine kurze Runde, dann kommen die schwierigen Wörter wieder.",
+          "Schau dir die Wörter nach Themen auf den Wörter-Seiten an – dein Lernstand gilt auch dort."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/spiele/karteikarten/",
+          "t": "Wörter wischen: Karteikarten A1–C1",
+          "d": "Vokabeln mit Artikel, Plural, Beispielsatz und Vorlesen."
+        },
+        {
+          "href": "/a1-woerter/",
+          "t": "A1-Wörter nach Alltagsthemen",
+          "d": "Liste mit Themen und PDF."
+        },
+        {
+          "href": "/dtz-woerter/",
+          "t": "DTZ-Wörter (A2)",
+          "d": "Wortschatz für den Deutsch-Test für Zuwanderer."
+        },
+        {
+          "href": "/b1-woerter/",
+          "t": "B1-Wörter nach Prüfungsthemen",
+          "d": "Liste mit Themen und PDF."
+        },
+        {
+          "href": "/b2-woerter/",
+          "t": "B2-Wörter nach Prüfungsthemen",
+          "d": "Liste mit Themen und PDF."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Warum soll ich Nomen mit Artikel lernen?",
+          "a": "Weil man den Artikel auf Deutsch meistens nicht erraten kann. Wer „der Tisch, die Tische“ zusammen lernt, braucht später nicht zu raten.",
+          "ref": [
+            "site:karteikarten"
+          ]
+        },
+        {
+          "q": "Wie viele Wörter gibt es in „Wörter wischen“?",
+          "a": "1315 Karteikarten: 232 für A1, 307 für A2, 298 für B1, 278 für B2 und 200 für C1. Eine Runde hat 20 Karten.",
+          "ref": [
+            "site:karteikarten"
+          ]
+        },
+        {
+          "q": "Brauche ich eine Anmeldung?",
+          "a": "Nein. „Wörter wischen“ ist kostenlos und ohne Anmeldung. Dein Lernstand bleibt auf deinem Gerät.",
+          "ref": [
+            "site:karteikarten"
           ]
         }
       ]
