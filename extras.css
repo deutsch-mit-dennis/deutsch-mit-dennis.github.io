@@ -1234,6 +1234,8 @@ main h1 .dm-secshare svg{flex:none}
 .dm-mt-solo{max-width:460px}
 .dm-mt-note{margin:8px 0 0}
 .dm-mt-note a{display:inline-flex;align-items:center;min-height:44px}
+.dm-ex3-practice{margin-top:14px}
+.dm-ex3-more>.dm-mt-list{margin-top:6px}
 .dm-lid-pick{display:grid;gap:6px;max-width:460px;margin:0 0 10px;padding:10px 12px;border:2px solid var(--dm-line);border-radius:12px;background:#fff}
 .dm-lid-pick label{display:grid}
 .dm-lid-pick b{font-size:18px}

@@ -253,7 +253,7 @@
   "ueben": [
     [
       "Was kann ich hier üben?",
-      "Satz-Puzzle, Grammatik nach Thema, Diktat (auch mit Mikrofon), Aussprache mit Hör-Diktat, Hören, Lesen, Sprechen und Schreiben im Stil von DTZ, telc und DTB."
+      "Grammatik mit Satz-Puzzle, Wörter und Verben, Sprechen mit Aussprache, Schreiben sowie Hören und Diktat. Die Aufgaben passen zu DTZ, telc und DTB. Lesen findest du im eigenen Bereich „Lesen“."
     ],
     [
       "Kostet das Üben etwas?",
@@ -406,7 +406,7 @@
       "stand": "11.12.2026"
     },
     "ueben": {
-      "text": "Unter „Üben“ findest du alle Übungen an einem Ort: Satz-Puzzle, Grammatik nach Thema, Diktat und Aussprache, Hören und Lesen. Beim Sprechen helfen dir Satzanfänge und Beispiele zum Anhören, beim Schreiben vergleichst du deinen Text mit einem Muster. Alles ist kostenlos, läuft im Browser auf dem Handy und braucht keine Anmeldung.",
+      "text": "Unter „Üben“ findest du fünf Bereiche: Grammatik mit Satz-Puzzle, Wörter und Verben, Sprechen mit Aussprache, Schreiben sowie Hören und Diktat. Du wählst ein Niveau oder Thema und übst kurze Aufgaben mit sofortiger Rückmeldung. Lesen hat einen eigenen Bereich. Alles ist kostenlos, läuft im Browser auf dem Handy und braucht keine Anmeldung.",
       "stand": "18.12.2026"
     },
     "kurs": {

@@ -57,8 +57,11 @@
     ['lino', '#spiele/lino', '🏃', 'Lino läuft', 'Laufen, springen, Deutsch lernen'],
     ['mikula', '#spiele/mikula', '🧔', 'Mikula sucht den Weg', 'Abenteuer in deutschen Städten'],
     ['karteikarten', '#spiele/karteikarten', '🃏', 'Wörter wischen', 'Karteikarten A1–C1 mit Wiederholung'],   // 'Der, die, das' moved to "Alle Spiele" (2026-12-18)
-    ['challenge', '#challenge/start', '⚡', 'Tages-Challenge', '10 Aufgaben, 3 Minuten – jeden Tag neu']
+    ['challenge', '#challenge/start', '⚡', 'Tages-Challenge', '10 Aufgaben, 3 Minuten – jeden Tag neu'],
+    ['kahoot', '#kahoot', '🎲', 'Gemeinsam spielen', 'Für den Kurs oder zu Hause – mit Freunden spielen']   // Kahoot quizzes (not a registered game)
   ];
+  const FEAT = new Set(BIG.map(b => b[0]));   // featured on the first screen: left out of "Weitere Spiele"
+  const bigOk = id => id === 'kahoot' || (id === 'challenge' && window.DMChallenge) || games.some(g => g.id === id);
   const fits = (g, lv) => { const m = String(g.level || '').match(/[ABC][12]/g); if (!m) return true; const all = [...LV, 'C1', 'C2'], i = all.indexOf(lv); return all.indexOf(m[0]) <= i && i <= all.indexOf(m[m.length - 1]); };
   function hub(only) {
     stopAll();
@@ -67,7 +70,7 @@
     const s = get(), c = CATS.find(x => x.id === only);
     const tabCats = CATS.filter(k => games.some(g => catOf(g) === k.id));   // no empty tabs (e.g. 'dtz' without games)
     const section = k => {
-      const list = games.filter(g => catOf(g) === k.id && (!lv || fits(g, lv)));
+      const list = games.filter(g => catOf(g) === k.id && (!lv || fits(g, lv)) && (c || !FEAT.has(g.id)));
       if (!list.length) return '';
       return `<section class="sp-cat" id="sp-cat-${k.id}" aria-labelledby="sp-h-${k.id}">
         <h2 id="sp-h-${k.id}"><span aria-hidden="true">${k.icon}</span> ${esc(k.t)}</h2><p class="sp-cat-d">${esc(k.d)}</p>
@@ -75,10 +78,9 @@
     };
     DM.page(`${DM.crumbs([['Üben', '#ueben'], ['Lernspiele', c ? '#spiele' : null], ...(c ? [[c.t]] : [])])}
       <div class="dm-head"><h1>${c ? esc(c.t) : 'Lernspiele'}</h1>${c ? `<p class="dm-lead">${esc(c.d)}</p>` : ''}</div>
-      ${!c ? `<ul class="sp-big">${BIG.filter(([id]) => (id === 'challenge' && window.DMChallenge) || games.some(g => g.id === id)).map(([, href, ic, t, sub]) => `<li><a class="sp-bigtile" href="${href}"><span class="sp-ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${sub}</small></span><span class="sp-go" aria-hidden="true">▶</span></a></li>`).join('')}</ul>
-      <details class="dm-more sp-all"${allOpen ? ' open' : ''}><summary>Alle ${games.length + 1} Spiele<small>Nach Bereich und Niveau</small></summary>
-      <p class="dm-lead">Kurz, schnell und mit sofortiger Rückmeldung – auf dem Handy und am Computer. Ohne Anmeldung.</p>
-      ${window.DMChallenge ? DMChallenge.teaser() : ''}` : ''}
+      ${!c ? `<ul class="sp-big">${BIG.filter(([id]) => bigOk(id)).map(([, href, ic, t, sub]) => `<li><a class="sp-bigtile" href="${href}"><span class="sp-ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${sub}</small></span><span class="sp-go" aria-hidden="true">▶</span></a></li>`).join('')}</ul>
+      <details class="dm-more sp-all"${allOpen ? ' open' : ''}><summary>Weitere Spiele (${games.filter(g => !FEAT.has(g.id)).length})<small>Nach Bereich und Niveau</small></summary>
+      <p class="dm-lead">Kurz, schnell und mit sofortiger Rückmeldung – auf dem Handy und am Computer. Ohne Anmeldung.</p>` : ''}
       <div class="sp-filter-wrap"><nav class="sp-tabs" aria-label="Bereiche"><a href="#spiele"${!c ? ' aria-current="page"' : ''}>Alle</a>${tabCats.map(k => `<a href="#spiele/${k.id}"${c === k ? ' aria-current="page"' : ''}><span aria-hidden="true">${k.icon}</span> ${esc(k.t.split(':')[0].replace('Test „Leben in Deutschland“', 'Leben in Deutschland'))}</a>`).join('')}</nav></div>
       ${!c ? `<div class="lh-chips sp-lv-filter" role="group" aria-label="Niveau">${['Alle', ...LV].map(l => `<button type="button" data-lv="${l}" aria-pressed="${l === (lv || 'Alle')}">${l === 'Alle' ? 'Alle Niveaus' : l}</button>`).join('')}</div>` : ''}
       ${(c ? [c] : CATS).map(section).join('')}${!c ? '</details>' : ''}`, 'sp-page');

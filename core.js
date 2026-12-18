@@ -1907,8 +1907,11 @@ try {
     ['lino', '#spiele/lino', '🏃', 'Lino läuft', 'Laufen, springen, Deutsch lernen'],
     ['mikula', '#spiele/mikula', '🧔', 'Mikula sucht den Weg', 'Abenteuer in deutschen Städten'],
     ['karteikarten', '#spiele/karteikarten', '🃏', 'Wörter wischen', 'Karteikarten A1–C1 mit Wiederholung'],   // 'Der, die, das' moved to "Alle Spiele" (2026-12-18)
-    ['challenge', '#challenge/start', '⚡', 'Tages-Challenge', '10 Aufgaben, 3 Minuten – jeden Tag neu']
+    ['challenge', '#challenge/start', '⚡', 'Tages-Challenge', '10 Aufgaben, 3 Minuten – jeden Tag neu'],
+    ['kahoot', '#kahoot', '🎲', 'Gemeinsam spielen', 'Für den Kurs oder zu Hause – mit Freunden spielen']   // Kahoot quizzes (not a registered game)
   ];
+  const FEAT = new Set(BIG.map(b => b[0]));   // featured on the first screen: left out of "Weitere Spiele"
+  const bigOk = id => id === 'kahoot' || (id === 'challenge' && window.DMChallenge) || games.some(g => g.id === id);
   const fits = (g, lv) => { const m = String(g.level || '').match(/[ABC][12]/g); if (!m) return true; const all = [...LV, 'C1', 'C2'], i = all.indexOf(lv); return all.indexOf(m[0]) <= i && i <= all.indexOf(m[m.length - 1]); };
   function hub(only) {
     stopAll();
@@ -1917,7 +1920,7 @@ try {
     const s = get(), c = CATS.find(x => x.id === only);
     const tabCats = CATS.filter(k => games.some(g => catOf(g) === k.id));   // no empty tabs (e.g. 'dtz' without games)
     const section = k => {
-      const list = games.filter(g => catOf(g) === k.id && (!lv || fits(g, lv)));
+      const list = games.filter(g => catOf(g) === k.id && (!lv || fits(g, lv)) && (c || !FEAT.has(g.id)));
       if (!list.length) return '';
       return `<section class="sp-cat" id="sp-cat-${k.id}" aria-labelledby="sp-h-${k.id}">
         <h2 id="sp-h-${k.id}"><span aria-hidden="true">${k.icon}</span> ${esc(k.t)}</h2><p class="sp-cat-d">${esc(k.d)}</p>
@@ -1925,10 +1928,9 @@ try {
     };
     DM.page(`${DM.crumbs([['Üben', '#ueben'], ['Lernspiele', c ? '#spiele' : null], ...(c ? [[c.t]] : [])])}
       <div class="dm-head"><h1>${c ? esc(c.t) : 'Lernspiele'}</h1>${c ? `<p class="dm-lead">${esc(c.d)}</p>` : ''}</div>
-      ${!c ? `<ul class="sp-big">${BIG.filter(([id]) => (id === 'challenge' && window.DMChallenge) || games.some(g => g.id === id)).map(([, href, ic, t, sub]) => `<li><a class="sp-bigtile" href="${href}"><span class="sp-ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${sub}</small></span><span class="sp-go" aria-hidden="true">▶</span></a></li>`).join('')}</ul>
-      <details class="dm-more sp-all"${allOpen ? ' open' : ''}><summary>Alle ${games.length + 1} Spiele<small>Nach Bereich und Niveau</small></summary>
-      <p class="dm-lead">Kurz, schnell und mit sofortiger Rückmeldung – auf dem Handy und am Computer. Ohne Anmeldung.</p>
-      ${window.DMChallenge ? DMChallenge.teaser() : ''}` : ''}
+      ${!c ? `<ul class="sp-big">${BIG.filter(([id]) => bigOk(id)).map(([, href, ic, t, sub]) => `<li><a class="sp-bigtile" href="${href}"><span class="sp-ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${sub}</small></span><span class="sp-go" aria-hidden="true">▶</span></a></li>`).join('')}</ul>
+      <details class="dm-more sp-all"${allOpen ? ' open' : ''}><summary>Weitere Spiele (${games.filter(g => !FEAT.has(g.id)).length})<small>Nach Bereich und Niveau</small></summary>
+      <p class="dm-lead">Kurz, schnell und mit sofortiger Rückmeldung – auf dem Handy und am Computer. Ohne Anmeldung.</p>` : ''}
       <div class="sp-filter-wrap"><nav class="sp-tabs" aria-label="Bereiche"><a href="#spiele"${!c ? ' aria-current="page"' : ''}>Alle</a>${tabCats.map(k => `<a href="#spiele/${k.id}"${c === k ? ' aria-current="page"' : ''}><span aria-hidden="true">${k.icon}</span> ${esc(k.t.split(':')[0].replace('Test „Leben in Deutschland“', 'Leben in Deutschland'))}</a>`).join('')}</nav></div>
       ${!c ? `<div class="lh-chips sp-lv-filter" role="group" aria-label="Niveau">${['Alle', ...LV].map(l => `<button type="button" data-lv="${l}" aria-pressed="${l === (lv || 'Alle')}">${l === 'Alle' ? 'Alle Niveaus' : l}</button>`).join('')}</div>` : ''}
       ${(c ? [c] : CATS).map(section).join('')}${!c ? '</details>' : ''}`, 'sp-page');
@@ -5418,7 +5420,7 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261218r",
-    "ui-i18n-rows.js?v=20261218s"
+    "ui-i18n-rows.js?v=20261218t"
   ],
   "mini": [
     "mini-data.js?v=20261218m",
@@ -7139,22 +7141,15 @@ try {
 
   /* ---------- Üben: Übersicht ---------- */
   function practiceHub() {
+    // Since 2026-12-18: 5 areas only (Lesen, Lernspiele, Kahoot, Bild, Beruf B2 have their own area / sit under Prüfung)
     page(`${crumbs([['Üben']])}
-      <div class="dm-head"><h1>Üben</h1><p class="dm-lead">Sprechen, schreiben, hören und lesen – ohne Prüfungsdruck.</p></div>
-      ${window.DMChallenge ? DMChallenge.teaser() : ''}
+      <div class="dm-head"><h1>Üben</h1><p class="dm-lead">Grammatik, Wörter, Sprechen, Schreiben und Hören – ohne Prüfungsdruck.</p></div>
       <div class="dm-hub">
-        <section class="dm-card dm-hub-card"><h2>🧱 Satz-Puzzle</h2><p>Sätze aus Liedern, Hörtexten und dem Kurstagebuch: Bring die Teile in die richtige Reihenfolge.</p><a class="dm-btn" href="#satzpuzzle">Satz-Puzzle starten</a></section>
-        <section class="dm-card dm-hub-card"><h2>🧩 Grammatik nach Thema</h2><p>Ein Thema wählen, kurze Regel lesen, dann üben. Ohne Niveau.</p><a class="dm-btn" href="#grammatik">Grammatik üben</a></section>
-        <section class="dm-card dm-hub-card"><h2>👂 Diktat und Aussprache</h2><p>Satz hören und schreiben, mit dem Mikrofon nachsprechen – oder Laute und Satzmelodie üben.</p><div class="dm-pills">${LEVELS.map(k => `<a href="#diktat/${k}"><b>${k}</b></a>`).join('')}</div><p class="dm-row"><a class="dm-btn dm-btn-quiet" href="#diktat/B1/sprechen">🎤 Mikrofon-Diktat B1</a> <a class="dm-btn dm-btn-quiet" href="#diktat/B2/sprechen">🎤 Mikrofon-Diktat B2</a> <a class="dm-btn dm-btn-quiet" href="#laute">🗣️ Aussprache üben</a></p></section>
-        <section class="dm-card dm-hub-card"><h2>💼 Deutsch im Beruf B2</h2><p>8 Themen aus dem Berufssprachkurs: Bewerbung, Arbeitsvertrag, Besprechung, Beschwerde und mehr.</p><a class="dm-btn" href="#beruf-b2">Beruf B2 üben</a></section>
-        <section class="dm-card dm-hub-card"><h2>💬 Sprechen</h2><p>Kurze Situationen aus dem Alltag und Beruf. Mit Satzanfängen, Rückfrage und Beispiel zum Anhören.</p>${levelLinks('ueben/sprechen')}</section>
-        <section class="dm-card dm-hub-card"><h2>✍️ Schreiben</h2><p>Plane deinen Text, schreib ihn und vergleiche mit einem Muster. Dein Entwurf bleibt auf deinem Gerät gespeichert.</p>${levelLinks('ueben/schreiben')}<a class="dm-inline-link" href="#schreiben/bausteine">Schreib-Bausteine: Anrede, Gruß, Verbindungswörter</a><a class="dm-inline-link" href="/dtz-schreiben/">DTZ Schreiben: Vorbereitungspaket zur neuen A2-Regel</a></section>
-        <section class="dm-card dm-hub-card"><h2>🎧 Hören</h2><p>Hörtraining für DTZ und DTB B2 mit natürlichen Stimmen – plus kurze Texte zum Einstieg.</p><div class="dm-pills"><a href="#hoeren/dtz-1"><b>DTZ</b><small>5 Übungssätze</small></a><a href="#hoeren/b2-1"><b>DTB B2</b><small>4 Übungssätze</small></a><a href="#hoeren"><b>Alle</b><small>Übersicht</small></a></div></section>
-        <section class="dm-card dm-hub-card"><h2>📖 Lesen</h2><p>Mitteilungen, Anzeigen, E-Mails und Artikel verstehen – mit Fragen und Erklärungen.</p><div class="dm-pills"><a href="#lesen/alltag"><b>Alltag</b><small>A2–B1 · DTZ</small></a><a href="#lesen/beruf"><b>Beruf</b><small>B1–B2 · DTB</small></a></div></section>
-        <section class="dm-card dm-hub-card"><h2>🔤 Verben und Wörter</h2><p>Unregelmäßige Verben nachschlagen und üben. Eigene Wörter merken und wiederholen.</p><div class="dm-pills"><a href="#verben"><b>Verben</b></a><a href="#meine-woerter"><b>Meine Wörter</b></a><a href="#spiele/karteikarten"><b>Wörter wischen</b><small>A1–C1</small></a></div></section>
-        <section class="dm-card dm-hub-card"><h2>🎮 Lernspiele</h2><p>Über 30 Spiele – z. B. „Lino läuft“, „Mikula sucht den Weg nach Hause“ und „Neu in Deutschland“. Dazu Grammatik, Alltag, DTB B2 Beruf und „Leben in Deutschland“.</p><a class="dm-btn dm-btn-quiet" href="#spiele">Zu den Lernspielen</a></section>
-        <section class="dm-card dm-hub-card"><h2>🖼 Bild beschreiben</h2><p>Adjektivendungen und Relativsätze an Bildern üben – wie im DTZ, Teil Sprechen 2.</p><a class="dm-btn dm-btn-quiet" href="#bild">Zum Bild-Trainer</a></section>
-        <section class="dm-card dm-hub-card"><h2>🎲 Gemeinsam spielen</h2><p>Kahoot-Quiz für den Kurs oder zu Hause. Wörter und Redemittel festigen.</p><a class="dm-btn dm-btn-quiet" href="#kahoot">Zu den Kahoot-Quiz</a></section>
+        <section class="dm-card dm-hub-card"><h2>🧩 Grammatik</h2><p>Ein Thema wählen, kurze Regel lesen, dann üben. Oder Sätze aus Liedern und Hörtexten in die richtige Reihenfolge bringen.</p><p class="dm-row"><a class="dm-btn" href="#grammatik">Grammatik nach Thema</a> <a class="dm-btn dm-btn-quiet" href="#satzpuzzle">Satz-Puzzle: Sätze ordnen</a></p></section>
+        <section class="dm-card dm-hub-card"><h2>🔤 Wörter und Verben</h2><p>Unregelmäßige Verben nachschlagen und üben. Eigene Wörter merken und wiederholen.</p><div class="dm-pills"><a href="#verben"><b>Verben</b></a><a href="#meine-woerter"><b>Meine Wörter</b></a><a href="#spiele/karteikarten"><b>Wörter wischen</b><small>A1–C1</small></a></div></section>
+        <section class="dm-card dm-hub-card"><h2>💬 Sprechen</h2><p>Kurze Situationen aus dem Alltag und Beruf. Mit Satzanfängen, Rückfrage und Beispiel zum Anhören.</p>${levelLinks('ueben/sprechen')}<a class="dm-inline-link" href="#laute">🗣️ Aussprache üben: Laute und Satzmelodie</a></section>
+        <section class="dm-card dm-hub-card"><h2>✍️ Schreiben</h2><p>Plane deinen Text, schreib ihn und vergleiche mit einem Muster. Dein Entwurf bleibt auf deinem Gerät gespeichert.</p>${levelLinks('ueben/schreiben')}<a class="dm-inline-link" href="#schreiben/bausteine">Schreib-Bausteine: Anrede, Gruß, Verbindungswörter</a></section>
+        <section class="dm-card dm-hub-card"><h2>👂 Hören und Diktat</h2><p>Satz hören und schreiben – das Diktat gibt es für jedes Niveau. Dazu Hörtexte mit natürlichen Stimmen.</p><div class="dm-pills">${LEVELS.map(k => `<a href="#diktat/${k}"><b>${k}</b></a>`).join('')}</div><p class="dm-row"><a class="dm-btn dm-btn-quiet" href="#hoeren">🎧 Alle Hörtexte</a></p></section>
       </div>`);
   }
   const levelLinks = base => `<div class="dm-pills">${LEVELS.map(k => `<a href="#${base}/${k}"><b>${k}</b><small>${{ A1: 'Erste Sätze', A2: 'Alltag', B1: 'Begründen', B2: 'Beruf' }[k]}</small></a>`).join('')}</div>`;
@@ -7764,7 +7759,7 @@ try {
   const loadKahoots = () => kahootPromise ||= fetch('kahoot-feed.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).then(d => d.kahoots || []).catch(() => [])
     .then(feed => feed.length ? feed : (typeof kahootQuizzes !== 'undefined' ? kahootQuizzes.map(q => ({ title: q.title, url: q.url, qr: `material/kahoot/kahoot-${q.n}.png` })) : []));
   async function kahootPage() {
-    page(`${crumbs([['Üben', '#ueben'], ['Kahoot-Quiz']])}
+    page(`${crumbs([['Spielen', '#spiele'], ['Kahoot-Quiz']])}
       <div class="dm-head dm-head-art"><div><h1>Kahoot-Quiz</h1><p class="dm-lead">Spiel allein oder im Kurs: Öffne ein Quiz oder scanne den QR-Code mit dem Handy. Neue Quiz von meinem Kahoot-Profil erscheinen hier automatisch.</p></div><span class="dm-head-emoji" aria-hidden="true">🎲</span></div>
       <div class="dm-kgrid" id="dm-kgrid" aria-busy="true"><p class="dm-hint">Quiz werden geladen …</p></div>
       <div class="dm-row"><a class="dm-btn dm-btn-quiet" href="https://create.kahoot.it/profiles/28070f1f-b266-41cd-a90f-0e8f04c31f07" target="_blank" rel="noopener noreferrer">Mein Kahoot-Profil ↗</a><a class="dm-btn dm-btn-quiet" href="material/kahoot/alle-kahoot-qr-codes.pdf" download>QR-Codes als PDF</a></div>
@@ -7806,11 +7801,6 @@ try {
           ['🗣', 'Sprechen', [['#training/dtz-vorstellen', 'Teil 1: Sich vorstellen', 'Steckbrief und Nachfragen'], ['#training/dtz-bild', 'Teil 2: Bild beschreiben', 'Beschreiben und erzählen'], ['#bild', 'Teil 2: Bild-Trainer', '4 Bilder Schritt für Schritt – mit Musterbeschreibung'], ['#training/dtz-sprechen', 'Teil 3: Gemeinsam planen', 'Vorschlagen und einigen']]],
           ['🔤', 'Wörter', [['#dtz-woerter', 'DTZ-Wörter: Karteikarten', '8 Prüfungsthemen · Artikel, Plural, Beispielsatz']]],
           ['📅', 'Lernplan', [['#dtz-30-tage', 'DTZ in 30 Tagen', 'Fester Lernplan, jeden Tag 20–40 Minuten'], ['#lernweg/dtz', 'Mein Lernweg DTZ', 'Schritt für Schritt zur Prüfung']]]] },
-      lid: { label: 'Einbürgerung / LiD', h: 'Test „Leben in Deutschland“', p: 'Orientierungskurs und Einbürgerung · 33 Fragen in 60 Minuten', path: 'lid', color: 'mint', sim: 'lid',
-        groups: () => [
-          ['📚', 'Alle Fragen lernen', [['#lid', 'LiD-Trainer: alle 310 Fragen', 'Block für Block lernen, Fehler wiederholen']]],
-          ['🧭', 'Verstehen', [['#orientierungskurs', 'Deutschland verstehen', 'Demokratie, Geschichte, Zusammenleben – mit Missionen'], ['#videos/orientierung', 'LiD einfach erklärt (Videos)', 'Wahlen, Grundrechte, Bundestag']]],
-          ['🎲', 'Spielen', [['#spiele/lid', 'LiD-Spiele', 'Zeitstrahl, Wer macht was im Staat?'], ['#kahoot', 'LiD-Kahoot-Quiz', '3 Quiz · 54 Übungsfragen im Stil des Tests']]]] },
       telcb1: { label: 'telc B1', h: 'telc Deutsch B1 (Zertifikat Deutsch)', p: 'B1 allgemein · zum Beispiel für Einbürgerung, Ausbildung oder Arbeit', path: 'telcb1', color: 'sky', sim: 'telc-b1',
         w: 'Lesen, Sprachbausteine, Hören, Brief', m: 'Paarprüfung',
         groups: () => [
@@ -7852,46 +7842,42 @@ try {
           ['🔤', 'Wörter', [['#beruf-b2', 'Deutsch im Beruf B2', '8 Themen: Wörter, Sätze, Aufgaben'], ['#b2-woerter', 'B2-Wörter: Karteikarten', 'Arbeit, Kunden, Medien, Gesundheit'], ['#spiele/b2', 'Lernspiele B2', 'Nomen-Verb, Präpositionen, Konnektoren']]],
           ['📅', 'Lernplan und Tipps', [['#vorbereitung/dtb-b2', 'Aufbau und Strategien', 'Jeder Teil mit Fallen, Mini-Übung und Lernplan'], ['#pruefungsinfo/dtb-digital', 'Der DTB wird digital', 'Ab 01.05.2027 nur noch am Computer – was man üben sollte'], ['#b2-30-tage/dtb', 'B2 in 30 Tagen', 'Jeden Tag 30–60 Minuten, mit Generalprobe'], ['#material/pruefung/B2', 'DTB B2 als PDF', '13 Blätter zu allen Teilen – mit Lösungen']]]] }
     };
-    if (!T[tab]) tab = (T[mem.examTab] && mem.examTab !== 'lid') ? mem.examTab : 'dtz';
-    if (tab === 'lid') { location.replace('#lid'); return; }   // LiD has its own hub (lid-trainer.js); only an explicit #pruefung/lid is sent there
+    if (tab === 'lid') { location.replace('#lid'); return; }   // LiD has its own hub (lid-trainer.js, with the Bundesland choice); only an explicit #pruefung/lid is sent there
+    if (!T[tab]) tab = T[mem.examTab] ? mem.examTab : 'dtz';   // unknown tab or old stored 'lid' -> DTZ
     if (mem.examTab !== tab) { mem.examTab = tab; save(); }
     const t = T[tab], S = DM.sim;   // DM.sim: simulation.js (lazy group "sim", loaded for this route)
     // materials and videos only exist for some exams; match them by the exam name in the title
-    const mine = m => ({ dtz: /DTZ/, lid: /Leben in Deutschland|LiD/, telcb1: /telc.*B1/i, telcb2: /telc.*B2/i, dtbb1: /DTB/, dtbb2: /DTB/ })[tab].test(m.title);
+    const mine = m => ({ dtz: /DTZ/, telcb1: /telc.*B1/i, telcb2: /telc.*B2/i, dtbb1: /DTB/, dtbb2: /DTB/ })[tab].test(m.title);
 
-    /* 1) model tests */
-    let tests;
-    if (tab === 'lid') {
-      // LiD: one test, questions mixed anew each time. No Bundesland yet: the choice sits right above the start button
-      // (filled in below once lid-laender.js + lid-trainer.js are loaded); a started test shows "weiter" like the model tests
-      const ls = S ? S.status('lid') : {}, last = ls.last, run = ls.runWritten, land = (DM.store.lid || {}).land;
-      tests = `<div class="dm-mt-lid">
-        ${land || run ? '' : '<div class="dm-lid-pick" id="dm-lid-pick" hidden></div>'}
-        <a class="dm-mt-btn dm-mt-solo" id="dm-lid-go" href="#simulation/lid/schriftlich"><span aria-hidden="true">⏱</span><b>${run ? 'Probetest weitermachen' : 'Probetest starten'}</b><small>33 Fragen · 60 Min.${run ? '' : ' · jedes Mal neu gemischt'}${last ? ` · zuletzt ${last.pct} %` : ''}</small>${run ? `<em>⏸ Angefangen – weiter, noch ${S.mmss(run.left)} Min.</em>` : ''}</a>
-        <p class="dm-small dm-mt-note" id="dm-lid-note">${run ? 'Lieber einen neuen, neu gemischten Test? <a href="#simulation/lid">Neu beginnen</a>' : land ? 'Die 3 Länderfragen kommen aus deinem Bundesland. <a href="#simulation/lid">Bundesland ändern, Test als PDF</a>' : 'Ohne Bundesland nimmt der Test Nordrhein-Westfalen. <a href="#lid">Bundesland wählen</a>'}</p></div>`;
-    } else {
-      const fam = S ? S.family(t.sim) : [t.sim], min = S ? S.minutes(t.sim) : null;
-      const st = id => S ? S.status(id) : {};
-      const tick = ok => ok ? '<i class="dm-mt-ok" aria-label="gemacht">✓</i>' : '';
-      // open the test the learner is in the middle of, else the first one not yet done (written + oral)
-      const k = st => (st.runWritten || st.runOral) ? 0 : !(st.written && st.oral) ? 1 : 2;
-      const pick = fam.map(st).reduce((b, s, i, a) => k(s) < k(a[b]) ? i : b, 0);
-      const btn = (id, g, s) => {
-        const run = g === 'written' ? s.runWritten : s.runOral, done = g === 'written' ? s.written : s.oral;
-        const mins = !min ? '' : g === 'written' ? `${min.written} Min.` : `${min.oral} Min.${min.oralPrep ? ` (mit ${min.oralPrep} Min. Vorbereitung)` : ''}`;
-        return `<a class="dm-mt-btn" href="#simulation/${id}/${g === 'written' ? 'schriftlich' : 'muendlich'}"><span aria-hidden="true">${g === 'written' ? '📝' : '🗣'}</span><b>${g === 'written' ? 'Schriftlich' : 'Mündlich'}${tick(done)}</b>
-          <small>${x(g === 'written' ? t.w : t.m)}${mins ? ' · ' + mins : ''}</small>${run ? `<em>⏸ Angefangen – weiter, noch ${S.mmss(run.left)} Min.</em>` : ''}</a>`;
-      };
-      tests = `<div class="dm-mt-list">${fam.map((id, i) => {
-        const s = st(id), state = s.runWritten || s.runOral ? '⏸ angefangen' : s.written && s.oral ? '✓ schriftlich und mündlich gemacht' : s.written ? '✓ schriftlich gemacht' : s.oral ? '✓ mündlich gemacht' : 'noch nicht gemacht';
-        return `<details class="dm-mt-item" name="dm-mt"${i === pick ? ' open' : ''}>
-          <summary><span class="dm-mt-no" aria-hidden="true">${i + 1}</span><span class="dm-mt-t"><b>Modelltest ${i + 1}</b><small>${state}</small></span></summary>
-          <div class="dm-mt-pick">${btn(id, 'written', s)}${btn(id, 'oral', s)}</div>
-          <p class="dm-mt-more"><a href="#simulation/${id}">Mehr: einzelne Teile, als PDF ausdrucken, deine Ergebnisse</a></p></details>`;
-      }).join('')}</div>`;
-    }
+    /* Block 1: ONE main button = the next model test (the part the learner is in the middle of, else the first one not yet done).
+       Block 2: "Üben ohne Uhr" (folded). Block 3: "Mehr" (folded): all model tests, infos, PDFs, videos, overview. */
+    const fam = S ? S.family(t.sim) : [t.sim], min = S ? S.minutes(t.sim) : null;
+    const st = id => S ? S.status(id) : {};
+    const tick = ok => ok ? '<i class="dm-mt-ok" aria-label="gemacht">✓</i>' : '';
+    const k = s => (s.runWritten || s.runOral) ? 0 : !(s.written && s.oral) ? 1 : 2;
+    const pick = fam.map(st).reduce((b, s, i, a) => k(s) < k(a[b]) ? i : b, 0);
+    const minsOf = g => !min ? '' : g === 'written' ? `${min.written} Min.` : `${min.oral} Min.${min.oralPrep ? ` (mit ${min.oralPrep} Min. Vorbereitung)` : ''}`;
+    const btn = (id, g, s) => {
+      const run = g === 'written' ? s.runWritten : s.runOral, done = g === 'written' ? s.written : s.oral, mins = minsOf(g);
+      return `<a class="dm-mt-btn" href="#simulation/${id}/${g === 'written' ? 'schriftlich' : 'muendlich'}"><span aria-hidden="true">${g === 'written' ? '📝' : '🗣'}</span><b>${g === 'written' ? 'Schriftlich' : 'Mündlich'}${tick(done)}</b>
+        <small>${x(g === 'written' ? t.w : t.m)}${mins ? ' · ' + mins : ''}</small>${run ? `<em>⏸ Angefangen – weiter, noch ${S.mmss(run.left)} Min.</em>` : ''}</a>`;
+    };
+    // main button: the part in progress, else the part not yet done (a half-done test continues with its missing part)
+    const ps = st(fam[pick]);
+    const pickMode = ps.runWritten ? 'schriftlich' : ps.runOral ? 'muendlich' : !ps.written ? 'schriftlich' : !ps.oral ? 'muendlich' : 'schriftlich';
+    const pickG = pickMode === 'schriftlich' ? 'written' : 'oral', pickRun = pickG === 'written' ? ps.runWritten : ps.runOral;
+    const pickSub = pickRun ? `⏸ Angefangen – weiter, noch ${S.mmss(pickRun.left)} Min.` : `${pickG === 'written' ? t.w : t.m}${minsOf(pickG) ? ' · ' + minsOf(pickG) : ''}`;
+    const mainBtn = `<a class="dm-mt-btn dm-mt-solo" href="#simulation/${fam[pick]}/${pickMode}"><span aria-hidden="true">⏱</span><b>Modelltest ${pick + 1} starten</b><small>${x(pickSub)}</small></a>
+      <p class="dm-small dm-mt-note"><a href="#simulation/${fam[pick]}/${pickMode === 'schriftlich' ? 'muendlich' : 'schriftlich'}">${pickMode === 'schriftlich' ? '🗣 Mündlich' : '📝 Schriftlich'}</a></p>`;
+    const tests = `<div class="dm-mt-list">${fam.map((id, i) => {
+      const s = st(id), state = s.runWritten || s.runOral ? '⏸ angefangen' : s.written && s.oral ? '✓ schriftlich und mündlich gemacht' : s.written ? '✓ schriftlich gemacht' : s.oral ? '✓ mündlich gemacht' : 'noch nicht gemacht';
+      return `<details class="dm-mt-item" name="dm-mt"${i === pick ? ' open' : ''}>
+        <summary><span class="dm-mt-no" aria-hidden="true">${i + 1}</span><span class="dm-mt-t"><b>Modelltest ${i + 1}</b><small>${state}</small></span></summary>
+        <div class="dm-mt-pick">${btn(id, 'written', s)}${btn(id, 'oral', s)}</div>
+        <p class="dm-mt-more"><a href="#simulation/${id}">Mehr: einzelne Teile, als PDF ausdrucken, deine Ergebnisse</a></p></details>`;
+    }).join('')}</div>`;
 
-    /* 2) practice, grouped by exam part: one training = direct link, several = folded list */
+    /* practice, grouped by exam part: one training = direct link, several = folded list */
     const row = (ic, label, inner) => `<span class="dm-pr-ic" aria-hidden="true">${ic}</span><span class="dm-pr-t"><b>${x(label)}</b><small>${inner}</small></span>`;
     // the 📅 group (plans, strategies, PDFs) is not a training: not counted, labelled "Angebote"
     const groups = t.groups(), isPlan = ic => ic === '📅', nTrain = groups.reduce((a, g) => a + (isPlan(g[0]) ? 0 : g[2].length), 0);
@@ -7899,54 +7885,27 @@ try {
       ? `<a class="dm-pr-row" href="${items[0][0]}">${row(ic, label, `${x(items[0][1])}`)}</a>`
       : `<details class="dm-pr-row dm-pr-group"><summary>${row(ic, label, `${items.length} ${isPlan(ic) ? 'Angebote' : 'Trainings'}`)}</summary>
           <ul class="dm-pr-list">${items.map(([u, ti, d]) => `<li><a href="${u}"><b>${x(ti)}</b><small>${x(d)}</small></a></li>`).join('')}</ul></details>`).join('');
+    const openPr = (location.hash.split('/')[2] || '').split('?')[0] === 'ueben';   // #pruefung/<tab>/ueben opens block 2
 
     page(`${crumbs([['Prüfungstraining']])}
       <div class="dm-head"><h1>Prüfungstraining</h1></div>
       ${examTabs(tab)}
       <section class="dm-exam-block dm-g-${t.color}" aria-labelledby="ex-h">
         <div class="dm-exam-head"><h2 id="ex-h">${x(t.h)}</h2><p>${x(t.p)}</p></div>
-        <h3 class="dm-exam-sub" id="mt-h">${tab === 'lid' ? 'Probetest mit Uhr' : 'Modelltests mit Uhr'}<small>${tab === 'lid' ? 'wie im echten Test' : 'Test wählen, dann schriftlich oder mündlich'}</small></h3>
-        ${tests}
-        <h3 class="dm-exam-sub" id="pr-h">Üben<small>${tab === 'lid' ? `${nTrain} Trainings ohne Uhr` : `${nTrain} Trainings ohne Uhr, nach Prüfungsteil`}</small></h3>
-        <div class="dm-pr">${practice}</div>
+        ${mainBtn}
+        <details class="dm-more dm-ex3-practice"${openPr ? ' open' : ''}><summary>Üben ohne Uhr<small>${nTrain} Trainings, nach Prüfungsteil</small></summary><div class="dm-pr">${practice}</div></details>
       </section>
-      <details class="dm-more dm-exam-info"><summary>Mehr: Infos, Arbeitsblätter, Videos<small>Alle Prüfungen im Vergleich · offizielle Links · PDFs</small></summary>
+      <details class="dm-more dm-exam-info dm-ex3-more"><summary>Mehr: alle Modelltests, Infos, Videos<small>Modelltests · offizielle Links · PDFs · Prüfungen im Vergleich</small></summary>
+      <h3 class="dm-exam-sub" id="mt-h">Alle Modelltests mit Uhr<small>Test wählen, dann schriftlich oder mündlich</small></h3>
+      ${tests}
       <p class="dm-center"><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Probeprüfungen im Überblick</a></p>
       <section class="dm-card dm-official"><h2>Offizielle Informationen und Modelltests</h2><p>Prüfungsaufbau, Bewertung und offizielle Übungssätze findest du bei den Prüfungsanbietern. Die Links haben wir für dich gesammelt.</p><a class="dm-btn dm-btn-quiet" href="#quellen">Prüfungsinfos und Quellen</a></section>
       ${materialLinks('pruefung', 'Arbeitsblätter zur Prüfung', mine)}
-      <div id="dm-exam-videos"></div></details>
-      <details class="dm-more dm-exam-overview"><summary>Prüfungen im Überblick<small>DTZ · telc · DTB · Leben in Deutschland</small></summary></details>
-      <p class="dm-small">Eigene Übungsaufgaben im Stil der Prüfung – keine offiziellen Aufgaben von g.a.s.t., telc oder BAMF.</p>
-      ${tab === 'lid' ? '<div id="dm-lid-src"></div>' : ''}`);
+      <div id="dm-exam-videos"></div>
+      <details class="dm-more dm-exam-overview"><summary>Prüfungen im Überblick<small>DTZ · telc · DTB · Leben in Deutschland</small></summary></details></details>
+      <p class="dm-small">Eigene Übungsaufgaben im Stil der Prüfung – keine offiziellen Aufgaben von g.a.s.t., telc oder BAMF.</p>`);
     // details name="…" is exclusive in new browsers; older ones: close the other model tests by hand
     $$('.dm-mt-item').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.dm-mt-item').forEach(o => { if (o !== d) o.open = false; }); }));
-    if (tab === 'lid') {
-      const src = () => { const el = $('#dm-lid-src'); if (el && window.LID_QUELLE_HTML) el.outerHTML = window.LID_QUELLE_HTML; };
-      if (window.LID_QUELLE_HTML) src(); else window.DMLazy?.group('lidk').then(src, () => {});
-      // no Bundesland yet: step 1 = choose it here, step 2 = start; tapping start without a choice points to the select
-      const pick = $('#dm-lid-pick');
-      if (pick) window.DMLazy?.group('lidx').then(() => DMLazy.group('lidt')).then(() => {
-        const L = window.LID_LAENDER, go = $('#dm-lid-go'), note = $('#dm-lid-note');
-        if (!L || !DM.lidSetLand || !go || !pick.isConnected) return;
-        pick.innerHTML = `<label for="dm-lid-land"><b>Wo wohnst du?</b><small>3 Fragen im Test sind zu deinem Bundesland.</small></label>
-          <select id="dm-lid-land"><option value="">Bundesland wählen …</option>${Object.entries(L).map(([c, l]) => `<option value="${c}">${x(l.name)}</option>`).join('')}</select>`;
-        pick.hidden = false;
-        note.textContent = 'Zuerst wählst du dein Bundesland – dann startest du den Test.';
-        const sel = $('#dm-lid-land');
-        sel.addEventListener('change', () => {
-          if (!sel.value || !DM.lidSetLand(sel.value)) return;
-          pick.classList.remove('is-need');
-          note.innerHTML = `Die 3 Länderfragen kommen aus ${x(L[sel.value].name)}. Jetzt kannst du starten.`;
-        });
-        go.addEventListener('click', ev => {
-          if (sel.value) return;
-          ev.preventDefault();
-          pick.classList.add('is-need');
-          pick.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          sel.focus({ preventScroll: true });
-        });
-      }, () => {});
-    }
     const ov = introEl || (introTpl && introTpl.content.firstElementChild && introTpl.content.firstElementChild.cloneNode(true));
     if (ov) $('.dm-exam-overview')?.append(ov);
     videoSection('pruefung', 'Videos zur Prüfung', mine).then(sec => sec && $('#dm-exam-videos')?.replaceWith(sec));

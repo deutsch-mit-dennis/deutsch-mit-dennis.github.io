@@ -163,7 +163,7 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261218r",
-    "ui-i18n-rows.js?v=20261218s"
+    "ui-i18n-rows.js?v=20261218t"
   ],
   "mini": [
     "mini-data.js?v=20261218m",
