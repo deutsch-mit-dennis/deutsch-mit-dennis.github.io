@@ -3,10 +3,16 @@
    The router in site.js waits for DMLazy.load(route) before it builds such a page.
    New game in spiele/? Add it to GROUPS.spiele (not to index.html).
    Moved here from index.html (2026-11-22, start page lighter): simulation.js, lid-trainer.js, witz.js, mikula.js,
-   mikula-buch.js, dtz30.js, lieder-data.js – bump their ?v= numbers HERE, not in index.html. */
+   mikula-buch.js, dtz30.js, lieder-data.js – bump their ?v= numbers HERE, not in index.html.
+   Moved here from core.js (2026-12-18, start page ~1/3 lighter): the pure data files vocab-data.js, lid-data.js,
+   ukrainian.js (vdata), platform-data.js (pdata), oral-data.js (odata), lid-katalog.js (lidk), challenge-data.js (chal)
+   and the 8 other languages of home-i18n.js / ui-i18n.js (i18n). Code in core.js may use their globals only inside
+   functions that run on a route listed in NEED (or after DMLazy.group(…)), never while core.js loads. */
 window.DMLazy = (() => {
   const GROUPS = {
   "spiele": [
+    "lid-katalog.js?v=20261218p",
+    "challenge-data.js?v=20261218p",
     "spiele/zahlen.js?v=20261008e",
     "spiele/wowohin.js?v=20261028a",
     "spiele/dialog.js?v=20261008e",
@@ -58,7 +64,7 @@ window.DMLazy = (() => {
     "grammatik.js?v=20261217gr"
   ],
   "laute": [
-    "laute.js?v=20261111n"
+    "laute.js?v=20261218r"
   ],
   "lidx": [
     "lid-laender.js?v=20261111m",
@@ -97,9 +103,11 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "sim": [
+    "lid-katalog.js?v=20261218p",
     "simulation.js?v=20261217st3"
   ],
   "lidt": [
+    "lid-katalog.js?v=20261218p",
     "lid-trainer.js?v=20261118c"
   ],
   "witz": [
@@ -119,25 +127,50 @@ window.DMLazy = (() => {
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",
-    "diktat.js?v=20261217ml"
+    "diktat.js?v=20261218m"
   ],
   "schreibplus": [
-    "diktat.js?v=20261217ml",
+    "diktat.js?v=20261218m",
     "schreibtraining.js?v=20261217sc"
   ],
   "verben": [
-    "verben-data.js?v=20261124c",
-    "verbliste.js?v=20261124c"
+    "verben-data.js?v=20261218m",
+    "verbliste.js?v=20261218r"
   ],
   "suche": [
     "suche.js?v=20261209bf1"
+  ],
+  "vdata": [
+    "vocab-data.js?v=20261218p",
+    "lid-data.js?v=20261218p",
+    "ukrainian.js?v=20261218p"
+  ],
+  "pdata": [
+    "platform-data.js?v=20261218p"
+  ],
+  "odata": [
+    "oral-data.js?v=20261218p"
+  ],
+  "lidk": [
+    "lid-katalog.js?v=20261218p"
+  ],
+  "chal": [
+    "challenge-data.js?v=20261218p"
+  ],
+  "i18n": [
+    "home-i18n-more.js?v=20261218q",
+    "ui-i18n-rows.js?v=20261218r"
+  ],
+  "mini": [
+    "mini-data.js?v=20261218m",
+    "mini.js?v=20261218n"
   ],
   "berufe": [
     "berufe-data.js?v=20261126b",
     "berufe.js?v=20261217a"
   ]
 };
-  const NEED = { spiele: ['spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], 'beruf-b2': ['beruf2'], laute: ['laute'], lid: ['lidx', 'lidt'], simulation: ['lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidx', 'muster', 'lidt', 'sim'], ueben: ['muster', 'schreibplus'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'] };
+  const NEED = { spiele: ['lidk', 'chal', 'spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen', 'vdata', 'odata', 'lidk'], lektion: ['pdata', 'vdata'], wortschatz: ['vdata'], wort: ['vdata'], orientierungskurs: ['vdata', 'lidk'], challenge: ['chal', 'vdata', 'lidk'], fehler: ['lidk'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], 'beruf-b2': ['beruf2'], laute: ['laute'], lid: ['lidk', 'lidx', 'lidt'], simulation: ['lidk', 'lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidk', 'lidx', 'muster', 'lidt', 'sim'], ueben: ['muster', 'schreibplus'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'], satzpuzzle: ['mini'] };
   const done = {}, busy = {}, loaded = {};
   const one = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = () => res(); s.onerror = () => { s.remove(); rej(new Error('not loaded: ' + src)); }; document.head.appendChild(s); });
   // all scripts of a group are inserted at once with async=false: the browser downloads them in parallel
@@ -145,9 +178,17 @@ window.DMLazy = (() => {
   const pend = {};
   const load1 = src => loaded[src] ? Promise.resolve() : (pend[src] || (pend[src] = one(src).then(() => { loaded[src] = true; }, e => { delete pend[src]; throw e; })));
   const group = g => busy[g] || (busy[g] = Promise.all(GROUPS[g].map(load1)).then(() => { done[g] = true; }, e => { delete busy[g]; throw e; }));
+  // SOFT: fetched in the background when the page opens, the page does not wait (lesson search also finds words and tasks)
+  const SOFT = { lernen: ['pdata', 'vdata'] };
+  const soft = route => (SOFT[route] || []).forEach(g => { if (!done[g]) group(g).catch(() => {}); });
+  // a chosen language other than German: its texts (group i18n) must be there before a page is built.
+  // If that file cannot be loaded, the page is built in German anyway (tried), never an endless wait.
+  const tried = {};
+  const lang = () => { try { return (window.DM && DM.hi18n && DM.hi18n.get()) || 'de'; } catch (e) { return 'de'; } };
+  const extra = () => lang() !== 'de' && !tried.i18n ? ['i18n'] : [];
   return {
-    ready: route => (NEED[route] || []).every(g => done[g]),
-    load: route => Promise.all((NEED[route] || []).map(group)),
+    ready: route => { soft(route); return (NEED[route] || []).every(g => done[g]) && extra().every(g => done[g]); },
+    load: route => Promise.all([...(NEED[route] || []).map(group), ...extra().map(g => group(g).catch(() => { tried[g] = true; }))]),
     group,
   };
 })();

@@ -23,7 +23,9 @@ function findLearningHelp(input,previous,selectedLanguage='de'){
  }
  const follow=/^(?:(?:und|noch|ein|mehr|bitte|and|another)\s+)*(?:beispiel|example|praposition|konjugation|perfekt|prateritum)/.test(q);
  const cue=/konjug|bedeut|heisst|verb|nomen|substantiv|adjektiv|plural|artikel|praposition|perfekt|prateritum|beispiel|erklar|meaning|mean|conjug|example|объяс|спряж|значит|معنى|تصريف|صرف|معنی|çekim|anlam|解释|变位|significa|coniug|conjug/.test(q);
- const keys=Object.keys(wordLibrary);
+ // word data (vocab-data.js) is loaded on demand (lazy.js group vdata); help.js asks for it when the panel opens
+ const keys=typeof wordLibrary!=='undefined'?Object.keys(wordLibrary):[];
+ if(!keys.length&&window.DMLazy)DMLazy.group('vdata').catch(()=>{});
  let key=(follow&&previous?.wordKey)||keys.find(k=>norm(k)===q.trim()||norm(wordLibrary[k].word)===q.trim());
  if(!key&&cue)key=keys.filter(k=>tokens.includes(norm(k))&&!['sein','haben','lernen','gut','neu'].includes(k)).sort((a,b)=>b.length-a.length)[0];
  if(!key&&cue)key=keys.find(k=>q.includes('„'+norm(k)+'“')||q.includes('"'+norm(k)+'"')||q.replace(/[?!.,]+$/,'').endsWith(' '+norm(k)));

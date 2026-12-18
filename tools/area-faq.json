@@ -380,8 +380,12 @@
       "stand": "11.12.2026"
     },
     "ueben": {
-      "text": "Deutsch üben heißt hier: Sprechen und Schreiben aktiv trainieren. Du beschreibst Bilder im Stil des DTZ, schreibst Briefe mit Sofort-Korrektur und übst Sprechaufgaben für B2 mit Musterantworten und Satzanfängen. Alles ist kostenlos, läuft im Browser auf dem Handy und braucht keine Anmeldung.",
-      "stand": "11.12.2026"
+      "text": "Unter „Üben“ findest du alle Übungen an einem Ort: Satz-Puzzle, Grammatik nach Thema, Diktat und Aussprache, Hören und Lesen. Beim Sprechen helfen dir Satzanfänge und Beispiele zum Anhören, beim Schreiben vergleichst du deinen Text mit einem Muster. Alles ist kostenlos, läuft im Browser auf dem Handy und braucht keine Anmeldung.",
+      "stand": "18.12.2026"
+    },
+    "kurs": {
+      "text": "Die Deutschkurse von Deutsch mit Dennis sind fünf kostenlose Online-Kurse von A0 bis B2. Sie führen dich in fester Reihenfolge durch Wörter, Lektionen, Grammatik, Hören, Lesen, Sprechen, Schreiben und Wiederholung. Jeder Kurs zeigt dir immer den nächsten Schritt. Du brauchst kein Konto, alles läuft im Browser auf Handy und Computer. Den passenden Kurs findest du mit dem Einstufungstest.",
+      "stand": "18.12.2026"
     }
   }
 }

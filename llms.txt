@@ -10,7 +10,7 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1, meist am Handy):
 - [Musik hören](https://deutsch-mit-dennis.de/lieder/): 79 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen; Texte von Dennis, Musik und Gesang mit KI erstellt
 - [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0–B2 in kleinen Schritten; Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten)
-- [Üben](https://deutsch-mit-dennis.de/ueben/): Grammatik, Diktat, Sprechen, Schreiben, Hören und Lesen an einem Ort; dazu [Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/) mit Erklärung und Aufgaben
+- [Üben](https://deutsch-mit-dennis.de/ueben/): Satz-Puzzle (Sätze aus Liedern und Hörtexten ordnen), Grammatik, Diktat, Sprechen, Schreiben, Hören und Lesen an einem Ort; dazu [Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/) mit Erklärung und Aufgaben
 - [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Bücher mit Geschichten zum Lesen und Lernen
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 32 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland), darunter drei Spiele mit Geschichte
 - [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, Leben in Deutschland/Einbürgerungstest, telc B1/B2, DTB B1/B2; eigene Aufgaben im Stil der Prüfung
@@ -53,7 +53,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
 - [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Lesebücher und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
-- [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute und Wortakzent üben, mit Hörquiz und Nachsprechen
+- [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute und Wortakzent üben, mit Hörquiz, „Hör und schreib das Wort“ und Nachsprechen
 
 ## Lesebücher „Holunderhof 7“ (kostenlos, je 10 Kapitel, Worterklärungen, Übungen, Lösungen, PDF)
 Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.

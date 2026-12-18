@@ -8,7 +8,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>document.documentElement.className+=" js"</script>
+<script>document.documentElement.className+=" js";/* static start page (#dm-static) only on the start page in German – the other languages wait for core.js */(function(){try{var l=localStorage.getItem("dmd.lang");if((!l||l==="de")&&/^#?\/?$/.test(location.hash)&&/^\/(index\.html)?$/.test(location.pathname))document.documentElement.className+=" dm-sh"}catch(e){}})()</script>
 <noscript><style>#dm-intro{display:none}</style></noscript>
 <title>Uhrzeit auf Deutsch lernen: Uhrzeit-Ohr</title>
 <link rel="alternate" type="application/rss+xml" title="Deutsch mit Dennis – Neu" href="https://deutsch-mit-dennis.de/feed.xml">
@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#2341B5">
 <meta name="msvalidate.01" content="1D413408B6E055A6CD64AA558D166C48">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deutsch-mit-dennis.de/"}, {"@type": "ListItem", "position": 2, "name": "Lernspiele", "item": "https://deutsch-mit-dennis.de/spiele/"}, {"@type": "ListItem", "position": 3, "name": "Uhrzeit auf Deutsch lernen: Uhrzeit-Ohr", "item": "https://deutsch-mit-dennis.de/spiele/uhrzeit/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Uhrzeit-Ohr", "description": "Hör die Uhrzeit und wähle die richtige Uhr: halb drei, Viertel vor, 14:35 …", "url": "https://deutsch-mit-dennis.de/spiele/uhrzeit/", "inLanguage": "de", "isAccessibleForFree": true, "learningResourceType": "Lernspiel", "educationalLevel": "A1–A2", "teaches": "Uhrzeit auf Deutsch lernen", "author": {"@type": "Person", "@id": "https://deutsch-mit-dennis.de/#dennis", "name": "Dennis Prudnikau", "url": "https://deutsch-mit-dennis.de/ueber-mich/"}, "provider": {"@type": "EducationalOrganization", "@id": "https://deutsch-mit-dennis.de/#org", "name": "Deutsch mit Dennis", "url": "https://deutsch-mit-dennis.de/"}, "dateModified": "2026-12-17"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Uhrzeit-Ohr", "description": "Hör die Uhrzeit und wähle die richtige Uhr: halb drei, Viertel vor, 14:35 …", "url": "https://deutsch-mit-dennis.de/spiele/uhrzeit/", "inLanguage": "de", "isAccessibleForFree": true, "learningResourceType": "Lernspiel", "educationalLevel": "A1–A2", "teaches": "Uhrzeit auf Deutsch lernen", "author": {"@type": "Person", "@id": "https://deutsch-mit-dennis.de/#dennis", "name": "Dennis Prudnikau", "url": "https://deutsch-mit-dennis.de/ueber-mich/"}, "provider": {"@type": "EducationalOrganization", "@id": "https://deutsch-mit-dennis.de/#org", "name": "Deutsch mit Dennis", "url": "https://deutsch-mit-dennis.de/"}, "dateModified": "2026-12-18"}</script>
 <link rel="canonical" href="https://deutsch-mit-dennis.de/spiele/uhrzeit/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deutsch mit Dennis">
@@ -32,32 +32,12 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261008e">
-<link rel="stylesheet" href="book.css?v=20261008e">
-<link rel="stylesheet" href="oral.css?v=20261008e">
-<link rel="stylesheet" href="lid.css?v=20261111m">
-<link rel="stylesheet" href="vocab.css?v=20261110c">
-<link rel="stylesheet" href="erste-schritte.css?v=20261208uz1">
-<link rel="stylesheet" href="videos.css?v=20261008e">
-<link rel="stylesheet" href="help.css?v=20261008e">
-<link rel="stylesheet" href="platform.css?v=20261122a">
-<link rel="stylesheet" href="lid-materials.css?v=20261008e">
-<link rel="stylesheet" href="learning-tools.css?v=20261008e">
-<link rel="stylesheet" href="level-visual.css?v=20261008e">
-<link rel="stylesheet" href="support.css?v=20261008e">
-<link rel="stylesheet" href="learner-paths.css?v=20261008e">
-<link rel="stylesheet" href="site.css?v=20261217a">
-<link rel="stylesheet" href="extras.css?v=20261217a">
-<link rel="stylesheet" href="sim.css?v=20261217c">
-<link rel="stylesheet" href="lesewurm.css?v=20261028b">
-<link rel="stylesheet" href="kurs.css?v=20261209bf1">
-<link rel="stylesheet" href="fehlerheft.css?v=20261111m">
-<link rel="stylesheet" href="dtz30.css?v=20261209bf1">
-<link rel="stylesheet" href="grammatik.css?v=20261216a">
-<link rel="stylesheet" href="pruefung-extra.css?v=20261111s">
-<link rel="stylesheet" href="lernheft.css?v=20261217hu">
+<link rel="stylesheet" href="core.css?v=3c239d125e">
+<link rel="stylesheet" href="core2.css?v=ffbeffaa44">
+<link rel="stylesheet" href="core3.css?v=cff0b8a625">
+<link rel="stylesheet" href="core4.css?v=6adf8ee154">
 <!-- scripts: core.js + extras.js are GENERATED by tools/build-bundle.py (file list there) – after a .js change run: py -X utf8 tools/build-bundle.py -->
-<script defer src="core.js?v=c077230bd3"></script>
+<script defer src="core.js?v=aafe020acc"></script>
 <script defer src="extras.js?v=d6129c440e"></script>
 <script defer src="kaffee.js?v=20261209rt1"></script>
 </head>
@@ -90,7 +70,7 @@
 </noscript></main>
 <script>/* until core.js (the app) has run: quiet note after 1.5 s, reload button after 12 s – never an empty page on a slow connection */
 (function(){var m=document.getElementById("main"),b;function show(h){if(window.DMLazy)return;if(!b){b=document.createElement("div");b.className="dm-boot";m.insertBefore(b,m.firstChild)}b.innerHTML=h}
-setTimeout(function(){show("<p>Einen Moment …</p>")},1500);
+setTimeout(function(){if(!/(^| )dm-sh( |$)/.test(document.documentElement.className))show("<p>Einen Moment …</p>")},1500);
 setTimeout(function(){show('<p>Die Seite lädt gerade langsam.</p><p><button type="button" class="dm-btn" onclick="location.reload()">Neu laden</button></p>')},12000)})()</script>
 <footer class="dm-footer">
 <div class="dm-footer-grid">

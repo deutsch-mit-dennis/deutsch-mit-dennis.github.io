@@ -24,11 +24,11 @@ FORCE = os.environ.get('TTS_FORCE', '') in ('1', 'true', 'yes')
 USAGE = os.path.join(OUT, 'usage.json')
 # Kostenbremse: höchstens so viele Zeichen pro Kalendermonat an einen Bezahl-Anbieter schicken.
 # Google Cloud Chirp 3 HD: 1.000.000 Zeichen/Monat frei – wir bleiben mit 600.000 weit darunter.
-# ElevenLabs: Starter-Tarif (30.000 Credits/Monat, 1 Credit pro Zeichen). Das echte Restguthaben wird vor jedem
+# ElevenLabs: Creator-Tarif (121.003 Credits/Monat, 1 Credit pro Zeichen; Stand 17.12.2026: 27.619 übrig). Das echte Restguthaben wird vor jedem
 # Lauf über die API abgefragt (eleven_remaining); dieser Wert gilt nur, wenn die Abfrage nicht klappt.
 # Gemini: hard cap agreed with Dennis on 2026-10-28 – about 60,000 chars (~2.50 EUR) on top of the 98,818 already
 # used in October. From November this allows ~160,000 chars/month; the prepaid balance is the real limit.
-MONTHLY_LIMIT = {'google': 600000, 'elevenlabs': 30000, 'gemini': 160000}
+MONTHLY_LIMIT = {'google': 600000, 'elevenlabs': 121003, 'gemini': 160000}
 
 # Stimmen je Rolle (f = Frau, m = Mann). Anpassbar über die Umgebungsvariable TTS_VOICES (JSON).
 VOICES = {
@@ -362,6 +362,14 @@ def write_version(files_out):
     index.json?v=<hash> with normal browser caching – the big list is only downloaded again when it changed."""
     h = hashlib.sha1(json.dumps(files_out, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:10]
     json.dump({'v': h}, open(os.path.join(OUT, 'version.json'), 'w', encoding='utf-8'))
+    write_slim(files_out)
+
+def write_slim(files_out):
+    """audio/tts/v.json: what the browser needs – only key -> file version (index.json keeps engine/sig/text for the tools).
+    site.js loads v.json?v=<version.json hash> and falls back to index.json if it is missing."""
+    slim = {k: v['v'] for k, v in sorted(files_out.items()) if v.get('v')}
+    with open(os.path.join(OUT, 'v.json'), 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(slim, fh, ensure_ascii=False, separators=(',', ':'))
 
 def load_entries():
     """Manifest entries with spoken-text fixes from say-overrides.json applied (single-voice entries only).
@@ -400,4 +408,7 @@ def main():
     print('Fertig: ' + ' · '.join(f"{r['engine']} {r['created']} erzeugt, {r['open']} offen" for r in runs))
 
 if __name__ == '__main__':
+    if '--slim' in sys.argv:  # rebuild only audio/tts/v.json from index.json (no audio, no API calls)
+        write_slim(json.load(open(INDEX, encoding='utf-8'))['files'])
+        sys.exit(0)
     sys.exit(main())

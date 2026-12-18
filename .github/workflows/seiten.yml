@@ -8,6 +8,7 @@ on:
     paths:
       - 'index.html'
       - '*.js'                      # sources of the script bundles core.js / extras.js (tools/build-bundle.py)
+      - '*.css'                     # sources of core.css (tools/build-bundle.py)
       - 'tools/build-bundle.py'
       - 'site-data.js'
       - 'lieder-data.js'

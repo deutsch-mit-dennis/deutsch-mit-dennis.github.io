@@ -1,0 +1,9 @@
+# Lines with mistakes ON PURPOSE (error exercises: wrong sentence -> right sentence). Format: <file>|<part of the line>
+# "*" as file = every file. Read by tools/qa/content-lint.py.
+grammatik-data.js|"Ihr seit müde."
+grammatik-data.js|"Ich hoffe, das du Zeit hast."
+grammatik-data.js|"Ich muß arbeiten."
+sim/dtb-b2.js|"Wegen dem Stau kam der Fahrer später."
+sim/telc-b2.js|"Wegen dem schlechten Wetter ist der Ausflug ausgefallen."
+spiele/tagesmix.js|"Wegen deinem Brief …"
+themensuche.js|tageszeiten datum monat morgen abend

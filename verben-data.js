@@ -1,4 +1,5 @@
-/* Verb table (#verben): irregular and mixed verbs plus a few very common special cases.
+/* Verb table (#verben): irregular and mixed verbs plus a few very common special cases
+   (and the regular partners legen/stellen/setzen/hängen (Wohin?) of liegen/stehen/sitzen/hängen (Wo?), shown side by side in verbliste.js).
    One line per verb: infinitive|er/sie (Präsens)|er/sie (Präteritum)|Perfekt with auxiliary|level|example sentence (Perfekt or everyday use) */
 window.DM = window.DM || {};
 DM.verben = `abfahren|fährt ab|fuhr ab|ist abgefahren|A1|Der Zug ist pünktlich abgefahren.
@@ -53,7 +54,8 @@ gießen|gießt|goss|hat gegossen|B1|Hast du die Blumen gegossen?
 greifen|greift|griff|hat gegriffen|B2|Er hat nach dem Telefon gegriffen.
 haben|hat|hatte|hat gehabt|A1|Gestern hatte ich keine Zeit.
 halten|hält|hielt|hat gehalten|A2|Der Bus hat hier nicht gehalten.
-hängen|hängt|hing|hat gehangen|A2|Das Bild hat an der Wand gehangen.
+hängen (Wo? – an der Wand)|hängt|hing|hat gehangen|A2|Das Bild hat an der Wand gehangen.
+hängen (Wohin? – etwas an die Wand)|hängt|hängte|hat gehängt|A2|Ich habe das Bild an die Wand gehängt.
 heben|hebt|hob|hat gehoben|B1|Er hat die schwere Kiste gehoben.
 heißen|heißt|hieß|hat geheißen|A1|Wie hieß noch mal deine Lehrerin?
 helfen|hilft|half|hat geholfen|A1|Mein Nachbar hat mir geholfen.
@@ -66,7 +68,8 @@ laufen|läuft|lief|ist gelaufen|A2|Wir sind durch den Park gelaufen.
 leiden|leidet|litt|hat gelitten|B1|Sie hat lange unter dem Lärm gelitten.
 leihen|leiht|lieh|hat geliehen|A2|Er hat mir sein Fahrrad geliehen.
 lesen|liest|las|hat gelesen|A1|Ich habe den Brief gelesen.
-liegen|liegt|lag|hat gelegen|A1|Der Schlüssel hat auf dem Tisch gelegen.
+legen (Wohin? – etwas auf den Tisch)|legt|legte|hat gelegt|A1|Ich habe den Schlüssel auf den Tisch gelegt.
+liegen (Wo? – auf dem Tisch)|liegt|lag|hat gelegen|A1|Der Schlüssel hat auf dem Tisch gelegen.
 lügen|lügt|log|hat gelogen|B1|Das Kind hat gelogen.
 messen|misst|maß|hat gemessen|B1|Die Ärztin hat meinen Blutdruck gemessen.
 mitnehmen|nimmt mit|nahm mit|hat mitgenommen|A2|Hast du deinen Ausweis mitgenommen?
@@ -93,11 +96,13 @@ sein|ist|war|ist gewesen|A1|Letzte Woche war ich krank.
 senden (= Post, E-Mail)|sendet|sandte (auch: sendete)|hat gesandt (auch: gesendet)|B2|Wir haben Ihnen die Unterlagen gesandt.
 singen|singt|sang|hat gesungen|A1|Auf dem Fest haben alle gesungen.
 sinken|sinkt|sank|ist gesunken|B1|Die Preise sind gesunken.
-sitzen|sitzt|saß|hat gesessen|A1|Wir haben im Wartezimmer gesessen.
+setzen (Wohin? – sich auf den Stuhl)|setzt|setzte|hat gesetzt|A2|Ich habe mich auf den Stuhl gesetzt.
+sitzen (Wo? – auf dem Stuhl)|sitzt|saß|hat gesessen|A1|Wir haben im Wartezimmer gesessen.
 sollen|soll|sollte|hat gesollt|A1|Ich sollte den Arzt noch einmal anrufen.
 sprechen|spricht|sprach|hat gesprochen|A1|Ich habe mit der Chefin gesprochen.
 springen|springt|sprang|ist gesprungen|A2|Die Katze ist auf den Tisch gesprungen.
-stehen|steht|stand|hat gestanden|A1|Das Auto hat vor dem Haus gestanden.
+stehen (Wo? – vor dem Haus)|steht|stand|hat gestanden|A1|Das Auto hat vor dem Haus gestanden.
+stellen (Wohin? – etwas in den Kühlschrank)|stellt|stellte|hat gestellt|A1|Ich habe die Flasche in den Kühlschrank gestellt.
 stehlen|stiehlt|stahl|hat gestohlen|B1|Jemand hat mein Fahrrad gestohlen.
 steigen|steigt|stieg|ist gestiegen|B1|Die Miete ist gestiegen.
 sterben|stirbt|starb|ist gestorben|B1|Ihr Großvater ist letztes Jahr gestorben.

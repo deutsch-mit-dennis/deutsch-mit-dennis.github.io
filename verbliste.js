@@ -10,9 +10,19 @@
   const bind = r => r.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => DM.speak(b.dataset.s); });
   const star = v => window.DMWoerter ? DMWoerter.star({ w: v.inf, f: `${v.pr} – ${v.prt} – ${v.perf}`, b: v.ex }) : '';
   const ORDER = ['A1', 'A2', 'B1', 'B2'];
+  // Wo? (irregular, Dativ) next to Wohin? (regular, Akkusativ): [infinitive, Präteritum – Perfekt, example]
+  const PAIRS = [
+    [['liegen', 'lag – hat gelegen', 'Das Buch liegt auf dem Tisch.'], ['legen', 'legte – hat gelegt', 'Ich lege das Buch auf den Tisch.']],
+    [['stehen', 'stand – hat gestanden', 'Die Flasche steht im Kühlschrank.'], ['stellen', 'stellte – hat gestellt', 'Ich stelle die Flasche in den Kühlschrank.']],
+    [['sitzen', 'saß – hat gesessen', 'Das Kind sitzt auf dem Stuhl.'], ['setzen', 'setzte – hat gesetzt', 'Ich setze das Kind auf den Stuhl.']],
+    [['hängen', 'hing – hat gehangen', 'Das Bild hängt an der Wand.'], ['hängen', 'hängte – hat gehängt', 'Ich hänge das Bild an die Wand.']],
+  ];
   function table() {
     DM.page(`${DM.crumbs([['Üben', '#ueben'], ['Verben']])}
       <div class="dm-head"><h1>Unregelmäßige Verben</h1><p class="dm-lead">${DM.verben.length} wichtige Verben mit Präsens, Präteritum, Perfekt und Beispielsatz.</p></div>
+      <details class="dm-card vb-pairs"><summary>Wo? oder Wohin? – liegen/legen, stehen/stellen, sitzen/setzen, hängen/hängen</summary>
+        <p class="dm-small">Wo? + Dativ: unregelmäßige Verben. Wohin? + Akkusativ: regelmäßige Verben. Nur „hängen“ ist in beiden Fällen gleich – aber Präteritum und Perfekt sind anders.</p>
+        <table class="vb-pt" lang="de"><thead><tr><th scope="col">Wo? (+ Dativ)</th><th scope="col">Wohin? (+ Akkusativ)</th></tr></thead><tbody>${PAIRS.map(([a, b]) => `<tr><td><b>${x(a[0])}</b> – ${x(a[1])}<br><i>${x(a[2])}</i></td><td><b>${x(b[0])}</b> – ${x(b[1])}<br><i>${x(b[2])}</i></td></tr>`).join('')}</tbody></table></details>
       <p class="dm-actions"><a class="dm-btn" href="#verben/ueben">Verben üben</a> <a class="dm-btn dm-btn-quiet" href="#grammatik/a1-perfekt">Regel: Perfekt</a> <a class="dm-btn dm-btn-quiet" href="#grammatik/b1-praeteritum">Regel: Präteritum</a></p>
       <div class="lh-bar"><label><span class="dm-sr">Verb suchen</span><input type="search" id="vb-q" placeholder="Verb suchen, z. B. ging" lang="de"></label>
       <div class="lh-chips" role="group" aria-label="Niveau">${['Alle'].concat(ORDER).map(l => `<button type="button" data-l="${l}" aria-pressed="${l === 'Alle'}">${l}</button>`).join('')}</div></div>
@@ -49,7 +59,7 @@
       }
       const v = round[k], f = k % 3 === 2 && max > 0 ? 'prt' : 'perf', label = f === 'prt' ? 'Präteritum (er/sie)' : 'Perfekt (er/sie)', sol = bare(v[f]);
       const opts = new Set([sol]);
-      if (f === 'perf' && !BOTH.test(v.inf)) opts.add(sol.replace(/^(hat|ist)/, a => a === 'hat' ? 'ist' : 'hat'));
+      if (f === 'perf' && !(BOTH.test(bare(v.inf)) && !/^hat ge(hängt|legt|stellt|setzt)$/.test(v.perf))) opts.add(sol.replace(/^(hat|ist)/, a => a === 'hat' ? 'ist' : 'hat'));
       shuffle(DM.verben).some(o => { if (o !== v && bare(o.perf) !== bare(v.perf)) opts.add(bare(o[f])); return opts.size >= 4; });
       const choices = shuffle([...opts]);
       DM.page(`${crumbs()}<section class="dm-card lh-card"><h1 class="dk-h">Verben üben</h1><p class="dm-small">Aufgabe ${k + 1} von ${round.length}</p><p class="lh-q">${label}</p><p class="lh-word" lang="de">${x(v.inf)}</p>

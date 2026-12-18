@@ -229,6 +229,46 @@ urls = []
 
 # ---------------- songs ----------------
 songs = D["songs"]
+# song lengths in seconds (SONG_SEC in site.js, by Suno id) -> ISO 8601 duration for MusicRecording
+_m = re.search(r"const SONG_SEC = (\{[^}]*\});", open(os.path.join(R, "site.js"), encoding="utf-8").read())
+SONG_SEC = json.loads(_m.group(1)) if _m else {}
+
+
+def iso_dur(sec):
+    sec = int(round(sec))
+    return f"PT{sec // 60}M{sec % 60}S"
+
+
+def music_ld(s):
+    """GEO/AEO: the song as MusicRecording (of a MusicComposition) next to the LearningResource block.
+    AI disclosure as on the page: lyrics by Dennis, music and vocals made with AI (Suno)."""
+    url = f"{SITE}/lieder/{s['id']}/"
+    rec = {
+        "@context": "https://schema.org",
+        "@type": "MusicRecording",
+        "@id": url + "#recording",
+        "name": s["title"],
+        "url": url,
+        "inLanguage": "de",
+        "isAccessibleForFree": True,
+        "description": f"Lied zum Deutschlernen, Niveau {s['level']}. Text: Dzianis Prudnikau. Musik und Gesang mit KI erstellt (Suno).",
+        "publisher": {"@id": SITE + "/#org"},
+        "recordingOf": {
+            "@type": "MusicComposition",
+            "@id": url + "#composition",
+            "name": s["title"],
+            "inLanguage": "de",
+            "lyricist": PERSON,
+            "educationalLevel": s["level"],
+        },
+    }
+    if s.get("suno"):
+        rec["sameAs"] = f"https://suno.com/song/{s['suno']}"
+        if SONG_SEC.get(s["suno"]):
+            rec["duration"] = iso_dur(SONG_SEC[s["suno"]])
+    if s.get("added"):
+        rec["datePublished"] = s["added"]
+    return rec
 LV = ["A1", "A2", "B1", "B2", "C1"]
 
 
@@ -330,7 +370,7 @@ for i, s in enumerate(songs):
             body,
             [("Lieder", "lieder"), (s["title"], f"lieder/{s['id']}")],
             "lieder",
-            extra_ld=learning_resource(f"lieder/{s['id']}", f"Lied: {s['title']}", seo_desc(desc), s["level"], ["Lied", "Liedtext", "Lückentext"]),
+            extra_ld=[learning_resource(f"lieder/{s['id']}", f"Lied: {s['title']}", seo_desc(desc), s["level"], ["Lied", "Liedtext", "Lückentext"]), music_ld(s)],
         )
     )
 

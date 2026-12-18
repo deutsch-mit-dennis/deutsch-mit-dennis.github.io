@@ -463,6 +463,16 @@
       es: "Repite. Grábate y compara. No hay nota y la grabación se queda en tu dispositivo.",
       it: "Ripeti. Registrati e confronta. Non c’è voto e la registrazione resta sul tuo dispositivo.",
     },
+    write: {
+      en: "Listen and write the word. Nouns start with a capital letter.",
+      uk: "Послухай і напиши слово. Іменники пишуть з великої літери.",
+      ru: "Послушай и напиши слово. Существительные пишутся с большой буквы.",
+      ar: "استمع واكتب الكلمة. الأسماء في الألمانية تبدأ بحرف كبير.",
+      fa: "گوش کن و کلمه را بنویس. اسم‌ها در آلمانی با حرف بزرگ شروع می‌شوند.",
+      tr: "Dinle ve sözcüğü yaz. İsimler büyük harfle başlar.",
+      es: "Escucha y escribe la palabra. Los sustantivos empiezan con mayúscula.",
+      it: "Ascolta e scrivi la parola. I sostantivi iniziano con la maiuscola.",
+    },
     abc: {
       en: "The alphabet: letter, its name and an example word.",
       uk: "Алфавіт: літера, її назва та слово-приклад.",
@@ -646,6 +656,8 @@
 .lt-opt.is-wrong{opacity:1;border-color:var(--dm-rot,#C2362B);background:#FBE9E7}
 .lt-fb{min-height:1.5em;margin:12px 0 0;font-weight:700}
 .lt-fb.good{color:var(--dm-gruen,#1D7A45)}.lt-fb.bad{color:var(--dm-rot,#C2362B)}
+.lt-fb.near{color:#8a5a00}
+.lt-wform{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}.lt-w-in{flex:1 1 160px;min-width:0;min-height:48px;font-size:20px;padding:6px 12px;border:2px solid var(--dm-line,#d6dbe6);border-radius:12px;font-family:inherit}
 .lt-after{margin-top:10px}
 .lt-rep{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .lt-rep li{border:1px solid var(--dm-line,#DADFEA);border-radius:12px;padding:12px;display:grid;gap:10px;min-width:0}
@@ -818,7 +830,7 @@
       const all = score === rounds.length;
       box.innerHTML = `<p class="lt-fb good">${all ? "Super! Alles richtig. 🎉" : `Du hast ${score} von ${rounds.length} richtig.`}</p>
         <p>${all ? "Deine Ohren sind gut! Sprich die Wörter jetzt laut." : "Das ist normal. Hör die Wörter oben noch einmal. Probiere es dann wieder."}</p>
-        <div class="dm-row"><button type="button" class="dm-btn" id="lt-q-again">Noch einmal</button></div>`;
+        <div class="dm-row">${sec.pairs && !sec.rounds && !sec.melody ? '<button type="button" class="dm-btn" id="lt-q-write">✍️ Hör und schreib das Wort</button>' : ""}<button type="button" class="dm-btn${sec.pairs && !sec.rounds && !sec.melody ? " dm-btn-quiet" : ""}" id="lt-q-again">Noch einmal</button></div>`;
       if (all) {
         try {
           DM.celebrate && DM.celebrate(box);
@@ -890,6 +902,15 @@
         else finish();
         return;
       }
+      if (t.id === "lt-q-write") {
+        writeQuiz(box, sec, () => {
+          rounds = buildRounds(sec);
+          n = 0;
+          score = 0;
+          draw();
+        });
+        return;
+      }
       if (t.id === "lt-q-again") {
         rounds = buildRounds(sec);
         n = 0;
@@ -897,6 +918,105 @@
         draw();
       }
     });
+    draw();
+  }
+
+  /* ---------- "Hör und schreib das Wort": dictation round after the minimal pairs ----------
+     One word of a pair is read aloud, the learner types it. Feedback: right · only capital/small letter or ss/ß wrong
+     ("Fast richtig") · the OTHER word of the pair (both are offered to listen again) · something else. */
+  const wKey = (t) => String(t).trim().replace(/\s+/g, " ");
+  const ssLow = (t) => wKey(t).toLocaleLowerCase("de").replace(/ß/g, "ss");
+  function writeQuiz(box, sec, back) {
+    const words = shuffle(sec.pairs).slice(0, 5).map((p) => {
+      const k = Math.random() < 0.5 ? 0 : 1;
+      return { say: p[k], other: p[1 - k] };
+    });
+    let n = 0,
+      good = 0;
+    const draw = () => {
+      const w = words[n];
+      box.innerHTML = `<div class="lt-quiz-top"><p class="dm-path-meta">Hör und schreib · Wort ${n + 1} von ${words.length}</p><p class="dm-small">Richtig: ${good}</p></div>${l1(UI.write)}
+        <div class="lt-hear"><button type="button" class="dm-btn" id="lt-w-play"><span aria-hidden="true">🔊</span> Hör zu</button><button type="button" class="dm-btn dm-btn-quiet" id="lt-w-slow"><span aria-hidden="true">🐢</span> Langsam</button></div>
+        <form class="lt-wform" id="lt-w-form"><label class="dm-sr" for="lt-w-in">Das Wort, das du hörst</label><input id="lt-w-in" class="lt-w-in" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-nocheck placeholder="Schreib das Wort"><button class="dm-btn" id="lt-w-check">Prüfen</button></form>
+        <p class="lt-fb" id="lt-w-fb" role="status" aria-live="polite"></p><div class="lt-after" id="lt-w-after" hidden></div>`;
+      box.querySelector("#lt-w-form").onsubmit = (e) => {
+        e.preventDefault();
+        const inp = box.querySelector("#lt-w-in"),
+          v = wKey(inp.value),
+          fb = box.querySelector("#lt-w-fb");
+        if (!v) {
+          fb.className = "lt-fb";
+          fb.textContent = "Hör zu und schreib zuerst das Wort.";
+          return;
+        }
+        stopAudio();
+        inp.readOnly = true;
+        box.querySelector("#lt-w-check").disabled = true;
+        let cls = "bad",
+          msg;
+        if (v === w.say) {
+          good++;
+          cls = "good";
+          msg = `Richtig! „${esc(w.say)}“`;
+        } else if (ssLow(v) === ssLow(w.say)) {
+          cls = "near";
+          msg = `Fast richtig – nur 1 Rechtschreibfehler. Richtig ist: „${esc(w.say)}“${w.say[0] !== v[0] && w.say[0].toLocaleLowerCase("de") === v[0].toLocaleLowerCase("de") ? (w.say[0] === w.say[0].toLocaleUpperCase("de") ? " – Nomen schreibt man groß." : " – dieses Wort schreibt man klein.") : ""}`;
+        } else if (ssLow(v) === ssLow(w.other)) {
+          msg = `Das ist das andere Wort. Du hast „${esc(v)}“ geschrieben – du hast „${esc(w.say)}“ gehört.`;
+        } else {
+          msg = `Noch nicht. Du hast „${esc(v)}“ geschrieben – richtig ist „${esc(w.say)}“.`;
+        }
+        if (cls !== "good") {
+          try {
+            window.DMFehler && window.DMFehler.add({ q: "Hör zu und schreib das Wort.", a: w.say, src: "Laute", speak: w.say });
+          } catch {
+            /* ignore */
+          }
+        }
+        fb.className = "lt-fb " + cls;
+        fb.innerHTML = msg;
+        const after = box.querySelector("#lt-w-after");
+        after.hidden = false;
+        after.innerHTML = `<p class="dm-small">Hör noch einmal beide:</p><div class="lt-words">${[w.say, w.other].map((h) => listenBtns(h, esc(h))).join("")}</div>
+          <div class="dm-row" style="margin-top:12px"><button type="button" class="dm-btn" id="lt-w-next">${n < words.length - 1 ? "Weiter" : "Ergebnis zeigen"}</button></div>`;
+        box.querySelector(".lt-quiz-top .dm-small").textContent = "Richtig: " + good;
+        box.querySelector("#lt-w-next").focus({ preventScroll: true });
+      };
+    };
+    const end = () => {
+      const all = good === words.length;
+      box.innerHTML = `<p class="lt-fb good">${all ? "Super! Alle Wörter richtig geschrieben. 🎉" : `Du hast ${good} von ${words.length} Wörtern richtig geschrieben.`}</p>
+        <p>${all ? "Du hörst den Unterschied – und du kannst ihn schreiben." : "Hör die Wörter oben noch einmal genau und achte auch auf groß und klein."}</p>
+        <div class="dm-row"><button type="button" class="dm-btn" id="lt-w-again">Noch 5 Wörter</button><button type="button" class="dm-btn dm-btn-quiet" id="lt-w-back">Zurück zum Hör-Quiz</button></div>`;
+      if (all) {
+        try {
+          DM.celebrate && DM.celebrate(box);
+        } catch {
+          /* ignore */
+        }
+      }
+    };
+    const onClick = (e) => {
+      const t = e.target.closest("button");
+      if (!t || !box.contains(t)) return;
+      if (t.id === "lt-w-play" || t.id === "lt-w-slow") {
+        say(words[n].say, t.id === "lt-w-slow" ? SLOW : NORMAL, t);
+        const inp = box.querySelector("#lt-w-in");
+        if (inp && !inp.readOnly) inp.focus({ preventScroll: true });
+      } else if (t.id === "lt-w-next") {
+        stopAudio();
+        n++;
+        if (n < words.length) draw();
+        else end();
+      } else if (t.id === "lt-w-again") {
+        box.removeEventListener("click", onClick);
+        writeQuiz(box, sec, back);
+      } else if (t.id === "lt-w-back") {
+        box.removeEventListener("click", onClick);
+        back();
+      }
+    };
+    box.addEventListener("click", onClick);
     draw();
   }
 

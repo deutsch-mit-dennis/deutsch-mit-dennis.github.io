@@ -42,14 +42,19 @@
   const normT = s => String(s ?? '').replace(/\s+/g, ' ').trim();
   const fnv = s => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(normT(s))) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return 't' + h.toString(16).padStart(8, '0'); };
   let ttsFiles = {};
-  // the list of recordings is big (~400 KB): ask the tiny version.json (written by tools/tts/generate.py with every audio run)
-  // and load index.json?v=<hash> with normal browser caching; without version.json fall back to the old no-cache request
+  // the list of recordings is big: ask the tiny version.json (written by tools/tts/generate.py with every audio run) and load
+  // the slim v.json?v=<hash> (key -> file version only, ~1/4 of index.json) with normal browser caching.
+  // Fallbacks: no v.json -> index.json?v=<hash>; no version.json -> the old no-cache request of index.json
+  const ttsGet = (url, opt) => fetch(url, opt).then(r => { if (!r.ok) throw new Error(url); return r.json(); });
   const ttsReady = fetch('audio/tts/version.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)
-    .then(ver => { const v = ver && /^[\w-]{4,40}$/.test(ver.v || '') ? ver.v : ''; return fetch(v ? 'audio/tts/index.json?v=' + v : 'audio/tts/index.json', v ? {} : { cache: 'no-cache' }); })
-    .then(r => r.ok ? r.json() : {}).then(j => { ttsFiles = j.files || {}; }).catch(() => {}).finally(() => { ttsLoaded = true; });
+    .then(ver => { const v = ver && /^[\w-]{4,40}$/.test(ver.v || '') ? ver.v : '';
+      const full = () => ttsGet(v ? 'audio/tts/index.json?v=' + v : 'audio/tts/index.json', v ? {} : { cache: 'no-cache' })
+        .then(j => { const o = {}; for (const [k, f] of Object.entries(j.files || {})) if (f && f.v) o[k] = f.v; return o; });
+      return v ? ttsGet('audio/tts/v.json?v=' + v).catch(full) : full(); })
+    .then(o => { ttsFiles = o || {}; }).catch(() => {}).finally(() => { ttsLoaded = true; });
   // until the list is loaded, speak() waits for it (max. 3 s) instead of using the device voice for texts that have a recording
   let ttsLoaded = false, ttsGaveUp = false, speakSeq = 0;
-  const ttsSrc = key => ttsFiles[key] ? `audio/tts/${key}.mp3?v=${ttsFiles[key].v || ''}` : null;
+  const ttsSrc = key => ttsFiles[key] ? `audio/tts/${key}.mp3?v=${ttsFiles[key]}` : null;
   const hasRecording = (text, key) => !!ttsSrc(key || fnv(text));
   DM.ttsSrc = ttsSrc; DM.ttsReady = ttsReady;
   let player = null;
@@ -245,7 +250,15 @@
   /* Help texts in the learner's language (home-i18n.js): one scrollable row of language buttons */
   function langRow() {
     const H = hi(); if (!H) return '';
-    return `<div class="dm-lang" role="group" aria-label="${x(H.t('lang_h'))}" dir="ltr"><span aria-hidden="true">🌐</span>${H.langs.map(([c, n]) => `<button type="button" class="dm-lang-b" data-lang-set="${c}" lang="${c}" aria-pressed="false">${x(n)}</button>`).join('')}</div>`;
+    // the row is wider than a phone: a fade + arrow on the right shows "swipe for more" until the end is reached (wireHome)
+    return `<div class="dm-lang-wrap"><div class="dm-lang" role="group" aria-label="${x(H.t('lang_h'))}" dir="ltr"><span aria-hidden="true">🌐</span>${H.langs.map(([c, n]) => `<button type="button" class="dm-lang-b" data-lang-set="${c}" lang="${c}" aria-pressed="false">${x(n)}</button>`).join('')}</div><span class="dm-lang-more" aria-hidden="true">›</span></div>`;
+  }
+  let langUpd = null;
+  addEventListener('resize', () => langUpd && langUpd(), { passive: true });
+  function langHint(root) {
+    const w = $('.dm-lang-wrap', root), r = w && $('.dm-lang', w); if (!r) return;
+    const upd = langUpd = () => w.classList.toggle('is-end', r.scrollLeft + r.clientWidth >= r.scrollWidth - 4);
+    r.addEventListener('scroll', upd, { passive: true }); upd();
   }
   /* Learn tile: the course of the chosen level (level choice and placement test live on #kurs) */
   // no level chosen yet: the course overview with the level bar on top (A0 … B2, ?); with a level: that course (bar on top as well)
@@ -277,6 +290,32 @@
       + (due ? `<a href="#fehler"><span aria-hidden="true">🔁</span>&nbsp;<span data-i18n="errors_l">Meine Fehler</span>&nbsp;(${due})</a>` : '')
       + `</p>`;
   }
+  /* "3 Fragen für heute": one compact row on the start page (mini.js, loaded only when tapped). × hides it until tomorrow. */
+  const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  function homeDaily() {
+    const t = mem.daily || {}, d = dayKey();
+    if (t.hide === d) return '';
+    const n = t.d === d ? t.n || 0 : 0;
+    return `<section class="dm-daily" id="dm-daily" aria-label="3 Fragen für heute" data-i18n-dir><div class="dm-daily-top">
+      <button type="button" class="dm-daily-go" id="dm-daily-go" aria-expanded="false" aria-controls="dm-daily-body"><span class="dm-daily-ic" aria-hidden="true">☀️</span><span class="dm-daily-t"><b data-i18n="daily_h">3 Fragen für heute</b><small data-i18n="daily_s">1 Minute: Lied, Leben in Deutschland, Verben</small></span><span class="dm-daily-n" id="dm-daily-n">${n >= 3 ? '✓' : n + '/3'}</span></button>
+      <button type="button" class="dm-daily-x" id="dm-daily-x" aria-label="Für heute ausblenden" title="Für heute ausblenden">×</button></div>
+      <div class="dm-daily-body dd-body" id="dm-daily-body" hidden></div></section>`;
+  }
+  function wireDaily() {
+    const go = $('#dm-daily-go'), body = $('#dm-daily-body'); if (!go) return;
+    const num = () => { const t = mem.daily || {}, n = t.d === dayKey() ? t.n || 0 : 0; $('#dm-daily-n').textContent = n >= 3 ? '✓' : n + '/3'; };
+    $('#dm-daily-x').onclick = () => { mem.daily = Object.assign({}, mem.daily, { hide: dayKey() }); save(); $('#dm-daily').remove(); };
+    go.onclick = () => {
+      const open = go.getAttribute('aria-expanded') !== 'true';
+      go.setAttribute('aria-expanded', String(open)); body.hidden = !open;
+      if (!open || body.dataset.ready) return;
+      body.innerHTML = '<p class="dm-small">Einen Moment …</p>';
+      Promise.all(['mini', 'verben', 'lidk'].map(g => DMLazy.group(g))).then(() => { body.dataset.ready = '1'; DM.daily3(body, num); },
+        () => { body.innerHTML = '<p class="dm-small">Die Fragen konnten nicht geladen werden. Prüfe dein Internet.</p>'; });
+    };
+  }
+  // also drawn as static HTML in index.html (<!--home:start-->, first paint before core.js has run): tools/build-bundle.py
+  // copies these tiles there – after a change here run it. Images: assets/3d/<img>.webp (192 px) + assets/3d/96/<img>.webp
   const HOME_TILES = [
     ['music', '#lieder/playlist/alle/start', 'kopfhoerer', 'Musik hören', 'Lieder zum Mitsingen'],
     ['learn', null, 'kompass', 'Lernen', 'Kurs Schritt für Schritt'],
@@ -296,11 +335,12 @@
     return '';
   }
   function home() {
-    const tiles = HOME_TILES.map(([k, href, img, t, sub], i) => `<li><a class="dm-tile dm-tile-${k}" href="${href || learnHref()}"${k === 'music' ? ' data-music-go' : ''}><img src="assets/3d/${img}.webp" alt="" width="96" height="96" aria-hidden="true" ${i === 0 ? 'fetchpriority="high"' : 'loading="eager"'}><b data-i18n="tile_${k}">${t}</b><small data-i18n="tile_${k}_s">${sub}</small></a></li>`).join('');
+    const tiles = HOME_TILES.map(([k, href, img, t, sub], i) => `<li><a class="dm-tile dm-tile-${k}" href="${href || learnHref()}"${k === 'music' ? ' data-music-go' : ''}><img src="assets/3d/${img}.webp" srcset="assets/3d/96/${img}.webp 96w, assets/3d/${img}.webp 192w" sizes="(min-width: 820px) 110px, 80px" alt="" width="96" height="96" aria-hidden="true" ${i === 0 ? 'fetchpriority="high"' : 'loading="eager"'}><b data-i18n="tile_${k}">${t}</b><small data-i18n="tile_${k}_s">${sub}</small></a></li>`).join('');
     page(`
     <header class="dm-hhead"><h1>Deutsch lernen mit Dennis</h1><p class="dm-hsub" data-i18n="free2" data-i18n-dir>Kostenlos · ohne Anmeldung</p></header>
     <nav class="dm-tiles" aria-labelledby="dm-tiles-h" data-i18n-dir><h2 id="dm-tiles-h" class="dm-vh" data-i18n="tiles_h">Was möchtest du machen?</h2><ul>${tiles}</ul></nav>
     <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="#lieder">Alle Lieder</a></p>
+    ${homeDaily()}
     ${homeContinue()}
     <p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>
     ${langRow()}
@@ -326,8 +366,10 @@
     if (H) {
       $$('[data-lang-set]', mainEl).forEach(b => b.onclick = () => { H.set(b.dataset.langSet); H.apply(document); drawLearnTile(); });
       H.apply(document);
+      langHint(mainEl);
     }
     drawLearnTile();
+    wireDaily();
   }
   function pathCard(id) {
     const p = DM.paths[id], g = DM.groups[p.group], done = pathDone(id);
@@ -576,6 +618,7 @@
       <div class="dm-head"><h1>Üben</h1><p class="dm-lead">Sprechen, schreiben, hören und lesen – ohne Prüfungsdruck.</p></div>
       ${window.DMChallenge ? DMChallenge.teaser() : ''}
       <div class="dm-hub">
+        <section class="dm-card dm-hub-card"><h2>🧱 Satz-Puzzle</h2><p>Sätze aus Liedern, Hörtexten und dem Kurstagebuch: Bring die Teile in die richtige Reihenfolge.</p><a class="dm-btn" href="#satzpuzzle">Satz-Puzzle starten</a></section>
         <section class="dm-card dm-hub-card"><h2>🧩 Grammatik nach Thema</h2><p>Ein Thema wählen, kurze Regel lesen, dann üben. Ohne Niveau.</p><a class="dm-btn" href="#grammatik">Grammatik üben</a></section>
         <section class="dm-card dm-hub-card"><h2>👂 Diktat und Aussprache</h2><p>Satz hören und schreiben, mit dem Mikrofon nachsprechen – oder Laute und Satzmelodie üben.</p><div class="dm-pills">${LEVELS.map(k => `<a href="#diktat/${k}"><b>${k}</b></a>`).join('')}</div><p class="dm-row"><a class="dm-btn dm-btn-quiet" href="#diktat/B1/sprechen">🎤 Mikrofon-Diktat B1</a> <a class="dm-btn dm-btn-quiet" href="#diktat/B2/sprechen">🎤 Mikrofon-Diktat B2</a> <a class="dm-btn dm-btn-quiet" href="#laute">🗣️ Aussprache üben</a></p></section>
         <section class="dm-card dm-hub-card"><h2>💼 Deutsch im Beruf B2</h2><p>8 Themen aus dem Berufssprachkurs: Bewerbung, Arbeitsvertrag, Besprechung, Beschwerde und mehr.</p><a class="dm-btn" href="#beruf-b2">Beruf B2 üben</a></section>
@@ -920,7 +963,8 @@
     const all = DM.songs || [], i = all.findIndex(sg => sg.id === id);
     if (i < 0) return songsHub(SONG_LEVELS.includes(id) ? id : undefined);
     const sg = all[i], prev = all[i - 1], next = all[i + 1];
-    const lyr = sg.lyrics.split('\n').map(l => { const m = l.match(/^\[(.+)\]$/); return m ? `<p class="dm-lyr-tag">${x(m[1].replace('Verse', 'Strophe').replace('Pre-Chorus', 'Vor-Refrain').replace('Chorus', 'Refrain').replace('Outro', 'Schluss').replace('Intro', 'Anfang'))}</p>` : l.trim() ? `<p>${x(l)}</p>` : ''; }).join('');
+    const lyr = sg.lyrics.split('\n').map(l => { const m = l.match(/^\[(.+)\]$/); return m ? songTag(m[1]) : l.trim() ? `<p>${x(l)}</p>` : ''; }).join('');
+    const lg = songGapLyrics(sg);   // "Lücken-Lied": the gap task inside the lyrics (replaces the separate gap list)
     const player = !sg.suno ? `<div class="dm-song-soon"><span aria-hidden="true">🎵</span><p><b>Die Aufnahme folgt in Kürze.</b> Den Text und die Aufgaben kannst du schon jetzt bearbeiten.</p></div>`
       : sunoConsent() ? `<div class="dm-suno"><iframe src="https://suno.com/embed/${x(sg.suno)}" title="${x(sg.title)}" loading="lazy" allow="autoplay; encrypted-media"></iframe></div><a class="dm-btn dm-btn-sun dm-pl-from" href="#lieder/playlist/alle/${x(sg.id)}">♫ Ab hier automatisch weiterhören</a><p class="dm-small"><a href="https://suno.com/song/${x(sg.suno)}" target="_blank" rel="noopener noreferrer">Bei Suno öffnen ↗</a></p>`
       : `<div class="dm-consent"><p><b>Das Lied wird von Suno geladen.</b> Beim Abspielen überträgt dein Browser Daten (zum Beispiel deine IP-Adresse) an Suno. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p><div class="dm-row"><button type="button" class="dm-btn" id="dm-suno-ok">▶ Lied hier abspielen</button><a class="dm-btn dm-btn-quiet" href="https://suno.com/song/${x(sg.suno)}" target="_blank" rel="noopener noreferrer">Bei Suno öffnen ↗</a></div></div>`;
@@ -930,12 +974,16 @@
       <div class="dm-head"><p class="dm-path-meta">Niveau ${sg.level} · ${x(sg.theme)}</p><h1>${x(sg.title)}</h1><p class="dm-lead">${x(sg.intro)}</p><p class="dm-small"><b>Grammatik:</b> ${x(sg.grammar)}</p></div>
       <div class="dm-practice">
         <section class="dm-card dm-song-player">${player}<p class="dm-small">🤖 Text: Dennis Prudnikau · Musik und Gesang mit KI erstellt (Suno)</p>
-          <h2>Liedtext</h2><details><summary>Text zum Mitlesen (erst nach der Lückenaufgabe öffnen)</summary><div class="dm-lyrics">${lyr}</div></details>
+          ${lg ? `<h2>Lücken-Lied</h2><p class="dm-small">Hör das Lied und schreib die fehlenden Wörter direkt in den Text. Richtige Wörter werden grün.</p>
+          <form id="dm-lg" class="dm-gap dm-lg"><div class="dm-lyrics">${lg.html}</div><p id="dm-lg-res" class="dm-lg-res" role="status">0 von ${lg.n} Lücken</p>
+            <div class="dm-row"><button class="dm-btn">Prüfen</button><button type="button" class="dm-btn dm-btn-quiet" id="dm-lg-show">Lösungen zeigen</button></div></form>
+          <details><summary>Ganzen Text ohne Lücken zeigen</summary><div class="dm-lyrics">${lyr}</div></details>`
+          : `<h2>Liedtext</h2><details><summary>Text zum Mitlesen (erst nach der Lückenaufgabe öffnen)</summary><div class="dm-lyrics">${lyr}</div></details>`}
           <div class="dm-row"><a class="dm-btn dm-btn-quiet" href="material/lieder/${sg.id}.pdf" download>PDF: Text, Aufgaben, Lösungen</a></div>
         </section>
         <section class="dm-card">
           <h2>Wichtige Wörter</h2><dl class="dm-vocab">${sg.vocab.map(([w, d]) => `<dt>${x(w)}</dt><dd>${x(d)}</dd>`).join('')}</dl>
-          ${gap ? `<h2>Lückentext</h2><p>${x(gap.instruction)}</p><form id="dm-gap" class="dm-gap">${gap.items.map((it, k) => `<p>${k + 1}. ${x(it).replace('___', `<input type="text" data-k="${k}" aria-label="Lücke ${k + 1}" autocomplete="off" spellcheck="false" data-nocheck>`)}</p>`).join('')}
+          ${gap && !lg ? `<h2>Lückentext</h2><p>${x(gap.instruction)}</p><form id="dm-gap" class="dm-gap">${gap.items.map((it, k) => `<p>${k + 1}. ${x(it).replace('___', `<input type="text" data-k="${k}" aria-label="Lücke ${k + 1}" autocomplete="off" spellcheck="false" data-nocheck>`)}</p>`).join('')}
             <div class="dm-row"><button class="dm-btn">Prüfen</button><button type="button" class="dm-btn dm-btn-quiet" id="dm-gap-show">Lösungen zeigen</button></div><p id="dm-gap-res" role="status"></p></form>` : ''}
           ${tf ? `<h2>Richtig oder falsch?</h2><p>Lies die Aussagen zum Lied. Sind sie richtig oder falsch?</p><ol class="dm-song-tf">${tf.map((t, k) => `<li data-k="${k}"><p>${x(t[0])}</p><div class="dm-row"><button type="button" class="dm-btn dm-btn-quiet" data-tf="1">richtig</button><button type="button" class="dm-btn dm-btn-quiet" data-tf="0">falsch</button></div><p class="dm-small dm-tf-res" role="status"></p></li>`).join('')}</ol>` : ''}
           ${gram ? `<h2>${x(gram.title)}</h2><p>${x(gram.instruction)}</p><form id="dm-gram" class="dm-gap">${gramItems.map((g, k) => g.task
@@ -953,6 +1001,20 @@
       return r;
     };
     const caseTip = n => n ? ` Achte auf große und kleine Buchstaben (${n}×).` : '';
+    const lf = $('#dm-lg');
+    if (lf && lg) {
+      const ins = $$('input', lf), sol = inp => gap.solutions[inp.dataset.k] || '';
+      const count = () => { const ok = ins.filter(i => i.classList.contains('is-good')).length; $('#dm-lg-res').textContent = ok === ins.length ? `${ok} von ${ins.length} Lücken – super!` : `${ok} von ${ins.length} Lücken`;
+        if (ok === ins.length && !lf.dataset.done) { lf.dataset.done = '1'; mem.done['lied:' + sg.id] = Date.now(); save(); celebrate(lf); } };
+      // typing the right word is enough: it turns green and the cursor jumps to the next gap (no extra tap while the song runs)
+      ins.forEach((inp, k) => {
+        inp.addEventListener('input', () => { inp.classList.remove('is-bad', 'is-case'); if (songCmp(inp.value, sol(inp)) === 'good') { inp.classList.add('is-good'); inp.readOnly = true; const nx = ins.slice(k + 1).concat(ins.slice(0, k)).find(i => !i.readOnly); if (nx) nx.focus({ preventScroll: true }); count(); } });
+        inp.addEventListener('change', () => { if (!inp.readOnly && inp.value.trim()) mark(inp, sol(inp)); });
+      });
+      lf.onsubmit = e => { e.preventDefault(); let cs = 0; ins.forEach(inp => { if (!inp.readOnly && mark(inp, sol(inp)) === 'case') cs++; }); count();
+        const ok = ins.filter(i => i.classList.contains('is-good')).length; if (ok < ins.length) $('#dm-lg-res').textContent += '.' + (caseTip(cs) || ' Hör noch einmal genau hin.'); };
+      $('#dm-lg-show').onclick = () => ins.forEach(inp => { if (!inp.classList.contains('is-good')) { inp.value = sol(inp); inp.classList.remove('is-bad', 'is-case'); inp.classList.add('is-shown'); inp.readOnly = true; } });
+    }
     const f = $('#dm-gap');
     if (f && gap) {
       f.onsubmit = e => { e.preventDefault(); let ok = 0, cs = 0; $$('input', f).forEach(inp => { const r = mark(inp, gap.solutions[inp.dataset.k] || ''); if (r === 'good') ok++; if (r === 'case') cs++; });
@@ -976,6 +1038,30 @@
         if (free || !n) $('#dm-gram-sol').hidden = false; };
       $('#dm-gram-show').onclick = () => { $$('input', g).forEach(inp => { const it = gramItems[inp.dataset.k]; if (it.task) { inp.value = it.ans[inp.dataset.j] || ''; inp.classList.add('is-shown'); } }); $('#dm-gram-sol').hidden = false; };
     }
+  }
+  const songTag = t => `<p class="dm-lyr-tag">${x(t.replace('Verse', 'Strophe').replace('Pre-Chorus', 'Vor-Refrain').replace('Chorus', 'Refrain').replace('Outro', 'Schluss').replace('Intro', 'Anfang'))}</p>`;
+  /* "Lücken-Lied": the lyrics with an input where a word of the gap task (sg.gap, the song's target grammar) is missing –
+     in every line the task comes from, also in repeated choruses. Returns null if one task line is not found in the lyrics. */
+  function songGapLyrics(sg) {
+    const g = sg.gap; if (!g || !Array.isArray(g.items) || !g.items.length) return null;
+    const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const hit = new Set(); let n = 0;
+    const html = sg.lyrics.split('\n').map(l => {
+      const m = l.match(/^\[(.+)\]$/); if (m) return songTag(m[1]);
+      if (!l.trim()) return '';
+      for (let k = 0; k < g.items.length; k++) {
+        const it = g.items[k], sol = g.solutions[k] || '';
+        if (!sol || !it.includes('___') || !songStrip(l).includes(songStrip(it.replace('___', sol)))) continue;
+        const pre = songStrip(it.split('___')[0]).split(' ').filter(Boolean).pop() || '', re = new RegExp(`(^|[^\\p{L}])(${reEsc(sol)})(?![\\p{L}])`, 'gu');
+        let mm, at = -1;
+        while ((mm = re.exec(l))) { const i = mm.index + mm[1].length; if (!pre || songStrip(l.slice(0, i)).endsWith(pre)) { at = i; break; } }
+        if (at < 0) continue;
+        hit.add(k); n++;
+        return `<p>${x(l.slice(0, at))}<input type="text" class="dm-lyr-in" data-k="${k}" aria-label="Lücke ${n}" autocomplete="off" autocapitalize="off" spellcheck="false" data-nocheck>${x(l.slice(at + sol.length))}</p>`;
+      }
+      return `<p>${x(l)}</p>`;
+    }).join('');
+    return hit.size === g.items.length ? { html, n } : null;
   }
   /* Song exercises (lieder-data.js: gap, tf, gram). Answers are compared without punctuation;
      capital/small letters count, but only-case mistakes get their own hint ('case'). */
@@ -1304,7 +1390,7 @@
     $$('.dm-mt-item').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.dm-mt-item').forEach(o => { if (o !== d) o.open = false; }); }));
     if (tab === 'lid') {
       const src = () => { const el = $('#dm-lid-src'); if (el && window.LID_QUELLE_HTML) el.outerHTML = window.LID_QUELLE_HTML; };
-      if (window.LID_QUELLE_HTML) src(); else window.DMLazy?.group('lidx').then(src, () => {});
+      if (window.LID_QUELLE_HTML) src(); else window.DMLazy?.group('lidk').then(src, () => {});
       // no Bundesland yet: step 1 = choose it here, step 2 = start; tapping start without a choice points to the select
       const pick = $('#dm-lid-pick');
       if (pick) window.DMLazy?.group('lidx').then(() => DMLazy.group('lidt')).then(() => {
@@ -1861,8 +1947,8 @@
     training: p => { if (!p[1]) return notFound(); training(p[1]); updateDownloadButtons(); },
     quellen: () => info()
   };
-  const NAV = { '': 'start', diktat: 'ueben', verben: 'ueben', berufe: 'ueben', 'meine-woerter': 'ueben', lernweg: 'wege', wegweiser: 'wege', lernen: 'lernen', lektion: 'lernen', wortschatz: 'lernen', wort: 'lernen', ueben: 'ueben', schreiben: 'ueben', hoeren: 'ueben', lesen: 'ueben', kahoot: 'ueben', challenge: 'spiele', spiele: 'spiele', bild: 'pruefung', pruefung: 'pruefung', training: 'pruefung', orientierungskurs: 'pruefung', lid: 'pruefung', quellen: 'pruefung', simulation: 'pruefung', vorbereitung: 'pruefung', videos: 'videos', 'ueber-mich': 'ueber', material: 'material', lernpakete: 'pakete', lieder: 'lieder', niveau: 'lernen', 'erste-schritte': 'lernen', kurs: 'wege', einstufung: 'wege', fehler: 'wege', grammatik: 'ueben', 'beruf-b2': 'ueben', laute: 'lernen', pruefungsinfo: 'pruefung' };
-  const TITLES = { '': 'Deutsch lernen mit Dennis', suche: 'Suche', diktat: 'Diktat', verben: 'Verben', berufe: 'Berufe A1', 'meine-woerter': 'Meine Wörter', lernstand: 'Lernstand sichern', hallo: 'Dennis in deiner Sprache', lernweg: 'Mein Lernweg', wegweiser: 'Welcher Weg passt?', lernen: 'Lektionen', lektion: 'Lektion', wortschatz: 'Wortschatz', wort: 'Wortkarte', ueben: 'Üben', schreiben: 'Schreib-Bausteine', hoeren: 'Hören', lesen: 'Lesen', kahoot: 'Kahoot-Quiz', challenge: 'Tages-Challenge', spiele: 'Lernspiele', bild: 'Bild beschreiben', pruefung: 'Prüfungstraining', training: 'Prüfungstraining', orientierungskurs: 'Deutschland verstehen', lid: 'Leben in Deutschland – 310 Fragen', quellen: 'Prüfungsinfos & Quellen', simulation: 'Prüfungssimulationen', vorbereitung: 'Gezielte Vorbereitung', videos: 'Videos', 'ueber-mich': 'Über mich', impressum: 'Impressum', datenschutz: 'Datenschutz', pinnwand: 'Deine Meinung', material: 'Materialien', lernpakete: 'Lernpakete', lieder: 'Deutsch mit Liedern', musik: 'Musik zum Lernen', niveau: 'Materialien nach Niveau', 'erste-schritte': 'Erste Schritte', kurs: 'Mein Kurs', einstufung: 'Einstufungstest', fehler: 'Meine Fehler', grammatik: 'Grammatik üben', 'beruf-b2': 'Deutsch im Beruf B2', laute: 'Laute und Buchstaben', pruefungsinfo: 'Prüfungsinfos' };
+  const NAV = { '': 'start', satzpuzzle: 'ueben', diktat: 'ueben', verben: 'ueben', berufe: 'ueben', 'meine-woerter': 'ueben', lernweg: 'wege', wegweiser: 'wege', lernen: 'lernen', lektion: 'lernen', wortschatz: 'lernen', wort: 'lernen', ueben: 'ueben', schreiben: 'ueben', hoeren: 'ueben', lesen: 'ueben', kahoot: 'ueben', challenge: 'spiele', spiele: 'spiele', bild: 'pruefung', pruefung: 'pruefung', training: 'pruefung', orientierungskurs: 'pruefung', lid: 'pruefung', quellen: 'pruefung', simulation: 'pruefung', vorbereitung: 'pruefung', videos: 'videos', 'ueber-mich': 'ueber', material: 'material', lernpakete: 'pakete', lieder: 'lieder', niveau: 'lernen', 'erste-schritte': 'lernen', kurs: 'wege', einstufung: 'wege', fehler: 'wege', grammatik: 'ueben', 'beruf-b2': 'ueben', laute: 'lernen', pruefungsinfo: 'pruefung' };
+  const TITLES = { '': 'Deutsch lernen mit Dennis', satzpuzzle: 'Satz-Puzzle', suche: 'Suche', diktat: 'Diktat', verben: 'Verben', berufe: 'Berufe A1', 'meine-woerter': 'Meine Wörter', lernstand: 'Lernstand sichern', hallo: 'Dennis in deiner Sprache', lernweg: 'Mein Lernweg', wegweiser: 'Welcher Weg passt?', lernen: 'Lektionen', lektion: 'Lektion', wortschatz: 'Wortschatz', wort: 'Wortkarte', ueben: 'Üben', schreiben: 'Schreib-Bausteine', hoeren: 'Hören', lesen: 'Lesen', kahoot: 'Kahoot-Quiz', challenge: 'Tages-Challenge', spiele: 'Lernspiele', bild: 'Bild beschreiben', pruefung: 'Prüfungstraining', training: 'Prüfungstraining', orientierungskurs: 'Deutschland verstehen', lid: 'Leben in Deutschland – 310 Fragen', quellen: 'Prüfungsinfos & Quellen', simulation: 'Prüfungssimulationen', vorbereitung: 'Gezielte Vorbereitung', videos: 'Videos', 'ueber-mich': 'Über mich', impressum: 'Impressum', datenschutz: 'Datenschutz', pinnwand: 'Deine Meinung', material: 'Materialien', lernpakete: 'Lernpakete', lieder: 'Deutsch mit Liedern', musik: 'Musik zum Lernen', niveau: 'Materialien nach Niveau', 'erste-schritte': 'Erste Schritte', kurs: 'Mein Kurs', einstufung: 'Einstufungstest', fehler: 'Meine Fehler', grammatik: 'Grammatik üben', 'beruf-b2': 'Deutsch im Beruf B2', laute: 'Laute und Buchstaben', pruefungsinfo: 'Prüfungsinfos' };
   const OWN = {
     '': () => home(),
     lernweg: p => p[1] ? pathPage(p[1]) : paths(),
@@ -1969,7 +2055,7 @@
     // Weitermachen merken: nur Lernseiten
     const routeStr = p.filter(Boolean).join('/');
     try { window.DMKurs && DMKurs.visit && DMKurs.visit(routeStr); } catch (e) { console.error(e); }
-    if (['erste-schritte', 'grammatik', 'beruf-b2', 'laute', 'lesen', 'lektion', 'wortschatz', 'ueben', 'hoeren', 'training', 'lernweg', 'orientierungskurs', 'lid', 'lieder', 'challenge', 'bild', 'spiele', 'vorbereitung', 'simulation', 'diktat', 'verben', 'berufe'].includes(p[0]) && routeStr && p[2] !== 'run' && p[2] !== 'ergebnis') {
+    if (['erste-schritte', 'grammatik', 'beruf-b2', 'laute', 'lesen', 'lektion', 'wortschatz', 'ueben', 'hoeren', 'training', 'lernweg', 'orientierungskurs', 'lid', 'lieder', 'challenge', 'bild', 'spiele', 'vorbereitung', 'simulation', 'diktat', 'verben', 'berufe', 'satzpuzzle'].includes(p[0]) && routeStr && p[2] !== 'run' && p[2] !== 'ergebnis') {
       mem.visited[routeStr] = Date.now();
       mem.last = { route: routeStr, title: ((routeStr === 'verben/ueben' ? 'Verben üben' : '') || $("main h1")?.textContent.trim() || TITLES[p[0]] || '').replace(/\.$/, '').slice(0, 48), ts: Date.now() };
       save();

@@ -46,6 +46,12 @@
     return `<p class="dm-small">${cs ? 'Achte auf große und kleine Buchstaben. ' : ''}<a href="${RULE}">Regel ansehen: das/dass, groß/klein, ss/ß</a></p>`;
   }
   DM.diktatSpellHint = spellHint; // for tests
+  // "almost right": every mistake is only capital/small letters or ss/ß (no missing, extra or other wrong word) -> number of such words
+  function almost(d) {
+    if (d.some(t => t.extra || t.miss || (t.bad && (t.bad === '___' || ssKey(t.bad) !== ssKey(t.w))))) return 0;
+    return d.filter(t => !t.ok).length;
+  }
+  DM.diktatAlmost = almost; // for tests
 
   /* ---------- "Hören und nachsprechen": after checking a sentence, repeat it aloud ----------
      With speech recognition (Chrome, Edge, Safari): shows "Das habe ich verstanden: …" and the words to practise, no grade
@@ -251,7 +257,8 @@
         DM.save();
         fields.concat(...document.querySelectorAll('.dk-keys button')).forEach(el => { el.disabled = true; });
         $('#dk-check').hidden = $('#dk-skip').hidden = true;
-        $('#dk-res').innerHTML = `<p class="${ok ? 'dk-ok' : 'dk-no'}"><b>${ok ? '✓ Richtig!' : 'Noch nicht ganz richtig.'}</b></p>
+        const near = ok ? 0 : almost(d);
+        $('#dk-res').innerHTML = `<p class="${ok ? 'dk-ok' : near ? 'dk-near' : 'dk-no'}"><b>${ok ? '✓ Richtig!' : near ? `Fast richtig – nur ${near} Rechtschreibfehler.` : 'Noch nicht ganz richtig.'}</b></p>
           ${ok ? '' : `<p class="dk-diff" lang="de">${d.map(t => t.extra ? `<del><span class="dm-sr">falsch: </span>${x(t.extra)}</del>` : t.ok ? x(t.w) : `${t.bad && t.bad !== '___' ? `<del><span class="dm-sr">falsch: </span>${x(t.bad)}</del> ` : ''}<mark><span class="dm-sr">richtig: </span>${x(t.w)}</mark>`).join(' ')}</p>${spellHint(d)}`}
           <p class="dm-small">Richtiger Satz:</p><p class="dk-sol" lang="de">${x(text)}</p>${sayHTML()}<p class="dm-actions"><button type="button" class="dm-btn" id="dk-next">Weiter</button></p>`;
         bindSay(text, key);

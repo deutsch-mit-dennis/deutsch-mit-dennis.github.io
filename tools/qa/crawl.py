@@ -5,6 +5,7 @@ JS errors, HTTP errors, "Nicht gefunden" pages, horizontal page overflow and mis
 Usage (from repo root):
   python3 -m http.server 8765 &          # serve the site locally
   python3 tools/qa/crawl.py [base_url] [width]
+Before crawling it runs the fast text checks (content-lint.py, lid-check.py, i18n-style.py) and prints their summary.
 Results: qa-out/crawl.json (+ summary on stdout). Needs: pip install playwright && playwright install chromium
 """
 import asyncio, json, os, sys, urllib.request
@@ -25,8 +26,19 @@ def bundle_check():
         print("WARNING:", (r.stderr or r.stdout).strip().splitlines()[-1], flush=True)
 
 
+def static_checks():
+    """Fast checks without a browser (content-lint, lid-check, i18n-style): print their summary lines as a reminder."""
+    import subprocess
+    for name in ("content-lint.py", "lid-check.py", "i18n-style.py"):
+        r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(os.path.dirname(__file__), name)],
+                           capture_output=True, text=True, encoding="utf-8")
+        lines = [l for l in (r.stdout or r.stderr or "").splitlines() if l and not l.startswith(" ")]
+        print(f"{name}: " + " · ".join(lines[:3]), flush=True)
+
+
 async def main():
     bundle_check()
+    static_checks()
     os.makedirs(OUT, exist_ok=True)
     async with async_playwright() as p:
         browser = await p.chromium.launch()

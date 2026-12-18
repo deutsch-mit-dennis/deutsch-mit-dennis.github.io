@@ -40,6 +40,7 @@ main h1.dk-h{font-size:21px;margin:0 0 8px}
 .dk-keys button{min-width:44px;min-height:44px;border:1px solid var(--dm-line);border-radius:10px;background:var(--dm-surface);color:var(--dm-ink);font-size:19px;cursor:pointer}
 .dk-ok{color:var(--dm-gruen)}
 .dk-no{color:var(--dm-rot)}
+.dk-near{color:#8a5a00}
 .dk-diff{font-size:20px;line-height:1.8}
 .dk-diff mark{background:var(--dm-marker);color:var(--dm-ink);border-radius:4px;padding:0 4px}
 .dk-diff del{color:var(--dm-rot)}
@@ -52,6 +53,11 @@ main h1.dk-h{font-size:21px;margin:0 0 8px}
 .vb-list li{padding:14px;border:1px solid var(--dm-line);border-radius:var(--dm-r);background:var(--dm-surface);min-width:0}
 .vb-h{display:flex;gap:8px;align-items:center}
 .vb-h b{flex:1;font-size:20px;min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.vb-pairs{margin:0 0 14px;padding:12px 14px}
+.vb-pairs summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer;line-height:1.4}
+.vb-pt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+.vb-pt th,.vb-pt td{border:1px solid var(--dm-line);padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.vb-pt th{background:var(--dm-tinte-soft)}
 .vb-list dl{margin:8px 0;display:grid;gap:2px}
 .vb-list dl div{display:flex;gap:8px}
 .vb-list dt{flex:0 0 92px;color:var(--dm-muted);font-size:15px}

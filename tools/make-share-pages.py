@@ -180,6 +180,8 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
     # the long overview text (index.html <template id="dm-intro-tpl">) lives on /pruefung/ only (since 2026-12-04):
     # live block for site.js (folded in at the bottom of the exam page) + a <noscript> copy for crawlers without JavaScript
     live = route == 'pruefung'
+    # static start page (index.html, first paint): only on the start page itself
+    d = swap(d, r'<!--home:start-->.*?<!--home:end-->\n', '')
     d = swap(d, r'<!--intro:start-->.*?<!--intro:end-->\n',
              (INTRO + '\n<script>window.DMIntro=document.getElementById("dm-intro")</script>\n' if live else '') + faq_live + kurz_live)
     d = swap(d, r'<!--intro-noscript:start-->.*?<!--intro-noscript:end-->',

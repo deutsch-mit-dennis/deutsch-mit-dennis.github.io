@@ -714,8 +714,11 @@ if K:
         f'<li><a href="/kurs/{lv.lower()}/"><b>Kurs {lv} · {e(k.get("title", LEVEL_NAME.get(lv, "")))}</b><small>{sum(len(u["steps"]) for u in k["units"])} Schritte · {e(k.get("goal", ""))}</small></a></li>'
         for lv, k in K.items()
     )
+    # AEO/GEO short answer (40-60 words, area-faq.json "_kurz") right under the H1, like the other hub pages (replaces the lead)
+    kkurz = json.load(open(os.path.join(R, "tools", "area-faq.json"), encoding="utf-8")).get("_kurz", {}).get("kurs")
+    kkurz_html = f'<p class="kurz"><b>Kurz gesagt:</b> {e(kkurz["text"])}</p>\n' if kkurz else ""
     body = f"""<h1>Kostenlose Deutschkurse online: A0 bis B2</h1>
-<p class="lead">Fünf Kurse mit fester Reihenfolge: vom ersten Wort bis zur Prüfung B2. Jeder Kurs zeigt dir den nächsten Schritt – Lektion, Grammatik, Hören, Lesen, Sprechen, Schreiben und Wiederholung.</p>
+{kkurz_html or '<p class="lead">Fünf Kurse mit fester Reihenfolge: vom ersten Wort bis zur Prüfung B2. Jeder Kurs zeigt dir den nächsten Schritt.</p>'}
 <p><a class="btn" href="/einstufungstest/">Einstufungstest (5 Minuten)</a> <a class="btn ghost" href="/#kurs">Kurse in der App</a></p>
 <ul class="grid">{cards}</ul>
 <h2>Für wen sind die Kurse?</h2>
@@ -731,6 +734,7 @@ if K:
             "Kostenlose Online-Deutschkurse von A0 bis B2 mit fester Reihenfolge: Lektionen, Grammatik, Hören, Lesen, Sprechen und Prüfungstraining. Ohne Anmeldung.",
             body,
             [("Kurse", "kurs")],
+            stand=kkurz["stand"] if kkurz else None,
             extra_ld=[{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in kfaq]}],
         )

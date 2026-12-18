@@ -3,7 +3,8 @@
 
 Checks per page: <html lang="de">, exactly one <h1>, title length (< 60),
 meta description length (< 155), <img> without alt, blocking <script src>,
-JSON-LD types present. Prints a Markdown table of deviations.
+JSON-LD types present and parseable, MusicRecording on every song page,
+a 40–60 word "Kurz gesagt" answer on the 6 hub pages. Prints a Markdown table of deviations.
 
 Run in the repo folder:  python3 tools/seo-audit.py          (deviations only)
                          python3 tools/seo-audit.py --all    (every page)
@@ -20,6 +21,14 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {".git", "node_modules", "qa-out", "tools", ".github", "assets", "audio"}  # material/ has readable worksheet pages since 2026-11-13
 SKIP_FILES = {"google34659683a6a2bee5.html", "google4d11dd3b62b27ae8.html"}
 MAX_TITLE, MAX_DESC = 60, 155
+HUBS = {f"{h}/index.html" for h in ("lieder", "kurs", "ueben", "spiele", "pruefung", "lesen")}
+
+
+def kurz_words(path):
+    """Words of the short answer: <p class="dm-kurz-text"> (app copies) or <p class="kurz"><b>Kurz gesagt:</b> (/kurs/)."""
+    t = open(path, encoding="utf-8").read()
+    m = re.search(r'<p class="dm-kurz-text">(.*?)</p>', t, re.S) or re.search(r'<p class="kurz"><b>Kurz gesagt:</b>(.*?)</p>', t, re.S)
+    return len(re.sub(r"<[^>]+>", " ", m.group(1)).split()) if m else 0
 
 
 class Page(HTMLParser):
@@ -112,7 +121,7 @@ def pages():
             if f.endswith(".html") and f not in SKIP_FILES:
                 p = os.path.join(root, f)
                 rel = os.path.relpath(p, R).replace("\\", "/")
-                if rel.split("/")[0] in SKIP_DIRS:
+                if rel.split("/")[0] in SKIP_DIRS or rel.startswith("_"):  # _seo-backup-*, _seo-tools: local, gitignored
                     continue
                 yield rel
 
@@ -148,6 +157,16 @@ def audit():
         if p.blocking:
             probs.append(f"{len(p.blocking)} Script ohne defer")
         types = ld_types(p.ld)
+        if "INVALID-JSON" in types:
+            probs.append("JSON-LD kaputt")
+        # song pages: MusicRecording (of a MusicComposition) next to the LearningResource (GEO, since 2026-12-18)
+        if re.fullmatch(r"lieder/[a-c]\d-[\w-]+/index\.html", rel) and not {"MusicRecording", "MusicComposition"} <= set(types):
+            probs.append("Lied ohne MusicRecording")
+        # hub pages: short answer "Kurz gesagt" with 40-60 words right under the H1 (AEO/GEO)
+        if rel in HUBS:
+            k = kurz_words(os.path.join(R, rel))
+            if not 40 <= k <= 60:
+                probs.append(f"Kurz-gesagt-Block {k} Wörter (soll 40–60)")
         rows.append((rel, url_of(rel), probs, t, len(t), len(p.desc or ""), p.h1, types, p.noindex))
     return rows
 
