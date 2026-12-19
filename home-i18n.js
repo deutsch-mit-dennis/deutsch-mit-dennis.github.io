@@ -85,7 +85,7 @@
       tile_exam: "Prüfung",
       tile_exam_s: "DTZ · telc · Einbürgerungstest",
       tile_read: "Lesen",
-      tile_read_s: "4 Bücher mit Geschichten",
+      tile_read_s: "8 Bücher mit Geschichten",
       change_lv: "Niveau ändern",
       errors_l: "Meine Fehler wiederholen",
       errors_n: "{n} Fehler wiederholen",

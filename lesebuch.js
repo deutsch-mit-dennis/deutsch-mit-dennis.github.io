@@ -1,4 +1,4 @@
-/* Reading books "Holunderhof 7" (#lesen, #lesen/buch/<id>, #lesen/buch/<id>/<n>, #lesen/buch/<id>/loesungen).
+﻿/* Reading books "Holunderhof 7" (#lesen, #lesen/buch/<id>, #lesen/buch/<id>/<n>, #lesen/buch/<id>/loesungen).
    Loaded lazily with the "lesen" group (lazy.js). Book data: lesebuch/<id>.json (fetched only on the book pages),
    pictures: assets/lesebuch/ (tools/make-lesebuch.py), PDFs: material/lesebuch/<id>.pdf (tools/pdf/build_lesebuch.py).
    Footnote markup in the text: [[Wort|Erklärung]]. Progress: DM.store.lesebuch = { <id>: last chapter }. */
@@ -10,14 +10,26 @@
     { id: 'a1a2', level: 'A1–A2', title: 'Neu im Holunderhof', sub: 'Erste Schritte im deutschen Alltag' },
     { id: 'b1', level: 'B1', title: 'Alltag im Holunderhof', sub: 'Arbeit, Ämter und Feste' },
     { id: 'b2', level: 'B2', title: 'Stürmische Zeiten im Holunderhof', sub: 'Konflikte, Beruf und Medien' },
-    { id: 'c1', level: 'C1', title: 'Lebenswege am Holunderhof', sub: 'Gesellschaft, Biografien, Entscheidungen' }
+    { id: 'c1', level: 'C1', title: 'Lebenswege am Holunderhof', sub: 'Gesellschaft, Biografien, Entscheidungen' },
+    { id: 'ck-a1a2', series: 'ck', level: 'A1–A2', title: 'Ein Kaffee, bitte!', sub: 'Erste Gespräche im neuen Alltag' },
+    { id: 'ck-b1', series: 'ck', level: 'B1', title: 'Stammgäste', sub: 'Arbeit, Ämter und Nachbarn' },
+    { id: 'ck-b2', series: 'ck', level: 'B2', title: 'Krach im Café Komma', sub: 'Konflikte, Verhandlungen, Meinungen' },
+    { id: 'ck-c1', series: 'ck', level: 'C1', title: 'Letzte Runde?', sub: 'Debatten, Lebenswege, eine große Entscheidung' }
   ];
+  /* series: books without "series" belong to Holunderhof 7; audio only where MP3s exist (AUDIO) */
+  const SERIES = [
+    { key: 'hh', name: 'Holunderhof 7', lead: 'Geschichten aus einem Haus in Essen.' },
+    { key: 'ck', name: 'Café Komma', lead: 'Viele Dialoge: Gespräche in einem Café in Dortmund.' }
+  ];
+  const ser = b => b.series || 'hh';
+  const AUDIO = { a1a2: 1, b1: 1, b2: 1, c1: 1 };
+  const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma' };
   const meta = id => BOOKS.find(b => b.id === id);
   const cache = {};
-  const load = id => cache[id] || (cache[id] = fetch(`lesebuch/${id}.json?v=20261204a`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[id]; throw e; }));
+  const load = id => cache[id] || (cache[id] = fetch(`lesebuch/${id}.json?v=20261219b`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[id]; throw e; }));
   const mem = () => { const m = DM.store || {}; if (!m.lesebuch || typeof m.lesebuch !== 'object') m.lesebuch = {}; return m; };
   const pdf = id => `material/lesebuch/${id}.pdf`;
-  const norm = t => String(t || '').toLocaleLowerCase('de').replace(/[.,!?;:„“"'»«]/g, '').replace(/\s+/g, ' ').trim();
+  const norm = t => String(t || '').toLocaleLowerCase('de').replace(/[.,!?;:„“"'»«…]/g, '').replace(/\s+/g, ' ').trim();
 
   const css = `
 .lb-page .lb-lead{margin:.3em 0 0;color:var(--dm-muted)}
@@ -62,6 +74,7 @@
 .lb-audio .lb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
 .lb-audio small{color:var(--dm-muted);font-size:.8rem}
 .lb-text p{font-size:1.1rem;line-height:1.65;margin:0 0 .9em}
+.lb-page{padding-bottom:72px}
 .lb-fn{display:inline;padding:0 1px;margin:0;border:0;border-bottom:2px dotted var(--dm-tinte);background:color-mix(in srgb,var(--dm-marker) 45%,transparent);color:inherit;font:inherit;cursor:pointer;border-radius:3px}
 .lb-fn sup{font-size:.7em;color:var(--dm-tinte);font-weight:800;margin-left:1px}
 .lb-fn[aria-expanded=true]{background:var(--dm-marker)}
@@ -91,6 +104,17 @@
 .lb-sol ol{padding-left:22px}
 .lb-sol li{margin:3px 0}
 .lb-ai{font-size:.85rem;color:var(--dm-muted)}
+.lb-ser{margin:34px 0 0;font-size:1.25rem}
+.lb-ser-lead{margin:2px 0 0;color:var(--dm-muted)}
+.lb-text p.lb-say{margin:0 0 .55em;padding:6px 0 6px 12px;border-left:4px solid var(--dm-line)}
+.lb-text p.lb-say.lb-alt{border-left-color:var(--dm-tinte)}
+.lb-who{font-weight:800;color:var(--dm-tinte)}
+.lb-dir{font-style:italic;color:var(--dm-muted);font-size:.95em}
+.lb-phr{margin:18px 0;padding:12px 16px;border:2px solid var(--dm-tinte);border-radius:var(--dm-r);background:var(--dm-paper)}
+.lb-phr h2{margin:0 0 6px;font-size:1.1rem}
+.lb-phr ul{margin:0;padding-left:20px}
+.lb-phr li{margin:5px 0;line-height:1.4}
+.lb-phr small{display:block;color:var(--dm-muted)}
 `;
   if (!document.getElementById('lb-css')) { const s = document.createElement('style'); s.id = 'lb-css'; s.textContent = css; document.head.appendChild(s); }
 
@@ -106,11 +130,18 @@
     return out + x(t.slice(last));
   }
   const plain = t => String(t).replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1');
+  /* dialogue line "Name: text" or "Name (direction): text" – only names listed in the book's cast */
+  function speaker(d, p) {
+    if (!d.cast) return null;
+    const m = /^([^:()[\]]{1,40}?)(?: \(([^)]{1,60})\))?: (.+)$/.exec(p);
+    return m && d.cast.includes(m[1]) ? { who: m[1], dir: m[2] || '', text: m[3] } : null;
+  }
 
   function shelf(trainingHtml) {
     const m = mem().lesebuch;
-    DM.page(`<div class="dm-head"><h1>Lesen</h1><p class="dm-lead lb-lead">4 Bücher mit Geschichten aus einem Haus in Essen. Wähle dein Niveau.</p></div>
-      <ul class="lb-shelf" aria-label="Bücher">${BOOKS.map(b => `<li><a class="lb-book" href="#lesen/buch/${b.id}/${m[b.id] || 1}"><img src="assets/lesebuch/${b.id}-cover-s.webp" alt="" width="360" height="537" loading="lazy"><span><i>${x(b.level)}</i><b>${x(b.title)}</b><small>${m[b.id] ? `▶ Weiterlesen: Kapitel ${m[b.id]}` : '▶ Kapitel 1 lesen'}</small></span></a><a class="lb-all" href="#lesen/buch/${b.id}">Alle Kapitel · PDF</a></li>`).join('')}</ul>
+    const card = b => `<li><a class="lb-book" href="#lesen/buch/${b.id}/${m[b.id] || 1}"><img src="assets/lesebuch/${b.id}-cover-s.webp" alt="" width="360" height="537" loading="lazy"><span><i>${x(b.level)}</i><b>${x(b.title)}</b><small>${m[b.id] ? `▶ Weiterlesen: Kapitel ${m[b.id]}` : '▶ Kapitel 1 lesen'}</small></span></a><a class="lb-all" href="#lesen/buch/${b.id}">Alle Kapitel · PDF</a></li>`;
+    DM.page(`<div class="dm-head"><h1>Lesen</h1><p class="dm-lead lb-lead">${BOOKS.length} Bücher in ${SERIES.length} Reihen. Wähle dein Niveau.</p></div>
+      ${SERIES.map(s => `<h2 class="lb-ser">${x(s.name)}</h2><p class="lb-ser-lead">${x(s.lead)}</p><ul class="lb-shelf" aria-label="Bücher: ${x(s.name)}">${BOOKS.filter(b => ser(b) === s.key).map(card).join('')}</ul>`).join('')}
       ${trainingHtml || ''}
       <p class="lb-ai">Bilder in den Büchern: KI-generiert (Gemini). Alle Figuren sind erfunden.</p>`, 'lb-page');
   }
@@ -154,16 +185,25 @@
   function chapter(d, n) {
     const c = d.chapters.find(c => c.n === n) || d.chapters[0]; n = c.n;
     const M = mem(); M.lesebuch[d.id] = n; M.done[`lb:${d.id}:${n}`] = 1; DM.save();
-    const notes = [], text = c.paragraphs.map(p => `<p>${richText(p, notes)}</p>`).join('');
+    const notes = []; let prev = '', alt = false;
+    const text = c.paragraphs.map(p => {
+      const s = speaker(d, p);
+      if (!s) { prev = ''; return `<p>${richText(p, notes)}</p>`; }
+      if (s.who !== prev) { alt = !alt; prev = s.who; }
+      return `<p class="lb-say${alt ? ' lb-alt' : ''}"><span class="lb-who">${x(s.who)}</span>${s.dir ? ` <span class="lb-dir">(${x(s.dir)})</span>` : ''}: ${richText(s.text, notes)}</p>`;
+    }).join('');
+    const phr = (c.phrases || []).length ? `<aside class="lb-phr" aria-labelledby="lb-phr-h"><h2 id="lb-phr-h">💬 So sagt man das</h2><ul>${c.phrases.map(q => `<li><b>${x(q.phrase)}</b><small>${x(q.use)}</small></li>`).join('')}</ul></aside>` : '';
+    const audio = AUDIO[d.id] ? `<section class="lb-audio" aria-label="Kapitel anhören"><p>🎧 Kapitel anhören</p><audio controls preload="none" src="audio/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.mp3?v=20261211b"></audio><div class="lb-row"><button type="button" class="dm-btn dm-btn-quiet lb-slow" aria-pressed="false">🐢 Langsamer</button><small>KI-Stimme (ElevenLabs). Tipp: Hören und mitlesen.</small></div></section>` : '';
     const total = d.chapters.length, next = n < total ? n + 1 : 0;
     DM.page(`${DM.crumbs([['Lesen', '#lesen'], [d.title, `#lesen/buch/${d.id}`], [`Kapitel ${n}`]])}
       <p class="dm-path-meta">${x(d.title)} · Kapitel ${n} von ${total} · ${x(d.level)}</p>
       <h1>${n}. ${x(c.title)}</h1>
-      <figure class="lb-fig"><img src="assets/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.webp" alt="Bild zur Geschichte „${x(c.title)}“: eine Szene aus dem Haus Am Holunderhof 7" width="1200" height="805" loading="lazy" decoding="async"><figcaption>KI-Bild (Gemini)</figcaption></figure>
-      <section class="lb-audio" aria-label="Kapitel anhören"><p>🎧 Kapitel anhören</p><audio controls preload="none" src="audio/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.mp3?v=20261211b"></audio><div class="lb-row"><button type="button" class="dm-btn dm-btn-quiet lb-slow" aria-pressed="false">🐢 Langsamer</button><small>KI-Stimme (ElevenLabs). Tipp: Hören und mitlesen.</small></div></section>
+      <figure class="lb-fig"><img src="assets/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.webp" alt="${c.img_alt ? x(c.img_alt) : `Bild zur Geschichte „${x(c.title)}“: ${SCENE[ser(meta(d.id))]}`}" width="1200" height="805" loading="lazy" decoding="async"><figcaption>KI-Bild (Gemini)</figcaption></figure>
+      ${audio}
       <p class="dm-small">Tipp: Tippe auf ein <span class="lb-fn" style="cursor:default">markiertes Wort</span>. Dann siehst du die Erklärung.</p>
       <div class="lb-text" lang="de">${text}</div>
       ${notes.length ? `<h2 class="dm-vh">Wörter</h2><ol class="lb-notes" aria-label="Wörter erklärt">${notes.map(([w, e]) => `<li><b>${x(w)}</b>: ${x(e)}</li>`).join('')}</ol>` : ''}
+      ${phr}
       <h2>Übungen</h2>
       ${c.exercises.map((e, i) => exercise(e, i, i)).join('')}
       <nav class="lb-next" aria-label="Weiter">${next ? `<a class="dm-btn" href="#lesen/buch/${d.id}/${next}">Nächstes Kapitel →</a>` : `<a class="dm-btn" href="#lesen/buch/${d.id}/loesungen">✅ Alle Lösungen</a>`}<a class="dm-btn dm-btn-quiet" href="#lesen/buch/${d.id}">Alle Kapitel</a></nav>`, 'lb-page');
@@ -201,7 +241,7 @@
   function solutions(d) {
     const ans = (e, it) => e.type === 'order' ? x(it.answer) : `${x(it.q)} <b>→ ${x(it.answer)}</b>`;
     DM.page(`${DM.crumbs([['Lesen', '#lesen'], [d.title, `#lesen/buch/${d.id}`], ['Lösungen']])}
-      <h1>Lösungen: ${x(d.title)}</h1><p class="dm-small">Bei „Antworten Sie kurz“ sind auch andere passende Antworten richtig.</p>
+      <h1>Lösungen: ${x(d.title)}</h1><p class="dm-small">Bei Schreibaufgaben ist die Lösung nur ein Beispiel – andere passende Antworten sind auch richtig.</p>
       <div class="lb-sol">${d.chapters.map(c => `<h2>Kapitel ${c.n}: ${x(c.title)}</h2>${c.exercises.map((e, i) => `<h3>Übung ${i + 1}</h3><ol>${e.items.map(it => `<li>${ans(e, it)}</li>`).join('')}</ol>`).join('')}`).join('')}</div>
       <nav class="lb-next" aria-label="Weiter"><a class="dm-btn" href="#lesen/buch/${d.id}">Zurück zum Buch</a><a class="dm-btn dm-btn-quiet" href="#lesen">Alle Bücher</a></nav>`, 'lb-page');
   }

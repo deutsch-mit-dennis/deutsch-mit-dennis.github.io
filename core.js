@@ -5317,7 +5317,7 @@ window.DMLazy = (() => {
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
-    "lesebuch.js?v=20261211b"
+    "lesebuch.js?v=20261219c"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261208uz1",
@@ -5806,7 +5806,7 @@ try {
       tile_exam: "Prüfung",
       tile_exam_s: "DTZ · telc · Einbürgerungstest",
       tile_read: "Lesen",
-      tile_read_s: "4 Bücher mit Geschichten",
+      tile_read_s: "8 Bücher mit Geschichten",
       change_lv: "Niveau ändern",
       errors_l: "Meine Fehler wiederholen",
       errors_n: "{n} Fehler wiederholen",
@@ -6865,7 +6865,7 @@ try {
     ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
     ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
     ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Einbürgerungstest'],
-    ['read', '/lesen/', 'buecher', 'Lesen', '4 Bücher mit Geschichten']
+    ['read', '/lesen/', 'buecher', 'Lesen', '8 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
   function homeStand() {

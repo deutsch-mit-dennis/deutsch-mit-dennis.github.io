@@ -12,7 +12,7 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 - 1315 Karteikarten A1–C1 im Spiel „Wörter wischen“
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
 - 16 Probeprüfungen: DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5
-- 4 Lesebücher (A1–A2, B1, B2, C1)
+- 8 Lesebücher in 2 Reihen: „Holunderhof 7“ und „Café Komma“ (je A1–A2, B1, B2, C1)
 - 19 Antwortseiten zu häufigen Fragen
 
 Zuletzt aktualisiert: 19.12.2026
@@ -37,7 +37,7 @@ Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1,
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 33 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland, Vokabeln mit „Wörter wischen“), darunter drei Spiele mit Geschichte; dazu [Kahoot-Quiz](https://deutsch-mit-dennis.de/kahoot/)
 - [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, telc B1/B2 und DTB B1/B2 – ein Knopf für den nächsten Modelltest, „Üben ohne Uhr“ nach Prüfungsteil, dazu alle Modelltests, Infos und PDFs; eigene Aufgaben im Stil der Prüfung
   - [Leben in Deutschland / Einbürgerungstest](https://deutsch-mit-dennis.de/lid/): eigener Bereich unter Prüfung mit allen 310 Fragen je Bundesland (300 allgemeine + 10 zum Bundesland), Lernmodus und Testsimulation mit 33 Fragen und Uhr
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Lesebücher mit Geschichten zum Lesen und Lernen (A1–C1) und Lesetraining wie im DTZ und DTB
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 8 Lesebücher in 2 Reihen (Holunderhof 7, Café Komma mit vielen Dialogen) zum Lesen und Lernen (A1–C1) und Lesetraining wie im DTZ und DTB
 Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät.
 
 ## Niveaus A0–B2
@@ -74,7 +74,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Rechtschreibung: das oder dass, groß oder klein, ss oder ß](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): Regel mit Probe und Übungen (B1)
 - [Indirekte Fragen: höflich fragen](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/), [obwohl, trotzdem, deshalb](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/), [Lange Wörter (Komposita)](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): neue Grammatik-Themen B1 und A2 mit je 18 Übungen
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Lesebücher und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 8 Lesebücher in 2 Reihen und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
 - [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute und Wortakzent üben, mit Hörquiz, „Hör und schreib das Wort“ und Nachsprechen
 
@@ -84,6 +84,13 @@ Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
 - [Alltag im Holunderhof (B1)](https://deutsch-mit-dennis.de/lesen/buch/b1/): Arbeit, Ämter und Feste
 - [Stürmische Zeiten im Holunderhof (B2)](https://deutsch-mit-dennis.de/lesen/buch/b2/): Konflikte, Beruf und Medien
 - [Lebenswege am Holunderhof (C1)](https://deutsch-mit-dennis.de/lesen/buch/c1/): Gesellschaft, Biografien und Entscheidungen
+
+## Lesebücher „Café Komma“ (kostenlos, je 10 Kapitel, ca. 70 % Dialoge, Redemittel „So sagt man das“, Übungen, Lösungen, PDF)
+
+- [Ein Kaffee, bitte! (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/ck-a1a2/): erste Gespräche im neuen Alltag
+- [Stammgäste (B1)](https://deutsch-mit-dennis.de/lesen/buch/ck-b1/): Arbeit, Ämter und Nachbarn
+- [Krach im Café Komma (B2)](https://deutsch-mit-dennis.de/lesen/buch/ck-b2/): Konflikte, Verhandlungen, Meinungen
+- [Letzte Runde? (C1)](https://deutsch-mit-dennis.de/lesen/buch/ck-c1/): Debatten, Lebenswege und eine große Entscheidung
 
 ## Wortschatz und Spiele
 - [A1-Wortschatz](https://deutsch-mit-dennis.de/a1-woerter/), [B1-Wortschatz](https://deutsch-mit-dennis.de/b1-woerter/), [B2-Wortschatz](https://deutsch-mit-dennis.de/b2-woerter/), [DTZ-Wortschatz](https://deutsch-mit-dennis.de/dtz-woerter/): Wortlisten

@@ -1,4 +1,4 @@
-# Reading books "Holunderhof 7" as PDF: material/lesebuch/<id>.pdf
+# Reading books "Holunderhof 7" and "Café Komma" (ck-*, dialogue lines + phrase box) as PDF: material/lesebuch/<id>.pdf
 # Cover, introduction + contents, 10 chapters (picture, text with footnotes at the bottom of the page,
 # exercises after each chapter), all solutions at the end. Watermark "created by D.Prudnikau" on every page.
 # Data: lesebuch/<id>.json, pictures: assets/lesebuch/ (tools/make-lesebuch.py).
@@ -12,7 +12,9 @@ from arbeitsblatt_lib import (R, st, fallback, box, lines, _overlay, MARK, SITE,
 from reportlab.platypus import Image, Flowable
 from reportlab.platypus.flowables import HRFlowable
 
-IDS = ['a1a2', 'b1', 'b2', 'c1']
+IDS = ['a1a2', 'b1', 'b2', 'c1', 'ck-a1a2', 'ck-b1', 'ck-b2', 'ck-c1']
+SERIES = {'ck': 'Café Komma – Gespräche an der Theke'}   # id prefix -> series line on the cover (default Holunderhof)
+SAY = re.compile(r'^([^:()\[\]]{1,40}?)(?: \(([^)]{1,60})\))?: (.+)$')
 OUT = os.path.join(REPO, 'material', 'lesebuch')
 TMP = tempfile.mkdtemp()
 FN = re.compile(r'\[\[([^|\]]+)\|([^\]]+)\]\]')
@@ -25,6 +27,7 @@ st['note'] = ParagraphStyle('note', parent=st['p'], fontSize=9.3, leading=12, sp
 st['title'] = ParagraphStyle('title', parent=st['h1'], fontSize=30, leading=35, alignment=1)
 st['sub'] = ParagraphStyle('sub', parent=st['lead'], fontSize=14, leading=19, alignment=1)
 st['center'] = ParagraphStyle('center', parent=st['small'], alignment=1)
+st['say'] = ParagraphStyle('say', parent=st['text'], spaceAfter=4.5, leftIndent=10, firstLineIndent=-10)
 e = lambda t: fallback(str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;'))
 
 
@@ -55,6 +58,9 @@ def chapter_pages(d, c):
     paras = []
     for p in c['paragraphs']:
         notes = []
+        m0 = SAY.match(p) if d.get('cast') else None
+        who = None
+        if m0 and m0.group(1) in d['cast']: who, dr, p = m0.group(1), m0.group(2), m0.group(3)
         def sub(m):
             nonlocal k
             k += 1; notes.append((k, m.group(1), m.group(2)))
@@ -63,7 +69,8 @@ def chapter_pages(d, c):
         for m in FN.finditer(p):
             html += e(p[last:m.start()]) + sub(m); last = m.end()
         html += e(p[last:])
-        paras.append((Paragraph(html, st['text']), notes))
+        if who: html = f'<font name="Atk-B" color="#2341B5">{e(who)}</font>' + (f' <i>({e(dr)})</i>' if dr else '') + ': ' + html
+        paras.append((Paragraph(html, st['say' if who else 'text']), notes))
     head = [R(f'{e(d["title"])} · Niveau {e(d["level"])}', 'kick'), R(f'Kapitel {c["n"]}: {e(c["title"])}', 'h1'), Spacer(1, 3 * mm),
             pic(os.path.join(REPO, 'assets', 'lesebuch', f'{d["id"]}-k{c["n"]:02d}.webp'), FW, 105 * mm),
             R('KI-Bild (Gemini)', 'small'), Spacer(1, 3 * mm)]
@@ -90,7 +97,10 @@ def chapter_pages(d, c):
 
 
 def exercises(c):
-    out = [Spacer(1, 5 * mm), R(f'Übungen zu Kapitel {c["n"]}', 'h2')]
+    out = [Spacer(1, 5 * mm)]
+    if c.get('phrases'):
+        out += [KeepTogether([R('So sagt man das', 'h3')] + [R(f'<b>{e(q["phrase"])}</b> – {e(q["use"])}', 'item') for q in c['phrases']]), Spacer(1, 3 * mm)]
+    out += [R(f'Übungen zu Kapitel {c["n"]}', 'h2')]
     for i, ex in enumerate(c['exercises']):
         blk = [R(f'Übung {i + 1} · {e(ex["task"])}', 'h3')]
         for j, it in enumerate(ex['items']):
@@ -100,8 +110,9 @@ def exercises(c):
             elif ex['type'] == 'tf':
                 blk.append(R(f'{j + 1}. {e(it["q"])} &nbsp; <font color="#566078">☐ richtig &nbsp; ☐ falsch</font>'.replace('☐', '<font name="Sym">☐</font>'), 'item'))
             elif ex['type'] == 'order':
-                blk += [R(e(s), 'item') for s in re.split(r'\s+–\s+(?=[A-H]:)', it['q'])]
-                blk.append(R('Reihenfolge: ____ – ____ – ____ – ____', 'item'))
+                parts = re.split(r'\s+(?:–\s+)?(?=[A-H][:)]\s)', it['q'])
+                blk += [R(e(s), 'item') for s in parts]
+                blk.append(R('Reihenfolge: ' + ' – '.join(['____'] * len(parts)), 'item'))
             elif ex['type'] == 'gap':
                 blk.append(R(f'{j + 1}. ' + e(it['q']).replace('___', '<font color="#8A93A8">______________</font>'), 'item'))
             else:
@@ -111,7 +122,7 @@ def exercises(c):
 
 
 def solutions(d):
-    out = [PageBreak(), R('Lösungen', 'h1'), R('Bei „Antworten Sie kurz“ sind auch andere passende Antworten richtig.', 'small')]
+    out = [PageBreak(), R('Lösungen', 'h1'), R('Bei Schreibaufgaben ist die Lösung nur ein Beispiel – andere passende Antworten sind auch richtig.', 'small')]
     for c in d['chapters']:
         blk = [R(f'Kapitel {c["n"]}: {e(c["title"])}', 'h2')]
         for i, ex in enumerate(c['exercises']):
@@ -126,11 +137,12 @@ def solutions(d):
 
 def cover(d):
     img = pic(os.path.join(REPO, 'assets', 'lesebuch', f'{d["id"]}-cover.webp'), FW, 165 * mm)
-    return [R('Holunderhof 7 – Geschichten aus unserer Straße', 'center'), Spacer(1, 3 * mm), R(e(d['title']), 'title'),
+    sname = SERIES.get(d['id'].split('-')[0], 'Holunderhof 7 – Geschichten aus unserer Straße') if '-' in d['id'] else 'Holunderhof 7 – Geschichten aus unserer Straße'
+    return [R(e(sname), 'center'), Spacer(1, 3 * mm), R(e(d['title']), 'title'),
             R(e(d['subtitle']), 'sub'), Spacer(1, 2 * mm), R(f'Lesebuch Deutsch · Niveau {e(d["level"])}', 'sub'), Spacer(1, 5 * mm),
             img, Spacer(1, 4 * mm), R(f'Dzianis Prudnikau · {SITE}', 'center'), R(AI, 'center'), PageBreak(),
             R('Über dieses Buch', 'h1'), R(e(d['intro']), 'text'),
-            R('So lesen Sie dieses Buch: Schwierige Wörter haben eine kleine Zahl. Die Erklärung steht unten auf der Seite. '
+            R(('Die Geschichten bestehen vor allem aus Dialogen: Vor jeder Zeile steht, wer spricht. Nach jedem Text finden Sie unter „So sagt man das“ nützliche Sätze für Ihren Alltag. ' if d.get('cast') else '') + 'So lesen Sie dieses Buch: Schwierige Wörter haben eine kleine Zahl. Die Erklärung steht unten auf der Seite. '
               'Nach jedem Kapitel gibt es Übungen. Die Lösungen stehen am Ende des Buches. Online mit Erklärung zum Antippen: '
               f'{SITE}/lesen/buch/{d["id"]}/', 'p'),
             R('Inhalt', 'h2')] + [R(f'Kapitel {c["n"]}: {e(c["title"])}', 'item') for c in d['chapters']] + \

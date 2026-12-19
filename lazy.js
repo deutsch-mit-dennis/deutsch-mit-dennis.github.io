@@ -1,4 +1,4 @@
-/* Loads page-specific scripts only when a page needs them (the start page stays light).
+﻿/* Loads page-specific scripts only when a page needs them (the start page stays light).
    GROUPS: script files in their original order. NEED: route (first part of #hash) -> groups.
    The router in site.js waits for DMLazy.load(route) before it builds such a page.
    New game in spiele/? Add it to GROUPS.spiele (not to index.html).
@@ -45,7 +45,7 @@ window.DMLazy = (() => {
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
-    "lesebuch.js?v=20261211b"
+    "lesebuch.js?v=20261219c"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261208uz1",

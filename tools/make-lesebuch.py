@@ -13,7 +13,8 @@ import json, os, sys
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'C:/Claude/lesebuecher'
-IDS = ['a1a2', 'b1', 'b2', 'c1']
+IDS = ['a1a2', 'b1', 'b2', 'c1', 'ck-a1a2', 'ck-b1', 'ck-b2', 'ck-c1']   # ck-* = series "Café Komma" in <source>/cafe-komma/
+ONLY = sys.argv[2:]   # optional: only these ids
 os.makedirs(os.path.join(R, 'lesebuch'), exist_ok=True)
 os.makedirs(os.path.join(R, 'assets', 'lesebuch'), exist_ok=True)
 
@@ -25,12 +26,14 @@ def img(src, out, maxside, width=None):
     return im.size
 
 for i in IDS:
-    d = json.load(open(os.path.join(SRC, i + '.json'), encoding='utf-8'))
+    if ONLY and i not in ONLY: continue
+    src = os.path.join(SRC, 'cafe-komma') if i.startswith('ck-') else SRC
+    d = json.load(open(os.path.join(src, i + '.json'), encoding='utf-8'))
     d.pop('cover_prompt', None)
     for c in d['chapters']: c.pop('image_prompt', None)
     with open(os.path.join(R, 'lesebuch', i + '.json'), 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
-    b = os.path.join(SRC, 'bilder')
+    b = os.path.join(src, 'bilder')
     img(os.path.join(b, f'{i}-cover.webp'), os.path.join(R, 'assets', 'lesebuch', f'{i}-cover.webp'), 1200)
     img(os.path.join(b, f'{i}-cover.webp'), os.path.join(R, 'assets', 'lesebuch', f'{i}-cover-s.webp'), 0, 360)
     for c in d['chapters']:

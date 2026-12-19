@@ -239,11 +239,15 @@
   "lesen": [
     [
       "Welche Lesebücher gibt es?",
-      "Vier Bücher der Reihe „Holunderhof 7“ für A1–A2, B1, B2 und C1. Jedes Buch hat 10 Geschichten aus einem Haus in Essen; schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen."
+      "Acht Bücher in zwei Reihen, jeweils für A1–A2, B1, B2 und C1: „Holunderhof 7“ erzählt Geschichten aus einem Haus in Essen, „Café Komma“ besteht vor allem aus Dialogen in einem Café in Dortmund. Jedes Buch hat 10 Kapitel; schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen."
     ],
     [
       "Kostet das Lesen etwas?",
       "Nein. Die Lesebücher und Lesetexte sind kostenlos und ohne Anmeldung. Jedes Buch gibt es auch als PDF zum Herunterladen."
+    ],
+    [
+      "Welches Lesebuch hilft beim Sprechen?",
+      "Die Reihe „Café Komma“: Die Geschichten sind zu etwa 70 Prozent Dialoge. Nach jedem Kapitel zeigt der Kasten „So sagt man das“ nützliche Sätze für Alltag, Amt und Arbeit."
     ],
     [
       "Gibt es Lesetexte für die Prüfung?",
@@ -406,8 +410,8 @@
       "stand": "11.12.2026"
     },
     "lesen": {
-      "text": "Deutsch lesen üben geht hier auf zwei Wegen: mit vier kostenlosen Lesebüchern „Holunderhof 7“ (A1–A2, B1, B2, C1) mit je 10 Geschichten aus einem Haus in Essen und mit Lesetexten im Stil der Prüfungen DTZ und DTB. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen. Jedes Buch gibt es auch als PDF.",
-      "stand": "11.12.2026"
+      "text": "Deutsch lesen üben geht hier auf zwei Wegen: mit acht kostenlosen Lesebüchern in zwei Reihen – „Holunderhof 7“ (Geschichten aus einem Haus in Essen) und „Café Komma“ (Dialoge aus einem Café in Dortmund), jeweils A1–A2 bis C1 – und mit Lesetexten im Stil von DTZ und DTB. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen und ein PDF.",
+      "stand": "19.12.2026"
     },
     "ueben": {
       "text": "Unter „Üben“ findest du fünf Bereiche: Grammatik mit Satz-Puzzle, Wörter und Verben, Sprechen mit Aussprache, Schreiben sowie Hören und Diktat. Du wählst ein Niveau oder Thema und übst kurze Aufgaben mit sofortiger Rückmeldung. Lesen hat einen eigenen Bereich. Alles ist kostenlos, läuft im Browser auf dem Handy und braucht keine Anmeldung.",

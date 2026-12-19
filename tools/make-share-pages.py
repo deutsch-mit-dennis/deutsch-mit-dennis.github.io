@@ -248,7 +248,7 @@ SECTIONS = [
     ('vorbereitung', 'Prüfung vorbereiten: telc B1, telc B2, DTB', 'Aufbau, Strategien und typische Fallen für jeden Prüfungsteil bei telc B1, telc B2 und DTB, mit Mini-Übungen, Redemitteln und 4-Wochen-Lernplan.'),
     ('ueben', 'Deutsch üben: Grammatik, Wörter, Sprechen, Schreiben, Hören', 'Fünf Bereiche zum Üben: Grammatik, Wörter und Verben, Sprechen, Schreiben, Hören und Diktat – mit sofortiger Rückmeldung, kostenlos, ohne Anmeldung.'),
     ('hoeren', 'Hörverstehen üben: DTZ, DTB B1 und B2 online', 'Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.'),
-    ('lesen', 'Deutsch lesen: 4 Lesebücher A1–C1 und Lesetraining', '4 kostenlose Lesebücher mit Geschichten aus einem Haus in Essen (A1–A2, B1, B2, C1) – mit Worterklärungen, Übungen, Lösungen und PDF. Dazu Lesetraining wie im DTZ und DTB.'),
+    ('lesen', 'Deutsch lesen: 8 Lesebücher A1–C1 und Lesetraining', '8 kostenlose Lesebücher in 2 Reihen: Holunderhof 7 (Essen) und Café Komma (Dialoge, Dortmund), A1–C1 – mit Worterklärungen, Übungen, Lösungen und PDF. Dazu Lesetraining wie DTZ/DTB.'),
     ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–C1', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
     ('bild', 'Bildbeschreibung DTZ: Beispiele, Redemittel', 'Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.'),
     ('challenge', 'Tages-Challenge: 10 Aufgaben, jeden Tag neu', 'Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?'),
@@ -702,25 +702,29 @@ EXTRA['hoeren'] += ('<h2>Genauer hören</h2>\n<p><b>Noch einmal genau hören (B1
                     '<p><b>Telefonnotiz (DTB B1–B2):</b> <a href="/hoeren/telefonnotiz/">Einen Anruf hören und eine Notiz mit vier Feldern schreiben</a> – Wer? Rückruf unter? Worum geht es? Bis wann? – und mit der Musternotiz vergleichen.</p>\n')
 EXTRA['lesen'] = '\n<h2>Lesetexte nach Niveau</h2>\n' + link_list([('/lesen/a1/', 'Lesen A1'), ('/lesen/a2/', 'Lesen A2'), ('/lesen/alltag/', 'Lesen im Alltag (DTZ)'), ('/lesen/beruf/', 'Lesen im Beruf (DTB)')])
 # reading books "Holunderhof 7" (lesebuch/<id>.json, tools/make-lesebuch.py): /lesen/ lists them, /lesen/buch/<id>/ per book
-LB = [json.load(open(os.path.join(R, 'lesebuch', i + '.json'), encoding='utf-8')) for i in ('a1a2', 'b1', 'b2', 'c1') if os.path.exists(os.path.join(R, 'lesebuch', i + '.json'))]
+LB = [json.load(open(os.path.join(R, 'lesebuch', i + '.json'), encoding='utf-8')) for i in ('a1a2', 'b1', 'b2', 'c1', 'ck-a1a2', 'ck-b1', 'ck-b2', 'ck-c1') if os.path.exists(os.path.join(R, 'lesebuch', i + '.json'))]
+LB_SER = {'ck': ('Café Komma – Gespräche an der Theke', 'Café Komma', 'Dialoge aus einem Café in Dortmund')}
+def lb_ser(b): return LB_SER.get(b['id'].split('-')[0] if '-' in b['id'] else '', ('Holunderhof 7 – Geschichten aus unserer Straße', 'Holunderhof 7', 'Geschichten aus einem Haus in Essen'))
 LB_AUTHOR = {'@type': 'Person', '@id': f'{SITE}/#dennis', 'name': 'Dennis Prudnikau', 'url': f'{SITE}/ueber-mich/'}
-EXTRA['lesen'] = ('\n<h2>Lesebücher „Holunderhof 7“</h2>\n<p>Vier Bücher mit je 10 Geschichten aus einem Haus in Essen. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen. Jedes Buch gibt es auch als PDF.</p>\n'
-                  + '<ul>' + ''.join(f'<li><a href="/lesen/buch/{b["id"]}/">{esc(b["title"])}</a> ({esc(b["level"])}) – {esc(b["subtitle"])}</li>' for b in LB) + '</ul>\n'
+EXTRA['lesen'] = (''.join(f'\n<h2>Lesebücher „{esc(n)}“</h2>\n<p>{esc(t)}: {sum(1 for b in LB if lb_ser(b)[1] == n)} Bücher mit je 10 Kapiteln. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen. Jedes Buch gibt es auch als PDF.</p>\n'
+                  + '<ul>' + ''.join(f'<li><a href="/lesen/buch/{b["id"]}/">{esc(b["title"])}</a> ({esc(b["level"])}) – {esc(b["subtitle"])}</li>' for b in LB if lb_ser(b)[1] == n) + '</ul>\n'
+                  for n, t in dict.fromkeys(lb_ser(b)[1:] for b in LB))
                   + '<p>Die Illustrationen sind KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>\n<h2>Lesetraining wie in der Prüfung</h2>\n'
                   + EXTRA['lesen'].split('</h2>\n', 1)[1])
-EXTRA_LD['lesen'] = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Lesebücher Deutsch „Holunderhof 7“', 'itemListElement': [
+EXTRA_LD['lesen'] = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Lesebücher Deutsch: Holunderhof 7 und Café Komma', 'itemListElement': [
     {'@type': 'ListItem', 'position': n + 1, 'url': f'{SITE}/lesen/buch/{b["id"]}/', 'name': f'{b["title"]} ({b["level"]})'} for n, b in enumerate(LB)]}]
 def lb_plain(t): return re.sub(r'\[\[([^|\]]+)\|[^\]]+\]\]', r'\1', t)
 def lb_html(b):
     return (f'<p>{esc(b["intro"])}</p>\n<p><a href="/#lesen/buch/{b["id"]}">Buch online lesen</a> · <a href="/material/lesebuch/{b["id"]}.pdf">PDF herunterladen</a></p>\n'
             '<h2>Kapitel</h2>\n<ol>' + ''.join(f'<li>{esc(c["title"])}</li>' for c in b['chapters']) + '</ol>\n'
-            f'<h2>Leseprobe: {esc(b["chapters"][0]["title"])}</h2>\n' + ''.join(f'<p>{esc(lb_plain(p))}</p>\n' for p in b['chapters'][0]['paragraphs'][:2])
+            f'<h2>Leseprobe: {esc(b["chapters"][0]["title"])}</h2>\n' + ''.join(f'<p>{esc(lb_plain(p))}</p>\n' for p in b['chapters'][0]['paragraphs'][:6 if b.get('cast') else 2])
+            + (('<h2>So sagt man das (Kapitel 1)</h2>\n<ul>' + ''.join(f'<li><b>{esc(q["phrase"])}</b> – {esc(q["use"])}</li>' for q in b['chapters'][0].get('phrases', [])) + '</ul>\n') if b['chapters'][0].get('phrases') else '')
             + '<p>Illustrationen: KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>\n')
 def lb_ld(b):
     return [{'@context': 'https://schema.org', '@type': 'Book', 'name': b['title'], 'alternativeHeadline': b['subtitle'], 'url': f'{SITE}/lesen/buch/{b["id"]}/',
              'inLanguage': 'de', 'isAccessibleForFree': True, 'bookFormat': 'https://schema.org/EBook', 'educationalLevel': b['level'],
              'learningResourceType': 'Lesebuch', 'genre': 'Lesebuch für Deutschlernende', 'description': b['intro'],
-             'image': f'{SITE}/assets/lesebuch/{b["id"]}-cover.webp', 'isPartOf': {'@type': 'BookSeries', 'name': 'Holunderhof 7 – Geschichten aus unserer Straße'},
+             'image': f'{SITE}/assets/lesebuch/{b["id"]}-cover.webp', 'isPartOf': {'@type': 'BookSeries', 'name': lb_ser(b)[0]},
              'author': LB_AUTHOR, 'hasPart': [{'@type': 'Chapter', 'position': c['n'], 'name': c['title']} for c in b['chapters']],
              'encoding': {'@type': 'MediaObject', 'encodingFormat': 'application/pdf', 'contentUrl': f'{SITE}/material/lesebuch/{b["id"]}.pdf'}}]
 def lb_og(b):
@@ -729,7 +733,7 @@ def lb_og(b):
     im = Image.open(os.path.join(R, 'assets', 'lesebuch', f'{b["id"]}-cover.webp')).convert('RGB'); w, h = im.size
     sq = os.path.join(R, 'qa-out', f'_lb-{b["id"]}.jpg'); os.makedirs(os.path.dirname(sq), exist_ok=True)
     im.crop((0, h - w, w, h)).save(sq, quality=90)
-    card(b['title'], f'Lesebuch Deutsch {b["level"]}: 10 Geschichten mit Worterklärungen, Übungen und PDF. Kostenlos.', out, pic=sq, kicker='Lesebuch · Holunderhof 7')
+    card(b['title'], f'Lesebuch Deutsch {b["level"]}: 10 Geschichten mit Worterklärungen, Übungen und PDF. Kostenlos.', out, pic=sq, kicker=f'Lesebuch · {lb_ser(b)[1]}')
 EXTRA['vorbereitung'] = '\n<h2>Deine Prüfung</h2>\n' + link_list([('/vorbereitung/telc-b1/', 'telc Deutsch B1'), ('/vorbereitung/telc-b2/', 'telc Deutsch B2'), ('/vorbereitung/dtb-b1/', 'DTB B1'), ('/vorbereitung/dtb-b2/', 'DTB B2'), ('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2')]) + answer_html('pruefung', 'Häufige Fragen kurz erklärt')
 # /ueben/ = the 5 areas of the Üben hub (site.js practiceHub, since 2026-12-18); exam tasks (Bild, DTZ-Briefe, telc B2 Sprechen)
 # are linked from /pruefung/ ("Üben ohne Uhr"), games from /spiele/, reading from /lesen/
@@ -816,8 +820,8 @@ for b in LB:
     day = git_day(f'lesebuch/{b["id"]}.json')
     if day and f'lesen/buch/{b["id"]}' not in KURZ:
         KURZ[f'lesen/buch/{b["id"]}'] = {'stand': day, 'text': first_words(
-            f'„{b["title"]}“ ist ein kostenloses Lesebuch für Deutschlernende auf Niveau {b["level"]} aus der Reihe „Holunderhof 7“: '
-            f'{len(b["chapters"])} Geschichten aus einem Haus in Essen, mit Worterklärungen, Übungen nach jedem Kapitel und PDF. ' + b['intro'])}
+            f'„{b["title"]}“ ist ein kostenloses Lesebuch für Deutschlernende auf Niveau {b["level"]} aus der Reihe „{lb_ser(b)[1]}“: '
+            f'{len(b["chapters"])} Kapitel ({lb_ser(b)[2]}), mit Worterklärungen, Übungen nach jedem Kapitel und PDF. ' + b['intro'])}
 for b in LB:
     lb_og(b)
     urls.append(stub(f'lesen/buch/{b["id"]}', f'{b["title"]} – Lesebuch Deutsch {b["level"]}', f'Kostenloses Lesebuch Deutsch {b["level"]}: {b["subtitle"]}. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.', f'{O}/lesebuch-{b["id"]}.jpg', lb_html(b), lb_ld(b)))
