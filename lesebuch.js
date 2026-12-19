@@ -22,7 +22,8 @@
     { key: 'ck', name: 'Café Komma', lead: 'Viele Dialoge: Gespräche in einem Café in Dortmund.' }
   ];
   const ser = b => b.series || 'hh';
-  const AUDIO = { a1a2: 1, b1: 1, b2: 1, c1: 1 };
+  const AUDIO = { a1a2: 1, b1: 1, b2: 1, c1: 1, 'ck-a1a2': 'ck', 'ck-b1': 'ck' };  /* 1 = one ElevenLabs voice, 'ck' = several ElevenLabs voices, 'vs' = VoiceStudio (Dennis' clone voice + role voices) */
+  const AUDIO_NOTE = { 1: 'KI-Stimme (ElevenLabs)', ck: 'KI-Stimmen (ElevenLabs), eine Stimme pro Figur', vs: 'KI-Stimmen: Erzähler = Dennis’ geklonte Stimme, Figuren = KI-Stimmen (VoiceStudio)' };
   const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma' };
   const meta = id => BOOKS.find(b => b.id === id);
   const cache = {};
@@ -193,7 +194,7 @@
       return `<p class="lb-say${alt ? ' lb-alt' : ''}"><span class="lb-who">${x(s.who)}</span>${s.dir ? ` <span class="lb-dir">(${x(s.dir)})</span>` : ''}: ${richText(s.text, notes)}</p>`;
     }).join('');
     const phr = (c.phrases || []).length ? `<aside class="lb-phr" aria-labelledby="lb-phr-h"><h2 id="lb-phr-h">💬 So sagt man das</h2><ul>${c.phrases.map(q => `<li><b>${x(q.phrase)}</b><small>${x(q.use)}</small></li>`).join('')}</ul></aside>` : '';
-    const audio = AUDIO[d.id] ? `<section class="lb-audio" aria-label="Kapitel anhören"><p>🎧 Kapitel anhören</p><audio controls preload="none" src="audio/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.mp3?v=20261211b"></audio><div class="lb-row"><button type="button" class="dm-btn dm-btn-quiet lb-slow" aria-pressed="false">🐢 Langsamer</button><small>KI-Stimme (ElevenLabs). Tipp: Hören und mitlesen.</small></div></section>` : '';
+    const audio = AUDIO[d.id] ? `<section class="lb-audio" aria-label="Kapitel anhören"><p>🎧 Kapitel anhören</p><audio controls preload="none" src="audio/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.mp3?v=20261211b"></audio><div class="lb-row"><button type="button" class="dm-btn dm-btn-quiet lb-slow" aria-pressed="false">🐢 Langsamer</button><small>${AUDIO_NOTE[AUDIO[d.id]]}. Tipp: Hören und mitlesen.</small></div></section>` : '';
     const total = d.chapters.length, next = n < total ? n + 1 : 0;
     DM.page(`${DM.crumbs([['Lesen', '#lesen'], [d.title, `#lesen/buch/${d.id}`], [`Kapitel ${n}`]])}
       <p class="dm-path-meta">${x(d.title)} · Kapitel ${n} von ${total} · ${x(d.level)}</p>

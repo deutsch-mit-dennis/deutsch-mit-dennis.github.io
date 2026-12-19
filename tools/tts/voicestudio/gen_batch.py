@@ -25,7 +25,10 @@ device = 'cuda' if torch.cuda.is_available() else 'cpu'
 model = ConfuciusTTS(config_path=os.path.join(clone_dir, 'config', 'inference_config.yaml'), device=device)
 sr = model.sample_rate
 log = open(os.path.join(wav_dir, 'gen_log.jsonl'), 'a', encoding='utf-8')
+until = float(os.environ.get('GEN_UNTIL') or 0)  # optional: unix time after which no new take is started
 for n, j in enumerate(todo, 1):
+    if until and time.time() > until:
+        print('GEN_UNTIL reached, stopping', flush=True); break
     attempt = int(redo.get(j['key'], 0))
     torch.manual_seed(1234 + 7919 * attempt)
     t = time.time()
