@@ -83,12 +83,25 @@ def seo_desc(d, n=154):
     return d[: n - 1].rsplit(" ", 1)[0].rstrip(",;:–-") + "…"
 
 
+# parents per route = the visible app breadcrumbs (DM.crumbs in spiele.js, simulation.js, lid-trainer.js, bild.js,
+# dtz30.js/b1-30.js/b2-30.js, b2-training.js, lesebuch.js, site.js) – keep both in step, no own hierarchy here
+CRUMB_PARENTS = {
+    'lid': [('Prüfung', 'pruefung')],
+    'simulation': [('Prüfungstraining', 'pruefung')],
+    'bild': [('Prüfungstraining', 'pruefung')],
+    'dtz-30-tage': [('Prüfung', 'pruefung')], 'b1-30-tage': [('Prüfung', 'pruefung')], 'b2-30-tage': [('Prüfung', 'pruefung')],
+    'sprachbausteine': [('Niveau B2', 'niveau/b2')], 'telc-b2-sprechen': [('Niveau B2', 'niveau/b2')],
+    'kahoot': [('Spielen', 'spiele')],
+}
+
+
 def breadcrumbs(route, title):
-    # Start > [Lernpakete >] page
-    items = [('Start', '')]
+    # Start > [area >] page, same chain as the visible app breadcrumbs
+    items = [('Start', '')] + CRUMB_PARENTS.get(route, [])
     if route.startswith('lernpakete/'): items.append(('Lernpakete', 'lernpakete'))
-    if route.startswith('spiele/'): items.append(('Lernspiele', 'spiele'))
-    if route.startswith('simulation/'): items.append(('Prüfungssimulationen', 'simulation'))
+    if route.startswith('spiele/'): items.append(('Spielen', 'spiele'))
+    if route.startswith('simulation/'): items += [('Prüfungstraining', 'pruefung'), ('Simulationen', 'simulation')]
+    if route.startswith('lesen/buch/'): items.append(('Lesen', 'lesen'))
     items.append((title, route))
     return json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': f'{SITE}/' + (p + '/' if p else '')} for i, (n, p) in enumerate(items)]}, ensure_ascii=False)
@@ -111,11 +124,19 @@ def swap(doc, pattern, new):
 MODIFIED = datetime.date.today().isoformat()  # dateModified = day of the generator run
 
 
-def with_modified(b):
-    # dateModified is valid on CreativeWork types (Course, LearningResource), not on ItemList etc.
+def with_modified(b, mod=MODIFIED):
+    # dateModified is valid on CreativeWork types (Course, LearningResource, FAQPage), not on ItemList etc.
     if isinstance(b, dict) and b.get('@type') in ('Course', 'LearningResource'):
-        return {**b, 'dateModified': MODIFIED}
+        return {**b, 'dateModified': mod}
+    if isinstance(b, dict) and b.get('@type') == 'FAQPage':
+        return {**b, 'author': {'@id': f'{SITE}/#dennis'}, 'dateModified': mod}
     return b
+
+
+def iso_day(de):
+    '''"19.12.2026" -> "2026-12-19"'''
+    dd, mm, yy = de.split('.')
+    return f'{yy}-{mm}-{dd}'
 
 
 # short Q&A for the four area pages (start tiles), shared with tools/make-learn-pages.py (/kurs/)
@@ -153,11 +174,15 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
                     '<script>window.DMFaqTpl=document.getElementById("dm-faq-tpl")</script>\n')
         extra_html += '\n<h2>Kurz gefragt</h2>\n' + qa + '\n'
     # E-E-A-T/GEO: every page names the author (Person @id from index.html) and a dateModified
-    blocks = list(map(with_modified, extra_ld or []))
-    if not any(isinstance(b, dict) and 'author' in b and 'dateModified' in b for b in blocks):
+    # G7 (2026-12-19): with a fixed "Stand" (area-faq.json _kurz, game/book commit day) dateModified = that visible date,
+    # not the day of the generator run (a build is no content check)
+    # a FAQ answer with its own (newer) fact date counts too: /lid/ "25 Euro … Stand: 25.11.2026"
+    mod = max([iso_day(kz['stand'])] + [iso_day(d) for _, a in (faq or []) for d in re.findall(r'Stand[^:]{0,30}: (\d\d\.\d\d\.\d{4})', a)]) if kz else MODIFIED
+    blocks = [with_modified(b, mod) for b in extra_ld or []]
+    if not any(isinstance(b, dict) and 'author' in b and 'dateModified' in b and b.get('@type') != 'FAQPage' for b in blocks):
         blocks.append({'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title,
                        'inLanguage': 'de', 'isPartOf': {'@id': f'{SITE}/#website'}, 'author': {'@id': f'{SITE}/#dennis'},
-                       'dateModified': MODIFIED})
+                       'dateModified': mod})
     # short answer + author line for the rendered page (site.js page() puts it under the H1, aligns the H1 to the title)
     byline = f'<p class="small dm-byline">{BYLINE.format(e(kz["stand"]))}</p>' if kz else BYLINE_RUN
     kurz_live = (f'<template id="dm-kurz-tpl" data-route="{e(route)}"' + f' data-h1="{e(title)}"' + '><div class="dm-kurz">'
@@ -182,8 +207,9 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
     live = route == 'pruefung'
     # static start page (index.html, first paint): only on the start page itself
     d = swap(d, r'<!--home:start-->.*?<!--home:end-->\n', '')
-    d = swap(d, r'<!--intro:start-->.*?<!--intro:end-->\n',
-             (INTRO + '\n<script>window.DMIntro=document.getElementById("dm-intro")</script>\n' if live else '') + faq_live + kurz_live)
+    d = swap(d, r'<!--intro:start-->.*?<!--intro:end-->\n', faq_live + kurz_live)
+    if live:  # AEO/GEO (2026-12-19): after the <noscript> part, so crawlers without JavaScript read H1, short answer and blocks first
+        d = swap(d, r'</noscript></main>', '</noscript>\n' + INTRO + '\n<script>window.DMIntro=document.getElementById("dm-intro")</script>\n</main>')
     cta_html = ''
     mcta = re.search(r'<!--cta-->.*?<!--/cta-->\n?', extra_html, re.S)
     if mcta:  # buy button right under h1 + description (above the fold on small phones)
@@ -220,7 +246,7 @@ SECTIONS = [
     ('a1-woerter', 'A1-Wörter nach Alltagsthemen: Karteikarten', 'Die ersten wichtigen Wörter auf Deutsch als Karteikarten: Familie, Wohnen, Essen, Einkaufen, Stadt, Arbeit, Gesundheit, Freizeit. Mit Artikel, Plural, Beispielsatz und Vorlesen. Kostenlos.'),
     ('simulation', 'Modelltest online: DTZ, telc B1, DTB, B2', 'Prüfungen online üben: DTZ, Leben in Deutschland, telc B1, DTB B1, telc B2 und DTB B2 mit echter Zeit, Punkten, Bestehensregel und Lösungen. Kostenlos.'),
     ('vorbereitung', 'Prüfung vorbereiten: telc B1, telc B2, DTB', 'Aufbau, Strategien und typische Fallen für jeden Prüfungsteil bei telc B1, telc B2 und DTB, mit Mini-Übungen, Redemitteln und 4-Wochen-Lernplan.'),
-    ('ueben', 'Deutsch üben: Grammatik, Diktat, Sprechen, Schreiben', 'Alle Übungen an einem Ort: Grammatik nach Thema, Diktat, Sprechen und Schreiben mit Sofort-Korrektur, Hören und Lesen – kostenlos, ohne Anmeldung.'),
+    ('ueben', 'Deutsch üben: Grammatik, Wörter, Sprechen, Schreiben, Hören', 'Fünf Bereiche zum Üben: Grammatik, Wörter und Verben, Sprechen, Schreiben, Hören und Diktat – mit sofortiger Rückmeldung, kostenlos, ohne Anmeldung.'),
     ('hoeren', 'Hörverstehen üben: DTZ, DTB B1 und B2 online', 'Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.'),
     ('lesen', 'Deutsch lesen: 4 Lesebücher A1–C1 und Lesetraining', '4 kostenlose Lesebücher mit Geschichten aus einem Haus in Essen (A1–A2, B1, B2, C1) – mit Worterklärungen, Übungen, Lösungen und PDF. Dazu Lesetraining wie im DTZ und DTB.'),
     ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–C1', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
@@ -705,8 +731,17 @@ def lb_og(b):
     im.crop((0, h - w, w, h)).save(sq, quality=90)
     card(b['title'], f'Lesebuch Deutsch {b["level"]}: 10 Geschichten mit Worterklärungen, Übungen und PDF. Kostenlos.', out, pic=sq, kicker='Lesebuch · Holunderhof 7')
 EXTRA['vorbereitung'] = '\n<h2>Deine Prüfung</h2>\n' + link_list([('/vorbereitung/telc-b1/', 'telc Deutsch B1'), ('/vorbereitung/telc-b2/', 'telc Deutsch B2'), ('/vorbereitung/dtb-b1/', 'DTB B1'), ('/vorbereitung/dtb-b2/', 'DTB B2'), ('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2')]) + answer_html('pruefung', 'Häufige Fragen kurz erklärt')
-EXTRA['ueben'] = ('\n<h2>Sprechen und Schreiben</h2>\n' + link_list([('/bild/', 'Bildbeschreibung (DTZ)'), ('/dtz-schreiben/', 'Briefe schreiben (DTZ)'), ('/ueben/schreiben/', 'Schreiben A2 und B1: Satz verbessern, Nachricht beantworten'), ('/ueben/sprechen/b2/', 'Sprechaufgaben B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2'), ('/spiele/planen/', 'Gemeinsam planen (Spiel)')])
-                  + '<h2>Wörter, Hören und Grammatik</h2>\n' + link_list(WORDS + [('/spiele/karteikarten/', 'Wörter wischen: Karteikarten A1–C1'), ('/diktat/', 'Diktat'), ('/diktat/tippfehler/', 'Tippfehler finden (B1–B2)'), ('/verben/', 'Unregelmäßige Verben'), ('/laute/', 'Aussprache mit Hör-Diktat'), ('/hoeren/', 'Hören'), ('/hoeren/telefonnotiz/', 'Telefonnotiz (DTB)'), ('/lesen/', 'Lesen'), ('/grammatik/', 'Grammatik'), ('/grammatik/rechtschreibung/', 'Rechtschreibung: das/dass, ss/ß')]))
+# /ueben/ = the 5 areas of the Üben hub (site.js practiceHub, since 2026-12-18); exam tasks (Bild, DTZ-Briefe, telc B2 Sprechen)
+# are linked from /pruefung/ ("Üben ohne Uhr"), games from /spiele/, reading from /lesen/
+EXTRA['ueben'] = ('\n<h2>Grammatik</h2>\n' + link_list([('/grammatik/', 'Grammatik nach Thema'), ('/grammatik/rechtschreibung/', 'Rechtschreibung: das/dass, ss/ß')])
+                  + '<h2>Wörter und Verben</h2>\n' + link_list([('/verben/', 'Unregelmäßige Verben'), ('/spiele/karteikarten/', 'Wörter wischen: Karteikarten A1–C1')] + WORDS)
+                  + '<h2>Sprechen</h2>\n' + link_list([('/ueben/sprechen/b2/', 'Sprechaufgaben B2'), ('/laute/', 'Aussprache mit Hör-Diktat')])
+                  + '<h2>Schreiben</h2>\n' + link_list([('/ueben/schreiben/', 'Schreiben A2 und B1: Satz verbessern, Nachricht beantworten')])
+                  + '<h2>Hören und Diktat</h2>\n' + link_list([('/diktat/', 'Diktat'), ('/diktat/tippfehler/', 'Tippfehler finden (B1–B2)'), ('/hoeren/', 'Hören'), ('/hoeren/telefonnotiz/', 'Telefonnotiz (DTB)')])
+                  + '<p>Aufgaben im Stil der Prüfung: <a href="/pruefung/">Prüfung</a> · Lesebücher und Lesetexte: <a href="/lesen/">Lesen</a></p>\n')
+# /pruefung/ block 2 "Üben ohne Uhr" (site.js exam page): one short crawlable list, no extra text – first, before
+# block 3 (all model tests, answers), same order as the live page
+EXTRA['pruefung'] = '\n<h2>Üben ohne Uhr</h2>\n' + link_list([('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/bild/', 'Bild beschreiben (DTZ)'), ('/telc-b2-sprechen/', 'Sprechen telc B2'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/beruf-b2/', 'Deutsch im Beruf B2')]) + EXTRA['pruefung']
 EXTRA['lernpakete'] = '\n<h2>Alle Lernpakete</h2>\n<ul>' + ''.join(f'<li><a href="/lernpakete/{k["id"]}/">{esc(k["title"])}</a> ({esc(k["level"])}, {k["pages"]} Seiten PDF{", " + esc(k["price"]) if k.get("price") else ""}) – {esc(k["desc"])}</li>\n' for k in P) + '</ul>\n'
 
 

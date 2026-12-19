@@ -15,16 +15,29 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 - 4 Lesebücher (A1–A2, B1, B2, C1)
 - 19 Antwortseiten zu häufigen Fragen
 
-Zuletzt aktualisiert: 18.12.2026
+Zuletzt aktualisiert: 19.12.2026
+
+<!-- fakten:start (tools/llms_facts.py, from pruefung-fakten.js) -->
+## Wichtigste Prüfungsfakten (Stand, Quelle)
+Kurz und mit Quelle; Details auf den verlinkten Seiten. Die Übungen auf dieser Website sind eigene Übungsaufgaben, keine offiziellen Prüfungsaufgaben.
+
+- DTZ – Gesamtergebnis B1: Du brauchst B1 im Sprechen und B1 in einem schriftlichen Teil (Hören/Lesen oder Schreiben). Im anderen Teil brauchst du mindestens A2. (Stand: 11.11.2026, Quelle: g.a.s.t. – DTZ: Fragen und Antworten) – https://deutsch-mit-dennis.de/pruefungsinfo/dtz/
+- Leben in Deutschland / Einbürgerungstest – 33 Fragen, 60 Min. Zu jeder Frage gibt es 4 Antworten. Eine ist richtig. 30 Fragen sind für ganz Deutschland, 3 Fragen sind zu deinem Bundesland. Orientierungskurs: bestanden mit mindestens 15 richtigen Antworten. Einbürgerungstest: bestanden mit mindestens 17 richtigen Antworten. (Stand: 11.11.2026, Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs) – https://deutsch-mit-dennis.de/pruefungsinfo/lid/
+- telc Deutsch B1 – Insgesamt gibt es 300 Punkte. Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten). (Stand: 11.11.2026, Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF)) – https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/
+- telc Deutsch B2 – Insgesamt gibt es 300 Punkte. Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten). (Stand: 11.11.2026, Quelle: telc – Handbuch Deutsch B2 (PDF)) – https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/
+- DTB B1 – Du kannst 240 Punkte erreichen: je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du mit mindestens 144 Punkten (60 Prozent). (Stand: 25.11.2026, Quelle: BAMF – Übungstest 1 Deutsch-Test für den Beruf B1 (PDF); telc – Übungstest 1, Deutsch-Test für den Beruf B1 (2022)) – https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b1/ · DTB B2 – Insgesamt gibt es 240 Punkte: je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden: mindestens 144 Punkte (60 %). (Stand: 11.11.2026, Quelle: BAMF – Übungstest 1 Deutsch-Test für den Beruf B2 (PDF); telc – Prüfungshandbuch Deutsch-Tests für den Beruf (PDF); BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF)) – https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b2/
+- DTB digital – Ab dem 01.05.2027 finden die DTB-Prüfungen für A2, B1, B2 und C1 nur noch am Computer statt. Aufgaben, Inhalte und Struktur bleiben gleich. Nur das Format ändert sich. (Stand: 15.12.2026, Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026); BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit); telc – Deutsch-Tests für den Beruf (DTB) digital) – https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/
+<!-- fakten:end -->
 
 ## Startseite: sechs Bereiche
 Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1, meist am Handy):
 - [Musik hören](https://deutsch-mit-dennis.de/lieder/): 79 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen, bei jedem Lied ein Lücken-Lied (fehlende Wörter direkt im Liedtext ergänzen); Texte von Dennis, Musik und Gesang mit KI erstellt
 - [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0–B2 in kleinen Schritten; Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten)
-- [Üben](https://deutsch-mit-dennis.de/ueben/): Satz-Puzzle (Sätze aus Liedern und Hörtexten ordnen), Grammatik, Diktat, Sprechen, Schreiben, Hören und Lesen an einem Ort; dazu [Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/) mit Erklärung und Aufgaben
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Bücher mit Geschichten zum Lesen und Lernen
-- [Spielen](https://deutsch-mit-dennis.de/spiele/): 33 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland, Vokabeln mit „Wörter wischen“), darunter drei Spiele mit Geschichte
-- [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, Leben in Deutschland/Einbürgerungstest, telc B1/B2, DTB B1/B2; eigene Aufgaben im Stil der Prüfung
+- [Üben](https://deutsch-mit-dennis.de/ueben/): fünf Bereiche – Grammatik (mit Satz-Puzzle: Sätze aus Liedern und Hörtexten ordnen), Wörter und Verben, Sprechen (mit Aussprache), Schreiben sowie Hören und Diktat; dazu [Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/) mit Erklärung und Aufgaben
+- [Spielen](https://deutsch-mit-dennis.de/spiele/): 33 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland, Vokabeln mit „Wörter wischen“), darunter drei Spiele mit Geschichte; dazu [Kahoot-Quiz](https://deutsch-mit-dennis.de/kahoot/)
+- [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, telc B1/B2 und DTB B1/B2 – ein Knopf für den nächsten Modelltest, „Üben ohne Uhr“ nach Prüfungsteil, dazu alle Modelltests, Infos und PDFs; eigene Aufgaben im Stil der Prüfung
+  - [Leben in Deutschland / Einbürgerungstest](https://deutsch-mit-dennis.de/lid/): eigener Bereich unter Prüfung mit allen 310 Fragen je Bundesland (300 allgemeine + 10 zum Bundesland), Lernmodus und Testsimulation mit 33 Fragen und Uhr
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 4 Lesebücher mit Geschichten zum Lesen und Lernen (A1–C1) und Lesetraining wie im DTZ und DTB
 Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät.
 
 ## Niveaus A0–B2
@@ -43,7 +56,6 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [DTB digital ab 01.05.2027](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/): Der Deutsch-Test für den Beruf (A2–C1) findet dann nur noch am Computer statt; was gleich bleibt, was man üben sollte, kostenloser digitaler Modelltest B2 von telc (Stand 15.12.2026)
 - [Leben in Deutschland – Prüfungsinfo](https://deutsch-mit-dennis.de/pruefungsinfo/lid/): Einbürgerungs- und Orientierungskurstest
 - [Probeprüfungen](https://deutsch-mit-dennis.de/simulation/): komplette Simulationen für DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland, je Prüfung mehrere Modelltests
-- [Leben in Deutschland](https://deutsch-mit-dennis.de/lid/): Fragen üben mit Erklärung
 - [Vorbereitung telc und DTB](https://deutsch-mit-dennis.de/vorbereitung/): Lernpläne für die Prüfungen
 - [DTZ Schreiben](https://deutsch-mit-dennis.de/dtz-schreiben/): Briefe schreiben mit Beispielen
 - [Bild beschreiben (DTZ)](https://deutsch-mit-dennis.de/bild/): Sprechen mit Bildern üben
@@ -287,6 +299,14 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Wiederholung: Wörter, die du noch übst, kommen in der Runde und an den nächsten Tagen wieder (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
 - Karteikarten: 1315 Karten: 232 für A1, 307 für A2, 298 für B1, 278 für B2, 200 für C1 (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
 
+#### Der DTB wird digital (DTB digital) – Stand: 15.12.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/
+- Was ist neu? Was bleibt gleich? – Ab dem 01.05.2027 finden die DTB-Prüfungen für A2, B1, B2 und C1 nur noch am Computer statt. Die Prüfung läuft auf DIGItelc 2.0. Das ist die Prüfungsplattform von telc. Aufgaben, Inhalte und Struktur bleiben gleich. Nur das Format ändert sich. (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026); BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit); telc – Deutsch-Tests für den Beruf (DTB) digital)
+- Kostenloser Modelltest B2 – telc bietet einen kostenlosen digitalen Modelltest für den DTB B2 an. So lernt man die Prüfung am Computer schon vorher kennen. Den aktuellen Zugangscode findet man auf der telc-Seite. Modelltests für andere Niveaustufen folgen schrittweise. (Quelle: telc – Deutsch-Tests für den Beruf (DTB) digital)
+- Das sollte man jetzt üben – Auf einer richtigen Tastatur schreiben und mit der Maus arbeiten. An manchen Geräten gibt es zusätzlich ein Touchpad. Längere Texte am Bildschirm lesen. Im Text kann man nichts markieren und keine Notizen machen. Längere Texte tippen, gliedern und danach verbessern. Tippfehler selbst finden. Es gibt keine automatische Rechtschreibkorrektur. Ohne Notizen auf Papier arbeiten. Handschriftliche Notizen sind während der Prüfung am Computer nicht erlaubt. Einfache technische Probleme selbst lösen. Beispiel: Alle Buchstaben sind groß? Dann ist die Feststelltaste an. Wissen, wann man sich melden muss. Beispiel: Das Programm reagiert nicht mehr. (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 18/26 mit Anlagen (04.11.2026))
+- Welches Gerät braucht man? – Ein Smartphone oder ein Tablet ohne Tastatur reicht zum Üben nicht. Besser ist ein Computer oder Laptop mit Tastatur und Maus. In der Prüfung benutzt man nur Geräte der Prüfungsstelle. Private Geräte sind nicht erlaubt. (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 18/26 mit Anlagen (04.11.2026))
+- Tipp: Alte Übungen bleiben nützlich – Übungsbücher und Arbeitsblätter auf Papier kann man weiter benutzen. Die Aufgabenformate ändern sich nicht. (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 18/26 mit Anlagen (04.11.2026))
+- Hinweis für B2-Kurse – Seit Mai 2026 wird in B2-Berufssprachkursen „Blended Learning“ getestet. Das bedeutet: Unterricht mit einer Lehrkraft (im Kursraum oder online) plus digitale Phasen, in denen man selbst lernt. (Quelle: BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit))
+
 Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die Behörde. Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.
 
 ---
@@ -296,7 +316,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 Automatisch aus der Sitemap erzeugt (693 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ## Startseite
-- [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2: Lieder hören, im Kurs lernen, Lernspiele, Prüfung üben (DTZ, telc, DTB, Leben in Deutschland). Ohne Anmeldung.
+- [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2, ohne Anmeldung: mit Musik, Kurs, Übungen, Spielen und Lesebüchern. Dazu Prüfungstraining für DTZ, telc und DTB.
 
 ## Wortschatz
 - [A1-Wörter nach Alltagsthemen: Karteikarten](https://deutsch-mit-dennis.de/a1-woerter/): Die ersten wichtigen Wörter auf Deutsch als Karteikarten: Familie, Wohnen, Essen, Einkaufen, Stadt, Arbeit, Gesundheit, Freizeit.
@@ -1047,7 +1067,7 @@ Automatisch aus der Sitemap erzeugt (693 Seiten, dazu 179 Arbeitsblätter als PD
 - [Sprechen üben für telc Deutsch B2 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/telc-b2-sprechen/): Mündliche Prüfung telc B2 üben: Präsentation, Diskussion und gemeinsam etwas planen – mit immer neuen Aufgaben, Timer, Redemitteln und Checkliste.
 
 ## Üben
-- [Deutsch üben: Grammatik, Diktat, Sprechen, Schreiben](https://deutsch-mit-dennis.de/ueben/): Alle Übungen an einem Ort: Grammatik nach Thema, Diktat, Sprechen und Schreiben mit Sofort-Korrektur, Hören und Lesen – kostenlos, ohne Anmeldung.
+- [Deutsch üben: Grammatik, Wörter, Sprechen, Schreiben, Hören](https://deutsch-mit-dennis.de/ueben/): Fünf Bereiche zum Üben: Grammatik, Wörter und Verben, Sprechen, Schreiben, Hören und Diktat – mit sofortiger Rückmeldung, kostenlos, ohne Anmeldung.
 - [Schreiben A2 und B1: Satz verbessern, Nachricht beantworten](https://deutsch-mit-dennis.de/ueben/schreiben/): Schreiben für DTZ und telc B1 üben: 20 Sätze verbessern, 8 Nachrichten beantworten, mit Muster zum Vergleichen. Kostenlos.
 - [telc B2 mündliche Prüfung und DTB B2 Sprechen: Beispiele](https://deutsch-mit-dennis.de/ueben/sprechen/b2/): 24 Sprechaufgaben B2 mit Musterantwort: Beispiele für die mündliche Prüfung telc Deutsch B2 (Teil 1–3) und DTB B2 Sprechen – kostenlos.
 

@@ -1889,7 +1889,7 @@ try {
   let activeTimer = null, keyHandler = null;
   const stopAll = () => { if (activeTimer) activeTimer.stop(); activeTimer = null; try { window.speechSynthesis?.cancel(); } catch {} };
 
-  const crumbs = g => DM.crumbs([['Üben', '#ueben'], ['Lernspiele', '#spiele'], [g.title]]);
+  const crumbs = g => DM.crumbs([['Spielen', '#spiele'], [g.title]]);
 
   const CATS = [
     { id: 'dtz', icon: '🎯', t: 'Prüfung DTZ', d: 'Für den Deutsch-Test für Zuwanderer: gemeinsam etwas planen und die passenden Redemittel finden.' },
@@ -1930,7 +1930,7 @@ try {
         <h2 id="sp-h-${k.id}"><span aria-hidden="true">${k.icon}</span> ${esc(k.t)}</h2><p class="sp-cat-d">${esc(k.d)}</p>
         <div class="sp-grid">${list.map(g => card(g, s)).join('')}${k.id === 'basis' && (!lv || lv === 'A2' || lv === 'B1') ? BILD : ''}</div>${k.id === 'lid' && window.LID_QUELLE_HTML ? window.LID_QUELLE_HTML : ''}</section>`;
     };
-    DM.page(`${DM.crumbs([['Üben', '#ueben'], ['Lernspiele', c ? '#spiele' : null], ...(c ? [[c.t]] : [])])}
+    DM.page(`${DM.crumbs([['Spielen', c ? '#spiele' : null], ...(c ? [[c.t]] : [])])}
       <div class="dm-head"><h1>${c ? esc(c.t) : 'Lernspiele'}</h1>${c ? `<p class="dm-lead">${esc(c.d)}</p>` : ''}</div>
       ${!c ? `<ul class="sp-big">${BIG.filter(([id]) => bigOk(id)).map(([, href, ic, t, sub]) => `<li><a class="sp-bigtile" href="${href}"><span class="sp-ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${sub}</small></span><span class="sp-go" aria-hidden="true">▶</span></a></li>`).join('')}</ul>
       <details class="dm-more sp-all"${allOpen ? ' open' : ''}><summary>Weitere Spiele (${games.filter(g => !FEAT.has(g.id)).length})<small>Nach Bereich und Niveau</small></summary>
@@ -6882,7 +6882,7 @@ try {
     page(`
     <header class="dm-hhead"><h1>Deutsch lernen mit Dennis</h1><p class="dm-hsub" data-i18n="free2" data-i18n-dir>Kostenlos · ohne Anmeldung</p></header>
     <nav class="dm-tiles" aria-labelledby="dm-tiles-h" data-i18n-dir><h2 id="dm-tiles-h" class="dm-vh" data-i18n="tiles_h">Was möchtest du machen?</h2><ul>${tiles}</ul></nav>
-    <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="#lieder">Alle Lieder</a></p>
+    <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="/lieder/">Alle Lieder</a></p>
     ${homeToday()}
     <p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>
     ${langRow()}

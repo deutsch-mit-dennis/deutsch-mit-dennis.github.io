@@ -3,7 +3,11 @@
 The generators stamp the day of the run into every page (JSON-LD dateModified, "Stand" line at the end).
 If nothing else changed, the existing file is kept, so <lastmod> in sitemap.xml only moves when the
 content really changed (Google only trusts lastmod when it is consistently correct).
+A run date in visible text must sit in <span class="small">Stand: …</span> (or <p class="small stand">), otherwise
+every run rewrites the page. App copies (make-share-pages.py) change with every bundle build anyway (?v= stamps);
+for them tools/build-sitemap.js takes <lastmod> from a hash of the crawlable content (tools/sitemap-lastmod.json).
 """
+import datetime
 import os
 import re
 
@@ -14,6 +18,19 @@ RUN_DATE = re.compile(r'"dateModified": "\d{4}-\d\d-\d\d"|<(?:span class="small"
 KAFFEE = '<script defer src="/kaffee.js?v=20261209rt1"></script>'
 
 
+TODAY = datetime.date.today().isoformat()
+MOD = re.compile(r'"dateModified": "(\d{4}-\d\d-\d\d)"')
+
+
+def _same(old, doc):
+    """True when old and doc differ only in run dates. A dateModified that is not today's date is a real
+    content date (e.g. the "Stand" of exam facts) and is compared like any other text."""
+    if RUN_DATE.sub('', old) != RUN_DATE.sub('', doc):
+        return False
+    o, n = MOD.findall(old), MOD.findall(doc)
+    return len(o) == len(n) and all(b == TODAY or a == b for a, b in zip(o, n))
+
+
 def write_page(file, doc):
     """Write doc unless the file on disk differs only in the run dates. Returns True when written."""
     # support cup (kaffee.js) on every generated page; app copies already load it
@@ -21,7 +38,7 @@ def write_page(file, doc):
         doc = doc.replace('</body>', KAFFEE + chr(10) + '</body>', 1)
     if os.path.exists(file):
         old = open(file, encoding='utf-8').read()  # universal newlines: CRLF checkouts compare equal
-        if RUN_DATE.sub('', old) == RUN_DATE.sub('', doc):
+        if _same(old, doc):
             return False
     os.makedirs(os.path.dirname(file), exist_ok=True)
     with open(file, 'w', encoding='utf-8', newline='\n') as fh:

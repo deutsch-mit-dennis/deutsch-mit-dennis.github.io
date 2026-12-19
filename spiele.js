@@ -39,7 +39,7 @@
   let activeTimer = null, keyHandler = null;
   const stopAll = () => { if (activeTimer) activeTimer.stop(); activeTimer = null; try { window.speechSynthesis?.cancel(); } catch {} };
 
-  const crumbs = g => DM.crumbs([['Üben', '#ueben'], ['Lernspiele', '#spiele'], [g.title]]);
+  const crumbs = g => DM.crumbs([['Spielen', '#spiele'], [g.title]]);
 
   const CATS = [
     { id: 'dtz', icon: '🎯', t: 'Prüfung DTZ', d: 'Für den Deutsch-Test für Zuwanderer: gemeinsam etwas planen und die passenden Redemittel finden.' },
@@ -80,7 +80,7 @@
         <h2 id="sp-h-${k.id}"><span aria-hidden="true">${k.icon}</span> ${esc(k.t)}</h2><p class="sp-cat-d">${esc(k.d)}</p>
         <div class="sp-grid">${list.map(g => card(g, s)).join('')}${k.id === 'basis' && (!lv || lv === 'A2' || lv === 'B1') ? BILD : ''}</div>${k.id === 'lid' && window.LID_QUELLE_HTML ? window.LID_QUELLE_HTML : ''}</section>`;
     };
-    DM.page(`${DM.crumbs([['Üben', '#ueben'], ['Lernspiele', c ? '#spiele' : null], ...(c ? [[c.t]] : [])])}
+    DM.page(`${DM.crumbs([['Spielen', c ? '#spiele' : null], ...(c ? [[c.t]] : [])])}
       <div class="dm-head"><h1>${c ? esc(c.t) : 'Lernspiele'}</h1>${c ? `<p class="dm-lead">${esc(c.d)}</p>` : ''}</div>
       ${!c ? `<ul class="sp-big">${BIG.filter(([id]) => bigOk(id)).map(([, href, ic, t, sub]) => `<li><a class="sp-bigtile" href="${href}"><span class="sp-ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${sub}</small></span><span class="sp-go" aria-hidden="true">▶</span></a></li>`).join('')}</ul>
       <details class="dm-more sp-all"${allOpen ? ' open' : ''}><summary>Weitere Spiele (${games.filter(g => !FEAT.has(g.id)).length})<small>Nach Bereich und Niveau</small></summary>

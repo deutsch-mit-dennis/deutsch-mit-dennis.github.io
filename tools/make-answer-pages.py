@@ -38,6 +38,7 @@ STYLE_NOTE = "Die Probeprüfungen auf Deutsch mit Dennis sind eigene Übungsaufg
 sys.path.insert(0, os.path.join(R, "tools"))
 from page_write import write_page  # noqa: E402
 from answer_links import package_box  # noqa: E402
+from llms_facts import digital_facts, facts_block, replace_block  # noqa: E402
 
 # ---------------- data ----------------
 NODE = r"""
@@ -330,6 +331,7 @@ full += [f"- [{d['h1']}]({d['url']}): {d['answer']}" for d in done]
 full += ["", "### Wichtige Fakten nach Thema (jede Zahl aus der genannten Quelle)"]
 for d in done:
     full += ["", f"#### {d['crumb']} – Stand: {d['stand']} – {d['url']}"] + [f"- {f}" for f in d["facts"]]
+full += digital_facts()  # G4: DTB digital facts, only sentences from DIGITAL in pruefung-fakten.js
 full += ["", HINWEIS]
 NL = chr(10)
 block = NL.join(lines)
@@ -340,6 +342,7 @@ if START in txt and END in txt:
 else:
     anchor = "## Über mich"
     txt = txt.replace(anchor, block + NL * 2 + anchor, 1) if anchor in txt else txt.rstrip() + NL * 2 + block + NL
+txt = replace_block(txt, facts_block())  # G3: short exam facts block (Stand + Quelle per line), see tools/llms_facts.py
 open(LLMS, "w", encoding="utf-8", newline=NL).write(txt)
 for d in done:
     print(f"/{BASE}/{d['slug']}/  ·  {d['title']}  ·  Stand {d['stand']}")

@@ -120,7 +120,7 @@ def css_links(html, texts):
 HOME_TEXTS = [  # (exact text in site.js home(), data-i18n key or None)
     ('<header class="dm-hhead"><h1>Deutsch lernen mit Dennis</h1><p class="dm-hsub" data-i18n="free2" data-i18n-dir>Kostenlos · ohne Anmeldung</p></header>', None),
     ('<h2 id="dm-tiles-h" class="dm-vh" data-i18n="tiles_h">Was möchtest du machen?</h2>', None),
-    ('<p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="#lieder">Alle Lieder</a></p>', None),
+    ('<p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="/lieder/">Alle Lieder</a></p>', None),
 ]
 TILE_RE = re.compile(r"\['(\w+)', (null|'[^']*'), '([\w-]+)', '([^']*)', '([^']*)'\]")
 

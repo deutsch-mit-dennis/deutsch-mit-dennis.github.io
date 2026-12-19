@@ -137,10 +137,53 @@ def fakten_age(days):
     return old, f"{len(rows)} Blöcke geprüft"
 
 
+# every text unit of pruefung-fakten.js with the date that applies to it (block "stand", else STAND; parts = STAND)
+NODE_TEXTS = r"""
+const fs=require('fs'),vm=require('vm');const c={DM:{routes:{}}};c.window=c;vm.createContext(c);
+vm.runInContext(fs.readFileSync('pruefung-fakten.js','utf8'),c);
+const F=c.DMFakten;const out=[];
+for(const id of Object.keys(F.data)){const x=F.data[id];
+  for(const p of x.parts||[])out.push({t:p.join(' '),stand:x.stand||F.STAND});
+  for(const b of x.blocks||[])out.push({t:b.list.join(' ')+' '+(b.note||''),stand:b.stand||x.stand||F.STAND});}
+const d=F.digital;if(d)for(const b of d.blocks||[])out.push({t:b.list.join(' '),stand:b.stand||d.stand||F.STAND});
+process.stdout.write(JSON.stringify(out));
+"""
+STAND_RE = re.compile(r"Stand[^:.]{0,30}:\s*(\d\d\.\d\d\.\d{4})")
+
+
+def stand_mismatch():
+    """G2 (2026-12-19): a "Stand: <date>" in area-faq.json must be the stand of the fact block the numbers come from.
+    Each number (with the stem of its next word, e.g. "25 Euro", "144 Punkte(n)") is looked up in pruefung-fakten.js; the date has to be one of the
+    stands of the blocks that contain it. Numbers that are not in the fact file are skipped (site facts, counts)."""
+    try:
+        units = json.loads(subprocess.run(["node", "-e", NODE_TEXTS], cwd=R, capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+    except Exception as e:  # noqa: BLE001
+        return [{"text": f"pruefung-fakten.js nicht lesbar: {e}", "stand": "", "want": []}]
+    af = json.load(open(os.path.join(R, "tools", "area-faq.json"), encoding="utf-8"))
+    texts = [a for k, v in af.items() if not k.startswith("_") for q, a in v] + [v["text"] for v in af.get("_kurz", {}).values()]
+    bad = []
+    for t in texts:
+        for m in STAND_RE.finditer(t):
+            date = m.group(1)
+            # the sentence that carries the date (numbers before it in the same answer)
+            body = STAND_RE.sub("", t)
+            wants = set()
+            for nm in re.finditer(r"(?<![\d.,])(\d+)(?:\s+([A-Za-zÄÖÜäöüß%€]+))?", body):
+                num, word = nm.group(1), nm.group(2)
+                hit = [u["stand"] for u in units if word and re.search(rf"(?<![\d.,]){num}\s+{re.escape(word[:5])}\w*", u["t"])] \
+                    or [u["stand"] for u in units if re.search(rf"(?<![\d.,]){num}(?![\d.,]\d)", u["t"])]
+                if hit and date not in hit:
+                    wants.add((f"{num} {word or ''}".strip(), tuple(sorted(set(hit)))))
+            if wants:
+                bad.append({"text": t[:90], "stand": date, "want": sorted(wants)})
+    return bad
+
+
 def main():
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 60
     hits = lint()
     old, info = fakten_age(days)
+    mism = stand_mismatch()
     os.makedirs(os.path.join(R, "qa-out"), exist_ok=True)
     json.dump({"hits": hits, "faktenAlt": old}, open(os.path.join(R, "qa-out", "content-lint.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Inhalts-Prüfung: {len(hits)} Fundstellen")
@@ -149,7 +192,10 @@ def main():
     print(f"Prüfungsfakten ({info}): {len(old)} älter als {days} Tage")
     for o in old:
         print(f"  WARNUNG #pruefungsinfo/{o['page']} · „{o['block']}“ · Stand {o['stand']}" + (f" ({o['age']} Tage)" if o["age"] is not None else " (Datum unlesbar)"))
-    if "--strict" in sys.argv and (hits or old):
+    print(f"Stand-Daten in tools/area-faq.json gegen pruefung-fakten.js: {len(mism)} Abweichungen")
+    for b in mism:
+        print(f"  FEHLER „{b['text']}…“ · Stand {b['stand']} – laut pruefung-fakten.js: " + "; ".join(f"{n} → {'/'.join(d)}" for n, d in b["want"]))
+    if "--strict" in sys.argv and (hits or old or mism):
         sys.exit(1)
 
 

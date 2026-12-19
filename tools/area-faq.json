@@ -67,7 +67,7 @@
     ],
     [
       "Was kostet der Einbürgerungstest?",
-      "Der Einbürgerungstest kostet 25 Euro. Du meldest dich bei einer Prüfstelle des BAMF an (Stand: 11.11.2026, Quelle: BAMF)."
+      "Der Einbürgerungstest kostet 25 Euro. Du meldest dich bei einer Prüfstelle des BAMF an (Stand: 25.11.2026, Quelle: BAMF)."
     ],
     [
       "Kann ich hier alle Fragen kostenlos üben?",
@@ -302,8 +302,12 @@
   ],
   "_kurz": {
     "pruefung": {
-      "text": "Hier übst du kostenlos für sechs Deutschprüfungen: DTZ, „Leben in Deutschland“ und Einbürgerungstest, telc Deutsch B1 und B2 sowie DTB B1 und B2. Es gibt Modelltests mit echter Zeit, Punkten und Lösungen, Lernpläne für 30 Tage und Infos zu Aufbau und Bestehen. Alle Aufgaben sind eigene Aufgaben im Stil der Prüfung.",
-      "stand": "11.12.2026"
+      "text": "Hier übst du kostenlos für fünf Deutschprüfungen: DTZ, telc Deutsch B1 und B2 sowie DTB B1 und B2. Oben startest du den nächsten Modelltest mit Uhr. Unter „Üben ohne Uhr“ trainierst du einzelne Prüfungsteile, unter „Mehr“ findest du alle Modelltests, Infos und PDFs. „Leben in Deutschland“ hat einen eigenen Bereich. Alle Aufgaben sind eigene Aufgaben im Stil der Prüfung.",
+      "stand": "19.12.2026"
+    },
+    "lid": {
+      "text": "Der Einbürgerungstest und der Test „Leben in Deutschland“ haben 33 Fragen und dauern 60 Minuten: 30 Fragen zu ganz Deutschland und 3 Fragen zu deinem Bundesland. Bestanden hast du im Orientierungskurs ab 15, im Einbürgerungstest ab 17 richtigen Antworten. Alle Fragen sind öffentlich: 300 Fragen plus 10 je Bundesland (Quelle: BAMF). Hier übst du sie kostenlos.",
+      "stand": "11.11.2026"
     },
     "simulation": {
       "text": "Ein Modelltest ist eine Probeprüfung mit Aufgaben im Stil der echten Prüfung. Hier machst du Modelltests für DTZ, „Leben in Deutschland“, telc Deutsch B1 und B2 sowie DTB B1 und B2 online – mit echter Zeit, Punkten, Bestehensregel und Lösungen. Die Tests sind kostenlos und brauchen keine Anmeldung.",

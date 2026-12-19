@@ -837,6 +837,10 @@ if FK:
         links = " · ".join(f'<a href="{e(SRC[k][1])}" rel="noopener nofollow">{e(SRC[k][0])}</a>' for k in (keys or []) if k in SRC)
         return f'<p class="small">Quelle: {links} · Stand: {e(stand or STAND)}</p>' if links else f'<p class="small">Stand: {e(stand or STAND)}</p>'
 
+    def de_iso(d):  # "25.11.2026" -> "2026-11-25"
+        dd, mm, yy = d.split(".")
+        return f"{yy}-{mm}-{dd}"
+
     def newest(*fids):  # newest check date of the given exams (STAND or a later per-block/per-exam "stand")
         ds = [STAND]
         for f in fids:
@@ -1018,6 +1022,8 @@ if FK:
         ld_list = [learning_resource(path, title, seo_desc(desc), EXAM_LEVEL.get(fid, ""), "Exam information")]
         if faq_ld:
             ld_list.append(faq_ld)
+        for b in ld_list:  # G7: dateModified = newest fact check shown on the page ("Stand"), not the build day
+            b["dateModified"] = de_iso(newest(fid))
         urls.append(page(path, title, desc, body, [("Prüfungsinfos", "pruefungsinfo"), (x["short"], path)], "pruefung", ld_list, stand=newest(fid)))
     dig_blocks = "".join(
         f'<h2>{e(b["h"])}</h2><ul class="list">{"".join(f"<li>{e(t)}</li>" for t in b["list"])}</ul>'
@@ -1048,8 +1054,8 @@ if FK:
         [("Prüfungsinfos", "pruefungsinfo"), (DIG["short"], DIG_PATH)], "pruefung",
         [
             {**learning_resource(DIG_PATH, "DTB digital ab 01.05.2027", DIG["lead"], "A2-C1", "Exam information"),
-             "citation": [SRC[k][1] for k in DIG["allSrc"]]},
-            {"@context": "https://schema.org", "@type": "FAQPage",
+             "citation": [SRC[k][1] for k in DIG["allSrc"]], "dateModified": de_iso(DIG["stand"])},
+            {"@context": "https://schema.org", "@type": "FAQPage", "dateModified": de_iso(DIG["stand"]),
              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in DIG["faq"]]},
         ], stand=DIG["stand"]))
     # Comparison tables (GEO: tables + direct answer + sources). All cell texts come from pruefung-fakten.js (same sentences as KURZ/FAQ);
@@ -1071,7 +1077,7 @@ if FK:
             f'<p class="small">Stand: {e(newest(*ids))} · Quellen: {links}</p>'
         )
 
-    cmp_html = ""
+    cmp_html, cmp_faq = "", []
     if all(i in FK["data"] for i in ("dtz", "telc-b1", "dtb-b1", "telc-b2", "dtb-b2")):
         t_b1 = cmp_table(
             "DTZ, telc B1 oder DTB B1 im Vergleich",
@@ -1099,12 +1105,17 @@ if FK:
             ],
             ["telcB2", "telcReg", "telcDtbB2", "bamfDtbB2", "bamfDtbDurch", "deufv15"],
         )
+        # G6: the same two questions + short answers feed the FAQPage block below (one source, no extra questions)
+        cmp_faq = [
+            ("DTZ, telc B1 oder DTB B1 – welche Prüfung passt zu mir?",
+             "Im Integrationskurs machst du den DTZ, nach einem Berufssprachkurs den DTB. Ohne Kurs bleibt telc, das du bei einem Prüfungszentrum buchst."),
+            ("telc B2 oder DTB B2 – welche Prüfung passt zu mir?",
+             "telc B2 kannst du ohne Kurs machen. Den DTB B2 gibt es nur am Ende eines Berufssprachkurses."),
+        ]
         cmp_html = (
-            '<h2>DTZ, telc B1 oder DTB B1 – welche Prüfung passt zu mir?</h2>'
-            "<p><b>Kurz gesagt:</b> Im Integrationskurs machst du den DTZ, nach einem Berufssprachkurs den DTB. Ohne Kurs bleibt telc, das du bei einem Prüfungszentrum buchst.</p>"
+            f'<h2>{e(cmp_faq[0][0])}</h2><p><b>Kurz gesagt:</b> {e(cmp_faq[0][1])}</p>'
             + t_b1
-            + "<h2>telc B2 oder DTB B2 – welche Prüfung passt zu mir?</h2>"
-            "<p><b>Kurz gesagt:</b> telc B2 kannst du ohne Kurs machen. Den DTB B2 gibt es nur am Ende eines Berufssprachkurses.</p>"
+            + f'<h2>{e(cmp_faq[1][0])}</h2><p><b>Kurz gesagt:</b> {e(cmp_faq[1][1])}</p>'
             + t_b2
         )
     cards = "".join(f'<li><a href="/pruefungsinfo/{fid}/"><b>{e(x["title"])}</b><small>{e(x["lead"])}</small></a></li>' for fid, x in F)
@@ -1112,7 +1123,14 @@ if FK:
     urls.append(page("pruefungsinfo", "Deutschprüfungen: Aufbau, Punkte, Anmeldung",
                      "DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland: Aufbau, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle und Stand.",
                      f'<h1>Deutschprüfungen im Überblick</h1><p class="lead">Aufbau, Dauer, Punkte, Bestehensregeln und Anmeldung für sechs Prüfungen. Jede Angabe hat eine Quelle und ein Datum (Stand: {e(newest(*FK["ids"]))}).</p><ul class="grid">{cards}</ul>{answer_html("pruefung", "Häufige Fragen kurz erklärt")}{cmp_html}<p><a class="btn" href="/simulation/">Zu den Probeprüfungen</a></p>',
-                     [("Prüfungsinfos", "pruefungsinfo")], "pruefung", stand=newest(*FK["ids"])))
+                     [("Prüfungsinfos", "pruefungsinfo")], "pruefung",
+                     ([{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "dateModified": de_iso(newest(*FK["ids"])),
+                        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in cmp_faq]}] if cmp_faq else [])
+                     + [{"@context": "https://schema.org", "@type": "ItemList", "name": "Prüfungsinfos: Aufbau, Punkte, Anmeldung",
+                         "dateModified": de_iso(newest(*FK["ids"])), "numberOfItems": len(F) + 1, "itemListElement": [
+                             {"@type": "ListItem", "position": i + 1, "name": n, "url": f"{SITE}/{u}/"}
+                             for i, (n, u) in enumerate([(x["title"], f"pruefungsinfo/{fid}") for fid, x in F] + [(DIG["title"], DIG_PATH)])]}],
+                     stand=newest(*FK["ids"])))
 
 # ---------------- worksheets /material/ + /material/<niveau>/ (DM.materials, site-data.js) ----------------
 MATS = D.get("materials") or []

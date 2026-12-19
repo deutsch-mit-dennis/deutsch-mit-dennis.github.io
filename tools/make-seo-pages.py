@@ -432,7 +432,8 @@ STATE_GROUPS = [g for g in groups if g[0] in SHORT]
 
 CUR = ' aria-current="page"'
 # visible author + date line (GEO): same date as dateModified in the JSON-LD (day of the generator run)
-BYLINE = f'<p class="small">Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · Stand: {STAND_DE}</p>'
+# run date in <span class="small"> = ignored by page_write.RUN_DATE: a rebuild alone does not rewrite the page (sitemap lastmod stays)
+BYLINE = f'<p class="small">Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · <span class="small">Stand: {STAND_DE}</span></p>'
 
 
 def pager(cur):
@@ -510,7 +511,7 @@ for slug, name, qs in groups:
             ttl,
             desc[:300],
             body,
-            [("Leben in Deutschland", "lid"), (name, f"lid/{slug}")],
+            [("Prüfung", "pruefung"), ("Einbürgerungstest", "lid"), (name, f"lid/{slug}")],
             "lid",
             lid_quiz(f"lid/{slug}", qs, ttl, desc[:300]),  # Quiz is a LearningResource: one block per page
         )
@@ -568,7 +569,7 @@ for i, q in enumerate(singles):
             ttl,
             desc,
             body,
-            [("Leben in Deutschland", "lid"), (group_name, f"lid/{group_slug}"), (f"Frage {nr}", f"lid/{slug}")],
+            [("Prüfung", "pruefung"), ("Einbürgerungstest", "lid"), (group_name, f"lid/{group_slug}"), (f"Frage {nr}", f"lid/{slug}")],
             "lid",
             lid_quiz(f"lid/{slug}", [q], ttl),  # Quiz, not QAPage: the answer comes from the publisher, not from users
         )
@@ -614,7 +615,7 @@ urls.append(
         "Leben in Deutschland Test: alle Fragen mit Antworten",
         LID_ALL_DESC,
         body,
-        [("Leben in Deutschland", "lid"), ("Alle Fragen", "lid/fragen")],
+        [("Prüfung", "pruefung"), ("Einbürgerungstest", "lid"), ("Alle Fragen", "lid/fragen")],
         "lid",
         [learning_resource("lid/fragen", "Leben in Deutschland Test: alle Fragen mit Antworten", LID_ALL_DESC, LID_LEVEL, "Quiz"), LID_LIST_LD, LID_FAQ_LD],
     )
@@ -698,7 +699,8 @@ for s in sims:
             sim_title,
             desc[:300],
             body,
-            [
+            [  # same chain as the visible app breadcrumbs (simulation.js)
+                ("Prüfungstraining", "pruefung"),
                 ("Simulationen", "simulation"),
                 (s["short"] if s.get("short") else s["title"], f"simulation/{s['id']}"),
             ],
