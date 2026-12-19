@@ -11,6 +11,7 @@ Nothing here may add a number that is not in pruefung-fakten.js – the helpers 
 """
 import json
 import os
+import re
 import subprocess
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,10 +68,15 @@ def facts_block(F=None):
     for exam, name in (("telc-b1", "telc Deutsch B1"), ("telc-b2", "telc Deutsch B2")):
         b = _block(F, exam, "Bestanden?")
         lines.append(f"- {name} – {' '.join(b['list'])} (Stand: {st(b)}, Quelle: {_src(F, b['src'])}) – {SITE}/pruefungsinfo/{exam}/")
-    # DTB B1 / B2: block "Punkte und Bestehen" (first two sentences: points + pass mark)
+    # DTB B1 / B2: block "Punkte und Bestehen" – points + pass mark + the per-part condition
+    # (third item: its first sentence "36 von 60 in drei Teilen" and its last sentence "schwächerer Teil mind. 24")
+    def _pass(b):
+        s = re.split(r"(?<=[.!?“])\s+(?=[A-ZÄÖÜ„])", b["list"][2])
+        assert "36 von 60" in s[0] and "24 Punkte" in s[-1], f"llms_facts: DTB pass rule changed: {b['list'][2]}"
+        return f"{b['list'][0]} {b['list'][1]} {s[0]} {s[-1]}"
     b1, b2 = _block(F, "dtb-b1", "Punkte und Bestehen"), _block(F, "dtb-b2", "Punkte und Bestehen")
-    lines.append(f"- DTB B1 – {b1['list'][0]} {b1['list'][1]} (Stand: {st(b1)}, Quelle: {_src(F, b1['src'])}) – {SITE}/pruefungsinfo/dtb-b1/ · "
-                 f"DTB B2 – {b2['list'][0]} {b2['list'][1]} (Stand: {st(b2)}, Quelle: {_src(F, b2['src'])}) – {SITE}/pruefungsinfo/dtb-b2/")
+    lines.append(f"- DTB B1 – {_pass(b1)} (Stand: {st(b1)}, Quelle: {_src(F, b1['src'])}) – {SITE}/pruefungsinfo/dtb-b1/ · "
+                 f"DTB B2 – {_pass(b2)} (Stand: {st(b2)}, Quelle: {_src(F, b2['src'])}) – {SITE}/pruefungsinfo/dtb-b2/")
     # DTB digital: object DIGITAL, first block
     d = F["digital"]
     b = d["blocks"][0]

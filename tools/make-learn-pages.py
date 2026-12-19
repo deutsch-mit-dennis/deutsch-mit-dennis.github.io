@@ -1127,7 +1127,7 @@ if FK:
                      ([{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "dateModified": de_iso(newest(*FK["ids"])),
                         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in cmp_faq]}] if cmp_faq else [])
                      + [{"@context": "https://schema.org", "@type": "ItemList", "name": "Prüfungsinfos: Aufbau, Punkte, Anmeldung",
-                         "dateModified": de_iso(newest(*FK["ids"])), "numberOfItems": len(F) + 1, "itemListElement": [
+                         "numberOfItems": len(F) + 1, "itemListElement": [
                              {"@type": "ListItem", "position": i + 1, "name": n, "url": f"{SITE}/{u}/"}
                              for i, (n, u) in enumerate([(x["title"], f"pruefungsinfo/{fid}") for fid, x in F] + [(DIG["title"], DIG_PATH)])]}],
                      stand=newest(*FK["ids"])))
