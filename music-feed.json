@@ -1,7 +1,7 @@
 {
   "channel": "UC6eX1E1aAXsaJ3aqAHdv8jg",
   "handle": "@PrudnikauMusic",
-  "updated": "2026-12-18T20:18:02.974Z",
+  "updated": "2026-12-19T07:28:32.456Z",
   "videos": [
     {
       "published": "2026-10-15T22:00:15+00:00",
@@ -229,6 +229,13 @@
       "id": "_jsKD6BOwDk",
       "title": "Ярило Проснулся: Сакральное Песнопение Священной Руси (мужской вокал 432 Hz)",
       "len": "5:25",
+      "instrumental": false
+    },
+    {
+      "published": "2026-12-18T21:50:49+00:00",
+      "id": "Rk3VWXAmT_4",
+      "title": "Славянские песни с текстом 432 Гц | Память предков | почти 3 часа",
+      "len": "2:48:49",
       "instrumental": false
     },
     {
