@@ -17,18 +17,18 @@ window.DMLazy = (() => {
     "spiele/wowohin.js?v=20261028a",
     "spiele/dialog.js?v=20261008e",
     "spiele/brief.js?v=20261008e",
-    "spiele/verben.js?v=20261008e",
-    "spiele/artikel.js?v=20261111m",
+    "spiele/verben.js?v=20261219a",
+    "spiele/artikel.js?v=20261219a",
     "spiele/karteikarten.js?v=20261218c2",
-    "spiele/memory.js?v=20261111m",
-    "spiele/kit.js?v=20261014d",
-    "spiele/arcade.js?v=20261218a",
+    "spiele/memory.js?v=20261219a",
+    "spiele/kit.js?v=20261219a",
+    "spiele/arcade.js?v=20261219a",
     "spiele/b2.js?v=20261122a",
     "spiele/beruf.js?v=20261103b",
     "spiele/alltag.js?v=20261027a",
     "spiele/nid.js?v=20261203b",
     "spiele/mikula.js?v=20261203b",
-    "spiele/endungen.js?v=20261118a",
+    "spiele/endungen.js?v=20261219a",
     "spiele/satzbau.js?v=20261217a",
     "berufe-data.js?v=20261126b",
     "spiele/berufe-a1.js?v=20261126c",
@@ -112,7 +112,7 @@ window.DMLazy = (() => {
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
-    "lid-trainer.js?v=20261218a"
+    "lid-trainer.js?v=20261219a"
   ],
   "witz": [
     "witz.js?v=20261211kz1"
@@ -163,7 +163,7 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261218r",
-    "ui-i18n-rows.js?v=20261218t"
+    "ui-i18n-rows.js?v=20261219a"
   ],
   "mini": [
     "mini-data.js?v=20261218m",

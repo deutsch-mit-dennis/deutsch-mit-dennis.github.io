@@ -72,7 +72,9 @@
     intro: 'Wisch nach links für der, nach oben für die, nach rechts für das. Am Computer: Pfeiltasten ← ↑ → oder die Knöpfe. Du hast 60 Sekunden. Drei richtige Antworten hintereinander geben doppelte Punkte.',
     optionsLabel: 'Niveau',
     options: [{ id: 'A', label: 'A1–A2' }, { id: 'B', label: 'B1' }, { id: 'all', label: 'Alle' }],
+    // timed game: the clock starts only after the learner taps "Los geht’s" (api.ready in spiele.js)
     start(api, opt) {
+      if (api.ready && !api._ready) return api.ready({ title: 'Der, die, das – Wisch!', text: 'Wisch die Karte zum richtigen Artikel. Du hast 60 Sekunden.', time: 60 }, () => this.start(api, opt));
       const src = (window.DM_CHALLENGE && Array.isArray(window.DM_CHALLENGE.artikel) && window.DM_CHALLENGE.artikel.length) ? window.DM_CHALLENGE.artikel : FALLBACK;
       let pool = src.filter(x => x && x.w && /^(der|die|das)$/.test(x.a) && (opt === 'all' || !opt || x.lvl === opt));
       if (pool.length < 10) pool = src.filter(x => x && x.w && /^(der|die|das)$/.test(x.a));

@@ -409,7 +409,13 @@
       { id: "dat", label: "Mit Dativ" },
       { id: "mix", label: "Alles gemischt" },
     ],
+    // timed game: the clock starts only after the learner taps "Los geht’s" (api.ready in spiele.js)
     start(api, opt) {
+      if (api.ready && !api._ready)
+        return api.ready(
+          { title: "Endungs-Blitz", text: "Tippe die richtige Adjektivendung. Du hast 60 Sekunden und 3 Leben.", time: SECONDS },
+          () => this.start(api, opt),
+        );
       const esc = api.esc,
         pool = poolFor(opt),
         wrong = [];

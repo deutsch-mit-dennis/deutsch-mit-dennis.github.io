@@ -1872,6 +1872,10 @@ try {
      api.speak(text, onend)       – liest vor (natürliche Aufnahme, falls vorhanden, sonst Gerätestimme)
      api.esc(str), api.shuffle(arr), api.pick(arr, n)
      api.timer(seconds, onTick(rest), onEnd) → { stop() }   – Countdown
+     api.ready({ title, text, time }, fn)  – Bereit-Karte: zeigt Regel + Knopf „Los geht’s“ (id sp-los); fn läuft erst nach dem Tippen.
+                                  PFLICHT für jedes Spiel mit Uhr (api.timer, Countdown, fallende Karten): die Uhr startet nie von selbst.
+     api.go()                     – „der Spieler hat getippt“ ohne Bereit-Karte (z. B. Memory: Stoppuhr ab der ersten Karte)
+     Sicherheitsnetz: startet api.timer, bevor der Spieler getippt hat, warnt die Konsole auf localhost (console.warn).
      api.vibrate()                – kurzes Vibrieren bei Fehlern (Handy)
    Gestaltung: Klassen aus extras.css nutzen (ch-opt, ch-chip, ch-pool, ch-built, ch-feedback …), eigene Klassen mit Präfix sp-<id>-.
    Fortschritt/Highscore: localStorage 'dm-spiele' { <id>: { best, plays, last } }. */
@@ -1989,6 +1993,7 @@ try {
       </section>`, 'sp-page');
     window.scrollTo({ top: 0, behavior: 'instant' });
     const root = $('.sp-play'), area = $('.sp-area', root);
+    const dev = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
     const api = {
       el: area, esc, shuffle, pick: (a, n) => shuffle(a).slice(0, n),
       hud(o) {
@@ -2002,7 +2007,17 @@ try {
       clearFeedback() { const f = $('.ch-feedback', root); f.hidden = true; f.innerHTML = ''; const sr = $('.sp-sr', root); if (sr) sr.textContent = ''; $('#sp-next').hidden = true; },
       next(label, fn) { const b = $('#sp-next'); b.textContent = label || 'Weiter'; b.hidden = false; b.onclick = () => { b.hidden = true; fn(); }; b.focus({ preventScroll: true }); },
       speak(text, onend) { if (DM.speak) return DM.speak(text, { onend }); onend?.(false); return false; },
+      ready(o, fn) {
+        o = o || {};
+        api.hud({ step: 'Bereit?', ...(o.time ? { time: o.time } : {}) });
+        area.innerHTML = `<div class="sp-ready">${o.title ? `<p class="sp-ready-t"><b>${esc(o.title)}</b></p>` : ''}${o.text ? `<p>${esc(o.text)}</p>` : ''}<p class="dm-small">Das Spiel startet erst, wenn du tippst.</p><button type="button" class="dm-btn ch-go" id="sp-los">Los geht\u2019s</button></div>`;
+        const b = $('#sp-los', area);
+        b.onclick = () => { if (!area.isConnected || api._ready) return; api.go(); area.innerHTML = ''; api.hud({ step: '' }); fn(); };
+        b.focus({ preventScroll: true });
+      },
+      go() { api._ready = true; },
       timer(sec, onTick, onEnd) {
+        if (!api._ready && dev) console.warn(`[spiele] ${g.id}: api.timer started before the player tapped "Los geht’s" (use api.ready)`);
         let rest = sec; onTick?.(rest);
         const id = setInterval(() => { rest--; onTick?.(rest); if (rest <= 0) { clearInterval(id); activeTimer = null; onEnd?.(); } }, 1000);
         const t = { stop() { clearInterval(id); } }; activeTimer = t; return t;
@@ -5274,18 +5289,18 @@ window.DMLazy = (() => {
     "spiele/wowohin.js?v=20261028a",
     "spiele/dialog.js?v=20261008e",
     "spiele/brief.js?v=20261008e",
-    "spiele/verben.js?v=20261008e",
-    "spiele/artikel.js?v=20261111m",
+    "spiele/verben.js?v=20261219a",
+    "spiele/artikel.js?v=20261219a",
     "spiele/karteikarten.js?v=20261218c2",
-    "spiele/memory.js?v=20261111m",
-    "spiele/kit.js?v=20261014d",
-    "spiele/arcade.js?v=20261218a",
+    "spiele/memory.js?v=20261219a",
+    "spiele/kit.js?v=20261219a",
+    "spiele/arcade.js?v=20261219a",
     "spiele/b2.js?v=20261122a",
     "spiele/beruf.js?v=20261103b",
     "spiele/alltag.js?v=20261027a",
     "spiele/nid.js?v=20261203b",
     "spiele/mikula.js?v=20261203b",
-    "spiele/endungen.js?v=20261118a",
+    "spiele/endungen.js?v=20261219a",
     "spiele/satzbau.js?v=20261217a",
     "berufe-data.js?v=20261126b",
     "spiele/berufe-a1.js?v=20261126c",
@@ -5369,7 +5384,7 @@ window.DMLazy = (() => {
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
-    "lid-trainer.js?v=20261218a"
+    "lid-trainer.js?v=20261219a"
   ],
   "witz": [
     "witz.js?v=20261211kz1"
@@ -5420,7 +5435,7 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261218r",
-    "ui-i18n-rows.js?v=20261218t"
+    "ui-i18n-rows.js?v=20261219a"
   ],
   "mini": [
     "mini-data.js?v=20261218m",

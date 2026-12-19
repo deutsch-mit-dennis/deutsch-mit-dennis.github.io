@@ -621,6 +621,8 @@ header.dm-header nav{margin-left:auto}
 .sp-ic{display:grid;place-items:center;width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:var(--dm-tinte-soft);font-size:28px}
 .sp-ic-big{width:84px;height:84px;font-size:44px;border-radius:24px;margin:0 auto 6px}
 .sp-t b{display:block;font-size:19px}.sp-t span{display:block;color:#3b4560;font-size:15px;line-height:1.4}.sp-t small{display:block;margin-top:4px;color:#5b6680;font-weight:700}
+/* ready card: timed games start only after the learner taps "Los geht’s" (#sp-los, api.ready in spiele.js) */
+.sp-ready{text-align:center;padding:24px 8px;display:flex;flex-direction:column;align-items:center;gap:10px}.sp-ready .ch-go{min-height:48px;min-width:200px;font-size:1.1rem}.sp-ready p{margin:0;overflow-wrap:break-word;max-width:34em}
 .sp-intro{max-width:620px;margin:0 auto;text-align:center}.sp-intro .ch-level{justify-content:center}.sp-lead{font-size:18px;color:#3b4560}
 .sp-best{color:#7a5b20}
 .sp-play{max-width:720px;margin:0 auto}

@@ -48,6 +48,8 @@
 
   function mc(api, cfg) {
     const items = cfg.items.filter(x => x && Array.isArray(x.opts) && x.opts.includes(x.a));
+    // timed round: the clock starts only after the learner taps "Los geht’s" (api.ready in spiele.js)
+    if (cfg.seconds && api.ready && !api._ready) return api.ready({ title: 'Gegen die Uhr', text: 'Beantworte so viele Fragen wie möglich, bevor die Zeit abläuft.', time: cfg.seconds }, () => mc(api, cfg));
     const seconds = cfg.seconds || null, lives0 = cfg.lives ?? null, cols = cfg.cols || 1;
     let deck = api.shuffle(items);
     if (!seconds && !cfg.endless) deck = deck.slice(0, Math.min(cfg.rounds || 15, deck.length));

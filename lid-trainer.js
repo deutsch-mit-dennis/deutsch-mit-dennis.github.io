@@ -196,7 +196,7 @@
     DM.page(
       `${head("", "Alle 300 allgemeinen Fragen und die 10 Fragen für dein Bundesland. Die Fragen und Antworten stammen aus dem offiziellen Gesamtfragenkatalog des Bundesamts für Migration und Flüchtlinge (BAMF).")}
       ${landBox}
-      <p class="dm-small lid-need" id="lid-need" hidden>Zuerst dein Bundesland wählen</p>
+      <p class="dm-small lid-need" id="lid-need" hidden></p>
       <section class="lid-stats dm-card">
         <div><b>${ok}</b><span>von ${all} Fragen sicher</span></div>
         <div><b>${best != null ? best + "/33" : "–"}</b><span>Bestwert</span></div>
@@ -240,7 +240,10 @@
       ev.preventDefault();
       const b = $("#lid-land");
       b.classList.add("is-need");
-      $("#lid-need").hidden = false;
+      // text is set only now (not hidden from the start), so the language gloss (ui-i18n) sees a new text node
+      const need = $("#lid-need");
+      need.hidden = false;
+      need.textContent = "Zuerst dein Bundesland wählen";
       b.scrollIntoView({ block: "center", behavior: "smooth" });
       $("#lid-land-hub")?.focus({ preventScroll: true });
     });

@@ -230,9 +230,16 @@ def t_spiele(run):
         if g["id"] == "lino":
             continue
         go(pg, f"#spiele/{g['id']}", 1300)
+        # timed games show a ready card first ("Los geht’s", #sp-los): tap it before looking for #sp-start
+        if pg.query_selector("#sp-los"):
+            pg.click("#sp-los")
+            pg.wait_for_timeout(700)
         if pg.query_selector("#sp-start"):
             pg.click("#sp-start")
             pg.wait_for_timeout(700)
+            if pg.query_selector("#sp-los"):
+                pg.click("#sp-los")
+                pg.wait_for_timeout(700)
         small = pg.evaluate("""() => [...document.querySelectorAll('main button, main input:not([type=hidden]):not([type=radio]):not([type=checkbox]), main select, main summary, main a.dm-btn')]
           .filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest('[hidden],[aria-hidden="true"]') && r.height < 43.5; })
           .map(el => `${Math.round(el.getBoundingClientRect().width)}×${Math.round(el.getBoundingClientRect().height)} ${(el.id ? '#' + el.id : '.' + String(el.className).split(' ')[0])} „${(el.textContent || el.value || '').trim().slice(0, 20)}“`)""")

@@ -25,8 +25,13 @@ async def run_variant(b, gid, opt, vw):
     await pg.clock.run_for(2500)
     if opt is not None:
         await pg.evaluate("v=>{const r=[...document.querySelectorAll('input[name=sp-opt]')].find(x=>x.value===v);r&&(r.checked=true)}",opt)
+    # timed games show a ready card first ("Los geht’s", #sp-los): tap it before looking for #sp-start
+    if await pg.query_selector("#sp-los"):
+        await pg.click("#sp-los"); await pg.clock.run_for(500)
     if await pg.query_selector("#sp-start"):
-        await pg.click("#sp-start")
+        await pg.click("#sp-start"); await pg.clock.run_for(500)
+        if await pg.query_selector("#sp-los"):
+            await pg.click("#sp-los"); await pg.clock.run_for(500)
     done=False; steps=0; over=0
     for steps in range(2500):
         if await pg.evaluate("!!document.querySelector('.sp-result,.sp-done')"): done=True; break

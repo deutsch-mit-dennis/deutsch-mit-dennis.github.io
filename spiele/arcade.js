@@ -10,7 +10,6 @@
 (() => {
   if (!window.DMGame) return;
   const css = `
-.ar-ready{text-align:center;padding:24px 8px;display:flex;flex-direction:column;align-items:center;gap:10px}.ar-ready .ch-go{min-height:48px;min-width:200px;font-size:1.1rem}.ar-ready p{margin:0;overflow-wrap:break-word}
 .ar-prompt{text-align:center;margin:0 0 10px;min-height:56px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .ar-prompt .ar-tag{align-self:center;background:var(--dm-tinte-soft,#e8ecff);color:var(--dm-tinte-dark,#1e2a78);font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px}
 .ar-prompt .ar-q{font:800 clamp(17px,4.6vw,22px)/1.35 var(--dm-font);color:var(--dm-ink);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
@@ -828,13 +827,9 @@
   };
   function gated(kind, fn) {
     return (api, cfg) => {
-      const [t, d] = READY[kind];
-      api._ready = true;
-      api.hud({ step: 'Bereit?' });
-      api.el.innerHTML = `<div class="ar-ready"><p class="ar-ready-t"><b>${api.esc(t)}</b></p><p>${api.esc(d)}</p><p class="dm-small">Das Spiel startet erst, wenn du tippst.</p><button type="button" class="dm-btn ch-go" id="sp-los">Los geht\u2019s</button></div>`;
-      const b = api.el.querySelector('#sp-los');
-      b.onclick = () => { if (api.el.isConnected) fn(api, cfg); };
-      b.focus({ preventScroll: true });
+      const [title, text] = READY[kind];
+      if (!api.ready) { api._ready = true; return fn(api, cfg); }   // old spiele.js in the cache: start as before
+      api.ready({ title, text, time: kind === 'whack' || kind === 'ladder' ? cfg.seconds || (kind === 'whack' ? 60 : 30) : null }, () => fn(api, cfg));
     };
   }
   window.DMArcade = {

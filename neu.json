@@ -2,19 +2,31 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
-   "date": "2026-12-18",
+   "date": "2026-12-19",
+   "type": "neu",
+   "title": "Memory: Die Uhr läuft erst, wenn du die erste Karte umdrehst",
+   "link": "#spiele/memory"
+  },
+  {
+   "date": "2026-12-19",
+   "type": "neu",
+   "title": "Einbürgerungstest: Der Probetest läuft jetzt wie die echte Prüfung (33 Fragen, 60 Minuten) – dein Bestwert steht auf der Startseite, dein Bundesland wählst du nur einmal",
+   "link": "#lid"
+  },
+  {
+   "date": "2026-12-19",
    "type": "neu",
    "title": "Spiele starten jetzt erst, wenn du auf „Los geht’s“ tippst – kein Stress mehr beim Öffnen",
    "link": "#spiele"
   },
   {
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "type": "neu",
    "title": "Weniger ist mehr: Üben hat jetzt 5 Bereiche, die Prüfung einen einzigen Start-Knopf, und bei den Spielen siehst du zuerst die wichtigsten",
    "link": "#ueben"
   },
   {
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "type": "neu",
    "title": "Ruhigere Menüs: 6 Hauptpunkte oben, und der Einbürgerungstest hat jetzt eine übersichtliche Startseite",
    "link": "#lid"

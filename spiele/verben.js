@@ -204,7 +204,9 @@
     id: 'verben', title: 'Verb-Rennen', icon: '🏃', level: 'A2–B1',
     desc: 'Perfekt im Eiltempo: Partizip II und „haben oder sein?“ – 60 Sekunden.',
     intro: 'Du hast 60 Sekunden und 3 Leben. Wähle schnell die richtige Form: Partizip II oder haben/sein. Jede richtige Antwort gibt einen Punkt.',
+    // timed game: the clock starts only after the learner taps "Los geht’s" (api.ready in spiele.js)
     start(api) {
+      if (api.ready && !api._ready) return api.ready({ title: 'Verb-Rennen', text: 'Wähle schnell die richtige Form. Du hast 60 Sekunden und 3 Leben.', time: SECONDS }, () => this.start(api));
       const esc = api.esc, order = api.shuffle(POOL), wrong = [];
       let i = 0, score = 0, lives = LIVES, over = false, busy = false, wait = null, clock = null, rest = SECONDS;
       const live = () => api.el.isConnected;

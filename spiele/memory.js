@@ -84,11 +84,13 @@
       const label = c => c.kind === 'pic' ? `Bild: ${clean(c.w[2])}` : `Wort: ${c.w[1]} ${clean(c.w[2])}`;
       api.hud({ step: 'Züge: 0', progress: 0, score: 0, time: mmss(0) });
 
-      const timer = api.timer(3600, rest => { secs = 3600 - rest; if (!done) api.hud({ time: mmss(secs) }); }, () => end());
+      // stopwatch: starts with the first card the learner taps (never by itself)
+      let timer = null;
+      const startClock = () => { if (timer) return; api.go?.(); timer = api.timer(3600, rest => { secs = 3600 - rest; if (!done) api.hud({ time: mmss(secs) }); }, () => end()); };
 
       function end() {
         if (done) return;
-        done = true; timer.stop();
+        done = true; timer?.stop();
         const extra = Math.max(0, moves - PAIRS);
         const score = Math.max(0, Math.round(100 - extra * 3 - secs / 5));
         api.feedback(true, `<b>Alle ${PAIRS} Paare gefunden!</b><span>${moves} Züge · ${mmss(secs)} Minuten</span>`);
@@ -98,6 +100,7 @@
       btns.forEach(b => b.onclick = () => {
         const n = +b.dataset.n, c = cards[n];
         if (lock || done || b.classList.contains('is-open')) return;
+        startClock();
         b.classList.add('is-open'); b.setAttribute('aria-label', label(c));
         open.push(n);
         if (open.length < 2) return;
