@@ -1745,6 +1745,10 @@ DM.books = [
     desc: '5.000 Sätze aus 50 Themen für Alltag, Amt und Beruf – von A1 bis C1, Schlüsselwörter fett, russische Übersetzung neben jedem Satz und Mini-Dialoge zum Üben.' },
   { id: 'satzlexikon-ar', img: 'assets/buecher/satzlexikon-ar.jpg', title: 'Das große Satzlexikon Deutsch – Arabisch', level: 'A1–C1', target: 'Alltag, Amt & Beruf', pages: 354, price: '25,00 €', amazon: 'https://www.amazon.de/dp/B0HVY5DWFC',
     desc: '5.000 Sätze aus 50 Themen für Alltag, Amt und Beruf – von A1 bis C1, Schlüsselwörter fett, arabische Übersetzung neben jedem Satz und Mini-Dialoge zum Üben.' },
+  { id: 'satzlexikon-uk', img: 'assets/buecher/satzlexikon-uk.jpg', title: 'Das große Satzlexikon Deutsch – Ukrainisch', level: 'A1–C1', target: 'Alltag, Amt & Beruf', pages: 360, price: '25,00 €', amazon: 'https://www.amazon.de/dp/B0HX11GCF9',
+    desc: '5.000 Sätze aus 50 Themen für Alltag, Amt und Beruf – von A1 bis C1, Schlüsselwörter fett, ukrainische Übersetzung neben jedem Satz und Mini-Dialoge zum Üben.' },
+  { id: 'satzlexikon-tr', img: 'assets/buecher/satzlexikon-tr.jpg', title: 'Das große Satzlexikon Deutsch – Türkisch', level: 'A1–C1', target: 'Alltag, Amt & Beruf', pages: 352, price: '25,00 €', amazon: 'https://www.amazon.de/dp/B0HX13CWND',
+    desc: '5.000 Sätze aus 50 Themen für Alltag, Amt und Beruf – von A1 bis C1, Schlüsselwörter fett, türkische Übersetzung neben jedem Satz und Mini-Dialoge zum Üben.' },
 ];
 
 /* Buch-Empfehlungen anderer Verlage (unter „Meine Übungsbücher“, nach Kategorie gruppiert).
