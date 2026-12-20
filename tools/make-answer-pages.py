@@ -179,7 +179,7 @@ def write(path, title, desc, body, crumbs, og, ld):
 <main><nav class="crumbs" aria-label="Brotkrumen">{nav}</nav>
 {body}
 </main>
-<footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/pruefung/">Prüfung</a><a href="/simulation/">Probeprüfungen</a><a href="/{BASE}/">Antworten</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>{e(ENTITY)}, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB. Kostenlos, ohne Anmeldung.</footer>
+<footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/pruefung/">Prüfung</a><a href="/simulation/">Probeprüfungen</a><a href="/{BASE}/">Antworten</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>{e(ENTITY)}, DaZ-Lehrer und lizenziertem Prüfer für DTZ, telc und DTB. Kostenlos, ohne Anmeldung.</footer>
 </body></html>
 """
     f = os.path.join(R, path, "index.html")

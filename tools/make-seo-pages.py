@@ -139,7 +139,7 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="art
 <main><nav class="crumbs" aria-label="Brotkrumen">{nav}</nav>
 {body}
 </main>
-<footer><a href="/">Startseite</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis, DaZ-Lehrer und lizenzierter Prüfer.<br><span class="small">Stand: {STAND_DE}</span></footer>
+<footer><a href="/">Startseite</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis, DaZ-Lehrer und lizenziertem Prüfer.<br><span class="small">Stand: {STAND_DE}</span></footer>
 {script}
 </body></html>
 '''

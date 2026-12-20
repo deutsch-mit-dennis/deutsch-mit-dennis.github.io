@@ -14,7 +14,10 @@ In Git Bash a lone "/" argument becomes a Windows path: run it there with MSYS_N
 Results: qa-out/perf.json. Needs: pip install playwright && playwright install chromium
 """
 import gzip, http.server, json, os, socketserver, statistics, sys, threading
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ModuleNotFoundError:
+    sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'qa-out')

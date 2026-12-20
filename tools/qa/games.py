@@ -7,7 +7,10 @@ Usage (from repo root, site served on :8765):  python3 tools/qa/games.py [game_i
 Results: qa-out/games.json
 """
 import asyncio, json, os, random, sys
-from playwright.async_api import async_playwright
+try:
+    from playwright.async_api import async_playwright
+except ModuleNotFoundError:
+    sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 BASE="http://localhost:8765/"
 async def run_variant(b, gid, opt, vw):
     ctx=await b.new_context(viewport={"width":vw,"height":740},is_mobile=True,has_touch=True)

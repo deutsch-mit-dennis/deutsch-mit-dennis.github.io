@@ -514,7 +514,7 @@
   }
   function lernstand() {
     page(`${crumbs([['Lernstand sichern']])}
-      <div class="dm-head"><h1>Lernstand sichern</h1><p class="dm-lead">Alles bleibt auf deinem Gerät. Nichts wird an uns gesendet.</p></div>
+      <div class="dm-head"><h1>Lernstand sichern</h1><p class="dm-lead">Alles bleibt auf deinem Gerät. Nichts wird an mich gesendet.</p></div>
       <section class="dm-card dm-ls"><h2><span aria-hidden="true">💾</span> Lernstand sichern</h2>
         <p>Dein Fortschritt (Kurs, erledigte Schritte, Fehlerheft, Wörter, Diktat, Niveau, Challenge, Spiele) liegt nur auf diesem Gerät. Sichere ihn, bevor du das Handy wechselst oder Browserdaten löschst.</p>
         <p class="dm-row"><button type="button" class="dm-btn" id="ls-save">Datei speichern</button><button type="button" class="dm-btn dm-btn-quiet" id="ls-copy">Code kopieren</button><button type="button" class="dm-btn dm-btn-quiet" id="ls-share" hidden>Senden …</button></p>

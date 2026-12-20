@@ -15,7 +15,10 @@ Every check also fails on JS errors / console errors on the way.
 Usage (site served on :8765):  py -X utf8 tools/qa/features.py [laute diktat hoeren slowlist spiele heute]
 Results: qa-out/features.json; exit code 1 when a check failed."""
 import json, os, re, subprocess, sys, time
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ModuleNotFoundError:
+    sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 
 BASE = "http://localhost:8765/"
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

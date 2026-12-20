@@ -231,9 +231,10 @@ O = 'assets/og'
 card('Uhrzeit auf Deutsch: offiziell und im Alltag', '9:30 = neun Uhr dreißig = halb zehn. Regel, Bild-Uhr zum Anhören und Übungen mit Lösungen – A1, kostenlos.', os.path.join(R, O, 'uhrzeit.jpg'), kicker='Grammatik A1 · Deutsch mit Dennis')  # preview for /grammatik/uhrzeit/ (make-learn-pages.py)
 card('Deutsch lernen mit Dennis', 'Kostenlose Übungen von A0 bis B2 Beruf: Sprechen, Schreiben, Hören, DTZ- und B2-Training, Lieder. Ohne Anmeldung.', os.path.join(R, O, 'start.jpg'), kicker='DTZ-Prüfer · telc-Prüfer · vom BAMF zugelassene Lehrkraft')
 GAMES = json.loads(subprocess.run(['node', os.path.join(R, 'tools', 'spiele-meta.js')], cwd=R, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
+N_SONGS = int(subprocess.run(['node', '-e', "global.window={};require('./lieder-data.js');console.log(window.DM.songs.length)"], cwd=R, capture_output=True, text=True, check=True).stdout)
 SECTIONS = [
     ('lernpakete', 'Lernpakete als PDF', 'Ausführliche PDF-Pakete mit Musterlösungen für DTZ, B2 Beruf, „Leben in Deutschland“ und für Lehrkräfte – zum Ausdrucken und Üben zu Hause.'),
-    ('lieder', 'Deutsch lernen mit Liedern: A1 bis C1', 'Deutsch lernen mit Musik: 79 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen. Hör zu und sing mit – kostenlos.'),
+    ('lieder', 'Deutsch lernen mit Liedern: A1 bis C1', f'Deutsch lernen mit Musik: {N_SONGS} eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen. Hör zu und sing mit – kostenlos.'),
     ('pruefung', 'B1 und B2 Prüfung üben: DTZ, telc, DTB', 'Kostenlose Modelltests für DTZ, Leben in Deutschland, telc B1/B2 und DTB B1/B2 auf einen Blick – schriftlich oder mündlich starten, mit Uhr und Lösungen.'),
     ('dtz-30-tage', 'DTZ Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für den Deutsch-Test für Zuwanderer: 30 Tage, täglich 20–40 Minuten, sechs Probeprüfungen mit Uhr. Kostenlos, von einem DTZ-Prüfer.'),
     ('b2-30-tage', 'B2 Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für telc Deutsch B2 oder DTB B2: 30 Tage, meist 30–60 Minuten täglich, Einstiegstest und Generalprobe mit Uhr. Kostenlos, von einem telc-Prüfer.'),

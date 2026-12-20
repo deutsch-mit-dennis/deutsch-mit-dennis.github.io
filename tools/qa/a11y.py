@@ -10,7 +10,10 @@ It is not a full audit (no screen reader, no keyboard order) – but it catches 
 Usage (site served on :8765):  py -X utf8 tools/qa/a11y.py [base_url] [--strict]
 Results: qa-out/a11y.json (+ summary). --strict: exit code 1 on errors (small tap targets are only warnings)."""
 import json, os, sys
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ModuleNotFoundError:
+    sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 
 BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://localhost:8765/")
 PAGES = ["#", "#lernen", "#ueben", "#satzpuzzle", "#lieder/a1-01-hallo", "#spiele", "#pruefung", "#lesen", "#laute/umlaute",

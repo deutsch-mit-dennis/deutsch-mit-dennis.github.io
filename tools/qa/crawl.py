@@ -9,7 +9,10 @@ Before crawling it runs the fast text checks (content-lint.py, lid-check.py, i18
 Results: qa-out/crawl.json (+ summary on stdout). Needs: pip install playwright && playwright install chromium
 """
 import asyncio, json, os, sys, urllib.request
-from playwright.async_api import async_playwright
+try:
+    from playwright.async_api import async_playwright
+except ModuleNotFoundError:
+    sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765/"
 WIDTH = int(sys.argv[2]) if len(sys.argv) > 2 else 390
