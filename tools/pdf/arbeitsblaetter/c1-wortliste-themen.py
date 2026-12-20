@@ -81,7 +81,7 @@ THEMEN = [
         ("N", "die Zuwanderung", "meist ohne Plural", "Die Stadt ist durch Zuwanderung in den letzten Jahren stark gewachsen.", "Das Zuziehen von Menschen aus anderen Ländern oder Regionen."),
         ("N", "der Wandel", "ohne Plural", "Der demografische Wandel verändert den Arbeitsmarkt grundlegend.", "Allmähliche, aber tiefe Veränderung."),
         ("N", "die Lobby", "die Lobbys", "Pflegekräfte haben im Vergleich zur Industrie kaum eine Lobby.", "Gruppe, die Einfluss auf politische Entscheidungen nehmen will."),
-        ("N", "das Bürgerbegehren", "die Bürgerbegehren", "Ein Bürgerbegehren verhinderte den Bau des Einkaufszentrums.", "Antrag von Bürgerinnen und Bürgern, selbst über eine Frage ihrer Gemeinde abzustimmen."),
+        ("N", "das Bürgerbegehren", "die Bürgerbegehren", "Nach dem Bürgerbegehren durften die Einwohner selbst über das Einkaufszentrum abstimmen.", "Antrag von Bürgerinnen und Bürgern, selbst über eine Frage ihrer Gemeinde abzustimmen."),
         ("N", "die Legitimität", "ohne Plural", "Kritiker bezweifeln die Legitimität der Entscheidung.", "Anerkennung, dass etwas rechtmäßig und berechtigt ist."),
         ("N", "der Konsens", "meist ohne Plural", "Über das Ziel gab es im Parlament einen breiten Konsens, über den Weg nicht.", "Übereinstimmung der Meinungen in einer Gruppe."),
         ("N", "die Ausgrenzung", "die Ausgrenzungen", "Langzeitarbeitslosigkeit führt oft zu sozialer Ausgrenzung.", "Das Ausschließen von Menschen aus einer Gemeinschaft."),

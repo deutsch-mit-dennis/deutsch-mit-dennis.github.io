@@ -449,7 +449,7 @@ const vshuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Mat
 // word translation: own choice (dmd.vlang) or the help language of the site (dmd.lang)
 // fallback: language auto-detected by home-i18n, then the browser language
 let vocabLanguage=(()=>{try{let v=localStorage.getItem('dmd.vlang')||localStorage.getItem('dmd.lang');if(!vocabLanguages[v]){const h=window.DM&&DM.hi18n&&DM.hi18n.get&&DM.hi18n.get();v=vocabLanguages[h]?h:String(navigator.language||'').slice(0,2).toLowerCase();}return vocabLanguages[v]?v:'de';}catch{return 'de';}})();
-let vb1State=0;function loadVB1(){if(vb1State)return;vb1State=1;const s=document.createElement('script');s.src='vocab-b1.js?v=20261110a';s.onload=()=>{vb1State=2;try{route();}catch{}};s.onerror=()=>{vb1State=0;};document.head.appendChild(s);}
+let vb1State=0;function loadVB1(){if(vb1State)return;vb1State=1;const s=document.createElement('script');s.src='vocab-b1.js?v=20261220a';s.onload=()=>{vb1State=2;try{route();}catch{}};s.onerror=()=>{vb1State=0;};document.head.appendChild(s);}
 const vlangSelect=l=>lowLevel(l)?`<label class="v-language">Wortübersetzung <select id="v-language">${Object.entries(vocabLanguages).map(([k,v])=>`<option value="${k}" ${k===vocabLanguage?'selected':''}>${v}</option>`).join('')}</select></label>`:`<label class="v-language">Hilfe-Übersetzung <select id="v-language">${Object.entries(vocabLanguages).filter(([k])=>k!=='zh').map(([k,v])=>`<option value="${k}" ${k===vocabLanguage?'selected':''}>${v}</option>`).join('')}</select></label><p class="muted">Ab B1: zuerst auf Deutsch verstehen – die Übersetzung kannst du bei Bedarf aufklappen.</p>`;
 const vtrHigh=(l,w)=>{if(lowLevel(l)||vocabLanguage==='de')return '';const t=wordTranslations[w.key]?.[vocabLanguage];if(!t){if(vb1State!==2)loadVB1();return '';}return `<details class="v-tr-more"><summary>Übersetzung zeigen</summary><p class="v-translation" lang="${vocabLanguage}" dir="${['ar','fa'].includes(vocabLanguage)?'rtl':'ltr'}">${esc(t)}</p></details>`;};
 const vtranslation=(l,w)=>!lowLevel(l)?vtrHigh(l,w):vocabLanguage!=='de'?`<p class="v-translation" lang="${vocabLanguage}" dir="${['ar','fa'].includes(vocabLanguage)?'rtl':'ltr'}">${esc(wordTranslations[w.key]?.[vocabLanguage]||'')}</p>`:'';
@@ -5380,7 +5380,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "wc1": [
-    "c1-woerter-data.js?v=20261218c1"
+    "c1-woerter-data.js?v=20261220a"
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
@@ -5421,7 +5421,7 @@ window.DMLazy = (() => {
     "suche.js?v=20261209bf1"
   ],
   "vdata": [
-    "vocab-data.js?v=20261218p",
+    "vocab-data.js?v=20261220a",
     "lid-data.js?v=20261218p",
     "ukrainian.js?v=20261218p"
   ],

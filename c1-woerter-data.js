@@ -65,7 +65,7 @@ window.DM.woerter.c1 = {"cards":0,"themes":[
 {"k":"N","w":"die Zuwanderung","q":"Zuwanderung","f":"meist ohne Plural","b":"Die Stadt ist durch Zuwanderung in den letzten Jahren stark gewachsen.","e":"Das Zuziehen von Menschen aus anderen Ländern oder Regionen."},
 {"k":"N","w":"der Wandel","q":"Wandel","f":"ohne Plural","b":"Der demografische Wandel verändert den Arbeitsmarkt grundlegend.","e":"Allmähliche, aber tiefe Veränderung."},
 {"k":"N","w":"die Lobby","q":"Lobby","f":"die Lobbys","b":"Pflegekräfte haben im Vergleich zur Industrie kaum eine Lobby.","e":"Gruppe, die Einfluss auf politische Entscheidungen nehmen will."},
-{"k":"N","w":"das Bürgerbegehren","q":"Bürgerbegehren","f":"die Bürgerbegehren","b":"Ein Bürgerbegehren verhinderte den Bau des Einkaufszentrums.","e":"Antrag von Bürgerinnen und Bürgern, selbst über eine Frage ihrer Gemeinde abzustimmen."},
+{"k":"N","w":"das Bürgerbegehren","q":"Bürgerbegehren","f":"die Bürgerbegehren","b":"Nach dem Bürgerbegehren durften die Einwohner selbst über das Einkaufszentrum abstimmen.","e":"Antrag von Bürgerinnen und Bürgern, selbst über eine Frage ihrer Gemeinde abzustimmen."},
 {"k":"N","w":"die Legitimität","q":"Legitimität","f":"ohne Plural","b":"Kritiker bezweifeln die Legitimität der Entscheidung.","e":"Anerkennung, dass etwas rechtmäßig und berechtigt ist."},
 {"k":"N","w":"der Konsens","q":"Konsens","f":"meist ohne Plural","b":"Über das Ziel gab es im Parlament einen breiten Konsens, über den Weg nicht.","e":"Übereinstimmung der Meinungen in einer Gruppe."},
 {"k":"N","w":"die Ausgrenzung","q":"Ausgrenzung","f":"die Ausgrenzungen","b":"Langzeitarbeitslosigkeit führt oft zu sozialer Ausgrenzung.","e":"Das Ausschließen von Menschen aus einer Gemeinschaft."},
