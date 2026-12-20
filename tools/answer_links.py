@@ -26,22 +26,33 @@ ANSWERS = {  # slug -> short link text
     'indirekte-fragen-deutsch': 'Indirekte Fragen: Regel und Beispiele',
     'obwohl-trotzdem-deshalb-unterschied': 'obwohl, trotzdem, deshalb: Unterschied',
     'das-oder-dass-regel': 'das oder dass? Die Regel mit Probe',
+    'dtz-oder-telc-b1-unterschied': 'DTZ oder telc B1: Was ist der Unterschied?',
+    'wie-lange-dauert-der-dtz': 'Wie lange dauert der DTZ?',
+    'dtz-muendliche-pruefung-ablauf': 'Mündliche DTZ-Prüfung: Ablauf und Tipps',
+    'akkusativ-oder-dativ': 'Akkusativ oder Dativ? Der Unterschied',
+    'hoerverstehen-b1-ueben': 'Hörverstehen B1 üben: so geht es',
+    'bewerbung-auf-deutsch-schreiben': 'Bewerbung auf Deutsch schreiben',
 }
 # exam / section id -> matching answer pages
 TOPIC = {
-    'dtz': ['dtz-pruefung-online-ueben', 'dtz-ergebnis-und-wiederholung', 'dtz-schreiben-brief-muster'],
+    'dtz': ['dtz-pruefung-online-ueben', 'wie-lange-dauert-der-dtz', 'dtz-muendliche-pruefung-ablauf', 'dtz-ergebnis-und-wiederholung',
+            'dtz-schreiben-brief-muster', 'dtz-oder-telc-b1-unterschied'],
     'lid': ['leben-in-deutschland-test-kostenlos-ueben', 'einbuergerung-deutschkenntnisse-test'],
-    'telc-b1': ['telc-b1-modelltest-kostenlos'],
+    'telc-b1': ['telc-b1-modelltest-kostenlos', 'dtz-oder-telc-b1-unterschied', 'hoerverstehen-b1-ueben'],
     'telc-b2': ['telc-b2-pruefung-ueben'],
     'dtb-b1': ['dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf'],
     'dtb-b2': ['dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf'],
     'pruefung': ['dtz-pruefung-online-ueben', 'dtz-ergebnis-und-wiederholung', 'leben-in-deutschland-test-kostenlos-ueben', 'einbuergerung-deutschkenntnisse-test',
-                 'telc-b1-modelltest-kostenlos', 'telc-b2-pruefung-ueben', 'dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf', 'dtz-schreiben-brief-muster'],
-    'berufe': ['was-sind-sie-von-beruf'],
+                 'telc-b1-modelltest-kostenlos', 'telc-b2-pruefung-ueben', 'dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf', 'dtz-schreiben-brief-muster',
+                 'wie-lange-dauert-der-dtz', 'dtz-muendliche-pruefung-ablauf', 'dtz-oder-telc-b1-unterschied'],
+    'berufe': ['was-sind-sie-von-beruf', 'bewerbung-auf-deutsch-schreiben'],
+    'hoeren': ['hoerverstehen-b1-ueben'],
     'uhrzeit': ['uhrzeit-offiziell-inoffiziell'],
     'b1-indirekte-fragen': ['indirekte-fragen-deutsch'],
     'b1-obwohl-trotzdem': ['obwohl-trotzdem-deshalb-unterschied'],
     'rechtschreibung': ['das-oder-dass-regel'],
+    'a2-kasus': ['akkusativ-oder-dativ'],
+    'a2-praepositionen-dativ-akkusativ': ['akkusativ-oder-dativ'],
 }
 
 
@@ -70,6 +81,8 @@ PACKAGE_FOR = {
     'einbuergerung-deutschkenntnisse-test': 'lid-lernheft',
     'dtb-deutsch-test-fuer-den-beruf-ueben': 'b2-beruf-redemittel',
     'dtb-b1-b2-ablauf': 'b2-beruf-redemittel',
+    'wie-lange-dauert-der-dtz': 'dtz-komplettpaket',
+    'dtz-muendliche-pruefung-ablauf': 'dtz-sprechen-schreiben-8',
 }
 _PKG = None
 

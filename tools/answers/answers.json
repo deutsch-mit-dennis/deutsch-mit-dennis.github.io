@@ -17,7 +17,11 @@
     "obwohl-trotzdem": {"text": "obwohl nennt einen Gegensatz und beginnt einen Nebensatz, das Verb steht am Ende: Ich gehe spazieren, obwohl es regnet. trotzdem nennt auch einen Gegensatz, steht aber im Hauptsatz: Es regnet. Trotzdem gehe ich spazieren. deshalb nennt eine Folge: Es regnet. Deshalb nehme ich den Bus. deshalb und trotzdem stehen oft auf Platz 1, dann kommt sofort das Verb (Es regnet. Trotzdem gehe ich spazieren.), oder sie stehen direkt nach dem Verb (Ich gehe trotzdem spazieren.). Steht der obwohl-Satz vorn, kommt danach sofort das Verb: Obwohl es regnet, gehe ich spazieren.", "page": "/grammatik/b1-obwohl-trotzdem/", "name": "Deutsch mit Dennis – obwohl, trotzdem, deshalb (Grammatik B1)", "stand": "2026-12-17"},
     "das-dass": {"text": "dass verbindet zwei Sätze: Ich glaube, dass er kommt. das ist Artikel (das Haus) oder bedeutet welches oder dieses: das Haus, das wir kaufen. Probe: Passt welches oder dieses? Dann schreibt man das. Groß schreibt man Nomen, den Satzanfang und die Anrede Sie. Auch Verben und Adjektive als Nomen sind groß: beim Essen, alles Gute. Nach langem Vokal und nach ei, au, eu steht ß (die Straße, heißen), nach kurzem Vokal ss (der Fluss, essen).", "page": "/grammatik/rechtschreibung/", "name": "Deutsch mit Dennis – das oder dass, groß oder klein, ss oder ß (Grammatik B1)", "stand": "2026-12-17"},
     "karteikarten": {"text": "Wörter wischen: 1315 Karteikarten von A1 bis C1 (232 für A1, 307 für A2, 298 für B1, 278 für B2, 200 für C1) mit Artikel, Plural oder Formen und Beispielsatz. Eine Runde hat 20 Karten. Nach rechts wischen heißt „Kann ich“, nach links „Noch mal“. Wörter, die du noch übst, kommen in der Runde und an den nächsten Tagen wieder. Der Lernstand gilt auch auf den Wörter-Seiten.", "page": "/spiele/karteikarten/", "name": "Deutsch mit Dennis – Wörter wischen (Karteikarten A1–C1)", "stand": "2026-12-18"},
-    "wo-wohin": {"text": "Wo? → Dativ: Das Rad steht vor dem Haus. Wohin? → Akkusativ: Ich stelle das Rad vor das Haus. stehen, liegen, sitzen = Wo? · stellen, legen, sich setzen = Wohin? · hängen = Wo? oder Wohin? Der Brief liegt neben der Lampe. – Ich lege ihn neben die Lampe. Die Uhr hängt über dem Sofa. – Ich hänge sie über das Sofa.", "page": "/grammatik/a2-wechselpraepositionen/", "name": "Deutsch mit Dennis – Wechselpräpositionen: Wo? oder Wohin? (Grammatik A2)", "stand": "2026-12-18"}
+    "wo-wohin": {"text": "Wo? → Dativ: Das Rad steht vor dem Haus. Wohin? → Akkusativ: Ich stelle das Rad vor das Haus. stehen, liegen, sitzen = Wo? · stellen, legen, sich setzen = Wohin? · hängen = Wo? oder Wohin? Der Brief liegt neben der Lampe. – Ich lege ihn neben die Lampe. Die Uhr hängt über dem Sofa. – Ich hänge sie über das Sofa.", "page": "/grammatik/a2-wechselpraepositionen/", "name": "Deutsch mit Dennis – Wechselpräpositionen: Wo? oder Wohin? (Grammatik A2)", "stand": "2026-12-18"},
+    "kasus": {"text": "Der Kasus zeigt die Rolle im Satz. Nominativ (wer?): Der Mann kauft ein. Akkusativ (wen? was?): Ich sehe den Mann. Dativ (wem?): Ich helfe dem Mann. Im Akkusativ ändert sich nur maskulin: der → den. Im Dativ: dem (m/n), der (f), den + -n (Plural). Pronomen: ich – mich – mir, du – dich – dir, er – ihn – ihm. haben + Akkusativ: einen Termin. helfen + Dativ: dir. gehören + Dativ: der Frau. mit + Dativ: mit dem Bus.", "page": "/grammatik/a2-kasus/", "name": "Deutsch mit Dennis – Nominativ, Akkusativ, Dativ (Grammatik A2)", "stand": "2026-12-20"},
+    "praep-kasus": {"text": "Nach mit, bei, zu, von, nach, aus, seit: der/das → dem, die → der. Nach für, ohne, durch, gegen, um: der → den. Bei in, an, auf: Wo? → im Büro, in der Küche. Wohin? → ins Büro, in die Küche.", "page": "/grammatik/a2-praepositionen-dativ-akkusativ/", "name": "Deutsch mit Dennis – Präpositionen mit Dativ und Akkusativ (Grammatik A2)", "stand": "2026-12-20"},
+    "hoeren": {"text": "Lies zuerst die Aufgaben, dann hör den Text. Achte auf Zahlen, Uhrzeiten und Namen. Bei den Alltagsgesprächen kannst du das Tempo „langsamer“ wählen und den Text danach mitlesen. Hörtexte wie in der Prüfung – Ansagen, Mailbox-Nachrichten, Gespräche und Durchsagen für DTZ, DTB B1 und B2 – mit Aufgaben und Lösungen.", "page": "/hoeren/", "name": "Deutsch mit Dennis – Hörverstehen üben", "stand": "2026-12-20"},
+    "bewerbung": {"text": "Mit großem Interesse habe ich Ihre Stellenanzeige gelesen. Ich verfüge über mehrere Jahre Berufserfahrung im Verkauf. Über eine Einladung zu einem Gespräch würde ich mich sehr freuen. Hiermit bewerbe ich mich als Koch (nach „als“ der Beruf ohne Artikel). sich bewerben um + Akkusativ. interessiert sein an + Dativ. Dürfte ich fragen, wie die Einarbeitung abläuft?", "page": "/beruf-b2/bewerbung/", "name": "Deutsch mit Dennis – Bewerbung und Vorstellungsgespräch (Deutsch im Beruf B2)", "stand": "2026-12-20"}
   },
   "pages": [
     {
@@ -26,8 +30,8 @@
       "og": "lid",
       "crumb": "Leben in Deutschland kostenlos üben",
       "h1": "Wo kann ich den Test „Leben in Deutschland“ kostenlos online üben?",
-      "title": "Leben in Deutschland Test kostenlos online üben",
-      "desc": "Leben in Deutschland Test kostenlos üben: alle 300 Fragen plus 10 Fragen zu deinem Bundesland, Probetest mit 33 Fragen und 60 Minuten. Ohne Anmeldung.",
+      "title": "Einbürgerungstest kostenlos üben: Leben in Deutschland",
+      "desc": "Einbürgerungstest und Test „Leben in Deutschland“ kostenlos üben: alle 300 Fragen plus 10 zu deinem Bundesland, Probetest mit 33 Fragen, 60 Minuten.",
       "answer": "Auf Deutsch mit Dennis übst du kostenlos und ohne Anmeldung mit allen öffentlichen Fragen: 300 Fragen für ganz Deutschland und 10 Fragen für dein Bundesland. Im Probetest bekommst du wie im echten Test 33 Fragen und hast 60 Minuten Zeit. Bestanden ist der Test im Orientierungskurs ab 15 richtigen Antworten, der Einbürgerungstest ab 17.",
       "refs": ["lid.parts.0", "lid.blocks.0.2", "lid.blocks.1.0", "lid.blocks.1.1", "site:datenschutz"],
       "facts": [
@@ -1613,6 +1617,666 @@
           "a": "Nein. „Wörter wischen“ ist kostenlos und ohne Anmeldung. Dein Lernstand bleibt auf deinem Gerät.",
           "ref": [
             "site:karteikarten"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dtz-oder-telc-b1-unterschied",
+      "og": "pruefung",
+      "crumb": "DTZ oder telc B1",
+      "h1": "Was ist der Unterschied zwischen DTZ und telc B1?",
+      "title": "DTZ oder telc B1? Die Unterschiede im Überblick",
+      "desc": "DTZ oder telc Deutsch B1: Ergebnis, Prüfungsteile, Zeit, Anmeldung und Wiederholung im Vergleich – mit Quellen, von einem DTZ- und telc-Prüfer.",
+      "answer": "Der DTZ ist die Abschlussprüfung des Integrationskurses und zeigt, ob du Deutsch auf A2 oder B1 kannst. telc Deutsch B1 ist eine allgemeine Deutschprüfung auf dem Niveau B1; du kannst sie ohne Kurs machen. Beide prüfen Hören, Lesen, Schreiben und Sprechen. Sie unterscheiden sich bei Aufbau, Bewertung, Anmeldung und Wiederholung.",
+      "refs": [
+        "dtz.blocks.0.0",
+        "dtz.blocks.1.0",
+        "telc-b1.blocks.0"
+      ],
+      "facts": [
+        {
+          "k": "Wofür?",
+          "v": "DTZ: Abschlusstest für Deutsch im Integrationskurs · telc B1: allgemeine Deutschprüfung auf dem Niveau B1",
+          "ref": [
+            "dtz.blocks.0.0",
+            "telc-b1.blocks.2.0"
+          ]
+        },
+        {
+          "k": "Ergebnis",
+          "v": "DTZ: A2 oder B1 (Gesamtergebnis B1: B1 im Sprechen, B1 in einem schriftlichen Teil, im anderen Teil mindestens A2) · telc B1: bestanden mit 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten)",
+          "ref": [
+            "dtz.blocks.1.4",
+            "telc-b1.blocks.0.1"
+          ]
+        },
+        {
+          "k": "Schriftliche Prüfung",
+          "v": "DTZ: Hören ca. 25 Min., Lesen 45 Min., Schreiben 30 Min. · telc B1: Leseverstehen und Sprachbausteine 90 Min., Hörverstehen ca. 30 Min., Schriftlicher Ausdruck 30 Min.",
+          "ref": [
+            "dtz.parts.0",
+            "dtz.parts.1",
+            "dtz.parts.2",
+            "telc-b1.parts.0",
+            "telc-b1.parts.1",
+            "telc-b1.parts.2"
+          ]
+        },
+        {
+          "k": "Mündliche Prüfung",
+          "v": "DTZ: ca. 16 Min. zu zweit, keine Vorbereitungszeit · telc B1: ca. 15 Min. zu zweit, vorher 20 Min. Vorbereitung",
+          "ref": [
+            "dtz.parts.3",
+            "telc-b1.parts.3"
+          ]
+        },
+        {
+          "k": "Anmeldung",
+          "v": "DTZ: Im Integrationskurs meldet dich dein Kursträger an · telc B1: bei einem telc Prüfungszentrum",
+          "ref": [
+            "dtz.blocks.3.0",
+            "telc-b1.blocks.2.0"
+          ]
+        },
+        {
+          "k": "Kosten",
+          "v": "DTZ: Mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme · telc B1: Preis beim Prüfungszentrum fragen",
+          "ref": [
+            "dtz.blocks.4.0",
+            "telc-b1.blocks.2.1"
+          ]
+        },
+        {
+          "k": "Wiederholen",
+          "v": "DTZ: beliebig oft, aber immer komplett · telc B1: beliebig oft; ist nur ein Teil nicht bestanden, kannst du ihn innerhalb von 12 Monaten allein wiederholen",
+          "ref": [
+            "dtz.blocks.4.3",
+            "telc-b1.blocks.3.0",
+            "telc-b1.blocks.3.1"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "href": "/simulation/dtz/",
+          "t": "DTZ-Probeprüfung",
+          "d": "Mehrere komplette Probeprüfungen mit Zeitvorgabe, eigene Aufgaben im Stil der Prüfung."
+        },
+        {
+          "href": "/simulation/telc-b1/",
+          "t": "telc-B1-Probeprüfung",
+          "d": "Mehrere komplette Probeprüfungen mit Zeitvorgabe, eigene Aufgaben im Stil der Prüfung."
+        },
+        {
+          "href": "/pruefungsinfo/dtz/",
+          "t": "DTZ: Aufbau, Punkte, Anmeldung",
+          "d": "Alle Angaben mit Quelle und Stand."
+        },
+        {
+          "href": "/pruefungsinfo/telc-b1/",
+          "t": "telc B1: Aufbau, Punkte, Anmeldung",
+          "d": "Alle Angaben mit Quelle und Stand."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welche Prüfung ist leichter, DTZ oder telc B1?",
+          "a": "Das kann man nicht allgemein sagen. Der DTZ zeigt A2 oder B1: Auch wenn es für B1 nicht reicht, kannst du mit dem DTZ A2 nachweisen. Bei telc B1 brauchst du für das Bestehen 60 % in der schriftlichen und 60 % in der mündlichen Prüfung.",
+          "ref": [
+            "dtz.blocks.6.3",
+            "telc-b1.blocks.0.1"
+          ]
+        },
+        {
+          "q": "Reicht der DTZ oder telc B1 für die Einbürgerung?",
+          "a": "Für die Einbürgerung braucht man in der Regel Deutsch B1. Das „Zertifikat Integrationskurs“ (DTZ mit Gesamtergebnis B1 und bestandener Test „Leben in Deutschland“) kannst du als Nachweis für B1 benutzen. Ob dein telc-Zertifikat reicht, fragst du am besten vorher bei deiner Behörde.",
+          "ref": [
+            "dtz.blocks.0.2",
+            "dtz.blocks.6",
+            "telc-b1.blocks.5"
+          ]
+        },
+        {
+          "q": "Was muss ich wiederholen, wenn ich nur einen Teil nicht bestehe?",
+          "a": "Bei telc B1 nur diesen Teil (schriftlich oder mündlich), und zwar innerhalb von 12 Monaten ab dem Ausstellungsdatum des Ergebnisbogens. Beim DTZ wiederholst du immer die ganze Prüfung; alte Teilergebnisse zählen nicht.",
+          "ref": [
+            "telc-b1.blocks.3.1",
+            "dtz.blocks.4.3"
+          ]
+        }
+      ],
+      "legal": true
+    },
+    {
+      "slug": "wie-lange-dauert-der-dtz",
+      "og": "dtz-30-tage",
+      "crumb": "Wie lange dauert der DTZ?",
+      "h1": "Wie lange dauert der DTZ?",
+      "title": "Wie lange dauert der DTZ? Alle Prüfungsteile mit Zeit",
+      "desc": "DTZ-Dauer: Hören ca. 25 Min., Lesen 45 Min., Schreiben 30 Min., Sprechen ca. 16 Min. zu zweit. Mit Quelle, Stand und kostenloser Probeprüfung.",
+      "answer": "Der DTZ dauert ohne Pausen knapp zwei Stunden. Die schriftliche Prüfung hat drei Teile: Hören (ca. 25 Minuten), Lesen (45 Minuten) und Schreiben (30 Minuten). Die mündliche Prüfung dauert ca. 16 Minuten; du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Pausen und Uhrzeiten erfährst du bei deiner Prüfstelle.",
+      "refs": [
+        "dtz.parts.0",
+        "dtz.parts.1",
+        "dtz.parts.2",
+        "dtz.parts.3"
+      ],
+      "facts": [
+        {
+          "k": "Hören",
+          "v": "ca. 25 Min. · 4 Teile · 20 Aufgaben · alle Texte einmal",
+          "ref": [
+            "dtz.parts.0"
+          ]
+        },
+        {
+          "k": "Lesen",
+          "v": "45 Min. · 5 Teile · 25 Aufgaben",
+          "ref": [
+            "dtz.parts.1"
+          ]
+        },
+        {
+          "k": "Schreiben",
+          "v": "30 Min. · 1 Text, du wählst Aufgabe A oder B",
+          "ref": [
+            "dtz.parts.2"
+          ]
+        },
+        {
+          "k": "Sprechen",
+          "v": "ca. 16 Min. · Teil 1 Über sich sprechen (ca. 4 Min.) · Teil 2 Über Erfahrungen sprechen mit Bild (ca. 6 Min.) · Teil 3 Gemeinsam etwas planen (ca. 6 Min.)",
+          "ref": [
+            "dtz.parts.3"
+          ]
+        },
+        {
+          "k": "Termine und Anmeldung",
+          "v": "Prüfungen alle zwei Wochen, an einem Freitag und an einem Samstag · Anmeldung bis 21 Tage vor dem Termin",
+          "ref": [
+            "dtz.blocks.3"
+          ]
+        },
+        {
+          "k": "Ergebnis",
+          "v": "g.a.s.t. schickt die Ergebnisse in der Regel zweieinhalb Wochen nach der Prüfung an das BAMF; danach prüft das BAMF die Ergebnisse",
+          "ref": [
+            "dtz.blocks.7.0"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "href": "/simulation/dtz/",
+          "t": "DTZ-Probeprüfung mit Zeitvorgabe",
+          "d": "{sims:dtz} komplette Probeprüfungen, eigene Aufgaben im Stil der Prüfung."
+        },
+        {
+          "href": "/dtz-30-tage/",
+          "t": "DTZ-Lernplan",
+          "d": "Jeden Tag ein kleiner Schritt bis zur Prüfung."
+        },
+        {
+          "href": "/antworten/dtz-muendliche-pruefung-ablauf/",
+          "t": "Mündliche DTZ-Prüfung: Ablauf",
+          "d": "Die drei Teile mit Tipps und Beispielsätzen."
+        },
+        {
+          "href": "/pruefungsinfo/dtz/",
+          "t": "DTZ: Aufbau, Punkte, Anmeldung",
+          "d": "Alle Angaben mit Quelle und Stand."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie lange dauert der Teil Hören im DTZ?",
+          "a": "Ca. 25 Minuten. Es gibt 4 Teile mit 20 Aufgaben, und du hörst alle Texte einmal.",
+          "ref": [
+            "dtz.parts.0"
+          ]
+        },
+        {
+          "q": "Wie viel Zeit habe ich für den Brief?",
+          "a": "30 Minuten. Du schreibst einen Text und wählst Aufgabe A oder B. Eine Mindestzahl an Wörtern gibt es nicht; mit einem sehr kurzen Text, zum Beispiel unter 40 Wörtern, ist B1 aber kaum möglich.",
+          "ref": [
+            "dtz.parts.2",
+            "dtz.blocks.8"
+          ]
+        },
+        {
+          "q": "Wie lange dauert die mündliche DTZ-Prüfung?",
+          "a": "Ca. 16 Minuten: Teil 1 Über sich sprechen (ca. 4 Min.), Teil 2 Über Erfahrungen sprechen mit Bild (ca. 6 Min.), Teil 3 Gemeinsam etwas planen (ca. 6 Min.).",
+          "ref": [
+            "dtz.parts.3"
+          ]
+        },
+        {
+          "q": "Wann bekomme ich das Ergebnis?",
+          "a": "In der Regel schickt g.a.s.t. die Ergebnisse zweieinhalb Wochen nach der Prüfung an das BAMF. Danach prüft das BAMF sie; wie lange das dauert, nennt g.a.s.t. nicht. Frag bei deiner Prüfstelle nach.",
+          "ref": [
+            "dtz.blocks.7.0",
+            "dtz.blocks.7.1"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dtz-muendliche-pruefung-ablauf",
+      "og": "dtz-30-tage",
+      "crumb": "DTZ mündlich",
+      "h1": "Wie läuft die mündliche DTZ-Prüfung ab?",
+      "title": "DTZ mündliche Prüfung: Ablauf, Teile und Tipps",
+      "desc": "Mündliche DTZ-Prüfung: drei Teile, ca. 16 Minuten, zu zweit und ohne Vorbereitungszeit. Ablauf, Punkte, Tipps und Beispielsätze – kostenlos üben.",
+      "answer": "Die mündliche DTZ-Prüfung dauert ca. 16 Minuten. Du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Teil 1: Über sich sprechen (ca. 4 Min.). Teil 2: Über Erfahrungen sprechen mit Bild (ca. 6 Min.). Teil 3: Gemeinsam etwas planen (ca. 6 Min.). Für B1 im Sprechen brauchst du mindestens 75 von 100 Punkten.",
+      "refs": [
+        "dtz.parts.3",
+        "dtz.blocks.1.3"
+      ],
+      "facts": [
+        {
+          "k": "Dauer und Form",
+          "v": "ca. 16 Min. · zu zweit, 2 Prüfende · keine Vorbereitungszeit",
+          "ref": [
+            "dtz.parts.3"
+          ]
+        },
+        {
+          "k": "Teil 1",
+          "v": "Über sich sprechen (ca. 4 Min.), die Prüfenden stellen Nachfragen",
+          "ref": [
+            "dtz.parts.3"
+          ]
+        },
+        {
+          "k": "Teil 2",
+          "v": "Über Erfahrungen sprechen mit Bild (ca. 6 Min.), die Prüfenden stellen Nachfragen",
+          "ref": [
+            "dtz.parts.3"
+          ]
+        },
+        {
+          "k": "Teil 3",
+          "v": "Gemeinsam etwas planen (ca. 6 Min.)",
+          "ref": [
+            "dtz.parts.3"
+          ]
+        },
+        {
+          "k": "Punkte",
+          "v": "100 Punkte · B1: 75–100 · A2: 35–74,5",
+          "ref": [
+            "dtz.parts.3",
+            "dtz.blocks.1.3"
+          ]
+        },
+        {
+          "k": "Gesamtergebnis B1",
+          "v": "B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2",
+          "ref": [
+            "dtz.blocks.1.4"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So bereitest du dich vor",
+        "ref": "dtz.parts.3",
+        "list": [
+          "Teil 1: Übe kurze Sätze über dich – wer du bist, wo du wohnst, was du arbeitest oder lernst.",
+          "Teil 2: Sag kurz, was du auf dem Bild siehst. Erzähl dann von deinen eigenen Erfahrungen.",
+          "In Teil 1 und 2 stellen die Prüfenden Nachfragen. Antworte in ganzen Sätzen und nenne einen Grund (weil …).",
+          "Teil 3: Mach Vorschläge, reagiere auf die Vorschläge der anderen Person und such mit ihr zusammen eine Lösung.",
+          "Übe laut und mit Zeitvorgabe – am besten zu zweit."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/#simulation/dtz/muendlich",
+          "t": "Mündliche DTZ-Prüfung simulieren",
+          "d": "Fragen und Impulse lesen und laut antworten, mit Zeitvorgabe."
+        },
+        {
+          "href": "/simulation/dtz/",
+          "t": "Komplette DTZ-Probeprüfung",
+          "d": "{sims:dtz} Probeprüfungen, eigene Aufgaben im Stil der Prüfung."
+        },
+        {
+          "href": "/antworten/wie-lange-dauert-der-dtz/",
+          "t": "Wie lange dauert der DTZ?",
+          "d": "Alle Prüfungsteile mit Zeit."
+        },
+        {
+          "href": "/dtz-30-tage/",
+          "t": "DTZ-Lernplan",
+          "d": "Jeden Tag ein kleiner Schritt bis zur Prüfung."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Habe ich in der mündlichen DTZ-Prüfung Zeit zur Vorbereitung?",
+          "a": "Nein. Im DTZ gibt es keine Vorbereitungszeit. Du sprichst direkt, zu zweit, und zwei Prüfende hören zu.",
+          "ref": [
+            "dtz.parts.3"
+          ]
+        },
+        {
+          "q": "Welche Sätze helfen mir in Teil 3 (Gemeinsam etwas planen)?",
+          "a": "Zum Beispiel: „Wollen wir … ?“ – „Ich schlage vor, dass wir …“ – „Was hältst du davon?“ – „Das ist eine gute Idee, aber …“ – „Gut, dann machen wir das so.“",
+          "ref": [
+            "dtz.parts.3"
+          ]
+        },
+        {
+          "q": "Wie viele Punkte brauche ich im Sprechen?",
+          "a": "Für B1 im Sprechen brauchst du 75 bis 100 Punkte, für A2 35 bis 74,5 Punkte. Für das Gesamtergebnis B1 brauchst du B1 im Sprechen und B1 in einem schriftlichen Teil; im anderen Teil mindestens A2.",
+          "ref": [
+            "dtz.blocks.1.3",
+            "dtz.blocks.1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "akkusativ-oder-dativ",
+      "og": "start",
+      "crumb": "Akkusativ oder Dativ",
+      "h1": "Akkusativ oder Dativ – was ist der Unterschied?",
+      "title": "Akkusativ oder Dativ? Der Unterschied einfach erklärt",
+      "desc": "Akkusativ oder Dativ: Frage mit wen? oder wem?, der – den – dem, Pronomen und Präpositionen – einfach erklärt, mit Beispielen und Übungen (A2).",
+      "answer": "Den Akkusativ erkennst du an der Frage „wen?“ oder „was?“, den Dativ an der Frage „wem?“. Viele Verben brauchen den Akkusativ: „Ich sehe den Mann.“ Andere brauchen den Dativ: „Ich helfe dem Mann.“ Im Akkusativ ändert sich nur der maskuline Artikel (der → den). Im Dativ heißt es dem (maskulin und neutral), der (feminin) und den (Plural).",
+      "refs": [
+        "site:kasus"
+      ],
+      "facts": [
+        {
+          "k": "Artikel",
+          "v": "Nominativ der / die / das / die · Akkusativ den / die / das / die · Dativ dem / der / dem / den (+ -n)",
+          "ref": [
+            "site:kasus"
+          ]
+        },
+        {
+          "k": "Pronomen",
+          "v": "ich – mich – mir · du – dich – dir · er – ihn – ihm · sie – sie – ihr · wir – uns – uns · Sie – Sie – Ihnen",
+          "ref": [
+            "site:kasus"
+          ]
+        },
+        {
+          "k": "Präpositionen mit Dativ",
+          "v": "mit, bei, zu, von, nach, aus, seit: mit dem Bus, bei der Arbeit",
+          "ref": [
+            "site:praep-kasus"
+          ]
+        },
+        {
+          "k": "Präpositionen mit Akkusativ",
+          "v": "für, ohne, durch, gegen, um: für den Chef",
+          "ref": [
+            "site:praep-kasus"
+          ]
+        },
+        {
+          "k": "in, an, auf …",
+          "v": "Wo? → Dativ (im Büro) · Wohin? → Akkusativ (ins Büro)",
+          "ref": [
+            "site:praep-kasus",
+            "site:wo-wohin"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So findest du den richtigen Kasus",
+        "ref": "site:kasus",
+        "list": [
+          "Such zuerst das Verb und frag: wen oder was? Dann Akkusativ. Wem? Dann Dativ.",
+          "Lern Verben mit Dativ als Liste, zum Beispiel helfen, gehören, danken, gefallen.",
+          "Steht eine Präposition davor, entscheidet die Präposition: mit dem Bus, für den Chef.",
+          "Bei in, an, auf und den anderen Wechselpräpositionen frag: wo? (Dativ) oder wohin? (Akkusativ).",
+          "Achte im Plural auf das -n im Dativ: mit den Kindern."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/grammatik/a2-kasus/",
+          "t": "Nominativ, Akkusativ, Dativ",
+          "d": "Regel, typische Fehler und Übungen mit Lösungen (A2)."
+        },
+        {
+          "href": "/grammatik/a2-praepositionen-dativ-akkusativ/",
+          "t": "Präpositionen mit Dativ und Akkusativ",
+          "d": "mit dem Bus, für den Chef – Übungen mit Lösungen (A2)."
+        },
+        {
+          "href": "/grammatik/a2-wechselpraepositionen/",
+          "t": "Wechselpräpositionen: Wo? oder Wohin?",
+          "d": "Dativ oder Akkusativ nach in, an, auf (A2)."
+        },
+        {
+          "href": "/antworten/liegen-oder-legen-unterschied/",
+          "t": "liegen oder legen?",
+          "d": "Wo? mit Dativ, wohin? mit Akkusativ."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Heißt es „Ich helfe dich“ oder „Ich helfe dir“?",
+          "a": "„Ich helfe dir.“ helfen braucht den Dativ: du → dir. Genauso: „Ich helfe dem Mann.“",
+          "ref": [
+            "site:kasus"
+          ]
+        },
+        {
+          "q": "Heißt es „mit der Bus“ oder „mit dem Bus“?",
+          "a": "„mit dem Bus“. Nach mit steht immer der Dativ: der Bus → mit dem Bus.",
+          "ref": [
+            "site:kasus",
+            "site:praep-kasus"
+          ]
+        },
+        {
+          "q": "Warum heißt es „Ich habe einen Termin“?",
+          "a": "haben braucht den Akkusativ. der Termin ist maskulin, deshalb: einen Termin. Bei die und das ändert sich im Akkusativ nichts: eine Frage, ein Problem.",
+          "ref": [
+            "site:kasus"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hoerverstehen-b1-ueben",
+      "og": "hoeren",
+      "crumb": "Hörverstehen B1",
+      "h1": "Wie übe ich Hörverstehen für B1?",
+      "title": "Hörverstehen B1 üben: kostenlos, mit Lösungen",
+      "desc": "Hörverstehen B1 üben: Hörtexte aus Alltag und Beruf mit Aufgaben und Lösungen, Tipps für DTZ und telc B1 – kostenlos und ohne Anmeldung.",
+      "answer": "Übe Hörverstehen auf B1-Niveau mit kurzen Texten aus Alltag und Beruf: Lies zuerst die Aufgabe, hör dann den Text und achte auf Zahlen, Uhrzeiten und Namen. Kontrolliere danach die Lösung und lies den Text mit. Für die Prüfung übst du mit Zeitvorgabe: Im DTZ hörst du alle Texte einmal, bei telc B1 Teil 1 einmal, Teil 2 und 3 zweimal.",
+      "refs": [
+        "site:hoeren",
+        "dtz.parts.0",
+        "telc-b1.parts.1"
+      ],
+      "facts": [
+        {
+          "k": "DTZ: Hören",
+          "v": "ca. 25 Min. · 4 Teile · 20 Aufgaben · alle Texte einmal",
+          "ref": [
+            "dtz.parts.0"
+          ]
+        },
+        {
+          "k": "telc B1: Hörverstehen",
+          "v": "ca. 30 Min. · 3 Teile mit 5 + 10 + 5 Aufgaben (richtig oder falsch) · Teil 1 einmal, Teil 2 und 3 zweimal",
+          "ref": [
+            "telc-b1.parts.1"
+          ]
+        },
+        {
+          "k": "Hier auf der Website",
+          "v": "Ansagen, Mailbox-Nachrichten, Gespräche und Durchsagen mit Aufgaben und Lösungen; Alltagsgespräche langsamer hören und mitlesen",
+          "ref": [
+            "site:hoeren"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So übst du Hören",
+        "ref": "site:hoeren",
+        "list": [
+          "Lies zuerst die Aufgaben. Dann weißt du, worauf du achten musst.",
+          "Hör den Text und achte auf Zahlen, Uhrzeiten und Namen.",
+          "Du musst nicht jedes Wort verstehen – such die Information, nach der die Aufgabe fragt.",
+          "Kontrolliere die Lösung. Hör den Text noch einmal und lies mit.",
+          "Ist der Text zu schnell? Wähl bei den Alltagsgesprächen „langsamer“."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/hoeren/alltag/",
+          "t": "Hören im Alltag (A2–B1)",
+          "d": "Gespräche, Ansagen und Nachrichten mit Lösungen."
+        },
+        {
+          "href": "/hoeren/beruf/",
+          "t": "Hören im Beruf (B1–B2)",
+          "d": "Gespräche am Arbeitsplatz mit Lösungen."
+        },
+        {
+          "href": "/hoeren/telefonnotiz/",
+          "t": "Telefonnotiz schreiben",
+          "d": "Einen Anruf hören und das Wichtigste notieren."
+        },
+        {
+          "href": "/simulation/dtz/",
+          "t": "DTZ-Probeprüfung",
+          "d": "Hören mit Zeitvorgabe, eigene Aufgaben im Stil der Prüfung."
+        },
+        {
+          "href": "/simulation/telc-b1/",
+          "t": "telc-B1-Probeprüfung",
+          "d": "Hörverstehen mit Zeitvorgabe, eigene Aufgaben im Stil der Prüfung."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie oft höre ich die Texte in der Prüfung?",
+          "a": "Im DTZ hörst du alle Texte einmal. Bei telc B1 hörst du Teil 1 einmal, Teil 2 und 3 zweimal.",
+          "ref": [
+            "dtz.parts.0",
+            "telc-b1.parts.1"
+          ]
+        },
+        {
+          "q": "Wie lange dauert Hören in der B1-Prüfung?",
+          "a": "Im DTZ ca. 25 Minuten (4 Teile, 20 Aufgaben), bei telc B1 ca. 30 Minuten (3 Teile, richtig oder falsch).",
+          "ref": [
+            "dtz.parts.0",
+            "telc-b1.parts.1"
+          ]
+        },
+        {
+          "q": "Was mache ich, wenn ich ein Wort nicht verstehe?",
+          "a": "Hör weiter. Du musst nicht jedes Wort verstehen. Wichtig sind die Informationen, nach denen die Aufgabe fragt – oft Zahlen, Uhrzeiten und Namen.",
+          "ref": [
+            "site:hoeren"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bewerbung-auf-deutsch-schreiben",
+      "og": "berufe",
+      "crumb": "Bewerbung auf Deutsch",
+      "h1": "Wie schreibe ich eine Bewerbung auf Deutsch?",
+      "title": "Bewerbung auf Deutsch schreiben: Sätze und Tipps",
+      "desc": "Bewerbung auf Deutsch schreiben: Aufbau des Anschreibens, nützliche Sätze, typische Fehler und kostenlose Übungen – einfach erklärt, auch für B1.",
+      "answer": "Zu einer Bewerbung gehören meist ein Anschreiben, ein Lebenslauf und Zeugnisse. Im Anschreiben sagst du, auf welche Stelle du dich bewirbst, was du kannst und warum du zur Stelle passt. Schreib formell mit „Sie“, beginne mit „Sehr geehrte Frau …“ oder „Sehr geehrter Herr …“ und ende mit „Mit freundlichen Grüßen“. Kurze, klare Sätze reichen.",
+      "refs": [
+        "site:bewerbung"
+      ],
+      "facts": [
+        {
+          "k": "Einleitung",
+          "v": "„Mit großem Interesse habe ich Ihre Stellenanzeige gelesen.“",
+          "ref": [
+            "site:bewerbung"
+          ]
+        },
+        {
+          "k": "Was du kannst",
+          "v": "„Ich verfüge über mehrere Jahre Berufserfahrung im Verkauf.“",
+          "ref": [
+            "site:bewerbung"
+          ]
+        },
+        {
+          "k": "Schluss",
+          "v": "„Über eine Einladung zu einem Gespräch würde ich mich sehr freuen.“",
+          "ref": [
+            "site:bewerbung"
+          ]
+        },
+        {
+          "k": "Typische Fehler",
+          "v": "als Koch (nicht: als ein Koch) · sich bewerben um + Akkusativ · interessiert sein an + Dativ",
+          "ref": [
+            "site:bewerbung"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So baust du das Anschreiben auf",
+        "ref": "site:bewerbung",
+        "list": [
+          "Oben: deine Adresse, die Adresse der Firma, Ort und Datum, dann der Betreff (zum Beispiel: Bewerbung als Verkäuferin).",
+          "Anrede: „Sehr geehrte Frau …“ oder „Sehr geehrter Herr …“. Kennst du keinen Namen: „Sehr geehrte Damen und Herren“.",
+          "Einleitung: Auf welche Stelle bewirbst du dich und wo hast du die Anzeige gesehen?",
+          "Hauptteil: Was hast du gelernt und gearbeitet? Warum passt du zur Stelle?",
+          "Schluss: Bitte um ein Gespräch, dann „Mit freundlichen Grüßen“ und dein Name."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/beruf-b2/bewerbung/",
+          "t": "Bewerbung und Vorstellungsgespräch",
+          "d": "Wörter, Redemittel, typische Fehler und Übungen mit Lösungen (B2)."
+        },
+        {
+          "href": "/antworten/was-sind-sie-von-beruf/",
+          "t": "Was sind Sie von Beruf?",
+          "d": "Über den eigenen Beruf sprechen."
+        },
+        {
+          "href": "/dtz-schreiben/",
+          "t": "Formelle Briefe schreiben",
+          "d": "Musterbriefe mit Aufgabe und Erklärung (B1)."
+        },
+        {
+          "href": "/beruf-b2/",
+          "t": "Deutsch im Beruf",
+          "d": "Kostenlose Übungen für den Berufssprachkurs."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie beginne ich ein Bewerbungsschreiben auf Deutsch?",
+          "a": "Zum Beispiel so: „Mit großem Interesse habe ich Ihre Stellenanzeige gelesen.“ Danach schreibst du, was du kannst: „Ich verfüge über mehrere Jahre Berufserfahrung im Verkauf.“",
+          "ref": [
+            "site:bewerbung"
+          ]
+        },
+        {
+          "q": "Heißt es „als Koch“ oder „als ein Koch“?",
+          "a": "„Hiermit bewerbe ich mich als Koch.“ Nach „als“ steht der Beruf ohne Artikel.",
+          "ref": [
+            "site:bewerbung"
+          ]
+        },
+        {
+          "q": "Was kann ich im Vorstellungsgespräch höflich fragen?",
+          "a": "Gut ist eine indirekte Frage: „Dürfte ich fragen, wie die Einarbeitung abläuft?“ Das klingt höflicher als eine direkte Frage.",
+          "ref": [
+            "site:bewerbung"
           ]
         }
       ]

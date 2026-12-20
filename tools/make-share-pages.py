@@ -701,6 +701,7 @@ WORDS = [('/a1-woerter/', 'A1-Wörter'), ('/dtz-woerter/', 'DTZ-Wörter (A2–B1
 EXTRA['hoeren'] = '\n<h2>Hörtexte nach Niveau</h2>\n' + link_list([('/hoeren/a1/', 'Hören A1'), ('/hoeren/a2/', 'Hören A2'), ('/hoeren/alltag/', 'Hören im Alltag (DTZ)'), ('/hoeren/beruf/', 'Hören im Beruf (DTB)'), ('/diktat/', 'Diktat'), ('/lieder/alle/', 'Deutsch mit Liedern')])
 EXTRA['hoeren'] += ('<h2>Genauer hören</h2>\n<p><b>Noch einmal genau hören (B1–B2):</b> Nach den Fragen zu einem Hörtext kannst du denselben Text noch einmal hören und sechs Lücken ausfüllen. So hörst du auch die kleinen Wörter. Das gibt es bei fünf Texten (telc B1, DTB B1 und DTB B2).</p>\n'
                     '<p><b>Telefonnotiz (DTB B1–B2):</b> <a href="/hoeren/telefonnotiz/">Einen Anruf hören und eine Notiz mit vier Feldern schreiben</a> – Wer? Rückruf unter? Worum geht es? Bis wann? – und mit der Musternotiz vergleichen.</p>\n')
+EXTRA['hoeren'] += answer_html('hoeren')
 EXTRA['lesen'] = '\n<h2>Lesetexte nach Niveau</h2>\n' + link_list([('/lesen/a1/', 'Lesen A1'), ('/lesen/a2/', 'Lesen A2'), ('/lesen/alltag/', 'Lesen im Alltag (DTZ)'), ('/lesen/beruf/', 'Lesen im Beruf (DTB)')])
 # reading books "Holunderhof 7" (lesebuch/<id>.json, tools/make-lesebuch.py): /lesen/ lists them, /lesen/buch/<id>/ per book
 LB = [json.load(open(os.path.join(R, 'lesebuch', i + '.json'), encoding='utf-8')) for i in ('a1a2', 'b1', 'b2', 'c1', 'ck-a1a2', 'ck-b1', 'ck-b2', 'ck-c1') if os.path.exists(os.path.join(R, 'lesebuch', i + '.json'))]

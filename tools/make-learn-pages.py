@@ -306,6 +306,27 @@ G_SEO = {
         "Trennbar oder nicht? eingekauft, aufgestanden – aber besucht, verstanden. Einfache Regel, Tabelle und {n} Übungen mit Lösungen, A2, kostenlos.",
         "Trennbare und untrennbare Verben im Präsens und Perfekt",
     ),
+    # query wording from the SEO test 2026-12-20 ("Perfekt mit haben oder sein Regel", "Konjunktiv 2 einfach erklärt" …)
+    "a1-perfekt": (
+        "Perfekt mit haben oder sein: Regel und Übungen (A1)",
+        "Perfekt mit haben oder sein? Die Regel: Bewegung von A nach B und Veränderung mit sein, sonst meist haben. {n} Übungen mit Lösungen, A1.",
+        "Das Perfekt mit haben oder sein bilden",
+    ),
+    "b1-konjunktiv2": (
+        "Konjunktiv II einfach erklärt: würde, wäre, hätte (B1)",
+        "Konjunktiv II einfach erklärt: höflich bitten und Wünsche ausdrücken mit würde, wäre, hätte, könnte. {n} Übungen mit Lösungen, B1, kostenlos.",
+        "Konjunktiv II mit würde, wäre, hätte und könnte",
+    ),
+    "a2-kasus": (
+        "Akkusativ oder Dativ? Nominativ, Akkusativ, Dativ (A2)",
+        "Akkusativ oder Dativ? Frage mit wen? oder wem?, der – den – dem, Pronomen und typische Fehler. {n} Übungen mit Lösungen, A2, kostenlos.",
+        "Nominativ, Akkusativ und Dativ unterscheiden",
+    ),
+    "a2-wechselpraepositionen": (
+        "Wechselpräpositionen: Übungen mit Lösungen (A2)",
+        "Wechselpräpositionen üben: in, an, auf, über, unter, vor, hinter, neben, zwischen – wo? mit Dativ, wohin? mit Akkusativ. {n} Übungen, A2.",
+        "Wechselpräpositionen mit Dativ (wo?) und Akkusativ (wohin?)",
+    ),
 }
 
 for i, t in enumerate(G):
