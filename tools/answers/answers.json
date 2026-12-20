@@ -1961,7 +1961,7 @@
         },
         {
           "q": "Welche Sätze helfen mir in Teil 3 (Gemeinsam etwas planen)?",
-          "a": "Zum Beispiel: „Wollen wir … ?“ – „Ich schlage vor, dass wir …“ – „Was hältst du davon?“ – „Das ist eine gute Idee, aber …“ – „Gut, dann machen wir das so.“",
+          "a": "Zum Beispiel: „Wollen wir …?“ – „Ich schlage vor, dass wir …“ – „Was hältst du davon?“ – „Das ist eine gute Idee, aber …“ – „Gut, dann machen wir das so.“",
           "ref": [
             "dtz.parts.3"
           ]
@@ -2061,14 +2061,14 @@
       "faq": [
         {
           "q": "Heißt es „Ich helfe dich“ oder „Ich helfe dir“?",
-          "a": "„Ich helfe dir.“ helfen braucht den Dativ: du → dir. Genauso: „Ich helfe dem Mann.“",
+          "a": "Richtig ist „Ich helfe dir.“ Das Verb „helfen“ braucht den Dativ: du → dir. Genauso: „Ich helfe dem Mann.“",
           "ref": [
             "site:kasus"
           ]
         },
         {
           "q": "Heißt es „mit der Bus“ oder „mit dem Bus“?",
-          "a": "„mit dem Bus“. Nach mit steht immer der Dativ: der Bus → mit dem Bus.",
+          "a": "Richtig ist „mit dem Bus“. Nach „mit“ steht immer der Dativ: der Bus → mit dem Bus.",
           "ref": [
             "site:kasus",
             "site:praep-kasus"
@@ -2076,7 +2076,7 @@
         },
         {
           "q": "Warum heißt es „Ich habe einen Termin“?",
-          "a": "haben braucht den Akkusativ. der Termin ist maskulin, deshalb: einen Termin. Bei die und das ändert sich im Akkusativ nichts: eine Frage, ein Problem.",
+          "a": "Das Verb „haben“ braucht den Akkusativ. „Termin“ ist maskulin (der Termin), deshalb: einen Termin. Bei die und das ändert sich im Akkusativ nichts: eine Frage, ein Problem.",
           "ref": [
             "site:kasus"
           ]
@@ -2231,7 +2231,7 @@
           "Oben: deine Adresse, die Adresse der Firma, Ort und Datum, dann der Betreff (zum Beispiel: Bewerbung als Verkäuferin).",
           "Anrede: „Sehr geehrte Frau …“ oder „Sehr geehrter Herr …“. Kennst du keinen Namen: „Sehr geehrte Damen und Herren“.",
           "Einleitung: Auf welche Stelle bewirbst du dich und wo hast du die Anzeige gesehen?",
-          "Hauptteil: Was hast du gelernt und gearbeitet? Warum passt du zur Stelle?",
+          "Hauptteil: Was hast du gelernt, wo hast du gearbeitet? Warum passt du zur Stelle?",
           "Schluss: Bitte um ein Gespräch, dann „Mit freundlichen Grüßen“ und dein Name."
         ]
       },
