@@ -371,16 +371,16 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
-## Startseite
+### Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2, ohne Anmeldung: mit Musik, Kurs, Übungen, Spielen und Lesebüchern. Dazu Prüfungstraining für DTZ, telc und DTB.
 
-## Wortschatz
+### Wortschatz
 - [A1-Wörter nach Alltagsthemen: Karteikarten](https://deutsch-mit-dennis.de/a1-woerter/): Die ersten wichtigen Wörter auf Deutsch als Karteikarten: Familie, Wohnen, Essen, Einkaufen, Stadt, Arbeit, Gesundheit, Freizeit.
 - [B1-Wörter nach Prüfungsthemen: Karteikarten](https://deutsch-mit-dennis.de/b1-woerter/): Karteikarten für telc Deutsch B1 und DTB B1 in 8 Themen – Arbeit, Wohnen, Gesundheit, Lernen, Reisen, Reklamation, Medien, Umwelt.
 - [B2-Wörter nach Prüfungsthemen: Karteikarten](https://deutsch-mit-dennis.de/b2-woerter/): 216 Karteikarten für telc Deutsch B2 und DTB B2 in 8 Themen – Arbeit, Kunden, Behörden, Wohnen, Gesundheit, Medien, Umwelt, Bildung.
 - [DTZ-Wörter nach Prüfungsthemen: Karteikarten](https://deutsch-mit-dennis.de/dtz-woerter/): Karteikarten für den Deutsch-Test für Zuwanderer (A2–B1) in 8 Themen – Wohnen, Arbeit, Ämter, Gesundheit, Kinder und Schule, Einkaufen, Verkehr…
 
-## Antworten auf häufige Fragen
+### Antworten auf häufige Fragen
 - [Akkusativ oder Dativ? Der Unterschied einfach erklärt](https://deutsch-mit-dennis.de/antworten/akkusativ-oder-dativ/): Akkusativ oder Dativ: Frage mit wen? oder wem?, der – den – dem, Pronomen und Präpositionen – einfach erklärt, mit Beispielen und Übungen (A2).
 - [Bewerbung auf Deutsch schreiben: Sätze und Tipps](https://deutsch-mit-dennis.de/antworten/bewerbung-auf-deutsch-schreiben/): Bewerbung auf Deutsch schreiben: Aufbau des Anschreibens, nützliche Sätze, typische Fehler und kostenlose Übungen – einfach erklärt, auch für B1.
 - [das oder dass? Die Regel mit einfacher Probe (B1)](https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/): das oder dass? Die Regel einfach erklärt: dass verbindet zwei Sätze, bei das passt welches oder dieses. Dazu groß oder klein, ss oder ß.
@@ -408,12 +408,12 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Was sind Sie von Beruf? Den Beruf auf Deutsch sagen](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/): „Ich bin Lehrerin“ – ohne Artikel! So sagst du deinen Beruf auf Deutsch (A1): Fragen, Antworten, der/die, Plural und Dialog. Kostenlos üben.
 - [Wie lange dauert der DTZ? Alle Prüfungsteile mit Zeit](https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/): DTZ-Dauer: Hören ca. 25 Min., Lesen 45 Min., Schreiben 30 Min., Sprechen ca. 16 Min. zu zweit. Mit Quelle, Stand und kostenloser Probeprüfung.
 
-## Lernpläne 30 Tage
+### Lernpläne 30 Tage
 - [B1 Prüfung vorbereiten: 30-Tage-Lernplan](https://deutsch-mit-dennis.de/b1-30-tage/): Lernplan für telc Deutsch B1 oder DTB B1: 30 Tage, meist 30–60 Minuten täglich, Einstiegstest und Generalprobe mit Uhr. Kostenlos, von einem telc-Prüfer.
 - [B2 Prüfung vorbereiten: 30-Tage-Lernplan](https://deutsch-mit-dennis.de/b2-30-tage/): Lernplan für telc Deutsch B2 oder DTB B2: 30 Tage, meist 30–60 Minuten täglich, Einstiegstest und Generalprobe mit Uhr. Kostenlos, von einem telc-Prüfer.
 - [DTZ Prüfung vorbereiten: 30-Tage-Lernplan](https://deutsch-mit-dennis.de/dtz-30-tage/): Lernplan für den Deutsch-Test für Zuwanderer: 30 Tage, täglich 20–40 Minuten, sechs Probeprüfungen mit Uhr. Kostenlos, von einem DTZ-Prüfer.
 
-## Deutsch im Beruf B2
+### Deutsch im Beruf B2
 - [Arbeitsabläufe, Anweisungen und Übergabe: B2 Beruf Übungen](https://deutsch-mit-dennis.de/beruf-b2/ablauf/): Arbeitsabläufe, Anweisungen und Übergabe auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
 - [Arbeitsvertrag und Arbeitszeit: Deutsch B2 Beruf, Übungen](https://deutsch-mit-dennis.de/beruf-b2/arbeitsvertrag/): Arbeitsvertrag und Arbeitszeit auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
 - [Besprechung und Protokoll: Deutsch B2 Beruf, Übungen](https://deutsch-mit-dennis.de/beruf-b2/besprechung/): Besprechung und Protokoll auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
@@ -424,38 +424,38 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Arbeitssicherheit und Unfall: Deutsch B2 Beruf, Übungen](https://deutsch-mit-dennis.de/beruf-b2/sicherheit/): Arbeitssicherheit und Unfall auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
 - [Kritik, Konflikte und Feedback im Team: B2 Beruf Übungen](https://deutsch-mit-dennis.de/beruf-b2/team/): Kritik, Konflikte und Feedback im Team auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und 16 kostenlose Übungen mit Lösungen.
 
-## Berufe A1
+### Berufe A1
 - [Berufe auf Deutsch A1: Liste mit Artikel und Plural](https://deutsch-mit-dennis.de/berufe/): Was sind Sie von Beruf? 30 Berufe auf Deutsch für A1 mit der/die, Plural, Arbeitsort und Beispielsatz – mit Ton, Dialog und Quiz. Kostenlos.
 
-## Bild beschreiben (DTZ)
+### Bild beschreiben (DTZ)
 - [Bildbeschreibung DTZ: Beispiele, Redemittel](https://deutsch-mit-dennis.de/bild/): Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.
 
-## c1-woerter
+### c1-woerter
 - [C1-Wörter nach Themen: Karteikarten – Deutsch mit Dennis](https://deutsch-mit-dennis.de/c1-woerter/): 200 C1-Karteikarten in 8 Themen: Arbeit, Wissenschaft, Politik, Umwelt, Medien, Recht, Nomen-Verb-Verbindungen, Konnektoren – mit Erklärung, kostenlos.
 
-## Tages-Challenge
+### Tages-Challenge
 - [Tages-Challenge: 10 Aufgaben, jeden Tag neu](https://deutsch-mit-dennis.de/challenge/): Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?
 
-## Datenschutz
+### Datenschutz
 - [Datenschutzerklärung – Deutsch mit Dennis](https://deutsch-mit-dennis.de/datenschutz/): Datenschutz bei Deutsch mit Dennis: kein Konto, keine Profile, Lernstand nur auf deinem Gerät. Infos zu Hosting, YouTube, Suno und deinen Rechten.
 
-## Diktat
+### Diktat
 - [Deutsch Diktat online üben: A1 bis B2 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/diktat/): Diktat für Deutschlernende: Sätze von A1 bis B2 hören, schreiben und sofort kontrollieren – für B1 und B2 auch mit Mikrofon. Kostenlos, ohne Anmeldung.
 - [Tippfehler finden: Arbeits-Mails verbessern (DTB digital)](https://deutsch-mit-dennis.de/diktat/tippfehler/): Rechtschreibung am Computer üben: 5 Arbeits-Mails mit Tippfehlern ohne Rechtschreibhilfe verbessern, B1 und B2, kostenlos – für den digitalen DTB.
 
-## DTZ-Musterbriefe
+### DTZ-Musterbriefe
 - [Beschwerde schreiben: DTZ-Muster-Brief (B1)](https://deutsch-mit-dennis.de/dtz-schreiben/beschwerde/): DTZ-Brief B1: Beschwerde an die Hausverwaltung schreiben – Aufgabe mit vier Leitpunkten, Redemittel und Musterbriefe für A2 und B1.
 - [DTZ-Brief B1: Bitte um Information – Muster](https://deutsch-mit-dennis.de/dtz-schreiben/bitte-um-information/): DTZ-Brief B1: nach einem Kurs fragen (Bitte um Information) – Aufgabe mit vier Leitpunkten, Redemittel und Musterbriefe für A2 und B1.
 - [DTZ Schreiben ab 1.11.2026: Vorbereitung mit Musterbriefen](https://deutsch-mit-dennis.de/dtz-schreiben/): Ab 1. November 2026 braucht ihr im DTZ beim Schreiben mindestens A2. Briefgerüst, Redemittel, 8 Übungsaufgaben, Mustertexte A2/B1, Lernplan – kostenlos.
 - [Termin absagen: Muster-Brief für den DTZ (B1)](https://deutsch-mit-dennis.de/dtz-schreiben/termin-absagen/): Termin absagen im DTZ-Brief (B1): Muster für einen Arzttermin, auch kurzfristig – Aufgabe mit vier Leitpunkten, Redemittel und Musterbriefe für A2 und B1.
 
-## Einstufungstest
+### Einstufungstest
 - [Einstufungstest Deutsch kostenlos: A1 bis B2 in 5 Minuten](https://deutsch-mit-dennis.de/einstufungstest/): Kostenloser Einstufungstest Deutsch: 16 Fragen von A1 bis B2, etwa 5 Minuten, ohne Anmeldung. Danach startest du direkt im passenden Kurs.
 
-## Fehlerheft
+### Fehlerheft
 - [Fehlerheft: Fehler wiederholen und Deutsch behalten](https://deutsch-mit-dennis.de/fehlerheft/): Das Fehlerheft sammelt deine Fehler aus Lektionen, Grammatik, Spielen und Tests und fragt sie nach 1, 3, 7 und 21 Tagen wieder ab – kostenlos, ohne Konto.
 
-## Grammatik
+### Grammatik
 - [Fragen A1: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/a1-fragen/): Fragen A1: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. W-Frage: zuerst das Fragewort, dann das Verb, dann die…
 - [Haben und sein A1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a1-haben-sein/): Haben und sein A1: kostenlos erklärt, mit 19 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. „sein“ sagt: Wer oder wie ist jemand? Ich bin Ali.
 - [Imperativ A1: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/a1-imperativ/): Imperativ A1: kostenlos erklärt, mit 19 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. So sagst du: Bitte mach das! Mit „Sie“: Kommen Sie bitte!
@@ -504,7 +504,7 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Wortstellung A1: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/wortstellung/): Wortstellung A1: kostenlos erklärt, mit 17 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Im Aussagesatz steht das Verb immer auf Platz 2. Auf…
 - [Zeitangaben A2: Übungen mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/zeitangaben/): Zeitangaben A2: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. Tage, Datum und Tageszeiten mit am: am Montag, am 3.…
 
-## Hören
+### Hören
 - [Hörverstehen A1: erste Gespräche mit Lösungen](https://deutsch-mit-dennis.de/hoeren/a1/): 14 Hörtexte Deutsch A1 zum kostenlosen Üben: erste Gespräche – mit Fragen, Text zum Mitlesen und Lösungen. Ohne Anmeldung, auch auf dem Handy.
 - [Hörverstehen A2: Nachrichten und Gespräche mit Lösungen](https://deutsch-mit-dennis.de/hoeren/a2/): 10 Hörtexte Deutsch A2 zum kostenlosen Üben: Nachrichten und Gespräche – mit Fragen, Text zum Mitlesen und Lösungen. Ohne Anmeldung, auch auf dem Handy.
 - [Hörverstehen A2–B1 im Alltag mit Lösungen](https://deutsch-mit-dennis.de/hoeren/alltag/): 8 Hörtexte Deutsch A2–B1 zum kostenlosen Üben: im Alltag – mit Fragen, Text zum Mitlesen und Lösungen. Ohne Anmeldung, auch auf dem Handy.
@@ -512,13 +512,13 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Hörverstehen üben: DTZ, DTB B1 und B2 online](https://deutsch-mit-dennis.de/hoeren/): Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.
 - [Telefonnotiz schreiben: Anruf hören, Notiz (DTB B1, B2)](https://deutsch-mit-dennis.de/hoeren/telefonnotiz/): Telefonnotiz üben für den DTB B1 und B2: 4 Anrufe hören, Wer? Rückruf? Worum geht es? Bis wann? notieren und mit der Musternotiz vergleichen.
 
-## Impressum
+### Impressum
 - [Impressum – Deutsch mit Dennis](https://deutsch-mit-dennis.de/impressum/): Impressum von Deutsch mit Dennis: Anbieterkennzeichnung nach § 5 DDG, Kontakt, Haftung für Links und Urheberrecht.
 
-## Kahoot-Quiz
+### Kahoot-Quiz
 - [Kahoot Deutsch: Quiz für A1, DTZ und LiD](https://deutsch-mit-dennis.de/kahoot/): Kostenlose Kahoot-Quiz zum Deutschlernen: A1-Grammatik, DTZ Bild beschreiben und gemeinsam planen, Leben in Deutschland. Allein üben oder im Kurs spielen.
 
-## Kurse A0–B2
+### Kurse A0–B2
 - [Deutschkurs A0 online kostenlos – 19 Schritte](https://deutsch-mit-dennis.de/kurs/a0/): Kostenloser Online-Deutschkurs A0 (Der Anfang): 19 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
 - [Deutschkurs A1 online kostenlos – 38 Schritte](https://deutsch-mit-dennis.de/kurs/a1/): Kostenloser Online-Deutschkurs A1 (Erste Sätze): 38 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
 - [Deutschkurs A2 online kostenlos – 36 Schritte](https://deutsch-mit-dennis.de/kurs/a2/): Kostenloser Online-Deutschkurs A2 (Alltag): 36 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
@@ -526,7 +526,7 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Deutschkurs B2 online kostenlos – 28 Schritte](https://deutsch-mit-dennis.de/kurs/b2/): Kostenloser Online-Deutschkurs B2 (Beruf): 28 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
 - [Deutschkurs online kostenlos: A0, A1, A2, B1, B2](https://deutsch-mit-dennis.de/kurs/): Kostenlose Online-Deutschkurse von A0 bis B2 mit fester Reihenfolge: Lektionen, Grammatik, Hören, Lesen, Sprechen und Prüfungstraining. Ohne Anmeldung.
 
-## Kurstagebuch
+### Kurstagebuch
 - [Tag 1: Sich vorstellen – Kurstagebuch A1](https://deutsch-mit-dennis.de/kurstagebuch/2026-11-19/): Kurstagebuch A1, Tag 1 (19.11.2026): Sich vorstellen. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen. Mit Übungen für das Handy.
 - [Übungen Tag 1: Sich vorstellen](https://deutsch-mit-dennis.de/kurstagebuch/2026-11-19/ueben/): Übungen zum Kurstag vom 19.11.2026 (A1): Sich vorstellen. Mit sofortiger Rückmeldung, ideal für das Handy. Kostenlos und ohne Anmeldung.
 - [Tag 2: Zahlen, Daten und Formulare – Kurstagebuch A1](https://deutsch-mit-dennis.de/kurstagebuch/2026-11-20/): Kurstagebuch A1, Tag 2 (20.11.2026): Zahlen, Daten und Formulare. Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen.
@@ -549,10 +549,10 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Übungen Tag 10: Ein großer Tisch, eine schwarze Jacke](https://deutsch-mit-dennis.de/kurstagebuch/2026-12-18/ueben/): Übungen zum Kurstag vom 18.12.2026 (A1): Ein großer Tisch, eine schwarze Jacke – Adjektive und Farben. Mit sofortiger Rückmeldung, ideal für das Handy.
 - [Kurstagebuch Integrationskurs A1 | Deutsch mit Dennis](https://deutsch-mit-dennis.de/kurstagebuch/): Kurstagebuch für den Integrationskurs A1: Protokoll jedes Kurstags mit Übersetzungen in 8 Sprachen und Übungen für das Handy. Kostenlos.
 
-## Aussprache
+### Aussprache
 - [Deutsche Aussprache üben: Laute und Buchstaben](https://deutsch-mit-dennis.de/laute/): Deutsche Aussprache für Anfänger: lange und kurze Vokale, ä ö ü, ei und ie, ch und sch, Wortakzent. Mit Audio, Hörquiz und Nachsprechen – kostenlos.
 
-## Lektionen
+### Lektionen
 - [Was war gestern? – Deutsch A2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/alltag/): Deutsch A2: Du erzählst im Perfekt von deinem Tag. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos. Ohne Anmeldung, auch auf dem Handy.
 - [Auf dem Amt – Deutsch A2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/amt/): Deutsch A2: Du fragst auf dem Amt höflich, wo, wann und was – mit indirekten Fragen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
 - [Hallo, das bin ich – Deutsch A1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/ankommen/): Deutsch A1: Du stellst dich vor und fragst nach persönlichen Angaben. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
@@ -576,7 +576,7 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Hier wohne ich – Deutsch A1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/wohnen/): Deutsch A1: Du beschreibst eine Wohnung und verneinst Aussagen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
 - [Deutsch-Lektionen A1 bis B2 – kostenlos mit Übungen](https://deutsch-mit-dennis.de/lektionen/): 21 kostenlose Deutsch-Lektionen von A1 bis B2 mit Wortschatz, Grammatik, Lesetext, Übungen und Lösungen – ohne Anmeldung.
 
-## Lernpakete
+### Lernpakete
 - [B2 Beruf: Redemittel für Telefonat, Besprechung und E-Mail](https://deutsch-mit-dennis.de/lernpakete/b2-beruf-redemittel/): Die wichtigsten Formulierungen für den Arbeitsalltag und die Prüfung: Meinung äußern, widersprechen, Vorschläge machen, Probleme lösen, Kunden antworten…
 - [B2-Wiederholer-Paket: gezielt zum zweiten Versuch](https://deutsch-mit-dennis.de/lernpakete/b2-wiederholer/): Für alle, die die B2-Prüfung wiederholen. Typische Gründe fürs Nichtbestehen, ein 4-Wochen-Plan, Grammatik-Schwerpunkte für B2 und Training für die…
 - [Bild beschreiben: 20 Bilder mit Redemitteln](https://deutsch-mit-dennis.de/lernpakete/bild-beschreiben-20-bilder/): 20 Alltagsbilder in Farbe – Arbeit, Familie, Gesundheit, Wohnen, Ämter, Freizeit. Zu jedem Bild Wortschatz, Leitfragen, eine Musterbeschreibung und…
@@ -591,7 +591,7 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Lehrerpaket: 16 fertige Unterrichtsstunden A1–A2](https://deutsch-mit-dennis.de/lernpakete/lehrerpaket-16-stunden/): 16 erprobte Unterrichtsstunden aus dem Integrationskurs – mit Lehrerblatt, Ablauf mit Zeiten, eigenem Kahoot-Quiz pro Stunde, Übungen und Lösungen.
 - [Leben in Deutschland: Lernheft – 300 Fragen + 10 Fragen NRW](https://deutsch-mit-dennis.de/lernpakete/lid-lernheft/): Alle 300 allgemeinen Fragen und die 10 Fragen für NRW zum Ausdrucken – mit markierter Lösung, Lernplan für 10 Tage und Checkboxen für deinen…
 
-## Lesen
+### Lesen
 - [Lesetexte A1: Schilder, Nachrichten, Formulare mit Lösungen](https://deutsch-mit-dennis.de/lesen/a1/): 14 Lesetexte Deutsch A1 kostenlos mit Fragen und Lösungen: Öffnungszeiten, Bitte nicht rauchen, Sprechzeiten, Ich komme später, Anmeldung zum…
 - [Lesetexte A2: Briefe, E-Mails, Pläne mit Lösungen](https://deutsch-mit-dennis.de/lesen/a2/): 10 Lesetexte Deutsch A2 kostenlos mit Fragen und Lösungen: Einladung zu einem Gespräch, Der Wasserhahn tropft, Regeln im Haus, Einladung zum…
 - [Lesetexte A2–B1 im Alltag mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lesen/alltag/): 11 Lesetexte Deutsch A2–B1 kostenlos mit Fragen und Lösungen: Aushang im Treppenhaus, Nachricht von der Kita, Neue Öffnungszeiten im Bürgerbüro…
@@ -606,7 +606,7 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Letzte Runde? – Lesebuch Deutsch C1 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lesen/buch/ck-c1/): Kostenloses Lesebuch Deutsch C1: Debatten, Lebenswege und eine große Entscheidung. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
 - [Deutsch lesen: 8 Lesebücher A1–C1 und Lesetraining](https://deutsch-mit-dennis.de/lesen/): 8 kostenlose Lesebücher in 2 Reihen: Holunderhof 7 (Essen) und Café Komma (Dialoge, Dortmund), A1–C1 – mit Worterklärungen, Übungen, Lösungen und PDF.
 
-## Leben in Deutschland (Einbürgerungstest)
+### Leben in Deutschland (Einbürgerungstest)
 - [Frage 1: In Deutschland dürfen Menschen offen etwas… – LiD](https://deutsch-mit-dennis.de/lid/frage-001/): Leben in Deutschland, Frage 1: Richtige Antwort ist „hier Meinungsfreiheit gilt“. Artikel 5 Grundgesetz: Meinungsfreiheit.
 - [Frage 2: In Deutschland können Eltern bis zum 14… – LiD](https://deutsch-mit-dennis.de/lid/frage-002/): Leben in Deutschland, Frage 2: Richtige Antwort ist „Religionsunterricht teilnimmt“. Bis zum 14. Geburtstag entscheiden die Eltern über den…
 - [Frage 3: Deutschland ist ein Rechtsstaat. Was ist… – LiD](https://deutsch-mit-dennis.de/lid/frage-003/): Leben in Deutschland, Frage 3: Richtige Antwort ist „Alle Einwohnerinnen/Einwohner und der Staat müssen sich an die Gesetze halten“.
@@ -956,7 +956,7 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Leben in Deutschland Test: alle Fragen mit Antworten](https://deutsch-mit-dennis.de/lid/fragen/): Leben in Deutschland Test: alle 300 allgemeinen Fragen und die Fragen aller 16 Bundesländer mit richtigen Antworten und kurzer Erklärung. Kostenlos üben.
 - [Leben in Deutschland Test & Einbürgerungstest: 310 Fragen](https://deutsch-mit-dennis.de/lid/): Kostenlos üben für den Einbürgerungstest und den Test „Leben in Deutschland“: alle 310 Fragen mit Lösung, Lernmodus und Testsimulation mit 33 Fragen.
 
-## Lieder
+### Lieder
 - [Lied: Hallo, ich bin neu hier (A1)](https://deutsch-mit-dennis.de/lieder/a1-01-hallo/): Lied „Hallo, ich bin neu hier“ (A1): Du lernst Sich vorstellen: Name, Herkunft, Wohnort, Beruf, Sprachen und übst Präsens (sein, heißen, kommen, wohnen…
 - [Lied: Wie spät ist es? (A1) – Deutsch lernen mit Musik](https://deutsch-mit-dennis.de/lieder/a1-02-wie-spaet/): Lied „Wie spät ist es?“ (A1): Du lernst Zahlen und Uhrzeit, Tagesablauf und übst Uhrzeit (Wie spät ist es? Um wie viel Uhr?), Zahlen, Präsens…
 - [Lied: Das ist meine Familie (A1) – Deutsch lernen mit Musik](https://deutsch-mit-dennis.de/lieder/a1-03-familie/): Lied „Das ist meine Familie“ (A1): Du lernst Familie und Verwandte und übst Possessivartikel mein/meine/dein/deine, haben + Akkusativ (einen/eine/ein…
@@ -1039,28 +1039,28 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Lied: Versprochen (C1) – Deutsch lernen mit Musik](https://deutsch-mit-dennis.de/lieder/c1-15-versprochen/): Lied „Versprochen“ (C1): Du lernst Eine Liebe voller Irrtümer: große Versprechen und kleine Versprecher und übst Wortbildung mit dem Präfix ver-: Fehler…
 - [Deutsch lernen mit Liedern: A1 bis C1 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lieder/): Deutsch lernen mit Musik: 79 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen. Hör zu und sing mit – kostenlos.
 
-## Arbeitsblätter
+### Arbeitsblätter
 - [Arbeitsblätter Deutsch A1 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/a1/): 61 kostenlose Arbeitsblätter Deutsch A1 als PDF: Erste Schritte, Erste Schritte, Erste Schritte, Erste Schritte und mehr – mit Lösungen.
 - [Arbeitsblätter Deutsch A2 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/a2/): 36 kostenlose Arbeitsblätter Deutsch A2 als PDF: Aushänge im Wohnhaus verstehen, DTZ Lesen Teil 4, DTZ Lesen, DTZ Hören Teil 1 und 2 und mehr – mit…
 - [Arbeitsblätter Deutsch B1 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/b1/): 34 kostenlose Arbeitsblätter Deutsch B1 als PDF: DTZ Lesen Teil 1, DTZ Lesen Teil 4, DTZ Lesen, DTZ Hören Teil 1 und 2 und mehr – mit Lösungen.
 - [telc B2 und DTB B2 Übungen als PDF – kostenlos](https://deutsch-mit-dennis.de/material/b2/): 32 kostenlose PDFs für B2: telc B2 Sprachbausteine (Grammatik, Wortschatz), Lesen, Hören, B2-Wortliste und DTB B2 – mit Lösungen.
 - [Arbeitsblätter Deutsch PDF kostenlos: A1 bis B2](https://deutsch-mit-dennis.de/material/): 145 kostenlose Arbeitsblätter Deutsch als PDF von A1 bis B2: Grammatik, Wortschatz, Sprechen, Lesen, Hören und Prüfung (DTZ, telc, DTB) – mit Lösungen.
 
-## Mikula
+### Mikula
 - [Mikula sucht den Weg nach Hause – Hörtexte zum Buch](https://deutsch-mit-dennis.de/mikula-buch/): Kostenlose Hörtexte zum Übungsbuch „Mikula sucht den Weg nach Hause“ (A1–B1): Geschichten und Wörter zum Anhören – im Browser, ohne Anmeldung.
 - [Mikula lernt Deutsch: typische Fehler – Deutsch mit Dennis](https://deutsch-mit-dennis.de/mikula/): Mikula kommt aus dem Jahr 1024 und macht typische Fehler auf Deutsch. Findest du den Fehler? Jede Folge mit richtiger Lösung und kurzer Regel.
 
-## Niveaus
+### Niveaus
 - [Deutsch A0: die ersten Schritte – kostenlos für Anfänger](https://deutsch-mit-dennis.de/niveau/a0/): Deutsch für Anfänger ohne Vorkenntnisse: Bildkarten mit Ton, Alphabet, Zahlen, erste Lektionen und Spiele – kostenlos und ohne Anmeldung.
 - [Deutsch A1 Übungen mit Lösungen: Lektionen, PDFs](https://deutsch-mit-dennis.de/niveau/a1/): Alles für Deutsch A1: Lektionen, Wortschatz, Sprechen, Schreiben, Hören, Lesen, Arbeitsblätter als PDF und Prüfungsvorbereitung – kostenlos.
 - [Deutsch A2 Übungen kostenlos: DTZ-Vorbereitung, PDFs](https://deutsch-mit-dennis.de/niveau/a2/): Alles für Deutsch A2: Lektionen, Wortschatz, Sprechen, Schreiben, Hören, Lesen, Arbeitsblätter als PDF und Prüfungsvorbereitung – kostenlos.
 - [Deutsch B1 Übungen & Prüfung: telc B1, DTZ, DTB online](https://deutsch-mit-dennis.de/niveau/b1/): Alles für Deutsch B1: Lektionen, Wortschatz, Sprechen, Schreiben, Hören, Lesen, Arbeitsblätter als PDF und Prüfungsvorbereitung – kostenlos.
 - [B2 Prüfung Übungen kostenlos: telc B2 und DTB B2](https://deutsch-mit-dennis.de/niveau/b2/): Deutsch B2 Prüfungsvorbereitung kostenlos: Probeprüfungen DTB B2 und telc B2, Strategien, B2-Wörter, Hören, Lesen und DTB B2 Übungen als PDF.
 
-## Prüfungen
+### Prüfungen
 - [B1 und B2 Prüfung üben: DTZ, telc, DTB – Deutsch mit Dennis](https://deutsch-mit-dennis.de/pruefung/): Kostenlose Modelltests für DTZ, Leben in Deutschland, telc B1/B2 und DTB B1/B2 auf einen Blick – schriftlich oder mündlich starten, mit Uhr und Lösungen.
 
-## Prüfungsinfos
+### Prüfungsinfos
 - [DTB B1: Aufbau, Dauer, Punkte und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b1/): Der DTB B1 ist die Prüfung am Ende eines Berufssprachkurses B1. Es geht um Deutsch am Arbeitsplatz. Teile, Dauer, Punkte, Bestehen, Anmeldung und Kosten…
 - [DTB B2: Aufbau, Dauer, Punkte und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b2/): Der DTB B2 ist die Prüfung am Ende eines Berufssprachkurses B2. Es geht um Deutsch am Arbeitsplatz. Teile, Dauer, Punkte, Bestehen, Anmeldung und Kosten…
 - [DTB digital ab 01.05.2027: Was ändert sich?](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/): Der Deutsch-Test für den Beruf (DTB) wird digital: Was ändert sich ab 01.05.2027, was sollte man üben? Mit Link zum kostenlosen Modelltest B2 von telc.
@@ -1070,7 +1070,7 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [telc B1: Aufbau, Dauer, Punkte und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/): Eine allgemeine Deutschprüfung auf dem Niveau B1. Du kannst sie ohne Kurs machen. Teile, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle…
 - [telc B2: Aufbau, Dauer, Punkte und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/): Eine allgemeine Deutschprüfung auf dem Niveau B2. Du kannst sie ohne Kurs machen. Teile, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle…
 
-## Probeprüfungen (Simulationen)
+### Probeprüfungen (Simulationen)
 - [DTB B1 Modelltest 2 online – Deutsch-Test für den Beruf](https://deutsch-mit-dennis.de/simulation/dtb-b1-2/): DTB B1 Modelltest 2 kostenlos online: schriftlich und mündlich, mit Uhr, Punkten und Lösungen – Lesen, Hören, Sprachbausteine, Schreiben, Sprechen.
 - [DTB B1 Modelltest 3 online – Deutsch-Test für den Beruf](https://deutsch-mit-dennis.de/simulation/dtb-b1-3/): DTB B1 Modelltest 3 kostenlos online: schriftlich und mündlich, mit Uhr, Punkten und Lösungen – Lesen, Hören, Sprachbausteine, Schreiben, Sprechen.
 - [DTB B1 Modelltest 4 online – Deutsch-Test für den Beruf](https://deutsch-mit-dennis.de/simulation/dtb-b1-4/): DTB B1 Modelltest 4 kostenlos online: schriftlich und mündlich, mit Uhr, Punkten und Lösungen – Lesen, Hören, Sprachbausteine, Schreiben, Sprechen.
@@ -1090,7 +1090,7 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [telc B2 Modelltest 2 online – kostenlose Probeprüfung](https://deutsch-mit-dennis.de/simulation/telc-b2-2/): telc B2 Modelltest 2 kostenlos online: schriftlich und mündlich, mit Uhr, Punkten und Lösungen – Lesen, Hören, Schreiben, Sprechen.
 - [telc B2 Modelltest online – kostenlose Probeprüfung](https://deutsch-mit-dennis.de/simulation/telc-b2/): telc B2 Modelltest 1 kostenlos online: schriftlich und mündlich, mit Uhr, Punkten und Lösungen – Lesen, Hören, Schreiben, Sprechen.
 
-## Lernspiele
+### Lernspiele
 - [Formulare ausfüllen üben: Formular-Profi](https://deutsch-mit-dennis.de/spiele/alltag-formular/): Sortierspiel: Angaben und Abkürzungen in den richtigen Korb steuern – PLZ, Familienstand, z. Hd. … Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf…
 - [Wort-Sprint Alltag – Deutsch mit Dennis](https://deutsch-mit-dennis.de/spiele/alltag-sprint/): Hau den Maulwurf: Das passende Wort taucht auf – schnell antippen! Fünf Alltagsthemen. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
 - [Wo bin ich? – Deutsch mit Dennis](https://deutsch-mit-dennis.de/spiele/alltag-wo/): Fangspiel: Du hörst oder liest einen Satz – fang den richtigen Ort mit dem Korb! Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
@@ -1126,32 +1126,32 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Wechselpräpositionen üben: Wo oder wohin?](https://deutsch-mit-dennis.de/spiele/wowohin/): Räum das Zimmer auf – und übe Wechselpräpositionen mit Akkusativ und Dativ. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
 - [Zahlen auf Deutsch hören: Zahlen-Ohr – Deutsch mit Dennis](https://deutsch-mit-dennis.de/spiele/zahlen/): Hör genau hin: Uhrzeiten, Preise, Telefonnummern – wie im DTZ. Lernspiel A1–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
 
-## Sprachbausteine (telc)
+### Sprachbausteine (telc)
 - [Sprachbausteine üben: telc B2 und DTB B2](https://deutsch-mit-dennis.de/sprachbausteine/): Lückentexte im Stil der Prüfung für telc Deutsch B2 und den Deutsch-Test für den Beruf B2 – Grammatik, Konnektoren und feste Verbindungen, mit…
 
-## telc B2 Sprechen
+### telc B2 Sprechen
 - [Sprechen üben für telc Deutsch B2 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/telc-b2-sprechen/): Mündliche Prüfung telc B2 üben: Präsentation, Diskussion und gemeinsam etwas planen – mit immer neuen Aufgaben, Timer, Redemitteln und Checkliste.
 
-## Üben
+### Üben
 - [Deutsch üben: Grammatik, Wörter, Sprechen, Schreiben, Hören](https://deutsch-mit-dennis.de/ueben/): Fünf Bereiche zum Üben: Grammatik, Wörter und Verben, Sprechen, Schreiben, Hören und Diktat – mit sofortiger Rückmeldung, kostenlos, ohne Anmeldung.
 - [Schreiben A2 und B1: Satz verbessern, Nachricht beantworten](https://deutsch-mit-dennis.de/ueben/schreiben/): Schreiben für DTZ und telc B1 üben: 20 Sätze verbessern, 8 Nachrichten beantworten, mit Muster zum Vergleichen. Kostenlos.
 - [telc B2 mündliche Prüfung und DTB B2 Sprechen: Beispiele](https://deutsch-mit-dennis.de/ueben/sprechen/b2/): 24 Sprechaufgaben B2 mit Musterantwort: Beispiele für die mündliche Prüfung telc Deutsch B2 (Teil 1–3) und DTB B2 Sprechen – kostenlos.
 
-## Über mich
+### Über mich
 - [Dennis Prudnikau: DaZ-Lehrer und Prüfer](https://deutsch-mit-dennis.de/ueber-mich/): Dennis Prudnikau: Deutschlehrer seit 2017, Prüfer für DTZ, telc und DTB, vom BAMF zugelassene Lehrkraft für Integrations- und Berufssprachkurse.
 
-## Unregelmäßige Verben
+### Unregelmäßige Verben
 - [Unregelmäßige Verben: Liste mit Perfekt](https://deutsch-mit-dennis.de/verben/): 136 unregelmäßige Verben von A1 bis B2 mit Präsens, Präteritum, Perfekt (haben oder sein) und Beispielsatz – mit Suche und Quiz. Kostenlos.
 
-## Videos
+### Videos
 - [Deutsch lernen mit Videos: Erklärvideos](https://deutsch-mit-dennis.de/videos/): Kurze Erklärvideos von Dennis: der, die, das, Grammatik, DTZ und B1-Prüfung, Leben in Deutschland. Kostenlos auf YouTube, nach Thema sortiert.
 
-## Prüfungsvorbereitung
+### Prüfungsvorbereitung
 - [DTB B1 Vorbereitung: Aufbau, Zeiten, Strategien](https://deutsch-mit-dennis.de/vorbereitung/dtb-b1/): DTB B1 – Deutsch-Test für den Beruf: Aufbau, Zeiten und Punkte, Strategien und Fallen für jeden Teil, Redemittel, typische Fehler und 4-Wochen-Lernplan…
 - [DTB B2 Vorbereitung: Aufbau, Zeiten, Strategien](https://deutsch-mit-dennis.de/vorbereitung/dtb-b2/): DTB B2 – Deutsch-Test für den Beruf: Aufbau, Zeiten und Punkte, Strategien und Fallen für jeden Teil, Redemittel, typische Fehler und 4-Wochen-Lernplan…
 - [Prüfung vorbereiten: telc B1, telc B2, DTB](https://deutsch-mit-dennis.de/vorbereitung/): Aufbau, Strategien und typische Fallen für jeden Prüfungsteil bei telc B1, telc B2 und DTB, mit Mini-Übungen, Redemitteln und 4-Wochen-Lernplan.
 - [telc B1 Vorbereitung: Aufbau, Zeiten, Strategien](https://deutsch-mit-dennis.de/vorbereitung/telc-b1/): telc Deutsch B1 (Zertifikat Deutsch): Aufbau, Zeiten und Punkte, Strategien und Fallen für jeden Teil, Redemittel, typische Fehler und 4-Wochen-Lernplan…
 - [telc B2 Vorbereitung: Aufbau, Zeiten, Strategien](https://deutsch-mit-dennis.de/vorbereitung/telc-b2/): telc Deutsch B2: Aufbau, Zeiten und Punkte, Strategien und Fallen für jeden Teil, Redemittel, typische Fehler und 4-Wochen-Lernplan – kostenlos.
 
-## Witz des Tages
+### Witz des Tages
 - [Witz des Tages: deutsche Witze mit Erklärung](https://deutsch-mit-dennis.de/witz/): Jeden Tag ein neuer deutscher Witz mit Niveau und einer Erklärung in einfachem Deutsch: Warum ist das lustig? Mit Übersetzung in viele Sprachen.

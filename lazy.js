@@ -95,7 +95,7 @@ window.DMLazy = (() => {
     "b2-woerter-data.js?v=20261117w"
   ],
   "wb1": [
-    "b1-woerter-data.js?v=20261117w"
+    "b1-woerter-data.js?v=20261220a"
   ],
   "wdtz": [
     "dtz-woerter-data.js?v=20261117w"

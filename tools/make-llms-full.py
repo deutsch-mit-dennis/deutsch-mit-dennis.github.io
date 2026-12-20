@@ -67,7 +67,7 @@ def main():
            f'Automatisch aus der Sitemap erzeugt ({sum(len(v) for v in groups.values())} Seiten, dazu {pdfs} Arbeitsblätter als PDF). '
            'Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.', '']
     for name, items in groups.items():
-        out.append(f'## {name}')
+        out.append(f'### {name}')
         out += [f'- [{t}]({u})' + (f': {d}' if d else '') for t, u, d in items]
         out.append('')
     text = '\n'.join(out).rstrip() + '\n'

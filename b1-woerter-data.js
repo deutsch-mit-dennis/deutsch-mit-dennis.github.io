@@ -185,6 +185,6 @@ window.DM.woerter.b1 = {"pdf":"material/arbeitsblaetter/b1-wortliste-pruefungsth
 {"k":"A","w":"gerecht","q":"gerecht","f":"Gegenteil: ungerecht","b":"Das finde ich nicht gerecht."},
 {"k":"A","w":"sozial","q":"sozial","f":"Gegenteil: unsozial","b":"Sie arbeitet in einem sozialen Beruf."},
 {"k":"F","w":"den <n>Müll</n> <v>trennen</v>","b":"In Deutschland trennt man den Müll."},
-{"k":"F","w":"<n>Energie</n> <v>sparen</v>","b":"Mit LED-Lampen kann man Energie sparen."},
+{"k":"F","w":"<n>Energie</n> <v>sparen</v>","b":"Mit neuen Lampen kann man Energie sparen."},
 {"k":"F","w":"an einer <n>Demonstration</n> <v>teilnehmen</v>","b":"Viele Schüler nehmen an der Demonstration teil."},
 {"k":"F","w":"zur <n>Wahl</n> <v>gehen</v>","b":"Gehst du am Sonntag zur Wahl?"}]}]};

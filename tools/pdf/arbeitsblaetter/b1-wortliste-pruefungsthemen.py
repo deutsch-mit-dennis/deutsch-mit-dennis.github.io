@@ -217,7 +217,7 @@ THEMEN = [
         ("A", "sozial", "Gegenteil: unsozial", "Sie arbeitet in einem sozialen Beruf."),
     ], [
         (f"den {N('Müll')} {V('trennen')}", "In Deutschland trennt man den Müll."),
-        (f"{N('Energie')} {V('sparen')}", "Mit LED-Lampen kann man Energie sparen."),
+        (f"{N('Energie')} {V('sparen')}", "Mit neuen Lampen kann man Energie sparen."),
         (f"an einer {N('Demonstration')} {V('teilnehmen')}", "Viele Schüler nehmen an der Demonstration teil."),
         (f"zur {N('Wahl')} {V('gehen')}", "Gehst du am Sonntag zur Wahl?"),
     ]),
