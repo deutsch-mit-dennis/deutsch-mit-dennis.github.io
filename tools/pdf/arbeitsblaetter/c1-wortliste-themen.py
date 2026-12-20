@@ -1,5 +1,6 @@
-# Wortliste C1 nach Themen (200 Wörter in 8 Themen) – Quelle für c1-woerter-data.js und das Spiel „Wörter wischen“
-# Nur Daten: Es gibt (noch) kein PDF und keine C1-Wörter-Seite. Wörter NUR hier ändern, dann:
+# Wortliste C1 nach Themen (200 Wörter in 8 Themen) + Karteikarten zum Ausschneiden
+# Quelle für das PDF, c1-woerter-data.js und das Spiel „Wörter wischen“. Wörter NUR hier ändern, dann:
+#   py -X utf8 tools/pdf/arbeitsblaetter/c1-wortliste-themen.py  ->  material/arbeitsblaetter/c1-wortliste-themen.pdf
 #   py -X utf8 tools/b2-woerter-export.py c1   ->  c1-woerter-data.js  (DM.woerter.c1)
 #   py -X utf8 tools/build-karten.py           ->  spiele/karten/c1.json
 # Regeln: echtes C1 (kein Wort aus der A1-, DTZ-, B1- oder B2-Liste), Zahlen im Beispielsatz ausgeschrieben
@@ -9,8 +10,18 @@ SLUG = "c1-wortliste-themen"
 TITLE = "C1-Wortliste nach Themen"
 LEVEL = "C1"
 
-N = lambda t: t  # Nomen in Verbindungen (der Export ersetzt das durch <n>…</n>)
-V = lambda t: t  # Verb in Verbindungen (der Export ersetzt das durch <v>…</v>)
+import os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from arbeitsblatt_lib import *
+from arbeitsblatt_lib import LINE, MUTED
+from reportlab.platypus import Table, TableStyle
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.enums import TA_CENTER
+
+ART = {"der": "#2341B5", "die": "#C2362B", "das": "#1D7A45"}
+N = lambda t: f'<b><font color="#2341B5">{t}</font></b>'  # Nomen in Verbindungen (der Web-Export nimmt <n>…</n>)
+V = lambda t: f'<b><font color="#C2362B">{t}</font></b>'  # Verb in Verbindungen (der Web-Export nimmt <v>…</v>)
 
 # Eintrag: (Wortart, Wort, Formen, Beispielsatz, Erklärung)
 # N = Nomen (Artikel + Plural), V = Verb (Präsens 3. Pers. · Perfekt), A = Adjektiv (Gegenteil / Steigerung),
@@ -174,7 +185,7 @@ THEMEN = [
         ("V", "bewilligen", "bewilligt · hat bewilligt", "Die Krankenkasse hat die Reha nach langem Warten bewilligt.", "Einen Antrag genehmigen, besonders bei Geld oder Leistungen."),
         ("V", "haften (für + Akk.)", "haftet · hat gehaftet", "Wer haftet für den Schaden am Mietwagen?", "Für einen Schaden verantwortlich sein und dafür bezahlen müssen."),
         ("V", "vorladen", "lädt vor · hat vorgeladen", "Der Zeuge wurde für Dienstag vor Gericht vorgeladen.", "Jemanden offiziell auffordern, zu einem Gericht oder einer Behörde zu kommen."),
-        ("A", "rechtskräftig", "ohne Steigerung", "Das Urteil ist inzwischen rechtskräftig.", "Endgültig gültig, weil man nicht mehr dagegen vorgehen kann."),
+        ("A", "rechtskräftig", "ohne Steigerung", "Das Urteil ist inzwischen rechtskräftig.", "Endgültig wirksam, weil man nicht mehr dagegen vorgehen kann."),
         ("A", "unzulässig", "Gegenteil: zulässig", "Das Gericht erklärte die Klage für unzulässig.", "Nach den Regeln nicht erlaubt."),
         ("A", "rechtswidrig", "Gegenteil: rechtmäßig", "Das Gericht stufte die Überwachung als rechtswidrig ein.", "Gegen das Recht oder ein Gesetz verstoßend."),
     ], [
@@ -240,12 +251,193 @@ THEMEN = [
     ], []),
 ]
 
-# Schwierige Wörter für gedruckte Karteikarten: (Thema-Index, Wort) - für C1 (noch) keine, es gibt kein PDF
-KARTEN = []
+# 24 schwierige Wörter für die gedruckten Karteikarten: (Thema-Index, Wort genau wie in der Liste)
+KARTEN = [
+    (0, "die Fluktuation"), (0, "priorisieren"), (0, "unabdingbar"),
+    (1, "die Stichprobe"), (1, "widerlegen"), (1, "fundiert"),
+    (2, "die Teilhabe"), (2, "benachteiligen"), (2, "mündig"),
+    (3, "der Raubbau"), (3, "eindämmen"), (3, "verheerend"),
+    (4, "die Deutungshoheit"), (4, "suggerieren"), (4, "tendenziös"),
+    (5, "der Ermessensspielraum"), (5, "anfechten"), (5, "rechtskräftig"),
+    (7, "infolgedessen"), (7, "gleichwohl"), (7, "zumal"),
+    (7, "sofern"), (7, "geschweige denn"), (7, "mithin"),
+]
 
 KURZ = ["Arbeit und Führung", "Wissenschaft", "Gesellschaft", "Umwelt", "Medien", "Recht und Verwaltung",
         "Nomen-Verb-Verbindungen", "Konnektoren"]
 
+st["wl"] = ParagraphStyle("wl", parent=st["cell"], fontSize=9.5, leading=11.5)
+st["wls"] = ParagraphStyle("wls", parent=st["cell"], fontSize=9, leading=11, textColor=MUTED)
+st["wle"] = ParagraphStyle("wle", parent=st["cell"], fontSize=8.5, leading=10.5, textColor=MUTED)
+st["kf"] = ParagraphStyle("kf", fontName="Atk-B", fontSize=12.5, leading=15, alignment=TA_CENTER)
+st["kh"] = ParagraphStyle("kh", fontName="Atk", fontSize=8, leading=10, textColor=MUTED, alignment=TA_CENTER)
+st["kb"] = ParagraphStyle("kb", fontName="Atk", fontSize=8, leading=9.6, alignment=TA_CENTER)
+st["kbs"] = ParagraphStyle("kbs", fontName="Atk", fontSize=7.5, leading=9, textColor=MUTED, alignment=TA_CENTER)
+
+TS = [
+    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+    ("LINEBELOW", (0, 0), (-1, -1), 0.4, LINE),
+    ("TOPPADDING", (0, 0), (-1, -1), 1.8), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.8),
+    ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+    ("BACKGROUND", (0, 0), (-1, 0), SOFT),
+]
+
+
+def wort(kind, w):
+    """Wort fett, Artikel farbig (der blau · die rot · das grün)."""
+    if kind == "N":
+        parts = []
+        for chunk in w.split(" / "):
+            art, rest = chunk.split(" ", 1)
+            sp = '&nbsp;' if len(rest) < 18 else ' '  # sehr lange Wörter dürfen nach dem Artikel umbrechen
+            parts.append(f'<font color="{ART[art]}">{art}</font>{sp}{rest}')
+        return "<b>" + " / ".join(parts) + "</b>"
+    return f"<b>{w}</b>"
+
+
+def beispiel(ex, erkl):
+    """Beispielsatz, darunter die kurze deutsche Erklärung (grau)."""
+    return [R(ex, "wl"), R(erkl, "wle")]
+
+
+def wortliste(eintraege, formen_kopf):
+    rows = [[R("", "wl"), R("<b>Wort</b>", "wl"), R(f"<b>{formen_kopf}</b>", "wl"),
+             R("<b>Beispielsatz · Bedeutung</b>", "wl")]]
+    for kind, w, f, ex, erkl in eintraege:
+        rows.append([R(sym("☐"), "wl"), R(wort(kind, w), "wl"), R(f, "wls"), beispiel(ex, erkl)])
+    t = Table(rows, colWidths=[6 * mm, 42 * mm, 38 * mm, 88 * mm], repeatRows=1)
+    t.setStyle(TableStyle(TS))
+    return t
+
+
+def verbindungen(nvv, mit_haken):
+    if mit_haken:
+        rows = [[R("", "wl"), R("<b>Verbindung</b>", "wl"), R("<b>Beispielsatz · Bedeutung</b>", "wl")]]
+        rows += [[R(sym("☐"), "wl"), R(v, "wl"), beispiel(ex, erkl)] for v, ex, erkl in nvv]
+        t = Table(rows, colWidths=[6 * mm, 62 * mm, 106 * mm], repeatRows=1)
+        # etwas enger, damit alle 25 Verbindungen auf eine Seite passen
+        t.setStyle(TableStyle(TS + [("TOPPADDING", (0, 0), (-1, -1), 1.2), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.2)]))
+        return t
+    t = Table([[R(v, "wl"), beispiel(ex, erkl)] for v, ex, erkl in nvv], colWidths=[62 * mm, 92 * mm])
+    t.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LINEBELOW", (0, 0), (-1, -2), 0.4, LINE),
+        ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+    ]))
+    return t
+
+
+def themenblock(nr, name, eintraege, nvv):
+    if not eintraege:  # Thema nur aus festen Verbindungen
+        return [R(f"{nr} · {name}", "h2"),
+                R(f"{len(nvv)} feste Verbindungen · Nomen blau, Verb rot · Hake ab, was du sicher kannst.", "small"),
+                verbindungen(nvv, True)]
+    if eintraege[0][0] == "K":
+        return [R(f"{nr} · {name}", "h2"),
+                R(f"{len(eintraege)} Konnektoren mit Satzstellung · Hake ab, was du sicher kannst.", "small"),
+                wortliste(eintraege, "Satzstellung")]
+    head = [R(f"{nr} · {name}", "h2"),
+            R(f"{len(eintraege)} Wörter + {len(nvv)} feste Verbindungen · Hake ab, was du sicher kannst.", "small")]
+    nvbox = box([R("Feste Nomen-Verb-Verbindungen", "h3"), verbindungen(nvv, False)], NOTE, GELB)
+    return head + [wortliste(eintraege, "Plural / Formen"), Spacer(1, 6), KeepTogether(nvbox)]
+
+
+s = [
+    R("C1 · Wortschatz · Wortliste zum Lernen", "kick"),
+    R(TITLE, "h1"),
+    R("200 Wörter und Wendungen für telc Deutsch C1, Goethe-Zertifikat C1 und das Studium: sechs Themen "
+      "mit Artikel, Plural, Verbformen, Beispielsatz und kurzer Erklärung auf Deutsch, dazu Nomen-Verb-Verbindungen "
+      "und gehobene Konnektoren. "
+      "Am Ende: 24 Karteikarten zum Ausschneiden.", "lead"),
+    box(R(
+        f"<b>So lernst du:</b> Nomen immer <b>mit Artikel und Plural</b> "
+        f'(<font color="{ART["der"]}"><b>der</b></font> blau · <font color="{ART["die"]}"><b>die</b></font> rot · '
+        f'<font color="{ART["das"]}"><b>das</b></font> grün). Bei Verben auf <b>Präposition und Perfekt</b> achten, '
+        f"bei Konnektoren auf die <b>Satzstellung</b>. Decke die Beispielsätze ab, bilde eigene Sätze und hake "
+        f"{sym('☐')} ab, was sitzt.",
+        "cell"),
+        NOTE, GELB),
+]
+for i, (name, eintraege, nvv) in enumerate(THEMEN, 1):
+    if i > 1:
+        s.append(PageBreak())
+    s += themenblock(i, name, eintraege, nvv)
+
+# ---------- Karteikarten ----------
+lookup = {(ti, e[1]): e for ti, (_, es, _) in enumerate(THEMEN) for e in es}
+
+
+def front(ti, w):
+    kind, word, forms, ex, erkl = lookup[(ti, w)]
+    if kind == "N":
+        lemma, frage = word.split(" ", 1)[1], "Artikel? Plural? Bedeutung?"
+    elif kind == "V":
+        lemma, frage = word.split(" (")[0], "Bedeutung? Perfekt?"
+    elif kind == "K":
+        lemma, frage = word, "Bedeutung? Satzstellung?"
+    else:
+        # nach dem Gegenteil nur fragen, wenn die Rückseite eins nennt
+        lemma = word.split(" (")[0]
+        frage = "Bedeutung? Gegenteil?" if forms.startswith("Gegenteil") else "Bedeutung?"
+    return [R(KURZ[ti], "kh"), Spacer(1, 3), R(lemma, "kf"), Spacer(1, 3), R(frage, "kh")]
+
+
+def back(ti, w):
+    kind, word, forms, ex, erkl = lookup[(ti, w)]
+    return [R(wort(kind, word) + f" · {forms}", "kb"), R(erkl, "kbs"), Spacer(1, 1.5), R(f"<i>{ex}</i>", "kb")]
+
+
+CW, CH = 58 * mm, 28 * mm
+
+
+def kartenseite(cells_fn, mirror):
+    data = []
+    for r in range(8):
+        row = [cells_fn(*KARTEN[r * 3 + c]) for c in range(3)]
+        data.append(row[::-1] if mirror else row)
+    t = Table(data, colWidths=[CW] * 3, rowHeights=[CH] * 8)
+    t.setStyle(TableStyle([
+        ("GRID", (0, 0), (-1, -1), 0.6, MUTED, None, (3, 3)),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+        ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+    ]))
+    return t
+
+
+def kartenkopf(titel, hinweis):
+    """Gleich hoher Kopf auf Vorder- und Rückseite, damit die Karten beim Duplexdruck deckungsgleich liegen."""
+    t = Table([[[R(titel, "h3"), R(hinweis, "small")]]], colWidths=[174 * mm], rowHeights=[17 * mm])
+    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                           ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+    return t
+
+
+def karten_passen():
+    """Jede Kartenseite muss in 58 × 28 mm passen (sonst würde der Text über den Schnittrand laufen)."""
+    zu_gross = []
+    for ti, w in KARTEN:
+        for fn in (front, back):
+            h = sum(f.wrap(CW - 8, CH)[1] for f in fn(ti, w)) + 4
+            if h > CH:
+                zu_gross.append(f"{w} ({fn.__name__}: {h / mm:.1f} mm)")
+    if zu_gross:
+        raise SystemExit("Karte zu voll: " + ", ".join(zu_gross))
+
+
+s += [
+    PageBreak(),
+    kartenkopf(f"Karteikarten zum Ausschneiden · Vorderseite {sym('✂')}",
+               "Doppelseitig drucken (an der langen Kante spiegeln) – dann liegt die Rückseite genau hinter der Vorderseite. "
+               "Oder einseitig drucken und die Karten zusammenkleben."),
+    kartenseite(front, False),
+    PageBreak(),
+    kartenkopf(f"Karteikarten zum Ausschneiden · Rückseite {sym('✂')}",
+               "Die Spalten sind gespiegelt, damit sie beim doppelseitigen Druck passen."),
+    kartenseite(back, True),
+]
+
 if __name__ == "__main__":
-    n = sum(len(e) + len(p) for _, e, p in THEMEN)
-    print(f"{TITLE}: {len(THEMEN)} Themen, {n} Einträge – nur Datenquelle, kein PDF. Export: py -X utf8 tools/b2-woerter-export.py c1")
+    karten_passen()
+    build(SLUG, TITLE, LEVEL, s)

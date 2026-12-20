@@ -369,7 +369,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 180 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ### Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2, ohne Anmeldung: mit Musik, Kurs, Übungen, Spielen und Lesebüchern. Dazu Prüfungstraining für DTZ, telc und DTB.
@@ -1044,7 +1044,7 @@ Automatisch aus der Sitemap erzeugt (703 Seiten, dazu 179 Arbeitsblätter als PD
 - [Arbeitsblätter Deutsch A2 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/a2/): 36 kostenlose Arbeitsblätter Deutsch A2 als PDF: Aushänge im Wohnhaus verstehen, DTZ Lesen Teil 4, DTZ Lesen, DTZ Hören Teil 1 und 2 und mehr – mit…
 - [Arbeitsblätter Deutsch B1 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/b1/): 34 kostenlose Arbeitsblätter Deutsch B1 als PDF: DTZ Lesen Teil 1, DTZ Lesen Teil 4, DTZ Lesen, DTZ Hören Teil 1 und 2 und mehr – mit Lösungen.
 - [telc B2 und DTB B2 Übungen als PDF – kostenlos](https://deutsch-mit-dennis.de/material/b2/): 32 kostenlose PDFs für B2: telc B2 Sprachbausteine (Grammatik, Wortschatz), Lesen, Hören, B2-Wortliste und DTB B2 – mit Lösungen.
-- [Arbeitsblätter Deutsch PDF kostenlos: A1 bis B2](https://deutsch-mit-dennis.de/material/): 145 kostenlose Arbeitsblätter Deutsch als PDF von A1 bis B2: Grammatik, Wortschatz, Sprechen, Lesen, Hören und Prüfung (DTZ, telc, DTB) – mit Lösungen.
+- [Arbeitsblätter Deutsch PDF kostenlos: A1 bis B2](https://deutsch-mit-dennis.de/material/): 146 kostenlose Arbeitsblätter Deutsch als PDF von A1 bis B2: Grammatik, Wortschatz, Sprechen, Lesen, Hören und Prüfung (DTZ, telc, DTB) – mit Lösungen.
 
 ### Mikula
 - [Mikula sucht den Weg nach Hause – Hörtexte zum Buch](https://deutsch-mit-dennis.de/mikula-buch/): Kostenlose Hörtexte zum Übungsbuch „Mikula sucht den Weg nach Hause“ (A1–B1): Geschichten und Wörter zum Anhören – im Browser, ohne Anmeldung.

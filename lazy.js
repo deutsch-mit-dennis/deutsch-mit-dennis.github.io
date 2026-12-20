@@ -104,7 +104,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "wc1": [
-    "c1-woerter-data.js?v=20261220a"
+    "c1-woerter-data.js?v=20261220c"
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
