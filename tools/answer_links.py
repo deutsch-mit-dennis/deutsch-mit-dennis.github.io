@@ -32,17 +32,23 @@ ANSWERS = {  # slug -> short link text
     'akkusativ-oder-dativ': 'Akkusativ oder Dativ? Der Unterschied',
     'hoerverstehen-b1-ueben': 'Hörverstehen B1 üben: so geht es',
     'bewerbung-auf-deutsch-schreiben': 'Bewerbung auf Deutsch schreiben',
+    'lid-fragen-anzahl-und-bestehen': 'Leben in Deutschland: Wie viele Fragen richtig?',
+    'einbuergerungstest-kosten': 'Was kostet der Einbürgerungstest?',
+    'telc-b1-punkte-bestehen': 'telc B1: Wie viele Punkte zum Bestehen?',
+    'dtz-punkte-b1-bestehen': 'DTZ: Wie viele Punkte für B1?',
+    'telc-b1-kosten-und-wiederholung': 'telc B1: Kosten und Wiederholung',
 }
 # exam / section id -> matching answer pages
 TOPIC = {
-    'dtz': ['dtz-pruefung-online-ueben', 'wie-lange-dauert-der-dtz', 'dtz-muendliche-pruefung-ablauf', 'dtz-ergebnis-und-wiederholung',
+    'dtz': ['dtz-pruefung-online-ueben', 'dtz-punkte-b1-bestehen', 'wie-lange-dauert-der-dtz', 'dtz-muendliche-pruefung-ablauf', 'dtz-ergebnis-und-wiederholung',
             'dtz-schreiben-brief-muster', 'dtz-oder-telc-b1-unterschied'],
-    'lid': ['leben-in-deutschland-test-kostenlos-ueben', 'einbuergerung-deutschkenntnisse-test'],
-    'telc-b1': ['telc-b1-modelltest-kostenlos', 'dtz-oder-telc-b1-unterschied', 'hoerverstehen-b1-ueben'],
+    'lid': ['leben-in-deutschland-test-kostenlos-ueben', 'lid-fragen-anzahl-und-bestehen', 'einbuergerungstest-kosten', 'einbuergerung-deutschkenntnisse-test'],
+    'telc-b1': ['telc-b1-modelltest-kostenlos', 'telc-b1-punkte-bestehen', 'telc-b1-kosten-und-wiederholung', 'dtz-oder-telc-b1-unterschied', 'hoerverstehen-b1-ueben'],
     'telc-b2': ['telc-b2-pruefung-ueben'],
     'dtb-b1': ['dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf'],
     'dtb-b2': ['dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf'],
-    'pruefung': ['dtz-pruefung-online-ueben', 'dtz-ergebnis-und-wiederholung', 'leben-in-deutschland-test-kostenlos-ueben', 'einbuergerung-deutschkenntnisse-test',
+    'pruefung': ['dtz-pruefung-online-ueben', 'dtz-punkte-b1-bestehen', 'dtz-ergebnis-und-wiederholung', 'leben-in-deutschland-test-kostenlos-ueben',
+                 'lid-fragen-anzahl-und-bestehen', 'einbuergerungstest-kosten', 'einbuergerung-deutschkenntnisse-test', 'telc-b1-punkte-bestehen',
                  'telc-b1-modelltest-kostenlos', 'telc-b2-pruefung-ueben', 'dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf', 'dtz-schreiben-brief-muster',
                  'wie-lange-dauert-der-dtz', 'dtz-muendliche-pruefung-ablauf', 'dtz-oder-telc-b1-unterschied'],
     'berufe': ['was-sind-sie-von-beruf', 'bewerbung-auf-deutsch-schreiben'],
@@ -83,6 +89,9 @@ PACKAGE_FOR = {
     'dtb-b1-b2-ablauf': 'b2-beruf-redemittel',
     'wie-lange-dauert-der-dtz': 'dtz-komplettpaket',
     'dtz-muendliche-pruefung-ablauf': 'dtz-sprechen-schreiben-8',
+    'dtz-punkte-b1-bestehen': 'dtz-komplettpaket',
+    'lid-fragen-anzahl-und-bestehen': 'lid-lernheft',
+    'einbuergerungstest-kosten': 'lid-lernheft',
 }
 _PKG = None
 

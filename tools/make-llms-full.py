@@ -5,6 +5,7 @@ index.html of each URL. Run after build-sitemap.js; make-share-pages.py calls it
 Usage: py -X utf8 tools/make-llms-full.py
 """
 import html
+import json
 import os
 import re
 from collections import OrderedDict
@@ -41,6 +42,33 @@ def meta(path):
     return clean(t.group(1) if t else ''), clean(d.group(1) if d else '')
 
 
+def exam_faq():
+    """FAQ of every /pruefungsinfo/<id>/ page (its FAQPage JSON-LD = visible questions, facts from pruefung-fakten.js)."""
+    out, base = [], os.path.join(R, 'pruefungsinfo')
+    for d in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        f = os.path.join(base, d, 'index.html')
+        if not os.path.isfile(f):
+            continue
+        h = open(f, encoding='utf-8').read()
+        if 'noindex' in (re.search(r'<meta name="robots" content="([^"]*)"', h) or [None, ''])[1]:
+            continue
+        title, _ = meta(f)
+        stand = re.search(r'Stand: (\d{2}\.\d{2}\.\d{4})', h)
+        qa = []
+        for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+            try:
+                j = json.loads(blk)
+            except ValueError:
+                continue
+            for x in (j.get('@graph') or [j]) if isinstance(j, dict) else []:
+                if x.get('@type') == 'FAQPage':
+                    qa += [(q['name'], q['acceptedAnswer']['text']) for q in x.get('mainEntity', [])]
+        if qa:
+            out += ['', f'#### {title} – Stand: {stand.group(1) if stand else "-"} – {SITE}/pruefungsinfo/{d}/']
+            out += [f'- {q} {a}' for q, a in qa]
+    return (['### Häufige Fragen zu den Prüfungen (aus den Prüfungsinfos, mit Quellen auf der jeweiligen Seite)'] + out + ['']) if out else []
+
+
 def main():
     sm = open(os.path.join(R, 'sitemap.xml'), encoding='utf-8').read()
     locs = re.findall(r'<loc>(.*?)</loc>', sm)
@@ -61,6 +89,7 @@ def main():
     # answers with facts and sources (long, so not in llms.txt): written by tools/make-answer-pages.py
     fa = os.path.join(R, 'tools', 'llms-antworten.md')
     facts = ['---', '', open(fa, encoding='utf-8').read().rstrip(), ''] if os.path.exists(fa) else []
+    facts += exam_faq()
     if facts:  # the short answer list in llms.txt would repeat the detailed one from llms-antworten.md
         base = re.sub(r'\n*<!-- antworten:start.*?<!-- antworten:end -->\n*', '\n\n', base, flags=re.S).strip()
     out = [base, ''] + facts + ['---', '', '# Alle Seiten (vollständige Liste)', '',

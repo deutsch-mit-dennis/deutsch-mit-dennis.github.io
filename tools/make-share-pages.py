@@ -155,6 +155,11 @@ def faq_ld(faq):
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
 
 
+# route -> 3D picture of the page head (site.js HEAD_ART), for <link rel="preload"> on the hub copies
+HEAD_ART = {k: v for k, v in re.findall(r"'?([\w/-]+)'?: \['([\w-]+)', '\w+'\]",
+            re.search(r'const HEAD_ART = \{(.*?)\};', open(os.path.join(R, 'site.js'), encoding='utf-8').read()).group(1))}
+
+
 def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
     """Copy of the app for one section (see module docstring).
     extra_html: readable content for the <noscript> part (bots without JavaScript); extra_ld: more JSON-LD blocks;
@@ -166,6 +171,10 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
     if kz and kz.get('ld'):
         extra_ld = (extra_ld or []) + [{'@context': 'https://schema.org', **kz['ld'], 'url': url, 'inLanguage': 'de', 'isAccessibleForFree': True,
                                         'author': {'@id': f'{SITE}/#dennis'}, 'provider' if kz['ld']['@type'] == 'Course' else 'publisher': {'@id': f'{SITE}/#org'}}]
+        if kz['ld']['@type'] == 'Course':  # Google course snippet: name + description + provider; free, online (2026-12-21)
+            extra_ld[-1] = {**extra_ld[-1], 'description': kz['ld'].get('description') or seo_desc(desc),
+                            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR', 'category': 'Free'},
+                            'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'online'}}
     if faq:
         extra_ld = (extra_ld or []) + [faq_ld(faq)]
         qa = ''.join(f'<p><strong>{e(q)}</strong><br>{e(a)}</p>' for q, a in faq)  # author line: under the H1 (dm-kurz-tpl)
@@ -178,7 +187,10 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
     # not the day of the generator run (a build is no content check)
     # a FAQ answer with its own (newer) fact date counts too: /lid/ "25 Euro … Stand: 25.11.2026"
     mod = max([iso_day(kz['stand'])] + [iso_day(d) for _, a in (faq or []) for d in re.findall(r'Stand[^:]{0,30}: (\d\d\.\d\d\.\d{4})', a)]) if kz else MODIFIED
-    blocks = [with_modified(b, mod) for b in extra_ld or []]
+    ORG_REF = {'@type': 'EducationalOrganization', '@id': f'{SITE}/#org', 'name': 'Deutsch mit Dennis', 'url': f'{SITE}/'}
+    extra_ld = [({**b, 'description': b.get('description') or seo_desc(desc), 'provider': b.get('provider') or ORG_REF}
+                 if isinstance(b, dict) and b.get('@type') in ('LearningResource', 'Course') else b) for b in extra_ld or []]
+    blocks = [with_modified(b, mod) for b in extra_ld]
     if not any(isinstance(b, dict) and 'author' in b and 'dateModified' in b and b.get('@type') != 'FAQPage' for b in blocks):
         blocks.append({'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title,
                        'inLanguage': 'de', 'isPartOf': {'@id': f'{SITE}/#website'}, 'author': {'@id': f'{SITE}/#dennis'},
@@ -190,7 +202,11 @@ def stub(route, title, desc, img, extra_html='', extra_ld=None, faq=None):
                  '<script>window.DMKurzTpl=document.getElementById("dm-kurz-tpl")</script>\n')
     d = APP
     # base address for all relative links/files + open the right section (keeps an extra #part: /lieder/#a1 -> #lieder/a1)
-    d = swap(d, r'<head>\n', '<head>\n<base href="/">\n<script>(function(){var h=location.hash.slice(1);'
+    # hub pages: the 3D picture next to the H1 is the largest element (LCP) – fetch it right away instead of after
+    # core.js has drawn the page (same address as the <img> in site.js decorateHead, so it comes from the cache)
+    art = HEAD_ART.get(route)
+    pre = f'<link rel="preload" as="image" href="assets/3d/{art}.webp" fetchpriority="high">\n' if art else ''
+    d = swap(d, r'<head>\n', '<head>\n<base href="/">\n' + pre + '<script>(function(){var h=location.hash.slice(1);'
              'history.replaceState(null,"","/#%s"+(h?"/"+h:""))})()</script>\n' % route)
     d = swap(d, r'<title>.*?</title>', f'<title>{e(seo_title(title))}</title>')
     d = swap(d, r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(seo_desc(desc))}">')
@@ -230,6 +246,16 @@ P = json.loads(js.stdout)
 O = 'assets/og'
 card('Uhrzeit auf Deutsch: offiziell und im Alltag', '9:30 = neun Uhr dreißig = halb zehn. Regel, Bild-Uhr zum Anhören und Übungen mit Lösungen – A1, kostenlos.', os.path.join(R, O, 'uhrzeit.jpg'), kicker='Grammatik A1 · Deutsch mit Dennis')  # preview for /grammatik/uhrzeit/ (make-learn-pages.py)
 card('Deutsch lernen mit Dennis', 'Kostenlose Übungen von A0 bis B2 Beruf: Sprechen, Schreiben, Hören, DTZ- und B2-Training, Lieder. Ohne Anmeldung.', os.path.join(R, O, 'start.jpg'), kicker='DTZ-Prüfer · telc-Prüfer · vom BAMF zugelassene Lehrkraft')
+# area preview pictures for the readable pages (make-learn-pages.py / make-seo-pages.py use them when they exist), 2026-12-21
+card('Deutsche Grammatik üben: Regeln und Übungen', 'Verben, Zeiten, Artikel, Fälle und Sätze von A1 bis B2 – einfache Regel, Beispiele, typische Fehler und Übungen mit Lösungen. Kostenlos.',
+     os.path.join(R, O, 'grammatik.jpg'), kicker='Grammatik A1–B2 · Deutsch mit Dennis')
+card('Deutsch-Lektionen A1 bis B2', 'Lektionen für Alltag und Beruf: Wörter, Grammatik und Übungen mit Lösungen in jeder Lektion. Kostenlos, ohne Anmeldung.',
+     os.path.join(R, O, 'lektion.jpg'), kicker='Lektionen · Deutsch mit Dennis')
+card('Kurstagebuch Integrationskurs A1', 'Jeder Kurstag zum Nachlesen: Wörter, Redemittel und Regeln mit Übersetzungen in 8 Sprachen, Übungen für das Handy. Kostenlos.',
+     os.path.join(R, O, 'kurstagebuch.jpg'), kicker='Kurstagebuch · Deutsch mit Dennis')
+for _lv in ('A1', 'A2', 'B1', 'B2', 'C1'):
+    card(f'Deutsch lernen mit Liedern {_lv}', 'Eigene Lieder zum Mitsingen – jedes mit Liedtext, wichtigen Wörtern und Lückentext. Kostenlos.',
+         os.path.join(R, O, f'lieder-{_lv.lower()}.jpg'), kicker=f'Lieder {_lv} · Deutsch mit Dennis')
 GAMES = json.loads(subprocess.run(['node', os.path.join(R, 'tools', 'spiele-meta.js')], cwd=R, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
 N_SONGS = int(subprocess.run(['node', '-e', "global.window={};require('./lieder-data.js');console.log(window.DM.songs.length)"], cwd=R, capture_output=True, text=True, check=True).stdout)
 SECTIONS = [
@@ -355,10 +381,13 @@ GAME_KW = {
     'wowohin': 'Wechselpräpositionen üben', 'memory': 'Deutsch-Wortschatz A1–A2', 'dialog': 'Deutsch sprechen im Alltag',
     'brief': 'DTZ Brief schreiben üben', 'planen': 'DTZ Sprechen Teil 3 üben', 'b2-nvv': 'Nomen-Verb-Verbindungen üben',
     'b2-praep': 'Verben mit Präpositionen üben', 'b2-konnektor': 'Konnektoren üben', 'b2-redemittel': 'Redemittel B2 Beruf',
-    'b2-nominal': 'Nominalstil üben', 'b1-telefon': 'Telefonieren im Beruf üben', 'b1-stil': 'Formelle E-Mail oder locker?',
+    'b2-nominal': 'Nominalstil üben', 'b1-telefon': 'Telefonieren im Beruf üben', 'b1-stil': 'Formelle E-Mail schreiben üben',
     'tagesmix': 'B2-Prüfung täglich üben', 'lid-pruefung': 'Einbürgerungstest Quiz', 'lid-zeitstrahl': 'Deutsche Geschichte üben',
     'lid-staat': 'Politik in Deutschland üben', 'alltag-formular': 'Formulare ausfüllen üben',
     'berufe-a1': 'Berufe auf Deutsch üben',
+    # 2026-12-21: every game title names a search word + "üben"/"Spiel"
+    'alltag-sprint': 'Wortschatz Alltag üben', 'alltag-wo': 'Orte auf Deutsch üben', 'b1-bereiche': 'Wortschatz Beruf üben',
+    'b2-ablauf': 'Arbeitsabläufe auf Deutsch üben', 'b2-recht': 'Arbeitsrecht in Deutschland üben',
 }
 GAME_OG = {'berufe-a1': 'berufe.jpg', 'karteikarten': 'karteikarten.jpg'}  # own preview image instead of spiele.jpg
 _kk_n = sum(v['n'] for v in json.load(open(os.path.join(R, 'spiele', 'karten', 'index.json'), encoding='utf-8'))['levels'].values())
@@ -377,7 +406,10 @@ NEXT_TXT = {'basis': [('/grammatik/', 'Grammatik üben'), ('/challenge/', 'Tages
 
 def game_title(g):
     kw = GAME_KW.get(g['id'])
-    return f"{kw}: {g['title']}" if kw and len(kw) + len(g['title']) < 52 else (g['title'] if not kw else kw + ' – Lernspiel')
+    t = f"{kw}: {g['title']}" if kw and len(kw) + len(g['title']) < 52 else (g['title'] if not kw else kw + ' – Lernspiel')
+    if not re.search(r'[Ss]piel|[Üü]b|Quiz', t) and len(t) + len(' – Lernspiel') < 60:
+        t += ' – Lernspiel'
+    return t
 
 
 def game_html(g):
@@ -526,6 +558,7 @@ EXTRA_LD['berufe'] = [{'@context': 'https://schema.org', '@type': 'LearningResou
 # links to the answer pages /antworten/… (tools/answer_links.py, only pages that exist)
 sys.path.insert(0, os.path.join(R, 'tools'))
 from answer_links import answer_html  # noqa: E402
+from practice_links import practice_html  # teacher packages line on /vorbereitung/
 EXTRA['berufe'] += answer_html('berufe')
 # all model tests per exam (same grouping as the exam overview #pruefung, 2026-12-09): readable list + ItemList on /simulation/
 _SIMS = json.loads(subprocess.run(['node', '-e', "const fs=require('fs'),vm=require('vm');const c={};c.window=c;vm.createContext(c);"
@@ -647,8 +680,10 @@ if MK:
                        f'<h2>Alle {len(MK)} Folgen</h2>\n<ol>'
                        + ''.join(f'<li><b>Falsch:</b> {esc(i["wrong"])} – <b>Richtig:</b> {esc(i["right"])}<br>{esc(i.get("rule", ""))} {esc(i.get("explain", ""))}</li>\n'
                                  for i in sorted(MK, key=lambda i: i.get('n', 0)))
-                       + '</ol>\n<p>Mikula gibt es auch als Lernspiel: <a href="/spiele/mikula/">Mikula-Spiel</a>. '
-                       'Mehr typische Fehler üben: <a href="/grammatik/">Grammatik-Trainer</a> · <a href="/spiele/">Lernspiele</a>.</p>\n')
+                       + '</ol>\n<p>Mikula gibt es auch als Lernspiel: <a href="/spiele/mikula/">Mikula-Spiel</a>'
+                       + (' und als Übungsbuch: <a href="/mikula-buch/">Hörtexte zu „Mikula sucht den Weg nach Hause“</a>. '
+                          if os.path.exists(os.path.join(R, 'mikula-buch', 'index.html')) else '. ')
+                       + 'Mehr typische Fehler üben: <a href="/grammatik/">Grammatik-Trainer</a> · <a href="/spiele/">Lernspiele</a>.</p>\n')
 
 # --- sections that were (almost) empty without JavaScript (2026-11-25): same data as the app, no new facts ---
 NODE2 = r"""
@@ -736,7 +771,7 @@ def lb_og(b):
     sq = os.path.join(R, 'qa-out', f'_lb-{b["id"]}.jpg'); os.makedirs(os.path.dirname(sq), exist_ok=True)
     im.crop((0, h - w, w, h)).save(sq, quality=90)
     card(b['title'], f'Lesebuch Deutsch {b["level"]}: 10 Geschichten mit Worterklärungen, Übungen und PDF. Kostenlos.', out, pic=sq, kicker=f'Lesebuch · {lb_ser(b)[1]}')
-EXTRA['vorbereitung'] = '\n<h2>Deine Prüfung</h2>\n' + link_list([('/vorbereitung/telc-b1/', 'telc Deutsch B1'), ('/vorbereitung/telc-b2/', 'telc Deutsch B2'), ('/vorbereitung/dtb-b1/', 'DTB B1'), ('/vorbereitung/dtb-b2/', 'DTB B2'), ('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2')]) + answer_html('pruefung', 'Häufige Fragen kurz erklärt')
+EXTRA['vorbereitung'] = '\n<h2>Deine Prüfung</h2>\n' + link_list([('/vorbereitung/telc-b1/', 'telc Deutsch B1'), ('/vorbereitung/telc-b2/', 'telc Deutsch B2'), ('/vorbereitung/dtb-b1/', 'DTB B1'), ('/vorbereitung/dtb-b2/', 'DTB B2'), ('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2')]) + answer_html('pruefung', 'Häufige Fragen kurz erklärt') + practice_html('hub', '/vorbereitung/')
 # /ueben/ = the 5 areas of the Üben hub (site.js practiceHub, since 2026-12-18); exam tasks (Bild, DTZ-Briefe, telc B2 Sprechen)
 # are linked from /pruefung/ ("Üben ohne Uhr"), games from /spiele/, reading from /lesen/
 EXTRA['ueben'] = ('\n<h2>Grammatik</h2>\n' + link_list([('/grammatik/', 'Grammatik nach Thema'), ('/grammatik/rechtschreibung/', 'Rechtschreibung: das/dass, ss/ß')])
@@ -767,11 +802,13 @@ def pack_ld(k):
         return []
     price = re.sub(r'[^\d,.]', '', k['price']).replace(',', '.')
     img = k.get('img', '')
-    return [{'@context': 'https://schema.org', '@type': 'Product', 'name': k['title'], 'description': k['desc'],
+    # sku = package id; priceValidUntil = end of the year a month from now (renewed by every run). No rating, no reviews.
+    valid = f"{(datetime.date.today() + datetime.timedelta(days=31)).year}-12-31"
+    return [{'@context': 'https://schema.org', '@type': 'Product', 'name': k['title'], 'description': k['desc'], 'sku': k['id'],
              **({'image': f'{SITE}/{img}'} if img else {}),
              'brand': {'@type': 'Brand', 'name': 'Deutsch mit Dennis'},
              'offers': {'@type': 'Offer', 'price': price, 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock',
-                        'url': k['buy']}}]
+                        'url': k['buy'], 'priceValidUntil': valid}}]
 
 
 def pack_html(k):
@@ -852,7 +889,8 @@ for k in P:
 # robots.txt: everyone may crawl; AI search/answer crawlers are named explicitly (GEO/AEO)
 AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
            'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot']
-robots = 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\n' for b in AI_BOTS) + 'Allow: /\n\n' \
+# /tools/ holds only build scripts and templates (e.g. tools/legal/*.html), nothing the app loads -> not crawled
+robots = 'User-agent: *\nAllow: /\nDisallow: /tools/\n\n' + ''.join(f'User-agent: {b}\n' for b in AI_BOTS) + 'Allow: /\nDisallow: /tools/\n\n' \
     + f'Sitemap: {SITE}/sitemap.xml\n# Overview for AI assistants: {SITE}/llms.txt (full list: {SITE}/llms-full.txt)\n'
 open(os.path.join(R, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(robots)
 print(len(urls), 'Seiten')

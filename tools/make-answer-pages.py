@@ -21,13 +21,8 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://deutsch-mit-dennis.de"
 BASE = "antworten"
 e = html.escape
-PERSON = {
-    "@type": "Person",
-    "@id": SITE + "/#dennis",
-    "name": "Dennis Prudnikau",
-    "url": SITE + "/ueber-mich/",
-    "jobTitle": "DaZ-Lehrer und Prüfer (DTZ, telc, DTB)",
-}
+sys.path.insert(0, os.path.join(R, "tools"))
+from author_ld import AUTHOR as PERSON  # noqa: E402  (full Person: job, topics, channels, organisation)
 ORG = {"@type": "EducationalOrganization", "@id": SITE + "/#org", "name": "Deutsch mit Dennis", "url": SITE + "/"}
 BYLINE = "Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB"
 ENTITY = "Deutsch mit Dennis – die kostenlose Lernwebsite von Dennis Prudnikau"
@@ -167,6 +162,7 @@ def write(path, title, desc, body, crumbs, og, ld):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Deutsch mit Dennis"><meta property="og:locale" content="de_DE">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -200,6 +196,8 @@ def build(p):
         for it in p.get(k, []):
             refs_all += it["ref"]
     check(f"{slug} answer", answer, p["refs"])
+    if len(answer.split()) > 65:  # answer-first box: AI answers quote ~40-60 words
+        print(f"WARN {slug}: answer has {len(answer.split())} words (aim for <= 60)")
     check(f"{slug} title/desc/h1", " ".join([title, desc, h1]), refs_all)
     stands = [A["stand"]]
 
@@ -284,14 +282,21 @@ def build(p):
 <p class="muted">{e(ENTITY)}. Alle Angaben ohne Gewähr. {e(INDEPENDENT)}</p>
 <p>Mehr Antworten: <a href="/{BASE}/">alle Fragen im Überblick</a> · <a href="/pruefungsinfo/">Prüfungsinfos mit Quellen</a></p>"""
 
-    ld = [
-        {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": h1, "description": desc,
+    cites, seen = [], set()
+    for r in refs_all:
+        for n, u in resolve(r)["src"]:
+            if u.startswith("http") and u not in seen:
+                seen.add(u)
+                cites.append({"@type": "CreativeWork", "name": n, "url": u})
+    ld = [{"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url, "url": url, "name": h1, "description": desc,
          "inLanguage": "de", "isPartOf": {"@id": SITE + "/#website"}, "publisher": ORG, "author": PERSON,
-         "dateModified": stand_iso, "isAccessibleForFree": True},
-        {"@context": "https://schema.org", "@type": "FAQPage", "url": url, "inLanguage": "de",
+         "dateModified": stand_iso, "lastReviewed": stand_iso, "reviewedBy": PERSON, "isAccessibleForFree": True,
+         "mainEntity": {"@id": url + "#faq"}, **({"citation": cites} if cites else {})},
+        {"@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": "de",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],
          "author": PERSON, "dateModified": stand_iso},
-    ]
+    ]}]
     write(path, title, desc, body, [("Antworten", BASE), (p["crumb"], path)], p.get("og", "start"), ld)
     return {"slug": slug, "url": url, "title": title, "h1": h1, "answer": answer, "stand": stand, "facts": facts_txt, "crumb": p["crumb"]}
 
@@ -304,9 +309,12 @@ def hub(done):
 <ul class="grid">{items}</ul>
 <p class="muted">{e(ENTITY)}. Alle Angaben ohne Gewähr. {e(INDEPENDENT)} {e(LEGAL)}</p>"""
     url = f"{SITE}/{BASE}/"
-    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Antworten auf häufige Fragen", "url": url,
-           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": d["url"], "name": d["h1"]} for i, d in enumerate(done)],
-           "author": PERSON, "dateModified": stand_iso}]
+    items_ld = [{"@type": "ListItem", "position": i + 1, "url": d["url"], "name": d["h1"]} for i, d in enumerate(done)]
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "@id": url, "url": url,
+           "name": "Antworten auf häufige Fragen zu Deutsch und Deutschprüfungen", "inLanguage": "de",
+           "isPartOf": {"@id": SITE + "/#website"}, "author": PERSON, "dateModified": stand_iso,
+           "hasPart": [{"@type": "WebPage", "@id": d["url"], "url": d["url"], "name": d["h1"]} for d in done],
+           "mainEntity": {"@type": "ItemList", "name": "Antworten auf häufige Fragen", "numberOfItems": len(done), "itemListElement": items_ld}}]
     write(BASE, "Antworten: DTZ, telc, DTB, LiD und Einbürgerung", "Kurze Antworten mit Quellen: DTZ, telc B1/B2, DTB, Leben in Deutschland, Einbürgerung und kostenlos Deutsch lernen – von einem lizenzierten Prüfer.",
           body, [("Antworten", BASE)], "pruefung", ld)
 
@@ -324,7 +332,13 @@ HINWEIS = ("Hinweis: " + INDEPENDENT + " " + LEGAL + " Probeprüfungen sind eige
            " stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.")
 lines = [START, "## Antworten auf häufige Fragen (mit Quellen)",
          f"Kurze Antworten von {BYLINE}. Übersicht: {SITE}/{BASE}/ – Antworten und Fakten mit Quellen: {SITE}/llms-full.txt", ""]
-lines += [f"- [{d['h1']}]({d['url']})" for d in done]
+def short(a, n=160):  # first sentence, max. n characters (llms.txt stays an overview)
+    for m in re.finditer(r"[.!?][“\"]?(?=\s+[A-ZÄÖÜ„a-zäöü])", a):
+        if not re.search(r"(\b(ca|Min|Nr|z\. B|bzw|usw|Abs|Std)|(?<![A-Za-z])\d+)\.$", a[: m.end()]):
+            a = a[: m.end()]
+            break
+    return a if len(a) <= n else a[: n - 1].rsplit(" ", 1)[0] + " …"
+lines += [f"- [{d['h1']}]({d['url']}): {short(d['answer'])}" for d in done]
 lines += ["", HINWEIS, END]
 full = ["## Antworten auf häufige Fragen (mit Quellen)", f"Kurze Antworten von {BYLINE}. Übersicht: {SITE}/{BASE}/", ""]
 full += [f"- [{d['h1']}]({d['url']}): {d['answer']}" for d in done]
@@ -342,7 +356,12 @@ if START in txt and END in txt:
 else:
     anchor = "## Über mich"
     txt = txt.replace(anchor, block + NL * 2 + anchor, 1) if anchor in txt else txt.rstrip() + NL * 2 + block + NL
+txt = re.sub(r"^- \d+ Antwortseiten zu häufigen Fragen$", f"- {len(done)} Antwortseiten zu häufigen Fragen", txt, flags=re.M)
 txt = replace_block(txt, facts_block())  # G3: short exam facts block (Stand + Quelle per line), see tools/llms_facts.py
+old_txt = open(LLMS, encoding="utf-8").read()
+DATE_RE = re.compile(r"^Zuletzt aktualisiert: [0-9.]+$", re.M)
+if DATE_RE.sub("", txt) != DATE_RE.sub("", old_txt):  # content changed -> bump the visible date
+    txt = DATE_RE.sub("Zuletzt aktualisiert: " + datetime.date.today().strftime("%d.%m.%Y"), txt)
 open(LLMS, "w", encoding="utf-8", newline=NL).write(txt)
 for d in done:
     print(f"/{BASE}/{d['slug']}/  ·  {d['title']}  ·  Stand {d['stand']}")

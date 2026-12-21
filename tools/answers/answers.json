@@ -32,7 +32,7 @@
       "h1": "Wo kann ich den Test „Leben in Deutschland“ kostenlos online üben?",
       "title": "Einbürgerungstest kostenlos üben: Leben in Deutschland",
       "desc": "Einbürgerungstest und Test „Leben in Deutschland“ kostenlos üben: alle 300 Fragen plus 10 zu deinem Bundesland, Probetest mit 33 Fragen, 60 Minuten.",
-      "answer": "Auf Deutsch mit Dennis übst du kostenlos und ohne Anmeldung mit allen öffentlichen Fragen: 300 Fragen für ganz Deutschland und 10 Fragen für dein Bundesland. Im Probetest bekommst du wie im echten Test 33 Fragen und hast 60 Minuten Zeit. Bestanden ist der Test im Orientierungskurs ab 15 richtigen Antworten, der Einbürgerungstest ab 17.",
+      "answer": "Der Test „Leben in Deutschland“ hat 33 Fragen und dauert 60 Minuten. Bestanden ist er im Orientierungskurs ab 15 richtigen Antworten, der Einbürgerungstest ab 17. Alle Fragen sind öffentlich: 300 für ganz Deutschland und 10 für jedes Bundesland. Kostenlos und ohne Anmeldung üben kannst du hier mit allen Fragen und einem Probetest wie im echten Test.",
       "refs": ["lid.parts.0", "lid.blocks.0.2", "lid.blocks.1.0", "lid.blocks.1.1", "site:datenschutz"],
       "facts": [
         {"k": "Fragen im Test", "v": "33 Fragen, zu jeder Frage 4 Antworten, eine ist richtig", "ref": ["lid.parts.0"]},
@@ -68,7 +68,7 @@
       "h1": "Wie kann ich die DTZ-Prüfung kostenlos online üben – und wie viele Punkte brauche ich?",
       "title": "DTZ Prüfung online üben kostenlos: Aufbau und Punkte",
       "desc": "DTZ kostenlos online üben: Probeprüfungen mit Uhr. Aufbau, Punkte für A2 und B1 und die neue Regel seit 1. November 2026 – mit Quellen.",
-      "answer": "Auf Deutsch mit Dennis machst du kostenlos und ohne Anmeldung {sims:dtz} komplette DTZ-Probeprüfungen mit Zeitvorgabe – mit eigenen Aufgaben im Stil der Prüfung. Der DTZ hat vier Teile: Hören (ca. 25 Min.), Lesen (45 Min.), Schreiben (30 Min.) und Sprechen zu zweit (ca. 16 Min.). Für das Gesamtergebnis B1 brauchst du B1 im Sprechen, B1 in Hören/Lesen oder im Schreiben – und seit 1. November 2026 im dritten Teil mindestens A2.",
+      "answer": "Der DTZ hat vier Teile: Hören (ca. 25 Min.), Lesen (45 Min.), Schreiben (30 Min.) und Sprechen zu zweit (ca. 16 Min.). Für das Gesamtergebnis B1 brauchst du B1 im Sprechen, B1 in Hören/Lesen oder im Schreiben und seit 1. November 2026 im dritten Teil mindestens A2. Kostenlos üben kannst du hier mit {sims:dtz} Probeprüfungen mit Uhr.",
       "refs": ["dtz.parts.0", "dtz.parts.1", "dtz.parts.2", "dtz.parts.3", "dtz.blocks.1.4", "dtz.blocks.2"],
       "facts": [
         {"k": "Hören", "v": "ca. 25 Min. · 4 Teile · 20 Aufgaben · alle Texte einmal", "ref": ["dtz.parts.0"]},
@@ -144,7 +144,7 @@
       "h1": "Wo finde ich einen kostenlosen Modelltest für telc Deutsch B1?",
       "title": "telc B1 Modelltest kostenlos: wo, wie, wie viele Punkte?",
       "desc": "telc Deutsch B1 Modelltest kostenlos online: Probeprüfungen mit echter Zeit, Aufbau, Punkte und Bestehensregel – mit Quellen. Ohne Anmeldung.",
-      "answer": "Auf Deutsch mit Dennis findest du {sims:telc-b1} kostenlose Modelltests für telc Deutsch B1 mit echter Zeitvorgabe – eigene Aufgaben im Stil der Prüfung, ohne Anmeldung. Einen offiziellen Übungstest als PDF bietet telc selbst an. Die Prüfung hat 300 Punkte: Du bestehst mit 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten).",
+      "answer": "telc Deutsch B1 hat 300 Punkte: Du bestehst mit 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten). Einen offiziellen Übungstest als PDF bietet telc selbst an. Kostenlos üben kannst du hier mit {sims:telc-b1} Modelltests mit echter Zeitvorgabe – eigene Aufgaben im Stil der Prüfung.",
       "refs": ["telc-b1.blocks.0", "telc-b1.parts.0"],
       "facts": [
         {"k": "Leseverstehen und Sprachbausteine", "v": "90 Min. · Lesen 3 Teile (75 Punkte) · Sprachbausteine 2 Teile (30 Punkte)", "ref": ["telc-b1.parts.0"]},
@@ -181,7 +181,7 @@
       "h1": "Wie übe ich kostenlos für die Prüfung telc Deutsch B2?",
       "title": "telc Deutsch B2 Prüfung üben – kostenlos online",
       "desc": "telc Deutsch B2 kostenlos üben: Modelltests mit Uhr, Sprachbausteine, Sprechen und Schreiben. Aufbau, Punkte und Bestehensregel mit Quellen.",
-      "answer": "Für telc Deutsch B2 übst du auf Deutsch mit Dennis kostenlos mit {sims:telc-b2} kompletten Modelltests im Stil der Prüfung, dazu mit einem Training für Sprachbausteine und für das Sprechen. Die Prüfung hat 300 Punkte: Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten). Alle Hörtexte hörst du nur einmal.",
+      "answer": "telc Deutsch B2 hat 300 Punkte: Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten). Alle Hörtexte hörst du nur einmal. Kostenlos üben kannst du hier mit {sims:telc-b2} Modelltests im Stil der Prüfung, dazu mit Training für Sprachbausteine und Sprechen.",
       "refs": ["telc-b2.blocks.0", "telc-b2.parts.1"],
       "facts": [
         {"k": "Leseverstehen und Sprachbausteine", "v": "90 Min. · Lesen 3 Teile (5 + 5 + 10 Aufgaben, 75 Punkte) · Sprachbausteine 2 Teile (10 + 10 Aufgaben, 30 Punkte)", "ref": ["telc-b2.parts.0"]},
@@ -220,7 +220,7 @@
       "h1": "Wie übe ich für den Deutsch-Test für den Beruf (DTB B1 und B2)?",
       "title": "DTB B1 und B2 üben: Deutsch-Test für den Beruf",
       "desc": "Deutsch-Test für den Beruf kostenlos üben: Modelltests DTB B1 und DTB B2 mit Uhr. Aufbau, 240 Punkte, Bestehensregel und Anmeldung über den Kursträger.",
-      "answer": "Auf Deutsch mit Dennis übst du kostenlos mit {sims:dtb-b1} Modelltests für DTB B1 und {sims:dtb-b2} Modelltests für DTB B2 – mit Zeitvorgabe und eigenen Aufgaben im Stil der Prüfung. Beide Tests haben 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du ab 144 Punkten, wenn mindestens drei Teile „über 60 Prozent“ (36 Punkte) haben und der vierte mindestens 24 Punkte.",
+      "answer": "DTB B1 und DTB B2 haben je 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du ab 144 Punkten, wenn mindestens drei Teile „über 60 Prozent“ (36 Punkte) haben und der vierte mindestens 24 Punkte. Kostenlos üben kannst du hier mit {sims:dtb-b1} Modelltests für DTB B1 und {sims:dtb-b2} für DTB B2.",
       "refs": ["dtb-b1.blocks.1", "dtb-b2.blocks.1"],
       "facts": [
         {"k": "Lesen", "v": "DTB B1: 40 Min. · DTB B2: 45 Min. · je 4 Teile, 18 Aufgaben", "ref": ["dtb-b1.parts.0", "dtb-b2.parts.0"]},
@@ -289,7 +289,7 @@
       "h1": "Einbürgerung: Welche Deutschkenntnisse und welchen Test brauche ich?",
       "title": "Einbürgerung: Welches Deutsch-Niveau, welcher Test?",
       "desc": "Einbürgerung: In der Regel Deutsch B1 und der Einbürgerungstest (ab 17 von 33 Fragen). Welche Nachweise gelten, was der Test kostet – mit Quellen.",
-      "answer": "Für die Einbürgerung braucht man in der Regel Deutsch auf dem Niveau B1. Wissen über Deutschland zeigst du in der Regel mit dem Einbürgerungstest: 33 Fragen, bestanden ab 17 richtigen Antworten. Als B1-Nachweis kannst du zum Beispiel das „Zertifikat Integrationskurs“ benutzen – dafür brauchst du im DTZ das Ergebnis B1 und den bestandenen Test „Leben in Deutschland“. Ob dein Nachweis reicht, entscheidet immer die Behörde.",
+      "answer": "Für die Einbürgerung braucht man in der Regel Deutsch auf dem Niveau B1. Wissen über Deutschland zeigst du in der Regel mit dem Einbürgerungstest: 33 Fragen, bestanden ab 17 richtigen Antworten. Als B1-Nachweis zählt zum Beispiel das „Zertifikat Integrationskurs“: im DTZ das Ergebnis B1 und der bestandene Test „Leben in Deutschland“. Ob dein Nachweis reicht, entscheidet immer die Behörde.",
       "refs": ["dtz.blocks.6", "lid.parts.0", "lid.blocks.1.1", "dtz.blocks.0.2"],
       "facts": [
         {"k": "Deutsch-Niveau", "v": "in der Regel B1", "ref": ["dtz.blocks.6.0"]},
@@ -327,7 +327,7 @@
       "h1": "Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?",
       "title": "Deutsch lernen kostenlos ohne Anmeldung: A0 bis B2",
       "desc": "Deutsch kostenlos und ohne Anmeldung lernen: Kurse von A0 bis B2, Einstufungstest, Grammatik, Lektionen, Hören, Lesen, Lernspiele und Probeprüfungen.",
-      "answer": "Auf Deutsch mit Dennis lernst du kostenlos und ohne Konto Deutsch – vom ersten Wort (A0) bis B2. Es gibt Kurse für jedes Niveau, einen Einstufungstest, {n:grammar} Grammatik-Themen mit Übungen, {n:lessons} Themen-Lektionen, Hörtexte, Lesetexte, Lernspiele und {n:sims} Probeprüfungen. Dein Lernstand bleibt nur im Browser auf deinem Gerät.",
+      "answer": "Kostenlos und ohne Anmeldung Deutsch lernen – vom ersten Wort (A0) bis B2 – kannst du mit Kursen für jedes Niveau, einem Einstufungstest, {n:grammar} Grammatik-Themen mit Übungen, {n:lessons} Themen-Lektionen, Hör- und Lesetexten, Lernspielen und {n:sims} Probeprüfungen. All das gibt es hier auf Deutsch mit Dennis. Dein Lernstand bleibt nur im Browser auf deinem Gerät.",
       "refs": ["site:grammatik", "site:lektionen", "site:simulation", "site:datenschutz"],
       "facts": [
         {"k": "Kosten", "v": "kostenlos, kein Konto, keine Anmeldung", "ref": ["site:datenschutz"]},
@@ -625,7 +625,7 @@
      "h1": "„Was sind Sie von Beruf?“ – Wie sage ich meinen Beruf auf Deutsch?",
      "title": "Was sind Sie von Beruf? Den Beruf auf Deutsch sagen",
      "desc": "„Ich bin Lehrerin“ – ohne Artikel! So sagst du deinen Beruf auf Deutsch (A1): Fragen, Antworten, der/die, Plural und Dialog. Kostenlos üben.",
-     "answer": "Den Beruf sagt man auf Deutsch ohne Artikel: „Ich bin Lehrer.“ oder „Ich bin Lehrerin.“ Die Frage heißt „Was sind Sie von Beruf?“ (förmlich) oder „Was bist du von Beruf?“ (locker). Die männliche Form hat den Artikel der. Die weibliche Form endet meistens auf -in und hat den Artikel die: der Arzt – die Ärztin. Im Plural ist der Artikel immer die: die Ärzte, die Ärztinnen. Auf Deutsch mit Dennis übst du das kostenlos mit einer Liste von {n:berufe} Berufen, Ton, Dialog und Quiz.",
+     "answer": "Den Beruf sagt man auf Deutsch ohne Artikel: „Ich bin Lehrer.“ oder „Ich bin Lehrerin.“ Die Frage heißt „Was sind Sie von Beruf?“ (förmlich) oder „Was bist du von Beruf?“ (locker). Die weibliche Form endet meistens auf -in: der Arzt – die Ärztin, im Plural die Ärzte, die Ärztinnen. Üben kannst du hier mit {n:berufe} Berufen, Ton und Quiz.",
      "refs": [
       "site:berufe",
       "site:berufe-quiz"
@@ -763,7 +763,7 @@
       "h1": "Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?",
       "title": "Uhrzeit auf Deutsch: offiziell und inoffiziell",
       "desc": "9:30 = neun Uhr dreißig (offiziell) oder halb zehn (im Alltag): So sagst du die Uhrzeit auf Deutsch – mit Tabelle, Beispielen und Übungen für A1.",
-      "answer": "Auf Deutsch gibt es zwei Arten, die Uhrzeit zu sagen. Offiziell (Radio, Bahn, Termin) sagt man erst die Stunde, dann die Minuten: 9:30 = neun Uhr dreißig, 7:15 = sieben Uhr fünfzehn. Im Alltag (inoffiziell) sagt man nach, vor, Viertel und halb: 9:30 = halb zehn, 7:15 = Viertel nach sieben, 7:45 = Viertel vor acht. Wichtig: „halb zehn“ ist die halbe Stunde vor zehn, also 9:30.",
+      "answer": "Offiziell (Radio, Bahn, Termin) sagt man auf Deutsch erst die Stunde, dann die Minuten: 9:30 = neun Uhr dreißig. Im Alltag sagt man nach, vor, Viertel und halb: 9:30 = halb zehn, 7:15 = Viertel nach sieben, 7:45 = Viertel vor acht. Wichtig: „halb zehn“ ist die halbe Stunde vor zehn, also 9:30.",
       "refs": [
         "site:uhrzeit"
       ],
@@ -893,7 +893,7 @@
       "h1": "Wie läuft der Deutsch-Test für den Beruf (DTB B1 und B2) ab?",
       "title": "DTB B1 und B2: Ablauf der Prüfung Schritt für Schritt",
       "desc": "So läuft der DTB B1/B2 ab: schriftlich Lesen, Hören, Sprachbausteine und Schreiben, dann Sprechen zu zweit (ca. 16 Min.). Mit Zeiten und Quellen.",
-      "answer": "Der DTB hat eine schriftliche und eine mündliche Prüfung. Die schriftliche Prüfung hat fünf Teile: Lesen, Lesen und Schreiben, Hören, Hören und Schreiben sowie Sprachbausteine und Schreiben. Im DTB B2 dauert sie 125 Minuten. Die mündliche Prüfung machst du zu zweit, ohne Vorbereitungszeit, ca. 16 Minuten. Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Den Termin und den genauen Ablauf erfährst du vom Träger deines Berufssprachkurses.",
+      "answer": "Der DTB hat eine schriftliche und eine mündliche Prüfung. Schriftlich gibt es fünf Teile: Lesen, Lesen und Schreiben, Hören, Hören und Schreiben sowie Sprachbausteine und Schreiben; im DTB B2 dauert das 125 Minuten. Mündlich sprichst du zu zweit, ohne Vorbereitungszeit, ca. 16 Minuten. Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen.",
       "refs": [
         "dtb-b1.parts.5",
         "dtb-b2.blocks.0",
@@ -2279,6 +2279,158 @@
             "site:bewerbung"
           ]
         }
+      ]
+    },
+    {
+      "slug": "lid-fragen-anzahl-und-bestehen",
+      "og": "lid",
+      "lid": true,
+      "legal": true,
+      "states": true,
+      "crumb": "LiD: Fragen und Bestehen",
+      "h1": "Wie viele Fragen hat der Test „Leben in Deutschland“ – und wie viele muss ich richtig haben?",
+      "title": "Leben in Deutschland Test: Wie viele Fragen richtig?",
+      "desc": "33 Fragen in 60 Minuten: Ab wie vielen richtigen Antworten der Test „Leben in Deutschland“ und der Einbürgerungstest bestanden sind – mit Quelle.",
+      "answer": "Der Test „Leben in Deutschland“ hat 33 Fragen und dauert 60 Minuten: 30 Fragen für ganz Deutschland und 3 zu deinem Bundesland. Zu jeder Frage gibt es 4 Antworten, eine ist richtig. Im Orientierungskurs bestehst du ab 15 richtigen Antworten, im Einbürgerungstest ab 17. Kostenlos üben kannst du hier mit allen öffentlichen Fragen.",
+      "refs": ["lid.parts.0", "lid.blocks.1.0", "lid.blocks.1.1"],
+      "facts": [
+        {"k": "Fragen im Test", "v": "33: 30 für ganz Deutschland, 3 zu deinem Bundesland", "ref": ["lid.parts.0"]},
+        {"k": "Zeit", "v": "60 Minuten", "ref": ["lid.parts.0"]},
+        {"k": "Antworten", "v": "4 pro Frage, eine ist richtig", "ref": ["lid.parts.0"]},
+        {"k": "Bestanden im Orientierungskurs", "v": "ab 15 richtigen Antworten", "ref": ["lid.blocks.1.0"]},
+        {"k": "Bestanden im Einbürgerungstest", "v": "ab 17 richtigen Antworten", "ref": ["lid.blocks.1.1"]},
+        {"k": "Fragenkatalog", "v": "300 Fragen für ganz Deutschland und 10 Fragen für jedes Bundesland, alle öffentlich", "ref": ["lid.blocks.0.2"]}
+      ],
+      "practice": [
+        {"href": "/simulation/lid/", "t": "Testsimulation mit Uhr", "d": "33 Fragen wie im echten Test, mit Auswertung."},
+        {"href": "/lid/fragen/", "t": "Alle Fragen mit Antworten", "d": "Die allgemeinen Fragen und die Fragen für dein Bundesland."},
+        {"href": "/pruefungsinfo/lid/", "t": "Alles zum Test", "d": "Anmeldung, Kosten, Bestehen – mit Quellen."}
+      ],
+      "faq": [
+        {"q": "Wie viele Fragen hat der Test „Leben in Deutschland“?", "a": "33 Fragen: 30 Fragen für ganz Deutschland und 3 Fragen zu deinem Bundesland. Du hast 60 Minuten Zeit.", "ref": ["lid.parts.0"]},
+        {"q": "Ab wie vielen richtigen Antworten habe ich bestanden?", "a": "Im Orientierungskurs mit mindestens 15 richtigen Antworten, im Einbürgerungstest mit mindestens 17 richtigen Antworten.", "ref": ["lid.blocks.1.0", "lid.blocks.1.1"]},
+        {"q": "Brauche ich nach dem Orientierungskurs noch den Einbürgerungstest?", "a": "Hast du im Test „Leben in Deutschland“ im Integrationskurs mindestens 17 Punkte, brauchst du für die Einbürgerung keinen extra Einbürgerungstest. Mit 15 oder 16 Punkten musst du ihn noch machen.", "ref": ["lid.blocks.4.2"]},
+        {"q": "Sind alle Fragen öffentlich?", "a": "Ja. Der Gesamtfragenkatalog hat 300 Fragen für ganz Deutschland und 10 Fragen für jedes Bundesland. Alle Fragen sind öffentlich.", "ref": ["lid.blocks.0.2"]}
+      ]
+    },
+    {
+      "slug": "einbuergerungstest-kosten",
+      "og": "lid",
+      "lid": true,
+      "legal": true,
+      "crumb": "Einbürgerungstest: Kosten",
+      "h1": "Was kostet der Einbürgerungstest?",
+      "title": "Was kostet der Einbürgerungstest? Preis und Anmeldung",
+      "desc": "Der Einbürgerungstest kostet 25 Euro. Wo du dich anmeldest, was die Einbürgerung kostet und ob du den Test wiederholen kannst – mit Quelle und Stand.",
+      "answer": "Der Einbürgerungstest kostet 25 Euro. Du meldest dich bei einer Prüfstelle des BAMF an; Prüfstellen in deiner Nähe nennt dir deine Einbürgerungsbehörde. Die Einbürgerung selbst kostet 255 Euro pro Person. Hast du im Test „Leben in Deutschland“ im Integrationskurs schon mindestens 17 Punkte, brauchst du keinen extra Einbürgerungstest.",
+      "refs": ["lid.blocks.2.1", "lid.blocks.2.2", "lid.blocks.5.2", "lid.blocks.4.2"],
+      "facts": [
+        {"k": "Preis Einbürgerungstest", "v": "25 Euro", "ref": ["lid.blocks.2.2"]},
+        {"k": "Anmeldung", "v": "bei einer Prüfstelle des BAMF – die Einbürgerungsbehörde nennt dir Prüfstellen in deiner Nähe", "ref": ["lid.blocks.2.1"]},
+        {"k": "Im Integrationskurs", "v": "Mit Zulassung zum Integrationskurs zahlt das BAMF die einmalige Teilnahme am Abschlusstest.", "ref": ["lid.blocks.2.0"]},
+        {"k": "Wiederholen", "v": "Bei weniger als 17 richtigen Antworten kannst du den Test wiederholen. Wartezeit: beim Prüfungszentrum fragen.", "ref": ["lid.blocks.2.3"]},
+        {"k": "Kosten der Einbürgerung", "v": "255 Euro pro Person · 51 Euro für minderjährige Kinder, die mit den Eltern eingebürgert werden und keine eigenen Einkünfte haben", "ref": ["lid.blocks.5.2"]},
+        {"k": "Der Test", "v": "33 Fragen in 60 Minuten · bestanden ab 17 richtigen Antworten", "ref": ["lid.parts.0", "lid.blocks.1.1"]}
+      ],
+      "practice": [
+        {"href": "/simulation/lid/", "t": "Testsimulation mit Uhr", "d": "33 Fragen wie im echten Test, mit Auswertung."},
+        {"href": "/lid/fragen/", "t": "Alle Fragen mit Antworten", "d": "Die allgemeinen Fragen und die Fragen für dein Bundesland."},
+        {"href": "/pruefungsinfo/lid/", "t": "Alles zum Test", "d": "Anmeldung, Bestehen, Ergebnis – mit Quellen."}
+      ],
+      "faq": [
+        {"q": "Wer zahlt den Test im Integrationskurs?", "a": "Mit Zulassung zum Integrationskurs zahlt das BAMF die einmalige Teilnahme am Abschlusstest. Dein Kursträger meldet dich an.", "ref": ["lid.blocks.2.0"]},
+        {"q": "Kann ich den Einbürgerungstest wiederholen?", "a": "Ja. Hast du weniger als 17 richtige Antworten, kannst du den Test wiederholen. Wie lange du warten musst, fragst du beim Prüfungszentrum.", "ref": ["lid.blocks.2.3"]},
+        {"q": "Was kostet die Einbürgerung selbst?", "a": "255 Euro pro Person. Für minderjährige Kinder, die zusammen mit ihren Eltern eingebürgert werden und keine eigenen Einkünfte haben, sind es 51 Euro.", "ref": ["lid.blocks.5.2"]},
+        {"q": "Wer braucht den Einbürgerungstest nicht?", "a": "Wer einen deutschen Schulabschluss hat, braucht ihn in der Regel nicht. Ausnahmen gibt es auch bei Krankheit, Behinderung oder aus Altersgründen. Die Behörde prüft das.", "ref": ["lid.blocks.5.0", "lid.blocks.5.1"]}
+      ]
+    },
+    {
+      "slug": "telc-b1-punkte-bestehen",
+      "og": "pruefung",
+      "crumb": "telc B1: Punkte",
+      "h1": "Wie viele Punkte brauche ich für telc Deutsch B1?",
+      "title": "telc B1 Punkte: Wie viele brauche ich zum Bestehen?",
+      "desc": "telc Deutsch B1 hat 300 Punkte: bestanden mit 60 % schriftlich (135 von 225) und 60 % mündlich (45 von 75). Punkte je Teil – mit Quelle und Stand.",
+      "answer": "telc Deutsch B1 hat insgesamt 300 Punkte. Du brauchst 60 % in der schriftlichen Prüfung, also 135 von 225 Punkten, und 60 % in der mündlichen Prüfung, also 45 von 75 Punkten. Schriftlich zählen Lesen, Sprachbausteine, Hören und der Brief. Kostenlos üben kannst du hier mit {sims:telc-b1} Modelltests mit Uhr.",
+      "refs": ["telc-b1.blocks.0", "telc-b1.parts.0", "telc-b1.parts.1", "telc-b1.parts.2", "telc-b1.parts.3"],
+      "facts": [
+        {"k": "Punkte insgesamt", "v": "300", "ref": ["telc-b1.blocks.0.0"]},
+        {"k": "Bestehen schriftlich", "v": "60 %: 135 von 225 Punkten", "ref": ["telc-b1.blocks.0.1"]},
+        {"k": "Bestehen mündlich", "v": "60 %: 45 von 75 Punkten", "ref": ["telc-b1.blocks.0.1"]},
+        {"k": "Leseverstehen und Sprachbausteine", "v": "90 Min. · Lesen 75 Punkte, Sprachbausteine 30 Punkte", "ref": ["telc-b1.parts.0"]},
+        {"k": "Hörverstehen", "v": "ca. 30 Min. · 75 Punkte", "ref": ["telc-b1.parts.1"]},
+        {"k": "Schriftlicher Ausdruck", "v": "30 Min. · 1 E-Mail · 45 Punkte", "ref": ["telc-b1.parts.2"]},
+        {"k": "Mündliche Prüfung", "v": "ca. 15 Min. zu zweit · 75 Punkte", "ref": ["telc-b1.parts.3"]}
+      ],
+      "practice": [
+        {"href": "/simulation/telc-b1/", "t": "Modelltest telc B1", "d": "Komplette Probeprüfung mit Uhr und Punkten."},
+        {"href": "/simulation/telc-b1-2/", "t": "Zweiter Modelltest telc B1", "d": "Neue Aufgaben im Stil der Prüfung."},
+        {"href": "/vorbereitung/telc-b1/", "t": "Vorbereitung telc B1", "d": "Strategien und Fallen für jeden Teil."},
+        {"href": "/b1-30-tage/", "t": "B1 in 30 Tagen", "d": "Lernplan mit Einstiegstest und Generalprobe."},
+        {"href": "/pruefungsinfo/telc-b1/", "t": "Alles zu telc B1", "d": "Aufbau, Anmeldung, Kosten – mit Quellen."}
+      ],
+      "faq": [
+        {"q": "Wie viele Punkte gibt es im Brief?", "a": "Der schriftliche Ausdruck hat 45 Punkte. Du schreibst in 30 Minuten eine E-Mail mit 4 Leitpunkten.", "ref": ["telc-b1.parts.2"]},
+        {"q": "Wie wird der Brief bewertet?", "a": "Nach drei Kriterien: Berücksichtigung der Leitpunkte, kommunikative Gestaltung und formale Richtigkeit.", "ref": ["telc-b1.blocks.1.0"]},
+        {"q": "Was passiert, wenn ich nur einen Teil nicht bestehe?", "a": "Diesen Teil (schriftlich oder mündlich) kannst du innerhalb von 12 Monaten allein wiederholen. Die Frist beginnt mit dem Ausstellungsdatum des Ergebnisbogens. Sag das bei der Anmeldung.", "ref": ["telc-b1.blocks.3.1"]}
+      ]
+    },
+    {
+      "slug": "dtz-punkte-b1-bestehen",
+      "og": "pruefung",
+      "crumb": "DTZ: Punkte für B1",
+      "h1": "Wie viele Punkte brauche ich im DTZ für B1?",
+      "title": "DTZ Punkte: Wie viele brauche ich für B1?",
+      "desc": "DTZ-Ergebnis B1: Punkte in Hören/Lesen, Schreiben und Sprechen, die Regel für das Gesamtergebnis und was seit 1. November 2026 neu ist – mit Quelle.",
+      "answer": "Für das Gesamtergebnis B1 im DTZ brauchst du B1 im Sprechen (75–100 Punkte) und B1 in einem schriftlichen Teil: Hören/Lesen (33–45 Punkte) oder Schreiben (15–20 Punkte). Im anderen Teil brauchst du seit 1. November 2026 mindestens A2. Kostenlos üben kannst du hier mit {sims:dtz} Probeprüfungen mit Uhr.",
+      "refs": ["dtz.blocks.1", "dtz.blocks.2"],
+      "facts": [
+        {"k": "Hören und Lesen", "v": "B1: 33–45 Punkte · A2: 20–32 Punkte", "ref": ["dtz.blocks.1.1"]},
+        {"k": "Schreiben", "v": "B1: 15–20 Punkte · A2: 7–14 Punkte", "ref": ["dtz.blocks.1.2"]},
+        {"k": "Sprechen", "v": "B1: 75–100 Punkte · A2: 35–74,5 Punkte", "ref": ["dtz.blocks.1.3"]},
+        {"k": "Gesamtergebnis B1", "v": "B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2", "ref": ["dtz.blocks.1.4"]},
+        {"k": "Neu seit 1. November 2026", "v": "Auch der dritte Teil muss mindestens A2 sein – ein leeres Blatt beim Schreiben reicht nicht mehr.", "ref": ["dtz.blocks.2.1"]},
+        {"k": "Unter A2", "v": "kein Zertifikat, nur ein Ergebnisbogen", "ref": ["dtz.blocks.1.5"]}
+      ],
+      "practice": [
+        {"href": "/simulation/dtz/", "t": "DTZ-Probeprüfung", "d": "Komplett mit Uhr: Hören, Lesen, Schreiben, Sprechen."},
+        {"href": "/simulation/dtz-2/", "t": "Zweite DTZ-Probeprüfung", "d": "Neue Aufgaben im Stil der Prüfung."},
+        {"href": "/dtz-30-tage/", "t": "DTZ in 30 Tagen", "d": "Ein Lernplan für jeden Tag."},
+        {"href": "/dtz-schreiben/", "t": "DTZ Schreiben", "d": "Briefgerüst, Musterbriefe und Checkliste."},
+        {"href": "/pruefungsinfo/dtz/", "t": "Alles zum DTZ", "d": "Anmeldung, Kosten, Ergebnis – mit Quellen."}
+      ],
+      "faq": [
+        {"q": "Was ist im DTZ seit 1. November 2026 neu?", "a": "Früher reichte für B1: Sprechen B1 und ein schriftlicher Teil B1, der dritte Teil war egal. Jetzt muss auch der dritte Teil mindestens A2 sein.", "ref": ["dtz.blocks.2.0", "dtz.blocks.2.1"]},
+        {"q": "Wie viele Punkte gibt es im Schreiben?", "a": "20 Punkte. B1 hast du mit 15–20 Punkten, A2 mit 7–14 Punkten.", "ref": ["dtz.parts.2", "dtz.blocks.1.2"]},
+        {"q": "Was bekomme ich unter A2?", "a": "Kein Zertifikat, nur einen Ergebnisbogen.", "ref": ["dtz.blocks.1.5"]}
+      ]
+    },
+    {
+      "slug": "telc-b1-kosten-und-wiederholung",
+      "og": "pruefung",
+      "crumb": "telc B1: Kosten und Wiederholung",
+      "h1": "Was kostet telc Deutsch B1 – und kann ich einen Teil wiederholen?",
+      "title": "telc B1: Kosten und Wiederholung eines Teils",
+      "desc": "Was kostet telc B1? Preis und Termine sind verschieden – frag dein Prüfungszentrum. Einen Teil wiederholen: innerhalb von 12 Monaten. Mit Quelle.",
+      "answer": "Einen festen Preis für telc Deutsch B1 gibt es nicht: Preis und Termine sind verschieden, du fragst bei deinem telc Prüfungszentrum. Die ganze Prüfung kannst du beliebig oft wiederholen. Hast du nur den schriftlichen oder nur den mündlichen Teil nicht bestanden, kannst du diesen Teil innerhalb von 12 Monaten allein wiederholen.",
+      "refs": ["telc-b1.blocks.2", "telc-b1.blocks.3.0", "telc-b1.blocks.3.1"],
+      "facts": [
+        {"k": "Anmeldung", "v": "bei einem telc Prüfungszentrum", "ref": ["telc-b1.blocks.2.0"]},
+        {"k": "Preis und Termine", "v": "verschieden – beim Prüfungszentrum fragen", "ref": ["telc-b1.blocks.2.1"]},
+        {"k": "Ganze Prüfung wiederholen", "v": "beliebig oft", "ref": ["telc-b1.blocks.3.0"]},
+        {"k": "Nur einen Teil wiederholen", "v": "innerhalb von 12 Monaten ab dem Ausstellungsdatum des Ergebnisbogens – bei der Anmeldung sagen", "ref": ["telc-b1.blocks.3.1"]},
+        {"k": "Ergebnis prüfen lassen", "v": "innerhalb von 6 Wochen bei telc · 40 Euro · zurück, wenn das Ergebnis geändert wird", "ref": ["telc-b1.blocks.3.4"]},
+        {"k": "Gültigkeit", "v": "kein Ablaufdatum auf dem Zertifikat – ob ein älteres reicht, entscheidet die Stelle, die es verlangt", "ref": ["telc-b1.blocks.3.2"]}
+      ],
+      "practice": [
+        {"href": "/simulation/telc-b1/", "t": "Modelltest telc B1", "d": "Komplette Probeprüfung mit Uhr und Punkten."},
+        {"href": "/b1-30-tage/", "t": "B1 in 30 Tagen", "d": "Lernplan mit Einstiegstest und Generalprobe."},
+        {"href": "/pruefungsinfo/telc-b1/", "t": "Alles zu telc B1", "d": "Aufbau, Punkte, Anmeldung – mit Quellen."}
+      ],
+      "faq": [
+        {"q": "Wie lange dauert es bis zum Ergebnis?", "a": "Das nennt telc nicht allgemein. Bitte beim Prüfungszentrum fragen.", "ref": ["telc-b1.blocks.3.3"]},
+        {"q": "Läuft das telc-B1-Zertifikat ab?", "a": "Auf dem Zertifikat steht kein Ablaufdatum. Ob ein älteres Zertifikat reicht, entscheidet die Stelle, die es verlangt.", "ref": ["telc-b1.blocks.3.2"]},
+        {"q": "Kann ich mein Ergebnis prüfen lassen?", "a": "Ja, innerhalb von 6 Wochen bei telc. Das kostet 40 Euro. Das Ergebnis kann dabei auch schlechter werden. Wird es geändert, bekommst du die Kosten zurück.", "ref": ["telc-b1.blocks.3.4"]}
       ]
     }
   ]

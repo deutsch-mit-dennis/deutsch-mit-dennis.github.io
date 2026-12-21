@@ -12,6 +12,7 @@ import re
 import subprocess
 
 from page_write import write_page  # noqa: E402 (tools/ is on sys.path when run as a script)
+from author_ld import AUTHOR  # noqa: E402
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://deutsch-mit-dennis.de"
@@ -28,6 +29,7 @@ a{color:var(--blue)}
 .top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
 .hero{background:var(--blue);color:#fff;padding:24px 16px 28px}.hero>div{max-width:688px;margin:0 auto}
 .hero h1{font-size:28px;line-height:1.2;margin:4px 0 10px}.hero p{margin:0 0 10px;font-size:18px}
+.byline{font-size:15px!important;opacity:.9}.byline a{color:#fff}
 .crumbs{font-size:15px;margin:0 0 8px;opacity:.9}.crumbs a{color:#fff;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .draft{display:inline-block;background:var(--yellow);color:#4a3b00;font-weight:700;font-size:14px;border-radius:99px;padding:2px 12px;margin:0 0 8px}
 main{max-width:720px;margin:0 auto;padding:18px 16px 40px}
@@ -72,7 +74,8 @@ def build(b):
         {"@context": "https://schema.org", "@type": "LearningResource", "name": b["title"], "description": b["description"],
          "url": url, "inLanguage": "de", "educationalLevel": "A2–B1", "isAccessibleForFree": True,
          "learningResourceType": "Musterbrief", "teaches": "DTZ Schreiben: " + b["name"],
-         "author": {"@type": "Person", "@id": SITE + "/#dennis", "name": "Dennis Prudnikau"}, "dateModified": UPDATED},
+         "author": AUTHOR, "provider": {"@type": "EducationalOrganization", "@id": SITE + "/#org", "name": "Deutsch mit Dennis", "url": SITE + "/"},
+         "dateModified": UPDATED},
     ]
     others = "".join(f'<li><a href="/dtz-schreiben/{o["slug"]}/">{e(o["name"])}</a></li>' for o in D if o["slug"] != b["slug"])
     a = b["aufgabe"]
@@ -84,6 +87,7 @@ def build(b):
 <title>{e(b['title'] + ' – Deutsch mit Dennis' if len(b['title']) < 39 else b['title'])}</title>
 <meta name="description" content="{e(b['description'])}">
 <link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Deutsch mit Dennis"><meta property="og:locale" content="de_DE">
 <meta property="og:title" content="{e(b['title'])}"><meta property="og:description" content="{e(b['description'])}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og/vorbereitung.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -101,6 +105,7 @@ def build(b):
 {'<p class="draft">Entwurf – Dennis prüft diesen Text noch</p>' if b.get('draft') else ''}
 <h1>{e(b['title'])}</h1>
 <p>{e(b['intro'])}</p>
+<p class="byline">Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DTZ-Prüfer · Stand: {UPDATED_DE}</p>
 </div></header>
 <main>
 <section class="card"><h2>Die Aufgabe</h2>
@@ -125,7 +130,6 @@ def build(b):
 <h3>Weitere Musterbriefe</h3><ul class="more">{others}</ul>
 <p><a class="btn" href="/#training/dtz-schreiben">✍️ Brief in der App schreiben</a></p>
 </section>
-<p class="note">Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · Stand: {UPDATED_DE}</p>
 </main>
 <footer><a href="/">deutsch-mit-dennis.de</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a><p>Übungsmaterial im Stil des DTZ · created by D.Prudnikau</p></footer>
 </body>

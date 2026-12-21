@@ -17,7 +17,8 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KT = os.path.join(R, "kurstagebuch")
 SITE = "https://deutsch-mit-dennis.de"
 ASSET_V = "20261211s"  # ?v= for kt.css / kt.js (bump when those files change)
-OG_IMG = {"2026-11-26": "berufe"}  # day-specific share image; default: start
+OG_IMG = {"2026-11-26": "berufe"}  # day-specific share image; default: kurstagebuch.jpg (make-share-pages.py), else start
+OG_DEFAULT = "kurstagebuch" if os.path.isfile(os.path.join(R, "assets", "og", "kurstagebuch.jpg")) else "start"
 LANGS = "Ukrainisch, Arabisch, Persisch, Türkisch, Rumänisch, Albanisch, Mongolisch und Französisch"
 e = html.escape
 t_ = lambda s: html.escape(s, quote=False)  # text nodes
@@ -90,6 +91,7 @@ def head(title, desc, url, og, ogtype, ld):
     return (f'<title>{t_(title)}</title>\n'
             f'<meta name="description" content="{e(desc)}">\n'
             f'<link rel="canonical" href="{url}">\n'
+            '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n'
             f'<meta property="og:type" content="{ogtype}">\n'
             f'<meta property="og:site_name" content="Deutsch mit Dennis">\n'
             f'<meta property="og:locale" content="de_DE">\n'
@@ -131,7 +133,7 @@ def main():
     for d in D:
         date, nr, lv, t = d["date"], d["nr"], d["level"], d["title"]
         base = f"{SITE}/kurstagebuch/{date}/"
-        og = OG_IMG.get(date, "start")
+        og = OG_IMG.get(date, OG_DEFAULT)
         short = t.split(" – ")[0]
         # protocol page
         upd = changed(f"kurstagebuch/daten/{date}.js")
@@ -168,7 +170,7 @@ def main():
         ldu = [crumbs([("Start", "/"), ("Kurstagebuch", "/kurstagebuch/"), (f"Tag {nr}", f"/kurstagebuch/{date}/"), ("Übungen", f"/kurstagebuch/{date}/ueben/")]),
                {"@context": "https://schema.org", "@type": "LearningResource", "name": titleu, "description": descu, "url": url,
                 "inLanguage": "de", "educationalLevel": lv, "learningResourceType": "Übung", "isAccessibleForFree": True,
-                "dateModified": updu, "author": author, "publisher": pub, "isPartOf": {"@type": "Article", "@id": base}}]
+                "dateModified": updu, "author": author, "publisher": pub, "provider": pub, "isPartOf": {"@type": "Article", "@id": base}}]
         leadu = (f"Die Übungen zu Tag {nr} vom {de(date)} wiederholen den Kursstoff „{t}“ auf Niveau {lv}. "
                  f"Du löst die Aufgaben direkt auf dem Handy und siehst sofort, ob deine Antwort richtig ist. {d['teaser']}")
         if len(leadu.split()) > 60:
@@ -194,7 +196,7 @@ def main():
     seoi = (f"<h1>Kurstagebuch Integrationskurs A1</h1><p>{e(leadi)}</p>{byline(updi)}<h2>Alle Kurstage</h2><ul>"
             + "".join(f'<li><a href="/kurstagebuch/{d["date"]}/">Tag {d["nr"]} ({de(d["date"])}): {e(d["title"])}</a> · <a href="/kurstagebuch/{d["date"]}/ueben/">Übungen</a></li>' for d in D)
             + '</ul><p><a href="/niveau/a1/">Alles für Niveau A1</a> · <a href="/a1-woerter/">A1-Wörter nach Alltagsthemen</a> · <a href="/">Startseite</a></p>')
-    write("kurstagebuch/index.html", head(titlei, desci, url, "start", "website", ldi), seoi, updi)
+    write("kurstagebuch/index.html", head(titlei, desci, url, OG_DEFAULT, "website", ldi), seoi, updi)
     report.append(("index", len(titlei), len(desci), len(leadi.split())))
     for r in report:
         print(*r)

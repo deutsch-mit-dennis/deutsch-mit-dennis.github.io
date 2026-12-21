@@ -19,6 +19,7 @@ import datetime
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from answer_links import answer_html  # links to /antworten/… (only pages that exist)
+from practice_links import practice_html  # "Weiter üben" links (model tests, plans, words, packages)
 from page_write import write_page  # noqa: E402
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,12 +28,7 @@ STATS = json.load(open(os.path.join(R, "tools", "pruefung-statistik.json"), enco
 TODAY = datetime.date.today()
 TODAY_ISO = TODAY.isoformat()  # dateModified = day of the generator run
 TODAY_DE = TODAY.strftime("%d.%m.%Y")
-AUTHOR = {
-    "@type": "Person",
-    "@id": "https://deutsch-mit-dennis.de/#dennis",
-    "name": "Dennis Prudnikau",
-    "url": "https://deutsch-mit-dennis.de/ueber-mich/",
-}
+from author_ld import AUTHOR  # noqa: E402  (full Person: job, topics, channels, organisation)
 SITE = "https://deutsch-mit-dennis.de"
 e = html.escape
 
@@ -205,6 +201,7 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, stand=None,
 <title>{e(seo_title(title))}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Deutsch mit Dennis"><meta property="og:locale" content="de_DE">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -274,6 +271,26 @@ def g_item(it):
 
 # share.js links a grammar exercise as /grammatik/<id>/#ueben (preview of this page, e.g. on WhatsApp); this opens the trainer
 APP_FWD = '<script>if(location.hash.indexOf("#ueben")===0)location.replace("/#%s"+location.hash.slice(6))</script>' + chr(10)
+# preview pictures per area (drawn by make-share-pages.py; start.jpg as long as they do not exist)
+OG_GRAM = "grammatik" if os.path.isfile(os.path.join(R, "assets", "og", "grammatik.jpg")) else "start"
+OG_LESSON = "lektion" if os.path.isfile(os.path.join(R, "assets", "og", "lektion.jpg")) else "start"
+# search word in the <title> where "<topic> A1: Übungen mit Lösungen" misses how people search (2026-12-21);
+# only the title changes (description and H1 stay generic). Like GAME_KW in make-share-pages.py.
+GRAM_KW = {
+    "a1-fragen": "Fragen auf Deutsch: W-Fragen und Ja/Nein-Fragen (A1)",
+    "artikel-genus": "Artikel der, die, das – ein, eine, kein: Übungen A1",
+    "a1-imperativ": "Imperativ: Komm! Kommen Sie! – Übungen A1",
+    "a1-modalverben": "Modalverben: können, müssen, wollen – Übungen A1",
+    "a1-praesens": "Verben im Präsens konjugieren: Übungen A1",
+    "wortstellung": "Wortstellung: Verb auf Platz 2 – Übungen A1",
+    "a2-komparativ": "Komparativ und Superlativ: Übungen A2",
+    "a2-praepositionen-dativ-akkusativ": "Präpositionen mit Dativ und Akkusativ: Übungen A2",
+    "zeitangaben": "Zeitangaben: am, um, im, seit, vor – Übungen A2",
+    "b1-genitiv": "Genitiv mit wegen und trotz: Übungen B1",
+    "b1-passiv": "Passiv bilden: Das Büro wird geputzt – Übungen B1",
+    "b1-relativsatz": "Relativsätze und Relativpronomen: Übungen B1",
+    "futur": "Futur I mit werden: Übungen B1",
+}
 # hand-written title/description/teaches where the generic pattern misses how people search (2026-12-09)
 G_SEO = {
     "b1-indirekte-fragen": (
@@ -396,7 +413,10 @@ for i, t in enumerate(G):
         f"{topic} {lv}: Übungen",
         f"{short_topic} {lv}: Übungen",
     )
-    og, teaches = "start", topic
+    og, teaches = OG_GRAM, topic
+    if t["id"] in GRAM_KW:
+        assert len(GRAM_KW[t["id"]]) < 60 and lv in GRAM_KW[t["id"]], t["id"]  # level in the title must match the topic
+        title = GRAM_KW[t["id"]]
     if t["id"] in G_SEO:
         title, desc, teaches = G_SEO[t["id"]][0], G_SEO[t["id"]][1].format(n=n_items), G_SEO[t["id"]][2]
         if os.path.isfile(os.path.join(R, "assets", "og", t["id"] + ".jpg")):
@@ -567,7 +587,7 @@ for i, l in enumerate(LS):
             desc,
             body,
             [("Lektionen", "lektionen"), (name, path)],
-            "start",
+            OG_LESSON,
             learning_resource(path, title, seo_desc(desc), l["level"], "Lesson"),
         )
     )
@@ -964,6 +984,20 @@ if FK:
     EXAM_LEVEL = {"dtz": "A2-B1", "lid": "Orientierungskurs", "telc-b1": "B1", "telc-b2": "B2", "dtb-b1": "B1", "dtb-b2": "B2"}
 
     DIG = FK["digital"]  # "Der DTB wird digital": own page, the DTB B1/B2 pages only carry a short teaser
+    PI_META = {  # /pruefungsinfo/<id>/ title + description (numbers only from pruefung-fakten.js, checked below)
+        "dtz": ("DTZ: Punkte für B1, Dauer, Ablauf und Anmeldung",
+                "DTZ (A2/B1): Hören, Lesen, Schreiben, Sprechen – wie viele Punkte du für B1 brauchst, Dauer, Anmeldung, Kosten."),
+        "lid": ("Leben in Deutschland Test: 33 Fragen, Punkte, Kosten",
+                "33 Fragen in 60 Minuten: bestanden ab 15 (Orientierungskurs) oder 17 richtigen Antworten (Einbürgerungstest)."),
+        "telc-b1": ("telc B1: Aufbau, Punkte zum Bestehen, Anmeldung",
+                    "telc Deutsch B1: 300 Punkte, bestanden mit 60 % schriftlich und 60 % mündlich. Teile, Dauer, Anmeldung."),
+        "telc-b2": ("telc B2: Aufbau, Punkte zum Bestehen, Anmeldung",
+                    "telc Deutsch B2: 300 Punkte, bestanden mit 60 % schriftlich und 60 % mündlich. Teile, Dauer, Anmeldung."),
+        "dtb-b1": ("DTB B1: Aufbau, Punkte zum Bestehen, Anmeldung",
+                   "Deutsch-Test für den Beruf B1: 240 Punkte, bestanden ab 144. Teile, Dauer und Anmeldung über den Kursträger."),
+        "dtb-b2": ("DTB B2: Aufbau, Punkte zum Bestehen, Anmeldung",
+                   "Deutsch-Test für den Beruf B2: 240 Punkte, bestanden ab 144. Teile, Dauer und Anmeldung über den Kursträger."),
+    }
     DIG_PATH = f"pruefungsinfo/{DIG['id']}"
     digital_teaser = (
         f'<section class="box" aria-label="{e(DIG["title"])}"><h2>{e(DIG["title"])}</h2><p>{e(DIG["teaser"])} '
@@ -1036,10 +1070,17 @@ if FK:
 <p><a class="btn" href="/simulation/{e(x["sim"])}/">▶ Kostenlose Probeprüfung {e(x["short"])}</a> <a class="btn ghost" href="/#pruefungsinfo/{e(fid)}">In der App öffnen</a></p>
 {f'<p><a href="/vorbereitung/{e(fid)}/">Aufbau und Strategien für jeden Teil: Vorbereitung {e(x["short"])}</a></p>' if fid in (D.get("prep") or ()) else ""}
 {faq_html}
-{'<p>Alle Fragen mit Antworten: <a href="/lid/fragen/">300 allgemeine Fragen und die Fragen für dein Bundesland</a></p>' if fid == "lid" else ""}{answer_html(fid)}<p class="muted">Alle Angaben ohne Gewähr. Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung.</p>
+{'<p>Alle Fragen mit Antworten: <a href="/lid/fragen/">300 allgemeine Fragen und die Fragen für dein Bundesland</a></p>' if fid == "lid" else ""}{answer_html(fid)}{practice_html(fid, f"/{path}/")}<p class="muted">Alle Angaben ohne Gewähr. Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung.</p>
 <p>Weitere Prüfungen: {others}</p>"""
         title = f"{x['short']}: Aufbau, Dauer, Punkte und Anmeldung"
         desc = f"{x['lead']} Teile, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle, Stand {newest(fid)}."
+        if fid in PI_META:  # search-led title/description; every number must be in this exam's facts
+            title, d0 = PI_META[fid]
+            desc = f"{d0} Mit Quelle, Stand {newest(fid)}."
+            fx = json.dumps(x, ensure_ascii=False)
+            bad = [n for n in re.findall(r"\d+(?:[.,]\d+)?", title + " " + d0) if not re.search(r"(?<![\d.,])" + re.escape(n) + r"(?![\d,]|\.\d)", fx)]
+            assert not bad, f"PI_META {fid}: number(s) {bad} not in pruefung-fakten.js"
+            assert len(title) < 60 and len(desc) <= 155, (fid, len(title), len(desc))
         ld_list = [learning_resource(path, title, seo_desc(desc), EXAM_LEVEL.get(fid, ""), "Exam information")]
         if faq_ld:
             ld_list.append(faq_ld)
@@ -1143,7 +1184,7 @@ if FK:
     cards += f'<li><a href="/{DIG_PATH}/"><b>{e(DIG["title"])}</b><small>{e(DIG["teaser"])}</small></a></li>'
     urls.append(page("pruefungsinfo", "Deutschprüfungen: Aufbau, Punkte, Anmeldung",
                      "DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland: Aufbau, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle und Stand.",
-                     f'<h1>Deutschprüfungen im Überblick</h1><p class="lead">Aufbau, Dauer, Punkte, Bestehensregeln und Anmeldung für sechs Prüfungen. Jede Angabe hat eine Quelle und ein Datum (Stand: {e(newest(*FK["ids"]))}).</p><ul class="grid">{cards}</ul>{answer_html("pruefung", "Häufige Fragen kurz erklärt")}{cmp_html}<p><a class="btn" href="/simulation/">Zu den Probeprüfungen</a></p>',
+                     f'<h1>Deutschprüfungen im Überblick</h1><p class="lead">Aufbau, Dauer, Punkte, Bestehensregeln und Anmeldung für sechs Prüfungen. Jede Angabe hat eine Quelle und ein Datum (Stand: {e(newest(*FK["ids"]))}).</p><ul class="grid">{cards}</ul>{practice_html("hub", "/pruefungsinfo/")}{answer_html("pruefung", "Häufige Fragen kurz erklärt")}{cmp_html}<p><a class="btn" href="/simulation/">Zu den Probeprüfungen</a></p>',
                      [("Prüfungsinfos", "pruefungsinfo")], "pruefung",
                      ([{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "dateModified": de_iso(newest(*FK["ids"])),
                         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in cmp_faq]}] if cmp_faq else [])
@@ -1489,7 +1530,7 @@ for pid, x in PREP.items():
 <h2>Lernplan: 4 Wochen</h2>{plan}
 {faq_html}
 <p><a class="btn" href="/simulation/{pid}/">⏱ Probeprüfung {e(short)} mit Uhr</a> <a class="btn ghost" href="/pruefungsinfo/{pid}/">Prüfungsinfos: Anmeldung und Kosten</a></p>
-<p class="muted">Eigene Übungsaufgaben und Tipps – kein offizielles Material von telc. Unabhängiges Lernangebot.</p>
+{practice_html(pid, f"/{path}/")}<p class="muted">Eigene Übungsaufgaben und Tipps – kein offizielles Material von telc. Unabhängiges Lernangebot.</p>
 <p>Weitere Vorbereitung: {others}{f' · <a href="/niveau/{lv.lower()}/">Alles für {e(lv)}</a>' if lv in ("B1", "B2") else ""}</p>"""
     desc = f"{x['title']}: Aufbau, Zeiten und Punkte, Strategien und Fallen für jeden Teil, Redemittel, typische Fehler und 4-Wochen-Lernplan – kostenlos."
     ld = [learning_resource(path, PREP_TITLE.get(pid, x["title"]), seo_desc(desc), lv, "Exam preparation")]

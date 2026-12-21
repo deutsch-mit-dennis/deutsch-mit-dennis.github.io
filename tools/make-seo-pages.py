@@ -18,7 +18,7 @@ e = html.escape
 TODAY = datetime.date.today()
 MODIFIED = TODAY.isoformat()  # dateModified = day of the generator run
 STAND_DE = TODAY.strftime("%d.%m.%Y")
-PERSON = {"@type": "Person", "@id": SITE + "/#dennis", "name": "Dennis Prudnikau", "url": SITE + "/ueber-mich/"}
+from author_ld import AUTHOR as PERSON  # noqa: E402  (full Person: job, topics, channels, organisation)
 
 NODE = r"""
 const fs=require('fs'),vm=require('vm');const c={};c.window=c;vm.createContext(c);
@@ -90,6 +90,41 @@ def cut(t, n):
     return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0].rstrip(" ,;:–-?.") + "…"
 
 
+LID_TITLES = set()
+
+
+def lid_title(qq, nr):
+    """LiD question page title: "<question> – Antwort | LiD" (< 60 characters, unique). Long questions keep
+    more of their own words and drop " | LiD" (the words are what people search for)."""
+    for suffix in (" – Antwort | Leben in Deutschland", " – Antwort | LiD", " – Antwort"):
+        if len(qq) + len(suffix) <= 59:
+            t = qq + suffix
+            break
+    else:
+        suffix = " – Antwort"
+        t = cut(qq, 59 - len(suffix)) + suffix
+    if t in LID_TITLES:  # two questions cut to the same words: the number keeps them apart
+        suffix = f" – Antwort Nr. {nr}"
+        t = cut(qq, 59 - len(suffix)) + suffix
+    LID_TITLES.add(t)
+    return t
+
+
+def song_og(lv):
+    """preview picture per song level (assets/og/lieder-a1.jpg …, drawn by make-share-pages.py), else lieder.jpg"""
+    k = "lieder-" + lv.lower().replace("–", "-")
+    return k if os.path.isfile(os.path.join(R, "assets", "og", k + ".jpg")) else "lieder"
+
+
+def song_title(t, lv):
+    """Every song page the same pattern (2026-12-21): Lied „X“ (A1) – Deutsch lernen mit Musik, shorter only when needed (< 60)."""
+    for c in (f"Lied „{t}“ ({lv}) – Deutsch lernen mit Musik", f"Lied „{t}“ ({lv}) – Deutsch mit Musik",
+              f"„{t}“ ({lv}) – Deutsch lernen mit Musik", f"Lied „{t}“ ({lv}) – Deutsch lernen"):
+        if len(c) < 60:
+            return c
+    return f"Lied „{t}“ ({lv})"
+
+
 def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="article", script="", head=""):
     url = f"{SITE}/{path}/"
     bl = [
@@ -127,6 +162,7 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="art
 <title>{e(seo_title(title))}</title>
 <meta name="description" content="{e(seo_desc(desc))}">
 <link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="Deutsch mit Dennis"><meta property="og:locale" content="de_DE">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og/{og}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -254,6 +290,9 @@ def music_ld(s):
         "isAccessibleForFree": True,
         "description": f"Lied zum Deutschlernen, Niveau {s['level']}. Text: Dzianis Prudnikau. Musik und Gesang mit KI erstellt (Suno).",
         "publisher": {"@id": SITE + "/#org"},
+        # artist as shown on the page: the project, voice and music made with AI (labelled, 2026-12-21)
+        "byArtist": {"@type": "MusicGroup", "@id": SITE + "/#lieder-artist", "name": "Deutsch mit Dennis",
+                     "description": "Lieder zum Deutschlernen. Text: Dzianis Prudnikau. Musik und Gesang mit KI erstellt (Suno)."},
         "recordingOf": {
             "@type": "MusicComposition",
             "@id": url + "#composition",
@@ -366,11 +405,11 @@ for i, s in enumerate(songs):
     urls.append(
         page(
             f"lieder/{s['id']}",
-            f"Lied: {s['title']} ({s['level']}) – Deutsch lernen mit Musik",
+            song_title(s["title"], s["level"]),
             desc[:300],
             body,
             [("Lieder", "lieder"), (s["title"], f"lieder/{s['id']}")],
-            "lieder",
+            song_og(s["level"]),
             extra_ld=[learning_resource(f"lieder/{s['id']}", f"Lied: {s['title']}", seo_desc(desc), s["level"], ["Lied", "Liedtext", "Lückentext"]), music_ld(s)],
         )
     )
@@ -556,11 +595,9 @@ for i, q in enumerate(singles):
         + '<p class="small">Erklärung („Warum?“): Deutsch mit Dennis – nicht vom BAMF.</p>'
     )
     qq = " ".join(q["q"].split())
-    pre = f"Frage {nr}: "
-    if len(pre) + len(qq) + len(" – Leben in Deutschland") <= 59:
-        ttl = f"{pre}{qq} – Leben in Deutschland"
-    else:
-        ttl = f"{pre}{cut(qq, 59 - len(pre) - len(' – LiD'))} – LiD"
+    # title = the question itself (what people type) + "Antwort"; number moves to the description (2026-12-21).
+    # Whole title stays under 60 characters, the question is cut at a word boundary only.
+    ttl = lid_title(qq, nr)
     desc = f"Leben in Deutschland, Frage {nr}: Richtige Antwort ist „{right.rstrip('.')}“."
     if why:
         desc += " " + why
@@ -739,6 +776,7 @@ LEGAL = [
 ]
 for slug, name, desc, script in LEGAL:
     frag = open(os.path.join(R, "tools", "legal", slug + ".html"), encoding="utf-8").read()
+    frag = re.sub(r'^<meta name="robots"[^>]*>\n', "", frag)  # the template itself is noindex, the real page is not
     urls.append(page(slug, name, desc, frag, [(name, slug)], "start", None, "website", script))
 
 # ---------------- sitemap: build-sitemap.js scans all pages and adds <lastmod> ----------------

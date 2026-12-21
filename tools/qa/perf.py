@@ -26,7 +26,9 @@ NET = {'offline': False, 'latency': 150, 'downloadThroughput': 1.6 * 1024 * 1024
 CPU = 4
 # budgets (gzip bytes / ms) – the start page on a slow phone
 BUDGET = {'core.js': 330_000, 'fcp': 2500, 'lcp': 4000, 'bytes_home': 700_000}
-PATHS = ['/', '/#wortschatz', '/#lid', '/#spiele']
+PATHS = ['/', '/#wortschatz', '/#lid', '/#spiele', '/pruefung/', '/lieder/', '/spiele/', '/niveau/b1/']
+# hub pages people land on from Google: same FCP/LCP budget as the start page (2026-12-21)
+HUBS = ('/pruefung/', '/lieder/', '/spiele/', '/niveau/b1/')
 TEXT = ('.html', '.js', '.css', '.json', '.svg', '.txt', '.xml', '.mjs')
 
 
@@ -142,6 +144,10 @@ def main():
                 if med['bytes'] > BUDGET['bytes_home']:
                     warn.append(f'start page {med["bytes"] // 1024} KB > {BUDGET["bytes_home"] // 1024} KB')
                 print('  biggest:', ', '.join(f'{f} {n // 1024} KB' for f, n in med['top']))
+            if path in HUBS:
+                for k in ('fcp', 'lcp'):
+                    if med[k] > BUDGET[k]:
+                        warn.append(f'{path} {k.upper()} {med[k] / 1000:.2f} s > {BUDGET[k] / 1000:.1f} s')
             if med['errors']:
                 warn.append(f'{path}: JS errors')
     if srv:

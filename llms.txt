@@ -13,9 +13,9 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
 - 16 Probeprüfungen: DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5
 - 8 Lesebücher in 2 Reihen: „Holunderhof 7“ und „Café Komma“ (je A1–A2, B1, B2, C1)
-- 19 Antwortseiten zu häufigen Fragen
+- 30 Antwortseiten zu häufigen Fragen
 
-Zuletzt aktualisiert: 19.12.2026
+Zuletzt aktualisiert: 21.12.2026
 
 <!-- fakten:start (tools/llms_facts.py, from pruefung-fakten.js) -->
 ## Wichtigste Prüfungsfakten (Stand, Quelle)
@@ -55,9 +55,11 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [DTB B2 Modelltest 5, am Computer üben](https://deutsch-mit-dennis.de/simulation/dtb-b2-5/): kostenloser Übungstest mit Uhr, Hörtexten und Lösungen; eigene Aufgaben, nicht das Programm von telc
 - [DTB digital ab 01.05.2027](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/): Der Deutsch-Test für den Beruf (A2–C1) findet dann nur noch am Computer statt; was gleich bleibt, was man üben sollte, kostenloser digitaler Modelltest B2 von telc (Stand 15.12.2026)
 - [Leben in Deutschland – Prüfungsinfo](https://deutsch-mit-dennis.de/pruefungsinfo/lid/): Einbürgerungs- und Orientierungskurstest
+- [Einbürgerungstest online üben](https://deutsch-mit-dennis.de/simulation/lid/): Testsimulation „Leben in Deutschland“ mit 33 Fragen und Uhr, Fragen aus dem öffentlichen BAMF-Katalog
 - [Probeprüfungen](https://deutsch-mit-dennis.de/simulation/): komplette Simulationen für DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland, je Prüfung mehrere Modelltests
 - [Vorbereitung telc und DTB](https://deutsch-mit-dennis.de/vorbereitung/): Lernpläne für die Prüfungen
 - [DTZ Schreiben](https://deutsch-mit-dennis.de/dtz-schreiben/): Briefe schreiben mit Beispielen
+  - Musterbriefe B1 mit Aufgabe und Erklärung: [Beschwerde](https://deutsch-mit-dennis.de/dtz-schreiben/beschwerde/), [Termin absagen](https://deutsch-mit-dennis.de/dtz-schreiben/termin-absagen/), [Bitte um Information](https://deutsch-mit-dennis.de/dtz-schreiben/bitte-um-information/)
 - [Bild beschreiben (DTZ)](https://deutsch-mit-dennis.de/bild/): Sprechen mit Bildern üben
 - [DTZ in 30 Tagen](https://deutsch-mit-dennis.de/dtz-30-tage/), [B1 in 30 Tagen](https://deutsch-mit-dennis.de/b1-30-tage/), [B2 in 30 Tagen](https://deutsch-mit-dennis.de/b2-30-tage/): Tagespläne
 
@@ -115,31 +117,36 @@ Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
 ## Antworten auf häufige Fragen (mit Quellen)
 Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB. Übersicht: https://deutsch-mit-dennis.de/antworten/ – Antworten und Fakten mit Quellen: https://deutsch-mit-dennis.de/llms-full.txt
 
-- [Wo kann ich den Test „Leben in Deutschland“ kostenlos online üben?](https://deutsch-mit-dennis.de/antworten/leben-in-deutschland-test-kostenlos-ueben/)
-- [Wie kann ich die DTZ-Prüfung kostenlos online üben – und wie viele Punkte brauche ich?](https://deutsch-mit-dennis.de/antworten/dtz-pruefung-online-ueben/)
-- [DTZ: Wann kommt das Ergebnis – und was tun, wenn ich nicht bestanden habe?](https://deutsch-mit-dennis.de/antworten/dtz-ergebnis-und-wiederholung/)
-- [Wo finde ich einen kostenlosen Modelltest für telc Deutsch B1?](https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/)
-- [Wie übe ich kostenlos für die Prüfung telc Deutsch B2?](https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/)
-- [Wie übe ich für den Deutsch-Test für den Beruf (DTB B1 und B2)?](https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/)
-- [Einbürgerung: Welche Deutschkenntnisse und welchen Test brauche ich?](https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/)
-- [Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/)
-- [Wie schreibe ich den Brief im DTZ? Muster, Punkte und Tipps](https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/)
-- [Wie lerne ich unregelmäßige Verben – und wann heißt es „ist“ oder „hat“?](https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/)
-- [Wie kann ich Deutsch mit Diktaten online üben?](https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/)
-- [„Was sind Sie von Beruf?“ – Wie sage ich meinen Beruf auf Deutsch?](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/)
-- [Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/)
-- [Wie läuft der Deutsch-Test für den Beruf (DTB B1 und B2) ab?](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/)
-- [Wie bildet man indirekte Fragen auf Deutsch?](https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/)
-- [Was ist der Unterschied zwischen obwohl, trotzdem und deshalb?](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/)
-- [Wann schreibt man „das“ und wann „dass“?](https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/)
-- [Liegen oder legen, stehen oder stellen – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/liegen-oder-legen-unterschied/)
-- [Wie lerne ich deutsche Vokabeln am besten?](https://deutsch-mit-dennis.de/antworten/deutsche-vokabeln-lernen-karteikarten/)
-- [Was ist der Unterschied zwischen DTZ und telc B1?](https://deutsch-mit-dennis.de/antworten/dtz-oder-telc-b1-unterschied/)
-- [Wie lange dauert der DTZ?](https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/)
-- [Wie läuft die mündliche DTZ-Prüfung ab?](https://deutsch-mit-dennis.de/antworten/dtz-muendliche-pruefung-ablauf/)
-- [Akkusativ oder Dativ – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/akkusativ-oder-dativ/)
-- [Wie übe ich Hörverstehen für B1?](https://deutsch-mit-dennis.de/antworten/hoerverstehen-b1-ueben/)
-- [Wie schreibe ich eine Bewerbung auf Deutsch?](https://deutsch-mit-dennis.de/antworten/bewerbung-auf-deutsch-schreiben/)
+- [Wo kann ich den Test „Leben in Deutschland“ kostenlos online üben?](https://deutsch-mit-dennis.de/antworten/leben-in-deutschland-test-kostenlos-ueben/): Der Test „Leben in Deutschland“ hat 33 Fragen und dauert 60 Minuten.
+- [Wie kann ich die DTZ-Prüfung kostenlos online üben – und wie viele Punkte brauche ich?](https://deutsch-mit-dennis.de/antworten/dtz-pruefung-online-ueben/): Der DTZ hat vier Teile: Hören (ca. 25 Min.), Lesen (45 Min.), Schreiben (30 Min.) und Sprechen zu zweit (ca. 16 Min.).
+- [DTZ: Wann kommt das Ergebnis – und was tun, wenn ich nicht bestanden habe?](https://deutsch-mit-dennis.de/antworten/dtz-ergebnis-und-wiederholung/): In der Regel schickt g.a.s.t.
+- [Wo finde ich einen kostenlosen Modelltest für telc Deutsch B1?](https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/): telc Deutsch B1 hat 300 Punkte: Du bestehst mit 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten).
+- [Wie übe ich kostenlos für die Prüfung telc Deutsch B2?](https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/): telc Deutsch B2 hat 300 Punkte: Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten).
+- [Wie übe ich für den Deutsch-Test für den Beruf (DTB B1 und B2)?](https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/): DTB B1 und DTB B2 haben je 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen.
+- [Einbürgerung: Welche Deutschkenntnisse und welchen Test brauche ich?](https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/): Für die Einbürgerung braucht man in der Regel Deutsch auf dem Niveau B1.
+- [Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/): Kostenlos und ohne Anmeldung Deutsch lernen – vom ersten Wort (A0) bis B2 – kannst du mit Kursen für jedes Niveau, einem Einstufungstest, 37 Grammatik-Themen …
+- [Wie schreibe ich den Brief im DTZ? Muster, Punkte und Tipps](https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/): Im DTZ schreibst du in 30 Minuten einen Text.
+- [Wie lerne ich unregelmäßige Verben – und wann heißt es „ist“ oder „hat“?](https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/): Lerne bei jedem Verb drei Formen zusammen: Präsens (er geht), Präteritum (er ging) und Perfekt (er ist gegangen).
+- [Wie kann ich Deutsch mit Diktaten online üben?](https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/): Auf Deutsch mit Dennis übst du Diktate kostenlos und ohne Konto: Du hörst einen Satz, schreibst ihn und siehst sofort, welches Wort falsch ist.
+- [„Was sind Sie von Beruf?“ – Wie sage ich meinen Beruf auf Deutsch?](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/): Den Beruf sagt man auf Deutsch ohne Artikel: „Ich bin Lehrer.“
+- [Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/): Offiziell (Radio, Bahn, Termin) sagt man auf Deutsch erst die Stunde, dann die Minuten: 9:30 = neun Uhr dreißig.
+- [Wie läuft der Deutsch-Test für den Beruf (DTB B1 und B2) ab?](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/): Der DTB hat eine schriftliche und eine mündliche Prüfung.
+- [Wie bildet man indirekte Fragen auf Deutsch?](https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/): Eine indirekte Frage beginnt mit einem Einleitungssatz wie „Können Sie mir sagen, …“ oder „Wissen Sie, …“.
+- [Was ist der Unterschied zwischen obwohl, trotzdem und deshalb?](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/): obwohl und trotzdem nennen einen Gegensatz, deshalb nennt eine Folge.
+- [Wann schreibt man „das“ und wann „dass“?](https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/): „dass“ mit ss verbindet zwei Sätze: „Ich glaube, dass er kommt.“
+- [Liegen oder legen, stehen oder stellen – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/liegen-oder-legen-unterschied/): liegen, stehen, sitzen und hängen (hing) sagen, wo etwas ist: Frage „wo?“, danach Dativ – „Das Buch liegt auf dem Tisch.“
+- [Wie lerne ich deutsche Vokabeln am besten?](https://deutsch-mit-dennis.de/antworten/deutsche-vokabeln-lernen-karteikarten/): Lerne jedes Nomen mit Artikel und Plural (der Tisch, die Tische) und jedes Wort in einem Beispielsatz.
+- [Was ist der Unterschied zwischen DTZ und telc B1?](https://deutsch-mit-dennis.de/antworten/dtz-oder-telc-b1-unterschied/): Der DTZ ist die Abschlussprüfung des Integrationskurses und zeigt, ob du Deutsch auf A2 oder B1 kannst.
+- [Wie lange dauert der DTZ?](https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/): Der DTZ dauert ohne Pausen knapp zwei Stunden.
+- [Wie läuft die mündliche DTZ-Prüfung ab?](https://deutsch-mit-dennis.de/antworten/dtz-muendliche-pruefung-ablauf/): Die mündliche DTZ-Prüfung dauert ca. 16 Minuten.
+- [Akkusativ oder Dativ – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/akkusativ-oder-dativ/): Den Akkusativ erkennst du an der Frage „wen?“
+- [Wie übe ich Hörverstehen für B1?](https://deutsch-mit-dennis.de/antworten/hoerverstehen-b1-ueben/): Übe Hörverstehen auf B1-Niveau mit kurzen Texten aus Alltag und Beruf: Lies zuerst die Aufgabe, hör dann den Text und achte auf Zahlen, Uhrzeiten und Namen.
+- [Wie schreibe ich eine Bewerbung auf Deutsch?](https://deutsch-mit-dennis.de/antworten/bewerbung-auf-deutsch-schreiben/): Zu einer Bewerbung gehören meist ein Anschreiben, ein Lebenslauf und Zeugnisse.
+- [Wie viele Fragen hat der Test „Leben in Deutschland“ – und wie viele muss ich richtig haben?](https://deutsch-mit-dennis.de/antworten/lid-fragen-anzahl-und-bestehen/): Der Test „Leben in Deutschland“ hat 33 Fragen und dauert 60 Minuten: 30 Fragen für ganz Deutschland und 3 zu deinem Bundesland.
+- [Was kostet der Einbürgerungstest?](https://deutsch-mit-dennis.de/antworten/einbuergerungstest-kosten/): Der Einbürgerungstest kostet 25 Euro.
+- [Wie viele Punkte brauche ich für telc Deutsch B1?](https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/): telc Deutsch B1 hat insgesamt 300 Punkte.
+- [Wie viele Punkte brauche ich im DTZ für B1?](https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/): Für das Gesamtergebnis B1 im DTZ brauchst du B1 im Sprechen (75–100 Punkte) und B1 in einem schriftlichen Teil: Hören/Lesen (33–45 Punkte) oder Schreiben …
+- [Was kostet telc Deutsch B1 – und kann ich einen Teil wiederholen?](https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/): Einen festen Preis für telc Deutsch B1 gibt es nicht: Preis und Termine sind verschieden, du fragst bei deinem telc Prüfungszentrum.
 
 Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die Behörde. Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.
 <!-- antworten:end -->

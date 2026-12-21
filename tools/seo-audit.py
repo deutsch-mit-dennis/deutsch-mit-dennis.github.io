@@ -177,6 +177,15 @@ def audit():
         types = ld_types(p.ld)
         if "INVALID-JSON" in types:
             probs.append("JSON-LD kaputt")
+        # LearningResource / Course: description and provider are required (Google course snippet, 2026-12-21)
+        for blk in (b for x in p.ld for b in (x if isinstance(x, list) else [x]) if isinstance(b, dict)):
+            if blk.get("@type") in ("LearningResource", "Course"):
+                miss = [k for k in ("description", "provider") if not blk.get(k)]
+                if miss:
+                    probs.append(f"{blk['@type']} ohne {', '.join(miss)}")
+        # indexable pages tell Google it may show large preview images and long snippets (2026-12-21)
+        if not p.noindex and "max-image-preview:large" not in open(os.path.join(R, rel), encoding="utf-8").read():
+            probs.append("ohne robots max-image-preview")
         # song pages: MusicRecording (of a MusicComposition) next to the LearningResource (GEO, since 2026-12-18)
         if re.fullmatch(r"lieder/[a-c]\d-[\w-]+/index\.html", rel) and not {"MusicRecording", "MusicComposition"} <= set(types):
             probs.append("Lied ohne MusicRecording")
