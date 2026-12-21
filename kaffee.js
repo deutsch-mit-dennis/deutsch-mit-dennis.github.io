@@ -33,7 +33,7 @@
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 
   const css = `
-@media (max-width:600px){body::after{content:"";display:block;height:60px}}
+@media (max-width:600px){body::after{content:"";display:block;height:60px}body:has(footer.dm-footer)::after{background:var(--dm-ink,#172036)}}
 .kf-cup{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:1000;
   width:44px;height:44px;display:grid;place-items:center;border-radius:50%;text-decoration:none;font-size:26px;line-height:1;
   background:#fff;border:1px solid var(--dm-line,#DADFEA);box-shadow:0 3px 10px rgba(23,32,54,.14);
