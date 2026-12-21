@@ -678,7 +678,7 @@ for lv, k in K.items():
         lis = ""
         for s in u["steps"]:
             n += 1
-            lis += f'<li value="{n}"><a href="{e(static_href(s["href"]))}"{ext_attr(s["href"])}>{e(s["t"])}</a> <span class="muted">· {e(s.get("kind", ""))}{f" · {s['min']} Min." if s.get("min") else ""}</span></li>'
+            lis += f'''<li value="{n}"><a href="{e(static_href(s["href"]))}"{ext_attr(s["href"])}>{e(s["t"])}</a> <span class="muted">· {e(s.get("kind", ""))}{f" · {s['min']} Min." if s.get("min") else ""}</span></li>'''
         units += f"<h2>{e(u['title'])}</h2><ol>{lis}</ol>"
     others = " · ".join(
         f'<a href="/kurs/{o.lower()}/">Kurs {o}</a>' for o in K if o != lv
@@ -815,7 +815,7 @@ for sid, st in D["listening"].items():
             else e(segs[0]["text"] if segs else it.get("text", ""))
         )
         parts += (
-            f"<h2>{e(it.get('title') or it.get('type', 'Hörtext'))}</h2>{f'<p class=muted>{e(it["situation"])}</p>' if it.get('situation') else ''}"
+            f"""<h2>{e(it.get('title') or it.get('type', 'Hörtext'))}</h2>{f'<p class=muted>{e(it["situation"])}</p>' if it.get('situation') else ''}"""
             f"<details><summary>Text zum Mitlesen</summary><p>{txt}</p></details>{qa_html(it.get('questions') or [])}"
         )
     body = f"""<h1>{e(st["title"])}</h1>
@@ -1428,7 +1428,7 @@ for pid, x in PREP.items():
     path = f"vorbereitung/{pid}"
     facts = "".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{e(v)}</td></tr>" for k, v in P.get("facts", []))
     aufbau = "".join(
-        f'<tr><th scope="row">{e(s["title"])}</th><td>{s["minutes"]} Min.{f" + {s["prepMinutes"]} Min. Vorbereitung" if s["prepMinutes"] else ""}</td>'
+        f'''<tr><th scope="row">{e(s["title"])}</th><td>{s["minutes"]} Min.{f' + {s["prepMinutes"]} Min. Vorbereitung' if s["prepMinutes"] else ""}</td>'''
         f'<td>{"<br>".join(e(part_line(p)) for p in s["parts"])}</td></tr>'
         for s in x["sections"]
     )
@@ -1444,7 +1444,7 @@ for pid, x in PREP.items():
             skill = q["skill"]
             parts += f"<h3>{e(skill)}</h3>"
         parts += (
-            f'<details><summary>{i + 1}. {e(q["name"])}{f" · {e(q["time"])}" if q.get("time") else ""}</summary>'
+            f'''<details><summary>{i + 1}. {e(q["name"])}{f' · {e(q["time"])}' if q.get("time") else ""}</summary>'''
             f'<p>{e(q.get("what", ""))}</p><p><b>So gehst du vor</b></p><ol>{"".join(f"<li>{e(t)}</li>" for t in q.get("steps", []))}</ol>'
             f'<p><b>Achtung, Falle!</b></p><ul>{"".join(f"<li>{e(t)}</li>" for t in q.get("traps", []))}</ul>'
             + (f'<p class="box"><b>Tipp:</b> {e(q["tip"])}</p>' if q.get("tip") else "")
@@ -1534,13 +1534,14 @@ if SCENES:
         "DTB B2 · Teil 3": "DTB B2 Sprechen, Teil 3: Lösungswege diskutieren",
         "Beruf und Alltag": "Sprechen im Beruf und im Alltag",
     }
+    TEIL_PREFIX_RE = r"^(telc B2|DTB B2) · Teil \w+: "  # outside the f-string (Python 3.9: no backslash in f-string expressions)
     toc, out = [], ""
     for gi, g in enumerate(sorted(order, key=lambda g: (g == "Beruf und Alltag", g))):
         toc.append(f'<li><a href="#g{gi}">{e(GNAME.get(g, g))}</a></li>')
         out += f'<h2 id="g{gi}">{e(GNAME.get(g, g))}</h2>'
         for s in [s for s in SCENES if grp(s["title"]) == g]:
             out += (
-                f'<div class="box"><h3>{e(re.sub(r"^(telc B2|DTB B2) · Teil \w+: ", "", s["title"]))}</h3><p>{e(s["task"])}</p>'
+                f'''<div class="box"><h3>{e(re.sub(TEIL_PREFIX_RE, "", s["title"]))}</h3><p>{e(s["task"])}</p>'''
                 + (f'<p><b>Denk an:</b></p><ul class="list">{"".join(f"<li>{e(t)}</li>" for t in s.get("prompts", []))}</ul>' if s.get("prompts") else "")
                 + (f'<p><b>Satzanfänge:</b> {" · ".join(e(t) for t in s.get("starters", []))}</p>' if s.get("starters") else "")
                 + f'<details><summary>Musterantwort zeigen</summary><p class="txt">{e(s.get("model", ""))}</p></details>'

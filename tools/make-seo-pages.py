@@ -542,7 +542,7 @@ for i, q in enumerate(singles):
         + "</ul>"
     )
     body = (
-        f'<h1 style="font-size:{'1.2rem' if len(q["q"]) > 120 else 'clamp(1.3rem,5vw,1.8rem)'}">Leben in Deutschland Frage {nr}: {e(" ".join(q["q"].split()))}</h1>'
+        f'''<h1 style="font-size:{'1.2rem' if len(q["q"]) > 120 else 'clamp(1.3rem,5vw,1.8rem)'}">Leben in Deutschland Frage {nr}: {e(" ".join(q["q"].split()))}</h1>'''
         f'<p class="lead"><b>Antwort:</b> {e(answer_text(q))} Frage {nr} gehört zu den 300 allgemeinen Fragen aus dem offiziellen Gesamtfragenkatalog für den Test „Leben in Deutschland“ und den Einbürgerungstest.{" Im Test gibt es zu jeder Frage 4 Antworten, eine davon ist richtig." if len(answer_text(q).split()) < 22 else ""}</p>'
         + BYLINE +
         f'<div class="q"><h2 style="font-size:1.15rem;margin-top:0">Welche Antwort ist richtig?</h2>{f"<div>{imgs}</div>" if imgs else ""}<ol type="1">{lis}</ol></div>'
