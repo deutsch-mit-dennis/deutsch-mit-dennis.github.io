@@ -333,8 +333,11 @@ HINWEIS = ("Hinweis: " + INDEPENDENT + " " + LEGAL + " Probeprüfungen sind eige
 lines = [START, "## Antworten auf häufige Fragen (mit Quellen)",
          f"Kurze Antworten von {BYLINE}. Übersicht: {SITE}/{BASE}/ – Antworten und Fakten mit Quellen: {SITE}/llms-full.txt", ""]
 def short(a, n=160):  # first sentence, max. n characters (llms.txt stays an overview)
-    for m in re.finditer(r"[.!?][“\"]?(?=\s+[A-ZÄÖÜ„a-zäöü])", a):
-        if not re.search(r"(\b(ca|Min|Nr|z\. B|bzw|usw|Abs|Std)|(?<![A-Za-z])\d+)\.$", a[: m.end()]):
+    # sentence end: "." (the next sentence may start lowercase: "obwohl …", "telc …"); ?/! only before a capital
+    # letter or „; never before a joining word – so „wen?“ oder „was?“ and „Ich bin Lehrer.“ oder … stay whole
+    for m in re.finditer(r"(?:\.[“\"]?(?=\s+[A-ZÄÖÜ„a-zäöü])|[!?][“\"]?(?=\s+[A-ZÄÖÜ„]))"
+                         r"(?!\s+(?:oder|und|bzw|sowie|aber|den|dem|die|der|das)\b)", a):
+        if not re.search(r"(\b(ca|Min|Nr|z\. B|bzw|usw|Abs|Std|u\. a|d\. h|g\.a\.s\.t)|(?<![A-Za-z])\d+)\.$", a[: m.end()]):
             a = a[: m.end()]
             break
     return a if len(a) <= n else a[: n - 1].rsplit(" ", 1)[0] + " …"

@@ -67,6 +67,8 @@ def seo_title(t):
     full = f"{t} – Deutsch mit Dennis"
     if len(full) < 60:
         return full
+    if re.search(r" \| (LiD|Leben in Deutschland)( Nr\. \d+)?$", t):
+        return t  # LiD question titles are final (lid_title, max. 70 characters incl. " | LiD")
     # still too long: keep the part before the last dash ("Lehrerpaket: X – details" -> "Lehrerpaket: X")
     return t.rsplit(" – ", 1)[0] if len(t) >= 60 and " – " in t else t
 
@@ -91,21 +93,24 @@ def cut(t, n):
 
 
 LID_TITLES = set()
+LID_TITLE_MAX = 70  # same value as LID_TITLE_MAX in tools/seo-audit.py
 
 
 def lid_title(qq, nr):
-    """LiD question page title: "<question> – Antwort | LiD" (< 60 characters, unique). Long questions keep
-    more of their own words and drop " | LiD" (the words are what people search for)."""
-    for suffix in (" – Antwort | Leben in Deutschland", " – Antwort | LiD", " – Antwort"):
-        if len(qq) + len(suffix) <= 59:
+    """LiD question page title (2026-12-21, reviewer fix): the whole question, with " | LiD" where it fits.
+    Up to LID_TITLE_MAX characters (Google does not rank longer titles lower, it only shortens them in the
+    results). " – Antwort" goes first, then " | LiD", so a question keeps its last words (the noun people search
+    for); only questions longer than that are cut at a word boundary (then with " | LiD"). seo-audit.py allows the same limit for lid/frage-*."""
+    for suffix in (" – Antwort | Leben in Deutschland", " – Antwort | LiD", " | LiD", ""):
+        if len(qq) + len(suffix) <= LID_TITLE_MAX:
             t = qq + suffix
             break
     else:
-        suffix = " – Antwort"
-        t = cut(qq, 59 - len(suffix)) + suffix
+        suffix = " | LiD"
+        t = cut(qq, LID_TITLE_MAX - len(suffix)) + suffix
     if t in LID_TITLES:  # two questions cut to the same words: the number keeps them apart
-        suffix = f" – Antwort Nr. {nr}"
-        t = cut(qq, 59 - len(suffix)) + suffix
+        suffix = f" | LiD Nr. {nr}"
+        t = cut(qq, LID_TITLE_MAX - len(suffix)) + suffix
     LID_TITLES.add(t)
     return t
 
@@ -595,8 +600,8 @@ for i, q in enumerate(singles):
         + '<p class="small">Erklärung („Warum?“): Deutsch mit Dennis – nicht vom BAMF.</p>'
     )
     qq = " ".join(q["q"].split())
-    # title = the question itself (what people type) + "Antwort"; number moves to the description (2026-12-21).
-    # Whole title stays under 60 characters, the question is cut at a word boundary only.
+    # title = the question itself (what people type) + " | LiD"; number moves to the description (2026-12-21).
+    # Whole title max. 70 characters (lid_title), the question is cut at a word boundary only.
     ttl = lid_title(qq, nr)
     desc = f"Leben in Deutschland, Frage {nr}: Richtige Antwort ist „{right.rstrip('.')}“."
     if why:

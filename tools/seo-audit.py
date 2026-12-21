@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SEO health check for all static HTML pages (no network, no browser needed).
 
-Checks per page: <html lang="de">, exactly one <h1>, title length (< 60),
+Checks per page: <html lang="de">, exactly one <h1>, title length (< 60; lid/frage-* max. 70),
 meta description length (< 155), <img> without alt, blocking <script src>,
 JSON-LD types present and parseable, MusicRecording on every song page,
 a 40–60 word "Kurz gesagt" answer on the 7 hub pages (incl. /lid/). AEO guards (G8, 2026-12-19): every
@@ -26,6 +26,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {".git", "node_modules", "qa-out", "tools", ".github", "assets", "audio"}  # material/ has readable worksheet pages since 2026-11-13
 SKIP_FILES = {"google34659683a6a2bee5.html", "google4d11dd3b62b27ae8.html"}
 MAX_TITLE, MAX_DESC = 60, 155
+LID_TITLE_MAX = 70  # lid/frage-*: whole question + " | LiD" (tools/make-seo-pages.py lid_title), max. 70 characters
 HUBS = {f"{h}/index.html" for h in ("lieder", "kurs", "ueben", "spiele", "pruefung", "lesen", "lid")}
 sys.path.insert(0, os.path.join(R, "tools"))
 import llms_facts  # noqa: E402
@@ -164,7 +165,7 @@ def audit():
         t = " ".join(p.title.split())
         if not t:
             probs.append("kein Title")
-        elif len(t) >= MAX_TITLE:
+        elif len(t) > (LID_TITLE_MAX if rel.startswith("lid/frage-") else MAX_TITLE - 1):
             probs.append(f"Title {len(t)} Z.")
         if p.desc is None:
             probs.append("keine Description")
