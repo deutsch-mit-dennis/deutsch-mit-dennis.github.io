@@ -260,6 +260,18 @@ li.sc-sp .sc-cat{background:#FDE3DC;color:#A3281E}li.sc-gr .sc-cat{background:#D
 @media (max-width:620px){.dm-3d{width:64px}.dm-head-art{gap:12px}}
 /* Small phones: long one-word titles (e.g. "Prüfungstraining") pushed the 3D icon off screen */
 @media (max-width:400px){.dm-head-art .dm-3d{width:52px}.dm-head-art h1{font-size:clamp(26px,8.6vw,34px)}}
+/* Phones (2026-12-21): hub heads stay short – share button as icon top right (no lonely second line), lead max. 3 lines */
+@media (max-width:620px){
+.dm-head{position:relative}
+.dm-head h1{padding-right:50px}
+.dm-head-art h1{padding-right:0}
+.dm-head-art{align-items:flex-start}
+.dm-head-art>.dm-3d{margin-top:52px}
+main .dm-head h1 .dm-secshare{position:absolute;top:0;right:0;margin:0;padding:0;width:44px;height:44px}
+main .dm-head h1 .dm-secshare::after{content:none}
+.dm-stage .dm-stage-art{min-height:120px}.dm-stage .dm-stage-art .dm-3d{width:84px}.dm-stage .dm-stage-disc{width:130px}
+.dm-head-art .dm-lead{font-size:17px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
 @media (prefers-reduced-motion:reduce){.dm-3d,.dm-3d-float,.dm-3d-swing,.dm-3d-bounce,.dm-3d-glow{animation:none!important}.dm-tool-3d{transition:none}}
 .dm-music-list{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .dm-music-list a{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;transition:background .2s,transform .2s}

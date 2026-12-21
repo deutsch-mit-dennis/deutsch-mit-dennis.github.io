@@ -58,7 +58,8 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 .list{padding-left:1.2em}.list li{margin:6px 0}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px;margin:12px 0}summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
 .lid-src{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
-footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;padding-bottom:40px;font-size:.9rem;color:var(--muted)}footer a{color:var(--muted);margin-right:14px;display:inline-block;min-height:32px}"""
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;padding-bottom:40px;font-size:.9rem;color:var(--muted)}footer a{color:var(--muted);margin-right:14px;display:inline-flex;align-items:center;min-height:44px}
+main :where(p a,.lid-src a,li>a:first-child){padding:10px 0}main :where(li:has(>a:first-child)){margin:8px 0}"""
 
 
 def seo_title(t):

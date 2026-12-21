@@ -210,8 +210,10 @@
     const h1 = mainEl.querySelector('h1'); if (!h1 || mainEl.querySelector('.dm-kurz')) return;
     const t = kurzTpl.dataset.h1;
     if (t) { const tn = [...h1.childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim()); if (tn.length === 1 && !h1.querySelector('span,small,b,strong,a')) tn[0].nodeValue = t; }
-    const head = h1.closest('.dm-head'), anchor = head && head.contains(h1) ? head : h1;
-    anchor.after(kurzTpl.content.firstElementChild.cloneNode(true));
+    // 2026-12-21: short answer + byline at the end of the page (before the folded FAQ), so on phones the choices come first
+    const box = kurzTpl.content.firstElementChild.cloneNode(true), pg = h1.closest('.dm-page') || mainEl.firstElementChild;
+    const faq = pg && [...pg.children].find(c => c.classList.contains('dm-area-faq'));
+    if (faq) faq.before(box); else if (pg) pg.append(box); else h1.after(box);
   }
   const page = (html, cls = '') => {
     mainEl.removeAttribute('aria-busy');   // a newly rendered page ends any loading state (lazy.js bar)

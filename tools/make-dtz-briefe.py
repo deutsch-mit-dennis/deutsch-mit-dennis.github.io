@@ -28,7 +28,7 @@ a{color:var(--blue)}
 .top a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
 .hero{background:var(--blue);color:#fff;padding:24px 16px 28px}.hero>div{max-width:688px;margin:0 auto}
 .hero h1{font-size:28px;line-height:1.2;margin:4px 0 10px}.hero p{margin:0 0 10px;font-size:18px}
-.crumbs{font-size:15px;margin:0 0 8px;opacity:.9}.crumbs a{color:#fff}
+.crumbs{font-size:15px;margin:0 0 8px;opacity:.9}.crumbs a{color:#fff;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .draft{display:inline-block;background:var(--yellow);color:#4a3b00;font-weight:700;font-size:14px;border-radius:99px;padding:2px 12px;margin:0 0 8px}
 main{max-width:720px;margin:0 auto;padding:18px 16px 40px}
 .card{background:#fff;border-radius:18px;padding:20px 18px;margin:0 0 18px;box-shadow:0 2px 10px rgba(30,40,80,.08)}

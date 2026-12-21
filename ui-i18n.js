@@ -471,8 +471,8 @@
     el.setAttribute("aria-label", a[1]);
     el.innerHTML =
       '<p class="ui-ask-q"><span lang="' + l + '" dir="' + d + '">' + a[1] + '</span><small lang="de" dir="ltr">Erklärungen auf ' + a[0] + " anzeigen?</small></p>" +
-      '<p class="ui-ask-b"><button type="button" class="ui-ask-yes"><bdi lang="' + l + '">' + a[2] + '</bdi> · <bdi lang="de">Ja</bdi></button>' +
-      '<button type="button" class="ui-ask-no"><bdi lang="' + l + '">' + a[3] + '</bdi> · <bdi lang="de">Nein, danke</bdi></button></p>';
+      '<p class="ui-ask-b"><button type="button" class="ui-ask-yes"><bdi lang="' + l + '">' + a[2] + '</bdi><span class="ui-ask-de"> · <bdi lang="de">Ja</bdi></span></button>' +
+      '<button type="button" class="ui-ask-no"><bdi lang="' + l + '">' + a[3] + '</bdi><span class="ui-ask-de"> · <bdi lang="de">Nein, danke</bdi></span></button></p>';
     el.dir = d;
     el.querySelector(".ui-ask-yes").onclick = () => {
       askStore("yes");
@@ -515,7 +515,7 @@
       "@media (max-width:345px){.ui-lang-btn b{display:none}}",
       ".ui-lang-menu{position:fixed;z-index:1000;display:grid;gap:2px;min-width:168px;max-width:calc(100vw - 16px);max-height:calc(100vh - 80px);overflow:auto;padding:6px;border:1px solid var(--dm-line,#d9d9d2);border-radius:14px;background:var(--dm-card,#fff);color:var(--dm-ink,#1c1c1a);box-shadow:0 12px 32px rgba(0,0,0,.2)}",
       ".ui-lang-menu[hidden]{display:none}",
-      ".ui-lang-menu button{display:block;width:100%;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:16px;text-align:start;cursor:pointer}",
+      ".ui-lang-menu button{display:block;width:100%;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer}.ui-lang-menu:dir(rtl) button{text-align:right}",
       ".ui-lang-menu button:hover,.ui-lang-menu button:focus-visible{background:rgba(127,127,127,.16)}",
       ".ui-lang-menu button[aria-checked=true]{font-weight:700;background:rgba(127,127,127,.12)}",
       ".ui-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin:0;padding:8px 12px;border-bottom:1px solid var(--dm-line,#d9d9d2);background:var(--dm-card,#fff);font-size:15px;line-height:1.35;text-align:center}",
@@ -527,6 +527,8 @@
       ".ui-ask-b{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}",
       ".ui-ask button{min-height:44px;padding:6px 14px;border:1px solid var(--dm-line,#d9d9d2);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}",
       ".ui-ask .ui-ask-yes{border-color:currentColor;font-weight:700}",
+      // phones (2026-12-21): one slim row (question left, two short buttons right), so the home tiles stay on the first screen
+      "@media (max-width:600px){.ui-ask{flex-wrap:nowrap;justify-content:space-between;gap:8px;padding:6px 10px;text-align:start;font-size:14px}.ui-ask-q{flex:1 1 auto}.ui-ask-q small,.ui-ask-de{display:none}.ui-ask-b{flex:none;flex-wrap:nowrap}.ui-ask button{padding:4px 12px;font-size:14px}}",
       ".ui-ask button:hover,.ui-ask button:focus-visible{background:rgba(127,127,127,.14)}",
       "@media print{.ui-tr,.ui-say,.ui-lang-btn,.ui-lang-menu,.ui-ask{display:none!important}}",
     ].join("\n");

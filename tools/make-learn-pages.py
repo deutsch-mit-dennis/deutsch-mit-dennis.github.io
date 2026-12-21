@@ -1366,13 +1366,13 @@ for lv, h in LEVELS.items():
             lis = "".join(level_li(*it) for it in g["items"])
             out += (f"<h3>{e(g['h'])}</h3>" if g["h"] else "") + f'<ul class="grid">{lis}</ul>'
     L = "A1" if lv == "A0" else lv
-    tabs = " · ".join(f'<a href="/niveau/{o.lower()}/">{o}</a>' if o != lv else f"<b>{o}</b>" for o in LEVELS)
+    tabs = " ".join(f'<a href="/niveau/{o.lower()}/"' + (' aria-current="page"' if o == lv else '') + f'>{o}</a>' for o in LEVELS)  # chips (.pager): 44 px tap targets
     h1, title = LV_TITLE.get(lv, (f"Deutsch {lv}", f"Deutsch {lv}"))
     body = f"""<h1>{e(h1)}</h1>
 <p><span class="tag">Niveau {lv}</span><span class="tag">Kostenlos</span><span class="tag">Ohne Anmeldung</span></p>
 <p class="lead">{e(LV_INTRO.get(lv, ""))}</p>
 <p><a class="btn" href="/#niveau/{lv}">▶ In der App öffnen</a> <a class="btn ghost" href="/kurs/{lv.lower()}/">Kurs {lv} Schritt für Schritt</a></p>
-<p>Niveau: {tabs}</p>
+<nav class="pager" aria-label="Niveau"><span style="align-self:center">Niveau:</span> {tabs}</nav>
 {out}
 <p>{" · ".join(f'<a href="{h}">{t}</a>' for h, t in EXTRA_LINKS.get(lv, []) if os.path.exists(os.path.join(R, h.strip("/"), "index.html")))}</p>
 <p><a href="/material/{L.lower()}/">Alle Arbeitsblätter {L} (PDF)</a> · <a href="/kurs/{lv.lower()}/">Kurs {lv}</a> · <a href="/einstufungstest/">Welches Niveau habe ich?</a></p>"""

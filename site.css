@@ -77,6 +77,8 @@ main.reveal{animation:none}
 .dm-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;max-width:none;flex-wrap:wrap}
 .dm-lead{font-size:20px;color:var(--dm-muted);margin:0;max-width:60ch}
 .dm-small{font-size:15px;color:var(--dm-muted);line-height:1.55}
+/* small inline links (legal, sources, author line): bigger invisible tap area, no layout change (2026-12-21) */
+:where(.dm-small,.dm-byline,.dm-consent) a:not([class]){padding:10px 0}
 .dm-center{text-align:center}
 .dm-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dm-section{margin:56px 0 0}

@@ -1,6 +1,6 @@
 /* Support cup ☕ – small PayPal link in the bottom-left corner on every page of the app.
    Calm by design ("nicht stören"):
-   - 44×44 px, slightly transparent; on phones it slides away while scrolling down (like the help button).
+   - 44×44 px, slightly transparent; on phones it only shows at the end of the page (2026-12-21) and slides away while scrolling down.
    - Hides itself while it would sit on top of a button/link/field/media or another floating element
      (help, rating, bookworm …) and while a test/simulation, a game, a dialog, the menu or fullscreen is open.
    - Counts ACTIVE learning time only (tab visible + interaction or playing media within the last 2 min),
@@ -33,6 +33,7 @@
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 
   const css = `
+@media (max-width:600px){body::after{content:"";display:block;height:60px}}
 .kf-cup{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:1000;
   width:44px;height:44px;display:grid;place-items:center;border-radius:50%;text-decoration:none;font-size:26px;line-height:1;
   background:#fff;border:1px solid var(--dm-line,#DADFEA);box-shadow:0 3px 10px rgba(23,32,54,.14);
@@ -110,7 +111,9 @@
     cup.classList.toggle('kf-off', off);
     if (off) { closeBubble(); return; }
     if (bub) { cup.classList.remove('kf-away'); return; }       // bubble open: keep the cup in place
-    cup.classList.toggle('kf-away', covered());
+    // phones (2026-12-21): the cup shows only at the end of the page (free space there), never over the content while reading
+    const atEnd = !phone() || innerHeight + scrollY >= document.documentElement.scrollHeight - 140;
+    cup.classList.toggle('kf-away', !atEnd || covered());
     if (pending) { const t = pending === 'test'; pending = false; setTimeout(() => celebrate(t), 5000); }
   }
   let upT, thT; const later = (ms = 150) => { clearTimeout(upT); upT = setTimeout(update, ms); };

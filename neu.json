@@ -2,6 +2,12 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
+   "date": "2026-12-21",
+   "type": "besser",
+   "title": "Besser auf dem Handy: Üben, Lieder, Lesen und Hören zeigen deine Auswahl sofort oben, Links sind leichter zu treffen",
+   "link": "/ueben/"
+  },
+  {
    "date": "2026-12-20",
    "type": "neu",
    "title": "Neu als Taschenbuch: Das große Satzlexikon Deutsch – Ukrainisch und Deutsch – Türkisch (5.000 Sätze, A1–C1)",
