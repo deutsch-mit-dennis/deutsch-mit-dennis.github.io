@@ -604,7 +604,7 @@
         ["Wir bleiben zu Hause, ___ es draußen stark schneit.", "weil", "obwohl", "deshalb", "weil + Grund, das Verb steht am Ende"],
         ["___ es kalt ist, fahren wir Schlitten.", "Obwohl", "Trotz", "Deshalb", "obwohl = Gegengrund"],
         ["Ich freue mich ___ die Winterferien.", "auf", "mit", "an", "sich freuen auf + Akkusativ (etwas kommt noch)"],
-        ["Zieh eine Mütze an, ___ du dich nicht erkältest!", "damit", "dass", "weil", "damit = Ziel oder Zweck"],
+        ["Zieh eine Mütze an, ___ du dich nicht erkältest!", "damit", "ob", "weil", "damit = Ziel oder Zweck"],
         ["Gestern ___ es den ganzen Tag.", "schneite", "schneit", "geschneit", "Präteritum: es schneite"],
         ["Das ist der Berg, ___ wir letztes Jahr bestiegen haben.", "den", "der", "dem", "Relativpronomen im Akkusativ, maskulin: den"],
         ["Wenn ich Zeit ___, würde ich Ski fahren lernen.", "hätte", "habe", "hatte", "Konjunktiv II: hätte"],
