@@ -83,6 +83,7 @@ function contentHash(txt) {
 }
 // readable pages: whole file minus the run dates (same idea as tools/page_write.py RUN_DATE)
 const plainHash = txt => crypto.createHash('sha1').update(txt.replace(/\r\n/g, '\n')
+  .replace(/<style>[\s\S]*?<\/style>/g, '')  // design only: a CSS tweak must not move <lastmod>
   .replace(/"dateModified": ?"\d{4}-\d\d-\d\d"/g, '')
   .replace(/Prüfer · (?:<span class="small">)?Stand: \d\d\.\d\d\.\d{4}(?:<\/span>)?/g, 'Prüfer ·')   // author byline
   .replace(/<br>(?:<span class="small">)?Stand: \d\d\.\d\d\.\d{4}(?:<\/span>)?<\/footer>/g, '</footer>')  // footer

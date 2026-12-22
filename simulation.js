@@ -941,10 +941,10 @@
     if (!st.done) { location.replace(`#simulation/${id}/run`); return; }
     if (id === 'lid') ex = lidExam(st); else prepare(ex);
     // LiD: feed this result into the LiD trainer's error list (DM.store.lid, lid-trainer.js) once per run
-    let lidWrong = 0;
+    let lidWrong = 0, lidOpen = 0; // lidOpen: unanswered, counts as not correct
     if (id === 'lid') {
       const its = ex.sections[0].parts[0].items, L = (DM.store.lid ||= {});
-      its.forEach(it => { if (st.ans[it._n] != null && st.ans[it._n] !== it.a) lidWrong++; });
+      its.forEach(it => { const v = st.ans[it._n]; if (v == null) lidOpen++; else if (v !== it.a) lidWrong++; });
       if (!st.lidSynced) {
         its.forEach(it => { const v = st.ans[it._n]; if (v == null || !it.lid) return; const s2 = (L[it.lid] ||= { r: 0, f: 0, last: null }); const ok = v === it.a; ok ? s2.r++ : s2.f++; s2.last = ok; });
         // best score + test history (DM.store.lid._best / _tests = array of {d, s}, same shape as lid-trainer.js); unanswered counts as not correct
@@ -960,7 +960,7 @@
       const bars = Object.entries(r.sk).map(([k, v]) => { const pc = v.max ? Math.round(v.got / v.max * 100) : 0; return `<li><span>${e(v.label)}</span><span class="sim-barbg"><i style="width:${pc}%" class="${pc >= 60 ? 'ok' : pc >= 40 ? 'mid' : 'low'}"></i></span><b>${fmt(v.got)} / ${v.max}</b></li>`; }).join('');
       $('#sim-sum').innerHTML = `${r.verdict ? `<div class="sim-verdict ${r.verdict.pass === true ? 'ok' : r.verdict.pass === false ? 'no' : ''}"><b>${e(r.verdict.head)}</b>${r.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}</div>` : `<div class="sim-verdict"><b>${r.pct} % richtig</b><span>Einzelner Prüfungsteil – für ein Gesamtergebnis mach die schriftliche und die mündliche Prüfung.</span></div>`}
         <ul class="sim-bars">${bars}</ul>
-        ${r.unrated ? `<p class="sim-hint">✍️ Noch ${r.unrated} Schreib- bzw. Sprechaufgabe${r.unrated === 1 ? '' : 'n'} ohne Bewertung (zählt bis dahin mit 0 Punkten). Bewerte dich unten mit der Checkliste.</p>` : id === 'lid' ? (lidWrong ? `<p class="dm-row"><a class="dm-btn" href="#lid/fehler">🔁 Diese ${lidWrong} Fehler jetzt üben</a></p>` : '<p class="dm-small">Keine Fehler – stark! Übe weiter im <a href="#lid">LiD-Trainer</a>.</p>') : '<p class="dm-small">Schreiben und Sprechen hast du selbst bewertet – das ist eine Schätzung. Sei ehrlich streng, dann ist das Ergebnis realistisch.</p>'}`;
+        ${r.unrated ? `<p class="sim-hint">✍️ Noch ${r.unrated} Schreib- bzw. Sprechaufgabe${r.unrated === 1 ? '' : 'n'} ohne Bewertung (zählt bis dahin mit 0 Punkten). Bewerte dich unten mit der Checkliste.</p>` : id === 'lid' ? (lidWrong ? `<p class="dm-row"><a class="dm-btn" href="#lid/fehler">🔁 Diese ${lidWrong} Fehler jetzt üben</a></p>` : `<p class="dm-small">${lidOpen ? `${lidOpen === 1 ? 'Eine Frage hast' : `${lidOpen} Fragen hast`} du nicht beantwortet. Ohne Antwort gibt es keinen Punkt.` : 'Keine Fehler – stark!'} Übe weiter im <a href="#lid">LiD-Trainer</a>.</p>`) : '<p class="dm-small">Schreiben und Sprechen hast du selbst bewertet – das ist eine Schätzung. Sei ehrlich streng, dann ist das Ergebnis realistisch.</p>'}`;
       const hist = store()[id + '_hist']; if (hist?.length && !paper) { const h = hist[hist.length - 1]; h.pct = r.pct; h.pass = r.verdict ? (r.verdict.pass ?? null) : null; h.sk = skMap(r.sk); h.mode ||= st.mode; }
       const combo = !paper && isBlock(st) && ex.rule !== 'lid' ? combined(id, ex) : null;
       const other = st.mode === 'written' ? 'oral' : 'written';

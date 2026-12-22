@@ -5384,7 +5384,7 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261222a"
+    "simulation.js?v=20261222b"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
