@@ -100,7 +100,7 @@ Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
 - [C1-Wortschatz](https://deutsch-mit-dennis.de/c1-woerter/): 200 Karteikarten in 8 Themen (Arbeit und Führung, Wissenschaft, Politik, Umwelt, Medien, Recht, Nomen-Verb-Verbindungen, gehobene Konnektoren), jede mit Erklärung auf Deutsch und Beispielsatz; Lernstand gemeinsam mit „Wörter wischen“ (Stand 22.12.2026)
 - [Lernspiele](https://deutsch-mit-dennis.de/spiele/): Spiele zu Artikeln, Verben, Zahlen und mehr
 - [Wörter wischen – Vokabeln mit Karteikarten A1–C1](https://deutsch-mit-dennis.de/spiele/karteikarten/): 1315 Karteikarten (232 A1, 307 A2, 298 B1, 278 B2, 200 C1) mit Artikel, Plural oder Formen und Beispielsatz; nach rechts wischen = kann ich, nach links = noch mal, Wiederholung an den nächsten Tagen (Stand 22.12.2026)
-- [Lino läuft](https://deutsch-mit-dennis.de/spiele/lino/): Jump’n’Run zum Deutschlernen, A1–C1, an jedem Tor eine Deutschfrage
+- [Lino läuft](https://deutsch-mit-dennis.de/spiele/lino/): Jump’n’Run zum Deutschlernen, 18 Welten A1–C1 (auch DTZ-Training A2–B1 zum Üben, kein offizieller Test), an jedem Tor eine Deutschfrage mit Erklärung bei Fehlern
 - [Neu in Deutschland](https://deutsch-mit-dennis.de/spiele/nid/): Story-Spiel in 8 Kapiteln, A1–C1 (Telefonieren, Briefe, Formulare)
 - [Mikula sucht den Weg nach Hause](https://deutsch-mit-dennis.de/spiele/mikula/): Lernspiel A1–B1 an 6 Alltagsorten
 - [Tages-Challenge](https://deutsch-mit-dennis.de/challenge/): tägliche Kurzübung

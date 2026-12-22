@@ -19,7 +19,8 @@
 @media (max-height:520px) and (orientation:landscape){body:has(.sp-lino-wrap) header.dm-header,body:has(.sp-lino-wrap) .dm-backbar{position:static}.sp-play.sp-lino{scroll-margin-top:6px!important}.sp-lino-wrap canvas{scroll-margin-top:6px}.sp-lino-wrap canvas{max-height:calc(100vh - 140px)!important}.sp-lino-banner{top:50px;font-size:12.5px;padding:4px 10px}body:has(.sp-lino-wrap) .sp-play-top{display:none}.sp-play.sp-lino:has(.sp-lino-wrap){padding-top:8px}}
 /* Phone upright: title, share and rules only in the world map – while playing, field and button need the space */
 @media (max-width:560px){body:has(.sp-lino-wrap) .sp-play-top{display:none}.sp-play.sp-lino:has(.sp-lino-wrap){padding:12px 8px}}
-.sp-lino-panel{margin-top:12px}
+.sp-lino-panel{margin-top:12px;scroll-margin-top:84px}
+@media (max-height:520px) and (orientation:landscape){.sp-lino-panel{scroll-margin-top:8px}}
 .sp-lino-jump{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:18px;background:linear-gradient(180deg,#c2410c,#9a3412);color:#fff;font:800 20px var(--dm-font);box-shadow:0 5px 0 #b8461c;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .sp-lino-jump:active{transform:translateY(3px);box-shadow:0 2px 0 #b8461c}
 .sp-lino-jump.is-q{background:linear-gradient(180deg,#ffd84a,#f5a800);color:#3d2a06;box-shadow:0 6px 0 #b77d00}
@@ -118,6 +119,13 @@
 .sp-lino-chip.is-in{border-color:var(--dm-tinte,#2341B5);color:var(--dm-tinte,#2341B5)}
 .sp-lino-ph{color:#9aa3b8;font-size:15px;align-self:center}
 @media (prefers-reduced-motion:reduce){.sp-lino-newbadge span{animation:none}}
+/* "Warum?" after a wrong answer, relaxed mode, jump practice, countdown */
+.ch-feedback .sp-lino-why{margin-top:8px;padding-top:8px;border-top:1px solid rgba(140,29,22,.22);color:var(--dm-ink,#172036)}
+.sp-lino-mode{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px}
+.sp-lino-mode p{margin:0;flex-basis:100%}
+.sp-lino-skip{position:absolute;left:8px;top:8px;min-height:44px;padding:6px 16px;border:0;border-radius:99px;background:rgba(255,255,255,.94);color:var(--dm-ink,#172036);font:800 15px var(--dm-font);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.sp-lino-skip:focus-visible{outline:3px solid var(--dm-tinte,#2341B5);outline-offset:2px}
+.sp-lino-panel.is-wait .sp-lino-jump{opacity:.55}
 `;
     document.head.appendChild(st);
   }
@@ -683,6 +691,23 @@
   const itWrong = (it) => (itObj(it) ? it.w || [] : [it[2], it[3]]);
   const itFull = (it) => (!itObj(it) ? it[0].replace("___", it[1]) : it.t === "art" ? `${it.a} ${it.noun}` : it.t === "order" ? it.s : it.say);
   const itKey = (it) => (itObj(it) ? `${it.t}:${it.say || it.noun || it.s}` : it[0]);
+  /* "Warum?": explanation after a wrong answer. Texts: LINO_X.why (key = itKey); articles get a rule or their gender; else the tip. */
+  const artWhy = (it, chosen) => {
+    const G = { der: ["maskulin", "er", "Der"], die: ["feminin", "sie", "Die"], das: ["neutral", "es", "Das"] },
+      n = it.noun,
+      end = n.match(/(ung|heit|keit)$/)?.[1],
+      tip = it.tip || "";
+    let rule;
+    if (end) rule = `Nomen mit der Endung -${end} sind immer feminin.`;
+    else if (/chen$/.test(n) && it.a === "das") rule = "Nomen mit der Endung -chen sind immer neutral.";
+    else if (/^(der|die|das) \S+ → /.test(tip)) rule = `Das letzte Wort entscheidet: ${tip}.`;
+    else if (/[(=→]/.test(tip)) rule = `${tip}.`;
+    else if (it.a === "die" && /e$/.test(n)) rule = "Die meisten Nomen auf -e sind feminin.";
+    else rule = "Lerne Nomen und Artikel immer zusammen.";
+    const other = chosen && G[chosen] ? ` „${G[chosen][2]}“ gehört zu ${chosen === "die" ? "femininen Nomen und zum Plural" : chosen === "der" ? "maskulinen Nomen" : "neutralen Nomen"}.` : "";
+    return `„${n}“ ist ${G[it.a][0]}: ${it.a} ${n} → ${G[it.a][1]}.${other} ${rule}`;
+  };
+  const itWhy = (it, chosen) => (LX.why || {})[itKey(it)] || (it.t === "art" ? artWhy(it, chosen) : itTip(it)) || "";
   const groupOf = (w) => w.group || (w.lv ? "ride" : "main");
   // Tag (Europe/Berlin) als Zahl – für Tageslauf, Serie und Wiederholung
   const dayNum = () => {
@@ -1262,7 +1287,7 @@
       stern: { ic: "⭐", name: "Stern", txt: "8 Sekunden: Käfer können dir nichts tun.", dur: 8 },
       doppel: { ic: "🪽", name: "Flügel", txt: "15 Sekunden: In der Luft noch einmal springen.", dur: 15 },
     };
-  function buildLevel(L, seed) {
+  function buildLevel(L, seed, practice = false) {
     const d = WORLDS[L].d ?? L;
     const r = rng(seed ?? 1234 + L * 97),
       T = 32,
@@ -1289,7 +1314,20 @@
       [bag[i], bag[j]] = [bag[j], bag[i]];
     }
     const secretSeg = 1 + Math.floor(r() * 3);
-    let secret = null;
+    let secret = null,
+      warm = null;
+    // Jump practice before the first gate (only the first time in A1): two gaps, falling costs nothing
+    if (practice) {
+      warm = { step: 0 };
+      for (const k of ["g1", "g2"]) {
+        add(k === "g1" ? 10 : 9);
+        warm[k] = solid.length * T;
+        for (let i = 0; i < 3; i++) coin(warm[k] + T + (i - 1) * 22, GR - 70 - (i === 1 ? 18 : 0));
+        hole(2);
+      }
+      add(4);
+      warm.end = solid.length * T;
+    }
     add(10);
     for (let g = 0; g < GATES; g++) {
       add(3);
@@ -1357,7 +1395,7 @@
     plats.push({ x: (c0 + 18) * T, y: GR - 70, w: 3 * T, q: 1, boost: ["magnet", "doppel", "stern"][L % 3], used: false, bumpK: -1, bumpT: 0 });
     for (let k = 0; k < 3; k++) coin((c0 + 18) * T + 16 + k * 32, GR - 96);
     for (let k = 0; k < 3; k++) coin((c0 + 28 + k) * T + 16, GR - 22);
-    return { solid, coins, enemies, plats, clouds, gates, goal, arena, secret, ch, T, mainLen, len: solid.length * T };
+    return { solid, coins, enemies, plats, clouds, gates, goal, arena, secret, warm, ch, T, mainLen, len: solid.length * T };
   }
 
   DMGame.register({
@@ -1366,9 +1404,9 @@
     title: "Lino läuft – das Deutsch-Abenteuer",
     icon: "🏃",
     level: "A1–C1",
-    desc: "Jump’n’Run in 17 Welten: Springe über Lücken und Fehlerkäfer, fahre Auto, Schlitten, Fahrrad und Zug, löse an jedem Tor eine Deutschfrage (auch Hören, Satzbau und der/die/das), sammle Münzen für den Shop, spiel jeden Tag den Tageslauf und besiege die Fehlermonster – von A1 bis C1.",
+    desc: "Jump’n’Run in 18 Welten: Springe über Lücken und Fehlerkäfer, fahre Auto, Schlitten, Fahrrad und Zug, löse an jedem Tor eine Deutschfrage (auch Hören, Satzbau und der/die/das), sammle Münzen für den Shop, spiel jeden Tag den Tageslauf und besiege die Fehlermonster – von A1 bis C1, mit eigener Welt zum DTZ-Üben.",
     intro:
-      "Deine Figur läuft von selbst – tippe zum Springen (lange drücken = höher). Löse an jedem Tor eine Deutschfrage, öffne ❓-Kisten und besiege am Ende das Fehlermonster. 17 Welten von A1 bis C1 – mit Shop, Abzeichen und jeden Tag einem neuen Tageslauf.",
+      "Deine Figur läuft von selbst – tippe zum Springen (lange drücken = höher). Löse an jedem Tor eine Deutschfrage, öffne ❓-Kisten und besiege am Ende das Fehlermonster. 18 Welten von A1 bis C1 – mit DTZ-Training, Shop, Abzeichen und jeden Tag einem neuen Tageslauf.",
     start(api) {
       const prog = load();
       prog.unlocked = Math.max(1, prog.unlocked || 1);
@@ -1539,6 +1577,11 @@
           </div>
           <div class="sp-lino-stats"><span>⭐ <b>${totalStars()}</b> / ${WORLDS.length * 3}</span><span>🪙 <b>${prog.coins || 0}</b></span><span>🔥 <b>${st}</b> ${st === 1 ? "Tag" : "Tage"}</span><span>🏅 <b>${got.length}</b></span></div>
           <button type="button" class="sp-lino-daily${dDone ? " is-done" : ""}" data-daily="1"><span class="sp-lino-dic" aria-hidden="true">📅</span><span><b>Tageslauf</b> ${dDone ? `· heute geschafft (${prog.daily.best} Punkte) – noch mal?` : "· jeden Tag neu"}<small>Heute: ${dw.emoji || "🌍"} Kulisse „${dw.name}“ · Fragen aus allen offenen Welten${due ? ` · ${due} ${due === 1 ? "Frage" : "Fragen"} zum Wiederholen` : ""}${st ? ` · Serie: ${st} ${st === 1 ? "Tag" : "Tage"} 🔥` : ""}</small></span></button>
+          <div class="sp-lino-mode sp-lino-row" role="group" aria-label="Spielart">
+            <button type="button" data-relax="0" aria-pressed="${!prog.relax}">🏃 Normal</button>
+            <button type="button" data-relax="1" aria-pressed="${!!prog.relax}">🌿 Entspannt</button>
+            <p class="dm-small">${prog.relax ? "Entspannt: Nur falsche Antworten kosten ein Herz – Stürze, Käfer und Monster-Wörter nicht." : "Normal: Falsche Antworten, Stürze, Käfer und Monster-Wörter kosten ein Herz."}</p>
+          </div>
           ${shopHtml}
           <p class="dm-small" style="margin:12px 0 8px">Wähle eine Welt. Jede neue Welt öffnet sich, wenn du die vorherige geschafft hast.</p>
           ${[
@@ -1587,6 +1630,15 @@
         api.el.querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => setLook({ g: b.dataset.g, hijab: b.dataset.g === "f" ? lk.hijab : false })));
         api.el.querySelectorAll("[data-skin]").forEach((b) => (b.onclick = () => setLook({ skin: +b.dataset.skin })));
         api.el.querySelectorAll("[data-h]").forEach((b) => (b.onclick = () => setLook({ hijab: b.dataset.h === "1" })));
+        api.el.querySelectorAll("[data-relax]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              prog.relax = b.dataset.relax === "1";
+              save(prog);
+              menu();
+              api.el.querySelector(`[data-relax="${b.dataset.relax}"]`)?.focus({ preventScroll: true });
+            }),
+        );
         api.el
           .querySelectorAll(".sp-lino-lv")
           .forEach((b) => (b.onclick = () => play(+b.dataset.i)));
@@ -1695,14 +1747,16 @@
           W0.questions = open.flatMap((w) => w.questions);
           W0.all = open.flatMap((w) => w.all);
         } else qs = pickItems(W0, GATES);
-        const lvl = buildLevel(L, daily ? today * 7 + 3 : undefined);
+        const relax = !!prog.relax;
+        const lvl = buildLevel(L, daily ? today * 7 + 3 : undefined, L === 0 && !daily && !prog.tut && prog.bestA1 == null),
+          warm = lvl.warm;
         const narrow = api.el.clientWidth < 520;
         const VW = narrow ? 480 : 640,
           VH = 360,
           GROUND = VH - 48,
           T = lvl.T;
         const dpr = Math.min(2, window.devicePixelRatio || 1);
-        api.el.innerHTML = `<div class="sp-lino-wrap"><canvas width="${VW * dpr}" height="${VH * dpr}" aria-label="Spielfeld: ${heroName(look)} läuft durch die Welt ${W0.name}" role="img"></canvas><div class="sp-lino-banner">${W0.daily ? `📅 Tageslauf · Kulisse „${WORLDS[L].name}“` : W0.lv ? `${W0.emoji} ${W0.name} · ${W0.lv}` : `Welt ${W0.id}: ${W0.name}`}</div><button type="button" class="sp-lino-snd sp-lino-pause" aria-pressed="false" aria-label="Pause">⏸</button><button type="button" class="sp-lino-snd" aria-pressed="${SND.on}" aria-label="Ton">${SND.on ? "🔊" : "🔇"}</button></div>
+        api.el.innerHTML = `<div class="sp-lino-wrap"><canvas width="${VW * dpr}" height="${VH * dpr}" aria-label="Spielfeld: ${heroName(look)} läuft durch die Welt ${W0.name}" role="img"></canvas><div class="sp-lino-banner">${W0.daily ? `📅 Tageslauf · Kulisse „${WORLDS[L].name}“` : W0.lv ? `${W0.emoji} ${W0.name} · ${W0.lv}` : `Welt ${W0.id}: ${W0.name}`}${relax ? " · 🌿 Entspannt" : ""}</div>${warm ? '<button type="button" class="sp-lino-skip" aria-label="Sprung-Übung überspringen">Überspringen ▶</button>' : ""}<button type="button" class="sp-lino-snd sp-lino-pause" aria-pressed="false" aria-label="Pause">⏸</button><button type="button" class="sp-lino-snd" aria-pressed="${SND.on}" aria-label="Ton">${SND.on ? "🔊" : "🔇"}</button></div>
           <div class="sp-lino-panel"></div>`;
         const cv = api.el.querySelector("canvas"),
           ctx = cv.getContext("2d"),
@@ -1776,6 +1830,9 @@
           raf = 0,
           ended = false,
           deadT = 0,
+          asked = 0, // questions so far in this run
+          slips = 0, // hearts lost by falls, beetles or monster words
+          cdT = 0, // countdown 3-2-1
           inCh = false,
           userPause = false,
           flash = 0,
@@ -1783,7 +1840,8 @@
           qTarget = null, // ❓-Kiste, unter der automatisch gesprungen wird
           qMode = ""; // Zustand des Sprungknopfs: "", "near", "under"
         const wrong = [],
-          wrongItems = [],
+          wrongItems = [], // wrong questions waiting for their second chance: { item, n }
+          missed = new Map(), // wrong and not yet answered correctly in this run
           fx = [],
           B = { joker: 0, magnet: 0, stern: 0, doppel: 0 };
         // Fehlermonster
@@ -1817,23 +1875,43 @@
         function togglePause(force) {
           const want = force ?? state !== "pause";
           if (want && state === "respawn") pendPause = true;
-          if (want && state === "run") {
+          if (want && (state === "run" || state === "count")) {
             state = "pause";
             userPause = true;
             held = false;
             SND.pause(true);
           } else if (!want && state === "pause") {
-            state = "run";
             userPause = false;
-            last = 0;
+            countdown();
             SND.pause(false);
           } else return;
           pauseBtn.textContent = state === "pause" ? "▶" : "⏸";
           pauseBtn.setAttribute("aria-label", state === "pause" ? "Weiterspielen" : "Pause");
           pauseBtn.setAttribute("aria-pressed", state === "pause");
         }
+        /* 3-2-1 after a pause or a question: the world stands still and input is ignored until it is over */
+        const CD = 0.45,
+          calm = matchMedia("(prefers-reduced-motion: reduce)");
+        function countdown() {
+          state = "count";
+          cdT = 3 * CD;
+          last = 0;
+          held = false;
+          buffer = 0;
+          panel.classList.add("is-wait");
+        }
+        function wrongAgain(item) {
+          missed.set(itKey(item), item);
+          wrongItems.push({ item, n: asked });
+        }
+        // Second chance in the same run: with at least one other question in between
+        function takeRepeat(now = false) {
+          const i = wrongItems.findIndex((w) => now || asked > w.n);
+          return i < 0 ? null : wrongItems.splice(i, 1)[0].item;
+        }
+        const AGAIN = "Zweite Chance: Diese Frage war vorhin schwierig.";
         bannerT = 2.2;
-        if (!prog.secrets?.[W0.id] && L === 0 && !prog.hintSecret) {
+        if (!warm && !prog.secrets?.[W0.id] && L === 0 && !prog.hintSecret) {
           prog.hintSecret = 1;
           save(prog);
           setTimeout(() => state === "run" && say("Psst … hier ist eine geheime Kammer versteckt ✨", 3.2), 2600);
@@ -1841,7 +1919,7 @@
 
         function hud() {
           api.hud({
-            step: `${W0.lv || W0.id} · ${ROAD ? "Ampel" : "Tor"} ${Math.min(gateIdx + 1, GATES)}/${GATES}`,
+            step: warm && warm.step < 2 ? "Sprung-Übung" : `${W0.lv || W0.id} · ${ROAD ? "Ampel" : "Tor"} ${Math.min(gateIdx + 1, GATES)}/${GATES}`,
             progress: gateIdx / GATES,
             score: total + score,
             lives,
@@ -1985,13 +2063,13 @@
         api.el.querySelector(".sp-lino-wrap").addEventListener("contextmenu", (e) => e.preventDefault());
         const onKey = (e) => {
           if (!api.el.isConnected) return removeEventListener("keydown", onKey);
-          if (e.type === "keydown" && ["p", "P", "Escape"].includes(e.key) && (state === "run" || state === "pause")) {
+          if (e.type === "keydown" && ["p", "P", "Escape"].includes(e.key) && ["run", "pause", "count"].includes(state)) {
             e.preventDefault();
             return togglePause();
           }
           if (
             [" ", "ArrowUp", "w", "W"].includes(e.key) &&
-            state === "run" &&
+            (state === "run" || state === "count") &&
             !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")
           ) {
             e.preventDefault();
@@ -2058,10 +2136,18 @@
 
         function hit(how) {
           if (state !== "run" || (how !== "fall" && (P.inv > 0 || B.stern > 0))) return;
-          lives--;
+          const free = relax || (warm && warm.step < 2); // relaxed mode and jump practice: no heart lost
+          if (!free) {
+            lives--;
+            slips++;
+          }
           api.vibrate();
           SND.play(how === "fall" ? "fall" : "hurt");
           hud();
+          if (free && how !== "fall") {
+            P.inv = 1.6;
+            return;
+          }
           if (lives <= 0) {
             state = "dead";
             deadT = 0;
@@ -2093,6 +2179,42 @@
             togglePause(true);
           }
         }
+
+        /* Jump practice (first time in A1): 1. the figure waits at the gap for a tap, 2. the player jumps alone */
+        function practiceStep() {
+          if (!P.onGround) return;
+          if (warm.step === 0 && P.x > warm.g1 + 2 * T - 4) {
+            warm.step = 1;
+            checkpoint = warm.g1 + 3 * T;
+            say("👍 <b>Super!</b> Und jetzt allein: Spring kurz vor der Lücke.", 99);
+          }
+          if (P.x >= warm.end) endPractice();
+        }
+        function endPractice(skip) {
+          if (warm.step === 2) return;
+          warm.step = 2;
+          checkpoint = warm.end;
+          if (skip) {
+            P.x = warm.end;
+            P.y = GROUND - P.h;
+            P.vy = 0;
+            P.onGround = true;
+            if (state === "respawn") state = "run";
+          }
+          prog.tut = 1;
+          save(prog);
+          api.el.querySelector(".sp-lino-skip")?.remove();
+          panel.querySelector(".sp-lino-jump")?.classList.remove("is-now");
+          say(skip ? "Los geht’s zum ersten Tor ▶" : "🎉 <b>Geschafft!</b> Jetzt geht es zum ersten Tor.", 2.6);
+          hud();
+        }
+        const skipBtn = api.el.querySelector(".sp-lino-skip");
+        if (skipBtn)
+          skipBtn.onclick = (e) => {
+            e.stopPropagation();
+            endPractice(true);
+            if (state === "pause") togglePause(false);
+          };
 
         function give(type, x, y) {
           const b = BOOSTS[type];
@@ -2167,6 +2289,15 @@
           if (P.inv > 0) P.inv -= dt;
           for (const k of ["magnet", "stern", "doppel"]) if (B[k] > 0) B[k] = Math.max(0, B[k] - dt);
           let vx = speed;
+          if (warm && warm.step === 0 && P.onGround && P.x + P.w >= warm.g1 - 5 && P.x < warm.g1) {
+            vx = 0;
+            P.x = warm.g1 - 5 - P.w;
+            if (!warm.told) {
+              warm.told = true;
+              say("👇 <b>Tippe jetzt auf „Springen“</b> oder aufs Spielfeld. Am Computer: Leertaste.", 99);
+              panel.querySelector(".sp-lino-jump")?.classList.add("is-now");
+            }
+          }
           if (!inCh) {
             // Bewegung nach rechts bis zum nächsten Tor
             const gate = lvl.gates[gateIdx];
@@ -2329,6 +2460,7 @@
             }
           }
           updateQ();
+          if (warm && warm.step < 2) practiceStep();
           if (inCh) camX = Math.max(lvl.ch.x0, Math.min(lvl.ch.x1 - VW, P.x - VW * 0.3));
           else {
             let target = P.x - VW * 0.3;
@@ -2340,8 +2472,9 @@
         }
 
         // Frage stellen (Tor oder Schatztruhe). item = [Satz mit ___, richtig, falsch, falsch, Tipp]
-        function quiz({ item, tag, note, bonus, onAnswer, onNext }) {
+        function quiz({ item, tag, note, bonus, practice, nextLabel, onAnswer, onNext }) {
           state = "ask";
+          asked++;
           held = false;
           SND.duck(true);
           const type = itObj(item) ? item.t : "mc",
@@ -2398,7 +2531,8 @@
               jk.remove();
               btns.find((x) => !x.disabled)?.focus({ preventScroll: true });
             };
-          const done = (ok) => {
+          const done = (ok, chosen) => {
+            if (ok) missed.delete(itKey(item));
             panel.querySelector(".sp-lino-joker")?.remove();
             const gap = panel.querySelector(".sp-lino-gap");
             if (gap) {
@@ -2419,7 +2553,7 @@
             const head = onAnswer(ok, full);
             hud();
             const right = type === "order" ? `Richtig: <b>${api.esc(a)}</b>` : `Richtig: <b>${api.esc(type === "art" ? full : a)}</b>`;
-            api.feedback(ok, `${head}<span>${ok ? api.esc(tip || "") : `${right}${tip ? ` · ${api.esc(tip)}` : ""}`}</span><button type="button" class="sp-lino-say">🔈 Satz anhören</button>`);
+            api.feedback(ok, `${head}<span>${ok ? api.esc(tip || "") : right}</span>${ok ? "" : `<span class="sp-lino-why"><b>Warum?</b> ${api.esc(itWhy(item, chosen))}</span>`}<button type="button" class="sp-lino-say">🔈 Satz anhören</button>`);
             const sb = document.querySelector(".ch-feedback .sp-lino-say");
             if (sb)
               sb.onclick = () => {
@@ -2427,7 +2561,7 @@
                 api.speak(full);
               };
             lock(500);
-            if (lives <= 0) {
+            if (!practice && lives <= 0) {
               SND.stopMusic();
               api.next("Weiter", () => {
                 DM.stopSpeaking?.();
@@ -2437,14 +2571,14 @@
               });
               return;
             }
-            api.next("Weiter laufen ▶", () => {
+            api.next(nextLabel || "Weiter laufen ▶", () => {
               api.clearFeedback();
               DM.stopSpeaking?.();
               onNext?.();
+              if (practice) return;
               hud();
               runPanel();
-              state = "run";
-              last = 0;
+              countdown();
               SND.duck(false);
               panel.querySelector(".sp-lino-jump")?.focus({ preventScroll: true });
               showField();
@@ -2510,22 +2644,25 @@
                   if (opts[j] === a) x.classList.add("is-right");
                 });
                 if (!ok) b.classList.add("is-wrong");
-                done(ok);
+                done(ok, opts[k]);
               }),
           );
         }
 
         function askGate() {
           SND.play("gate");
+          const rep = takeRepeat();
+          if (rep) qs[gateIdx] = rep;
           const item = qs[gateIdx],
             gate = lvl.gates[gateIdx];
           quiz({
             item,
+            note: rep ? AGAIN : "",
             tag: `${ROAD ? "🚦 Ampel" : "🚪 Tor"} ${gateIdx + 1} von ${GATES} · ${W0.lv || W0.id}`,
             onAnswer(ok, full) {
               gate.open = true;
               gate.ok = ok;
-              if (ok) revDone(item, true);
+              if (ok && !rep) revDone(item, true); // a repeat minutes later is no proof for the 1-3-7-day repetition
               if (ok) {
                 right++;
                 score += 100;
@@ -2534,9 +2671,9 @@
               }
               lives--;
               api.vibrate();
-              wrong.push({ correct: full, tip: itTip(item) });
-              wrongAll.push({ correct: full, tip: itTip(item) });
-              wrongItems.push(item);
+              wrong.push({ correct: full, tip: itWhy(item) });
+              wrongAll.push({ correct: full, tip: itWhy(item) });
+              wrongAgain(item);
               revAdd(item, W0.base || W0.id);
               return "<b>Leider falsch – ein Herz weniger.</b>";
             },
@@ -2551,7 +2688,7 @@
         function askChest() {
           SND.play("gate");
           const chest = lvl.ch.chest,
-            rep = wrongItems.shift(),
+            rep = takeRepeat(true),
             old = rep ? null : revDue()[0]?.it,
             pool = W0.all.filter((x) => !qs.includes(x)),
             item = rep || old || (pool.length ? api.pick(pool, 1)[0] : api.pick(W0.all, 1)[0]);
@@ -2559,11 +2696,14 @@
             item,
             bonus: true,
             tag: "🗝 Schatztruhe · Bonusfrage",
-            note: rep ? "Zweite Chance: Diese Frage war vorhin schwierig." : old ? "Wiederholung: Diese Frage war an einem anderen Tag schwierig." : "Ohne Risiko – hier verlierst du kein Herz.",
+            note: rep ? AGAIN : old ? "Wiederholung: Diese Frage war an einem anderen Tag schwierig." : "Ohne Risiko – hier verlierst du kein Herz.",
             onAnswer(ok) {
               chest.open = true;
               if (old) revDone(item, ok);
-              if (!ok) return "<b>Nicht ganz – macht nichts, hier kostet es kein Herz.</b>";
+              if (!ok) {
+                wrongAgain(item);
+                return "<b>Nicht ganz – macht nichts, hier kostet es kein Herz.</b>";
+              }
               score += 150;
               let gift;
               if (lives < 3) {
@@ -2578,6 +2718,36 @@
               return `<b>Richtig! Die Truhe ist offen: +150 und ${gift}</b>`;
             },
           });
+        }
+
+        /* After the run: practise the questions that are still wrong – no hearts, no points */
+        const missBtn = (cls) => (missed.size ? `<button type="button" class="dm-btn ${cls}" id="sp-lino-miss">🔁 ${missed.size === 1 ? "Meinen Fehler" : `Meine ${missed.size} Fehler`} üben</button>` : "");
+        function practiseMissed(back) {
+          const list = [...missed.values()],
+            n = list.length;
+          let i = 0,
+            good = 0;
+          const next = () => {
+            if (i >= n) {
+              SND.duck(false);
+              return back(`🔁 Fehler geübt: <b>${good} von ${n}</b> richtig.${missed.size ? " Die anderen kannst du gleich noch einmal üben." : " Sehr gut!"}`);
+            }
+            const item = list[i++];
+            quiz({
+              item,
+              bonus: true,
+              practice: true,
+              tag: `🔁 Fehler üben · ${i} von ${n}`,
+              note: "Ohne Risiko – hier verlierst du kein Herz.",
+              nextLabel: i < n ? "Nächste Frage ▶" : "Fertig ✓",
+              onAnswer(ok) {
+                if (ok) good++;
+                return ok ? "<b>Richtig! Jetzt kannst du es.</b>" : "<b>Noch nicht richtig – lies die Erklärung.</b>";
+              },
+              onNext: next,
+            });
+          };
+          next();
         }
 
         function finishLevel() {
@@ -2610,29 +2780,27 @@
           const nb = checkBadges();
           if (nb.length) extra += `<div class="sp-lino-newbadge">${nb.map((x) => `<span>${x.ic} Neues Abzeichen: <b>${x.name}</b></span>`).join("")}</div>`;
           const nextW = W0.daily ? null : WORLDS[L + 1];
-          panel.innerHTML = `<div class="sp-lino-res"><div class="sp-lino-stars" aria-label="${stars} von 3 Sternen">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div>
-            <h2>${W0.daily ? "📅 Tageslauf" : wTitle(W0)} geschafft!</h2>
-            <p>${right} von ${GATES} Fragen richtig · 👾 ${boss.name} besiegt · 🪙 ${coinsGot} Münzen · Herz-Bonus ${bonus}<br><b>${score} Punkte</b> · im Shop: 🪙 ${prog.coins}</p>
-            ${extra}
-            <div class="ch-actions">${nextW ? `<button type="button" class="dm-btn ch-go" id="sp-lino-next">Weiter: ${nextW.lv ? `${nextW.emoji} ${nextW.name}` : `Welt ${nextW.id}`} ▶</button>` : W0.daily ? "" : `<button type="button" class="dm-btn ch-go" id="sp-lino-end">Abenteuer beenden 🏆</button>`}
-              <button type="button" class="dm-btn${W0.daily ? " ch-go" : " dm-btn-quiet"}" id="sp-lino-menu">Weltkarte</button></div></div>`;
-          // Record on the games page = points of this session (same number as in the header). After the last world the
-          // result page saves it itself; saving twice would hide "Neuer Rekord!".
           const isLast = !nextW && !W0.daily;
-          if (!isLast) api.save({ score: total });
-          lock();
-          DM.celebrate?.(panel);
-          panel
-            .querySelector("#sp-lino-next")
-            ?.addEventListener("click", () => play(L + 1));
-          panel
-            .querySelector("#sp-lino-end")
-            ?.addEventListener("click", () =>
-              api.finish({ score: total, max: 0, wrong: wrongAll }),
-            );
-          panel.querySelector("#sp-lino-menu").onclick = () => {
-            if (isLast) api.save({ score: total });
-            menu();
+          const show = (msg = "") => {
+            panel.innerHTML = `<div class="sp-lino-res"><div class="sp-lino-stars" aria-label="${stars} von 3 Sternen">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+              <h2>${W0.daily ? "📅 Tageslauf" : wTitle(W0)} geschafft!</h2>
+              <p>${right} von ${GATES} Fragen richtig · 👾 ${boss.name} besiegt · 🪙 ${coinsGot} Münzen · Herz-Bonus ${bonus}<br><b>${score} Punkte</b> · im Shop: 🪙 ${prog.coins}</p>
+              ${msg ? `<p class="sp-lino-bonus">${msg}</p>` : extra}
+              <div class="ch-actions">${nextW ? `<button type="button" class="dm-btn ch-go" id="sp-lino-next">Weiter: ${nextW.lv ? `${nextW.emoji} ${nextW.name}` : `Welt ${nextW.id}`} ▶</button>` : W0.daily ? "" : `<button type="button" class="dm-btn ch-go" id="sp-lino-end">Abenteuer beenden 🏆</button>`}
+                ${missBtn("dm-btn-quiet")}<button type="button" class="dm-btn${W0.daily ? " ch-go" : " dm-btn-quiet"}" id="sp-lino-menu">Weltkarte</button></div></div>`;
+            lock();
+            if (panel.querySelector("#sp-lino-miss")) panel.querySelector("#sp-lino-miss").onclick = () => practiseMissed(show);
+            panel
+              .querySelector("#sp-lino-next")
+              ?.addEventListener("click", () => play(L + 1));
+            panel
+              .querySelector("#sp-lino-end")
+              ?.addEventListener("click", () =>
+                api.finish({ score: total, max: 0, wrong: wrongAll }),
+              );
+            panel.querySelector("#sp-lino-menu").onclick = () => {
+              if (isLast) api.save({ score: total });
+              menu();
           };
           (
             panel.querySelector("#sp-lino-next") ||
@@ -2640,6 +2808,12 @@
             panel.querySelector("#sp-lino-menu")
           ).focus({ preventScroll: true });
           panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          };
+          show();
+          // Record on the games page = points of this session (same number as in the header). After the last world the
+          // result page saves it itself; saving twice would hide "Neuer Rekord!".
+          if (!isLast) api.save({ score: total });
+          DM.celebrate?.(panel);
         }
 
         function gameOver() {
@@ -2649,14 +2823,20 @@
           prog.coinsTotal = (prog.coinsTotal || 0) + coinsGot;
           save(prog);
           checkBadges();
-          panel.innerHTML = `<div class="sp-lino-res"><div class="sp-lino-stars" aria-hidden="true">💔</div><h2>Keine Herzen mehr</h2>
-            <p>Du hast ${right} von ${GATES} Fragen richtig beantwortet. Deine ${coinsGot} Münzen hast du behalten 🪙. Versuch es noch einmal – die Welt bleibt gleich, die Fragen wechseln.</p>
-            <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-lino-retry">${wTitle(W0)} neu starten</button><button type="button" class="dm-btn dm-btn-quiet" id="sp-lino-stop">Beenden</button></div></div>`;
-          lock();
-          panel.querySelector("#sp-lino-retry").onclick = () => play(L, !!W0.daily);
-          panel.querySelector("#sp-lino-stop").onclick = () =>
-            api.finish({ score: total + score, max: 0, wrong: wrongAll });
-          panel.querySelector("#sp-lino-retry").focus({ preventScroll: true });
+          const show = (msg = "") => {
+            panel.innerHTML = `<div class="sp-lino-res"><div class="sp-lino-stars" aria-hidden="true">💔</div><h2>Keine Herzen mehr</h2>
+              <p>${msg || `Du hast ${right} von ${GATES} Fragen richtig beantwortet. Deine ${coinsGot} Münzen hast du behalten 🪙. Versuch es noch einmal – die Welt bleibt gleich${W0.daily ? "" : ", die Fragen wechseln"}.`}</p>
+              ${slips >= 2 && !msg ? '<p class="dm-small">Zu viele Stürze? Auf der Weltkarte gibt es den Modus „🌿 Entspannt“: Dort kosten nur falsche Antworten ein Herz.</p>' : ""}
+              <div class="ch-actions">${missBtn("dm-btn-quiet")}<button type="button" class="dm-btn ch-go" id="sp-lino-retry">${wTitle(W0)} neu starten</button><button type="button" class="dm-btn dm-btn-quiet" id="sp-lino-stop">Beenden</button></div></div>`;
+            lock();
+            if (panel.querySelector("#sp-lino-miss")) panel.querySelector("#sp-lino-miss").onclick = () => practiseMissed(show);
+            panel.querySelector("#sp-lino-retry").onclick = () => play(L, !!W0.daily);
+            panel.querySelector("#sp-lino-stop").onclick = () =>
+              api.finish({ score: total + score, max: 0, wrong: wrongAll });
+            panel.querySelector("#sp-lino-retry").focus({ preventScroll: true });
+            panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          };
+          show();
         }
 
         /* ---------- Zeichnen ---------- */
@@ -2981,6 +3161,18 @@
             ctx.fillStyle = `rgba(255,248,220,${Math.min(1, flash * 1.6)})`;
             ctx.fillRect(0, 0, VW, VH);
           }
+          if (state === "count") {
+            const n = Math.max(1, Math.min(3, Math.ceil(cdT / CD))),
+              k = calm.matches ? 1 : 1.25 - 0.25 * Math.min(1, (n - cdT / CD) * 3);
+            ctx.fillStyle = "rgba(23,32,54,.72)";
+            ctx.beginPath();
+            ctx.arc(VW / 2, VH * 0.53, 44 * k, 0, 7);
+            ctx.fill();
+            ctx.fillStyle = "#fff";
+            ctx.textAlign = "center";
+            ctx.font = `800 ${Math.round(56 * k)}px system-ui,sans-serif`;
+            ctx.fillText(n, VW / 2, VH * 0.53 + 20 * k);
+          }
           if (state === "pause" && userPause) {
             ctx.fillStyle = "rgba(23,32,54,.55)";
             ctx.fillRect(0, 0, VW, VH);
@@ -3229,15 +3421,16 @@
         function askBoss() {
           const bp = W0.all.filter((x) => !itObj(x) || x.t !== "order");
           let pool = bp.filter((x) => !qs.includes(x) && !boss.used.includes(x));
-          if (!pool.length) pool = wrongItems.length ? wrongItems.slice() : bp.filter((x) => x !== boss.used[boss.used.length - 1]);
-          const item = api.pick(pool, 1)[0];
+          if (!pool.length) pool = bp.filter((x) => x !== boss.used[boss.used.length - 1]);
+          const rep = takeRepeat(boss.hp === 1),
+            item = rep || api.pick(pool, 1)[0];
           boss.used.push(item);
           boss.phase = "ask";
           boss.shots = [];
           quiz({
             item,
             tag: `👾 ${boss.name} · noch ${boss.hp} ${boss.hp === 1 ? "Treffer" : "Treffer nötig"}`,
-            note: "Richtige Antwort = Treffer. Falsche Antwort = ein Herz weniger.",
+            note: (rep ? AGAIN + " " : "") + "Richtige Antwort = Treffer. Falsche Antwort = ein Herz weniger.",
             onAnswer(ok, full) {
               if (ok) {
                 boss.hp--;
@@ -3251,8 +3444,9 @@
               }
               lives--;
               api.vibrate();
-              wrong.push({ correct: full, tip: itTip(item) });
-              wrongAll.push({ correct: full, tip: itTip(item) });
+              wrong.push({ correct: full, tip: itWhy(item) });
+              wrongAll.push({ correct: full, tip: itWhy(item) });
+              wrongAgain(item);
               revAdd(item, W0.base || W0.id);
               boss.phase = "attack";
               boss.t = 0;
@@ -3901,6 +4095,12 @@
           if (bannerT > 0 && (bannerT -= rdt) <= 0) banner.hidden = true;
           for (let i = fx.length - 1; i >= 0; i--) if ((fx[i].t += state === "pause" ? 0 : rdt) > 1.4) fx.splice(i, 1);
           if (state === "run") step(dt);
+          else if (state === "count") {
+            if ((cdT -= dt) <= 0) {
+              state = "run";
+              panel.classList.remove("is-wait");
+            }
+          }
           else if (state === "respawn") {
             deadT += dt;
             if (deadT > 0.8) respawn();
@@ -3948,6 +4148,9 @@
           setItem: (it) => (qs[gateIdx] = it),
           allGates: () => (gateIdx = GATES),
           W0,
+          warm,
+          missed,
+          wrongItems,
         };
       }
     },

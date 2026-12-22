@@ -441,12 +441,12 @@ def game_ld(g):
 GAME_SEO = {
     'lino': {
         'title': 'Deutsch lernen mit Spiel: Lino läuft',
-        'desc': 'Kostenloses Deutsch-Spiel A1–C1: Jump’n’Run mit 17 Welten. An jedem Tor löst du eine Deutschfrage. Ohne Anmeldung, auch auf dem Handy.',
+        'desc': 'Kostenloses Deutsch-Spiel A1–C1: Jump’n’Run mit 18 Welten, auch DTZ-Training. An jedem Tor löst du eine Deutschfrage. Ohne Anmeldung, auch auf dem Handy.',
         'lead': 'Lino läuft ist ein kostenloses Jump’n’Run zum Deutschlernen für Niveau A1 bis C1. Es läuft im Browser, ohne Anmeldung und ohne App.',
         'faq': [
             ('Was ist „Lino läuft“?', 'Ein kostenloses Jump’n’Run-Lernspiel von Deutsch mit Dennis. Deine Figur läuft von selbst; du springst über Lücken und Fehlerkäfer und löst an jedem Tor eine Deutschfrage.'),
-            ('Für welches Niveau ist das Spiel?', 'Für A1 bis C1. Es gibt 17 Welten, die Fragen steigen mit dem Niveau.'),
-            ('Was übe ich damit?', 'Deutschfragen an den Toren, darunter Hören, Satzbau und der/die/das. Am Ende wartet ein Fehlermonster.'),
+            ('Für welches Niveau ist das Spiel?', 'Für A1 bis C1. Es gibt 18 Welten, die Fragen steigen mit dem Niveau. Eine Welt heißt „DTZ-Training“ (A2–B1): Sprache üben mit Briefen, Durchsagen und Gesprächen – eine Übung, kein offizieller Test.'),
+            ('Was übe ich damit?', 'Deutschfragen an den Toren, darunter Hören, Satzbau und der/die/das. Nach einer falschen Antwort erklärt das Spiel kurz, warum sie nicht passt, und stellt die Frage später noch einmal. Am Ende wartet ein Fehlermonster.'),
             ('Kostet das Spiel etwas oder brauche ich ein Konto?', 'Nein. Das Spiel ist kostenlos und braucht keine Anmeldung. Es läuft im Browser auf Handy und Computer.'),
             ('Gibt es jeden Tag etwas Neues?', 'Ja, jeden Tag gibt es einen neuen Tageslauf. Mit gesammelten Münzen kannst du im Shop einkaufen; dazu gibt es Abzeichen.'),
         ]},
@@ -594,7 +594,7 @@ EXTRA_LD['simulation'] = EXTRA_LD.get('simulation', []) + [{'@context': 'https:/
                                                             'numberOfItems': len(_ml), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': u, 'name': n} for i, (u, n) in enumerate(_ml)]}]
 EXTRA['pruefung'] += answer_html('pruefung', 'Häufige Fragen kurz erklärt')
 EXTRA['simulation'] += answer_html('pruefung', 'Häufige Fragen kurz erklärt')
-EXTRA['spiele'] = (EXTRA.get('spiele', '') + '\n<h2>Spiele mit Geschichte</h2>\n<ul><li><a href="/spiele/lino/">Lino läuft</a> – Jump’n’Run in 17 Welten, A1–C1</li><li><a href="/spiele/nid/">Neu in Deutschland</a> – Story in 8 Kapiteln, A1–C1</li><li><a href="/spiele/mikula/">Mikula sucht den Weg nach Hause</a> – 6 Orte, A1–B1</li></ul>\n<h2>Alle Lernspiele</h2>\n' + ''.join(
+EXTRA['spiele'] = (EXTRA.get('spiele', '') + '\n<h2>Spiele mit Geschichte</h2>\n<ul><li><a href="/spiele/lino/">Lino läuft</a> – Jump’n’Run in 18 Welten, A1–C1</li><li><a href="/spiele/nid/">Neu in Deutschland</a> – Story in 8 Kapiteln, A1–C1</li><li><a href="/spiele/mikula/">Mikula sucht den Weg nach Hause</a> – 6 Orte, A1–B1</li></ul>\n<h2>Alle Lernspiele</h2>\n' + ''.join(
     f'<h3>{esc(CAT_TXT[c])}</h3>\n<ul>' + ''.join(f'<li><a href="/spiele/{g["id"]}/">{esc(g["title"])}</a> – {esc(g["desc"])} ({esc(g["level"])})</li>' for g in GAMES if g['cat'] == c) + '</ul>\n'
     for c in CAT_TXT if any(g['cat'] == c for g in GAMES)))
 EXTRA_LD['spiele'] = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Lernspiele Deutsch', 'itemListElement': [
