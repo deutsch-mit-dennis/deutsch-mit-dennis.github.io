@@ -3,7 +3,9 @@
    more:  zusätzliche Lückensätze  [Satz mit ___, richtig, falsch, falsch, Tipp]
    hear:  Hörfragen                [gesprochener Satz, Frage, richtig, falsch, falsch, Tipp]
    art:   Artikel-Tore             [Nomen, der|die|das, Tipp]
-   order: Satzbau                  [Satz in richtiger Reihenfolge, Tipp]
+   order: Satzbau                  [Satz in richtiger Reihenfolge, Tipp, [weitere richtige Reihenfolgen]]
+          (Varianten nur mit genau denselben Wortkarten: Großschreibung, Komma und Punkt bleiben am Wort)
+   bosses: [Name, Farbe, dunkle Farbe, Artikel – nur nötig, wenn nicht „Der“]
    Neue Hörsätze danach mit  node tools/collect-spiele-tts.mjs && python3 tools/sync-spiele-audio.py  vertonen lassen. */
 window.LINO_X = {
   more: {
@@ -11,7 +13,7 @@ window.LINO_X = {
       ["Wie ___ du?", "heißt", "heiße", "heißen", "du heißt"],
       ["Ich ___ aus Syrien.", "komme", "kommst", "kommt", "ich komme"],
       ["Das ist ___ Buch.", "ein", "eine", "einen", "das Buch → ein Buch"],
-      ["Wir ___ in Essen.", "wohnen", "wohnt", "wohne", "wir wohnen"],
+      ["Wir ___ mit dem Bus.", "fahren", "fährt", "fahre", "wir fahren"],
       [
         "Ich trinke gern ___.",
         "Kaffee",
@@ -33,11 +35,11 @@ window.LINO_X = {
     ],
     A2: [
       [
-        "Gestern ___ ich ins Kino gegangen.",
-        "bin",
-        "habe",
-        "war",
-        "gehen → Perfekt mit sein",
+        "Wir haben am Samstag ___.",
+        "eingekauft",
+        "einkaufen",
+        "einkauft",
+        "einkaufen → Perfekt: haben … eingekauft",
       ],
       [
         "Ich gebe ___ Mutter Blumen.",
@@ -70,7 +72,7 @@ window.LINO_X = {
       [
         "Wir treffen uns ___ Bahnhof.",
         "am",
-        "im",
+        "zum",
         "um",
         "an + dem = am Bahnhof",
       ],
@@ -91,10 +93,10 @@ window.LINO_X = {
     ],
     B1: [
       [
-        "Ich weiß nicht, ___ er heute kommt.",
+        "Ich möchte wissen, ___ der Zug pünktlich ankommt.",
         "ob",
-        "dass",
-        "wenn",
+        "als",
+        "obwohl",
         "indirekte Ja/Nein-Frage: ob",
       ],
       [
@@ -159,7 +161,7 @@ window.LINO_X = {
         "Er tut so, als ___ er nichts gehört.",
         "hätte",
         "hat",
-        "habe",
+        "hatte",
         "als + Konjunktiv II",
       ],
       [
@@ -237,7 +239,7 @@ window.LINO_X = {
       [
         "Er nahm die Kritik ___ Anlass, alles zu ändern.",
         "zum",
-        "als",
+        "auf",
         "für",
         "etwas zum Anlass nehmen",
       ],
@@ -306,7 +308,7 @@ window.LINO_X = {
         "zugefroren",
         "zufrieren",
         "zufror",
-        "Zustandspassiv: ist zugefroren",
+        "zufrieren → Perfekt mit sein: ist zugefroren",
       ],
       [
         "Wenn es nicht so kalt ___, würden wir rausgehen.",
@@ -348,7 +350,7 @@ window.LINO_X = {
       [
         "Der Strand war ___ überfüllt.",
         "völlig",
-        "voll",
+        "volle",
         "Fülle",
         "völlig = ganz",
       ],
@@ -698,6 +700,7 @@ window.LINO_X = {
       [
         "Er behauptet, die Arbeit schon erledigt zu haben.",
         "zu + Infinitiv Perfekt am Ende",
+        ["Er behauptet, schon die Arbeit erledigt zu haben."],
       ],
     ],
     C1: [
@@ -708,6 +711,7 @@ window.LINO_X = {
       [
         "Es bleibt abzuwarten, ob sich die Lage entspannt.",
         "ob-Satz: Verb am Ende",
+        ["Es bleibt abzuwarten, ob die Lage sich entspannt."],
       ],
       [
         "Hätte man früher reagiert, wäre der Schaden geringer.",
@@ -898,6 +902,7 @@ window.LINO_X = {
         [
           "Aufgrund einer Störung verkehrt der Zug heute nicht.",
           "Präposition + Genitiv am Anfang, dann Verb auf Platz 2",
+          ["Aufgrund einer Störung verkehrt heute der Zug nicht."],
         ],
         [
           "Wir bitten Sie, die Verspätung zu entschuldigen.",
@@ -936,11 +941,11 @@ window.LINO_X = {
           "die Flasche → eine Flasche",
         ],
         [
-          "Haben Sie ___ Brot?",
-          "frisches",
-          "frische",
-          "frischer",
-          "das Brot → frisches Brot",
+          "___ Sie frisches Brot?",
+          "Haben",
+          "Hat",
+          "Habt",
+          "Sie-Form: Haben Sie …?",
         ],
         ["Wo finde ich ___ Eier?", "die", "das", "der", "Plural: die Eier"],
         ["Ich bezahle ___ Karte.", "mit", "von", "für", "mit Karte bezahlen"],
@@ -1083,7 +1088,7 @@ window.LINO_X = {
           "einen Termin machen",
         ],
         ["Mein Kopf ___ weh.", "tut", "tue", "tun", "Der Kopf tut weh."],
-        ["Ich habe ___ Bauch Schmerzen.", "im", "am", "in", "im Bauch"],
+        ["Ich habe ___ Bauch Schmerzen.", "im", "auf", "in", "im Bauch"],
         ["Seit wann ___ Sie Fieber?", "haben", "hat", "habt", "Sie haben"],
         [
           "Bitte bringen Sie Ihre ___ mit.",
@@ -1104,7 +1109,7 @@ window.LINO_X = {
           "Krankmeldung",
           "Krankheit",
           "Krankenwagen",
-          "die Arbeitsunfähigkeitsbescheinigung",
+          "Krankmeldung = Krankschreibung vom Arzt, heute meist elektronisch",
         ],
         [
           "Nehmen Sie die Tabletten ___ dem Essen.",
@@ -1166,7 +1171,7 @@ window.LINO_X = {
           "Haben Sie ___ heute Nachmittag einen Termin frei?",
           "noch",
           "nach",
-          "nicht",
+          "nah",
           "noch = es gibt vielleicht einen",
         ],
       ],
@@ -1217,6 +1222,7 @@ window.LINO_X = {
         [
           "Können Sie mir bitte ein Rezept geben?",
           "Frage mit Modalverb: Infinitiv am Ende",
+          ["Können Sie mir ein Rezept bitte geben?", "Können Sie bitte mir ein Rezept geben?"],
         ],
       ],
     },
@@ -1394,20 +1400,22 @@ window.LINO_X = {
         [
           "Der Bescheid wurde mir letzte Woche zugeschickt.",
           "Passiv Präteritum: wurde … zugeschickt",
+          ["Der Bescheid wurde letzte Woche mir zugeschickt."],
         ],
         [
           "Wenn sich Ihre Adresse ändert, müssen Sie es melden.",
           "wenn-Satz zuerst, dann das Verb",
+          ["Wenn Ihre Adresse sich ändert, müssen Sie es melden."],
         ],
       ],
     },
     {
       id: "Buero",
-      lv: "B2",
+      lv: "B1",
       name: "Im Büro",
       emoji: "💼",
       theme: "work",
-      d: 3,
+      d: 2,
       after: "Amt",
       group: "alltag",
       sky: ["#dbe7ef", "#f6fafc"],
@@ -1419,11 +1427,11 @@ window.LINO_X = {
         ["Könnten Sie mir die Unterlagen bis Freitag ___?", "zuschicken", "zugeschickt", "schicken zu", "Konjunktiv II + Infinitiv am Ende"],
         ["Die Besprechung wurde auf nächste Woche ___.", "verschoben", "verschiebt", "verschieben", "Passiv: wurde … verschoben"],
         ["Ich bin heute leider krank und kann nicht zur Arbeit ___.", "kommen", "gekommen", "komme", "können + Infinitiv"],
-        ["Bitte geben Sie mir Bescheid, ___ Sie Fragen haben.", "falls", "ob", "damit", "falls = wenn vielleicht"],
+        ["Bitte geben Sie mir Bescheid, ___ Sie Fragen haben.", "falls", "als", "damit", "falls = wenn vielleicht"],
         ["Der Kunde hat sich über die Lieferung ___.", "beschwert", "beschwerden", "beschweren", "sich beschweren über"],
         ["Wir müssen das Projekt ___ Ende des Monats abschließen.", "bis", "seit", "um", "bis Ende des Monats"],
         ["Ich kümmere mich ___ die Bestellung.", "um", "für", "an", "sich kümmern um"],
-        ["Mein Arbeitsvertrag ist ___ ein Jahr befristet.", "auf", "für", "seit", "befristet auf ein Jahr"],
+        ["Mein Arbeitsvertrag ist ___ ein Jahr befristet.", "auf", "an", "seit", "befristet auf ein Jahr"],
         ["Leider kann ich an dem Termin nicht ___.", "teilnehmen", "teilnimmt", "teilgenommen", "an einem Termin teilnehmen"],
         ["Die Präsentation ___ von meiner Kollegin vorbereitet.", "wird", "werden", "hat", "Passiv Präsens: wird … vorbereitet"],
         ["Ich hätte eine Frage ___ meiner Gehaltsabrechnung.", "zu", "von", "über die", "eine Frage zu etwas"],
@@ -1437,18 +1445,18 @@ window.LINO_X = {
         ["Das Meeting fällt heute aus, wir treffen uns stattdessen am Donnerstag um zehn.", "Wann ist das Meeting jetzt?", "Donnerstag um 10 Uhr", "heute um 10 Uhr", "Dienstag um 10 Uhr", "fällt aus = findet nicht statt"],
         ["Bitte reichen Sie Ihren Urlaubsantrag spätestens zwei Wochen vorher ein.", "Wann muss man den Urlaub beantragen?", "mindestens zwei Wochen vorher", "am Tag davor", "nach dem Urlaub", "spätestens zwei Wochen vorher"],
         ["Herr Klein ist gerade in einer Besprechung. Soll ich ihm etwas ausrichten?", "Was bietet die Person an?", "eine Nachricht weitergeben", "Herrn Klein holen", "einen Termin absagen", "etwas ausrichten = eine Nachricht weitergeben"],
-        ["Die Krankmeldung muss ab dem dritten Tag beim Arbeitgeber sein.", "Ab wann braucht man die Krankmeldung?", "ab dem dritten Krankheitstag", "ab dem ersten Tag", "nach einer Woche", "ab dem dritten Tag"],
+        ["Die Krankmeldung muss ab dem dritten Tag beim Arbeitgeber sein.", "Welche Regel gilt in dieser Firma? Die Krankmeldung muss da sein …", "ab dem dritten Tag", "ab dem ersten Tag", "nach einer Woche", "Das ist die Regel dieser Firma. Gesetz (Stand Dezember 2026): Pflicht, wenn man länger als drei Kalendertage krank ist – die Firma darf sie früher verlangen."],
       ],
       order: [
-        ["Könnten Sie mir bitte die Datei noch einmal schicken?", "Höfliche Bitte: Konjunktiv II, Infinitiv am Ende"],
+        ["Könnten Sie mir bitte die Datei noch einmal schicken?", "Höfliche Bitte: Konjunktiv II, Infinitiv am Ende", ["Könnten Sie mir die Datei bitte noch einmal schicken?", "Könnten Sie mir bitte noch einmal die Datei schicken?", "Könnten Sie mir noch einmal bitte die Datei schicken?", "Könnten Sie mir die Datei noch einmal bitte schicken?", "Könnten Sie mir noch einmal die Datei bitte schicken?", "Könnten Sie bitte mir die Datei noch einmal schicken?", "Könnten Sie bitte mir noch einmal die Datei schicken?", "Könnten Sie die Datei mir bitte noch einmal schicken?", "Könnten Sie bitte noch einmal mir die Datei schicken?", "Könnten Sie bitte die Datei mir noch einmal schicken?", "Könnten Sie die Datei bitte mir noch einmal schicken?"]],
         ["Ich melde mich, sobald ich mehr weiß.", "Nebensatz mit sobald: Verb am Ende"],
         ["Die Rechnung wurde gestern bezahlt.", "Passiv Präteritum: wurde … bezahlt"],
-        ["Leider kann ich morgen nicht zur Besprechung kommen.", "Modalverb auf Platz 2"],
+        ["Leider kann ich morgen nicht zur Besprechung kommen.", "Modalverb auf Platz 2", ["Leider kann ich morgen zur Besprechung nicht kommen.", "Leider kann ich zur Besprechung morgen nicht kommen.", "Leider kann ich nicht morgen zur Besprechung kommen.", "Leider kann ich nicht zur Besprechung morgen kommen."]],
       ],
     },
     {
       id: "Bewerbung",
-      lv: "C1",
+      lv: "B2",
       name: "Im Vorstellungsgespräch",
       emoji: "🤝",
       theme: "hire",
@@ -1461,22 +1469,22 @@ window.LINO_X = {
       ground: "#8f8796",
       grass: "#c7bfcc",
       questions: [
-        ["Ich bewerbe mich ___ die Stelle als Buchhalterin.", "um", "für", "an", "sich bewerben um + Akk. (auch: auf)"],
+        ["Ich bewerbe mich ___ die Stelle als Buchhalterin.", "um", "über", "an", "sich bewerben um + Akk. (auch: auf)"],
         ["Ich verfüge ___ langjährige Erfahrung im Vertrieb.", "über", "von", "mit", "verfügen über + Akkusativ"],
-        ["___ meiner Ausbildung habe ich ein Praktikum gemacht.", "Während", "Wegen", "Trotz", "während + Genitiv (Zeit)"],
+        ["___ meiner Ausbildung habe ich ein Praktikum gemacht.", "Während", "Als", "Sobald", "während + Genitiv (Zeit)"],
         ["Ich lege großen Wert ___ Teamarbeit.", "auf", "an", "für", "Wert legen auf"],
         ["Was hat Sie dazu bewogen, sich bei uns zu ___?", "bewerben", "beworben", "bewirbt", "zu + Infinitiv"],
         ["Zu meinen Stärken ___ Zuverlässigkeit und Geduld.", "zählen", "zählt", "gezählt", "Subjekt im Plural → zählen"],
         ["Ich bin es gewohnt, unter Zeitdruck ___ arbeiten.", "zu", "um", "für", "gewohnt sein, … zu …"],
         ["Ich habe die Stelle gekündigt, ___ ich mich weiterentwickeln möchte.", "weil", "deshalb", "denn ich", "weil + Verb am Ende"],
-        ["Wann ___ Sie frühestens anfangen?", "könnten", "konnten", "gekonnt", "höflich: Konjunktiv II"],
+        ["Wann ___ Sie frühestens anfangen?", "könnten", "könnte", "gekonnt", "höflich: Konjunktiv II"],
         ["Meine Gehaltsvorstellung ___ bei 45.000 Euro brutto im Jahr.", "liegt", "legt", "liegen", "die Vorstellung liegt bei …"],
         ["Ich würde mich über eine Zusage sehr ___.", "freuen", "gefreut", "freue", "würde + Infinitiv"],
         ["Erfahrung habe ich vor allem im Kundenservice ___.", "gesammelt", "gesamt", "sammeln", "Erfahrung sammeln → Perfekt: gesammelt"],
         ["Ich habe mich mit Ihrem Unternehmen ___ beschäftigt.", "intensiv", "intensive", "intensiver", "Adverb: keine Endung"],
         ["Die Probezeit beträgt in der Regel sechs ___.", "Monate", "Monaten", "Monat", "Plural: die Monate"],
         ["Ich könnte mir gut vorstellen, mehr Verantwortung zu ___.", "übernehmen", "übernommen", "übernimmt", "Verantwortung übernehmen"],
-        ["Haben Sie noch Fragen ___ uns?", "an", "zu", "für", "eine Frage an jemanden"],
+        ["Haben Sie noch Fragen ___ uns?", "an", "auf", "gegen", "eine Frage an jemanden"],
       ],
       hear: [
         ["Erzählen Sie doch mal: Warum möchten Sie gerade bei uns arbeiten?", "Was will die Personalerin wissen?", "die Motivation für die Firma", "das Gehalt", "den letzten Urlaub", "Warum gerade bei uns? = Motivation"],
@@ -1486,7 +1494,7 @@ window.LINO_X = {
       ],
       order: [
         ["Ich habe mich auf Ihre Stellenanzeige beworben.", "Perfekt: haben + Partizip am Ende"],
-        ["Ich würde gern mehr über das Team erfahren.", "würde + Infinitiv am Ende"],
+        ["Ich würde gern mehr über das Team erfahren.", "würde + Infinitiv am Ende", ["Ich würde gern über das Team mehr erfahren.", "Ich würde über das Team gern mehr erfahren."]],
         ["Bevor ich nach Deutschland kam, habe ich als Lehrer gearbeitet.", "Nebensatz zuerst, dann das Verb"],
         ["Mir ist wichtig, dass ich mich weiterbilden kann.", "dass-Satz: Verb am Ende"],
       ],
@@ -1569,7 +1577,7 @@ window.LINO_X = {
         ["Ich habe ___ neuen Nachbarn kennengelernt.", "meinen", "meinem", "meiner", "kennenlernen + Akkusativ: meinen Nachbarn"],
         ["Die Heizung ist kaputt. Ich rufe ___ Vermieter an.", "den", "dem", "der", "anrufen + Akkusativ: den Vermieter"],
         ["Entschuldigung, ich habe ___ Schlüssel vergessen.", "meinen", "mein", "meine", "der Schlüssel → Akkusativ: meinen"],
-        ["Plastik kommt in die gelbe ___.", "Tonne", "Tasse", "Taste", "Gelbe Tonne: Plastik und Verpackungen"],
+        ["Plastik kommt in die gelbe ___.", "Tonne", "Tasse", "Taste", "Gelbe Tonne: Verpackungen aus Plastik und Metall"],
         ["Von 22 bis 6 Uhr ist ___.", "Nachtruhe", "Nachtisch", "Nachname", "Nachtruhe = leise sein"],
         ["Es ist sehr laut. ___ Sie bitte die Musik leiser machen?", "Könnten", "Konnten", "Gekonnt", "höflich: Könnten Sie …?"],
         ["Der Hausmeister ___ die Lampe im Treppenhaus.", "repariert", "reparieren", "repariere", "der Hausmeister repariert"],
@@ -1640,17 +1648,17 @@ window.LINO_X = {
         ["Pause", "die", "die Pause"],
       ],
       order: [
-        ["Ich kann heute nicht kommen, weil mein Kind krank ist.", "weil: Verb am Ende"],
+        ["Ich kann heute nicht kommen, weil mein Kind krank ist.", "weil: Verb am Ende", ["Ich kann nicht heute kommen, weil mein Kind krank ist."]],
         ["Können Sie mir sagen, wann der Elternabend beginnt?", "indirekte Frage: Verb am Ende"],
         ["Meine Tochter geht seit einem Jahr in die Kita.", "seit + Dativ: seit einem Jahr"],
       ],
     },
   ],
   bosses: {
-    Zug: ["Verspätungs-Phantom", "#9aa7b8", "#4a5566"],
+    Zug: ["Verspätungs-Phantom", "#9aa7b8", "#4a5566", "Das"],
     Supermarkt: ["Einkaufswagen-Bot", "#7fcf8c", "#2f7d3e"],
     Arzt: ["Bazillus-Boss", "#9ee07a", "#4e8f2a"],
-    Amt: ["Formular-Monster", "#e3d6a8", "#8a7440"],
+    Amt: ["Formular-Monster", "#e3d6a8", "#8a7440", "Das"],
     Buero: ["Deadline-Drache", "#f2b27a", "#b0612a"],
     Bewerbung: ["Lampenfieber-Geist", "#d7c2ea", "#7a54a0"],
     Post: ["Paketberg-Golem", "#f0c36a", "#9a6a1c"],

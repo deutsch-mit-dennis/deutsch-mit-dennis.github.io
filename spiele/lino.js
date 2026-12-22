@@ -16,7 +16,9 @@
 .sp-lino-banner[hidden]{display:block;opacity:0}
 @media (max-width:520px){.sp-lino-banner{top:54px;font-size:12.5px;padding:5px 10px;border-radius:12px}}
 /* Handy quer: Kopfzeile scrollt mit, damit das Spielfeld groß bleibt */
-@media (max-height:520px) and (orientation:landscape){body:has(.sp-lino-wrap) header.dm-header,body:has(.sp-lino-wrap) .dm-backbar{position:static}.sp-play.sp-lino{scroll-margin-top:6px!important}.sp-lino-wrap canvas{scroll-margin-top:6px}.sp-lino-wrap canvas{max-height:calc(100vh - 128px)!important}.sp-lino-banner{top:50px;font-size:12.5px;padding:4px 10px}}
+@media (max-height:520px) and (orientation:landscape){body:has(.sp-lino-wrap) header.dm-header,body:has(.sp-lino-wrap) .dm-backbar{position:static}.sp-play.sp-lino{scroll-margin-top:6px!important}.sp-lino-wrap canvas{scroll-margin-top:6px}.sp-lino-wrap canvas{max-height:calc(100vh - 140px)!important}.sp-lino-banner{top:50px;font-size:12.5px;padding:4px 10px}body:has(.sp-lino-wrap) .sp-play-top{display:none}.sp-play.sp-lino:has(.sp-lino-wrap){padding-top:8px}}
+/* Phone upright: title, share and rules only in the world map – while playing, field and button need the space */
+@media (max-width:560px){body:has(.sp-lino-wrap) .sp-play-top{display:none}.sp-play.sp-lino:has(.sp-lino-wrap){padding:12px 8px}}
 .sp-lino-panel{margin-top:12px}
 .sp-lino-jump{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:18px;background:linear-gradient(180deg,#c2410c,#9a3412);color:#fff;font:800 20px var(--dm-font);box-shadow:0 5px 0 #b8461c;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .sp-lino-jump:active{transform:translateY(3px);box-shadow:0 2px 0 #b8461c}
@@ -30,6 +32,9 @@
 @media (max-width:760px){body:has(.sp-lino-wrap) #site-helper{display:none}}
 @media (max-height:520px){.sp-play.sp-lino{scroll-margin-top:74px}.sp-lino-wrap canvas{max-height:calc(100vh - 240px);min-height:140px}.sp-lino-hint{display:none}.sp-lino-panel{margin-top:8px}.sp-lino-jump{min-height:46px;font-size:18px}.sp-lino .sp-hud{margin-bottom:4px}}
 .sp-lino-q{background:#fff;border:2px solid var(--dm-tinte);border-radius:18px;padding:14px 14px 12px}
+.sp-lino-q:focus{outline:none}
+/* short lock after a question or result appears: a tap meant for "Springen" must not count */
+.sp-play.is-locked .sp-lino-q button:not(:disabled),.sp-play.is-locked .sp-lino-res button,.sp-play.is-locked #sp-next{opacity:.5}
 .sp-lino-q .sp-lino-tag{display:inline-block;background:var(--dm-tinte-soft);color:var(--dm-tinte-dark);font-weight:800;font-size:13px;border-radius:99px;padding:3px 10px;margin:0 0 8px}
 .sp-lino-q p.sp-lino-text{margin:0 0 12px;font:700 clamp(18px,4.6vw,23px)/1.4 var(--dm-font);color:var(--dm-ink);overflow-wrap:break-word}
 .sp-lino-gap{display:inline-block;min-width:2.6em;border-bottom:3px solid #c5cdf0;color:transparent}
@@ -311,7 +316,7 @@
         [
           "Ich freue mich ___ das Wochenende.",
           "auf",
-          "über",
+          "mit",
           "für",
           "Zukunft → sich freuen auf",
         ],
@@ -399,7 +404,7 @@
         [
           "Das Problem ___ sich leicht lösen.",
           "lässt",
-          "wird",
+          "lassen",
           "ist",
           "sich lassen + Infinitiv",
         ],
@@ -473,8 +478,8 @@
         [
           "Der Minister sagte, er ___ nichts davon gewusst.",
           "habe",
-          "hat",
-          "hatte",
+          "sei",
+          "werde",
           "indirekte Rede: Konjunktiv I",
         ],
         [
@@ -570,7 +575,7 @@
         ["Biegen Sie an der Kreuzung ___ ab.", "links", "geradeaus", "weiter", "links / rechts abbiegen"],
         ["Fahren Sie immer ___ bis zum Bahnhof.", "geradeaus", "abbiegen", "zurück", "geradeaus = nicht links und nicht rechts"],
         ["Mein Auto ist kaputt. Ich bringe es in die ___.", "Werkstatt", "Apotheke", "Bäckerei", "Autos repariert man in der Werkstatt."],
-        ["Hast du schon einen ___?", "Führerschein", "Fahrschein", "Fahrplan", "Mit dem Führerschein darf man Auto fahren."],
+        ["Hast du schon einen ___?", "Führerschein", "Fahrschule", "Fahrbahn", "Mit dem Führerschein darf man Auto fahren."],
         ["Wo kann ich hier ___?", "parken", "geparkt", "parkt", "Modalverb + Infinitiv am Ende: kann … parken"],
         ["Ich bin gestern nach Köln ___.", "gefahren", "gefahrt", "fahren", "Perfekt mit sein: ich bin gefahren"],
         ["Der Bus fährt ___ Hauptbahnhof.", "zum", "zur", "zu die", "der Bahnhof → zu dem = zum Bahnhof"],
@@ -597,21 +602,21 @@
       grass: "#ffffff",
       questions: [
         ["Wir bleiben zu Hause, ___ es draußen stark schneit.", "weil", "obwohl", "deshalb", "weil + Grund, das Verb steht am Ende"],
-        ["___ es kalt ist, fahren wir Schlitten.", "Obwohl", "Weil", "Trotzdem", "obwohl = Gegengrund"],
-        ["Ich freue mich ___ die Winterferien.", "auf", "über", "an", "sich freuen auf + Akkusativ (etwas kommt noch)"],
+        ["___ es kalt ist, fahren wir Schlitten.", "Obwohl", "Trotz", "Deshalb", "obwohl = Gegengrund"],
+        ["Ich freue mich ___ die Winterferien.", "auf", "mit", "an", "sich freuen auf + Akkusativ (etwas kommt noch)"],
         ["Zieh eine Mütze an, ___ du dich nicht erkältest!", "damit", "dass", "weil", "damit = Ziel oder Zweck"],
         ["Gestern ___ es den ganzen Tag.", "schneite", "schneit", "geschneit", "Präteritum: es schneite"],
         ["Das ist der Berg, ___ wir letztes Jahr bestiegen haben.", "den", "der", "dem", "Relativpronomen im Akkusativ, maskulin: den"],
         ["Wenn ich Zeit ___, würde ich Ski fahren lernen.", "hätte", "habe", "hatte", "Konjunktiv II: hätte"],
         ["Ich interessiere mich ___ Wintersport.", "für", "auf", "an", "sich interessieren für + Akkusativ"],
         ["Es ist so glatt, ___ man kaum laufen kann.", "dass", "damit", "ob", "so …, dass = Folge"],
-        ["Weißt du, ___ der Lift heute fährt?", "ob", "wenn", "dass", "indirekte Ja/Nein-Frage: ob"],
+        ["Weißt du, ___ der Lift heute fährt?", "ob", "wenn", "als", "indirekte Ja/Nein-Frage: ob"],
         ["Nachdem wir gerodelt ___, tranken wir Kakao.", "waren", "haben", "sind", "nachdem + Plusquamperfekt: waren gerodelt"],
         ["Der Weg wird jeden Morgen ___.", "geräumt", "räumen", "räumt", "Passiv: wird + Partizip II"],
         ["Trotz ___ Kälte gehen wir spazieren.", "der", "die", "dem", "trotz + Genitiv: trotz der Kälte"],
         ["Je mehr es schneit, ___ schöner wird es.", "desto", "als", "wie", "je …, desto"],
         ["Bei dem Wetter habe ich keine Lust ___.", "rauszugehen", "rausgehen", "rauszugehst", "Lust haben + zu + Infinitiv"],
-        ["Pass auf, die Straßen sind ___ Schnee bedeckt.", "mit", "von", "aus", "mit Schnee bedeckt"],
+        ["Pass auf, die Straßen sind ___ Schnee bedeckt.", "mit", "auf", "aus", "mit Schnee bedeckt"],
       ],
     },
     {
@@ -647,7 +652,7 @@
       ],
     },
   ];
-  // Fehlermonster am Ende jeder Welt: [Name, Körperfarbe, dunkle Farbe]
+  // Fehlermonster am Ende jeder Welt: [Name, Körperfarbe, dunkle Farbe, Artikel (Standard: "Der")]
   const BOSSES = {
     A1: ["Artikel-Troll", "#7bc96f", "#3f8a3a"],
     A2: ["Verb-Krake", "#b07be0", "#6c3fa3"],
@@ -664,10 +669,11 @@
   Object.assign(BOSSES, LX.bosses || {});
   for (const w of WORLDS) {
     const g = (k) => (LX[k] || {})[w.id] || [];
-    w.questions = [...w.questions, ...g("more")];
+    const seen = new Set();
+    w.questions = [...w.questions, ...g("more")].filter((q) => !seen.has(q[0]) && seen.add(q[0])); // never the same sentence twice in one run
     w.hear = [...(w.hear || []), ...g("hear")].map((h) => ({ t: "hear", say: h[0], q: h[1], a: h[2], w: [h[3], h[4]], tip: h[5] }));
     w.art = [...(w.art || []), ...g("art")].map((x) => ({ t: "art", noun: x[0], a: x[1], w: ["der", "die", "das"].filter((y) => y !== x[1]), tip: x[2] }));
-    w.order = [...(w.order || []), ...g("order")].map((o) => ({ t: "order", s: o[0], a: o[0], tip: o[1] }));
+    w.order = [...(w.order || []), ...g("order")].map((o) => ({ t: "order", s: o[0], a: o[0], tip: o[1], alt: o[2] || [] }));
     w.all = [...w.questions, ...w.hear, ...w.art, ...w.order];
   }
   // Fragen: Array = Lückensatz, Objekt = Hörfrage / Artikel-Tor / Satzbau
@@ -868,7 +874,8 @@
       timer = 0,
       song = null,
       step = 0,
-      nextT = 0;
+      nextT = 0,
+      paused = false; // game paused: nothing may wake the audio context
     const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
     function init() {
       if (!ac) {
@@ -892,7 +899,7 @@
         const d = noiseBuf.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       }
-      if (ac.state === "suspended" && !document.hidden) ac.resume().catch(() => {});
+      if (ac.state === "suspended" && !paused && !document.hidden) ac.resume().catch(() => {});
       return ac;
     }
     function tone(f, t, dur, type = "square", vol = 0.5, f2 = 0, dest = sfx) {
@@ -1050,6 +1057,7 @@
         if (ac && music) music.gain.setTargetAtTime(on ? 0.06 : 0.17, ac.currentTime, 0.15);
       },
       pause(on) {
+        paused = !!on;
         if (!ac) return;
         if (on) ac.suspend().catch(() => {});
         else if (enabled) ac.resume().catch(() => {});
@@ -1064,7 +1072,7 @@
         } catch {}
         if (ac && master) {
           master.gain.setTargetAtTime(enabled ? 1 : 0, ac.currentTime, 0.04);
-          if (enabled) ac.resume().catch(() => {});
+          if (enabled && !paused) ac.resume().catch(() => {});
         }
       },
     };
@@ -1375,6 +1383,33 @@
         });
       let total = 0;
       const wrongAll = [];
+      /* Input lock: questions and results appear exactly where the player is tapping "Springen". For a moment after they
+         appear every click is ignored; ongoing tapping prolongs the lock a little (at most 0.9 s more). */
+      const card = api.el.closest(".sp-play") || api.el;
+      let lockT = 0,
+        lockMax = 0;
+      const unlock = () => {
+        const rest = lockT - performance.now();
+        if (rest > 0) setTimeout(unlock, rest + 5);
+        else card.classList.remove("is-locked");
+      };
+      function lock(ms = 600) {
+        lockT = performance.now() + ms;
+        lockMax = lockT + 900;
+        card.classList.add("is-locked");
+        unlock();
+      }
+      card.addEventListener(
+        "click",
+        (e) => {
+          const now = performance.now();
+          if (now >= lockT || !e.target.closest?.(".sp-lino-panel, #sp-next")) return;
+          e.stopPropagation();
+          e.preventDefault();
+          lockT = Math.max(lockT, Math.min(lockMax, now + 300));
+        },
+        true,
+      );
       menu();
 
       function isOpen(i) {
@@ -1424,7 +1459,7 @@
       function revAdd(it, wid) {
         const k = itKey(it);
         prog.rev = (prog.rev || []).filter((r) => r.k !== k);
-        prog.rev.push({ k, w: wid, it, due: dayNum() + 1, box: 0 });
+        prog.rev.push({ k, w: wid, due: dayNum() + 1, box: 0 });
         if (prog.rev.length > 60) prog.rev.shift();
         save(prog);
       }
@@ -1439,8 +1474,17 @@
         }
         save(prog);
       }
+      // Only the key is trusted: the question itself always comes from the current data (older saves hold a copy with
+      // since corrected mistakes). Entries whose sentence no longer exists are skipped.
       function revDue() {
-        return (prog.rev || []).filter((r) => r.due <= dayNum() && r.it);
+        const day = dayNum(), out = [];
+        for (const r of prog.rev || []) {
+          if (r.due > day) continue;
+          const own = WORLDS.find((w) => w.id === r.w),
+            it = [own, ...WORLDS].reduce((f, w) => f || w?.all.find((x) => itKey(x) === r.k), null);
+          if (it) out.push({ ...r, it });
+        }
+        return out;
       }
       // Tageslauf: jeden Tag eine andere Welt-Kulisse und gemischte Fragen – für alle gleich
       function dailyWorld() {
@@ -1665,6 +1709,14 @@
           panel = api.el.querySelector(".sp-lino-panel"),
           banner = api.el.querySelector(".sp-lino-banner");
         ctx.scale(dpr, dpr);
+        // Canvas text: at least `min` CSS pixels on screen (the canvas is shrunk to about 60 % on a phone)
+        let K = 1;
+        const fit = () => {
+          const r = cv.getBoundingClientRect();
+          K = Math.min(r.width / VW, r.height / VH) || K;
+        };
+        const fs = (px, min = 11) => Math.round(Math.max(px, Math.min(min / K, px * 1.8)));
+        fit();
         // Ton starten (der Klick auf die Welt erlaubt dem Browser die Wiedergabe)
         SND.unlock();
         SND.play("start");
@@ -1681,16 +1733,16 @@
         sndBtn.onclick = (e) => {
           e.stopPropagation();
           SND.on = !SND.on;
-          if (SND.on && !(state === "dead")) SND.startMusic(inCh ? 9 : MUS);
+          // only the volume changes: the running piece (world, chamber or monster) goes on, a stopped one stays stopped
           sndBtn.textContent = SND.on ? "🔊" : "🔇";
           sndBtn.setAttribute("aria-pressed", SND.on);
           sndBtn.blur();
         };
         // Auf kleinen Bildschirmen (z. B. Handy quer) Spielfeld und Sprungknopf ganz zeigen
         requestAnimationFrame(() => {
-          const card = api.el.closest(".sp-play") || api.el;
           const c = cv.getBoundingClientRect(),
             b = panel.getBoundingClientRect();
+          fit();
           // Spielfeld oben verdeckt (z. B. nach dem Scrollen in der Weltkarte) oder Knopf unten nicht sichtbar → Karte nach oben holen
           if (c.top < 70 || b.top + 80 > innerHeight) card.scrollIntoView({ block: "start", behavior: "instant" });
         });
@@ -1728,7 +1780,6 @@
           userPause = false,
           flash = 0,
           bannerT = 0,
-          qHold = 0,
           qTarget = null, // ❓-Kiste, unter der automatisch gesprungen wird
           qMode = ""; // Zustand des Sprungknopfs: "", "near", "under"
         const wrong = [],
@@ -1736,9 +1787,10 @@
           fx = [],
           B = { joker: 0, magnet: 0, stern: 0, doppel: 0 };
         // Fehlermonster
-        const BI = BOSSES[W0.base || W0.id] || ["Fehlermonster", "#9b6bd6", "#5a3a8c"];
+        const BI = BOSSES[W0.base || W0.id] || ["Fehlermonster", "#9b6bd6", "#5a3a8c", "Das"];
         const boss = {
           name: BI[0],
+          art: BI[3] || "Der",
           col: BI[1],
           dark: BI[2],
           hp: (W0.d ?? L) >= 3 ? 4 : 3,
@@ -1761,8 +1813,10 @@
           banner.hidden = false;
           bannerT = sec;
         }
+        let pendPause = false; // paused while the figure is being put back: pause right after that
         function togglePause(force) {
           const want = force ?? state !== "pause";
+          if (want && state === "respawn") pendPause = true;
           if (want && state === "run") {
             state = "pause";
             userPause = true;
@@ -1802,7 +1856,6 @@
           requestAnimationFrame(() => {
             const hd = document.querySelector("header.dm-header"),
               hh = hd && getComputedStyle(hd).position === "sticky" ? hd.getBoundingClientRect().height : 0,
-              card = api.el.closest(".sp-play") || api.el,
               c = cv.getBoundingClientRect(),
               jb = panel.getBoundingClientRect();
             if (c.top < hh + 4 || jb.bottom > innerHeight) window.scrollBy({ top: card.getBoundingClientRect().top - hh - 8, behavior: "instant" });
@@ -1844,6 +1897,11 @@
           }
           return best;
         }
+        // Way to the crate without a gap or a beetle? Only then may the jump wait until the figure is under the crate
+        const freeWay = (pl) => {
+          for (let i = Math.floor(P.x / T); i * T < qCenter(pl); i++) if (!lvl.solid[i]) return false;
+          return !lvl.enemies.some((en) => en.alive && en.max + 14 > P.x && en.min - 14 < pl.x + pl.w);
+        };
         const underQ = (pl) => {
           const cx = P.x + P.w / 2;
           return cx > pl.x + 4 && cx < pl.x + pl.w - 4;
@@ -1870,10 +1928,9 @@
           // Kiste kurz vor der Figur: nicht zu früh springen, sondern genau unter dem ❓ (automatisch)
           if (P.onGround && !qTarget) {
             const pl = nextQ(3.2 * T);
-            if (pl && !underQ(pl) && P.y + P.h > pl.y + CRATE_H) {
-              // kurz tippen = Kiste öffnen; lange drücken = normaler hoher Sprung (z. B. auf die Kiste)
+            if (pl && !underQ(pl) && P.y + P.h > pl.y + CRATE_H && freeWay(pl)) {
+              // also for a long press: this close, a high jump would only hit the wooden edge (jump onto the crate from further away)
               qTarget = pl;
-              qHold = 0;
               return;
             }
           }
@@ -1913,7 +1970,7 @@
             const pl = lvl.plats.find((q) => !q.used && q.q >= 0 && wx > q.x - 16 && wx < q.x + q.w + 16 && wy > q.y - 40 && wy < q.y + CRATE_H + 40 && cx < q.x + q.w - 6);
             if (pl) {
               if (underQ(pl) && (P.onGround || coyote > 0)) press();
-              else if (P.y + P.h > pl.y + CRATE_H) {
+              else if (P.y + P.h > pl.y + CRATE_H && freeWay(pl)) {
                 qTarget = pl;
                 held = false;
                 say("👆 Gleich springt deine Figur unter die ❓-Kiste!", 1.6);
@@ -1945,20 +2002,51 @@
         addEventListener("keydown", onKey);
         addEventListener("keyup", onKey);
         const onVis = () => {
-          if (!userPause) SND.pause(document.hidden);
-          if (document.hidden && state === "run") {
-            state = "pause";
-          } else if (!document.hidden && state === "pause" && !userPause) {
-            state = "run";
-            last = 0;
+          // after coming back the game stays paused until the player continues
+          if (document.hidden) togglePause(true);
+          if (state !== "pause") SND.pause(document.hidden);
+        };
+        // Header menu, search, share … used while running: they cover the field, so pause
+        const onOut = (e) => {
+          const el = e.target.closest?.("a,button,summary,input,select,textarea,[role=button]");
+          if (el && (!card.contains(el) || el.closest(".sp-play-top"))) togglePause(true);
+        };
+        // Phone turned: new layout, so pause and bring the field back into view
+        const turn = matchMedia("(orientation: landscape)");
+        const onTurn = () => {
+          togglePause(true);
+          setTimeout(() => {
+            if (!cv.isConnected) return;
+            fit();
+            if (state === "ask") panel.scrollIntoView({ block: "end", behavior: "instant" });
+            else showField();
+          }, 120);
+        };
+        // A key held down (jump) must not press buttons of the question
+        const onRep = (e) => {
+          if (state === "ask" && [" ", "Enter"].includes(e.key) && (e.repeat || (e.key === " " && !document.activeElement?.closest?.("button,a,summary,input,textarea")))) {
+            e.preventDefault();
+            e.stopPropagation();
           }
         };
+        document.addEventListener("click", onOut, true);
+        document.addEventListener("focusin", onOut);
+        turn.addEventListener?.("change", onTurn);
+        addEventListener("resize", fit);
+        addEventListener("keydown", onRep, true);
         document.addEventListener("visibilitychange", onVis);
         function cleanup() {
           removeEventListener("keydown", onKey);
           removeEventListener("keyup", onKey);
           document.removeEventListener("visibilitychange", onVis);
+          document.removeEventListener("click", onOut, true);
+          document.removeEventListener("focusin", onOut);
+          turn.removeEventListener?.("change", onTurn);
+          removeEventListener("resize", fit);
+          removeEventListener("keydown", onRep, true);
           cancelAnimationFrame(raf);
+          SND.pause(false);
+          DM.stopSpeaking?.();
           SND.stopMusic();
           SND.duck(false);
         }
@@ -2000,6 +2088,10 @@
           }
           B.magnet = B.stern = B.doppel = 0;
           state = "run";
+          if (pendPause) {
+            pendPause = false;
+            togglePause(true);
+          }
         }
 
         function give(type, x, y) {
@@ -2049,11 +2141,13 @@
           held = false;
           flash = 0.6;
           score += 100;
-          prog.secrets = { ...(prog.secrets || {}), [W0.id]: true };
-          save(prog);
+          if (!W0.daily) {
+            prog.secrets = { ...(prog.secrets || {}), [W0.id]: true };
+            save(prog);
+          }
           SND.play("secret");
           SND.startMusic(9);
-          say("🗝 <b>Geheime Kammer gefunden!</b> +100", 3);
+          say(`🗝 <b>Geheime Kammer gefunden!</b> +100${W0.daily ? "<br>Für das Abzeichen zählen nur die Kammern in den Welten." : ""}`, W0.daily ? 4.5 : 3);
           hud();
         }
         function leaveChamber() {
@@ -2222,14 +2316,6 @@
             finishLevel();
           }
           // Automatischer Sprung unter der gewählten ❓-Kiste
-          if (qTarget && held && P.onGround && (qHold += dt) > 0.2) {
-            qTarget = null;
-            P.vy = -JUMP * 0.78;
-            P.onGround = false;
-            coyote = 0;
-            holdT = 0;
-            SND.play("jump");
-          }
           if (qTarget) {
             const cx = P.x + P.w / 2;
             if (qTarget.used || cx > qTarget.x + qTarget.w - 6) qTarget = null;
@@ -2281,11 +2367,14 @@
               <div class="ch-opts${type === "art" ? " sp-lino-doors" : ""}">${opts.map((o, k) => `<button type="button" class="ch-opt${type === "art" ? ` sp-lino-door sp-lino-d-${o}` : ""}" data-k="${k}">${type === "art" ? `<span class="sp-lino-dw" aria-hidden="true">🚪</span>` : `<kbd>${k + 1}</kbd>`}<span>${api.esc(o)}</span></button>`).join("")}</div>`;
           }
           const label = { mc: "", hear: "🎧 Hörfrage · ", art: "🚪 der, die oder das? · ", order: "🧩 Satzbau · " }[type];
-          panel.innerHTML = `<div class="sp-lino-q${bonus ? " is-bonus" : ""}" role="group" aria-label="${bonus ? "Bonusfrage" : "Frage am Tor"}"><span class="sp-lino-tag">${label}${tag}</span>
+          panel.innerHTML = `<div class="sp-lino-q${bonus ? " is-bonus" : ""}" role="group" tabindex="-1" aria-label="${bonus ? "Bonusfrage" : "Frage am Tor"}"><span class="sp-lino-tag">${label}${tag}</span>
             ${note ? `<p class="sp-lino-note">${note}</p>` : ""}
             ${body}
             ${!bonus && B.joker > 0 && type !== "order" ? `<button type="button" class="sp-lino-joker">💡 Joker einsetzen (${B.joker}) – eine falsche Antwort verschwindet</button>` : ""}</div>`;
           if (panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({ block: "end", behavior: "smooth" });
+          lock();
+          // focus the question, not an answer: a jump key still in use must not choose one (keys 1–3 and Tab work)
+          panel.querySelector(".sp-lino-q").focus({ preventScroll: true });
           const btns = [...panel.querySelectorAll(".ch-opt")];
           if (type === "hear") {
             const lb = panel.querySelector(".sp-lino-listen");
@@ -2296,8 +2385,7 @@
             setTimeout(() => {
               if (state === "ask" && lb.isConnected) api.speak(item.say);
             }, 350);
-            lb.focus({ preventScroll: true });
-          } else btns[0]?.focus({ preventScroll: true });
+          }
           const jk = panel.querySelector(".sp-lino-joker");
           if (jk)
             jk.onclick = () => {
@@ -2338,9 +2426,11 @@
                 SND.duck(true);
                 api.speak(full);
               };
+            lock(500);
             if (lives <= 0) {
               SND.stopMusic();
               api.next("Weiter", () => {
+                DM.stopSpeaking?.();
                 state = "dead";
                 deadT = 1;
                 SND.play("over");
@@ -2349,9 +2439,7 @@
             }
             api.next("Weiter laufen ▶", () => {
               api.clearFeedback();
-              try {
-                window.speechSynthesis?.cancel();
-              } catch {}
+              DM.stopSpeaking?.();
               onNext?.();
               hud();
               runPanel();
@@ -2386,7 +2474,7 @@
                     built.push(mix[+b.dataset.m]);
                     if (built.length === words.length) {
                       render();
-                      const ok = built.map((x) => x.w).join(" ") === a;
+                      const ok = [a, ...(item.alt || [])].includes(built.map((x) => x.w).join(" "));
                       boxB.querySelectorAll("button").forEach((x) => (x.disabled = true));
                       boxB.classList.add(ok ? "is-right" : "is-wrong");
                       panel.querySelector(".sp-lino-undo")?.closest(".ch-actions")?.remove();
@@ -2411,7 +2499,6 @@
               render();
             };
             render();
-            boxP.querySelector("button")?.focus({ preventScroll: true });
             return;
           }
           btns.forEach(
@@ -2529,6 +2616,11 @@
             ${extra}
             <div class="ch-actions">${nextW ? `<button type="button" class="dm-btn ch-go" id="sp-lino-next">Weiter: ${nextW.lv ? `${nextW.emoji} ${nextW.name}` : `Welt ${nextW.id}`} ▶</button>` : W0.daily ? "" : `<button type="button" class="dm-btn ch-go" id="sp-lino-end">Abenteuer beenden 🏆</button>`}
               <button type="button" class="dm-btn${W0.daily ? " ch-go" : " dm-btn-quiet"}" id="sp-lino-menu">Weltkarte</button></div></div>`;
+          // Record on the games page = points of this session (same number as in the header). After the last world the
+          // result page saves it itself; saving twice would hide "Neuer Rekord!".
+          const isLast = !nextW && !W0.daily;
+          if (!isLast) api.save({ score: total });
+          lock();
           DM.celebrate?.(panel);
           panel
             .querySelector("#sp-lino-next")
@@ -2538,7 +2630,10 @@
             ?.addEventListener("click", () =>
               api.finish({ score: total, max: 0, wrong: wrongAll }),
             );
-          panel.querySelector("#sp-lino-menu").onclick = menu;
+          panel.querySelector("#sp-lino-menu").onclick = () => {
+            if (isLast) api.save({ score: total });
+            menu();
+          };
           (
             panel.querySelector("#sp-lino-next") ||
             panel.querySelector("#sp-lino-end") ||
@@ -2557,6 +2652,7 @@
           panel.innerHTML = `<div class="sp-lino-res"><div class="sp-lino-stars" aria-hidden="true">💔</div><h2>Keine Herzen mehr</h2>
             <p>Du hast ${right} von ${GATES} Fragen richtig beantwortet. Deine ${coinsGot} Münzen hast du behalten 🪙. Versuch es noch einmal – die Welt bleibt gleich, die Fragen wechseln.</p>
             <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-lino-retry">${wTitle(W0)} neu starten</button><button type="button" class="dm-btn dm-btn-quiet" id="sp-lino-stop">Beenden</button></div></div>`;
+          lock();
           panel.querySelector("#sp-lino-retry").onclick = () => play(L, !!W0.daily);
           panel.querySelector("#sp-lino-stop").onclick = () =>
             api.finish({ score: total + score, max: 0, wrong: wrongAll });
@@ -2749,10 +2845,11 @@
                 ? "#1f9d55"
                 : "#d6332b"
               : "#2341B5";
-            roundRect(x - 10, top - 26, 62, 30, 8);
+            ctx.font = `800 ${fs(15)}px system-ui,sans-serif`;
+            const lw = Math.max(62, ctx.measureText(`Tor ${k + 1}`).width + 14);
+            roundRect(x + 21 - lw / 2, top - 26, lw, 30, 8);
             ctx.fill();
             ctx.fillStyle = "#fff";
-            ctx.font = "800 15px system-ui,sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(
               gt.open ? (gt.ok ? "✓" : "✗") : `Tor ${k + 1}`,
@@ -2793,7 +2890,7 @@
           ctx.lineTo(gx + 68, GROUND - 138);
           ctx.fill();
           ctx.fillStyle = "#172036";
-          ctx.font = "800 13px system-ui,sans-serif";
+          ctx.font = `800 ${fs(13)}px system-ui,sans-serif`;
           ctx.textAlign = "center";
           ctx.fillText("ZIEL", gx + 40, GROUND - 52);
           // Fehlerkäfer
@@ -2891,7 +2988,7 @@
             ctx.textAlign = "center";
             ctx.font = "800 30px system-ui,sans-serif";
             ctx.fillText("⏸ Pause", VW / 2, VH / 2 - 6);
-            ctx.font = "600 16px system-ui,sans-serif";
+            ctx.font = `600 ${fs(16)}px system-ui,sans-serif`;
             ctx.fillText("Tippen oder ▶ drücken zum Weiterspielen", VW / 2, VH / 2 + 24);
           }
         }
@@ -2901,20 +2998,22 @@
           if (B.joker > 0) items.push(["💡", "×" + B.joker, 1]);
           for (const k of ["magnet", "stern", "doppel"]) if (B[k] > 0) items.push([BOOSTS[k].ic, Math.ceil(B[k]) + " s", B[k] / BOOSTS[k].dur]);
           let x = 8;
+          const f = fs(13),
+            pw = f > 15 ? 82 : 66;
           for (const [ic, label, part] of items) {
             ctx.fillStyle = "rgba(255,255,255,.9)";
-            roundRect(x, 8, 66, 30, 15);
+            roundRect(x, 8, pw, 30, 15);
             ctx.fill();
             ctx.fillStyle = "rgba(35,65,181,.18)";
-            roundRect(x, 8, 66 * Math.max(0.12, Math.min(1, part)), 30, 15);
+            roundRect(x, 8, pw * Math.max(0.12, Math.min(1, part)), 30, 15);
             ctx.fill();
             ctx.font = "16px system-ui,sans-serif";
             ctx.textAlign = "left";
             ctx.fillText(ic, x + 7, 29);
-            ctx.font = "800 13px system-ui,sans-serif";
+            ctx.font = `800 ${f}px system-ui,sans-serif`;
             ctx.fillStyle = "#172036";
             ctx.fillText(label, x + 30, 28);
-            x += 72;
+            x += pw + 6;
           }
         }
         function cave(t) {
@@ -2986,7 +3085,7 @@
           ctx.lineWidth = 3;
           ctx.stroke();
           ctx.fillStyle = "#fff";
-          ctx.font = "800 12px system-ui,sans-serif";
+          ctx.font = `800 ${fs(12)}px system-ui,sans-serif`;
           ctx.textAlign = "center";
           ctx.fillText("Ausgang", ex + 17, GROUND - 82);
         }
@@ -3148,7 +3247,7 @@
                 boss.beam = { t: 0 };
                 boss.flash = 0.6;
                 SND.play("bosshit");
-                return boss.hp <= 0 ? `<b>Volltreffer! Der ${boss.name} ist besiegt! +150</b>` : `<b>Treffer! +150 · Das Monster hat noch ${boss.hp} ${boss.hp === 1 ? "Leben" : "Leben übrig"}.</b>`;
+                return boss.hp <= 0 ? `<b>Volltreffer! ${boss.art} ${boss.name} ist besiegt! +150</b>` : `<b>Treffer! +150 · Das Monster hat noch ${boss.hp} ${boss.hp === 1 ? "Leben" : "Leben übrig"}.</b>`;
               }
               lives--;
               api.vibrate();
@@ -3289,19 +3388,21 @@
           }
           // fliegende falsche Wörter
           for (const sh of boss.shots) {
-            ctx.font = "800 12px system-ui,sans-serif";
+            const f = fs(12),
+              h = Math.max(22, f + 9);
+            ctx.font = `800 ${f}px system-ui,sans-serif`;
             const w = Math.max(28, ctx.measureText(sh.word).width + 16);
             const wy = sh.high ? Math.sin(sh.r * 2) * 3 : 0;
             ctx.save();
             ctx.translate(0, wy);
             ctx.fillStyle = sh.high ? "#7b3fd0" : "#d6332b";
-            roundRect(sh.x - w / 2, sh.y - 11, w, 22, 11);
+            roundRect(sh.x - w / 2, sh.y - h / 2, w, h, h / 2);
             ctx.fill();
             if (sh.high) {
               // kleine Flügel: dieses Wort fliegt oben vorbei
               ctx.fillStyle = "rgba(255,255,255,.9)";
               ctx.beginPath();
-              ctx.ellipse(sh.x + w / 2 - 2, sh.y - 12, 8, 4, -0.5, 0, 7);
+              ctx.ellipse(sh.x + w / 2 - 2, sh.y - h / 2 - 1, 8, 4, -0.5, 0, 7);
               ctx.fill();
             }
             ctx.strokeStyle = sh.high ? "#3e1a7a" : "#7a1410";
@@ -3309,7 +3410,7 @@
             ctx.stroke();
             ctx.fillStyle = "#fff";
             ctx.textAlign = "center";
-            ctx.fillText(sh.word, sh.x, sh.y + 4);
+            ctx.fillText(sh.word, sh.x, sh.y + f * 0.35);
             ctx.restore();
           }
         }
@@ -3317,14 +3418,15 @@
           if (inCh || boss.phase === "wait" || boss.phase === "gone") return;
           // links oben (rechts sind Pause und Ton); unter den Booster-Anzeigen
           const hasB = B.joker > 0 || B.magnet > 0 || B.stern > 0 || B.doppel > 0,
-            w = Math.min(220, VW - 150),
-            x = 16,
+            f = fs(13),
+            x = 16;
+          ctx.font = `800 ${f}px system-ui,sans-serif`;
+          const w = Math.max(Math.min(220, VW - 150), ctx.measureText("👾 " + boss.name).width + 4),
             y = hasB ? 70 : 32;
           ctx.fillStyle = "rgba(23,32,54,.82)";
           roundRect(x - 8, y - 22, w + 16, 40, 12);
           ctx.fill();
           ctx.fillStyle = "#fff";
-          ctx.font = "800 13px system-ui,sans-serif";
           ctx.textAlign = "center";
           ctx.fillText("👾 " + boss.name, x + w / 2, y - 6);
           ctx.fillStyle = "rgba(255,255,255,.2)";
@@ -3491,10 +3593,11 @@
           ctx.fillStyle = red ? "#ffffff" : "rgba(255,255,255,.4)";
           ctx.fillRect(x - 16, GROUND + 2, 6, 24);
           ctx.fillStyle = gt.open ? (gt.ok ? "#1f9d55" : "#d6332b") : "#2341B5";
-          roundRect(x - 34, top - 30, 68, 24, 8);
+          ctx.font = `800 ${fs(13)}px system-ui,sans-serif`;
+          const lw = Math.max(68, ctx.measureText(`Ampel ${k + 1}`).width + 14);
+          roundRect(x - lw / 2, top - 33, lw, 28, 8);
           ctx.fill();
           ctx.fillStyle = "#fff";
-          ctx.font = "800 13px system-ui,sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(gt.open ? (gt.ok ? "✓ grün" : "✗ grün") : `Ampel ${k + 1}`, x, top - 13);
         }
@@ -3745,16 +3848,18 @@
               x = bx - 150,
               lap = Math.floor((camX * 0.3 + bx - i * 300 - 120) / (VW + 300) + 0.5),
               cur = own ? own[(((i + lap * 3) % own.length) + own.length) % own.length] : lab;
-            ctx.font = "800 12px system-ui,sans-serif";
+            const f = fs(12),
+              sh = f + 12;
+            ctx.font = `800 ${f}px system-ui,sans-serif`;
             const sw = Math.max(104, Math.ceil(ctx.measureText(cur[0]).width) + 16);
             ctx.fillStyle = cur[1];
-            // own (wider) signs hang higher so they never sit behind a gate label (gate label: GROUND-118..-88)
-            const sy = own ? GROUND - 152 : GROUND - 118;
-            roundRect(x, sy, sw, 24, 6);
+            // signs hang above the gate labels (GROUND-118..-88) so they never sit behind one
+            const sy = GROUND - 128 - sh;
+            roundRect(x, sy, sw, sh, 6);
             ctx.fill();
             ctx.fillStyle = "#fff";
             ctx.textAlign = "center";
-            ctx.fillText(cur[0], x + sw / 2, sy + 17);
+            ctx.fillText(cur[0], x + sw / 2, sy + sh / 2 + f * 0.36);
           }
         }
         function zeche() {

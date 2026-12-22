@@ -68,6 +68,10 @@
   "voice": "m2"
  },
  {
+  "text": "Wir fahren mit dem Bus.",
+  "voice": "m2"
+ },
+ {
   "text": "Ich trinke gern Kaffee.",
   "voice": "m2"
  },
@@ -156,10 +160,6 @@
   "voice": "m2"
  },
  {
-  "text": "Wir fahren mit dem Bus.",
-  "voice": "m2"
- },
- {
   "text": "Hier darfst du nicht rauchen.",
   "voice": "m2"
  },
@@ -193,6 +193,10 @@
  },
  {
   "text": "Als Kind wohnte ich in einem Dorf.",
+  "voice": "m2"
+ },
+ {
+  "text": "Wir haben am Samstag eingekauft.",
   "voice": "m2"
  },
  {
@@ -321,6 +325,10 @@
  },
  {
   "text": "Du siehst müde aus. Du solltest früher ins Bett gehen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich möchte wissen, ob der Zug pünktlich ankommt.",
   "voice": "m2"
  },
  {
