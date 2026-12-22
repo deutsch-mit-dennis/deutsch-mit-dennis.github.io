@@ -25,7 +25,7 @@ pdfmetrics.registerFont(TTFont('Cav', os.path.join(F, 'Cav.ttf')))
 SYM = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 _font = lambda *p: next((x for x in p if os.path.exists(x)), os.path.join(F, 'Atk-R.ttf'))
 # Linux: DejaVu has symbols and letters; Windows needs Segoe UI Symbol (☐ ♪) and Arial (ć ğ ś …)
-pdfmetrics.registerFont(TTFont('Sym', _font(SYM, 'C:/Windows/Fonts/seguisym.ttf')))
+pdfmetrics.registerFont(TTFont('Sym', next((f for f in (SYM, 'C:/Windows/Fonts/seguisym.ttf', '/System/Library/Fonts/Supplemental/Arial Unicode.ttf') if os.path.exists(f)), SYM)))
 pdfmetrics.registerFont(TTFont('Ext', _font(SYM, 'C:/Windows/Fonts/arial.ttf')))
 registerFontFamily('Atk', normal='Atk', bold='Atk-B', italic='Atk-I', boldItalic='Atk-B')
 
