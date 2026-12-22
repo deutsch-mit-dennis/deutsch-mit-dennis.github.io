@@ -529,8 +529,9 @@
         if (R.answered || V.line.length !== V.pool.length) return;
         const got = V.line.map((x) => x.w).join(" "),
           // chips keep their capitals ("um 6 Uhr stehe Ich auf."): compare without case, then show the proper spelling
-          low = (s) => s.toLocaleLowerCase("de"),
-          hit = [it.sol, ...(it.alt || [])].find((s) => low(s) === low(got)),
+          low = (s) => s.toLocaleLowerCase("de").replace(/[.,!?]/g, ""),
+          // normal sentences (sol, norm) come first, so they are the ones shown; alt may hold chip spellings
+          hit = [it.sol, ...(it.norm || []), ...(it.alt || [])].find((s) => low(s) === low(got)),
           ok = !!hit;
         line.classList.add(ok ? "is-ok" : "is-bad");
         line.querySelectorAll("button").forEach((b) => {

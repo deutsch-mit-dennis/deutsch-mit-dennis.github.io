@@ -933,6 +933,55 @@
     return { verdict: judge(ex.rule, sk), wDate: d(w), oDate: d(o) };
   }
 
+  /* Free practice for the weakest rated part (under 60 %): one link, matched to exam and level. Not for LiD. */
+  const PRACTICE = {
+    dtz: { hoeren: '#hoeren/dtz-1', lesen: '#lesen/alltag', s: '/dtz-schreiben/', m: '#training/dtz-sprechen' },
+    'telc-b1': { lesen: '#lesen/alltag', sb: '#vorbereitung/telc-b1/3', hoeren: '#hoeren/telcb1-1', schreiben: '#ueben/schreiben/B1/2', muendlich: '#ueben/sprechen/B1/0' },
+    'telc-b2': { lesen: '#vorbereitung/telc-b2/0', sb: '#sprachbausteine/telcb2', hoeren: '#vorbereitung/telc-b2/5', schreiben: '#ueben/schreiben/B2/2', muendlich: '#telc-b2-sprechen/1' },
+    'dtb-b1': { lesen: '#lesen/beruf', hoeren: '#hoeren/dtbb1-1', schreiben: '#training/dtb-schreiben', sprechen: '#training/dtb-thema' },
+    'dtb-b2': { lesen: '#lesen/beruf', hoeren: '#hoeren/b2-1', schreiben: '#training/dtb-schreiben', sprechen: '#training/dtb-sprechen' }
+  };
+  const PRACTICE_NAME = { hoeren: 'Hören', lesen: 'Lesen', sb: 'Sprachbausteine', s: 'Schreiben', schreiben: 'Schreiben', m: 'Sprechen', muendlich: 'Sprechen', sprechen: 'Sprechen' };
+  function practiceLink(ex, st, id) {
+    const map = PRACTICE[base(id)]; if (!map) return '';
+    const got = {}, skip = new Set();
+    st.secs.forEach(si => ex.sections[si].parts.forEach((p, pi) => {
+      if (!onlyOK(st, pi)) return;
+      // DTZ scores listening and reading together: tell them apart by the audio clips
+      const k = p.skill === 'hl' ? (p.audio ? 'hoeren' : 'lesen') : p.skill, r = partScore(p, st);
+      if (!r.rated) { skip.add(k); return; }
+      got[k] ||= [0, 0]; got[k][0] += r.got; got[k][1] += r.max;
+    }));
+    const weak = Object.entries(got).filter(([k, [g, max]]) => !skip.has(k) && map[k] && max && g / max < 0.6)
+      .sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0];
+    return weak ? `<p class="dm-row sim-practice"><a class="dm-btn" href="${map[weak[0]]}">Das jetzt üben: ${PRACTICE_NAME[weak[0]]} →</a></p>` : '';
+  }
+
+  /* Wrong choice tasks of this test as entries for "Meine Fehler". Matching tasks (shared list) and LiD stay out. */
+  function wrongForNotebook(ex, st, id) {
+    if (id === 'lid') return [];
+    const out = [];
+    st.secs.forEach(si => secParts(ex.sections[si], st).forEach(p => {
+      if (p.kind) return;
+      const mats = p.material || [], gaps = mats.some(m => /\{\d+\}/.test(m.t));
+      const ctx = mats.map(m => `${m.h ? m.h + '\n' : ''}${m.t.replace(/\{(\d+)\}/g, '($1) ____')}`).join('\n\n');
+      const title = p.title.replace(/:.*$/, '');
+      (p.items || []).forEach((it, i) => {
+        const opts = it.opts || (p.opts?.length === 2 ? p.opts : null), v = st.ans[it._n];
+        if (!opts || v == null || v === it.a) return;
+        const clip = p.audio ? p.audio[it.au ?? (p.audio.length === 1 ? 0 : -1)] : null;
+        if (p.audio && !clip) return;
+        const q = it.q || (gaps ? `Was passt in Lücke ${i + 1}? (${META[id].short}, ${title})` : '');
+        if (!q) return;
+        const entry = { q, a: opts[it.a], opts, hint: it.why, src: `Modelltest ${META[id].short}: ${title}` };
+        if (ctx) entry.ctx = ctx;
+        if (clip) { const text = clip.lines.map(l => l.t).join(' '); Object.assign(entry, { listen: text, lkey: fnv(text), speak: false }); }
+        out.push(entry);
+      });
+    }));
+    return out;
+  }
+
   async function result(id, paper = false) {
     let ex;
     try { ex = await load(id); } catch { return failPage(); }
@@ -967,8 +1016,10 @@
       $('#sim-combo').innerHTML = combo ? `<div class="sim-verdict ${combo.verdict.pass ? 'ok' : 'no'}"><b>Gesamtergebnis: ${e(combo.verdict.head)}</b>${combo.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}<span class="dm-small">Aus deiner letzten schriftlichen (${combo.wDate}) und mündlichen Prüfung (${combo.oDate}).</span></div>` : '';
       // paid package for the weakest part (table PKG_FOR_WEAK in site.js); not while self-ratings are missing
       $('#sim-pkg').innerHTML = !r.unrated && DM.weakPkgHTML ? DM.weakPkgHTML(base(id), r.sk) : '';
+      $('#sim-practice').innerHTML = practiceLink(ex, st, id);
       const nb = $('#sim-nextblock'); if (nb) nb.hidden = paper || !(isBlock(st) && groupIdx(ex, other).length && ex.rule !== 'lid');
     };
+    const mistakes = wrongForNotebook(ex, st, id), heftSig = JSON.stringify(st.ans);
     const sections = st.secs.map(si => {
       const s = ex.sections[si];
       return `<details class="sim-rsec" open><summary><h2>${e(s.title)}</h2></summary>${secParts(s, st).map(p => {
@@ -983,13 +1034,20 @@
       <div class="dm-head"><h1>Dein Ergebnis: ${e(META[id].short)}</h1><p class="dm-lead">${paper ? `Auswertung deiner Antworten aus dem PDF${st.lidSet ? ` (Probetest ${st.lidSet})` : ''}. ` : ''}${paper ? '' : st.mode === 'full' ? 'Simulation vollständig.' : isBlock(st) ? (id === 'lid' ? 'Test vollständig.' : `${GROUP[st.mode].name} vollständig.`) : 'Einzelner Prüfungsteil.'} Unten findest du alle Lösungen mit Erklärung.${st.pauses ? ` <span class="sim-pausenote">⏸ ${st.pauses}× pausiert – in der echten Prüfung läuft die Uhr ohne Pause.</span>` : ''}</p></div>
       <section class="dm-card sim-sum" id="sim-sum" aria-live="polite"></section>
       <div id="sim-combo"></div>
+      <div id="sim-practice"></div>
       <div id="sim-pkg"></div>
       <div class="dm-row sim-tools" id="sim-nextblock" hidden><button type="button" class="dm-btn" id="sim-other">${GROUP[other].ic} ${GROUP[other].name} starten (${groupMin(ex, other)} Min.)</button></div>
-      <div class="dm-row sim-tools"><label class="sim-toggle"><input type="checkbox" id="sim-only"> Nur Fehler zeigen</label><button type="button" class="dm-btn dm-btn-quiet" id="sim-again">${paper ? '✎ Antworten ändern' : 'Neue Simulation'}</button><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Simulationen</a>${PREP.includes(base(id)) ? `<a class="dm-btn dm-btn-quiet" href="#vorbereitung/${base(id)}">Gezielt üben</a>` : ''}</div>
+      <div class="dm-row sim-tools"><label class="sim-toggle"><input type="checkbox" id="sim-only"> Nur Fehler zeigen</label>${mistakes.length && window.DMFehler ? `<button type="button" class="dm-btn dm-btn-quiet" id="sim-heft" ${st.heft === heftSig ? 'disabled' : ''}>${st.heft === heftSig ? `✓ ${mistakes.length} im Fehlerheft` : 'Fehler ins Fehlerheft'}</button>` : ''}<button type="button" class="dm-btn dm-btn-quiet" id="sim-again">${paper ? '✎ Antworten ändern' : 'Neue Simulation'}</button><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Simulationen</a>${PREP.includes(base(id)) ? `<a class="dm-btn dm-btn-quiet" href="#vorbereitung/${base(id)}">Gezielt üben</a>` : ''}</div>
       <div class="sim-review">${sections}</div>
       ${id === 'lid' ? (window.LID_QUELLE_HTML || '') + (window.LID_WARUM ? '<p class="dm-small">Erklärungen: Deutsch mit Dennis – nicht vom BAMF.</p>' : '') : '<p class="dm-small">Eigene Übungsaufgaben im Stil der Prüfung – keine offiziellen Aufgaben. Die Bewertung ist eine Schätzung.</p>'}`, 'sim-page');
     paint();
     $('#sim-only').onchange = ev => main().classList.toggle('sim-only-wrong', ev.target.checked);
+    const heft = $('#sim-heft');
+    if (heft) heft.onclick = () => {
+      const n = mistakes.filter(m => DMFehler.add(m)).length;
+      st.heft = heftSig; save();
+      heft.disabled = true; heft.textContent = `✓ ${n} im Fehlerheft`;
+    };
     $('#sim-again').onclick = () => paper ? (location.hash = `#simulation/${id}/pruefen`) : begin(id, ex, st.mode, st.secs[0], st.only);
     $('#sim-other').onclick = () => begin(id, ex, other);
     main().onclick = ev => {

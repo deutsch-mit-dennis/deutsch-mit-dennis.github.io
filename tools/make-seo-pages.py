@@ -10,7 +10,7 @@ import json, os, re, subprocess, html, datetime
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from answer_links import answer_html  # links to /antworten/… (only pages that exist)
-from page_write import write_page  # noqa: E402
+from page_write import HEADER, report_line, write_page  # noqa: E402
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://deutsch-mit-dennis.de"
@@ -59,7 +59,9 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px;margin:12px 0}summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
 .lid-src{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;padding-bottom:40px;font-size:.9rem;color:var(--muted)}footer a{color:var(--muted);margin-right:14px;display:inline-flex;align-items:center;min-height:44px}
-main :where(p a,.lid-src a,li>a:first-child){padding:10px 0}main :where(li:has(>a:first-child)){margin:8px 0}"""
+main :where(p a,.lid-src a,li>a:first-child){padding:10px 0}main :where(li:has(>a:first-child)){margin:8px 0}
+.hnav{display:flex;align-items:center;gap:4px}header .hsearch{justify-content:center;min-width:44px;padding:0}
+.report{color:var(--muted);font-size:.9rem;margin-top:28px;overflow-wrap:anywhere}.report a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0}"""
 
 
 def seo_title(t):
@@ -177,9 +179,10 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="art
 {head}{ld}
 <style>{CSS}</style>
 </head><body>
-<header><a class="brand" href="/">Deutsch <i>mit Dennis</i></a><a href="/#start">Zur Lern-App →</a></header>
+{HEADER}
 <main><nav class="crumbs" aria-label="Brotkrumen">{nav}</nav>
 {body}
+{report_line(url) if path.startswith("simulation/") else ""}
 </main>
 <footer><a href="/">Startseite</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis, DaZ-Lehrer und lizenziertem Prüfer.<br><span class="small">Stand: {STAND_DE}</span></footer>
 {script}

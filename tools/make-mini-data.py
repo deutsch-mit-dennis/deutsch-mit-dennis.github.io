@@ -7,9 +7,15 @@ Sources (all own texts of the site):
 Every sentence is cut into 3-4 blocks; a block never ends with an article, preposition or conjunction
 ("in | Essen" is never split). Sentences with abbreviations, numbers, quotes or duplicate blocks are skipped.
 
+Many sentences allow a second correct word order. These are kept by hand in ALT below and written as an optional 4th element
+of the puzzle entry; mini.js accepts them. After new sentences: read the new ones and add their other correct orders to ALT.
+The script stops if an alternative cannot be built from the blocks and lists ALT entries whose sentence is gone.
+SKIP: sentences that make no sense on their own.
+
 Run after new songs / listening texts / course days:  py -X utf8 tools/make-mini-data.py
 Then bump mini-data.js?v= in lazy.js (GROUPS.mini) and run  py -X utf8 tools/build-bundle.py
 """
+import itertools
 import json
 import pathlib
 import random
@@ -28,8 +34,177 @@ vielen viele zwei drei vier fünf sechs sieben acht neun zehn elf zwölf zwanzig
 COLLOQ = re.compile(r"\b(wär|nehm|freu|hab|geh|komm|glaub|mach|seh|sag|find|denk|n|nen|ne|'s|'n)\b")
 BAD = re.compile(r"\d|\b(Dr|Nr|bzw|usw|ca|z\. ?B|d\. ?h|Str)\.|[„“\"()\[\]/=:;…]|\s[–-]\s|^[–-]|\.\.\.")
 
-# song lines left out of the puzzle: fragments, or sentences with a second correct word order
+# sentence -> other correct word orders that can be built from its blocks (normal spelling, reviewed one by one, not generated)
+ALT = {
+    "Ich komme aus Syrien, ich wohne in Essen.": ["Ich wohne in Essen, ich komme aus Syrien."],
+    "Ich lerne Deutsch am Morgen und nach dem Essen.": ["Ich lerne am Morgen und nach dem Essen Deutsch.", "Ich lerne am Morgen Deutsch und nach dem Essen."],
+    "Herzlich willkommen hier im Kurs!": ["Hier im Kurs herzlich willkommen!", "Herzlich willkommen im Kurs hier!"],
+    "Vierundzwanzig Stunden hat ein Tag.": ["Ein Tag hat vierundzwanzig Stunden."],
+    "Das ist mein Vater, er kocht sehr gut.": ["Er kocht sehr gut, das ist mein Vater."],
+    "Das ist meine Mutter, sie hat viel Mut.": ["Sie hat viel Mut, das ist meine Mutter."],
+    "Es ist Sommer, die Sonne scheint so hell.": ["Die Sonne scheint so hell, es ist Sommer."],
+    "Ich bringe einen Kuchen mit zu dir.": ["Einen Kuchen bringe ich mit zu dir."],
+    "Ich bin pünktlich, ich bin da!": ["Ich bin da, ich bin pünktlich!"],
+    "Ich bin im Treppenhaus nur meinem Nachbarn begegnet.": ["Ich bin nur im Treppenhaus meinem Nachbarn begegnet."],
+    "Der Verkäufer lacht im gelben Licht.": ["Im gelben Licht lacht der Verkäufer."],
+    "Wörter und Sätze, Frage für Frage.": ["Frage für Frage, Wörter und Sätze."],
+    "Die ganze Stadt ist dabei.": ["Dabei ist die ganze Stadt."],
+    "Vor drei Jahren stand ich am Bahnhof.": ["Ich stand vor drei Jahren am Bahnhof.", "Am Bahnhof stand ich vor drei Jahren."],
+    "Ich habe dich vermisst, die ganze Zeit.": ["Ich habe dich die ganze Zeit vermisst."],
+    "Seite für Seite, Licht für Licht.": ["Licht für Licht, Seite für Seite."],
+    "Willkommen, willkommen bei uns im Team!": ["Willkommen bei uns im Team, willkommen!"],
+    "Und wer erklärt dem Praktikanten den Scanner?": ["Und wer erklärt den Scanner dem Praktikanten?"],
+    "Um zwei Uhr ist Feierabend.": ["Feierabend ist um zwei Uhr."],
+    "Das Fahrrad des Kollegen steht neben meinem Rad.": ["Neben meinem Rad steht das Fahrrad des Kollegen."],
+    "Zum ersten Mal seit Wochen wird im Meeting gelacht.": [],
+    "Bis dahin wartet die Nacht mit mir.": ["Die Nacht wartet bis dahin mit mir.", "Die Nacht wartet mit mir bis dahin.", "Mit mir wartet die Nacht bis dahin.", "Mit mir wartet bis dahin die Nacht.", "Bis dahin wartet mit mir die Nacht."],
+    "Vor mir nur Grau und Blau.": ["Nur Grau und Blau vor mir."],
+    "Das eine Schild liegt, das andere ist stehen geblieben.": ["Das andere ist stehen geblieben, das eine Schild liegt."],
+    "Indem ich weitergehe, wird der Weg zu meinem Weg.": ["Der Weg wird zu meinem Weg, indem ich weitergehe.", "Zu meinem Weg wird der Weg, indem ich weitergehe."],
+    "Ach so, der Monteur muss auch ins Badezimmer.": ["Ach so, auch ins Badezimmer muss der Monteur."],
+    "Die Abfahrt verzögert sich um etwa zehn Minuten.": ["Um etwa zehn Minuten verzögert sich die Abfahrt."],
+    "Ich möchte meine Tochter für die Kita anmelden.": ["Ich möchte für die Kita meine Tochter anmelden."],
+    "Ja, bitte die Geburtsurkunde und den Impfpass von Ihrer Tochter.": ["Ja, von Ihrer Tochter bitte die Geburtsurkunde und den Impfpass.", "Ja, bitte die Geburtsurkunde von Ihrer Tochter und den Impfpass."],
+    "Ich arbeite selbst im Supermarkt, an der Kasse.": ["Ich arbeite selbst an der Kasse, im Supermarkt.", "Ich arbeite im Supermarkt selbst an der Kasse."],
+    "Unter der Woche habe ich oft lange Schichten.": ["Lange Schichten habe ich oft unter der Woche."],
+    "Wohnen Sie allein in der Wohnung?": ["Wohnen Sie in der Wohnung allein?"],
+    "Sie kommt aber nächste Woche selbst, sie arbeitet heute.": ["Sie arbeitet heute, sie kommt aber nächste Woche selbst."],
+    "Sie braucht dann aber einen eigenen Termin.": ["Dann braucht sie aber einen eigenen Termin."],
+    "Mein Sohn hat mit neun Jahren sein erstes Handy bekommen.": ["Sein erstes Handy hat mit neun Jahren mein Sohn bekommen."],
+    "Das klappt eigentlich ganz gut.": ["Das klappt ganz gut eigentlich."],
+    "Ich finde, ein Smartphone braucht man frühestens mit zwölf.": [],
+    "Ehrlich gesagt kann man das nicht verbieten.": ["Man kann das nicht verbieten, ehrlich gesagt."],
+    "Haben Sie Ihren Lebenslauf schon auf Deutsch?": ["Sie haben Ihren Lebenslauf schon auf Deutsch?"],
+    "Da schreiben Sie das Anschreiben zusammen mit einer Trainerin.": ["Da schreiben Sie das Anschreiben mit einer Trainerin zusammen."],
+    "Für mich ist das Fahrrad keine Lösung.": ["Das Fahrrad ist für mich keine Lösung.", "Das Fahrrad ist keine Lösung für mich.", "Keine Lösung ist das Fahrrad für mich.", "Keine Lösung ist für mich das Fahrrad."],
+    "Für längere Fahrten haben wir noch das Auto.": ["Wir haben für längere Fahrten noch das Auto.", "Wir haben noch das Auto für längere Fahrten."],
+    "Morgen gelten wieder die normalen Öffnungszeiten.": ["Morgen gelten die normalen Öffnungszeiten wieder."],
+    "Genau, den ganzen Nachmittag Sonne.": ["Genau, Sonne den ganzen Nachmittag."],
+    "Wie hoch ist denn die Miete genau?": ["Wie hoch genau ist denn die Miete?"],
+    "Ja, die Heizkosten sind in den Nebenkosten.": ["Ja, in den Nebenkosten sind die Heizkosten."],
+    "Jetzt besuche ich einen Integrationskurs in Hagen.": ["Jetzt besuche ich in Hagen einen Integrationskurs."],
+    "Für mich ist der Alltag die beste Schule.": ["Der Alltag ist für mich die beste Schule.", "Der Alltag ist die beste Schule für mich.", "Die beste Schule ist für mich der Alltag.", "Die beste Schule für mich ist der Alltag.", "Die beste Schule ist der Alltag für mich.", "Für mich ist die beste Schule der Alltag."],
+    "Einmal pro Woche treffe ich außerdem eine Tandempartnerin im Café.": ["Einmal pro Woche treffe ich im Café außerdem eine Tandempartnerin."],
+    "Es geht um das Medikament für Ihren Sohn.": ["Um das Medikament für Ihren Sohn geht es."],
+    "Ihre Fahrkarte gilt auch im Ersatzbus.": ["Auch im Ersatzbus gilt Ihre Fahrkarte."],
+    "Wir bitten um Ihr Verständnis.": ["Um Ihr Verständnis bitten wir."],
+    "Leider hat unser Zulieferer Probleme mit dem Papier.": ["Leider hat unser Zulieferer mit dem Papier Probleme."],
+    "Letztes Jahr hatten wir doch drei Studenten von der Zeitarbeitsfirma.": ["Drei Studenten von der Zeitarbeitsfirma hatten wir doch letztes Jahr.", "Letztes Jahr hatten wir doch von der Zeitarbeitsfirma drei Studenten.", "Drei Studenten hatten wir doch letztes Jahr von der Zeitarbeitsfirma.", "Von der Zeitarbeitsfirma hatten wir doch letztes Jahr drei Studenten."],
+    "Ja, das hat gut geklappt.": ["Das hat gut geklappt, ja."],
+    "Da ist ein deutlicher Kratzer.": ["Ein deutlicher Kratzer ist da."],
+    "Haben Sie den Kratzer schon bei der Montage bemerkt?": ["Haben Sie schon bei der Montage den Kratzer bemerkt?"],
+    "Oder möchten Sie lieber zwei Termine?": ["Oder möchten Sie zwei Termine lieber?"],
+    "Die Tür stört uns nicht so sehr.": ["Uns stört die Tür nicht so sehr."],
+    "Jana, hast du kurz Zeit?": ["Hast du kurz Zeit, Jana?"],
+    "Geschäftsführer Thomas Rüdiger zieht eine erste Bilanz.": ["Eine erste Bilanz zieht Geschäftsführer Thomas Rüdiger."],
+    "Ehrlich gesagt war ich am Anfang skeptisch.": ["Skeptisch war ich am Anfang, ehrlich gesagt."],
+    "Wir arbeiten einfach konzentrierter, zum Beispiel mit kürzeren Meetings.": ["Wir arbeiten zum Beispiel einfach konzentrierter, mit kürzeren Meetings.", "Wir arbeiten zum Beispiel mit kürzeren Meetings einfach konzentrierter.", "Wir arbeiten einfach konzentrierter, mit kürzeren Meetings zum Beispiel."],
+    "Sie müssen auf Ihrem Diensthandy einmalig die Authenticator-App einrichten.": ["Sie müssen einmalig auf Ihrem Diensthandy die Authenticator-App einrichten."],
+    "Ginge es vielleicht am Donnerstag oder Freitag?": ["Ginge es am Donnerstag oder Freitag vielleicht?"],
+    "Am liebsten nachmittags, vormittags arbeite ich.": ["Vormittags arbeite ich, am liebsten nachmittags."],
+    "Herr Petrović, fangen Sie an?": ["Fangen Sie an, Herr Petrović?"],
+    "Das Problem ist ganz klar das Frühstück.": ["Das Frühstück ist ganz klar das Problem.", "Ganz klar ist das Frühstück das Problem.", "Ganz klar ist das Problem das Frühstück.", "Das Problem ist das Frühstück, ganz klar.", "Das Frühstück ist das Problem, ganz klar.", "Ganz klar, das Problem ist das Frühstück.", "Ganz klar, das Frühstück ist das Problem."],
+    "Können Sie das bis nächsten Montag mit der IT klären?": [],
+    "Ich habe das Angebot gerade fertig gemacht.": ["Ich habe gerade das Angebot fertig gemacht."],
+    "Zwei Tage sind kein Problem.": ["Kein Problem sind zwei Tage."],
+    "Schicken Sie mir das Angebot bitte schriftlich?": ["Schicken Sie mir bitte schriftlich das Angebot?"],
+    "Wir schauen nicht mehr nur auf Zeugnisse.": ["Wir schauen nur nicht mehr auf Zeugnisse."],
+    "Das Wichtigste ist, dass die Person ins Team passt.": ["Dass die Person ins Team passt, ist das Wichtigste."],
+    "Damit das klappt, arbeitet der Betrieb mit einem Bildungsträger zusammen.": ["Der Betrieb arbeitet mit einem Bildungsträger zusammen, damit das klappt.", "Mit einem Bildungsträger zusammen arbeitet der Betrieb, damit das klappt."],
+    "Einer der Teilnehmer ist Rami Saleh.": ["Rami Saleh ist einer der Teilnehmer."],
+    "Nächstes Jahr mache ich meine Gesellenprüfung.": ["Meine Gesellenprüfung mache ich nächstes Jahr."],
+    "Der Termin ist um zehn, Ansprechpartner ist Herr Gerdes.": ["Ansprechpartner ist Herr Gerdes, der Termin ist um zehn."],
+    "Jedes Team bekommt feste Präsenztage.": ["Feste Präsenztage bekommt jedes Team."],
+    "Was passiert eigentlich mit unseren Unterlagen?": ["Was passiert mit unseren Unterlagen eigentlich?"],
+    "Ich habe noch drei Schränke voller Akten.": ["Noch drei Schränke voller Akten habe ich."],
+    "Eine Schulung dazu gibt es Mitte Januar.": ["Mitte Januar gibt es eine Schulung dazu.", "Mitte Januar gibt es dazu eine Schulung.", "Dazu gibt es Mitte Januar eine Schulung.", "Dazu gibt es eine Schulung Mitte Januar.", "Eine Schulung gibt es dazu Mitte Januar."],
+    "Frau Roth, das ist deutlich zu viel.": ["Das ist deutlich zu viel, Frau Roth."],
+    "Frau Popescu, Ihre Probezeit endet ja Ende des Monats.": ["Ihre Probezeit endet ja Ende des Monats, Frau Popescu."],
+    "Jedes Ergebnis muss also von einem Menschen geprüft werden.": ["Von einem Menschen muss also jedes Ergebnis geprüft werden."],
+    "Und drittens haben viele Beschäftigte Angst um ihren Arbeitsplatz.": ["Und drittens haben viele Beschäftigte um ihren Arbeitsplatz Angst."],
+    "Die Taxiquittungen sind alle da, das passt so.": ["Das passt so, die Taxiquittungen sind alle da."],
+    "Hauptthema heute ist die neue Tourenplanung.": ["Die neue Tourenplanung ist Hauptthema heute."],
+    "Und wenn man an beiden Tagen Spätdienst hat?": ["Und wenn man Spätdienst an beiden Tagen hat?"],
+    "Dann sprich bitte direkt mit Frau Kowalczyk.": ["Dann sprich direkt mit Frau Kowalczyk bitte.", "Dann sprich bitte mit Frau Kowalczyk direkt.", "Dann sprich direkt bitte mit Frau Kowalczyk.", "Dann sprich mit Frau Kowalczyk bitte direkt."],
+    "Sie macht für solche Fälle einen Einzeltermin.": ["Für solche Fälle macht sie einen Einzeltermin.", "Einen Einzeltermin macht sie für solche Fälle.", "Sie macht einen Einzeltermin für solche Fälle."],
+    "Radio Ruhrwelle, es ist zwölf Uhr.": ["Es ist zwölf Uhr, Radio Ruhrwelle."],
+    "Die Temperaturen liegen bei vierzehn Grad.": ["Bei vierzehn Grad liegen die Temperaturen."],
+    "Sie haben in Witten ein Repair-Café gegründet.": ["Sie haben ein Repair-Café in Witten gegründet."],
+    "Ich war über dreißig Jahre Elektriker, bei den Stadtwerken.": ["Ich war über dreißig Jahre bei den Stadtwerken Elektriker.", "Ich war bei den Stadtwerken über dreißig Jahre Elektriker.", "Ich war Elektriker bei den Stadtwerken, über dreißig Jahre.", "Ich war Elektriker, über dreißig Jahre bei den Stadtwerken."],
+    "Was kostet denn so eine Reparatur bei Ihnen?": ["Was kostet bei Ihnen denn so eine Reparatur?"],
+    "Einfach am ersten Samstag vorbeikommen.": ["Am ersten Samstag einfach vorbeikommen."],
+    "Herr Aydın, vielen Dank für den Besuch bei uns!": ["Vielen Dank für den Besuch bei uns, Herr Aydın!"],
+    "Der Regionalexpress hält heute zusätzlich in Bochum-Langendreer.": ["In Bochum-Langendreer hält heute zusätzlich der Regionalexpress.", "In Bochum-Langendreer hält der Regionalexpress heute zusätzlich."],
+    "Sie sind verbunden mit dem Bürgerbüro der Stadt Recklinghausen.": ["Sie sind mit dem Bürgerbüro der Stadt Recklinghausen verbunden."],
+    "Den buchen Sie bitte online auf unserer Internetseite.": ["Den buchen Sie bitte auf unserer Internetseite online.", "Den buchen Sie online bitte auf unserer Internetseite.", "Den buchen Sie online auf unserer Internetseite bitte."],
+    "Die Reparatur dauert voraussichtlich bis zum Ende des Jahres.": ["Bis zum Ende des Jahres dauert voraussichtlich die Reparatur."],
+    "Ich hätte noch mal zwei Jahre studieren müssen.": ["Ich hätte zwei Jahre noch mal studieren müssen."],
+    "Das war tatsächlich in meinem Deutschkurs.": ["Das war in meinem Deutschkurs tatsächlich."],
+    "Aber den braucht man für die Straßenbahn gar nicht.": ["Aber den braucht man gar nicht für die Straßenbahn."],
+    "Sechs Monate, mit Theorie und Praxis.": ["Mit Theorie und Praxis, sechs Monate."],
+    "Der Schichtdienst ist manchmal anstrengend, besonders die Frühschicht.": ["Der Schichtdienst, besonders die Frühschicht, ist manchmal anstrengend."],
+    "Aber das ist nett gemeint, glaube ich.": ["Aber das ist, glaube ich, nett gemeint."],
+    "Vermissen Sie die Schule manchmal?": ["Vermissen Sie manchmal die Schule?"],
+    "Man lernt im Job sehr viel dazu.": ["Man lernt sehr viel im Job dazu.", "Man lernt sehr viel dazu im Job."],
+    "Den Schlüssel bekommen Sie bei uns an der Kasse.": ["Den Schlüssel bekommen Sie an der Kasse bei uns.", "Bei uns bekommen Sie den Schlüssel an der Kasse.", "Bei uns bekommen Sie an der Kasse den Schlüssel.", "Bei uns an der Kasse bekommen Sie den Schlüssel.", "An der Kasse bekommen Sie bei uns den Schlüssel.", "An der Kasse bei uns bekommen Sie den Schlüssel."],
+    "Yusuf trägt eine rote Jacke und eine blaue Mütze.": ["Eine rote Jacke und eine blaue Mütze trägt Yusuf.", "Eine rote Jacke trägt Yusuf und eine blaue Mütze."],
+    "Könntest du am Donnerstag meine Frühschicht übernehmen?": ["Könntest du meine Frühschicht am Donnerstag übernehmen?"],
+    "Ich würde dafür am Samstag deine Spätschicht machen.": ["Ich würde am Samstag dafür deine Spätschicht machen."],
+    "Oder sonst erst am Freitag, das ginge auch.": ["Das ginge auch, oder sonst erst am Freitag."],
+    "Dann ist die Küche ja schon zu.": ["Dann ist ja die Küche schon zu."],
+    "Und die Schlüsselkarten liegen schon fertig hier, in dem Umschlag.": ["Und die Schlüsselkarten liegen in dem Umschlag schon fertig hier."],
+    "Und die bezahlen dann beim Einchecken?": ["Und die bezahlen beim Einchecken dann?"],
+    "Danke, dir eine ruhige Nacht!": ["Dir eine ruhige Nacht, danke!"],
+    "Das kostet aber vierzig Euro extra, für die Entsorgung.": ["Das kostet aber vierzig Euro für die Entsorgung extra.", "Das kostet für die Entsorgung aber vierzig Euro extra."],
+    "Okay, das ist in Ordnung.": ["Das ist in Ordnung, okay."],
+    "Ich sitz jeden Abend fast eine Stunde an diesen Zetteln.": ["Ich sitz an diesen Zetteln jeden Abend fast eine Stunde."],
+    "Gibt es dafür eine Schulung?": ["Gibt es eine Schulung dafür?"],
+    "Die müssen abends an die Ladestation hier auf dem Hof.": ["Die müssen hier auf dem Hof abends an die Ladestation.", "Die müssen hier abends an die Ladestation auf dem Hof.", "Die müssen auf dem Hof hier abends an die Ladestation.", "Die müssen abends an die Ladestation auf dem Hof hier."],
+    "Herr Nowak, ginge das nächste Woche?": ["Ginge das nächste Woche, Herr Nowak?"],
+    "Die Unterlagen liegen auf meinem Schreibtisch, in der blauen Mappe.": ["Die Unterlagen liegen in der blauen Mappe auf meinem Schreibtisch.", "Auf meinem Schreibtisch liegen die Unterlagen in der blauen Mappe.", "Auf meinem Schreibtisch liegen in der blauen Mappe die Unterlagen.", "In der blauen Mappe liegen die Unterlagen auf meinem Schreibtisch.", "In der blauen Mappe liegen auf meinem Schreibtisch die Unterlagen.", "Auf meinem Schreibtisch, in der blauen Mappe, liegen die Unterlagen.", "In der blauen Mappe auf meinem Schreibtisch liegen die Unterlagen.", "Die Unterlagen in der blauen Mappe liegen auf meinem Schreibtisch.", "Die Unterlagen auf meinem Schreibtisch liegen in der blauen Mappe."],
+    "Eine Nachricht für Herrn Ferreira vom Restaurant Porto.": ["Eine Nachricht vom Restaurant Porto für Herrn Ferreira.", "Für Herrn Ferreira eine Nachricht vom Restaurant Porto."],
+    "Es geht um Ihre Bestellung für Freitag.": ["Um Ihre Bestellung für Freitag geht es."],
+    "Das alkoholfreie Bier ist leider gerade nicht lieferbar.": ["Leider gerade nicht lieferbar ist das alkoholfreie Bier."],
+    "Danke und schönen Tag noch!": ["Und schönen Tag noch, danke!"],
+    "Die Stunde wird natürlich auf Ihrem Arbeitszeitkonto gutgeschrieben.": ["Auf Ihrem Arbeitszeitkonto wird natürlich die Stunde gutgeschrieben."],
+    "Warnwesten bekommen Sie am Empfang an Tor eins.": ["Warnwesten bekommen Sie an Tor eins am Empfang."],
+    "Drei Zimmer, so ungefähr siebzig Quadratmeter.": ["Siebzig Quadratmeter, so ungefähr drei Zimmer.", "Drei Zimmer, siebzig Quadratmeter so ungefähr."],
+    "Ginge es diese Woche Donnerstag?": ["Ginge es Donnerstag diese Woche?"],
+    "Schluss ist aber wie bisher um sechs.": ["Um sechs ist aber wie bisher Schluss."],
+    "Und wer macht die Stunde am Morgen?": ["Und wer macht am Morgen die Stunde?"],
+    "Ja, das passt mir eigentlich ganz gut.": ["Das passt mir eigentlich ganz gut, ja."],
+    "Buchstabieren Sie bitte Ihren Namen!": ["Buchstabieren Sie Ihren Namen bitte!"],
+    "Ich habe in meiner Heimat keinen Beruf gelernt.": ["Ich habe keinen Beruf in meiner Heimat gelernt."],
+    "Ich spreche ein bisschen Deutsch.": ["Ein bisschen Deutsch spreche ich."],
+    "Ich habe einen Sohn und eine Tochter.": ["Einen Sohn und eine Tochter habe ich.", "Einen Sohn habe ich und eine Tochter."],
+    "Ich habe zwei Söhne und zwei Töchter.": ["Zwei Söhne und zwei Töchter habe ich.", "Zwei Söhne habe ich und zwei Töchter."],
+    "Was machen Sie gern in Ihrer Freizeit?": ["Was machen Sie in Ihrer Freizeit gern?"],
+    "Ich bleibe mit meinen Kindern zu Hause.": ["Mit meinen Kindern bleibe ich zu Hause.", "Zu Hause bleibe ich mit meinen Kindern.", "Ich bleibe zu Hause mit meinen Kindern."],
+    "Ich spiele mit meinen Kindern.": ["Mit meinen Kindern spiele ich."],
+    "Ich arbeite als Verkäufer bei einer großen Firma.": ["Ich arbeite bei einer großen Firma als Verkäufer.", "Bei einer großen Firma arbeite ich als Verkäufer.", "Als Verkäufer arbeite ich bei einer großen Firma."],
+    "Ich trinke Kaffee im Café.": ["Ich trinke im Café Kaffee."],
+    "Gib mir bitte einen Stift!": ["Gib mir einen Stift bitte!"],
+    "Gib mir bitte ein Heft!": ["Gib mir ein Heft bitte!"],
+    "Gib mir bitte eine Maus!": ["Gib mir eine Maus bitte!"],
+    "Gib mir bitte drei Stifte!": ["Gib mir drei Stifte bitte!"],
+    "Ich wünsche Ihnen noch einen schönen Tag!": ["Ihnen wünsche ich noch einen schönen Tag!", "Noch einen schönen Tag wünsche ich Ihnen!"],
+    "Ich esse dreimal am Tag.": ["Ich esse am Tag dreimal."],
+    "Ich hätte gern zwei Kilo Kartoffeln.": ["Ich hätte zwei Kilo Kartoffeln gern."],
+    "Ich kaufe Fleisch und Fisch auf dem Markt.": ["Ich kaufe auf dem Markt Fleisch und Fisch."],
+    "Ich denke, das ist eine gute Idee.": ["Das ist eine gute Idee, denke ich."],
+    "Ich habe eine andere Idee.": ["Eine andere Idee habe ich."],
+    "Lädst du deine Freunde am Samstag ein?": ["Lädst du am Samstag deine Freunde ein?"],
+    "Erzählen Sie bitte etwas über sich und Ihre Familie!": ["Erzählen Sie über sich und Ihre Familie bitte etwas!"],
+    "Meine Eltern wohnen in der Heimat.": ["In der Heimat wohnen meine Eltern."],
+    "Meine Geschwister wohnen in Deutschland.": ["In Deutschland wohnen meine Geschwister."],
+    "Ich habe auch einen Onkel und zwei Cousinen in Deutschland.": ["Ich habe in Deutschland auch einen Onkel und zwei Cousinen.", "Ich habe auch einen Onkel in Deutschland und zwei Cousinen."],
+    "Was essen die Menschen in Ihrer Heimat zum Frühstück?": ["Was essen die Menschen zum Frühstück in Ihrer Heimat?", "Was essen in Ihrer Heimat die Menschen zum Frühstück?", "Was essen zum Frühstück die Menschen in Ihrer Heimat?"],
+    "Meine Familie reist diesen Sommer nach Italien.": ["Diesen Sommer reist meine Familie nach Italien.", "Nach Italien reist meine Familie diesen Sommer.", "Nach Italien reist diesen Sommer meine Familie."],
+}
+
 SKIP = {
+    "November bei uns ist, wird mit dem Novembergehalt ausgezahlt.",  # cut out of "Alles, was bis zum fünften November bei uns ist, …"
+    # song lines of 2026-12-22: fragments, or sentences with a second correct word order
     "Niemand steht auf, niemand geht.",
     "Ich hatte Fieber, ich war im Bett.",
     "Um zehn Uhr ist das Licht wieder an.",
@@ -48,6 +223,15 @@ SKIP = {
     "Und damit du spürst, dass ich bei dir bin.",
     "Vielleicht auch wegen des Regens.",
 }
+
+
+def plain(s):
+    """Text without punctuation and case – the same comparison as in mini.js."""
+    return re.sub(r"\s+", " ", re.sub(r"[.,!?;:]", "", s)).strip().lower()
+
+
+def buildable(parts, sentence):
+    return any(plain(" ".join(p)) == plain(sentence) for p in itertools.permutations(parts))
 
 
 def words_ok(s, lo=5, hi=10):
@@ -80,7 +264,6 @@ def chunk(sentence):
     commas = [i for i in range(1, n) if w[i - 1].endswith(",")]
     best = None
     # choose k-1 cut positions from ok with minimal deviation from an even split
-    import itertools
     ideal = [n * j / k for j in range(1, k)]
     for cuts in itertools.combinations(ok, k - 1):
         if any(c not in cuts for c in commas):  # a comma always ends a block
@@ -133,7 +316,11 @@ def main():
         if not parts:
             return
         seen.add(sent)
-        puzzle.append([level, src, parts])
+        alts = ALT.get(sent, [])
+        for a in alts:
+            if not buildable(parts, a) or plain(a) == plain(sent):
+                raise SystemExit(f"ALT cannot be built from {parts}: {a}")
+        puzzle.append([level, src, parts] + ([alts] if alts else []))
 
     for sg in songs():
         lv = sg.get("level", "A1")
@@ -163,16 +350,19 @@ def main():
             for s in sentences_of(json.loads('"' + t + '"')):
                 add(s, "A1", "Kurstagebuch")
 
+    for s in [s for s in ALT if s not in seen]:
+        print("ALT without a sentence (text changed or removed?):", s)
+
     by = {lv: sum(1 for p in puzzle if p[0] == lv) for lv in LEVELS}
     out = ROOT / "mini-data.js"
     out.write_text(
         "/* Generated by tools/make-mini-data.py – do not edit by hand.\n"
-        "   puzzle: [level, source, blocks in the right order]  ·  gaps: [level, songId, song title, task with ___, solution] */\n"
+        "   puzzle: [level, source, blocks in the right order, other correct sentences?]  ·  gaps: [level, songId, song title, task with ___, solution] */\n"
         "window.DM = window.DM || {};\n"
         "DM.mini = " + json.dumps({"puzzle": puzzle, "gaps": gaps}, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8",
     )
-    print(f"mini-data.js: {len(puzzle)} puzzle sentences {by}, {len(gaps)} song gaps, {out.stat().st_size // 1024} KB")
+    print(f"mini-data.js: {len(puzzle)} puzzle sentences {by}, {sum(1 for p in puzzle if len(p) > 3)} with other word orders, {len(gaps)} song gaps, {out.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":

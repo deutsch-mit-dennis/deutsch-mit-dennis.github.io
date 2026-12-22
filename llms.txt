@@ -11,7 +11,7 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 - 33 kostenlose Lernspiele
 - 1315 Karteikarten A1–C1 im Spiel „Wörter wischen“
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
-- 16 Probeprüfungen: DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5
+- 16 Probeprüfungen (DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5), dazu die LiD-Simulation
 - 8 Lesebücher in 2 Reihen: „Holunderhof 7“ und „Café Komma“ (je A1–A2, B1, B2, C1)
 - 37 Antwortseiten zu häufigen Fragen
 
@@ -125,7 +125,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Wie übe ich kostenlos für die Prüfung telc Deutsch B2?](https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/): telc Deutsch B2 hat 300 Punkte: Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten).
 - [Wie übe ich für den Deutsch-Test für den Beruf (DTB B1 und B2)?](https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/): DTB B1 und DTB B2 haben je 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen.
 - [Einbürgerung: Welche Deutschkenntnisse und welchen Test brauche ich?](https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/): Für die Einbürgerung braucht man in der Regel Deutsch auf dem Niveau B1.
-- [Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/): Kostenlos und ohne Anmeldung Deutsch lernen – vom ersten Wort (A0) bis B2 – kannst du mit Kursen für jedes Niveau, einem Einstufungstest, 38 Grammatik-Themen …
+- [Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/): Kostenlos und ohne Anmeldung Deutsch lernen – vom ersten Wort (A0) bis B2 – kannst du mit Kursen für jedes Niveau, einem Einstufungstest, 47 Grammatik-Themen …
 - [Wie schreibe ich den Brief im DTZ? Muster, Punkte und Tipps](https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/): Im DTZ schreibst du in 30 Minuten einen Text.
 - [Wie lerne ich unregelmäßige Verben – und wann heißt es „ist“ oder „hat“?](https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/): Lerne bei jedem Verb drei Formen zusammen: Präsens (er geht), Präteritum (er ging) und Perfekt (er ist gegangen).
 - [Wie kann ich Deutsch mit Diktaten online üben?](https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/): Auf Deutsch mit Dennis übst du Diktate kostenlos und ohne Konto: Du hörst einen Satz, schreibst ihn und siehst sofort, welches Wort falsch ist.

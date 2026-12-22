@@ -8,8 +8,10 @@ every run rewrites the page. App copies (make-share-pages.py) change with every 
 for them tools/build-sitemap.js takes <lastmod> from a hash of the crawlable content (tools/sitemap-lastmod.json).
 """
 import datetime
+import html
 import os
 import re
+import urllib.parse
 
 # only the two lines that carry the date of the generator run – not the source dates ("Stand: … Quelle: …")
 RUN_DATE = re.compile(r'"dateModified": "\d{4}-\d\d-\d\d"|<(?:span class="small"|p class="small stand")>Stand: \d\d\.\d\d\.\d{4}<')
@@ -29,6 +31,24 @@ def _same(old, doc):
         return False
     o, n = MOD.findall(old), MOD.findall(doc)
     return len(o) == len(n) and all(b == TODAY or a == b for a, b in zip(o, n))
+
+
+CONTACT = 'dennis.prudnikau@gmail.com'  # the public address from /impressum/
+
+# header of all readable static pages: brand, search (/#suche) and start page
+HEADER = ('<header><a class="brand" href="/">Deutsch <i>mit Dennis</i></a><span class="hnav">'
+          '<a class="hsearch" href="/#suche" aria-label="Suche" title="Suche">'
+          '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false">'
+          '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>'
+          '<a href="/#start">Startseite</a></span></header>')
+
+
+def report_line(url):
+    """One quiet "found a mistake?" line at the end of exercise and exam-fact pages. Nothing is sent
+    automatically; the address is visible in case mailto does not work."""
+    q = urllib.parse.urlencode({'subject': 'Fehler gefunden: ' + url, 'body': 'Seite: ' + url + '\n\n'}, quote_via=urllib.parse.quote)
+    return (f'<p class="report">Fehler gefunden? Ein Prüfer liest mit – schreib mir: '
+            f'<a href="mailto:{CONTACT}?{html.escape(q)}">{CONTACT}</a></p>')
 
 
 def write_page(file, doc):

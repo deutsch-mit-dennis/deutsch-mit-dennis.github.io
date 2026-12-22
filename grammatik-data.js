@@ -7,6 +7,7 @@
      gap   { t:'gap', q, a:[accepted...], why }     a[0] is the spelling shown as solution
      order { t:'order', words[], sol, alt?[], why } chips in solution order (renderer shuffles); alt = other accepted sentences
      fix   { t:'fix', good, bad, why }              pick the correct sentence of two
+   order alt: write normal sentences; punctuation on the chips may differ (see expandAlt).
    alt sentences are written with normal capitals ("Um 6 Uhr stehe ich auf."); the check ignores upper/lower case of the chips.
    Optional item.step (1, 2, 3 …): a round is sorted by step, then by position. Progress is stored per item INDEX, so
    never insert or reorder items of a live topic: append new ones at the end and give all items a step (helper st).
@@ -16,7 +17,24 @@
   const T = t => TOPICS.push(t);
   const mc = (q, opts, why) => ({ t: 'mc', q, opts, a: 0, why });
   const gap = (q, a, why) => ({ t: 'gap', q, a, why });
-  const order = (s, why, alt) => { const words = s.split(' | '); const o = { t: 'order', words, sol: words.join(' '), why }; if (alt) o.alt = alt; return o; };
+  /* The check compares the chips as they are, punctuation included ("in Köln. arbeitet Mein Mann"). Alternatives that move the
+     chip with the full stop or a comma are therefore stored as chip text; the topics below only contain normal sentences. */
+  const plain = s => s.toLocaleLowerCase('de').replace(/[.,!?]/g, '');
+  const chipOrders = (words, target) => {
+    const out = new Map(); // one entry per order, upper/lower case ignored
+    const go = (left, rest, line) => {
+      if (!left.length) { const l = line.join(' '), key = l.toLocaleLowerCase('de'); if (!rest && !out.has(key)) out.set(key, l); return; }
+      left.forEach((w, k) => { const p = plain(w); if (rest === p || rest.startsWith(p + ' ')) go(left.filter((_, j) => j !== k), rest.slice(p.length + 1), [...line, w]); });
+    };
+    go(words, plain(target), []);
+    return [...out.values()];
+  };
+  const expandAlt = (words, alt) => [...new Set(alt.flatMap(a => {
+    const built = chipOrders(words, a), low = a.toLocaleLowerCase('de');
+    const other = built.filter(b => b.toLocaleLowerCase('de') !== low);
+    return other.length < built.length || !built.length ? [a, ...other] : other; // not buildable: kept, the validator reports it
+  }))];
+  const order = (s, why, alt) => { const words = s.split(' | '); const o = { t: 'order', words, sol: words.join(' '), why }; if (alt) { o.norm = alt; o.alt = expandAlt(words, alt); } return o; };
   const fix = (good, bad, why) => ({ t: 'fix', good, bad, why });
   const st = (step, ...items) => items.map(it => ({ ...it, step }));
 
@@ -100,7 +118,7 @@ T({
     ),
     order(
       "Mein Mann | arbeitet | in Köln.",
-      "Das Verb steht auf Platz 2: Mein Mann arbeitet …",
+      "Das Verb steht auf Platz 2: Mein Mann arbeitet …", ["In Köln arbeitet mein Mann."],
     ),
     gap(
       "Woher ___ Sie? (kommen)",
@@ -241,7 +259,7 @@ T({
     ),
     order(
       "Hast | du | heute Zeit?",
-      "In der Ja/Nein-Frage steht das Verb auf Platz 1.",
+      "In der Ja/Nein-Frage steht das Verb auf Platz 1.", ["Du hast heute Zeit?"],
     ),
     gap("Ihr ___ sehr nett. (sein)", ["seid"], "Bei „ihr“ heißt es: ihr seid."),
     mc(
@@ -272,7 +290,7 @@ T({
     gap("Frau Kaya ___ krank. (sein)", ["ist"], "Frau Kaya = sie: sie ist."),
     order(
       "Mein Bruder | ist | 20 Jahre | alt.",
-      "Das Verb steht auf Platz 2. Das Alter sagt man mit „sein“.",
+      "Das Verb steht auf Platz 2. Das Alter sagt man mit „sein“.", ["20 Jahre alt ist mein Bruder.", "20 Jahre ist mein Bruder alt."],
     ),
     gap("___ ihr Kinder? (haben)", ["Habt"], "Bei „ihr“ heißt es: ihr habt."),
     mc(
@@ -398,7 +416,7 @@ T({
     ),
     order(
       "Kommen | Sie | aus | der Türkei?",
-      "Ja/Nein-Frage: Das Verb steht auf Platz 1.",
+      "Ja/Nein-Frage: Das Verb steht auf Platz 1.", ["Sie kommen aus der Türkei?"],
     ),
     gap(
       "___ ihr Kinder? – Ja, wir haben zwei Kinder. (haben)",
@@ -484,7 +502,7 @@ T({
     mc("Das ist ___ Stuhl.", ["ein", "eine", "einen"], "Stuhl ist maskulin: der Stuhl → ein Stuhl. Nach „Das ist“ steht der Nominativ."),
     gap("Das ist ___ Tasche. (ein/eine)", ["eine"], "Tasche ist feminin: die Tasche → eine Tasche."),
     fix("Der Arzt ist nett.", "Die Arzt ist nett.", "Arzt ist maskulin: der Arzt."),
-    order("Die | Wohnung | ist | sehr | klein.", "Zuerst das Nomen mit Artikel, dann das Verb auf Platz 2."),
+    order("Die | Wohnung | ist | sehr | klein.", "Zuerst das Nomen mit Artikel, dann das Verb auf Platz 2.", ["Sehr klein ist die Wohnung."]),
     mc("Wir haben ___ Auto.", ["kein", "keine", "nicht"], "Auto ist neutral (das Auto). Verneinung: kein Auto."),
     gap("Ich habe ___ Zeit. (kein)", ["keine"], "Zeit ist feminin: die Zeit → keine Zeit."),
     mc("___ Zeitung liegt auf dem Tisch.", ["Die", "Der", "Das"], "Wörter auf -ung sind fast immer feminin: die Zeitung."),
@@ -492,7 +510,7 @@ T({
     gap("___ Gesundheit ist wichtig. (der/die/das)", ["Die"], "Wörter auf -heit sind immer feminin: die Gesundheit."),
     fix("Das ist keine Apotheke, das ist eine Bäckerei.", "Das ist nicht Apotheke, das ist eine Bäckerei.", "Ein Nomen mit ein/eine verneint man mit kein/keine."),
     mc("Das ist kein Hund, das ist ___ Katze.", ["eine", "ein", "keine"], "Katze ist feminin: die Katze → eine Katze."),
-    order("Hier | ist | keine | Haltestelle.", "Haltestelle ist feminin → keine Haltestelle. Das Verb steht auf Platz 2."),
+    order("Hier | ist | keine | Haltestelle.", "Haltestelle ist feminin → keine Haltestelle. Das Verb steht auf Platz 2.", ["Keine Haltestelle ist hier."]),
     mc("___ Mädchen heißt Lina.", ["Das", "Die", "Der"], "Wörter auf -chen sind neutral – auch Mädchen: das Mädchen."),
     gap("Im Zimmer steht ___ Bett. (ein/eine)", ["ein"], "Bett ist neutral: das Bett → ein Bett."),
     fix("Die Rechnung ist sehr hoch.", "Der Rechnung ist sehr hoch.", "Wörter auf -ung sind fast immer feminin: die Rechnung."),
@@ -594,7 +612,7 @@ T({
     ),
     order(
       "Meine Kinder | gehen | in die Schule.",
-      "Das Verb steht auf Platz 2. Kinder ist Plural: sie gehen.",
+      "Das Verb steht auf Platz 2. Kinder ist Plural: sie gehen.", ["In die Schule gehen meine Kinder."],
     ),
     gap(
       "eine Wohnung – zwei ___",
@@ -633,7 +651,7 @@ T({
     ),
     order(
       "Die Äpfel | kosten | zwei Euro.",
-      "Die Äpfel = Plural. Das Verb steht auf Platz 2: kosten.",
+      "Die Äpfel = Plural. Das Verb steht auf Platz 2: kosten.", ["Zwei Euro kosten die Äpfel."],
     ),
     gap(
       "ein Arzt – zwei ___",
@@ -894,7 +912,7 @@ T({
     ),
     order(
       "Wir | besuchen | am Sonntag | unsere Großeltern.",
-      "wir → unser. die Großeltern (Plural) → unsere Großeltern.", ["Am Sonntag besuchen wir unsere Großeltern."],
+      "wir → unser. die Großeltern (Plural) → unsere Großeltern.", ["Am Sonntag besuchen wir unsere Großeltern.", "Wir besuchen unsere Großeltern am Sonntag.", "Unsere Großeltern besuchen wir am Sonntag."],
     ),
     gap(
       "Elena bringt ___ Sohn in die Kita. (sie)",
@@ -928,7 +946,7 @@ T({
     ),
     order(
       "Frau Bauer | sucht | seit gestern | ihre Brille.",
-      "Frau Bauer = sie → ihr. die Brille → ihre Brille.", ["Seit gestern sucht Frau Bauer ihre Brille."],
+      "Frau Bauer = sie → ihr. die Brille → ihre Brille.", ["Seit gestern sucht Frau Bauer ihre Brille.", "Frau Bauer sucht ihre Brille seit gestern.", "Ihre Brille sucht Frau Bauer seit gestern."],
     ),
     fix(
       "Das ist Lara und das ist ihr Bruder.",
@@ -1359,7 +1377,7 @@ T({
     ),
     order(
       "Kommen | Sie | bitte | herein!",
-      "Sie-Form: Das Verb steht auf Platz 1, dann „Sie“.", ["Bitte kommen Sie herein!"],
+      "Sie-Form: Das Verb steht auf Platz 1, dann „Sie“.", ["Bitte kommen Sie herein!", "Kommen Sie herein bitte!"],
     ),
     gap(
       "Zu zwei Kindern: „___ bitte leise!“ (sein)",
@@ -1394,7 +1412,7 @@ T({
     order(
       "Mach | bitte | das Fenster | zu!",
       "zumachen: Mach … zu! „zu“ steht am Ende.",
-      ["Mach das Fenster bitte zu!", "Bitte mach das Fenster zu!"],
+      ["Mach das Fenster bitte zu!", "Bitte mach das Fenster zu!", "Das Fenster mach bitte zu!"],
     ),
     mc(
       "Die Lehrerin sagt zu den Kindern: „___ bitte die Bücher auf!“",
@@ -1423,7 +1441,7 @@ T({
     ),
     order(
       "Geben | Sie | mir bitte | Ihren Ausweis!",
-      "Sie-Form: Das Verb steht auf Platz 1, dann „Sie“.",
+      "Sie-Form: Das Verb steht auf Platz 1, dann „Sie“.", ["Ihren Ausweis geben Sie mir bitte!"],
     ),
   ],
 });
@@ -1531,7 +1549,7 @@ T({
     ),
     order(
       "Ich | fahre | morgen | nach Berlin.",
-      "Das Verb steht auf Platz 2. Wohin? → nach Berlin.", ["Morgen fahre ich nach Berlin."],
+      "Das Verb steht auf Platz 2. Wohin? → nach Berlin.", ["Morgen fahre ich nach Berlin.", "Nach Berlin fahre ich morgen."],
     ),
     gap(
       "Am Sonntag gehe ich ___ meiner Schwester.",
@@ -1570,7 +1588,7 @@ T({
     ),
     order(
       "Meine Eltern | wohnen | in der Türkei.",
-      "Wo? → in der Türkei. Das Verb steht auf Platz 2.",
+      "Wo? → in der Türkei. Das Verb steht auf Platz 2.", ["In der Türkei wohnen meine Eltern."],
     ),
     mc(
       "Wo sind Sie gerade? – Ich bin ___ Friseur.",
@@ -1619,15 +1637,15 @@ T({
   ],
   items: [
     mc("Welcher Satz ist richtig? (Heute …)", ["Heute habe ich keine Zeit.", "Heute ich habe keine Zeit.", "Heute keine Zeit ich habe."], "Das Verb steht auf Platz 2. Nach „heute“ kommt sofort das Verb."),
-    order("Ich | trinke | morgens | Kaffee.", "Das Subjekt steht auf Platz 1, das Verb auf Platz 2.", ["Morgens trinke ich Kaffee."]),
-    order("Am Montag | gehe | ich | zum Arzt.", "Die Zeit steht auf Platz 1 → Verb auf Platz 2, dann das Subjekt.", ["Ich gehe am Montag zum Arzt."]),
+    order("Ich | trinke | morgens | Kaffee.", "Das Subjekt steht auf Platz 1, das Verb auf Platz 2.", ["Morgens trinke ich Kaffee.", "Kaffee trinke ich morgens."]),
+    order("Am Montag | gehe | ich | zum Arzt.", "Die Zeit steht auf Platz 1 → Verb auf Platz 2, dann das Subjekt.", ["Ich gehe am Montag zum Arzt.", "Zum Arzt gehe ich am Montag."]),
     fix("Morgen besuchen wir unsere Eltern.", "Morgen wir besuchen unsere Eltern.", "Das Verb steht auf Platz 2: Morgen besuchen wir …"),
     gap("Jetzt ___ ich nach Hause. (gehen)", ["gehe"], "Nach „jetzt“ kommt das Verb auf Platz 2, dann „ich“."),
     mc("Welcher Satz ist richtig? (müssen)", ["Ich muss heute lange arbeiten.", "Ich muss arbeiten heute lange.", "Ich heute muss lange arbeiten."], "Das Modalverb steht auf Platz 2, der Infinitiv am Ende."),
     order("Ich | kann | heute | nicht | kommen.", "Das Modalverb steht auf Platz 2, der Infinitiv am Ende.", ["Heute kann ich nicht kommen."]),
     fix("Der Kurs fängt um 9 Uhr an.", "Der Kurs anfängt um 9 Uhr.", "anfangen ist trennbar: fängt … an. „an“ steht am Ende."),
     gap("Meine Freundin ___ mich heute Abend an. (anrufen)", ["ruft"], "anrufen ist trennbar: Sie ruft … an. „ruft“ steht auf Platz 2, „an“ am Ende."),
-    order("Gestern | habe | ich | bis 20 Uhr | gearbeitet.", "Perfekt: „habe“ auf Platz 2, das Partizip am Ende.", ["Ich habe gestern bis 20 Uhr gearbeitet."]),
+    order("Gestern | habe | ich | bis 20 Uhr | gearbeitet.", "Perfekt: „habe“ auf Platz 2, das Partizip am Ende.", ["Ich habe gestern bis 20 Uhr gearbeitet.", "Bis 20 Uhr habe ich gestern gearbeitet."]),
     mc("Welcher Satz ist richtig? (Nach der Arbeit …)", ["Nach der Arbeit kocht mein Mann.", "Nach der Arbeit mein Mann kocht.", "Mein Mann nach der Arbeit kocht."], "„Nach der Arbeit“ ist Platz 1. Dann kommt das Verb, dann das Subjekt."),
     order("Um 7 Uhr | stehe | ich | auf.", "Die Zeit auf Platz 1, das Verb auf Platz 2, die Vorsilbe „auf“ am Ende.", ["Ich stehe um 7 Uhr auf."]),
     fix("Leider habe ich den Termin vergessen.", "Leider ich habe den Termin vergessen.", "„Leider“ ist Platz 1. Das Verb kommt sofort danach."),
@@ -1724,7 +1742,7 @@ T({
     ),
     order(
       "Ich | bin müde, | aber | ich | lerne.",
-      "Nach „aber“ kommt die Person, dann das Verb: aber ich lerne.",
+      "Nach „aber“ kommt die Person, dann das Verb: aber ich lerne.", ["Ich lerne, aber ich bin müde.", "Ich bin müde, ich lerne aber."],
     ),
     mc(
       "Ich lerne viel, ___ ich möchte gut Deutsch sprechen.",
@@ -1782,7 +1800,7 @@ T({
     ),
     order(
       "Die Wohnung | ist schön, | aber | sie | ist teuer.",
-      "Zuerst Satz 1, dann „aber“ + Person + Verb.",
+      "Zuerst Satz 1, dann „aber“ + Person + Verb.", ["Die Wohnung ist teuer, aber sie ist schön."],
     ),
   ],
 });
@@ -1879,7 +1897,7 @@ T({
     ),
     order(
       "Gestern | habe | ich | lange | gearbeitet.",
-      "Das Hilfsverb steht auf Position 2, das Partizip II am Ende.", ["Ich habe gestern lange gearbeitet."],
+      "Das Hilfsverb steht auf Position 2, das Partizip II am Ende.", ["Ich habe gestern lange gearbeitet.", "Lange habe ich gestern gearbeitet."],
     ),
     mc(
       "Das Paket ___ heute angekommen.",
@@ -1908,7 +1926,7 @@ T({
     ),
     order(
       "Am Samstag | sind | wir | in den Park | gegangen.",
-      "sein steht auf Position 2, „gegangen“ am Ende.", ["Wir sind am Samstag in den Park gegangen."],
+      "sein steht auf Position 2, „gegangen“ am Ende.", ["Wir sind am Samstag in den Park gegangen.", "In den Park sind wir am Samstag gegangen."],
     ),
     mc(
       "Was ist das Partizip II von „verstehen“?",
@@ -1932,7 +1950,7 @@ T({
     ),
     order(
       "Heute | ist | sie | früh | aufgestanden.",
-      "aufstehen = Veränderung → sein. Das Partizip steht am Ende.", ["Sie ist heute früh aufgestanden."],
+      "aufstehen = Veränderung → sein. Das Partizip steht am Ende.", ["Sie ist heute früh aufgestanden.", "Heute früh ist sie aufgestanden.", "Früh ist sie heute aufgestanden."],
     ),
   ],
 });
@@ -2091,7 +2109,7 @@ T({
     ),
     order(
       "Letzte Woche | hatte | ich | Urlaub.",
-      "Das Verb steht auf Platz 2, danach kommt „ich“.", ["Ich hatte letzte Woche Urlaub."],
+      "Das Verb steht auf Platz 2, danach kommt „ich“.", ["Ich hatte letzte Woche Urlaub.", "Urlaub hatte ich letzte Woche."],
     ),
     gap(
       "Früher ___ meine Frau Lehrerin. (sein)",
@@ -2226,7 +2244,7 @@ T({
     ),
     order(
       "Ich | hoffe, | dass | du | Zeit | hast.",
-      "Nach „dass“ steht das Verb am Ende: … Zeit hast.",
+      "Nach „dass“ steht das Verb am Ende: … Zeit hast.", ["Dass du Zeit hast, hoffe ich."],
     ),
     mc(
       "Wenn ich Zeit habe, ___",
@@ -2255,7 +2273,7 @@ T({
     ),
     order(
       "Wenn | ich | krank bin, | bleibe | ich | zu Hause.",
-      "Im wenn-Satz steht das Verb am Ende. Danach kommt sofort „bleibe“.",
+      "Im wenn-Satz steht das Verb am Ende. Danach kommt sofort „bleibe“.", ["Ich bleibe zu Hause, wenn ich krank bin.", "Zu Hause bleibe ich, wenn ich krank bin."],
     ),
     gap(
       "Ich finde, dass die Miete zu hoch ___. (sein)",
@@ -2284,7 +2302,7 @@ T({
     ),
     order(
       "Der Arzt | sagt, | dass | ich | zu Hause | bleiben soll.",
-      "Im dass-Satz stehen die Verben am Ende: bleiben soll.",
+      "Im dass-Satz stehen die Verben am Ende: bleiben soll.", ["Dass ich zu Hause bleiben soll, sagt der Arzt."],
     ),
     gap(
       "Können Sie mir Bescheid sagen, wenn der Brief ___? (ankommen)",
@@ -2391,7 +2409,7 @@ T({
     ),
     order(
       "Ich | bleibe | zu Hause, | weil | mein Kind | Fieber | hat.",
-      "Im weil-Satz steht das Verb am Ende: … Fieber hat.",
+      "Im weil-Satz steht das Verb am Ende: … Fieber hat.", ["Weil mein Kind Fieber hat, bleibe ich zu Hause.", "Zu Hause bleibe ich, weil mein Kind Fieber hat."],
     ),
     gap(
       "Herr Ahmadi kann nicht kommen, weil er einen Termin beim Arzt ___. (haben)",
@@ -2419,7 +2437,7 @@ T({
     ),
     order(
       "Weil | der Kurs | um acht Uhr anfängt, | stehe | ich | früh auf.",
-      "Nach dem weil-Satz kommt sofort das Verb: stehe ich …",
+      "Nach dem weil-Satz kommt sofort das Verb: stehe ich …", ["Ich stehe früh auf, weil der Kurs um acht Uhr anfängt."],
     ),
     mc(
       "Ich gehe zum Amt, denn ___",
@@ -2438,7 +2456,7 @@ T({
     ),
     order(
       "Sie | sucht | eine neue Stelle, | denn | sie | möchte | mehr verdienen.",
-      "Nach „denn“: Subjekt + Verb auf Position 2: sie möchte …",
+      "Nach „denn“: Subjekt + Verb auf Position 2: sie möchte …", ["Eine neue Stelle sucht sie, denn sie möchte mehr verdienen."],
     ),
     mc(
       "Welcher Satz ist richtig? (Grund am Anfang)",
@@ -2553,7 +2571,7 @@ T({
     ),
     order(
       "Der Bus | ist | langsamer | als | die Bahn.",
-      "Vergleich: Adjektiv + -er + als.",
+      "Vergleich: Adjektiv + -er + als.", ["Langsamer als die Bahn ist der Bus.", "Langsamer ist der Bus als die Bahn.", "Die Bahn ist langsamer als der Bus.", "Langsamer als der Bus ist die Bahn.", "Langsamer ist die Bahn als der Bus."],
     ),
     gap(
       "Ich trinke ___ Tee als Kaffee. (gern)",
@@ -2587,7 +2605,7 @@ T({
     ),
     order(
       "Am liebsten | esse | ich | Reis mit Gemüse.",
-      "Das Verb steht auf Platz 2: Am liebsten esse ich …", ["Ich esse am liebsten Reis mit Gemüse."],
+      "Das Verb steht auf Platz 2: Am liebsten esse ich …", ["Ich esse am liebsten Reis mit Gemüse.", "Reis mit Gemüse esse ich am liebsten."],
     ),
     gap(
       "Mit dem Fahrrad bin ich am ___ bei der Arbeit. (schnell)",
@@ -2697,7 +2715,7 @@ T({
     ),
     order(
       "Ich | freue | mich | auf den Urlaub.",
-      "Das Verb steht auf Platz 2, danach kommt „mich“.",
+      "Das Verb steht auf Platz 2, danach kommt „mich“.", ["Auf den Urlaub freue ich mich."],
     ),
     gap(
       "Meine Tochter zieht ___ allein an.",
@@ -2887,7 +2905,7 @@ T({
     ),
     order(
       "Morgen | besuche | ich | meinen Opa.",
-      "besuchen + Akkusativ: der Opa → meinen Opa.", ["Ich besuche morgen meinen Opa."],
+      "besuchen + Akkusativ: der Opa → meinen Opa.", ["Ich besuche morgen meinen Opa.", "Meinen Opa besuche ich morgen.", "Ich besuche meinen Opa morgen."],
     ),
     fix(
       "Ich habe keinen Führerschein.",
@@ -2954,14 +2972,14 @@ T({
     mc("Hilfst du ___ bitte?", ["mir", "mich", "ich"], "helfen + Dativ: ich → mir."),
     gap("Kennst du Herrn Okafor? – Ja, ich kenne ___ gut. (er)", ["ihn"], "kennen + Akkusativ: er → ihn."),
     fix("Ich danke dir für die Hilfe.", "Ich danke dich für die Hilfe.", "danken + Dativ: du → dir."),
-    order("Ich | besuche | dich | am Sonntag.", "besuchen + Akkusativ: dich. Das Verb steht auf Platz 2.", ["Dich besuche ich am Sonntag."]),
+    order("Ich | besuche | dich | am Sonntag.", "besuchen + Akkusativ: dich. Das Verb steht auf Platz 2.", ["Dich besuche ich am Sonntag.", "Am Sonntag besuche ich dich."]),
     mc("Meine Schwester hat Geburtstag. Ich schenke ___ ein Buch.", ["ihr", "sie", "ihm"], "schenken: Die Person steht im Dativ. sie → ihr."),
     gap("Die Jacke gefällt ___ nicht. (ich)", ["mir"], "gefallen + Dativ: ich → mir."),
     mc("Das Handy gehört nicht mir. Es gehört ___. (er)", ["ihm", "ihn", "er"], "gehören + Dativ: er → ihm."),
     gap("Wir fahren zum See. Kommst du mit ___? (wir)", ["uns"], "mit + Dativ: wir → uns."),
     fix("Kann ich Ihnen helfen?", "Kann ich Sie helfen?", "helfen + Dativ. Höflich: Sie → Ihnen."),
     mc("Frau Rossi, ich rufe ___ später an.", ["Sie", "Ihnen", "ihr"], "anrufen + Akkusativ. Höflich: Sie bleibt Sie."),
-    order("Der Arzt | hat | ihm | ein Rezept | gegeben.", "geben: Die Person steht im Dativ (ihm). Das Partizip steht am Ende.", ["Ein Rezept hat ihm der Arzt gegeben.", "Ihm hat der Arzt ein Rezept gegeben."]),
+    order("Der Arzt | hat | ihm | ein Rezept | gegeben.", "geben: Die Person steht im Dativ (ihm). Das Partizip steht am Ende.", ["Ein Rezept hat ihm der Arzt gegeben.", "Ihm hat der Arzt ein Rezept gegeben.", "Ein Rezept hat der Arzt ihm gegeben."]),
     gap("Die Kinder sind laut. Ich spreche mit ___. (sie)", ["ihnen"], "mit + Dativ: sie (Plural) → ihnen."),
     mc("Liebe Freunde, wir vermissen ___!", ["euch", "ihr", "ihnen"], "vermissen + Akkusativ: ihr → euch."),
     fix("Ich gebe es ihm morgen.", "Ich gebe ihm es morgen.", "Zwei Pronomen: zuerst Akkusativ (es), dann Dativ (ihm)."),
@@ -3085,7 +3103,7 @@ T({
     ),
     order(
       "Das Geschenk | ist | für | meine Mutter.",
-      "Nach „für“ bleibt „die“ gleich: für meine Mutter.",
+      "Nach „für“ bleibt „die“ gleich: für meine Mutter.", ["Für meine Mutter ist das Geschenk."],
     ),
     gap(
       "Der Brief ist von ___ Krankenkasse. (die)",
@@ -3124,7 +3142,7 @@ T({
     ),
     order(
       "Ich | hänge | das Bild | an die Wand.",
-      "hängen = Wohin? → an die Wand.", ["Das Bild hänge ich an die Wand."],
+      "hängen = Wohin? → an die Wand.", ["Das Bild hänge ich an die Wand.", "An die Wand hänge ich das Bild."],
     ),
     gap(
       "Mit ___ Kindern gehe ich oft auf den Spielplatz. (die)",
@@ -3239,7 +3257,7 @@ T({
     ),
     order(
       "Mein Auto | steht | hinter | dem Supermarkt.",
-      "stehen = Wo? → Dativ: hinter dem Supermarkt.",
+      "stehen = Wo? → Dativ: hinter dem Supermarkt.", ["Hinter dem Supermarkt steht mein Auto."],
     ),
     mc(
       "Bitte warten Sie einen Moment vor ___ Tür!",
@@ -3268,7 +3286,7 @@ T({
     ),
     order(
       "Frau Petrova | stellt | die Blumen | auf den Balkon.",
-      "stellen = Wohin? → Akkusativ: auf den Balkon.", ["Die Blumen stellt Frau Petrova auf den Balkon."],
+      "stellen = Wohin? → Akkusativ: auf den Balkon.", ["Die Blumen stellt Frau Petrova auf den Balkon.", "Auf den Balkon stellt Frau Petrova die Blumen."],
     ),
     mc(
       "Der Kalender ___ über dem Kopierer.",
@@ -3339,14 +3357,14 @@ T({
     mc("___ Dezember ist es kalt.", ["Im", "Am", "Um"], "Monate immer mit „im“: im Dezember."),
     gap("Mein Geburtstag ist ___ 12. April.", ["am"], "Datum immer mit „am“: am 12. April."),
     fix("Im Sommer fahren wir ans Meer.", "Am Sommer fahren wir ans Meer.", "Jahreszeiten mit „im“: im Sommer."),
-    order("Die Praxis | öffnet | um | acht Uhr.", "Uhrzeit mit „um“. Das Verb steht auf Platz 2."),
+    order("Die Praxis | öffnet | um | acht Uhr.", "Uhrzeit mit „um“. Das Verb steht auf Platz 2.", ["Um acht Uhr öffnet die Praxis."]),
     mc("Ich lerne ___ einem Jahr Deutsch. (Ich lerne immer noch.)", ["seit", "vor", "für"], "Es hat begonnen und dauert noch: seit."),
     mc("___ zwei Tagen war ich krank. Jetzt geht es mir gut.", ["Vor", "Seit", "Ab"], "Ein Zeitpunkt in der Vergangenheit: vor."),
     gap("Wir fahren ___ eine Woche zu meiner Oma. (Dauer)", ["für"], "Geplante Dauer: für eine Woche."),
     mc("___ nächstem Montag habe ich einen neuen Job.", ["Ab", "Seit", "Um"], "Beginn in der Zukunft: ab."),
     fix("Ich arbeite seit 2023 bei der Post.", "Ich arbeite vor 2023 bei der Post.", "Es hat 2023 begonnen und dauert noch: seit."),
     gap("Ich habe ___ drei Monaten meine Prüfung gemacht. (Das ist jetzt drei Monate her.)", ["vor"], "Ein Zeitpunkt in der Vergangenheit: vor drei Monaten."),
-    order("Seit | zwei Wochen | wohnen | wir | in Bremen.", "Die Zeitangabe steht auf Platz 1, dann das Verb, dann das Subjekt.", ["Wir wohnen seit zwei Wochen in Bremen."]),
+    order("Seit | zwei Wochen | wohnen | wir | in Bremen.", "Die Zeitangabe steht auf Platz 1, dann das Verb, dann das Subjekt.", ["Wir wohnen seit zwei Wochen in Bremen.", "In Bremen wohnen wir seit zwei Wochen.", "Wir wohnen in Bremen seit zwei Wochen."]),
     mc("Das Geschäft ist ___ Abend geschlossen.", ["am", "im", "um"], "Tageszeiten mit „am“: am Abend (aber: in der Nacht)."),
     gap("Mein Sohn ist ___ Mai 2020 geboren. (Monat)", ["im"], "Monate mit „im“: im Mai."),
     mc("Ich brauche das Auto nur ___ drei Tage.", ["für", "seit", "vor"], "Geplante Dauer: für drei Tage."),
@@ -3477,7 +3495,7 @@ T({
     ),
     order(
       "Ich | suche | eine | kleine | Wohnung.",
-      "Das Adjektiv steht zwischen Artikel und Nomen.",
+      "Das Adjektiv steht zwischen Artikel und Nomen.", ["Eine kleine Wohnung suche ich."],
     ),
     gap(
       "Das ___ Kind weint. (klein)",
@@ -3521,7 +3539,7 @@ T({
     ),
     order(
       "Das | ist | ein | guter | Arzt.",
-      "Das Adjektiv steht zwischen „ein“ und dem Nomen.",
+      "Das Adjektiv steht zwischen „ein“ und dem Nomen.", ["Ein guter Arzt ist das."],
     ),
   ],
 });
@@ -4104,7 +4122,7 @@ T({
     ),
     order(
       "Ich | erinnere | mich | gern | an meine Schulzeit.",
-      "sich erinnern an + Akkusativ. „mich“ steht direkt nach dem Verb.", ["Gern erinnere ich mich an meine Schulzeit."],
+      "sich erinnern an + Akkusativ. „mich“ steht direkt nach dem Verb.", ["Gern erinnere ich mich an meine Schulzeit.", "An meine Schulzeit erinnere ich mich gern.", "Ich erinnere mich an meine Schulzeit gern."],
     ),
     gap(
       "Morgen ist der Elternabend. Denkst du bitte ___? (da + an)",
@@ -4133,7 +4151,7 @@ T({
     ),
     order(
       "Ich | freue | mich | darauf, | dich bald | zu sehen.",
-      "sich freuen auf. „darauf“ zeigt auf den Satz mit „zu“.",
+      "sich freuen auf. „darauf“ zeigt auf den Satz mit „zu“.", ["Darauf freue ich mich, dich bald zu sehen.", "Dich bald zu sehen, darauf freue ich mich."],
     ),
     gap(
       "Ich muss mich noch ___ das frühe Aufstehen gewöhnen.",
@@ -4251,7 +4269,7 @@ T({
     ),
     order(
       "Im Jahr 2015 | kam | meine Familie | nach Deutschland.",
-      "Das Verb steht auf Platz 2: Im Jahr 2015 kam …", ["Meine Familie kam im Jahr 2015 nach Deutschland."],
+      "Das Verb steht auf Platz 2: Im Jahr 2015 kam …", ["Meine Familie kam im Jahr 2015 nach Deutschland.", "Nach Deutschland kam meine Familie im Jahr 2015."],
     ),
     mc(
       "Frau Haddad ___ lange keine Wohnung.",
@@ -4285,7 +4303,7 @@ T({
     ),
     order(
       "Danach | schrieb | er | viele Bewerbungen.",
-      "Das Verb steht auf Platz 2: Danach schrieb er …", ["Er schrieb danach viele Bewerbungen."],
+      "Das Verb steht auf Platz 2: Danach schrieb er …", ["Er schrieb danach viele Bewerbungen.", "Viele Bewerbungen schrieb er danach."],
     ),
     mc(
       "Die Kollegen ___ mir am Anfang sehr.",
@@ -4359,7 +4377,7 @@ T({
     mc("Lena war müde, weil sie schlecht ___ hatte.", ["geschlafen", "schlafen", "schlief"], "hatte + Partizip II: geschlafen."),
     fix("Nachdem wir gegessen hatten, spülten wir ab.", "Nachdem wir gegessen haben, spülten wir ab.", "Zuerst essen (Plusquamperfekt), dann spülen (Präteritum)."),
     gap("Als die Ärztin kam, ___ das Fieber schon gesunken. (sein)", ["war"], "sinken = Veränderung → sein: war gesunken."),
-    order("Nachdem | sie | angerufen | hatte, | fuhr | sie | los.", "Im Nebensatz steht „hatte“ am Ende. Dann folgt das Verb des Hauptsatzes."),
+    order("Nachdem | sie | angerufen | hatte, | fuhr | sie | los.", "Im Nebensatz steht „hatte“ am Ende. Dann folgt das Verb des Hauptsatzes.", ["Sie fuhr los, nachdem sie angerufen hatte."]),
     mc("Was war zuerst? „Als ich ankam, hatte der Kurs schon begonnen.“", ["Der Kurs begann.", "Ich kam an.", "Beides gleichzeitig."], "Das Plusquamperfekt zeigt die frühere Handlung: Der Kurs hatte schon begonnen."),
     gap("Nachdem er die Prüfung ___ hatte, feierte er mit Freunden. (bestehen)", ["bestanden"], "Partizip II von bestehen: bestanden."),
     fix("Ich konnte nicht bezahlen, weil ich mein Portemonnaie verloren hatte.", "Ich konnte nicht bezahlen, weil ich mein Portemonnaie verloren war.", "verlieren → haben: hatte verloren."),
@@ -4458,7 +4476,7 @@ T({
     ),
     order(
       "Als | ich | nach Hause | kam, | war | die Tür | offen.",
-      "Im als-Satz steht das Verb am Ende: kam. Danach kommt sofort „war“.",
+      "Im als-Satz steht das Verb am Ende: kam. Danach kommt sofort „war“.", ["Die Tür war offen, als ich nach Hause kam.", "Offen war die Tür, als ich nach Hause kam.", "Als die Tür offen war, kam ich nach Hause.", "Ich kam nach Hause, als die Tür offen war.", "Nach Hause kam ich, als die Tür offen war."],
     ),
     mc(
       "Als ich in Deutschland ankam, ___ niemanden.",
@@ -4482,7 +4500,7 @@ T({
     ),
     order(
       "Immer wenn | wir | im Urlaub | waren, | goss unsere Nachbarin | die Blumen.",
-      "„immer“ = mehrmals → wenn. Nach dem wenn-Satz kommt sofort „goss“.",
+      "„immer“ = mehrmals → wenn. Nach dem wenn-Satz kommt sofort „goss“.", ["Die Blumen goss unsere Nachbarin, immer wenn wir im Urlaub waren."],
     ),
     mc(
       "Gestern war ich gerade in der Küche, ___ das Telefon klingelte.",
@@ -4573,7 +4591,7 @@ T({
     mc("Tarek ist nicht im Kurs. Er ___ krank sein. (Vermutung)", ["wird", "werdet", "ist"], "Vermutung: werden + Infinitiv. Er wird krank sein = Er ist wahrscheinlich krank."),
     gap("Keine Sorge, ich ___ pünktlich sein. (Versprechen)", ["werde"], "Versprechen: ich werde …"),
     mc("Ich glaube, es ___ heute Abend regnen.", ["wird", "werdet", "werde"], "es → wird."),
-    order("Ich | glaube, | dass | er | morgen | kommen | wird.", "Im Nebensatz mit „dass“ steht „wird“ ganz am Ende, nach dem Infinitiv."),
+    order("Ich | glaube, | dass | er | morgen | kommen | wird.", "Im Nebensatz mit „dass“ steht „wird“ ganz am Ende, nach dem Infinitiv.", ["Dass er morgen kommen wird, glaube ich."]),
     fix("Sie sagt, dass sie bald anrufen wird.", "Sie sagt, dass sie wird bald anrufen.", "Im Nebensatz mit „dass“ steht „werden“ am Ende."),
     gap("Die Kinder ___ bald müde sein. (werden)", ["werden"], "Die Kinder = sie (Plural) → werden."),
     mc("Welcher Satz ist eine Vermutung?", ["Das Paket wird im Briefkasten sein.", "Das Paket ist im Briefkasten.", "Das Paket war im Briefkasten."], "werden + sein drückt eine Vermutung aus: wahrscheinlich ist es dort."),
@@ -4689,7 +4707,7 @@ T({
     ),
     order(
       "Das | ist | die Meinung | der Kollegen.",
-      "Der Genitiv steht nach dem Nomen: die Meinung der Kollegen.",
+      "Der Genitiv steht nach dem Nomen: die Meinung der Kollegen.", ["Die Meinung der Kollegen ist das."],
     ),
     gap(
       "Die Kinder ___ Nachbarin gehen in dieselbe Kita. (meine)",
@@ -4723,7 +4741,7 @@ T({
     ),
     order(
       "Wegen einer Erkältung | konnte | sie | nicht | arbeiten.",
-      "Nach „Wegen einer Erkältung“ kommt sofort das Verb.", ["Sie konnte wegen einer Erkältung nicht arbeiten."],
+      "Nach „Wegen einer Erkältung“ kommt sofort das Verb.", ["Sie konnte wegen einer Erkältung nicht arbeiten.", "Sie konnte nicht arbeiten wegen einer Erkältung."],
     ),
     gap(
       "Das ist die Unterschrift ___ Chefs. (mein)",
@@ -4785,17 +4803,17 @@ T({
     gap("Es ist wichtig, viel Wasser ___ trinken.", ["zu"], "Es ist wichtig + zu + Infinitiv."),
     fix("Wir müssen heute einkaufen.", "Wir müssen heute einzukaufen.", "müssen ist ein Modalverb → kein „zu“."),
     mc("Vergiss nicht, dein Zimmer ___.", ["aufzuräumen", "zu aufräumen", "aufräumen zu"], "aufräumen ist trennbar: „zu“ steht in der Mitte: aufzuräumen."),
-    order("Ich | versuche, | pünktlich | zu | sein.", "versuchen + zu + Infinitiv am Ende."),
+    order("Ich | versuche, | pünktlich | zu | sein.", "versuchen + zu + Infinitiv am Ende.", ["Pünktlich zu sein, versuche ich."]),
     gap("Hast du Zeit, mir ___ helfen?", ["zu"], "Zeit haben + zu + Infinitiv."),
     mc("Meine Tochter möchte Ärztin ___.", ["werden", "zu werden", "wird"], "möchte ist ein Modalverb → kein „zu“."),
     gap("Ich habe vergessen, dich ___. (anrufen)", ["anzurufen"], "anrufen ist trennbar: „zu“ steht in der Mitte: anzurufen."),
     fix("Es ist nicht leicht, eine Wohnung zu finden.", "Es ist nicht leicht, eine Wohnung finden.", "Nach „Es ist leicht/schwer“ steht zu + Infinitiv."),
-    order("Wir | fangen | an, | die Küche | zu | streichen.", "anfangen + zu + Infinitiv am Ende."),
+    order("Wir | fangen | an, | die Küche | zu | streichen.", "anfangen + zu + Infinitiv am Ende.", ["Die Küche fangen wir an zu streichen.", "Die Küche zu streichen, fangen wir an."]),
     mc("Hast du vor, nächstes Jahr ___?", ["umzuziehen", "zu umziehen", "umziehen"], "vorhaben + zu. umziehen ist trennbar → umzuziehen."),
     fix("Ich darf hier nicht parken.", "Ich darf hier nicht zu parken.", "dürfen ist ein Modalverb → kein „zu“."),
     gap("Es macht mir Spaß, mit Kindern ___. (arbeiten)", ["zu arbeiten"], "Es macht Spaß + zu + Infinitiv."),
     mc("Welcher Satz ist richtig? (planen)", ["Ich plane, den Führerschein zu machen.", "Ich plane, den Führerschein machen.", "Ich plane, zu den Führerschein machen."], "planen + zu + Infinitiv. „zu“ steht direkt vor dem Infinitiv am Ende."),
-    order("Der Arzt | hat | mir | empfohlen, | mehr | zu | schlafen.", "empfehlen + zu + Infinitiv am Ende.", ["Mir hat der Arzt empfohlen, mehr zu schlafen."]),
+    order("Der Arzt | hat | mir | empfohlen, | mehr | zu | schlafen.", "empfehlen + zu + Infinitiv am Ende.", ["Mir hat der Arzt empfohlen, mehr zu schlafen.", "Mehr zu schlafen, hat mir der Arzt empfohlen.", "Mehr zu schlafen, hat der Arzt mir empfohlen.", "Der Arzt hat mir mehr zu schlafen empfohlen."]),
     gap("Ich höre nicht auf, Deutsch ___. (lernen)", ["zu lernen"], "aufhören + zu + Infinitiv."),
   ],
 });
@@ -4891,7 +4909,7 @@ T({
     ),
     order(
       "Ich | gehe | zum Jobcenter, | um | einen Antrag | abzugeben.",
-      "Trennbares Verb: ab-zu-geben. Es steht am Ende.",
+      "Trennbares Verb: ab-zu-geben. Es steht am Ende.", ["Um einen Antrag abzugeben, gehe ich zum Jobcenter.", "Zum Jobcenter gehe ich, um einen Antrag abzugeben."],
     ),
     gap(
       "Samir steht früh auf, um pünktlich bei der Arbeit zu ___. (sein)",
@@ -4915,7 +4933,7 @@ T({
     ),
     order(
       "Ich | mache | das Fenster zu, | damit | es | nicht so laut | ist.",
-      "Nach „damit“ steht das Verb am Ende: ist.",
+      "Nach „damit“ steht das Verb am Ende: ist.", ["Damit es nicht so laut ist, mache ich das Fenster zu."],
     ),
     mc(
       "Er macht eine Fortbildung, ___.",
@@ -4947,7 +4965,7 @@ T({
     ),
     order(
       "Um | Geld | zu sparen, | kocht Karim | jeden Tag | selbst.",
-      "Nach dem Satz mit „um … zu“ kommt sofort das Verb: kocht Karim.",
+      "Nach dem Satz mit „um … zu“ kommt sofort das Verb: kocht Karim.", ["Jeden Tag kocht Karim selbst, um Geld zu sparen."],
     ),
     gap(
       "Ich lege den Schlüssel auf den Tisch, damit mein Mann ihn sofort ___. (finden)",
@@ -5061,7 +5079,7 @@ T({
     ),
     order(
       "Er | sagt, | er | habe | den Brief | nicht bekommen.",
-      "Vergangenheit in der indirekten Rede: habe + Partizip II.",
+      "Vergangenheit in der indirekten Rede: habe + Partizip II.", ["Er sagt, den Brief habe er nicht bekommen.", "Er habe den Brief nicht bekommen, sagt er.", "Den Brief habe er nicht bekommen, sagt er."],
     ),
     mc(
       "Direkt: „Ich kann morgen nicht kommen.“ – Indirekt: Frau Kaya sagt, …",
@@ -5112,7 +5130,7 @@ T({
     ),
     order(
       "Die Ministerin | betonte, | man | müsse | jetzt | handeln.",
-      "Nach dem Komma: Person + Konjunktiv I auf Platz 2, Infinitiv am Ende.",
+      "Nach dem Komma: Person + Konjunktiv I auf Platz 2, Infinitiv am Ende.", ["Die Ministerin betonte, jetzt müsse man handeln.", "Man müsse jetzt handeln, betonte die Ministerin.", "Jetzt müsse man handeln, betonte die Ministerin."],
     ),
     gap(
       "Direkt: „Wir kommen später.“ – Indirekt: Die Gäste sagen, sie ___ später. (Ersatzform: Konjunktiv II)",
@@ -5215,7 +5233,7 @@ T({
       "obwohl = Gegengrund → trotz + Genitiv.",
     ),
     fix(
-      "Wegen der Verspätung kam ich zu spät.",
+      "Wegen der Zugverspätung kam ich zu spät.",
       "Wegen der Zug hatte Verspätung, kam ich zu spät.",
       "Nach „wegen“ steht ein Nomen im Genitiv, kein ganzer Satz.",
     ),
@@ -5241,7 +5259,7 @@ T({
     ),
     order(
       "Wegen einer Störung | fällt | der Unterricht | aus.",
-      "Nach der Wortgruppe mit „wegen“ kommt sofort das Verb.", ["Der Unterricht fällt wegen einer Störung aus."],
+      "Nach der Wortgruppe mit „wegen“ kommt sofort das Verb.", ["Der Unterricht fällt wegen einer Störung aus.", "Der Unterricht fällt aus wegen einer Störung."],
     ),
     mc(
       "Bevor Sie abreisen, geben Sie bitte den Schlüssel ab. → ___ geben Sie bitte den Schlüssel ab.",
@@ -5280,7 +5298,7 @@ T({
     ),
     order(
       "Nach der Besprechung | schickte | sie | allen | das Protokoll.",
-      "Nach der Wortgruppe mit „nach“ kommt sofort das Verb.", ["Sie schickte nach der Besprechung allen das Protokoll.", "Sie schickte allen nach der Besprechung das Protokoll."],
+      "Nach der Wortgruppe mit „nach“ kommt sofort das Verb.", ["Sie schickte nach der Besprechung allen das Protokoll.", "Sie schickte allen nach der Besprechung das Protokoll.", "Allen schickte sie nach der Besprechung das Protokoll.", "Das Protokoll schickte sie nach der Besprechung allen.", "Das Protokoll schickte sie allen nach der Besprechung.", "Sie schickte allen das Protokoll nach der Besprechung."],
     ),
     fix(
       "Trotz seiner guten Zeugnisse bekam er die Stelle nicht.",
@@ -5608,7 +5626,7 @@ T({
     ),
     order(
       "Die | in Köln | lebende | Familie | sucht | eine größere Wohnung.",
-      "Zwischen Artikel und Nomen: Angabe + Partizip.",
+      "Zwischen Artikel und Nomen: Angabe + Partizip.", ["Eine größere Wohnung sucht die in Köln lebende Familie."],
     ),
     mc(
       "Welcher Relativsatz passt zu „die im Jahr 1990 gegründete Firma“?",
@@ -5694,10 +5712,10 @@ T({
       C(fix("Es ist zehn nach zwei.", "Es ist zehn vor zwei.", "Der große Zeiger steht auf 2: zehn Minuten NACH zwei."), "2:10", "a", "gr-uhrzeit-0210a", "Es ist zehn nach zwei."),
       C(mc(A, ["fünf vor halb sechs", "fünf nach halb sechs", "fünf vor halb fünf"], "5:25 = noch fünf Minuten bis halb sechs (5:30): fünf vor halb sechs."), "5:25", "a", "gr-uhrzeit-0525a", "Es ist fünf vor halb sechs."),
       C(mc(O, ["acht Uhr fünfunddreißig", "neun Uhr fünfunddreißig", "acht Uhr fünfundzwanzig"], "Es ist noch acht. Der große Zeiger steht auf 7 = 35 Minuten: acht Uhr fünfunddreißig."), "8:35", "o", "gr-uhrzeit-0835o", "Es ist acht Uhr fünfunddreißig."),
-      C(order("Es | ist | Viertel | vor | zehn.", "Noch 15 Minuten bis zehn: Es ist Viertel vor zehn."), "9:45", "a", "gr-uhrzeit-0945a", "Es ist Viertel vor zehn."),
+      C(order("Es | ist | Viertel | vor | zehn.", "Noch 15 Minuten bis zehn: Es ist Viertel vor zehn.", ["Viertel vor zehn ist es."]), "9:45", "a", "gr-uhrzeit-0945a", "Es ist Viertel vor zehn."),
       C(gap(O + " (Schreib die Zahlen als Wörter.)", ["sechs Uhr dreißig", "6 Uhr 30"], "Offiziell: sechs Uhr dreißig. Im Alltag sagt man: halb sieben."), "6:30", "o", "gr-uhrzeit-0630o", "Es ist sechs Uhr dreißig."),
       C(fix("Es ist zwölf Uhr fünfundfünfzig.", "Es ist ein Uhr fünfundfünfzig.", "Der kleine Zeiger ist fast bei 1, aber es ist noch zwölf: zwölf Uhr fünfundfünfzig."), "12:55", "o", "gr-uhrzeit-1255o", "Es ist zwölf Uhr fünfundfünfzig."),
-      C(order("Es | ist | zwei | Uhr | zehn.", "Offiziell: erst die Stunde, dann „Uhr“, dann die Minuten."), "2:10", "o", "gr-uhrzeit-0210o", "Es ist zwei Uhr zehn."),
+      C(order("Es | ist | zwei | Uhr | zehn.", "Offiziell: erst die Stunde, dann „Uhr“, dann die Minuten.", ["Zwei Uhr zehn ist es."]), "2:10", "o", "gr-uhrzeit-0210o", "Es ist zwei Uhr zehn."),
     ],
   });
 })();
@@ -5745,7 +5763,7 @@ T({
   ],
   items: [
     mc("Können Sie mir sagen, ___ der Kurs beginnt?", ["wann", "dass", "weil"], "Du fragst nach der Zeit → wann. Das Fragewort bleibt in der indirekten Frage."),
-    mc("Wissen Sie, ___ der Bus hier hält?", ["ob", "wenn", "dass"], "Die direkte Frage ist eine Ja/Nein-Frage (Hält der Bus hier?) → ob."),
+    mc("Wissen Sie, ___ der Bus hier hält? (Hält der Bus hier?)", ["ob", "wenn", "dass"], "Die direkte Frage ist eine Ja/Nein-Frage (Hält der Bus hier?) → ob."),
     fix("Können Sie mir sagen, wo das Bürgeramt ist?", "Können Sie mir sagen, wo ist das Bürgeramt?", "In der indirekten Frage steht das Verb am Ende: … wo das Bürgeramt ist."),
     gap("Wissen Sie, ___ die Fahrkarte kostet? (Was kostet die Fahrkarte?)", ["was", "wie viel"], "Die direkte Frage beginnt mit „Was“. Das Fragewort bleibt: … was die Fahrkarte kostet."),
     order("Können Sie | mir | sagen, | wann | der Zug | abfährt?", "Erst die höfliche Frage, dann das Fragewort. Das Verb steht am Ende: abfährt."),
@@ -5753,7 +5771,7 @@ T({
     gap("Können Sie mir sagen, wann die Praxis ___? (öffnen)", ["öffnet"], "die Praxis = sie → öffnet. Das Verb steht am Ende."),
     fix("Wissen Sie, ob Herr Weber heute im Büro ist?", "Wissen Sie, ob ist Herr Weber heute im Büro?", "Nach „ob“ steht das Verb am Ende: … ob Herr Weber heute im Büro ist."),
     mc("Entschuldigung, wissen Sie, ___ ich zum Bahnhof komme?", ["wie", "dass", "wenn"], "Du fragst nach dem Weg (Wie komme ich zum Bahnhof?) → wie."),
-    order("Ich | weiß | nicht, | ob | der Laden | geöffnet | ist.", "Ist der Laden geöffnet? = Ja/Nein-Frage → ob. Das Verb „ist“ steht am Ende."),
+    order("Ich | weiß | nicht, | ob | der Laden | geöffnet | ist.", "Ist der Laden geöffnet? = Ja/Nein-Frage → ob. Das Verb „ist“ steht am Ende.", ["Ob der Laden geöffnet ist, weiß ich nicht."]),
     gap("Können Sie mir sagen, ___ dieser Platz noch frei ist?", ["ob"], "Ist der Platz noch frei? = Ja/Nein-Frage → ob."),
     mc("Darf ich fragen, wie lange ___?", ["die Reparatur dauert", "dauert die Reparatur", "die Reparatur dauern"], "Das Verb steht am Ende und passt zum Subjekt: die Reparatur dauert."),
     fix("Können Sie mir sagen, wann der Film anfängt?", "Können Sie mir sagen, wann der Film fängt an?", "Trennbares Verb: Am Ende steht es zusammen: anfängt."),
@@ -5809,7 +5827,7 @@ T({
     mc("Ich gehe zur Arbeit, ___ ich Kopfschmerzen habe.", ["obwohl", "trotzdem", "deshalb"], "Das Verb steht am Ende (habe) und es ist ein Gegensatz → obwohl."),
     gap("Wir haben wenig Geld. ___ fahren wir dieses Jahr nicht in den Urlaub. (deshalb / trotzdem)", ["Deshalb", "Deswegen", "Darum"], "Wenig Geld → kein Urlaub: Das ist eine Folge → deshalb."),
     fix("Ich bin müde. Trotzdem lerne ich noch.", "Ich bin müde. Trotzdem ich lerne noch.", "Nach „trotzdem“ auf Platz 1 kommt sofort das Verb: lerne ich."),
-    order("Obwohl | es | kalt | ist, | gehen | die Kinder | in den Park.", "Der obwohl-Satz steht vorn, sein Verb am Ende: ist. Danach kommt sofort das Verb: gehen."),
+    order("Obwohl | es | kalt | ist, | gehen | die Kinder | in den Park.", "Der obwohl-Satz steht vorn, sein Verb am Ende: ist. Danach kommt sofort das Verb: gehen.", ["Die Kinder gehen in den Park, obwohl es kalt ist.", "In den Park gehen die Kinder, obwohl es kalt ist."]),
     gap("Sie spricht sehr gut Deutsch, obwohl sie erst ein Jahr hier ___. (wohnen)", ["wohnt"], "Nach „obwohl“ steht das Verb am Ende: sie wohnt."),
     mc("Ich habe den Termin vergessen. ___ rufe ich jetzt in der Praxis an.", ["Deshalb", "Trotzdem", "Obwohl"], "Den Termin vergessen → anrufen: Das ist die Folge → Deshalb."),
     fix("Obwohl das Wetter schlecht ist, fahren wir ans Meer.", "Obwohl das Wetter schlecht ist, wir fahren ans Meer.", "Nach dem obwohl-Satz kommt sofort das Verb: fahren wir."),
@@ -5817,7 +5835,7 @@ T({
     gap("Er hat lange gesucht. ___ hat er keine Wohnung gefunden. (deshalb / trotzdem)", ["Trotzdem"], "Lange gesucht, aber keine Wohnung = Gegensatz → trotzdem."),
     mc("Ich habe keinen Hunger, ___ esse ich ein Stück Kuchen.", ["trotzdem", "obwohl", "deshalb"], "Kein Hunger, aber Kuchen = Gegensatz. Danach kommt sofort das Verb (esse) → trotzdem."),
     fix("Ich trinke noch einen Kaffee, obwohl es schon spät ist.", "Ich trinke noch einen Kaffee, trotzdem es schon spät ist.", "„trotzdem“ beginnt keinen Nebensatz. Gegensatz mit Verb am Ende → obwohl."),
-    order("Ich | lerne | jeden Tag, | obwohl | ich | wenig | Zeit | habe.", "Nach „obwohl“ steht das Verb am Ende: habe."),
+    order("Ich | lerne | jeden Tag, | obwohl | ich | wenig | Zeit | habe.", "Nach „obwohl“ steht das Verb am Ende: habe.", ["Obwohl ich wenig Zeit habe, lerne ich jeden Tag.", "Jeden Tag lerne ich, obwohl ich wenig Zeit habe."]),
     gap("Obwohl der Kurs teuer ist, ___ ich ihn. (machen)", ["mache"], "Nach dem obwohl-Satz kommt sofort das Verb: mache ich."),
     mc("Max war krank. Er hat ___ die Prüfung bestanden.", ["trotzdem", "obwohl", "deshalb"], "Krank, aber bestanden = Gegensatz. „trotzdem“ kann auch nach dem Verb stehen."),
     fix("Ich konnte nicht anrufen, weil mein Handy kaputt war.", "Ich konnte nicht anrufen, deshalb mein Handy kaputt war.", "Der Grund (Handy kaputt) steht nach „weil“. „deshalb“ nennt die Folge, nicht den Grund."),
@@ -5871,7 +5889,7 @@ T({
     fix("Der Schlüssel liegt im Briefkasten.", "Der Schlüssel liegt in der Briefkasten.", "der Kasten → der Briefkasten → in dem (im) Briefkasten."),
     gap("die Kinder + der Garten = ___ Kindergarten", ["der"], "der Garten → der Kindergarten. Auch wenn es um Kinder geht: Das letzte Wort zählt."),
     mc("fahren + die Karte: Welcher Artikel passt? ___ Fahrkarte", ["die", "der", "das"], "Das letzte Wort ist „die Karte“ → die Fahrkarte."),
-    order("Ich | brauche | einen | neuen | Kühlschrank.", "der Schrank → der Kühlschrank → Akkusativ: einen neuen Kühlschrank."),
+    order("Ich | brauche | einen | neuen | Kühlschrank.", "der Schrank → der Kühlschrank → Akkusativ: einen neuen Kühlschrank.", ["Einen neuen Kühlschrank brauche ich."]),
     gap("die Arbeit + der Platz = der Arbeit___platz (Welcher Buchstabe fehlt?)", ["s"], "Nach „Arbeit“ steht oft ein -s-: der Arbeitsplatz, die Arbeitszeit."),
     mc("Was ist ein Hausschlüssel?", ["ein Schlüssel für das Haus", "ein Haus für Schlüssel", "ein Haus mit vielen Türen"], "Lies von hinten: ein Schlüssel. Wofür? Für das Haus."),
     fix("Die Krankenversicherung hat einen Brief geschickt.", "Der Krankenversicherung hat einen Brief geschickt.", "die Versicherung → die Krankenversicherung."),
@@ -5882,7 +5900,7 @@ T({
     gap("Mein Sohn ist drei. Wir suchen einen ___ für ihn. (die Kita + der Platz)", ["Kitaplatz", "Kita-Platz"], "die Kita + der Platz = der Kitaplatz → einen Kitaplatz."),
     fix("Wir brauchen eine größere Waschmaschine.", "Wir brauchen einen größeren Waschmaschine.", "waschen + die Maschine → die Waschmaschine → eine größere Waschmaschine."),
     mc("Was ist eine Arbeitserlaubnis?", ["eine Erlaubnis zum Arbeiten", "eine Arbeit ohne Erlaubnis", "ein Amt für Arbeit"], "Lies von hinten: eine Erlaubnis. Wofür? Zum Arbeiten."),
-    order("Bitte | bringen Sie | Ihre | Lohnabrechnung | mit.", "der Lohn + die Abrechnung → die Lohnabrechnung → Ihre Lohnabrechnung.", ["Bringen Sie bitte Ihre Lohnabrechnung mit."]),
+    order("Bitte | bringen Sie | Ihre | Lohnabrechnung | mit.", "der Lohn + die Abrechnung → die Lohnabrechnung → Ihre Lohnabrechnung.", ["Bringen Sie bitte Ihre Lohnabrechnung mit.", "Ihre Lohnabrechnung bringen Sie bitte mit."]),
   ],
 });
 
@@ -5936,13 +5954,13 @@ T({
     fix("Am Wochenende gehen wir einkaufen.", "Am wochenende gehen wir Einkaufen.", "„das Wochenende“ ist ein Nomen → groß. „einkaufen“ ist hier ein Verb → klein."),
     mc("Richtig geschrieben? Wir wohnen in der ___ 5.", ["Hauptstraße", "Hauptstrasse", "Hauptstrase"], "Langes „a“ vor dem s-Laut → ß: Straße."),
     fix("Wir essen um sieben Uhr.", "Wir eßen um sieben Uhr.", "Kurzes „e“ → ss: essen."),
-    order("Ich | hoffe, | dass | du | bald | gesund | wirst.", "„dass“ verbindet die zwei Sätze. Das Verb steht am Ende: wirst."),
+    order("Ich | hoffe, | dass | du | bald | gesund | wirst.", "„dass“ verbindet die zwei Sätze. Das Verb steht am Ende: wirst.", ["Dass du bald gesund wirst, hoffe ich."]),
     mc("Meine Kollegin sagt, ___ sie heute später kommt.", ["dass", "das", "wenn"], "Nach „sagen“ beginnt hier ein dass-Satz. Probe: „welches“ passt nicht → dass."),
     fix("Ich wünsche dir alles Gute zum Geburtstag.", "Ich wünsche dir alles gute zum Geburtstag.", "Nach „alles“ ist das Adjektiv ein Nomen → groß: alles Gute."),
     gap("Ist ___ dein Fahrrad? (das / dass)", ["das"], "Hier bedeutet „das“ = dieses. Es verbindet keine Sätze → das."),
     mc("Mein Kaffee ist noch zu ___.", ["heiß", "heiss", "heis"], "Nach „ei“ steht ß: heiß."),
     fix("Frau Berg, können Sie mir bitte helfen?", "Frau Berg, können sie mir bitte helfen?", "Die höfliche Anrede „Sie“ schreibt man immer groß."),
-    order("Es | ist | wichtig, | dass | alle | pünktlich | sind.", "„dass“ verbindet die zwei Sätze. Das Verb steht am Ende: sind."),
+    order("Es | ist | wichtig, | dass | alle | pünktlich | sind.", "„dass“ verbindet die zwei Sätze. Das Verb steht am Ende: sind.", ["Wichtig ist es, dass alle pünktlich sind."]),
     gap("Weißt du, ___ der Supermarkt heute geschlossen ist? (das / dass)", ["dass"], "Hier beginnt ein dass-Satz. Probe: „welches“ passt nicht → dass."),
     fix("Das Lernen macht mir Spaß.", "Das lernen macht mir Spaß.", "„das“ + Verb = Nomen → groß: das Lernen."),
     mc("Das Kind, ___ dort spielt, ist mein Sohn.", ["das", "dass", "der"], "Probe: das Kind, welches dort spielt … → das. „der“ passt nicht, denn es heißt „das Kind“."),
@@ -6005,11 +6023,11 @@ T({
       fix("Ich habe heute weder Zeit noch Lust.", "Ich habe heute weder Zeit noch keine Lust.", "„weder … noch“ ist schon negativ."),
       fix("Einerseits verdiene ich mehr, andererseits habe ich weniger Freizeit.", "Einerseits verdiene ich mehr, andererseits ich habe weniger Freizeit.", "Nach „andererseits“ folgt direkt das Verb."),
       mc("Sowohl mein Mann als auch ich ___ im Schichtdienst.", ["arbeiten", "arbeite", "arbeitest"], "Zwei Personen mit „sowohl … als auch“: Verb meistens im Plural."),
-      order("Er | hat | weder | Zeit | noch | Geld.", "„weder“ steht vor dem ersten Teil, „noch“ vor dem zweiten.")),
+      order("Er | hat | weder | Zeit | noch | Geld.", "„weder“ steht vor dem ersten Teil, „noch“ vor dem zweiten.", ["Er hat weder Geld noch Zeit.", "Weder Zeit noch Geld hat er.", "Weder Geld noch Zeit hat er."])),
     ...st(3,
-      order("Je | mehr | ich | übe, | desto | sicherer | werde | ich.", "je-Satz: Verb am Ende. desto + Komparativ: dann sofort das Verb."),
+      order("Je | mehr | ich | übe, | desto | sicherer | werde | ich.", "je-Satz: Verb am Ende. desto + Komparativ: dann sofort das Verb.", ["Je sicherer ich werde, desto mehr übe ich."]),
       fix("Je weniger ich schlafe, desto unkonzentrierter bin ich.", "Je weniger ich schlafe, desto ich bin unkonzentrierter.", "„desto“ + Komparativ + Verb: desto unkonzentrierter bin ich."),
-      order("Die | Stelle | ist | zwar | gut | bezahlt, | aber | der | Weg | ist | weit.", "„zwar“ steht im ersten Satz, „aber“ beginnt den zweiten."),
+      order("Die | Stelle | ist | zwar | gut | bezahlt, | aber | der | Weg | ist | weit.", "„zwar“ steht im ersten Satz, „aber“ beginnt den zweiten.", ["Zwar ist die Stelle gut bezahlt, aber der Weg ist weit.", "Gut bezahlt ist die Stelle zwar, aber der Weg ist weit.", "Die Stelle ist zwar gut bezahlt, der Weg ist aber weit.", "Die Stelle ist zwar gut bezahlt, der Weg aber ist weit.", "Zwar ist die Stelle gut bezahlt, der Weg ist aber weit.", "Zwar ist die Stelle gut bezahlt, der Weg aber ist weit.", "Der Weg ist zwar weit, aber die Stelle ist gut bezahlt.", "Zwar ist der Weg weit, aber die Stelle ist gut bezahlt.", "Der Weg ist zwar weit, die Stelle ist aber gut bezahlt.", "Der Weg ist zwar weit, die Stelle aber ist gut bezahlt.", "Zwar ist der Weg weit, die Stelle ist aber gut bezahlt.", "Zwar ist der Weg weit, die Stelle aber ist gut bezahlt."]),
       fix("Die Prüfung war zwar schwer, aber ich habe sie bestanden.", "Die Prüfung war zwar schwer, aber habe ich sie bestanden.", "„aber“ steht auf Position 0 → danach normale Wortstellung: ich habe."),
       gap("Die Kollegin ist nicht nur pünktlich, sondern ___ sehr hilfsbereit.", ["auch"], "Der zweite Teil heißt „sondern auch“."),
       mc("Je zentraler die Wohnung ___, desto höher ist die Miete.", ["liegt", "liegen", "liegst"], "Nebensatz mit „je“: Verb am Ende, Singular → liegt.")),

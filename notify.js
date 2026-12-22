@@ -76,7 +76,7 @@
   /* ---------- Hinweis einmal pro Sitzung ---------- */
   let toast = null;
   const onHome = () => { const h = decodeURIComponent(location.hash).replace(/^#\/?/, ''); return h === '' && /^\/(index\.html)?$/.test(location.pathname); };
-  window.addEventListener('hashchange', () => { if (!onHome()) hideToast(); });
+  window.addEventListener('hashchange', () => { closePanel(); if (!onHome()) hideToast(); });
   function hideToast() { if (!toast) return; const t = toast; toast = null; t.classList.remove('dm-in'); setTimeout(() => t.remove(), 300); }
   function showToast(nw) {
     // only on the start page – never on top of tests, lessons or games

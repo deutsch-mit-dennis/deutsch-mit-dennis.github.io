@@ -19,6 +19,10 @@
   const strip = (v) => String(v || "").replace(/[.,!?;:„“”"‚‘»«]/g, "").replace(/\s+/g, " ").trim();
   const cmp = (v, want) => { const a = strip(v), b = strip(want); if (!a || !b) return "bad"; if (a === b) return "good"; const k = (t) => t.toLocaleLowerCase("de").replace(/ß/g, "ss"); return k(a) === k(b) ? "near" : "bad"; };
 
+  /* puzzle: does the built sentence match the text or one of its other correct word orders? (punctuation and case ignored) */
+  const sameText = (a, b) => cmp(a, b) !== "bad";
+  DM.puzzleCheck = (built, sentence, alts) => (sameText(built, sentence) ? "text" : (alts || []).some((a) => sameText(built, a)) ? "alt" : "");
+
   function css() {
     if ($("#mini-css")) return;
     const st = document.createElement("style");
@@ -74,7 +78,7 @@
         if (good === round.length && DM.celebrate) DM.celebrate($(".szp-card"));
         return;
       }
-      const [, src, parts] = round[k];
+      const [, src, parts, alts] = round[k];
       const sentence = parts.join(" ");
       let order = parts.map((_, i) => i);
       do order = shuffle(order); while (order.every((v, i) => v === i));
@@ -87,15 +91,15 @@
         <p class="szp-res" id="szp-res" role="status"></p><div id="szp-after"></div></section>`, "lh-page");
       const built = $("#szp-built"), poolEl = $("#szp-pool");
       const check = () => {
-        const ok = picked.every((v, i) => v === i);
+        const hit = DM.puzzleCheck(picked.map((i) => parts[i]).join(" "), sentence, alts), ok = !!hit;
         document.querySelectorAll(".szp-chip").forEach((b) => { b.disabled = true; });
         built.classList.add(ok ? "is-good" : "is-bad");
         if (ok) good++;
         else if (window.DMFehler) DMFehler.add({ q: "Bilde den Satz: " + order.map((i) => parts[i]).join(" / "), a: sentence, src: "Satz-Puzzle " + lv, level: lv });
         const res = $("#szp-res");
         res.className = "szp-res " + (ok ? "good" : "near");
-        res.textContent = ok ? "✓ Richtig!" : "Nicht ganz. So steht der Satz im Text:";
-        $("#szp-after").innerHTML = `${ok ? "" : `<p class="szp-sol" lang="de">${x(sentence)}</p>`}<div class="dd-row"><button type="button" class="dm-btn dm-btn-quiet" id="szp-say"><span aria-hidden="true">🔊</span> Anhören</button>${ok ? "" : '<button type="button" class="dm-btn dm-btn-quiet" id="szp-retry">Nochmal</button>'}<button type="button" class="dm-btn" id="szp-next">${k < round.length - 1 ? "Weiter" : "Ergebnis zeigen"}</button></div>`;
+        res.textContent = hit === "alt" ? "✓ Auch richtig! Im Text steht:" : ok ? "✓ Richtig!" : "Nicht ganz. So steht der Satz im Text:";
+        $("#szp-after").innerHTML = `${hit === "text" ? "" : `<p class="szp-sol" lang="de">${x(sentence)}</p>`}<div class="dd-row"><button type="button" class="dm-btn dm-btn-quiet" id="szp-say"><span aria-hidden="true">🔊</span> Anhören</button>${ok ? "" : '<button type="button" class="dm-btn dm-btn-quiet" id="szp-retry">Nochmal</button>'}<button type="button" class="dm-btn" id="szp-next">${k < round.length - 1 ? "Weiter" : "Ergebnis zeigen"}</button></div>`;
         $("#szp-say").onclick = () => DM.speak && DM.speak(sentence);
         if ($("#szp-retry")) $("#szp-retry").onclick = step;
         $("#szp-next").onclick = () => { k++; step(); const h = $("main h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };

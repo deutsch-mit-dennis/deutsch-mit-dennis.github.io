@@ -85,8 +85,9 @@ try {
     }
   }
 
-  function panel(url, title, text) {
+  function panel(url, title, text, qrUrl) {
     close();
+    const heading = !text || text === TEXT || isPackage() ? "Seite teilen" : "Übung teilen";
     text = text || TEXT;
     const u = encodeURIComponent(url),
       msg = encodeURIComponent(text + " " + url);
@@ -94,12 +95,13 @@ try {
     wrap.className = "dm-share-wrap";
     wrap.innerHTML = `<div class="dm-share" role="dialog" aria-modal="true" aria-labelledby="dm-share-h">
       <button type="button" class="dm-share-x" aria-label="Schließen">×</button>
-      <h2 id="dm-share-h">${text === TEXT ? "Seite teilen" : "Übung teilen"}</h2>
+      <h2 id="dm-share-h">${heading}</h2>
       <p class="dm-share-sub">${esc(title)}</p>
       <div class="dm-share-row">
         <input type="text" readonly value="${esc(url)}" aria-label="Link zur Seite">
         <button type="button" class="dm-btn dm-share-copy">Link kopieren</button>
       </div>
+      <button type="button" class="dm-btn dm-btn-quiet dm-share-qrbtn">QR-Code zeigen</button>
       <div class="dm-share-grid">
         <a href="https://wa.me/?text=${msg}" target="_blank" rel="noopener" class="s-wa">WhatsApp</a>
         <a href="https://t.me/share/url?url=${u}&text=${encodeURIComponent(text)}" target="_blank" rel="noopener" class="s-tg">Telegram</a>
@@ -123,15 +125,73 @@ try {
         : "Bitte den Link markieren und kopieren.";
       if (!ok.textContent.startsWith("✓")) inp.select();
     };
+    const qrBtn = wrap.querySelector(".dm-share-qrbtn");
+    qrBtn.onclick = () => showQr(wrap, qrBtn, qrUrl || url, title, ok);
     document.addEventListener("keydown", onKey);
     requestAnimationFrame(() => wrap.classList.add("is-in"));
     wrap.querySelector(".dm-share-copy").focus();
     track("panel");
   }
+  /* ---------- QR code for the classroom: full screen, library loaded only on click (self-hosted, MIT) ---------- */
+  let qrLib = null;
+  let qr = null; // { el, btn, closing }
+  function loadQr() {
+    return (qrLib ||= new Promise((res, rej) => {
+      const sc = document.createElement("script");
+      sc.src = "/qrcode-generator.js?v=2.0.4";
+      sc.onload = () => res(window.qrcode);
+      sc.onerror = () => { sc.remove(); qrLib = null; rej(new Error("qr")); };
+      document.head.appendChild(sc);
+    }));
+  }
+  async function showQr(wrap, btn, url, title, status) {
+    if (qr) return;
+    let lib;
+    try { lib = await loadQr(); } catch (_) {
+      status.textContent = "Der QR-Code ist gerade nicht erreichbar. Prüfe deine Internetverbindung.";
+      return;
+    }
+    if (qr || !wrap.isConnected) return;
+    const code = lib(0, "M");
+    code.addData(url);
+    code.make();
+    const el = document.createElement("div");
+    el.className = "dm-qr";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", "QR-Code: " + title);
+    el.innerHTML = `<p class="dm-qr-title">${esc(title)}</p>${code.createSvgTag({ cellSize: 4, margin: 16, scalable: true })}
+      <p class="dm-qr-url">${esc(url.replace(/^https:\/\//, "").replace(/\/$/, ""))}</p>
+      <button type="button" class="dm-btn dm-qr-x">Schließen</button>`;
+    wrap.appendChild(el);
+    qr = { el, btn, closing: false };
+    history.pushState(history.state, ""); // the back button closes the code, not the page
+    const x = el.querySelector(".dm-qr-x");
+    x.onclick = closeQr;
+    x.focus();
+    track("qr");
+  }
+  function closeQr() {
+    if (!qr || qr.closing) return;
+    qr.closing = true;
+    history.back(); // popstate removes the view
+  }
+  function dropQr() {
+    if (!qr) return;
+    const { el, btn } = qr;
+    qr = null;
+    el.remove();
+    if (btn.isConnected) btn.focus();
+  }
+  window.addEventListener("popstate", dropQr);
+  window.addEventListener("hashchange", () => close());
   function onKey(e) {
-    if (e.key === "Escape") close();
+    if (qr && e.key === "Tab") e.preventDefault(); // only one control in the QR view
+    if (e.key !== "Escape") return;
+    if (qr) closeQr(); else close();
   }
   function close() {
+    qr = null;
     document.querySelectorAll(".dm-share-wrap").forEach((w) => w.remove());
     document.removeEventListener("keydown", onKey);
   }
@@ -145,6 +205,9 @@ try {
     } catch (_) {}
   }
 
+  /* paid packages (#lernpakete…): never advertised as free */
+  const isPackage = () => /^#\/?lernpakete(\/|$)/i.test(location.hash);
+
   async function share(opts = {}) {
     const url = currentUrl(opts.whole, opts.section),
       title = opts.section
@@ -152,7 +215,10 @@ try {
         : opts.whole || !location.hash.replace(/^#\/?/, "")
           ? "Deutsch lernen mit Dennis"
           : document.title,
-      text = opts.section ? "„" + opts.section + "“ – kostenlos Deutsch üben mit Dennis:" : TEXT;
+      one = /^#\/?lernpakete\/[^/]/i.test(location.hash),
+      text = !opts.whole && isPackage()
+        ? (one ? (opts.section ? "„" + opts.section + "“ – " : "") + "Lernpaket (PDF) von Deutsch mit Dennis:" : "Lernpakete von Deutsch mit Dennis:")
+        : opts.section ? "„" + opts.section + "“ – kostenlos Deutsch üben mit Dennis:" : TEXT;
     const coarse = window.matchMedia && matchMedia("(pointer:coarse)").matches;
     if (navigator.share && coarse) {
       try {
@@ -163,7 +229,8 @@ try {
         if (e && e.name === "AbortError") return;
       }
     }
-    panel(url, title, text);
+    // the QR code always opens the exercise itself (exact address), not its readable info page
+    panel(url, title, text, opts.whole ? url : currentUrl(false, true));
   }
 
   document.addEventListener("click", (e) => {
@@ -190,7 +257,7 @@ try {
     if (!h1 || h1.querySelector(".dm-secshare") || !sectionTitle(h1)) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "dm-secshare"; b.setAttribute("data-share", "");
-    b.setAttribute("aria-label", "Diese Übung teilen"); b.title = "Diese Übung teilen";
+    b.title = isPackage() ? "Diese Seite teilen" : "Diese Übung teilen"; b.setAttribute("aria-label", b.title);
     b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
     h1.appendChild(b);
   }

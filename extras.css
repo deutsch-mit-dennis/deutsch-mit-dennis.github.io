@@ -485,6 +485,14 @@ body.dm-tour-dim .dm-header{z-index:1}
 .dm-read-text{background:#FFFDF5;border:1px solid var(--dm-line);border-left:4px solid var(--dm-sun);border-radius:12px;padding:16px 18px;font-size:17px;line-height:1.65}
 .dm-read-text p{margin:0 0 10px}
 .dm-read-text p:last-child{margin:0}
+/* A+ on reading pages (site.js): three text sizes for text and questions */
+.dm-fontbtn{display:block;margin:0 0 8px auto;min-width:48px;min-height:44px;padding:0 12px;border:2px solid var(--dm-line);border-radius:12px;background:var(--dm-surface);color:var(--dm-ink);font:inherit;font-weight:800;cursor:pointer}
+.dm-page[data-fs="1"]{--dm-fs:1.18}
+.dm-page[data-fs="2"]{--dm-fs:1.36}
+.dm-page[data-fs] .dm-read-text{font-size:calc(17px * var(--dm-fs,1));overflow-wrap:anywhere}
+.dm-page[data-fs] .lb-text p{font-size:calc(1.1rem * var(--dm-fs,1));overflow-wrap:anywhere}
+.dm-page[data-fs="1"] :is(.lb-tip,.lb-notes,.lb-ex legend,.lb-ex .dm-option,.lb-ex .lb-q,.lb-ex .lb-task,.lb-order li,.lb-in,.lb-ans,.lb-phr li,.dm-task,.dm-practice form legend,.dm-practice form .dm-option,.dm-feedback),
+.dm-page[data-fs="2"] :is(.lb-tip,.lb-notes,.lb-ex legend,.lb-ex .dm-option,.lb-ex .lb-q,.lb-ex .lb-task,.lb-order li,.lb-in,.lb-ans,.lb-phr li,.dm-task,.dm-practice form legend,.dm-practice form .dm-option,.dm-feedback){font-size:calc(1rem * var(--dm-fs,1));overflow-wrap:anywhere;hyphens:auto}
 .dm-tour-start{margin:-6px 0 16px}
 .dm-tour-start a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--dm-tinte);text-decoration:none;border-bottom:2px solid var(--dm-marker)}
 .dm-tour-start a span{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--dm-tinte);color:#fff;font-size:12px}
@@ -860,6 +868,12 @@ header.dm-header nav{margin-left:auto}
 .dm-share-x{position:absolute;top:8px;right:10px;width:40px;height:40px;min-height:0!important;border:0;background:none;font-size:26px;color:var(--dm-muted);cursor:pointer}
 .dm-share-row{display:flex;gap:8px}.dm-share-row input{flex:1;min-width:0;min-height:44px;border:1px solid var(--dm-line);border-radius:10px;padding:6px 10px;font-size:15px;color:var(--dm-tinte);background:#F6F7FA}
 .dm-share-row .dm-btn{white-space:nowrap}
+.dm-share-qrbtn{display:block;width:100%;min-height:46px;margin-top:10px}
+.dm-qr{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:16px;overflow:auto;background:#fff;color:#172036;text-align:center}
+.dm-qr svg{flex:none;width:min(100%,70vh);height:auto}
+.dm-qr p{margin:0;max-width:100%;font-weight:700;overflow-wrap:anywhere}
+.dm-qr-title{font-size:clamp(18px,3vh,32px)}
+.dm-qr-url{font-size:clamp(16px,3.5vh,36px)}
 .dm-share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .dm-share-grid a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-weight:700;text-decoration:none;color:#fff}
 .dm-share-grid .s-wa{background:#1F8F4E}.dm-share-grid .s-tg{background:#1E7FB8}.dm-share-grid .s-fb{background:#1A5DC8}.dm-share-grid .s-mail{background:var(--dm-tinte,#172036)}
@@ -1286,3 +1300,10 @@ a.dm-pr-row:hover,.dm-pr-group>summary:hover{border-color:var(--dm-tinte)}
 .dm-mt-t b,.dm-pr-t b{color:var(--dm-ink);font-weight:800}
 .dm-home a.dm-daily-go{text-decoration:none}
 .dm-home .dm-hcont{font-weight:600;font-size:.9rem}
+
+/* keep the back bar hidden on the home page (the display:block above overrides [hidden]) */
+.dm-backbar[hidden]{display:none!important}
+/* narrow phones: long headings without mid-word breaks, smaller help button */
+@media (max-width:360px){main .dm-head h1{font-size:26px}}
+@media (max-width:400px){body #site-helper .help-launch{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important}}
+@media (max-width:600px){body.dm-attop #site-helper:not(:focus-within){opacity:0;pointer-events:none}}

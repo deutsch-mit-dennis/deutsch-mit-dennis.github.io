@@ -46,17 +46,28 @@
   // the slim v.json?v=<hash> (key -> file version only, ~1/4 of index.json) with normal browser caching.
   // Fallbacks: no v.json -> index.json?v=<hash>; no version.json -> the old no-cache request of index.json
   const ttsGet = (url, opt) => fetch(url, opt).then(r => { if (!r.ok) throw new Error(url); return r.json(); });
-  const ttsReady = fetch('audio/tts/version.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)
+  // Since 2026-12-22 the list is not requested at start: on the start page it loads when the browser is idle, on every
+  // other page right away (route()), and always on the first speak() / ttsSrc / DM.ttsReady.
+  let ttsAsked = false, ttsLoaded = false, ttsDone;
+  const ttsReady = new Promise(resolve => { ttsDone = resolve; });
+  const loadTts = () => {
+    if (ttsAsked) return ttsReady;
+    ttsAsked = true;
+    fetch('audio/tts/version.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)
     .then(ver => { const v = ver && /^[\w-]{4,40}$/.test(ver.v || '') ? ver.v : '';
       const full = () => ttsGet(v ? 'audio/tts/index.json?v=' + v : 'audio/tts/index.json', v ? {} : { cache: 'no-cache' })
         .then(j => { const o = {}; for (const [k, f] of Object.entries(j.files || {})) if (f && f.v) o[k] = f.v; return o; });
       return v ? ttsGet('audio/tts/v.json?v=' + v).catch(full) : full(); })
-    .then(o => { ttsFiles = o || {}; }).catch(() => {}).finally(() => { ttsLoaded = true; });
+    .then(o => { ttsFiles = o || {}; }).catch(() => {}).finally(() => { ttsLoaded = true; ttsDone(); });
+    return ttsReady;
+  };
+  const idleTts = () => window.requestIdleCallback ? requestIdleCallback(loadTts, { timeout: 3000 }) : setTimeout(loadTts, 1500);
+  if (document.readyState === 'complete') idleTts(); else window.addEventListener('load', idleTts, { once: true });
   // until the list is loaded, speak() waits for it (max. 3 s) instead of using the device voice for texts that have a recording
-  let ttsLoaded = false, ttsGaveUp = false, speakSeq = 0;
-  const ttsSrc = key => ttsFiles[key] ? `audio/tts/${key}.mp3?v=${ttsFiles[key]}` : null;
+  let ttsGaveUp = false, speakSeq = 0;
+  const ttsSrc = key => { loadTts(); return ttsFiles[key] ? `audio/tts/${key}.mp3?v=${ttsFiles[key]}` : null; };
   const hasRecording = (text, key) => !!ttsSrc(key || fnv(text));
-  DM.ttsSrc = ttsSrc; DM.ttsReady = ttsReady;
+  DM.ttsSrc = ttsSrc; Object.defineProperty(DM, 'ttsReady', { get: loadTts, enumerable: true });
   let player = null;
   function playRecording(src, rate, onend) {
     try { player?.pause(); } catch {}
@@ -792,6 +803,15 @@
       <div class="dm-row dm-next"><a class="dm-btn" href="#ueben/schreiben/A2">Jetzt schreiben üben</a><a class="dm-btn dm-btn-quiet" href="#training/dtz-schreiben">DTZ-Brief üben</a><a class="dm-btn dm-btn-quiet" href="/dtz-schreiben/">DTZ-Vorbereitungspaket</a><a class="dm-btn dm-btn-quiet" href="#training/dtb-schreiben">B2-Kundenantwort üben</a></div>`);
   }
 
+  /* Wrong answers of a fully answered Hören / Lesen exercise go into "Meine Fehler" (silently, once per page view) */
+  function noteWrong(questions, form, seen, extra) {
+    questions.forEach((q, i) => {
+      if (seen.has(i) || Number(form.get('q' + i)) === q.answer) return;
+      seen.add(i);
+      window.DMFehler?.add({ q: q.q, a: q.options[q.answer], opts: q.options, hint: q.why, ...extra });
+    });
+  }
+
   /* ---------- Hören ---------- */
   const listenSet = id => (DM.listening || {})[id] || (DM.listeningExam || {})[id];
   const setCard = (id, set, color) => { const done = set.items.filter((_, i) => mem.done[`hoeren:${id}:${i}`] !== undefined).length;
@@ -860,14 +880,27 @@
         $('#dm-plays').textContent = plays.count >= 2 ? 'Du hast den Text zweimal gehört. Beantworte jetzt die Fragen.' : 'Lies die Fragen noch einmal. Dann hör den Text ein zweites Mal.';
       } });
     };
+    const noted = new Set();
     $('#dm-lq').onsubmit = e => {
       e.preventDefault(); const f = new FormData(e.target); let ok = 0, filled = 0;
       item.questions.forEach((q, i) => { const v = f.get('q' + i), el = $('#dm-f' + i), good = v !== null && Number(v) === q.answer; if (v !== null) filled++; if (good) ok++; el.className = 'dm-feedback ' + (v === null ? '' : good ? 'good' : 'bad'); el.textContent = v === null ? 'Wähle bitte eine Antwort.' : `${good ? 'Richtig.' : 'Noch nicht richtig.'} ${q.why}`; });
       $('#dm-lq-score').textContent = filled === item.questions.length ? `${ok} von ${item.questions.length} richtig.${ok < item.questions.length ? ' Lies den Text mit und hör noch einmal.' : ' 🎉'}` : 'Bitte beantworte alle Fragen.';
-      if (filled === item.questions.length) { mem.done[`hoeren:${setId}:${n}`] = ok; save(); if (ok === item.questions.length) celebrate(e.target); DM.hoerenNachCheck?.(item, e.target); }
+      if (filled === item.questions.length) { noteWrong(item.questions, f, noted, { src: `Hören: ${set.title}`, listen: item.text, lkey: item.id, speak: false }); mem.done[`hoeren:${setId}:${n}`] = ok; save(); if (ok === item.questions.length) celebrate(e.target); DM.hoerenNachCheck?.(item, e.target); }
     };
     $('#dm-lq-reset').onclick = () => { $('#dm-lq').reset(); $$('.dm-feedback').forEach(el => { el.textContent = ''; el.className = 'dm-feedback'; }); $('#dm-lq-score').textContent = ''; };
   }
+  /* Three text sizes on reading pages (Lesetraining and book chapters), remembered on this device */
+  const FONT_KEY = 'dmd.fontStep';
+  function fontButton(before) {
+    const page = before?.closest('.dm-page'); if (!page) return;
+    let step = 0; try { step = Number(localStorage.getItem(FONT_KEY)) % 3 || 0; } catch { /* storage blocked */ }
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dm-fontbtn';
+    const show = () => { page.dataset.fs = step; b.textContent = step === 2 ? 'A−' : 'A+'; b.setAttribute('aria-label', step === 2 ? 'Schrift wieder normal' : 'Schrift größer'); };
+    b.onclick = () => { step = (step + 1) % 3; show(); try { localStorage.setItem(FONT_KEY, step); } catch { /* storage blocked */ } };
+    show(); before.before(b);
+  }
+
   /* ---------- Leseverstehen ---------- */
   const readSets = () => DM.reading || [];
   // #lesen shows the bookshelf (lesebuch.js); the exam-style reading texts live on #lesen/training (old #lesen/<set> addresses stay)
@@ -902,11 +935,13 @@
         </section>
       </div>
       <div class="dm-row dm-next">${n < st.items.length - 1 ? `<a class="dm-btn" href="#lesen/${setId}/${n + 1}">Nächster Text</a>` : `<a class="dm-btn" href="#lesen/training">Fertig – zur Übersicht</a>`}${n ? `<a class="dm-btn dm-btn-quiet" href="#lesen/${setId}/${n - 1}">Vorheriger Text</a>` : ''}</div>`);
+    fontButton($('.dm-read-text'));
+    const noted = new Set();
     $('#dm-rq').onsubmit = e => {
       e.preventDefault(); const f = new FormData(e.target); let ok = 0, filled = 0;
       it.questions.forEach((q, i) => { const v = f.get('q' + i), el = $('#dm-rf' + i), good = v !== null && Number(v) === q.answer; if (v !== null) filled++; if (good) ok++; el.className = 'dm-feedback ' + (v === null ? '' : good ? 'good' : 'bad'); el.textContent = v === null ? 'Wähle bitte eine Antwort.' : `${good ? 'Richtig.' : 'Noch nicht richtig.'} ${q.why}`; });
       $('#dm-rq-score').textContent = filled === it.questions.length ? `${ok} von ${it.questions.length} richtig.${ok < it.questions.length ? ' Lies die markierte Stelle im Text noch einmal.' : ' 🎉'}` : 'Bitte beantworte alle Fragen.';
-      if (filled === it.questions.length) { mem.done['lesen:' + it.id] = ok; save(); if (ok === it.questions.length) celebrate(e.target); }
+      if (filled === it.questions.length) { noteWrong(it.questions, f, noted, { src: `Lesen: ${st.title}`, ctx: `${it.title}\n${it.text}` }); mem.done['lesen:' + it.id] = ok; save(); if (ok === it.questions.length) celebrate(e.target); }
     };
     $('#dm-rq-reset').onclick = () => { $('#dm-rq').reset(); $$('.dm-feedback').forEach(el => { el.textContent = ''; el.className = 'dm-feedback'; }); $('#dm-rq-score').textContent = ''; };
   }
@@ -1967,7 +2002,7 @@
     ueben: p => p[1] === 'schreiben' && DM.schreibPlus && Object.prototype.hasOwnProperty.call(DM.schreibPlus, p[3] || '') ? DM.schreibPlus[p[3]](String(p[2] || '').toUpperCase(), p[4]) : p[1] ? practice(p[1], p[2], p[3]) : practiceHub(),
     schreiben: () => toolkit(),
     hoeren: p => p[1] === 'telefonnotiz' && DM.telNotiz ? DM.telNotiz(p[2]) : p[1] ? listening(p[1], p[2]) : listeningHub(),
-    lesen: p => p[1] === 'buch' && DM.lesebuch ? DM.lesebuch.route(p) : p[1] === 'training' ? readingHub() : p[1] ? reading(p[1], p[2]) : DM.lesebuch ? DM.lesebuch.shelf(trainingLink()) : readingHub(),
+    lesen: p => p[1] === 'buch' && DM.lesebuch ? DM.lesebuch.route(p)?.then(() => { if (!$('.dm-fontbtn', mainEl)) fontButton($('.lb-text', mainEl)); }) : p[1] === 'training' ? readingHub() : p[1] ? reading(p[1], p[2]) : DM.lesebuch ? DM.lesebuch.shelf(trainingLink()) : readingHub(),
     pruefung: p => exam(p[1]),
     videos: p => videos(p[1], p[2]),
     musik: () => musicPage(),
@@ -2038,6 +2073,11 @@
       });
       return;
     }
+    // any page but the start page needs the recording list now; listening pages are drawn again once it is there
+    if (p[0] && !ttsLoaded) {
+      loadTts();
+      if (p[0] === 'hoeren' || p[0] === 'ueben') { const at = location.hash; ttsReady.then(() => { if (location.hash === at) window.route(); }); }
+    }
     stopSpeaking();
     $$('audio').forEach(a => a.pause());
     document.body.dataset.learningLevel = '';
@@ -2103,7 +2143,6 @@
 
   DM.levelBar = levelBar; DM.page = page; DM.celebrate = celebrate; DM.art3d = art3d; DM.speechCoach = speechCoach; DM.bindSpeechCoach = bindSpeechCoach; DM.crumbs = crumbs; DM.note = note; DM.esc = x; DM.examTabs = examTabs;
   route();
-  ttsReady.then(() => { if (/^#(hoeren|ueben)/.test(location.hash)) route(); });
   DM.speak = speak; DM.stopSpeaking = stopSpeaking; DM.loadVideos = loadVideos;
   // footer link groups: folded on phones, open on larger screens
   const fq = matchMedia('(max-width:600px)'), fold = () => document.querySelectorAll('.dm-fgroup').forEach(d => { d.open = !fq.matches; });

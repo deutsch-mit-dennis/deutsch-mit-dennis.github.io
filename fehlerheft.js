@@ -108,11 +108,12 @@
     if (raw.speak === false) it.speak = false;
     else if (typeof raw.speak === "string" && raw.speak.trim())
       it.speak = txt(raw.speak, 300);
-    if (raw.ctx) it.ctx = String(raw.ctx).trim().slice(0, 1500);
+    // 4000: the longest reading / listening text of the model tests must stay complete
+    if (raw.ctx) it.ctx = String(raw.ctx).trim().slice(0, 4000);
     if (raw.img && /^[\w\-./]+\.(webp|png|jpg|jpeg|svg)$/i.test(raw.img))
       it.img = raw.img;
     if (raw.listen) {
-      it.listen = txt(raw.listen, 300);
+      it.listen = txt(raw.listen, 5000);
       if (raw.lkey) it.lkey = txt(raw.lkey, 60);
     }
     return it;

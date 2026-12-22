@@ -56,13 +56,13 @@ window.DMLazy = (() => {
     "bild.js?v=20261113q"
   ],
   "grammatik": [
-    "grammatik-data.js?v=20261222e",
-    "grammatik-links.js?v=20261222e",
-    "grammatik.js?v=20261222e"
+    "grammatik-data.js?v=20261222k",
+    "grammatik-links.js?v=20261222k",
+    "grammatik.js?v=20261222k"
   ],
   "beruf2": [
     "beruf-b2-data.js?v=20261216a",
-    "grammatik.js?v=20261222e"
+    "grammatik.js?v=20261222k"
   ],
   "laute": [
     "laute.js?v=20261218r"
@@ -108,7 +108,7 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261222d"
+    "simulation.js?v=20261222k"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
@@ -139,10 +139,10 @@ window.DMLazy = (() => {
   ],
   "verben": [
     "verben-data.js?v=20261218m",
-    "verbliste.js?v=20261218r"
+    "verbliste.js?v=20261222k"
   ],
   "suche": [
-    "suche.js?v=20261209bf1"
+    "suche.js?v=20261222k"
   ],
   "vdata": [
     "vocab-data.js?v=20261220a",
@@ -166,8 +166,8 @@ window.DMLazy = (() => {
     "ui-i18n-rows.js?v=20261222c"
   ],
   "mini": [
-    "mini-data.js?v=20261222i",
-    "mini.js?v=20261218o"
+    "mini-data.js?v=20261222k",
+    "mini.js?v=20261222k"
   ],
   "berufe": [
     "berufe-data.js?v=20261126b",

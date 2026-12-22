@@ -35,6 +35,40 @@
     const p = IX.p.map(e => [ps(e), e]).filter(q2 => q2[0] > 0).sort((a, b) => b[0] - a[0]).map(q2 => q2[1]);
     return { p, w };
   }
+  /* typo help, used only at zero hits: words from titles and the word list that differ by one letter
+     (missing, extra, wrong or two swapped) */
+  let VOC = null;
+  const vocab = () => VOC || (VOC = [...IX.p.map(e => e.t), ...IX.w.map(e => e.w)].reduce((m, t) => {
+    String(t).split(/[^\p{L}]+/u).forEach(w => {
+      if (w.length < 4) return;
+      const k = plain(w), e = m.get(k);
+      if (e) e.n++; else m.set(k, { w, n: 1 });
+    });
+    return m;
+  }, new Map()));
+  const near = (a, b) => {
+    if (a === b || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+    if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+    return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  };
+  /* one corrected query that really has results, or '' */
+  function suggest(q) {
+    const parts = q.split(/\s+/);
+    for (let i = 0; i < parts.length; i++) {
+      const t = plain(parts[i]);
+      if (t.length < 4) continue;
+      const c = [...vocab()].filter(([k]) => near(t, k))
+        .sort(([a, x1], [b, x2]) => (b[0] === t[0]) - (a[0] === t[0]) || x2.n - x1.n);
+      for (const [, e] of c) {
+        const fixed = parts.map((p, j) => j === i ? e.w : p).join(' '), r = search(fixed);
+        if (r.p.length || r.w.length) return fixed;
+      }
+    }
+    return '';
+  }
   function page(q0) {
     DM.page(`${DM.crumbs([['Suche']])}
       <div class="dm-head"><h1>Suche</h1><p class="dm-lead">Finde Lektionen, Grammatik, Übungen, Arbeitsblätter und Wörter.</p></div>
@@ -51,11 +85,14 @@
       if (!inp.isConnected) return;
       const q = inp.value.trim(), r = search(q);
       const pl = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+      const dym = r.w.length || r.p.length ? '' : suggest(q);
       box.innerHTML = (r.w.length ? `<section aria-label="Wörter"><h2 class="lh-sh">Wörter</h2><ul class="lh-list">${r.w.map(w => `<li><div><b lang="de">${x(w.w)}</b>${w.f ? `<small lang="de">${x(w.f)}</small>` : ''}<span lang="de">${x(w.b)}</span></div><button type="button" class="lh-say" data-s="${x(w.w.replace(/ \(.*/, ''))}" aria-label="Vorlesen: ${x(w.w)}"><span aria-hidden="true">🔊</span></button>${window.DMWoerter ? DMWoerter.star(w) : ''}</li>`).join('')}</ul></section>` : '')
         + (r.p.length ? `<h2 class="lh-sh">${r.p.length} ${r.p.length === 1 ? 'Seite' : 'Seiten'}</h2><ul class="su-list">${r.p.slice(0, more).map(e => `<li><a href="${x(e.u)}"${/\.pdf$/.test(e.u) ? ' target="_blank" rel="noopener"' : ''}><small>${KIND[e.k] || 'Seite'}</small><b>${x(e.t)}</b><span>${x(e.d)}</span></a></li>`).join('')}</ul>${r.p.length > more ? '<p class="dm-actions"><button type="button" class="dm-btn dm-btn-quiet" id="su-more">Mehr anzeigen</button></p>' : ''}` : '')
-        || `<div class="dm-empty"><p>Nichts gefunden.</p><p>Schreib ein deutsches Wort.</p><p class="dm-actions"><a class="dm-btn dm-btn-quiet" href="#erste-schritte">Bildkarten</a> <a class="dm-btn dm-btn-quiet" href="#kurs">Mein Kurs</a></p></div>`;
-      $('#su-st').textContent = r.w.length || r.p.length ? [r.w.length && pl(r.w.length, 'Wort', 'Wörter'), r.p.length && pl(r.p.length, 'Seite', 'Seiten')].filter(Boolean).join(', ') + ' gefunden' : 'Nichts gefunden';
+        || `<div class="dm-empty"><p>Nichts gefunden.</p>${dym ? `<p>Meintest du <button type="button" class="dm-btn dm-btn-quiet" id="su-dym" lang="de">${x(dym)}</button>?</p>` : '<p>Schreib ein deutsches Wort.</p>'}<p class="dm-actions"><a class="dm-btn dm-btn-quiet" href="#erste-schritte">Bildkarten</a> <a class="dm-btn dm-btn-quiet" href="#kurs">Mein Kurs</a></p></div>`;
+      $('#su-st').textContent = r.w.length || r.p.length ? [r.w.length && pl(r.w.length, 'Wort', 'Wörter'), r.p.length && pl(r.p.length, 'Seite', 'Seiten')].filter(Boolean).join(', ') + ' gefunden' : 'Nichts gefunden' + (dym ? `. Meintest du ${dym}?` : '');
       box.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => DM.speak(b.dataset.s); });
+      const d = $('#su-dym');
+      if (d) d.onclick = () => { inp.value = dym; set(); };
       const m = $('#su-more');
       if (m) m.onclick = async () => { const first = more; more += 20; await draw(); document.querySelectorAll('.su-list a')[first]?.focus(); };
     };

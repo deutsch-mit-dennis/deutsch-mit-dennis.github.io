@@ -17,9 +17,17 @@
     [['sitzen', 'saß – hat gesessen', 'Das Kind sitzt auf dem Stuhl.'], ['setzen', 'setzte – hat gesetzt', 'Ich setze das Kind auf den Stuhl.']],
     [['hängen', 'hing – hat gehangen', 'Das Bild hängt an der Wand.'], ['hängen', 'hängte – hat gehängt', 'Ich hänge das Bild an die Wand.']],
   ];
+  // present form that is not just stem + t/et (er fährt, er liest): stays visible in the closed row
+  const changes = v => {
+    const [form, pre] = v.pr.split(' ');
+    let inf = bare(v.inf).replace(/^sich /, '');
+    if (pre && pre !== 'sich' && inf.startsWith(pre)) inf = inf.slice(pre.length).trim();
+    const stem = inf.replace(/e?n$/, '');
+    return form !== stem + 't' && form !== stem + 'et';
+  };
   function table() {
     DM.page(`${DM.crumbs([['Üben', '#ueben'], ['Verben']])}
-      <div class="dm-head"><h1>Unregelmäßige Verben</h1><p class="dm-lead">${DM.verben.length} wichtige Verben mit Präsens, Präteritum, Perfekt und Beispielsatz.</p></div>
+      <div class="dm-head"><h1>Unregelmäßige Verben</h1><p class="dm-lead">${DM.verben.length} wichtige Verben mit Präsens, Präteritum, Perfekt und Beispielsatz. Tippe auf ein Verb für mehr.</p></div>
       <details class="dm-card vb-pairs"><summary>Wo? oder Wohin? – liegen/legen, stehen/stellen, sitzen/setzen, hängen/hängen</summary>
         <p class="dm-small">Wo? + Dativ: unregelmäßige Verben. Wohin? + Akkusativ: regelmäßige Verben. Nur „hängen“ ist in beiden Fällen gleich – aber Präteritum und Perfekt sind anders.</p>
         <table class="vb-pt" lang="de"><thead><tr><th scope="col">Wo? (+ Dativ)</th><th scope="col">Wohin? (+ Akkusativ)</th></tr></thead><tbody>${PAIRS.map(([a, b]) => `<tr><td><b>${x(a[0])}</b> – ${x(a[1])}<br><i>${x(a[2])}</i></td><td><b>${x(b[0])}</b> – ${x(b[1])}<br><i>${x(b[2])}</i></td></tr>`).join('')}</tbody></table></details>
@@ -32,8 +40,8 @@
       const q = norm($('#vb-q').value.trim()), q2 = plain($('#vb-q').value.trim());
       const l = DM.verben.filter(v => (lv === 'Alle' || v.level === lv) && (!q || norm([v.inf, v.pr, v.prt, v.perf].join(' ')).includes(q) || plain([v.inf, v.pr, v.prt, v.perf].join(' ')).includes(q2)));
       $('#vb-n').textContent = `${l.length} ${l.length === 1 ? 'Verb' : 'Verben'}`;
-      $('#vb-l').innerHTML = l.map(v => `<li><div class="vb-h"><b lang="de">${x(v.inf)}</b><span class="dm-tag">${v.level}</span>${say(bare(v.inf))}${star(v)}</div>
-        <dl lang="de"><div><dt>er/sie</dt><dd>${x(v.pr)}</dd></div><div><dt>Präteritum</dt><dd>${x(v.prt)}</dd></div><div><dt>Perfekt</dt><dd>${x(v.perf)}</dd></div></dl><p lang="de">${x(v.ex)}</p></li>`).join('') || '<li>Nichts gefunden.</li>';
+      $('#vb-l').innerHTML = l.map(v => `<li><details><summary><span class="vb-f" lang="de"><b>${x(v.inf)}</b> · ${x(v.prt)} · ${x(v.perf)}${changes(v) ? `<small>er ${x(v.pr)}</small>` : ''}</span><span class="dm-tag">${v.level}</span></summary>
+        <div class="vb-d"><p lang="de"><span>er/sie</span> <b>${x(v.pr)}</b></p><p lang="de">${x(v.ex)}</p><div class="vb-h">${say(bare(v.inf))}${star(v)}</div></div></details></li>`).join('') || '<li class="vb-none">Nichts gefunden.</li>';
       bind($('#vb-l'));
     };
     $('#vb-q').oninput = draw;

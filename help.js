@@ -33,5 +33,8 @@
  const launcher=node('button','Hilfe / Help','help-launch');launcher.type='button';launcher.id='help-launch';launcher.setAttribute('aria-controls','help-panel');launcher.setAttribute('aria-expanded','false');launcher.onclick=()=>setOpen(!opened);const panel=node('section');panel.id='help-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Website-Hilfe / Website help');panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setOpen(false);}});root.append(panel,launcher);
  document.querySelectorAll('[data-open-help]').forEach(b=>b.onclick=()=>setOpen(true));
  // phones: tuck floating helpers (help button, bookworm) away while scrolling down so it does not cover content; scrolling up brings it back
+ /* phones: on scrollable pages the button stays out of the first screen so it covers nothing (still reachable by keyboard) */
+ const atTop=()=>document.body.classList.toggle('dm-attop',innerWidth<=600&&!opened&&scrollY<200&&document.documentElement.scrollHeight-innerHeight>200);
+ for(const e of ['scroll','resize','hashchange'])addEventListener(e,atTop,{passive:true});if(window.ResizeObserver)new ResizeObserver(atTop).observe(document.body);atTop();
  let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-lastY)<6)return;document.body.classList.toggle('dm-tuck',y>lastY&&y>200&&!opened&&(innerWidth<=600||innerHeight<=500));lastY=y;},{passive:true});
 })();

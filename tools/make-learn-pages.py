@@ -20,7 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from answer_links import answer_html  # links to /antworten/… (only pages that exist)
 from practice_links import practice_html  # "Weiter üben" links (model tests, plans, words, packages)
-from page_write import write_page  # noqa: E402
+from page_write import HEADER, report_line, write_page  # noqa: E402
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Official exam figures (GEO: verifiable statistics with source). Every value checked in the source PDF, see the file header.
@@ -210,9 +210,10 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, stand=None,
 {head}{ld}
 <style>{CSS}</style>
 </head><body>
-<header><a class="brand" href="/">Deutsch <i>mit Dennis</i></a><a href="/#start">Zur Lern-App →</a></header>
+{HEADER}
 <main><nav class="crumbs" aria-label="Brotkrumen">{nav}</nav>
 {body}
+{report_line(url) if path.startswith(("grammatik", "pruefungsinfo")) else ""}
 </main>
 <footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/grammatik/">Grammatik</a><a href="/lektionen/">Lektionen</a><a href="/pruefung/">Prüfung</a><a href="/material/">Arbeitsblätter</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis, DaZ-Lehrer und lizenziertem Prüfer.</footer>
 </body></html>

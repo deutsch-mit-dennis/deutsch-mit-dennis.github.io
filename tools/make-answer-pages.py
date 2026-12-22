@@ -31,7 +31,7 @@ LEGAL = "Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die 
 STYLE_NOTE = "Die Probeprüfungen auf Deutsch mit Dennis sind eigene Übungsaufgaben im Stil der Prüfung – keine offiziellen Aufgaben von telc, g.a.s.t. oder BAMF."
 
 sys.path.insert(0, os.path.join(R, "tools"))
-from page_write import write_page  # noqa: E402
+from page_write import HEADER, report_line, write_page  # noqa: E402
 from answer_links import package_box  # noqa: E402
 from llms_facts import digital_facts, facts_block, replace_block  # noqa: E402
 
@@ -65,6 +65,9 @@ def _css():
 table.facts caption{text-align:left;font-weight:700;padding:0 0 6px}table.facts .src{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}
 .grid a{overflow-wrap:anywhere}ol.steps li{margin:6px 0}
 .pkgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:22px 0 8px}.pkgbox h2{font-size:1.1rem;margin:2px 0 6px}.pkgbox p{margin:6px 0}.pkgbox-k{color:var(--muted);font-size:.85rem;font-weight:700}.pkgbox-a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--blue);border-radius:10px;font-weight:700;text-decoration:none}
+.calc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 16px 12px}.calc label{display:block;font-weight:700}
+.calc input{box-sizing:border-box;width:100%;max-width:12rem;min-height:48px;padding:8px 12px;font:inherit;border:2px solid var(--line);border-radius:10px}.calc input[aria-invalid=true]{border-color:#a12a22}
+#pr-out:not(:empty){border-top:1px solid var(--line);padding-top:10px}.calc .big{font-size:1.15rem;font-weight:800}.calc ul{padding-left:1.2em;margin:.4em 0}
 .pills{display:flex;flex-wrap:wrap;gap:8px}.pills a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:#fff;text-decoration:none}"""
 CSS = _css()
 
@@ -75,7 +78,8 @@ def count_dirs(base, pat):
 SIM_IDS = ["dtz", "lid", "telc-b1", "telc-b2", "dtb-b1", "dtb-b2"]
 COUNTS = {f"sims:{i}": count_dirs("simulation", re.escape(i) + r"(-\d+)?") for i in SIM_IDS}
 COUNTS["n:sims"] = sum(COUNTS[f"sims:{i}"] for i in SIM_IDS)
-COUNTS["n:grammar"] = count_dirs("grammatik", r"[a-c]\d-.+")
+COUNTS["n:exams"] = COUNTS["n:sims"] - COUNTS["sims:lid"]  # practice exams without the LiD simulation
+COUNTS["n:grammar"] = count_dirs("grammatik", r".+")
 COUNTS["n:lessons"] = count_dirs("lektion", r"[a-z0-9-]+")
 _dv = json.loads(subprocess.run(["node", "-e", "global.window=global;require('./verben-data.js');require('./diktat-data.js');require('./berufe-data.js');process.stdout.write(JSON.stringify([DM.verben.length,Object.values(DM.diktat).reduce((n,l)=>n+l.length,0),DM.berufe.list.length]))"], cwd=R, capture_output=True, text=True, check=True).stdout)
 COUNTS["n:verbs"], COUNTS["n:diktat"], COUNTS["n:berufe"] = _dv  # numbers of verbs, dictation sentences and professions, always from the data
@@ -171,9 +175,10 @@ def write(path, title, desc, body, crumbs, og, ld):
 {ldh}
 <style>{CSS}</style>
 </head><body>
-<header><a class="brand" href="/">Deutsch <i>mit Dennis</i></a><a href="/#start">Zur Lern-App →</a></header>
+{HEADER}
 <main><nav class="crumbs" aria-label="Brotkrumen">{nav}</nav>
 {body}
+{report_line(url)}
 </main>
 <footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/pruefung/">Prüfung</a><a href="/simulation/">Probeprüfungen</a><a href="/{BASE}/">Antworten</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>{e(ENTITY)}, DaZ-Lehrer und lizenziertem Prüfer für DTZ, telc und DTB. Kostenlos, ohne Anmeldung.</footer>
 </body></html>
@@ -185,6 +190,33 @@ def write(path, title, desc, body, crumbs, og, ld):
 
 def is_ext(h):
     return h.startswith("http")
+
+def dtz_calculator():
+    """Points calculator for /antworten/dtz-punkte-b1-bestehen/. All limits are read from pruefung-fakten.js;
+    the script stops if the wording there changes."""
+    res, new = FX["dtz"]["blocks"][1], FX["dtz"]["blocks"][2]
+    lim = {}
+    for key, i, label in (("hl", 1, "Hören/Lesen"), ("sc", 2, "Schreiben"), ("sp", 3, "Sprechen")):
+        m = re.fullmatch(rf"B1 (?:in|im) {label}: (\d+)–(\d+) Punkte\. A2: (\d+)–[\d,]+ Punkte\.", res["list"][i])
+        assert m, f"DTZ calculator: thresholds changed: {res['list'][i]}"
+        b1, top, a2 = map(int, m.groups())
+        lim[key] = {"label": label, "b1": b1, "max": top, "a2": a2}
+    rule = res["list"][4]
+    assert "B1 im Sprechen und B1 in einem schriftlichen Teil" in rule and "mindestens A2" in rule, f"DTZ calculator: rule changed: {rule}"
+    assert "auch der dritte Teil mindestens A2" in new["list"][1], f"DTZ calculator: rule changed: {new['list'][1]}"
+    fields = "".join(
+        f'<p><label for="pr-{k}">{e(x["label"])} <span class="small">(0–{x["max"]} Punkte)</span></label>'
+        f'<input id="pr-{k}" name="{k}" type="text" inputmode="decimal" autocomplete="off" maxlength="5" '
+        f'data-label="{e(x["label"])}" data-a2="{x["a2"]}" data-b1="{x["b1"]}" data-max="{x["max"]}"></p>'
+        for k, x in lim.items())
+    line, _ = src_line(["dtz.blocks.1", "dtz.blocks.2"])
+    return f"""<h2>Punkterechner: Reicht das für B1?</h2>
+<noscript><p class="small">Der Rechner braucht JavaScript. Die Punktgrenzen stehen in der Tabelle oben.</p></noscript>
+<form id="punkterechner" class="calc" novalidate hidden>{fields}
+<div id="pr-out" role="status" aria-live="polite"></div></form>
+<p class="small">Nur eine Schätzung, ohne Gewähr. Verbindlich ist das offizielle Ergebnis deiner Prüfung. {line}</p>
+<script defer src="/punkte-rechner.js?v=20261222a"></script>"""
+
 
 def build(p):
     slug = p["slug"]
@@ -272,6 +304,7 @@ def build(p):
 <table class="facts"><caption>Stand: {e(stand)} · Zahlen nur aus den genannten Quellen</caption>{"".join(rows)}</table>
 {'<p class="small"><b>Wichtig:</b> ' + e(LEGAL) + '</p>' if p.get("legal") else ''}
 {steps}
+{dtz_calculator() if slug == "dtz-punkte-b1-bestehen" else ""}
 <h2>So übst du hier</h2>
 <ul class="grid">{"".join(prac)}</ul>
 {states}
@@ -360,6 +393,8 @@ else:
     anchor = "## Über mich"
     txt = txt.replace(anchor, block + NL * 2 + anchor, 1) if anchor in txt else txt.rstrip() + NL * 2 + block + NL
 txt = re.sub(r"^- \d+ Antwortseiten zu häufigen Fragen$", f"- {len(done)} Antwortseiten zu häufigen Fragen", txt, flags=re.M)
+exams = ", ".join(f"{n} {COUNTS['sims:' + i]}" for i, n in (("dtz", "DTZ"), ("telc-b1", "telc B1"), ("telc-b2", "telc B2"), ("dtb-b1", "DTB B1"), ("dtb-b2", "DTB B2")))
+txt = re.sub(r"^- \d+ Probeprüfungen.*$", f"- {COUNTS['n:exams']} Probeprüfungen ({exams}), dazu die LiD-Simulation", txt, flags=re.M)
 txt = replace_block(txt, facts_block())  # G3: short exam facts block (Stand + Quelle per line), see tools/llms_facts.py
 old_txt = open(LLMS, encoding="utf-8").read()
 DATE_RE = re.compile(r"^Zuletzt aktualisiert: [0-9.]+$", re.M)

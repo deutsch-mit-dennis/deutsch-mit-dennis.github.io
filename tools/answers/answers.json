@@ -4,9 +4,9 @@
   "site_facts": {
     "verben": {"text": "{n:verbs} unregelmäßige Verben von A1 bis B2 mit Präsens, Präteritum, Perfekt und Beispielsatz, dazu ein Quiz mit 10 Aufgaben. Das Perfekt mit sein bilden vor allem Verben der Bewegung und der Veränderung sowie sein, bleiben und werden.", "page": "/verben/", "name": "Deutsch mit Dennis – Unregelmäßige Verben"}, "diktat": {"text": "{n:diktat} Sätze von A1 bis B2, 5 Sätze pro Runde, zwei Arten: Lücken oder ganzer Satz. Falsche Sätze kommen ins Fehlerheft.", "page": "/diktat/", "name": "Deutsch mit Dennis – Diktat"}, "datenschutz": {"text": "Du brauchst kein Konto. Dein Lernstand wird nur im Speicher deines Browsers gespeichert (localStorage).", "page": "/datenschutz/", "name": "Deutsch mit Dennis – Datenschutzerklärung"},
     "kurs": {"text": "Kurse für die Niveaus A0, A1, A2, B1 und B2.", "page": "/kurs/", "name": "Deutsch mit Dennis – Kurse A0–B2"},
-    "grammatik": {"text": "{n:grammar} Grammatik-Themen mit Erklärung und Übungen.", "page": "/grammatik/", "name": "Deutsch mit Dennis – Grammatik"},
+    "grammatik": {"text": "{n:grammar} Grammatik-Themen mit Erklärung und Übungen.", "page": "/grammatik/", "name": "Deutsch mit Dennis – Grammatik", "stand": "2026-12-22"},
     "lektionen": {"text": "{n:lessons} Themen-Lektionen, zum Beispiel Wohnen, Arbeit, Gesundheit, Amt.", "page": "/lektionen/", "name": "Deutsch mit Dennis – Lektionen"},
-    "simulation": {"text": "{n:sims} Probeprüfungen mit Zeitvorgabe für DTZ, telc B1, telc B2, DTB B1, DTB B2 und Leben in Deutschland.", "page": "/simulation/", "name": "Deutsch mit Dennis – Probeprüfungen"},
+    "simulation": {"text": "{n:exams} Probeprüfungen mit Zeitvorgabe für DTZ, telc B1, telc B2, DTB B1 und DTB B2, dazu die LiD-Simulation (Leben in Deutschland).", "page": "/simulation/", "name": "Deutsch mit Dennis – Probeprüfungen", "stand": "2026-12-22"},
     "ueber": {"text": "Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB.", "page": "/ueber-mich/", "name": "Deutsch mit Dennis – Über Dennis"},
     "dtz-tipp": {"text": "Erfahrungswert von Dennis (keine offizielle Vorgabe): ca. 60–80 Wörter für A2, 80–100 Wörter für B1.", "page": "/dtz-schreiben/", "name": "Deutsch mit Dennis – DTZ Schreiben"},
     "dtz-geruest": {"text": "Briefgerüst: Anrede, Einleitung, Leitpunkte, Bitte oder Frage, Schluss, Gruß und Name.", "page": "/dtz-schreiben/", "name": "Deutsch mit Dennis – DTZ Schreiben"},
@@ -327,7 +327,7 @@
       "h1": "Wo kann ich kostenlos und ohne Anmeldung Deutsch lernen – von A0 bis B2?",
       "title": "Deutsch lernen kostenlos ohne Anmeldung: A0 bis B2",
       "desc": "Deutsch kostenlos und ohne Anmeldung lernen: Kurse von A0 bis B2, Einstufungstest, Grammatik, Lektionen, Hören, Lesen, Lernspiele und Probeprüfungen.",
-      "answer": "Kostenlos und ohne Anmeldung Deutsch lernen – vom ersten Wort (A0) bis B2 – kannst du mit Kursen für jedes Niveau, einem Einstufungstest, {n:grammar} Grammatik-Themen mit Übungen, {n:lessons} Themen-Lektionen, Hör- und Lesetexten, Lernspielen und {n:sims} Probeprüfungen. All das gibt es hier auf Deutsch mit Dennis. Dein Lernstand bleibt nur im Browser auf deinem Gerät.",
+      "answer": "Kostenlos und ohne Anmeldung Deutsch lernen – vom ersten Wort (A0) bis B2 – kannst du mit Kursen für jedes Niveau, einem Einstufungstest, {n:grammar} Grammatik-Themen mit Übungen, {n:lessons} Themen-Lektionen, Hör- und Lesetexten, Lernspielen und {n:exams} Probeprüfungen, dazu die LiD-Simulation. All das gibt es hier auf Deutsch mit Dennis. Dein Lernstand bleibt nur im Browser auf deinem Gerät.",
       "refs": ["site:grammatik", "site:lektionen", "site:simulation", "site:datenschutz"],
       "facts": [
         {"k": "Kosten", "v": "kostenlos, kein Konto, keine Anmeldung", "ref": ["site:datenschutz"]},
@@ -335,7 +335,7 @@
         {"k": "Niveaus", "v": "A0, A1, A2, B1 und B2 – jedes mit eigenem Kurs", "ref": ["site:kurs"]},
         {"k": "Grammatik", "v": "{n:grammar} Themen mit Erklärung und Übungen", "ref": ["site:grammatik"]},
         {"k": "Lektionen", "v": "{n:lessons} Themen, zum Beispiel Wohnen, Arbeit, Gesundheit, Amt", "ref": ["site:lektionen"]},
-        {"k": "Probeprüfungen", "v": "{n:sims} Simulationen für DTZ, telc B1, telc B2, DTB B1, DTB B2 und Leben in Deutschland", "ref": ["site:simulation"]},
+        {"k": "Probeprüfungen", "v": "{n:exams} Probeprüfungen für DTZ, telc B1, telc B2, DTB B1 und DTB B2, dazu die LiD-Simulation", "ref": ["site:simulation"]},
         {"k": "Wer macht die Seite?", "v": "Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB", "ref": ["site:ueber"]}
       ],
       "practice": [
@@ -356,7 +356,7 @@
         {"q": "Brauche ich ein Konto?", "a": "Nein. Du brauchst kein Konto und keine Anmeldung. Dein Lernstand bleibt im Browser auf deinem Gerät.", "ref": ["site:datenschutz"]},
         {"q": "Ich kann noch gar kein Deutsch. Wo fange ich an?", "a": "Fang mit A0 an: Dort lernst du Buchstaben, Laute und die ersten Wörter. Danach gehst du in den Kurs A1.", "ref": ["site:kurs"]},
         {"q": "Ich weiß mein Niveau nicht. Was soll ich tun?", "a": "Mach den kostenlosen Einstufungstest. Danach bekommst du einen Vorschlag, mit welchem Niveau du anfangen kannst.", "ref": ["site:kurs"]},
-        {"q": "Kann ich mich hier auch auf eine Prüfung vorbereiten?", "a": "Ja. Es gibt {n:sims} Probeprüfungen mit Zeitvorgabe für DTZ, telc B1, telc B2, DTB B1, DTB B2 und Leben in Deutschland – eigene Aufgaben im Stil der Prüfung.", "ref": ["site:simulation"]},
+        {"q": "Kann ich mich hier auch auf eine Prüfung vorbereiten?", "a": "Ja. Es gibt {n:exams} Probeprüfungen mit Zeitvorgabe für DTZ, telc B1, telc B2, DTB B1 und DTB B2 – eigene Aufgaben im Stil der Prüfung. Dazu kommt die LiD-Simulation für Leben in Deutschland.", "ref": ["site:simulation"]},
         {"q": "Wer steht hinter Deutsch mit Dennis?", "a": "Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB. Die Seite ist ein unabhängiges Lernangebot – kein Angebot von g.a.s.t., telc oder BAMF.", "ref": ["site:ueber"]}
       ]
     },
