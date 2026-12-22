@@ -3,8 +3,7 @@
   if (!window.DMGame) return;
   const SECONDS = 60,
     LIVES = 3,
-    OK_MS = 1100,
-    BAD_MS = 2100;
+    OK_MS = 1100;
   const SAY = []; // no speech needed in this game
   const ENDS = ["e", "en", "er", "es", "em"];
   const KEYS = { e: "e", n: "en", r: "er", s: "es", m: "em" };
@@ -429,7 +428,10 @@
         wait = null,
         clock = null,
         cur = null,
-        shown = 0;
+        shown = 0,
+        right = 0,
+        wrongN = 0,
+        rest = SECONDS;
       const live = () => api.el.isConnected;
 
       const onKey = (e) => {
@@ -466,6 +468,7 @@
           api.finish({
             score,
             max: 0,
+            rate: shown ? right / Math.max(1, right + wrongN) : null,
             wrong: wrong.map(({ correct, tip }) => ({ correct, tip })),
           });
       }
@@ -517,9 +520,11 @@
         });
         if (ok) {
           streak++;
+          right++;
           score += streak >= 3 ? 2 : 1;
         } else {
           streak = 0;
+          wrongN++;
           lives--;
           b.classList.add("is-wrong");
           if (!wrong.some((w) => w.correct === it.correct))
@@ -544,13 +549,29 @@
             ? `<b>Richtig!${streak >= 3 ? " 🔥 doppelte Punkte" : ""}</b><span>${esc(it.tip)}</span>`
             : `<b>Richtig ist: ${esc(it.stem + it.end)}</b><span>${esc(it.tip)}</span>`,
         );
-        if (lives <= 0) {
-          clock?.stop();
-          wait = setTimeout(end, BAD_MS);
+        if (ok) {
+          wait = setTimeout(show, OK_MS);
           return;
         }
-        wait = setTimeout(show, ok ? OK_MS : BAD_MS);
+        // mistake: the clock stops until the learner has read the rule and taps on
+        clock?.stop();
+        if (lives <= 0) return api.next("Ergebnis ansehen", end);
+        api.next("Weiter", () => {
+          startClock();
+          show();
+        });
       }
+
+      const startClock = () => {
+        clock = api.timer(
+          rest,
+          (r) => {
+            rest = r;
+            api.hud({ time: r, progress: (SECONDS - r) / SECONDS });
+          },
+          end,
+        );
+      };
 
       // short countdown, then the clock starts
       api.hud({ score: 0, lives, maxLives: LIVES, time: SECONDS, progress: 0 });
@@ -563,11 +584,7 @@
           wait = setTimeout(tick, 600);
           return;
         }
-        clock = api.timer(
-          SECONDS,
-          (r) => api.hud({ time: r, progress: (SECONDS - r) / SECONDS }),
-          end,
-        );
+        startClock();
         show();
       };
       tick();

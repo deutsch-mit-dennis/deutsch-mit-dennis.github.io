@@ -7,7 +7,7 @@
     st.id = 'sp-memory-css';
     st.textContent = `
 .sp-memory-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;color:#5b6680;font-weight:700;font-size:15px}
-.sp-memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(5px,1.6vw,10px);max-width:520px;margin:0 auto}
+.sp-memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(5px,1.6vw,10px);max-width:min(520px,calc(100dvh - 210px));margin:0 auto}
 .sp-memory-card{position:relative;aspect-ratio:1/1;min-height:44px;padding:0;border:0;background:none;cursor:pointer;perspective:600px;border-radius:14px;-webkit-tap-highlight-color:transparent}
 .sp-memory-card:focus-visible{outline:3px solid var(--dm-tinte);outline-offset:3px}
 .sp-memory-in{position:absolute;inset:0;transition:transform .38s ease;transform-style:preserve-3d}
@@ -100,6 +100,7 @@
       btns.forEach(b => b.onclick = () => {
         const n = +b.dataset.n, c = cards[n];
         if (lock || done || b.classList.contains('is-open')) return;
+        if (!moves && !open.length && innerWidth <= 900) api.frame?.(); // phones: the whole grid on the screen from the first card on
         startClock();
         b.classList.add('is-open'); b.setAttribute('aria-label', label(c));
         open.push(n);
