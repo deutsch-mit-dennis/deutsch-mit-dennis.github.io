@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "a1-17-darf-ich-das",
+  "level": "A1",
+  "title": "Darf ich das?",
+  "theme": "Neu im Haus: Hausordnung, Nachbarn und Regeln",
+  "grammar": "Modalverben dürfen und müssen mit Satzklammer (Darf ich hier rauchen? Ich muss die Treppe putzen.); nicht dürfen = verboten, nicht müssen = nicht nötig",
+  "intro": "Neu im Haus – und viele Fragen! Was darf man hier? Was muss man machen? Herr Kaya wohnt nebenan und hilft gern. In diesem Lied übst du dürfen und müssen.",
+  "lyrics": "[Verse 1]\nIch bin neu in diesem Haus,\nich packe meine Taschen aus.\nHerr Kaya wohnt gleich nebenan,\ner zeigt mir alles – wir fangen an!\n\n[Chorus]\nDarf ich hier rauchen? – Nein, hier nicht!\nMuss ich etwas ausmachen? – Ja, das Licht!\nDarf ich hier feiern? – Ja, bis zehn!\nDann muss es leise sein. – Das kann ich verstehen!\n\n[Verse 2]\nDas Fahrrad darf im Keller stehen,\nden Keller darf ich gleich mal sehen.\nPapier muss in die blaue Tonne,\nwir dürfen in den Garten, in die Sonne.\nIm Hof dürfen die Kinder spielen,\nam Nachmittag – es sind so viele!\n\n[Chorus]\nDarf ich hier rauchen? – Nein, hier nicht!\nMuss ich etwas ausmachen? – Ja, das Licht!\nDarf ich hier feiern? – Ja, bis zehn!\nDann muss es leise sein. – Das kann ich verstehen!\n\n[Verse 3]\nAm Samstag muss ich die Treppe putzen,\nam Sonntag muss ich gar nichts tun.\nDa ist es still in unserem Haus,\nda schlafen wir am Morgen aus.\n\n[Bridge]\nIch darf, du darfst, er darf, sie darf,\nwir dürfen, ihr dürft – das ist nicht schwer!\nIch muss, du musst, er muss, sie muss,\nwir müssen, ihr müsst – noch einmal, bitte sehr!\n\n[Chorus]\nDarf ich hier rauchen? – Nein, hier nicht!\nMuss ich etwas ausmachen? – Ja, das Licht!\nDarf ich hier feiern? – Ja, bis zehn!\nDann muss es leise sein. – Das kann ich verstehen!\n\n[Outro]\nHerr Kaya, darf ich Sie einladen?\n– Ja, gern! Muss ich etwas mitbringen?\n– Nein, Sie müssen nichts mitbringen.\nSie müssen nur kommen!",
+  "vocab": [
+   [
+    "dürfen (ich darf, du darfst)",
+    "Es ist erlaubt. Es ist okay."
+   ],
+   [
+    "müssen (ich muss, du musst)",
+    "Es ist nötig. Es geht nicht anders."
+   ],
+   [
+    "auspacken (ich packe … aus)",
+    "Dinge aus der Tasche oder aus dem Koffer nehmen"
+   ],
+   [
+    "nebenan",
+    "direkt neben der eigenen Wohnung"
+   ],
+   [
+    "ausmachen (ich mache … aus)",
+    "das Licht oder den Fernseher auf „aus“ stellen"
+   ],
+   [
+    "leise",
+    "nicht laut"
+   ],
+   [
+    "der Keller, die Keller",
+    "ein Raum ganz unten im Haus, unter der Erde"
+   ],
+   [
+    "die Tonne, die Tonnen",
+    "Da kommt der Müll hinein, z. B. Papier."
+   ],
+   [
+    "der Hof, die Höfe",
+    "ein Platz draußen, direkt am Haus"
+   ],
+   [
+    "die Treppe, die Treppen",
+    "Auf ihr geht man im Haus nach oben und nach unten."
+   ]
+  ],
+  "tf": [
+   [
+    "Herr Kaya wohnt nebenan.",
+    true,
+    ""
+   ],
+   [
+    "Man darf im Haus bis zwölf Uhr feiern.",
+    false,
+    "Man darf bis zehn Uhr feiern. Dann muss es leise sein."
+   ],
+   [
+    "Das Fahrrad darf im Keller stehen.",
+    true,
+    ""
+   ],
+   [
+    "Die Person muss am Sonntag die Treppe putzen.",
+    false,
+    "Sie muss die Treppe am Samstag putzen. Am Sonntag muss sie nichts tun."
+   ],
+   [
+    "Herr Kaya muss nichts mitbringen.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Playful funk-pop, 104 BPM, male and female duet, question and answer, slap bass, clean guitar, claps. German lyrics, very clear slow diction, simple catchy chorus.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "ich packe meine ___ aus.",
+    "Muss ich etwas ausmachen? – Ja, das ___!",
+    "Papier muss in die ___ Tonne,",
+    "Im Hof dürfen die ___ spielen,",
+    "Am Samstag muss ich die ___ putzen,"
+   ],
+   "solutions": [
+    "Taschen",
+    "Licht",
+    "blaue",
+    "Kinder",
+    "Treppe"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – dürfen und müssen",
+   "instruction": "Ergänze das Verb in der richtigen Form. dürfen: ich darf, du darfst, er/sie/man darf, wir dürfen, ihr dürft, sie/Sie dürfen. müssen: ich muss, du musst, er/sie/man muss, wir müssen, ihr müsst, sie/Sie müssen.",
+   "items": [
+    "Hier ___ man nicht rauchen. (dürfen)",
+    "Ich ___ am Samstag die Treppe putzen. (müssen)",
+    "Die Kinder ___ im Hof spielen. (dürfen)",
+    "Du ___ das Licht ausmachen. (müssen)",
+    "___ du heute länger bleiben? (dürfen)",
+    "Wir ___ nach zehn Uhr leise sein. (müssen)"
+   ],
+   "solutions": [
+    "Hier darf man nicht rauchen.",
+    "Ich muss am Samstag die Treppe putzen.",
+    "Die Kinder dürfen im Hof spielen.",
+    "Du musst das Licht ausmachen.",
+    "Darfst du heute länger bleiben?",
+    "Wir müssen nach zehn Uhr leise sein."
+   ]
+  },
+  "suno": "498fc09e-3318-4182-b59d-9a83454ea58e"
+ },
+ {
+  "id": "a1-18-von-acht-bis-zwoelf",
+  "level": "A1",
+  "title": "Von acht bis zwölf",
+  "theme": "Einen Termin machen: Anruf in der Zahnarztpraxis, Öffnungszeiten",
+  "grammar": "Temporale Präpositionen: um + Uhrzeit (um acht), am + Tag oder Tageszeit (am Freitag, am Morgen), von … bis (von acht bis zwölf, von Montag bis Freitag)",
+  "intro": "Der Zahn tut weh! Jan ruft in der Praxis an und braucht einen Termin. Aber wann hat er Zeit? In diesem Lied übst du um, am und von … bis.",
+  "lyrics": "[Verse 1]\nMein Zahn tut weh, ich rufe an:\n„Guten Morgen! Hier ist Jan Baran.\nIch brauche bitte einen Termin.\nWann haben Sie geöffnet? Wann?“\n\n[Chorus]\nVon acht bis zwölf, von zwei bis sechs,\nvon Montag bis Freitag sind wir da!\nAm Morgen, am Mittag, am Nachmittag –\nwann haben Sie Zeit? – Moment … ach ja!\n\n[Verse 2]\n„Am Montag um neun? Haben Sie da Zeit?“\n„Am Montag arbeite ich, es tut mir leid.“\n„Am Dienstag um zehn?“ – „Das geht leider nicht,\nvon neun bis eins habe ich Unterricht.“\n\n[Chorus]\nVon acht bis zwölf, von zwei bis sechs,\nvon Montag bis Freitag sind wir da!\nAm Morgen, am Mittag, am Nachmittag –\nwann haben Sie Zeit? – Moment … ach ja!\n\n[Verse 3]\n„Am Mittwoch um drei?“ – „Da hole ich\ndie Kinder ab, das geht leider nicht.“\n„Am Freitag um acht?“ – „Ja, da habe ich frei!\nAm Freitag um acht – ich komme vorbei!“\n\n[Bridge]\nUm sagt die Uhr: um acht, um zehn.\nAm sagt der Tag: am Freitag, wie schön!\nVon und bis, das ist doch klar:\nvon acht bis zwölf – wir sind für Sie da!\n\n[Chorus]\nVon acht bis zwölf, von zwei bis sechs,\nvon Montag bis Freitag sind wir da!\nAm Morgen, am Mittag, am Nachmittag –\nwann haben Sie Zeit? – Moment … ach ja!\n\n[Outro]\nAm Freitag um acht bin ich pünktlich da.\nUnd mein Zahn? Der tut nicht mehr weh. Hurra!",
+  "vocab": [
+   [
+    "der Zahn, die Zähne",
+    "Er ist weiß und im Mund. Damit isst man."
+   ],
+   [
+    "wehtun (er tut weh)",
+    "Schmerzen machen"
+   ],
+   [
+    "anrufen (ich rufe an)",
+    "mit dem Telefon mit einer Person sprechen"
+   ],
+   [
+    "der Termin, die Termine",
+    "ein Tag und eine Uhrzeit, z. B. beim Arzt"
+   ],
+   [
+    "geöffnet",
+    "offen, nicht geschlossen"
+   ],
+   [
+    "Es tut mir leid.",
+    "Entschuldigung!"
+   ],
+   [
+    "der Unterricht",
+    "Die Lehrerin oder der Lehrer ist da und man lernt zusammen."
+   ],
+   [
+    "abholen (ich hole … ab)",
+    "zu einer Person gehen und sie mitnehmen, z. B. aus der Kita"
+   ],
+   [
+    "frei haben (ich habe frei)",
+    "nicht arbeiten müssen"
+   ],
+   [
+    "vorbeikommen (ich komme vorbei)",
+    "kurz zu einer Person oder an einen Ort kommen"
+   ]
+  ],
+  "tf": [
+   [
+    "Die Praxis ist von Montag bis Freitag geöffnet.",
+    true,
+    ""
+   ],
+   [
+    "Am Montag hat Jan Zeit.",
+    false,
+    "Am Montag arbeitet er."
+   ],
+   [
+    "Am Dienstag hat Jan Unterricht.",
+    true,
+    ""
+   ],
+   [
+    "Am Mittwoch um drei geht Jan einkaufen.",
+    false,
+    "Er holt die Kinder ab."
+   ],
+   [
+    "Jan hat am Freitag um acht einen Termin.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Upbeat retro synth-pop, 108 BPM, male lead (caller Jan), friendly female replies (receptionist) and chorus, phone ring intro, bright synths, drum machine. German lyrics, very clear slow diction.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Mein ___ tut weh, ich rufe an:",
+    "Ich brauche bitte einen ___.",
+    "von neun bis eins habe ich ___.",
+    "„Am ___ um drei?“ – „Da hole ich",
+    "Am Freitag um acht bin ich ___ da."
+   ],
+   "solutions": [
+    "Zahn",
+    "Termin",
+    "Unterricht",
+    "Mittwoch",
+    "pünktlich"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – um, am oder von … bis?",
+   "instruction": "Ergänze um, am, von oder bis. Uhrzeit: um acht Uhr. Tag und Tageszeit: am Freitag, am Morgen. Anfang und Ende: von acht bis zwölf Uhr.",
+   "items": [
+    "Ich habe ___ Freitag einen Termin.",
+    "Ich stehe immer ___ sechs Uhr auf.",
+    "Die Praxis ist von acht ___ zwölf Uhr geöffnet.",
+    "Der Unterricht geht ___ neun bis ein Uhr.",
+    "Was machst du ___ Wochenende?",
+    "___ wie viel Uhr beginnt der Film?"
+   ],
+   "solutions": [
+    "Ich habe am Freitag einen Termin.",
+    "Ich stehe immer um sechs Uhr auf.",
+    "Die Praxis ist von acht bis zwölf Uhr geöffnet.",
+    "Der Unterricht geht von neun bis ein Uhr.",
+    "Was machst du am Wochenende?",
+    "Um wie viel Uhr beginnt der Film?"
+   ]
+  },
+  "suno": "83b77b56-1999-4fd6-93e7-6fcd96e18a75"
+ },
+ {
+  "id": "a1-19-wo-warst-du-gestern",
+  "level": "A1",
+  "title": "Wo warst du gestern?",
+  "theme": "Krank und nicht im Kurs: nachfragen und von gestern erzählen",
+  "grammar": "Präteritum von sein und haben (ich war, du warst, wir waren; ich hatte, du hattest, wir hatten)",
+  "intro": "Gestern war ein Stuhl im Deutschkurs leer. Wo warst du? In diesem Lied fragt eine Person nach und die andere erzählt. Du übst die Vergangenheit: ich war, ich hatte.",
+  "lyrics": "[Verse 1]\nEs war neun Uhr, die Tür war zu,\ndein Stuhl war leer – und wo warst du?\nWir hatten gestern Unterricht,\nund alle waren da, nur du nicht.\n\n[Chorus]\nWo warst du? Wo warst du? – Ich war krank.\nIch hatte Fieber, ich war im Bett.\nUnd heute? Und heute? – Alles gut, Gott sei Dank!\nDu fragst nach mir, das ist so nett!\n\n[Verse 2]\nAm Morgen war mein Kopf so heiß,\nmeine Hände waren kalt wie Eis.\nIch hatte Durst, ich hatte Tee,\nund draußen war so viel Schnee.\n\n[Chorus]\nWo warst du? Wo warst du? – Ich war krank.\nIch hatte Fieber, ich war im Bett.\nUnd heute? Und heute? – Alles gut, Gott sei Dank!\nDu fragst nach mir, das ist so nett!\n\n[Verse 3]\nMeine Schwester hatte am Abend frei,\nsie hatte Suppe und Obst dabei.\nDie Suppe war heiß, die Suppe war gut,\nund heute habe ich wieder Mut.\n\n[Bridge]\nIch war, du warst, er war, sie war,\nwir waren, ihr wart – und alle waren da!\nIch hatte, du hattest, er hatte – und dann?\nWir hatten, ihr hattet – jetzt bist du dran!\n\n[Chorus]\nWo warst du? Wo warst du? – Ich war krank.\nIch hatte Fieber, ich war im Bett.\nUnd heute? Und heute? – Alles gut, Gott sei Dank!\nDu fragst nach mir, das ist so nett!\n\n[Outro]\nGestern war gestern, heute bist du hier.\nDein Stuhl ist nicht leer – er ist neben mir.",
+  "vocab": [
+   [
+    "gestern",
+    "der Tag vor heute"
+   ],
+   [
+    "der Stuhl, die Stühle",
+    "Darauf sitzt man."
+   ],
+   [
+    "leer",
+    "Niemand ist da. / Nichts ist da."
+   ],
+   [
+    "krank",
+    "nicht gesund"
+   ],
+   [
+    "das Fieber",
+    "Der Körper ist zu heiß, z. B. neununddreißig Grad."
+   ],
+   [
+    "Gott sei Dank!",
+    "Zum Glück! Ich bin froh."
+   ],
+   [
+    "nach einer Person fragen",
+    "wissen wollen: Wie geht es ihr? Wo ist sie?"
+   ],
+   [
+    "das Eis",
+    "Wasser, sehr kalt und hart"
+   ],
+   [
+    "der Mut",
+    "Man hat keine Angst und denkt: Ich schaffe das!"
+   ],
+   [
+    "Du bist dran!",
+    "Jetzt kommst du! Jetzt sprichst oder spielst du."
+   ]
+  ],
+  "tf": [
+   [
+    "Gestern war Unterricht.",
+    true,
+    ""
+   ],
+   [
+    "Die kranke Person war gestern im Kurs.",
+    false,
+    "Sie war zu Hause im Bett."
+   ],
+   [
+    "Die kranke Person hatte Fieber.",
+    true,
+    ""
+   ],
+   [
+    "Der Bruder hatte Suppe und Obst dabei.",
+    false,
+    "Die Schwester hatte Suppe und Obst dabei."
+   ],
+   [
+    "Heute ist die Person wieder im Kurs.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Warm acoustic soul-folk, 88 BPM, gentle male and female duet, fingerpicked guitar, soft piano, cello, brushes. German lyrics, very clear slow diction, tender memorable chorus.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Es war neun Uhr, die ___ war zu,",
+    "Ich hatte ___, ich war im Bett.",
+    "Am Morgen war mein ___ so heiß,",
+    "und draußen war so viel ___.",
+    "Meine ___ hatte am Abend frei,"
+   ],
+   "solutions": [
+    "Tür",
+    "Fieber",
+    "Kopf",
+    "Schnee",
+    "Schwester"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – war und hatte",
+   "instruction": "Schreib das Verb im Präteritum. sein: ich war, du warst, er/sie war, wir waren, ihr wart, sie/Sie waren. haben: ich hatte, du hattest, er/sie hatte, wir hatten, ihr hattet, sie/Sie hatten.",
+   "items": [
+    "Wo ___ du gestern? (sein)",
+    "Ich ___ gestern Fieber. (haben)",
+    "Wir ___ am Montag im Kurs. (sein)",
+    "___ du gestern Zeit? (haben)",
+    "Meine Schwester ___ am Abend bei mir. (sein)",
+    "Die Kinder ___ großen Hunger. (haben)"
+   ],
+   "solutions": [
+    "Wo warst du gestern?",
+    "Ich hatte gestern Fieber.",
+    "Wir waren am Montag im Kurs.",
+    "Hattest du gestern Zeit?",
+    "Meine Schwester war am Abend bei mir.",
+    "Die Kinder hatten großen Hunger."
+   ]
+  },
+  "suno": "eedce661-1b5c-47b1-a766-f9a5ec45b69d"
+ },
+ {
+  "id": "a2-17-hat-jemand-licht",
+  "level": "A2",
+  "title": "Hat jemand Licht?",
+  "theme": "Stromausfall im Haus: Nachbarn kennenlernen und einander helfen",
+  "grammar": "Indefinitpronomen jemand – niemand (Personen) und etwas – nichts (Sachen); im Akkusativ: jemanden, niemanden (Ich kannte niemanden im Haus.)",
+  "intro": "Sonntagabend, der Strom ist weg und das ganze Haus ist dunkel. Hat jemand Licht? Mit diesem Lied übst du jemand und niemand, etwas und nichts – und lernst nebenbei die Nachbarn kennen.",
+  "lyrics": "[Verse 1]\nSonntagabend, kurz nach acht,\nich koche Suppe, das Radio spielt.\nPlötzlich ist alles dunkel und still:\nkein Licht, kein Ton – der Strom ist weg.\nIch mache leise die Wohnungstür auf,\nich sehe nichts im Treppenhaus.\nIch höre etwas. Sind das Schritte?\nUnd dann rufe ich ganz laut:\n\n[Chorus]\nHat jemand Licht? Hat jemand Licht?\nIch höre etwas, aber ich sehe nichts!\nIst jemand hier? Ist niemand hier?\nDa öffnet jemand eine Tür.\nHat jemand Licht? Hat jemand Licht?\nDa kommt jemand mit Kerzen raus.\nEben war hier noch niemand,\njetzt lacht das ganze Haus!\n\n[Verse 2]\nFrau Yilmaz hat eine Taschenlampe,\nHerr Krause bringt Kerzen mit.\nJemand holt Stühle, jemand holt Decken,\nund ich hole meine Suppe und Brot.\nZwei Jahre wohne ich schon hier,\naber ich kannte niemanden im Haus.\nHeute sitzen wir auf der Treppe,\nund jemand packt die Gitarre aus.\n\n[Chorus]\nHat jemand Licht? Hat jemand Licht?\nIch höre etwas, aber ich sehe nichts!\nIst jemand hier? Ist niemand hier?\nDa öffnet jemand eine Tür.\nHat jemand Licht? Hat jemand Licht?\nDa kommt jemand mit Kerzen raus.\nEben war hier noch niemand,\njetzt lacht das ganze Haus!\n\n[Bridge]\nMöchte jemand etwas essen?\n– Ja, gern! Ich habe noch nichts gegessen.\nMöchte jemand etwas trinken?\n– Nein, danke, ich brauche nichts.\nEtwas oder nichts, jemand oder niemand:\nHeute ist hier niemand allein.\n\n[Chorus]\nHat jemand Licht? Hat jemand Licht?\nIch höre etwas, aber ich sehe nichts!\nIst jemand hier? Ist niemand hier?\nDa öffnet jemand eine Tür.\nHat jemand Licht? Hat jemand Licht?\nDa kommt jemand mit Kerzen raus.\nEben war hier noch niemand,\njetzt lacht das ganze Haus!\n\n[Outro]\nUm zehn Uhr ist das Licht wieder an.\nNiemand steht auf, niemand geht.\nUnd dann sagt jemand leise:\n„Macht bitte das Licht wieder aus!“",
+  "vocab": [
+   [
+    "der Strom (nur Singular)",
+    "Lampe, Radio und Computer brauchen ihn. Er kommt aus der Steckdose."
+   ],
+   [
+    "dunkel",
+    "ohne Licht; das Gegenteil von hell"
+   ],
+   [
+    "still",
+    "ganz leise, man hört nichts"
+   ],
+   [
+    "das Treppenhaus, die Treppenhäuser",
+    "Teil vom Haus mit der Treppe. Hier geht man zu den Wohnungen."
+   ],
+   [
+    "der Schritt, die Schritte",
+    "Beim Gehen macht man einen Schritt nach dem anderen."
+   ],
+   [
+    "die Kerze, die Kerzen",
+    "Sie brennt und macht warmes Licht, z. B. auf dem Geburtstagskuchen."
+   ],
+   [
+    "die Taschenlampe, die Taschenlampen",
+    "kleine Lampe für die Hand, mit Batterie oder Akku"
+   ],
+   [
+    "die Decke, die Decken",
+    "Sie ist aus Stoff und hält warm, z. B. im Bett oder auf dem Sofa."
+   ],
+   [
+    "auspacken (packt aus)",
+    "etwas aus einer Tasche oder einem Paket nehmen"
+   ],
+   [
+    "eben",
+    "gerade, vor ganz kurzer Zeit"
+   ]
+  ],
+  "tf": [
+   [
+    "Der Strom ist am Sonntagabend weg.",
+    true,
+    ""
+   ],
+   [
+    "Frau Yilmaz hat eine Taschenlampe.",
+    true,
+    ""
+   ],
+   [
+    "Die Person kannte schon alle Nachbarn im Haus.",
+    false,
+    "Sie kannte niemanden im Haus."
+   ],
+   [
+    "Die Nachbarn sitzen zusammen in der Küche.",
+    false,
+    "Sie sitzen auf der Treppe."
+   ],
+   [
+    "Um zehn Uhr ist das Licht wieder an.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Swinging jazz pop, 112 BPM, warm male lead, finger snaps, upright bass, a cappella intro, group choir in chorus, brass. German lyrics, very clear diction. Playful, cozy.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "ich koche ___, das Radio spielt.",
+    "Da kommt jemand mit ___ raus.",
+    "Jemand holt Stühle, jemand holt ___,",
+    "Heute sitzen wir auf der ___,",
+    "und jemand packt die ___ aus."
+   ],
+   "solutions": [
+    "Suppe",
+    "Kerzen",
+    "Decken",
+    "Treppe",
+    "Gitarre"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – jemand, niemand, etwas oder nichts?",
+   "instruction": "Ergänze jemand, niemand, etwas oder nichts. Personen: jemand (+), niemand (–). Sachen: etwas (+), nichts (–).",
+   "items": [
+    "Da klopft ___ an die Tür. Machst du bitte auf?",
+    "Alle Nachbarn sind im Urlaub. Im Haus ist ___.",
+    "Ich habe großen Hunger. Ich möchte ___ essen.",
+    "Nein, danke, ich bin satt. Ich möchte ___ mehr essen.",
+    "Auf dem Tisch liegt ___. Ist das dein Schlüssel?",
+    "Es ist ganz dunkel. Ich kann gar ___ sehen."
+   ],
+   "solutions": [
+    "Da klopft jemand an die Tür. Machst du bitte auf?",
+    "Alle Nachbarn sind im Urlaub. Im Haus ist niemand.",
+    "Ich habe großen Hunger. Ich möchte etwas essen.",
+    "Nein, danke, ich bin satt. Ich möchte nichts mehr essen.",
+    "Auf dem Tisch liegt etwas. Ist das dein Schlüssel?",
+    "Es ist ganz dunkel. Ich kann gar nichts sehen."
+   ]
+  },
+  "suno": "346f3c1b-d11b-4cbe-b01c-e1b721778eed"
+ },
+ {
+  "id": "a2-18-vergessen-verloren",
+  "level": "A2",
+  "title": "Vergessen, verloren",
+  "theme": "Im Fundbüro: etwas verlieren, nachfragen, beschreiben und wiederbekommen",
+  "grammar": "Perfekt: Partizip II bei trennbaren Verben mit -ge- in der Mitte (angerufen, ausgestiegen, abgegeben, ausgefüllt) und Partizip II ohne ge- (vergessen, verloren, verstanden, telefoniert)",
+  "intro": "Der Bus fährt weiter – und der Rucksack fährt mit! Zum Glück gibt es das Fundbüro. Mit diesem Lied übst du das Perfekt: ich habe angerufen, ich bin ausgestiegen, aber: ich habe vergessen, ich habe verloren.",
+  "lyrics": "[Verse 1]\nIch bin heute zu spät aufgestanden\nund schnell in den Bus eingestiegen.\nIch habe mit meiner Chefin telefoniert\nund den Rucksack auf den Sitz gestellt.\nAm Rathaus bin ich ausgestiegen,\nder Bus ist weitergefahren.\nUnd erst dann habe ich verstanden:\nMein Rucksack fährt allein durch die Stadt!\n\n[Chorus]\nVergessen, verloren – oh nein, oh nein!\nWo kann denn nur mein Rucksack sein?\nIch habe angerufen, ich habe gefragt,\nund eine Frau hat mir gesagt:\n„Vergessen, verloren? Das kommt vor!\nMachen Sie sich keine Sorgen,\nkommen Sie heute oder morgen!“\n\n[Verse 2]\nIm Fundbüro, in Zimmer eins:\n„Guten Tag! Was haben Sie verloren?“\n„Einen Rucksack, dunkelblau und klein.\nIch habe ihn im Bus vergessen.“\n„Und was ist drin?“ – „Ein Schlüssel, ein Heft,\nein Apfel und eine rote Mütze.“\nSie hat ein Formular ausgefüllt\nund lange im Regal gesucht.\n\n[Chorus]\nVergessen, verloren – oh nein, oh nein!\nWo kann denn nur mein Rucksack sein?\nIch habe angerufen, ich habe gefragt,\nund eine Frau hat mir gesagt:\n„Vergessen, verloren? Das kommt vor!\nMachen Sie sich keine Sorgen,\nkommen Sie heute oder morgen!“\n\n[Bridge]\nEine Schülerin hat ihn im Bus gefunden\nund hier im Fundbüro abgegeben.\nIch habe sofort hineingeschaut:\nAlles war da – sogar der Apfel!\n\n[Chorus]\nVergessen, verloren – und wieder da!\nMein Rucksack ist zurück, hurra!\nIch habe mich bedankt, ich habe gelacht\nund zu Hause die Tür aufgemacht.\nVergessen, verloren? Das kommt vor!\nMachen Sie sich keine Sorgen,\nfragen Sie heute und nicht erst morgen!\n\n[Outro]\nAm Abend bin ich zum Kurs gefahren,\nich habe den Rucksack nicht vergessen.\nAber Moment mal …\nWo ist mein Regenschirm?",
+  "vocab": [
+   [
+    "das Fundbüro, die Fundbüros",
+    "Amt für verlorene Sachen. Dort kann man sie abgeben und abholen."
+   ],
+   [
+    "verlieren (hat verloren)",
+    "etwas nicht mehr haben und nicht wissen, wo es ist"
+   ],
+   [
+    "vergessen (hat vergessen)",
+    "nicht an etwas denken; etwas aus Versehen nicht mitnehmen"
+   ],
+   [
+    "einsteigen (ist eingestiegen)",
+    "in einen Bus, einen Zug oder ein Auto gehen"
+   ],
+   [
+    "aussteigen (ist ausgestiegen)",
+    "einen Bus, einen Zug oder ein Auto verlassen"
+   ],
+   [
+    "der Sitz, die Sitze",
+    "Platz zum Sitzen, z. B. im Bus oder im Auto"
+   ],
+   [
+    "das Formular, die Formulare",
+    "Blatt mit Fragen vom Amt. Man schreibt z. B. Name und Adresse hinein."
+   ],
+   [
+    "ausfüllen (hat ausgefüllt)",
+    "in ein Formular die Antworten schreiben"
+   ],
+   [
+    "abgeben (hat abgegeben)",
+    "etwas zu einer Person oder in ein Büro bringen und dort lassen"
+   ],
+   [
+    "Das kommt vor.",
+    "Das passiert manchmal. Das ist nicht so schlimm."
+   ]
+  ],
+  "tf": [
+   [
+    "Die Person hat im Bus mit ihrer Chefin telefoniert.",
+    true,
+    ""
+   ],
+   [
+    "Der Rucksack ist groß und rot.",
+    false,
+    "Er ist klein und dunkelblau."
+   ],
+   [
+    "Eine Schülerin hat den Rucksack gefunden.",
+    true,
+    ""
+   ],
+   [
+    "Der Schlüssel war nicht mehr im Rucksack.",
+    false,
+    "Alles war noch da."
+   ],
+   [
+    "Am Ende sucht die Person ihren Regenschirm.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Upbeat ska pop, 138 BPM, cheeky female lead, offbeat guitar, bouncy bass, trumpet and trombone hooks, gang vocals in chorus. German lyrics, very clear diction. Funny storytelling.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Am ___ bin ich ausgestiegen,",
+    "„Einen ___, dunkelblau und klein.",
+    "ein Apfel und eine rote ___.“",
+    "Sie hat ein ___ ausgefüllt",
+    "Wo ist mein ___?"
+   ],
+   "solutions": [
+    "Rathaus",
+    "Rucksack",
+    "Mütze",
+    "Formular",
+    "Regenschirm"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – angerufen, aber: vergessen",
+   "instruction": "Ergänze das Partizip II. Trennbare Verben haben -ge- in der Mitte: einsteigen – eingestiegen. Verben mit ver- und Verben auf -ieren haben kein ge-: verstehen – verstanden, reparieren – repariert.",
+   "items": [
+    "Ich habe meinen Rucksack im Bus ___. (vergessen)",
+    "Sie hat gestern im Fundbüro ___. (anrufen)",
+    "Wir sind am Rathaus ___. (aussteigen)",
+    "Er hat seinen Schlüssel ___. (verlieren)",
+    "Ich habe lange mit meiner Chefin ___. (telefonieren)",
+    "Haben Sie das Formular schon ___? (ausfüllen)"
+   ],
+   "solutions": [
+    "Ich habe meinen Rucksack im Bus vergessen.",
+    "Sie hat gestern im Fundbüro angerufen.",
+    "Wir sind am Rathaus ausgestiegen.",
+    "Er hat seinen Schlüssel verloren.",
+    "Ich habe lange mit meiner Chefin telefoniert.",
+    "Haben Sie das Formular schon ausgefüllt?"
+   ]
+  },
+  "suno": "c97dc12b-0050-42d0-9343-14257ac682cb"
+ },
+ {
+  "id": "a2-19-bis-spaeter-mein-schatz",
+  "level": "A2",
+  "title": "Bis später, mein Schatz",
+  "theme": "Kita: Eingewöhnung, Abschied am Morgen und Abholen",
+  "grammar": "Possessivartikel im Dativ (mit deinem Teddy, mit deiner Jacke, mit deinen Schuhen, von unserer Familie, über deinem Haken): -em bei der/das, -er bei die, -en im Plural",
+  "intro": "Heute bleibt das Kind zum ersten Mal allein in der Kita. Wer ist wohl nervöser: das Kind oder die Eltern? Mit diesem Lied übst du mein, dein und unser im Dativ: mit deinem Teddy, mit deiner Jacke, mit deinen Schuhen.",
+  "lyrics": "[Verse 1]\nEine Woche war ich mit dir hier,\nheute bleibst du allein in der Kita.\nDu hältst ganz fest meine Hand\nund fragst: „Wann bist du wieder da?“\nFrau Sommer, deine Erzieherin,\nsagt: „Guten Morgen, komm herein!“\nÜber deinem Haken klebt dein Foto:\nDas ist dein Platz, nur dein!\n\n[Chorus]\nMit deinem Teddy, mit deiner Jacke,\nmit deinen roten Schuhen\ngehst du durch die große Tür,\nund ich, ich schaue dir zu.\nMit deinem Lachen, mit deinen Fragen\nbist du hier bestimmt nicht allein.\nBis später, mein Schatz, bis später!\nUm zwölf Uhr gehen wir zusammen heim.\n\n[Verse 2]\nIch sitze im Café mit meinem Tee\nund schaue immer auf mein Handy.\nIch telefoniere mit meiner Mutter,\nsie lacht: „Das kenne ich gut!\nAn deinem ersten Tag hast du geweint,\nund ich habe auch geweint, vor der Tür.\nDann hast du mit den Kindern gespielt\nund wolltest nicht nach Hause mit mir!“\n\n[Chorus]\nMit deinem Teddy, mit deiner Jacke,\nmit deinen roten Schuhen\ngehst du durch die große Tür,\nund ich, ich schaue dir zu.\nMit deinem Lachen, mit deinen Fragen\nbist du hier bestimmt nicht allein.\nBis später, mein Schatz, bis später!\nUm zwölf Uhr gehen wir zusammen heim.\n\n[Bridge]\nUm zwölf Uhr stehe ich vor der Tür.\nDu sitzt am Tisch mit deinen Freunden\nund malst ein Bild von unserer Familie.\nDu siehst mich und rufst ganz laut:\n„Nein, noch nicht! Ich bleibe noch hier!“\n\n[Chorus]\nMit deinem Teddy, mit deiner Jacke,\nmit deinen roten Schuhen\nkommst du durch die große Tür,\nund ich, ich höre dir zu.\nMit deinem Lachen, mit deinen Fragen\nwarst du hier gar nicht allein.\nBis morgen, ihr Kinder, bis morgen!\nJetzt gehen wir zusammen heim.\n\n[Outro]\nMit deinem Teddy, mit deiner Jacke,\nmit deinem Bild in der Hand.\n„Bis morgen!“, rufst du. „Bis morgen!“",
+  "vocab": [
+   [
+    "die Kita, die Kitas",
+    "kurz für: Kindertagesstätte. Dort spielen und lernen kleine Kinder am Tag."
+   ],
+   [
+    "die Erzieherin, die Erzieherinnen",
+    "Sie arbeitet in der Kita und passt auf die Kinder auf. (Mann: der Erzieher)"
+   ],
+   [
+    "halten (hält)",
+    "etwas in der Hand haben und nicht loslassen"
+   ],
+   [
+    "der Haken, die Haken",
+    "Er ist an der Wand. Man hängt z. B. eine Jacke daran."
+   ],
+   [
+    "kleben (klebt)",
+    "fest an etwas sein, z. B. ein Foto mit Kleber an der Wand"
+   ],
+   [
+    "zuschauen (schaut zu)",
+    "genau ansehen, was eine andere Person macht"
+   ],
+   [
+    "das Lachen (nur Singular)",
+    "Das hört man, wenn jemand sich freut oder etwas lustig findet."
+   ],
+   [
+    "weinen (weint)",
+    "Tränen in den Augen haben, z. B. weil man traurig ist"
+   ],
+   [
+    "malen (malt)",
+    "mit Farben oder Stiften ein Bild machen"
+   ],
+   [
+    "heimgehen (geht heim)",
+    "nach Hause gehen"
+   ]
+  ],
+  "tf": [
+   [
+    "Das Kind bleibt heute zum ersten Mal allein in der Kita.",
+    true,
+    ""
+   ],
+   [
+    "Die Erzieherin heißt Frau Winter.",
+    false,
+    "Sie heißt Frau Sommer."
+   ],
+   [
+    "Die Person wartet im Café und telefoniert mit ihrer Mutter.",
+    true,
+    ""
+   ],
+   [
+    "Um zwölf Uhr möchte das Kind sofort nach Hause gehen.",
+    false,
+    "Es möchte noch in der Kita bleiben."
+   ],
+   [
+    "Das Kind hat ein Bild von der Familie gemalt.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Tender acoustic waltz in 3/4, 92 BPM, warm female lead, ukulele, accordion, glockenspiel, soft strings, light children's choir in last chorus. German lyrics, very clear diction. Loving, hopeful.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Du hältst ganz fest meine ___",
+    "Über deinem Haken klebt dein ___:",
+    "mit deinen roten ___",
+    "Ich sitze im ___ mit meinem Tee",
+    "und malst ein ___ von unserer Familie."
+   ],
+   "solutions": [
+    "Hand",
+    "Foto",
+    "Schuhen",
+    "Café",
+    "Bild"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – mit deinem, deiner, deinen",
+   "instruction": "Ergänze die Endung im Dativ: -em bei der und das, -er bei die, -en im Plural.",
+   "items": [
+    "Das Kind schläft mit sein___ Teddy. (der Teddy)",
+    "Ich telefoniere mit mein___ Mutter. (die Mutter)",
+    "Spielst du gern mit dein___ Freunden? (Plural)",
+    "Das Foto hängt über mein___ Bett. (das Bett)",
+    "Wir sprechen mit unser___ Erzieherin. (die Erzieherin)",
+    "Hier ist ein Bild von mein___ Kindern. (Plural)"
+   ],
+   "solutions": [
+    "Das Kind schläft mit seinem Teddy.",
+    "Ich telefoniere mit meiner Mutter.",
+    "Spielst du gern mit deinen Freunden?",
+    "Das Foto hängt über meinem Bett.",
+    "Wir sprechen mit unserer Erzieherin.",
+    "Hier ist ein Bild von meinen Kindern."
+   ]
+  },
+  "suno": "cf1cb2fc-e619-44a6-9d90-441938584639"
+ },
+ {
+  "id": "b1-17-je-oefter-ich-laufe",
+  "level": "B1",
+  "title": "Je öfter ich laufe",
+  "theme": "Sport und Gesundheit: mit dem Laufen anfangen, dranbleiben und eine Laufgruppe finden",
+  "grammar": "Vergleichssätze mit je … desto (auch: je … umso) + Komparativ: Je öfter ich laufe, desto leichter wird der Schritt. Im je-Satz steht das Verb am Ende. Nach desto + Komparativ kommt das Verb, dann das Subjekt. Gehört ein Nomen zum Komparativ, steht es vor dem Verb: desto mehr Zeit habe ich, desto mehr Leute laufen mit (hier ist das Nomen das Subjekt)",
+  "intro": "Neue Laufschuhe, drei Minuten im Park – und schon keine Luft mehr. Aber Aufgeben ist keine Lösung! Mit diesem Lied übst du Sätze mit je … desto: Je öfter ich laufe, desto leichter wird der Schritt.",
+  "lyrics": "[Verse 1]\nDie Ärztin sagt: „Sie sitzen zu viel.\nBewegen Sie sich! Das macht Sie stark.“\nIch kaufe mir Laufschuhe im Angebot\nund stehe am Samstag im Park.\nNach drei Minuten kann ich nicht mehr,\nein älterer Herr läuft an mir vorbei.\nEr lacht und ruft: „Nur langsam, nur langsam!\nAm Anfang reichen auch zwei!“\n\n[Chorus]\nJe öfter ich laufe, desto leichter wird der Schritt.\nJe länger ich dabei bin, desto mehr Leute laufen mit.\nJe höher ich komme, desto schöner ist die Sicht.\nIch muss nicht gewinnen – nur aufgeben will ich nicht!\n\n[Verse 2]\nIm April laufe ich einmal um den See,\nim Mai sind es schon zwei Runden.\nJe früher ich aufstehe, desto stiller ist die Stadt –\nund ich habe eine Laufgruppe gefunden.\nOlga ist siebzig, Samir ist neu,\nund Jonas erzählt beim Laufen sehr viel.\nJe mehr wir lachen, desto kürzer wird der Weg,\nund auf einmal sind wir am Ziel.\n\n[Chorus]\nJe öfter ich laufe, desto leichter wird der Schritt.\nJe länger ich dabei bin, desto mehr Leute laufen mit.\nJe höher ich komme, desto schöner ist die Sicht.\nIch muss nicht gewinnen – nur aufgeben will ich nicht!\n\n[Bridge]\nJe voller mein Kopf ist, desto besser tut mir die Luft.\nJe stärker der Regen ist, desto größer ist mein Stolz.\nJe mehr ich übe, desto mehr kann ich schon –\nbeim Laufen und auch beim Deutschlernen.\n\n[Chorus]\nJe öfter ich laufe, desto leichter wird der Schritt.\nJe länger ich dabei bin, desto mehr Leute laufen mit.\nJe höher ich komme, desto schöner ist die Sicht.\nIch muss nicht gewinnen – nur aufgeben will ich nicht!\n\n[Outro]\nHeute steht ein junger Mann im Park,\nnach drei Minuten kann er nicht mehr.\nIch laufe vorbei und rufe ihm zu:\n„Nur langsam! Der Anfang ist immer schwer.“",
+  "vocab": [
+   [
+    "sich bewegen",
+    "den Körper aktiv benutzen, z. B. laufen oder Sport machen"
+   ],
+   [
+    "der Laufschuh, die Laufschuhe",
+    "Sportschuh, mit dem man gut laufen kann"
+   ],
+   [
+    "im Angebot",
+    "für kurze Zeit billiger als normal"
+   ],
+   [
+    "reichen (es reicht)",
+    "genug sein"
+   ],
+   [
+    "der Schritt, die Schritte",
+    "die Bewegung mit einem Fuß beim Gehen oder Laufen"
+   ],
+   [
+    "die Sicht",
+    "das, was man von einem Ort aus sehen kann"
+   ],
+   [
+    "aufgeben (gibt auf)",
+    "nicht weitermachen, weil etwas zu schwer ist"
+   ],
+   [
+    "die Runde, die Runden",
+    "ein Weg im Kreis, z. B. einmal um den See"
+   ],
+   [
+    "das Ziel, die Ziele",
+    "hier: der Ort, an dem der Lauf zu Ende ist"
+   ],
+   [
+    "der Stolz",
+    "das gute Gefühl, wenn man etwas geschafft hat"
+   ]
+  ],
+  "tf": [
+   [
+    "Die Ärztin sagt, dass die Person zu viel sitzt.",
+    true,
+    ""
+   ],
+   [
+    "Beim ersten Mal läuft die Person eine halbe Stunde ohne Pause.",
+    false,
+    "Nach drei Minuten kann sie nicht mehr."
+   ],
+   [
+    "Im Mai läuft die Person zwei Runden um den See.",
+    true,
+    ""
+   ],
+   [
+    "Olga aus der Laufgruppe ist siebzehn Jahre alt.",
+    false,
+    "Olga ist siebzig."
+   ],
+   [
+    "Am Ende macht die Person einem jungen Mann Mut.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Driving indie pop-rock, 126 BPM, bright female lead, jangly guitars, energetic drums, bass, group vocals in chorus. German lyrics, very clear diction, every word understandable. Motivating.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Ich kaufe mir Laufschuhe im ___",
+    "Je höher ich komme, desto schöner ist die ___.",
+    "im Mai sind es schon zwei ___.",
+    "Je mehr wir lachen, desto ___ wird der Weg,",
+    "und auf einmal sind wir am ___."
+   ],
+   "solutions": [
+    "Angebot",
+    "Sicht",
+    "Runden",
+    "kürzer",
+    "Ziel"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – je … desto …",
+   "instruction": "Verbinde die zwei Sätze mit je … desto. Benutze zweimal den Komparativ. Im je-Satz steht das Verb am Ende. Nach desto + Komparativ kommt das Verb, dann das Subjekt. Gehört ein Nomen zum Komparativ, steht es davor: desto mehr Zeit habe ich. Beispiel: Ich laufe oft. Ich werde fit. – Je öfter ich laufe, desto fitter werde ich.",
+   "items": [
+    "Der Weg ist lang. Ich werde müde.",
+    "Ich lerne viel. Ich verstehe viel.",
+    "Es ist spät. Die Straßen sind ruhig.",
+    "Ich stehe früh auf. Ich habe viel Zeit.",
+    "Das Wetter ist gut. Der Park ist voll.",
+    "Die Wohnung ist groß. Die Miete ist hoch."
+   ],
+   "solutions": [
+    "Je länger der Weg ist, desto müder werde ich.",
+    "Je mehr ich lerne, desto mehr verstehe ich.",
+    "Je später es ist, desto ruhiger sind die Straßen.",
+    "Je früher ich aufstehe, desto mehr Zeit habe ich.",
+    "Je besser das Wetter ist, desto voller ist der Park.",
+    "Je größer die Wohnung ist, desto höher ist die Miete."
+   ]
+  },
+  "suno": "480189c5-f2bd-48f3-816c-f74482f3911a"
+ },
+ {
+  "id": "b1-18-leg-einfach-auf",
+  "level": "B1",
+  "title": "Leg einfach auf",
+  "theme": "Betrug am Telefon und per Nachricht: falsche Polizisten, „Hallo Mama“-Nachrichten und wie man sich schützt",
+  "grammar": "brauchen + zu + Infinitiv mit nicht, kein, nichts oder nur: Du brauchst nichts zu sagen (= du musst nichts sagen). Du brauchst nur aufzulegen (= du musst nur auflegen)",
+  "intro": "„Hier ist die Polizei. Haben Sie Geld zu Hause?“ Vorsicht, das ist ein Trick! Dieses Lied zeigt, wie du reagieren kannst. Dabei übst du brauchen mit zu: Du brauchst nichts zu sagen, du brauchst nur aufzulegen.",
+  "lyrics": "[Verse 1]\nEs klingelt um acht, die Nummer kenne ich nicht.\nEin Mann sagt: „Hier ist die Polizei.\nIn Ihrer Straße sind Diebe unterwegs,\nein Kollege kommt gleich bei Ihnen vorbei.\nHaben Sie Geld oder Schmuck in der Wohnung?\nDann packen Sie bitte alles ein!“\nMein Herz schlägt schnell, meine Hand wird kalt,\ndoch meine Nachbarin flüstert: „Nein!“\n\n[Chorus]\nLeg einfach auf, leg einfach auf!\nDu brauchst nichts zu sagen, du brauchst nur aufzulegen.\nLeg einfach auf, leg einfach auf!\nDu brauchst keine Angst zu haben, du brauchst dich nicht zu schämen.\nWer Druck macht und dein Geld will,\nder meint es nicht gut mit dir.\nDu brauchst ihm nicht zu glauben –\nleg auf und sprich mit mir!\n\n[Verse 2]\nAm Dienstag schreibt mir eine fremde Nummer:\n„Hallo Mama, das ist mein neues Telefon.\nIch brauche heute noch tausend Euro!“\nIch wähle die alte Nummer – und es meldet sich mein Sohn.\nEr sitzt in der Kantine und isst gerade Suppe,\nsein Handy funktioniert, er braucht kein Geld.\nIch brauche nur kurz seine Stimme zu hören,\nund schon ist alles gut in meiner Welt.\n\n[Chorus]\nLeg einfach auf, leg einfach auf!\nDu brauchst nichts zu sagen, du brauchst nur aufzulegen.\nLeg einfach auf, leg einfach auf!\nDu brauchst keine Angst zu haben, du brauchst dich nicht zu schämen.\nWer Druck macht und dein Geld will,\nder meint es nicht gut mit dir.\nDu brauchst ihm nicht zu glauben –\nleg auf und sprich mit mir!\n\n[Bridge]\nDie echte Polizei holt kein Geld bei dir ab.\nDie Bank fragt am Telefon nie nach deiner PIN.\nDu brauchst nicht höflich zu bleiben,\ndu brauchst nicht zu warten.\nLeg auf und wähl dann selbst die Eins-eins-null!\n\n[Chorus]\nLeg einfach auf, leg einfach auf!\nDu brauchst nichts zu sagen, du brauchst nur aufzulegen.\nLeg einfach auf, leg einfach auf!\nDu brauchst keine Angst zu haben, du brauchst dich nicht zu schämen.\nWer Druck macht und dein Geld will,\nder meint es nicht gut mit dir.\nDu brauchst ihm nicht zu glauben –\nleg auf und sprich mit mir!\n\n[Outro]\nEs klingelt wieder. Eine fremde Nummer.\n„Guten Tag, hier ist die …“ – Klick.\nIch brauche nicht zu antworten.\nIch trinke in Ruhe meinen Tee.",
+  "vocab": [
+   [
+    "auflegen (legt auf)",
+    "ein Telefongespräch beenden"
+   ],
+   [
+    "der Dieb, die Diebe",
+    "Person, die etwas stiehlt"
+   ],
+   [
+    "unterwegs sein",
+    "nicht zu Hause sein, irgendwohin gehen oder fahren"
+   ],
+   [
+    "der Schmuck",
+    "z. B. Ringe, Ketten und Ohrringe"
+   ],
+   [
+    "flüstern",
+    "sehr leise sprechen"
+   ],
+   [
+    "sich schämen",
+    "sich schlecht fühlen, weil einem etwas peinlich ist"
+   ],
+   [
+    "jemandem Druck machen",
+    "wollen, dass eine Person etwas sofort tut"
+   ],
+   [
+    "es gut mit jemandem meinen",
+    "für eine Person nur das Beste wollen"
+   ],
+   [
+    "sich melden (meldet sich)",
+    "hier: ans Telefon gehen und etwas sagen"
+   ],
+   [
+    "die PIN, die PINs",
+    "geheime Nummer, z. B. für die Bankkarte"
+   ]
+  ],
+  "tf": [
+   [
+    "Der Mann am Telefon fragt nach Geld und Schmuck.",
+    true,
+    ""
+   ],
+   [
+    "Die Nachbarin sagt, dass man dem Mann glauben soll.",
+    false,
+    "Sie flüstert: „Nein!“"
+   ],
+   [
+    "Der Sohn hat wirklich ein neues Telefon und braucht tausend Euro.",
+    false,
+    "Sein altes Handy funktioniert und er braucht kein Geld."
+   ],
+   [
+    "Die Mutter ruft ihren Sohn unter der alten Nummer an.",
+    true,
+    ""
+   ],
+   [
+    "Im Lied heißt es: Die Bank fragt am Telefon oft nach der PIN.",
+    false,
+    "Die Bank fragt am Telefon nie nach der PIN."
+   ]
+  ],
+  "style": "Playful electro swing, 118 BPM, confident female lead, short spoken male caller, muted trumpet, clarinet, upright bass, crisp beat. German lyrics, very clear diction, every word understandable.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "In Ihrer Straße sind ___ unterwegs,",
+    "Haben Sie Geld oder ___ in der Wohnung?",
+    "Wer ___ macht und dein Geld will,",
+    "Er sitzt in der ___ und isst gerade Suppe,",
+    "Ich brauche nur kurz seine ___ zu hören,"
+   ],
+   "solutions": [
+    "Diebe",
+    "Schmuck",
+    "Druck",
+    "Kantine",
+    "Stimme"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – nicht brauchen … zu, nur brauchen … zu",
+   "instruction": "Sag es anders: Ersetze müssen durch brauchen + zu + Infinitiv. Das geht nur mit nicht, kein, nichts oder nur. Bei trennbaren Verben steht zu in der Mitte: aufzulegen. Beispiel: Du musst nichts sagen. – Du brauchst nichts zu sagen.",
+   "items": [
+    "Du musst nicht warten.",
+    "Sie müssen keine Angst haben.",
+    "Du musst nur auflegen.",
+    "Wir müssen heute nichts bezahlen.",
+    "Ich muss morgen nicht früh aufstehen.",
+    "Er muss das Formular nur unterschreiben."
+   ],
+   "solutions": [
+    "Du brauchst nicht zu warten.",
+    "Sie brauchen keine Angst zu haben.",
+    "Du brauchst nur aufzulegen.",
+    "Wir brauchen heute nichts zu bezahlen.",
+    "Ich brauche morgen nicht früh aufzustehen.",
+    "Er braucht das Formular nur zu unterschreiben."
+   ]
+  },
+  "suno": "1cf706fe-af3e-465e-873f-a4cfcc9bc46e"
+ },
+ {
+  "id": "b1-19-auf-dem-kleinen-stuhl",
+  "level": "B1",
+  "title": "Auf dem kleinen Stuhl",
+  "theme": "Schule und Familie: der erste Elternabend, nachfragen, andere Eltern kennenlernen und mithelfen",
+  "grammar": "Finalsätze mit um … zu und damit (Wozu?): gleiches Subjekt um … zu (Ich hebe die Hand, um Ja zu sagen), verschiedene Subjekte damit (Ich bin hier, damit du lachst)",
+  "intro": "Elternabend in der Grundschule: Der Stuhl ist viel zu klein, und manche Wörter sind neu. Trotzdem ist dieser Vater da – für sein Kind. Mit diesem Lied übst du um … zu und damit: Wozu macht man etwas?",
+  "lyrics": "[Verse 1]\nUm sieben beginnt der Elternabend,\nich komme direkt von der Arbeit hierher.\nIch sitze auf einem Stuhl für Kinder,\ndie Knie am Kinn – das Aufstehen wird schwer.\nDie Lehrerin schreibt etwas an die Tafel,\nich habe einen Stift dabei, um mitzuschreiben.\nZwei Wörter sind neu, also frage ich nach,\ndenn mit Fragen muss man nicht alleine bleiben.\n\n[Chorus]\nIch sitze auf dem kleinen Stuhl,\ndamit du große Schritte machst.\nIch bin heute Abend hier,\ndamit du morgen in der Schule lachst.\nIch lerne neue Wörter, Tag für Tag,\num dich auf deinem Weg zu begleiten.\nIch sitze auf dem kleinen Stuhl –\nfür dich, in leichten und in schweren Zeiten.\n\n[Verse 2]\nDie Mutter neben mir flüstert: „Ich bin neu hier.\nIch verstehe nicht alles. Und Sie?“\nWir tauschen die Nummern, um uns zu helfen,\ndenn ganz alleine schafft man es nie.\nIm Juni ist Schulfest, die Schule sucht Eltern,\ndie Kuchen backen und Tische tragen.\nMein Herz klopft laut, doch ich hebe die Hand,\num vor allen anderen Ja zu sagen.\n\n[Chorus]\nIch sitze auf dem kleinen Stuhl,\ndamit du große Schritte machst.\nIch bin heute Abend hier,\ndamit du morgen in der Schule lachst.\nIch lerne neue Wörter, Tag für Tag,\num dich auf deinem Weg zu begleiten.\nIch sitze auf dem kleinen Stuhl –\nfür dich, in leichten und in schweren Zeiten.\n\n[Bridge]\nZu Hause bist du noch wach und fragst:\n„Papa, wozu gehst du dahin?“\nDamit deine Lehrerin mich kennt.\nUm zu wissen, was du dort lernst.\nUnd damit du spürst, dass ich bei dir bin.\n\n[Chorus]\nIch sitze auf dem kleinen Stuhl,\ndamit du große Schritte machst.\nIch bin heute Abend hier,\ndamit du morgen in der Schule lachst.\nIch lerne neue Wörter, Tag für Tag,\num dich auf deinem Weg zu begleiten.\nIch sitze auf dem kleinen Stuhl –\nfür dich, in leichten und in schweren Zeiten.\n\n[Outro]\nAm Morgen packst du deine Tasche,\nich stecke einen Zettel hinein:\n„Du wirst jeden Tag ein bisschen größer –\nund dein Stuhl bleibt klein.“",
+  "vocab": [
+   [
+    "der Elternabend, die Elternabende",
+    "Treffen am Abend: Die Lehrerin oder der Lehrer informiert die Eltern."
+   ],
+   [
+    "das Knie, die Knie",
+    "Körperteil in der Mitte vom Bein"
+   ],
+   [
+    "das Kinn, die Kinne",
+    "unterster Teil vom Gesicht, unter dem Mund"
+   ],
+   [
+    "mitschreiben (schreibt mit)",
+    "notieren, was jemand gerade sagt"
+   ],
+   [
+    "nachfragen (fragt nach)",
+    "noch einmal fragen, weil man etwas genauer wissen möchte"
+   ],
+   [
+    "jemanden begleiten",
+    "mit einer Person zusammen gehen; hier: für sie da sein"
+   ],
+   [
+    "die Nummern tauschen",
+    "einander die Telefonnummern geben"
+   ],
+   [
+    "das Schulfest, die Schulfeste",
+    "Feier in der Schule mit Kindern, Eltern und Lehrkräften"
+   ],
+   [
+    "die Hand heben",
+    "die Hand nach oben halten, z. B. weil man etwas sagen möchte"
+   ],
+   [
+    "der Zettel, die Zettel",
+    "kleines Stück Papier, auf das man etwas schreibt"
+   ]
+  ],
+  "tf": [
+   [
+    "Der Vater geht nach der Arbeit erst nach Hause und dann zur Schule.",
+    false,
+    "Er kommt direkt von der Arbeit."
+   ],
+   [
+    "Der Vater fragt nach, weil er zwei Wörter nicht kennt.",
+    true,
+    ""
+   ],
+   [
+    "Die Mutter neben ihm versteht alles.",
+    false,
+    "Sie sagt: „Ich verstehe nicht alles.“"
+   ],
+   [
+    "Das Schulfest ist im Juni.",
+    true,
+    ""
+   ],
+   [
+    "Das Kind schläft schon, als der Vater nach Hause kommt.",
+    false,
+    "Es ist noch wach und stellt ihm eine Frage."
+   ]
+  ],
+  "style": "Tender folk-pop waltz in 3/4, 92 BPM, warm male lead, fingerpicked guitar, accordion, cello, soft choir in chorus. German lyrics, very clear diction, every word understandable. Heartfelt.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Die Lehrerin schreibt etwas an die ___,",
+    "damit du große ___ machst.",
+    "um dich auf deinem Weg zu ___.",
+    "die ___ backen und Tische tragen.",
+    "ich stecke einen ___ hinein:"
+   ],
+   "solutions": [
+    "Tafel",
+    "Schritte",
+    "begleiten",
+    "Kuchen",
+    "Zettel"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – um … zu oder damit?",
+   "instruction": "Verbinde die zwei Sätze. Gleiche Person in beiden Sätzen: Benutze um … zu (will fällt weg). Verschiedene Personen: Benutze damit. Beispiel: Ich hebe die Hand. Ich will etwas sagen. – Ich hebe die Hand, um etwas zu sagen.",
+   "items": [
+    "Ich gehe zum Elternabend. Ich will die Lehrerin kennenlernen.",
+    "Ich spreche langsam. Mein Kollege versteht alles.",
+    "Er nimmt einen Stift mit. Er will alles notieren.",
+    "Der Vater liest jeden Abend vor. Das Kind lernt neue Wörter.",
+    "Sie lernt jeden Tag. Sie will die Prüfung bestehen.",
+    "Die Lehrerin schreibt eine E-Mail. Die Eltern wissen Bescheid."
+   ],
+   "solutions": [
+    "Ich gehe zum Elternabend, um die Lehrerin kennenzulernen.",
+    "Ich spreche langsam, damit mein Kollege alles versteht.",
+    "Er nimmt einen Stift mit, um alles zu notieren.",
+    "Der Vater liest jeden Abend vor, damit das Kind neue Wörter lernt.",
+    "Sie lernt jeden Tag, um die Prüfung zu bestehen.",
+    "Die Lehrerin schreibt eine E-Mail, damit die Eltern Bescheid wissen."
+   ]
+  },
+  "suno": "cbdc0db2-e9ab-4d50-bfc7-29ea637890b0"
+ },
+ {
+  "id": "b2-17-eimer-um-eimer",
+  "level": "B2",
+  "title": "Eimer um Eimer",
+  "theme": "Starkregen im Wohnhaus: Nachbarschaftshilfe, Schaden dokumentieren und der Versicherung melden",
+  "grammar": "Präpositionen mit Genitiv auf B2-Niveau (aufgrund, dank, mithilfe, innerhalb, außerhalb; Wiederholung: trotz, wegen, während, statt)",
+  "intro": "Mitten in der Nacht steht Wasser im Keller, und plötzlich hilft das ganze Haus. Mit diesem Lied übst du Präpositionen mit Genitiv: dank der Menschen im Haus, mithilfe einer Taschenlampe, innerhalb einer Stunde.",
+  "lyrics": "[Verse 1]\nWährend der Nacht kam das Wasser,\nim Keller stand es knöcheltief.\nWegen des Lärms auf der Treppe\ngab es keinen mehr, der schlief.\nStatt eines Weckers klingelte die Nachbarin,\neinen Eimer in jeder Hand:\n„Der Strom ist abgestellt, kommt mit nach unten!“\nDa bin ich losgerannt.\n\n[Chorus]\nEimer um Eimer, mitten in der Nacht\nhaben wir zusammen Licht gemacht.\nTrotz der Kälte, trotz der Müdigkeit\nstanden zwanzig Leute bereit.\nDank der Menschen hier im Haus\ngeht das Licht bei uns nicht aus.\nEimer um Eimer, Hand in Hand\nhalten wir zusammen.\n\n[Verse 2]\nInnerhalb einer Stunde\ngab es eine Kette bis zur Tür.\nEimer um Eimer, Hand um Hand,\nvon dir zu ihm, von ihm zu mir.\nAufgrund der Dunkelheit brauchten wir Kerzen,\nirgendwo lief ein altes Radio.\nMithilfe einer Taschenlampe\nfand Frau Klein ihr Fotoalbum und war froh.\n\n[Chorus]\nEimer um Eimer, mitten in der Nacht\nhaben wir zusammen Licht gemacht.\nTrotz der Kälte, trotz der Müdigkeit\nstanden zwanzig Leute bereit.\nDank der Menschen hier im Haus\ngeht das Licht bei uns nicht aus.\nEimer um Eimer, Hand in Hand\nhalten wir zusammen.\n\n[Bridge]\nAußerhalb der Sprechzeiten\ngeht bei der Versicherung niemand ran.\nAlso machen wir Fotos, schreiben alles auf\nund rufen morgen früh dort an.\n\n[Chorus]\nEimer um Eimer, mitten in der Nacht\nhaben wir zusammen Licht gemacht.\nTrotz der Kälte, trotz der Müdigkeit\nstanden zwanzig Leute bereit.\nDank der Menschen hier im Haus\ngeht das Licht bei uns nicht aus.\nEimer um Eimer, Hand in Hand\nhalten wir zusammen.\n\n[Outro]\nWährend der nächsten Tage trocknen die Wände.\nAuf der Treppe grüßt jetzt jeder jeden.\nTrotz des Regens.\nVielleicht auch wegen des Regens.",
+  "vocab": [
+   [
+    "knöcheltief",
+    "so tief, dass das Wasser bis zum Fußgelenk reicht"
+   ],
+   [
+    "der Eimer, die Eimer",
+    "ein Gefäß mit Griff, z. B. für Wasser"
+   ],
+   [
+    "den Strom abstellen (stellt ab, hat abgestellt)",
+    "dafür sorgen, dass kein Strom mehr fließt"
+   ],
+   [
+    "losrennen (ist losgerannt)",
+    "plötzlich anfangen, schnell zu laufen"
+   ],
+   [
+    "bereitstehen (steht bereit)",
+    "da sein und sofort helfen können"
+   ],
+   [
+    "die Kette, die Ketten",
+    "hier: viele Menschen stehen in einer Reihe und geben etwas weiter"
+   ],
+   [
+    "mithilfe + Gen.",
+    "mit der Unterstützung von jemandem oder etwas"
+   ],
+   [
+    "die Sprechzeit, die Sprechzeiten",
+    "die Zeit, in der man z. B. ein Büro oder eine Praxis erreichen kann"
+   ],
+   [
+    "rangehen (geht ran), umgangssprachlich",
+    "einen Anruf annehmen"
+   ],
+   [
+    "zusammenhalten (hält zusammen)",
+    "sich gegenseitig helfen, besonders in schwierigen Zeiten"
+   ]
+  ],
+  "tf": [
+   [
+    "Das Wasser kam in der Nacht.",
+    true,
+    ""
+   ],
+   [
+    "Die Person ist aufgewacht, weil ihr Wecker geklingelt hat.",
+    false,
+    "Statt eines Weckers klingelte die Nachbarin."
+   ],
+   [
+    "Frau Klein hat ihr Fotoalbum gefunden.",
+    true,
+    ""
+   ],
+   [
+    "Die Versicherung war noch in der Nacht erreichbar.",
+    false,
+    "Außerhalb der Sprechzeiten geht dort niemand ran."
+   ],
+   [
+    "Die Leute im Haus machen Fotos und schreiben alles auf.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Upbeat folk rock, 118 BPM, warm male lead, group vocals in chorus, acoustic guitar, mandolin, stomping drums. German lyrics, very clear diction, every word understandable. Hopeful.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "im Keller stand es ___.",
+    "einen ___ in jeder Hand:",
+    "Mithilfe einer ___",
+    "geht bei der ___ niemand ran.",
+    "Während der nächsten Tage trocknen die ___."
+   ],
+   "solutions": [
+    "knöcheltief",
+    "Eimer",
+    "Taschenlampe",
+    "Versicherung",
+    "Wände"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – Präpositionen mit Genitiv",
+   "instruction": "Ergänze die Lücke mit den Wörtern in Klammern. Setze das Nomen mit Artikel (und Adjektiv) in den Genitiv.",
+   "items": [
+    "___ kamen viele Helfer. (trotz / der starke Regen)",
+    "___ konnte niemand schlafen. (wegen / der Lärm)",
+    "Der Schaden muss ___ gemeldet werden. (innerhalb / eine Woche)",
+    "___ fuhren keine Züge. (aufgrund / das schwere Unwetter)",
+    "___ ist dort niemand erreichbar. (außerhalb / die Sprechzeiten)",
+    "___ fand sie das Album. (mithilfe / eine Taschenlampe)"
+   ],
+   "solutions": [
+    "Trotz des starken Regens kamen viele Helfer.",
+    "Wegen des Lärms konnte niemand schlafen.",
+    "Der Schaden muss innerhalb einer Woche gemeldet werden.",
+    "Aufgrund des schweren Unwetters fuhren keine Züge.",
+    "Außerhalb der Sprechzeiten ist dort niemand erreichbar.",
+    "Mithilfe einer Taschenlampe fand sie das Album."
+   ]
+  },
+  "suno": "d4512388-dc3a-4dc0-9998-af2f7c251ba9"
+ },
+ {
+  "id": "b2-18-worauf-wartest-du",
+  "level": "B2",
+  "title": "Worauf wartest du?",
+  "theme": "Prüfungsvorbereitung und Prüfungstag: Aufschieben, Lernpartnerschaft, Nervosität und Selbstvertrauen",
+  "grammar": "Verben und Ausdrücke mit fester Präposition auf B2-Niveau: Präpositionaladverbien (darauf, davor, daran, darüber) mit dass-Satz, Infinitiv mit zu oder indirekter Frage; Fragewörter worauf, wovor, woran",
+  "intro": "Die Prüfung rückt näher, aber zuerst werden die Fenster geputzt und die Socken sortiert. Kennst du das? Mit diesem Lied übst du Fragen mit worauf, wovor, woran und Sätze mit darauf, davor, daran.",
+  "lyrics": "[Verse 1]\nDas Buch liegt seit drei Wochen auf dem Tisch,\nich gehe nur daran vorbei.\nErst putze ich die Fenster, dann sortiere ich die Socken,\nund plötzlich ist es halb zwei.\nIch ärgere mich darüber, dass ich nicht beginne,\nich träume davon, fertig zu sein.\nDa schreibt mir meine Lernpartnerin:\n„Um vier bei mir! Du bist nicht allein.“\n\n[Chorus]\nWorauf wartest du? – Auf den perfekten Moment?\nWovor hast du Angst? – Davor, dass man jeden Fehler erkennt?\nWoran denkst du? – Daran, wie weit ich schon bin!\nIch verlasse mich darauf: Ich kriege das hin.\nWorauf, worauf, worauf wartest du?\nMach das Buch auf und trau es dir zu!\n\n[Verse 2]\nWir sprechen über Umwelt, Arbeit, Medien,\nsie achtet auf die Zeit.\nIch gewöhne mich daran, laut zu reden,\nauch wenn ein Satz mal hängen bleibt.\nIch konzentriere mich nicht mehr auf die Fehler,\nsondern darauf, was ich sagen will.\nSie lacht und sagt: „Genau darum geht es!“\nUnd in meinem Kopf wird es still.\n\n[Chorus]\nWorauf wartest du? – Auf den perfekten Moment?\nWovor hast du Angst? – Davor, dass man jeden Fehler erkennt?\nWoran denkst du? – Daran, wie weit ich schon bin!\nIch verlasse mich darauf: Ich kriege das hin.\nWorauf, worauf, worauf wartest du?\nMach das Buch auf und trau es dir zu!\n\n[Bridge]\nPrüfungstag. Der Flur ist lang,\nmeine Hände sind kalt.\nEine Frau, die auch wartet, sagt leise:\n„Keine Sorge, es geht los, schon bald.“\n„Woran merkt man, dass man bereit ist?“\n„Daran, dass man trotzdem hineingeht.“\n\n[Chorus]\nWorauf warte ich? – Nicht auf den perfekten Moment!\nWovor habe ich Angst? – Vor nichts, was mein Kopf schon kennt.\nWoran denke ich? – Daran, wie weit ich schon bin!\nIch verlasse mich darauf: Ich kriege das hin.\nWorauf, worauf, worauf warte ich noch?\nDie Tür geht auf, und ich traue mich doch!\n\n[Outro]\nDas Buch liegt jetzt bei meiner Nachbarin.\nSie fragt mich: „Wann fange ich an?“\nUnd ich sage: „Worauf wartest du?“",
+  "vocab": [
+   [
+    "vorbeigehen an + Dat. (geht vorbei)",
+    "an etwas entlanggehen, ohne stehen zu bleiben"
+   ],
+   [
+    "sich ärgern über + Akk.",
+    "wegen einer Sache oder Person schlechte Laune haben"
+   ],
+   [
+    "die Lernpartnerin, die Lernpartnerinnen",
+    "eine Frau, mit der man regelmäßig zusammen lernt"
+   ],
+   [
+    "sich verlassen auf + Akk.",
+    "sicher sein, dass etwas klappt oder dass jemand hilft"
+   ],
+   [
+    "etwas hinkriegen (kriegt hin), umgangssprachlich",
+    "etwas schaffen"
+   ],
+   [
+    "sich etwas zutrauen (traut sich zu)",
+    "glauben, dass man etwas kann"
+   ],
+   [
+    "achten auf + Akk.",
+    "aufpassen, aufmerksam sein"
+   ],
+   [
+    "sich gewöhnen an + Akk.",
+    "etwas so oft tun oder erleben, dass es normal wird"
+   ],
+   [
+    "hängen bleiben (bleibt hängen)",
+    "hier: nicht weitersprechen können"
+   ],
+   [
+    "der Flur, die Flure",
+    "der Gang in einem Gebäude, von dem die Türen zu den Zimmern abgehen"
+   ]
+  ],
+  "tf": [
+   [
+    "Das Buch liegt seit drei Wochen auf dem Tisch.",
+    true,
+    ""
+   ],
+   [
+    "Die Person fängt sofort mit dem Lernen an.",
+    false,
+    "Zuerst putzt sie die Fenster und sortiert die Socken."
+   ],
+   [
+    "Die Lernpartnerin lädt sie für vier Uhr ein.",
+    true,
+    ""
+   ],
+   [
+    "Beim Üben konzentriert sich die Person am Ende nur noch auf ihre Fehler.",
+    false,
+    "Sie konzentriert sich darauf, was sie sagen will."
+   ],
+   [
+    "Am Prüfungstag spricht sie im Flur mit einer Frau, die auch wartet.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Funky pop with rap verses, 104 BPM, playful female lead, call and response chorus, slap bass, claps, brass. German lyrics, crisp diction, every word understandable. Witty, motivating.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "Erst putze ich die ___, dann sortiere ich die Socken,",
+    "Worauf wartest du? – Auf den perfekten ___?",
+    "Wir sprechen über ___, Arbeit, Medien,",
+    "Prüfungstag. Der ___ ist lang,",
+    "Das Buch liegt jetzt bei meiner ___."
+   ],
+   "solutions": [
+    "Fenster",
+    "Moment",
+    "Umwelt",
+    "Flur",
+    "Nachbarin"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – worauf? darauf, dass …",
+   "instruction": "Ergänze das passende Wort. Bei Sachen: wo(r)- + Präposition in der Frage, da(r)- + Präposition im Aussagesatz. Bei Personen: Präposition + wen oder wem (zwei Wörter).",
+   "items": [
+    "___ wartest du? – Auf die Einladung zur Prüfung.",
+    "Ich verlasse mich ___, dass du pünktlich kommst.",
+    "Sie hat Angst ___, einen Fehler zu machen.",
+    "___ ärgerst du dich? – Über den Lärm.",
+    "Er gewöhnt sich ___, früh aufzustehen.",
+    "___ denkst du? – An meine Schwester."
+   ],
+   "solutions": [
+    "Worauf wartest du? – Auf die Einladung zur Prüfung.",
+    "Ich verlasse mich darauf, dass du pünktlich kommst.",
+    "Sie hat Angst davor, einen Fehler zu machen.",
+    "Worüber ärgerst du dich? – Über den Lärm.",
+    "Er gewöhnt sich daran, früh aufzustehen.",
+    "An wen denkst du? – An meine Schwester."
+   ]
+  },
+  "suno": "0d0bb132-aede-4710-b3a2-ce153b1c1505"
+ },
+ {
+  "id": "b2-19-als-waerst-du-hier",
+  "level": "B2",
+  "title": "Als wärst du hier",
+  "theme": "Familie in zwei Ländern: Videoanruf am Sonntag, Heimweh, Sorgen und Nähe trotz Entfernung",
+  "grammar": "Irreale Vergleichssätze mit Konjunktiv II: als ob (Verb am Ende) und als (Verb direkt danach), Gegenwart und Vergangenheit; nach es ist, tun, aussehen, vorkommen",
+  "intro": "Jeden Sonntag ein Videoanruf: Die Familie ist weit weg und trotzdem fast mit am Tisch. Mit diesem Lied übst du Vergleiche, die nicht real sind: als ob du hier wärst, als wärst du hier.",
+  "lyrics": "[Verse 1]\nSonntagabend, kurz nach sechs,\ndas Handy lehnt am Krug.\nDu winkst mir aus der Küche zu\nund fragst: „Isst du genug?“\nDu hältst den Löffel vor die Kamera,\nals könnte ich probieren.\nIch nicke, als ob ich es schmecken würde,\num keine Sekunde zu verlieren.\n\n[Chorus]\nEs ist, als wärst du hier,\nals läge kein Meer zwischen dir und mir.\nDu redest, als ob es gestern gewesen wäre:\nder Abschied am Bahnhof, der Koffer neben mir.\nEs ist, als wärst du hier,\nals stündest du gleich vor meiner Tür.\nIch weiß, du bist weit, und doch kommt es mir vor,\nals wärst du hier, als wärst du hier.\n\n[Verse 2]\nDas Bild bleibt stehen, der Ton ist weg,\ndu siehst aus, als wärst du gemalt.\nDann ist das Netz wieder da und du\nund dein Gesicht, das strahlt.\n„Mir geht es gut“, sagst du zu schnell,\nals hättest du etwas versteckt.\nIch tue so, als hätte ich nichts gemerkt,\nund frage dann doch ganz direkt.\n\n[Chorus]\nEs ist, als wärst du hier,\nals läge kein Meer zwischen dir und mir.\nDu redest, als ob es gestern gewesen wäre:\nder Abschied am Bahnhof, der Koffer neben mir.\nEs ist, als wärst du hier,\nals stündest du gleich vor meiner Tür.\nIch weiß, du bist weit, und doch kommt es mir vor,\nals wärst du hier, als wärst du hier.\n\n[Bridge]\nUnd du erzählst vom Arzt, vom Knie,\nvom langen Weg hinauf zum Haus.\nIch höre zu. Mehr kann ich nicht.\nUnd du sagst: „Das macht so viel aus.“\n\n[Chorus]\nEs ist, als wärst du hier,\nals stündest du gleich vor meiner Tür.\nIch weiß, du bist weit, und doch kommt es mir vor,\nals wärst du hier, als wärst du hier.\n\n[Outro]\nDann legst du auf, die Küche ist still.\nIch sitze noch da, als ob du gleich wiederkämst.\nDas Ticket ist gebucht. Im Mai\nbrauchen wir kein „als ob“ mehr.",
+  "vocab": [
+   [
+    "lehnen an + Dat.",
+    "schräg an etwas stehen und dadurch nicht umfallen"
+   ],
+   [
+    "der Krug, die Krüge",
+    "ein Gefäß mit Griff für Wasser oder Saft"
+   ],
+   [
+    "jemandem zuwinken (winkt zu)",
+    "jemanden mit einer Handbewegung grüßen"
+   ],
+   [
+    "nicken",
+    "den Kopf nach unten und oben bewegen, um Ja zu sagen"
+   ],
+   [
+    "der Abschied, die Abschiede",
+    "der Moment, in dem man sich trennt und Auf Wiedersehen sagt"
+   ],
+   [
+    "es kommt mir vor, als …",
+    "ich habe das Gefühl, dass …, aber es ist nicht wirklich so"
+   ],
+   [
+    "strahlen",
+    "hier: sehr glücklich aussehen"
+   ],
+   [
+    "so tun, als ob …",
+    "etwas spielen oder zeigen, was nicht wahr ist"
+   ],
+   [
+    "etwas merken",
+    "etwas bemerken, etwas wahrnehmen"
+   ],
+   [
+    "viel ausmachen (macht aus)",
+    "hier: einen großen Unterschied machen, wichtig sein"
+   ]
+  ],
+  "tf": [
+   [
+    "Der Videoanruf findet am Sonntagabend statt.",
+    true,
+    ""
+   ],
+   [
+    "Die beiden wohnen im selben Haus.",
+    false,
+    "Sie sind weit voneinander entfernt; zwischen ihnen liegt ein Meer."
+   ],
+   [
+    "Während des Anrufs gibt es ein Problem mit der Verbindung.",
+    true,
+    ""
+   ],
+   [
+    "Die Person fragt nicht nach, obwohl sie sich Sorgen macht.",
+    false,
+    "Sie tut erst so, als hätte sie nichts gemerkt, fragt dann aber direkt."
+   ],
+   [
+    "Das Ticket für die Reise im Mai ist schon gebucht.",
+    true,
+    ""
+   ]
+  ],
+  "style": "Intimate acoustic ballad in waltz time, 88 BPM, soft male lead, female harmony, nylon guitar, cello, light piano. German lyrics, very clear diction, every word understandable. Tender.",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "das ___ lehnt am Krug.",
+    "Du hältst den ___ vor die Kamera,",
+    "der ___ am Bahnhof, der Koffer neben mir.",
+    "Das ___ bleibt stehen, der Ton ist weg,",
+    "Das ___ ist gebucht. Im Mai"
+   ],
+   "solutions": [
+    "Handy",
+    "Löffel",
+    "Abschied",
+    "Bild",
+    "Ticket"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – als ob und als mit Konjunktiv II",
+   "instruction": "Ergänze den irrealen Vergleich mit dem Satz in Klammern. Benutze den Konjunktiv II von sein oder haben. Nach als ob steht das konjugierte Verb am Ende, nach als steht es direkt danach.",
+   "items": [
+    "Er sieht aus, als ob ___. (Er ist müde.)",
+    "Du redest mit mir, als ___. (Du bist mein Chef.)",
+    "Sie tut so, als ob ___. (Sie hat keine Zeit.)",
+    "Deine Stimme klingt, als ___. (Du hast Heimweh.)",
+    "Er tut so, als ob ___. (Er hat nichts gemerkt.)",
+    "Es fühlt sich an, als ___. (Wir sind nie weg gewesen.)"
+   ],
+   "solutions": [
+    "Er sieht aus, als ob er müde wäre.",
+    "Du redest mit mir, als wärst du mein Chef.",
+    "Sie tut so, als ob sie keine Zeit hätte.",
+    "Deine Stimme klingt, als hättest du Heimweh.",
+    "Er tut so, als ob er nichts gemerkt hätte.",
+    "Es fühlt sich an, als wären wir nie weg gewesen."
+   ]
+  },
+  "suno": "4c0d4a4c-a89d-43f1-b8eb-722ac6a7b8bf"
+ },
+ {
+  "id": "c1-16-man-nehme",
+  "level": "C1",
+  "title": "Man nehme",
+  "theme": "Zusammenleben im Mietshaus: ein Hoffest als Rezept für gute Nachbarschaft",
+  "grammar": "Konjunktiv I für Wünsche, Anweisungen und feste Wendungen (Man nehme …, Es lebe …!, Möge … sein!, sei es … sei es, komme, was wolle, wie dem auch sei)",
+  "intro": "Wie kocht man gute Nachbarschaft? Man nehme einen grauen Hof, zwölf Stühle und eine Prise Mut. Mit diesem Lied übst du den Konjunktiv I einmal nicht in der indirekten Rede, sondern in Rezepten, Trinksprüchen und Wünschen.",
+  "lyrics": "[Verse 1]\nMan nehme einen grauen Hof,\nzwölf Stühle, alt und bunt gemischt,\nman rücke sie ein Stück zusammen\nund decke einen langen Tisch.\nMan lade alle Nachbarn ein,\nauch den, der nie ein Wort verliert,\nman gebe eine Prise Mut dazu\nund warte ab, was dann passiert.\n\n[Chorus]\nEs lebe der lange Tisch!\nMöge er niemals leer sein.\nEs lebe, wer zur Seite rückt,\nmöge kein Herz hier schwer sein.\nSei es mit Brot, sei es mit Reis,\nsei es mit Hunger allein:\nWer immer du bist, woher du auch kommst –\nmöge hier Platz für dich sein!\n\n[Verse 2]\nIm dritten Stock kocht jemand Suppe,\ndoch das Rezept verrät er nicht.\nDie Kinder vertauschen Salz und Zucker –\nman verziehe bitte nicht das Gesicht!\nUnd fängt es plötzlich an zu regnen,\ndann rücken wir eben näher heran.\n„Komme, was wolle“, sagt der Hausmeister\nund macht die Lichterkette an.\n\n[Chorus]\nEs lebe der lange Tisch!\nMöge er niemals leer sein.\nEs lebe, wer zur Seite rückt,\nmöge kein Herz hier schwer sein.\nSei es mit Brot, sei es mit Reis,\nsei es mit Hunger allein:\nWer immer du bist, woher du auch kommst –\nmöge hier Platz für dich sein!\n\n[Bridge]\nWie dem auch sei: Nicht alles wird gut,\nnicht jeder mag jeden, auch das sei gesagt.\nDoch man merke sich: Fremd bleibt ein Nachbar nur,\nsolange ihn keiner was fragt.\n\n[Chorus]\nEs lebe der lange Tisch!\nMöge er niemals leer sein.\nEs lebe, wer zur Seite rückt,\nmöge kein Herz hier schwer sein.\nSei es mit Brot, sei es mit Reis,\nsei es mit Hunger allein:\nWer immer du bist, woher du auch kommst –\nmöge hier Platz für dich sein!\n\n[Outro]\nMan nehme einen grauen Hof.\nDen Rest möge der Abend tun.",
+  "vocab": [
+   [
+    "man nehme",
+    "Konjunktiv I in Rezepten und Anleitungen, heute oft scherzhaft: man soll nehmen, nehmen Sie"
+   ],
+   [
+    "Es lebe …!",
+    "feierlicher Ausruf: … soll lange leben, … soll gefeiert werden"
+   ],
+   [
+    "möge",
+    "Konjunktiv I von „mögen“; drückt einen feierlichen Wunsch aus: Möge es gelingen!"
+   ],
+   [
+    "sei es … sei es …",
+    "entweder … oder …; egal, ob das eine oder das andere"
+   ],
+   [
+    "die Prise, die Prisen",
+    "kleine Menge zwischen zwei Fingern, zum Beispiel Salz"
+   ],
+   [
+    "kein Wort verlieren",
+    "nichts sagen, schweigen"
+   ],
+   [
+    "das Gesicht verziehen",
+    "mit dem Gesicht zeigen, dass man etwas nicht mag"
+   ],
+   [
+    "etwas vertauschen",
+    "aus Versehen das eine statt des anderen nehmen"
+   ],
+   [
+    "komme, was wolle",
+    "egal, was passiert; unter allen Umständen"
+   ],
+   [
+    "wie dem auch sei",
+    "egal, ob das stimmt oder nicht; jedenfalls"
+   ]
+  ],
+  "tf": [
+   [
+    "Die zwölf Stühle im Hof sehen alle gleich aus.",
+    false,
+    "Sie sind alt und bunt gemischt."
+   ],
+   [
+    "Auch ein sehr schweigsamer Nachbar soll eingeladen werden.",
+    true,
+    ""
+   ],
+   [
+    "Das Rezept der Suppe bleibt geheim.",
+    true,
+    ""
+   ],
+   [
+    "Bei Regen gehen alle sofort nach Hause.",
+    false,
+    "Sie rücken einfach näher zusammen."
+   ],
+   [
+    "Im Lied heißt es, dass sich im Haus alle mögen.",
+    false,
+    "Nicht jeder mag jeden – das wird offen gesagt."
+   ]
+  ],
+  "style": "Lively acoustic folk with swing feel, 112 BPM, warm male lead, cheerful group choir in chorus, accordion, clarinet, double bass, handclaps, clear German diction, festive and witty",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "man gebe eine ___ Mut dazu",
+    "Es lebe, wer zur ___ rückt,",
+    "Die Kinder ___ Salz und Zucker –",
+    "und macht die ___ an.",
+    "Fremd bleibt ein ___ nur,"
+   ],
+   "solutions": [
+    "Prise",
+    "Seite",
+    "vertauschen",
+    "Lichterkette",
+    "Nachbar"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – Konjunktiv I: Wünsche und Anweisungen",
+   "instruction": "Ergänze das Verb in Klammern im Konjunktiv I.",
+   "items": [
+    "Man ___ drei Eier und etwas Mehl. (nehmen)",
+    "Man ___ die Kräuter erst am Ende dazu. (geben)",
+    "Es ___ die gute Nachbarschaft! (leben)",
+    "___ das neue Jahr euch viel Glück bringen! (mögen)",
+    "Wie dem auch ___, wir fangen pünktlich an. (sein)",
+    "Wir feiern am Samstag, komme, was ___. (wollen)"
+   ],
+   "solutions": [
+    "Man nehme drei Eier und etwas Mehl.",
+    "Man gebe die Kräuter erst am Ende dazu.",
+    "Es lebe die gute Nachbarschaft!",
+    "Möge das neue Jahr euch viel Glück bringen!",
+    "Wie dem auch sei, wir fangen pünktlich an.",
+    "Wir feiern am Samstag, komme, was wolle."
+   ]
+  },
+  "suno": "702384e6-1888-487d-8293-a689616fb23b"
+ },
+ {
+  "id": "c1-17-zu-schade-um-es-wegzuwerfen",
+  "level": "C1",
+  "title": "Zu schade, um es wegzuwerfen",
+  "theme": "Im Reparaturcafé: reparieren statt wegwerfen, Nachhaltigkeit und geteiltes Wissen",
+  "grammar": "Irreale Folgesätze: zu + Adjektiv, als dass + Konjunktiv II (zu tief, als dass er sich schließen ließe); zu + Adjektiv, um … zu; geschweige denn",
+  "intro": "Samstags im Gemeindesaal: Der Toaster raucht, das Radio rauscht, und eine hässliche Lampe bekommt eine zweite Chance. Mit diesem Lied übst du Sätze wie „zu tief, als dass er sich schließen ließe“ und den Ausdruck „geschweige denn“.",
+  "lyrics": "[Verse 1]\nSamstag, zehn Uhr, im Gemeindesaal,\nder Toaster raucht, das Radio rauscht.\nHier werden Schrauben und Geschichten\nund gute Ratschläge getauscht.\nEin Mann stellt eine Lampe ab,\ndas Erste, was er hier besaß.\n„Zu hässlich, als dass sie jemand stehlen würde“,\nsagt er, halb im Ernst und halb im Spaß.\n\n[Chorus]\nZu schade, um es wegzuwerfen,\nzu vertraut, als dass es wertlos wäre.\nWir löten, leimen, kleben, schärfen\nund geben jedem Kratzer seine Ehre.\nKein Ding ist so kaputt, dass keiner\nes wenigstens mal öffnen kann.\nZu schade, um es wegzuwerfen –\nkomm, setz dich, wir fangen noch mal an.\n\n[Verse 2]\nEin neues Gerät wär billiger, heißt es,\ndoch billig ist nicht dasselbe wie gut.\nIch konnte keinen Stecker wechseln,\ngeschweige denn löten – mir fehlte der Mut.\nDie Frau neben mir hat Maschinen gebaut,\nin einem anderen Land, jahrzehntelang.\nSie erklärt es so ruhig, dass ich es verstehe,\nund plötzlich hat das Radio wieder Klang.\n\n[Chorus]\nZu schade, um es wegzuwerfen,\nzu vertraut, als dass es wertlos wäre.\nWir löten, leimen, kleben, schärfen\nund geben jedem Kratzer seine Ehre.\nKein Ding ist so kaputt, dass keiner\nes wenigstens mal öffnen kann.\nZu schade, um es wegzuwerfen –\nkomm, setz dich, wir fangen noch mal an.\n\n[Bridge]\nMancher Riss ist zu tief, als dass er sich schließen ließe.\nDann sitzen wir da, und keiner klagt.\nDas Gespräch ist zu gut, als dass wir jetzt gehen könnten,\nund ob sich das lohnt, hat niemand gefragt.\n\n[Chorus]\nZu schade, um es wegzuwerfen,\nzu vertraut, als dass es wertlos wäre.\nWir löten, leimen, kleben, schärfen\nund geben jedem Kratzer seine Ehre.\nKein Ding ist so kaputt, dass keiner\nes wenigstens mal öffnen kann.\nZu schade, um es wegzuwerfen –\ndas gilt auch für uns, dann und wann.\n\n[Outro]\nDas Radio spielt.\nUnd die hässliche Lampe brennt.",
+  "vocab": [
+   [
+    "zu schade sein",
+    "zu gut oder zu wertvoll für etwas sein: Das ist zu schade für den Müll."
+   ],
+   [
+    "rauschen",
+    "hier: ein gleichmäßiges Störgeräusch machen, wie ein Radio ohne Empfang"
+   ],
+   [
+    "löten",
+    "Metallteile mit heißem, flüssigem Metall verbinden"
+   ],
+   [
+    "leimen",
+    "mit Leim, einem Klebstoff vor allem für Holz, verbinden"
+   ],
+   [
+    "schärfen",
+    "etwas scharf machen, zum Beispiel ein Messer"
+   ],
+   [
+    "der Kratzer, die Kratzer",
+    "dünne Spur einer Beschädigung auf einer Oberfläche"
+   ],
+   [
+    "der Stecker, die Stecker",
+    "Teil am Ende des Kabels, das man in die Steckdose steckt"
+   ],
+   [
+    "geschweige denn",
+    "und erst recht nicht; steht nach einer verneinten oder einschränkenden Aussage"
+   ],
+   [
+    "der Riss, die Risse",
+    "schmale, längliche Stelle, an der etwas gebrochen oder gerissen ist"
+   ],
+   [
+    "sich lohnen",
+    "den Aufwand oder das Geld wert sein"
+   ]
+  ],
+  "tf": [
+   [
+    "Die Lampe war das Erste, was der Mann hier besaß.",
+    true,
+    ""
+   ],
+   [
+    "Der Mann sagt, die Lampe sei besonders schön.",
+    false,
+    "Er nennt sie hässlich – halb im Ernst, halb im Spaß."
+   ],
+   [
+    "Die singende Person konnte schon immer gut löten.",
+    false,
+    "Sie konnte nicht einmal einen Stecker wechseln, geschweige denn löten."
+   ],
+   [
+    "Die Frau neben der singenden Person hat früher Maschinen gebaut.",
+    true,
+    ""
+   ],
+   [
+    "Im Reparaturcafé lässt sich jeder Riss schließen.",
+    false,
+    "Mancher Riss ist zu tief, als dass er sich schließen ließe."
+   ]
+  ],
+  "style": "Warm indie folk rock, 92 BPM, gentle raspy male lead, female harmonies, acoustic guitar, harmonica, brushed drums, Hammond organ, clear German diction, hopeful and down to earth",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "der Toaster ___, das Radio rauscht.",
+    "und geben jedem ___ seine Ehre.",
+    "Ich konnte keinen ___ wechseln,",
+    "und plötzlich hat das Radio wieder ___.",
+    "Dann sitzen wir da, und keiner ___."
+   ],
+   "solutions": [
+    "raucht",
+    "Kratzer",
+    "Stecker",
+    "Klang",
+    "klagt"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – zu …, als dass …",
+   "instruction": "Verbinde die Sätze mit „zu …, als dass …“ und dem Konjunktiv II. Achtung: Die Verneinung fällt weg (nicht mehr wird zu noch). Beispiel: Der Riss ist sehr tief. Man kann ihn nicht flicken. – Der Riss ist zu tief, als dass man ihn flicken könnte.",
+   "items": [
+    "Der Koffer ist sehr schwer. Ich kann ihn nicht allein tragen.",
+    "Die Anleitung ist sehr kompliziert. Man kann sie nicht sofort verstehen.",
+    "Das Fahrrad ist sehr alt. Man kann es nicht mehr reparieren.",
+    "Das Radio ist sehr leise. Ich kann es nicht hören.",
+    "Die Reparatur war sehr teuer. Sie hat sich nicht gelohnt.",
+    "Es ist sehr spät. Wir können nicht mehr anfangen."
+   ],
+   "solutions": [
+    "Der Koffer ist zu schwer, als dass ich ihn allein tragen könnte.",
+    "Die Anleitung ist zu kompliziert, als dass man sie sofort verstehen könnte.",
+    "Das Fahrrad ist zu alt, als dass man es noch reparieren könnte.",
+    "Das Radio ist zu leise, als dass ich es hören könnte.",
+    "Die Reparatur war zu teuer, als dass sie sich gelohnt hätte.",
+    "Es ist zu spät, als dass wir noch anfangen könnten."
+   ]
+  },
+  "suno": "a6b4b86d-4b20-415e-a712-f61deb9f14db"
+ },
+ {
+  "id": "c1-18-das-kleingedruckte",
+  "level": "C1",
+  "title": "Das Kleingedruckte",
+  "theme": "Verträge und Verbraucherrechte: ein Internetvertrag an der Haustür, der Widerruf und das Recht, Nein zu sagen",
+  "grammar": "Hervorhebung durch Voranstellung: Partizip, Infinitiv, Adjektiv oder Angabe im Vorfeld (Unterschrieben habe ich schnell, gelesen habe ich es nicht. Widerrufen kannst du noch. Dumm bin ich nicht.)",
+  "intro": "Ein freundlicher Herr an der Tür, zwölf Seiten winzige Schrift und eine schnelle Unterschrift. Mit diesem Lied übst du, wie man im Deutschen etwas betont, indem man es an den Satzanfang stellt: Unterschrieben hab ich schnell, gelesen hab ich's nicht.",
+  "lyrics": "[Verse 1]\nGeklingelt hat er kurz vor sechs,\ngelächelt hat er wie ein Freund.\nVersprochen hat er schnelles Netz\nund einen Preis, von dem man träumt.\nGefragt hab ich nur, wo das Kreuz hinsoll,\nden Stift hatte er schon dabei.\nZwölf Seiten in grauer, winziger Schrift –\ngesehen habe ich davon zwei.\n\n[Chorus]\nUnterschrieben hab ich schnell,\ngelesen hab ich's nicht.\nDas Große leuchtet immer hell,\ndas Kleine scheut das Licht.\nGeschenkt wird einem selten was,\nbezahlt wird hinterher.\nGelernt hab ich daraus nur eins:\nBlind unterschreiben werd ich nie mehr.\n\n[Verse 2]\nGekommen ist der Brief nach Tagen.\nVerdoppelt hatte sich der Preis.\nGeschämt hab ich mich, was zu sagen.\nDie Nachbarin sagte nur: „Ich weiß.\nWiderrufen kannst du noch,\nvierzehn Tage hast du Zeit.\nBegründen musst du dabei nichts –\nden Brief, den schreiben wir zu zweit.“\n\n[Chorus]\nUnterschrieben hab ich schnell,\ngelesen hab ich's nicht.\nDas Große leuchtet immer hell,\ndas Kleine scheut das Licht.\nGeschenkt wird einem selten was,\nbezahlt wird hinterher.\nGelernt hab ich daraus nur eins:\nBlind unterschreiben werd ich nie mehr.\n\n[Bridge]\nDumm bin ich nicht, und du bist es auch nicht.\nMüde war ich, und höflich war ich auch.\nNein sagen darf man, sogar mit einem Lächeln,\nund lesen so lange, wie man es braucht.\n\n[Chorus]\nUnterschrieben hab ich nichts,\ngelesen hab ich's Wort für Wort.\nDas Kleine stand im vollen Licht,\nda war der nette Herr schnell fort.\nGeschenkt wird einem selten was,\nbezahlt wird hinterher.\nGelernt hab ich daraus nur eins:\nBlind unterschreiben werd ich nie mehr.\n\n[Outro]\nDas Große lese ich später.\nDas Kleingedruckte zuerst.",
+  "vocab": [
+   [
+    "das Kleingedruckte (nur Sg.)",
+    "die klein gedruckten Bedingungen in einem Vertrag, die man leicht übersieht"
+   ],
+   [
+    "einen Vertrag widerrufen",
+    "erklären, dass man an einen Vertrag nicht mehr gebunden sein will. In Deutschland geht das bei Verträgen an der Haustür in der Regel vierzehn Tage lang (Stand: Dezember 2026)."
+   ],
+   [
+    "der Widerruf, die Widerrufe",
+    "die Erklärung, dass man etwas zurücknimmt, zum Beispiel einen Vertrag"
+   ],
+   [
+    "sich verdoppeln",
+    "zweimal so groß oder so hoch werden"
+   ],
+   [
+    "das Licht scheuen",
+    "hier im Bild: nicht gesehen werden wollen, etwas zu verbergen haben"
+   ],
+   [
+    "sich schämen",
+    "ein unangenehmes Gefühl haben, weil man glaubt, etwas falsch gemacht zu haben"
+   ],
+   [
+    "etwas begründen",
+    "Gründe für etwas nennen"
+   ],
+   [
+    "blind unterschreiben",
+    "unterschreiben, ohne den Text gelesen oder geprüft zu haben"
+   ],
+   [
+    "hinterher",
+    "danach, später"
+   ],
+   [
+    "Wort für Wort",
+    "ganz genau, ohne etwas auszulassen"
+   ]
+  ],
+  "tf": [
+   [
+    "Der Mann an der Tür verspricht schnelles Internet.",
+    true,
+    ""
+   ],
+   [
+    "Vor der ersten Unterschrift wurden alle zwölf Seiten gelesen.",
+    false,
+    "Von zwölf Seiten wurden nur zwei angesehen."
+   ],
+   [
+    "Der Preis ist am Ende doppelt so hoch.",
+    true,
+    ""
+   ],
+   [
+    "Die Nachbarin sagt, dass man den Widerruf begründen muss.",
+    false,
+    "Begründen muss man dabei nichts."
+   ],
+   [
+    "Beim zweiten Mal wird wieder schnell unterschrieben.",
+    false,
+    "Diesmal wird alles Wort für Wort gelesen und nichts unterschrieben."
+   ]
+  ],
+  "style": "Playful electro swing, 120 BPM, witty female lead vocal, muted trumpet, walking bass, piano stabs, crisp beat, catchy chorus, clear German diction, ironic storytelling, confident ending",
+  "author": "Dzianis Prudnikau (Dennis)",
+  "gap": {
+   "type": "gap",
+   "title": "Aufgabe 2: Lückentext",
+   "instruction": "Hör das Lied und ergänze die fehlenden Wörter.",
+   "items": [
+    "gelächelt hat er wie ein ___.",
+    "den ___ hatte er schon dabei.",
+    "das Kleine ___ das Licht.",
+    "___ hatte sich der Preis.",
+    "___ musst du dabei nichts –"
+   ],
+   "solutions": [
+    "Freund",
+    "Stift",
+    "scheut",
+    "Verdoppelt",
+    "Begründen"
+   ]
+  },
+  "gram": {
+   "title": "Grammatik – Betonung am Satzanfang",
+   "instruction": "Betone das Wort in Klammern: Stelle es an den Satzanfang. Beispiel: Ich habe das nicht gewusst. (gewusst) – Gewusst habe ich das nicht.",
+   "items": [
+    "Ich habe den Vertrag nie gelesen. (gelesen)",
+    "Man kann den Vertrag noch widerrufen. (widerrufen)",
+    "Du musst nichts begründen. (begründen)",
+    "Der Preis war nicht günstig. (günstig)",
+    "Ich werde dieser Firma nicht mehr vertrauen. (vertrauen)",
+    "Ich unterschreibe nie wieder etwas an der Haustür. (nie wieder)"
+   ],
+   "solutions": [
+    "Gelesen habe ich den Vertrag nie.",
+    "Widerrufen kann man den Vertrag noch.",
+    "Begründen musst du nichts.",
+    "Günstig war der Preis nicht.",
+    "Vertrauen werde ich dieser Firma nicht mehr.",
+    "Nie wieder unterschreibe ich etwas an der Haustür."
+   ]
+  },
+  "suno": "8b904cd5-7bb3-43af-84f0-e2f35ab74b49"
+ }
+]

@@ -28,6 +28,27 @@ vielen viele zwei drei vier fünf sechs sieben acht neun zehn elf zwölf zwanzig
 COLLOQ = re.compile(r"\b(wär|nehm|freu|hab|geh|komm|glaub|mach|seh|sag|find|denk|n|nen|ne|'s|'n)\b")
 BAD = re.compile(r"\d|\b(Dr|Nr|bzw|usw|ca|z\. ?B|d\. ?h|Str)\.|[„“\"()\[\]/=:;…]|\s[–-]\s|^[–-]|\.\.\.")
 
+# song lines left out of the puzzle: fragments, or sentences with a second correct word order
+SKIP = {
+    "Niemand steht auf, niemand geht.",
+    "Ich hatte Fieber, ich war im Bett.",
+    "Um zehn Uhr ist das Licht wieder an.",
+    "Um zwölf Uhr gehen wir zusammen heim.",
+    "Um zwölf Uhr stehe ich vor der Tür.",
+    "Ich trinke in Ruhe meinen Tee.",
+    "Während der nächsten Tage trocknen die Wände.",
+    "Auf der Treppe grüßt jetzt jeder jeden.",
+    "Das Buch liegt jetzt bei meiner Nachbarin.",
+    "Dann legst du auf, die Küche ist still.",
+    "Blind unterschreiben werd ich nie mehr.",
+    "Mein Rucksack fährt allein durch die Stadt!",
+    "Leg einfach auf, leg einfach auf!",
+    "Damit deine Lehrerin mich kennt.",
+    "Um zu wissen, was du dort lernst.",
+    "Und damit du spürst, dass ich bei dir bin.",
+    "Vielleicht auch wegen des Regens.",
+}
+
 
 def words_ok(s, lo=5, hi=10):
     w = s.split()
@@ -102,7 +123,7 @@ def main():
 
     def add(sent, level, src):
         sent = clean(sent)
-        if not sent or sent in seen or not re.match(r"^[A-ZÄÖÜ]", sent) or sent[-1] not in ".!?":
+        if not sent or sent in seen or sent in SKIP or not re.match(r"^[A-ZÄÖÜ]", sent) or sent[-1] not in ".!?":
             return
         if re.search(r"[.!?]\s", sent) or re.search(r"\b[A-Z]\b", sent):  # two sentences in one line / "B eins"
             return

@@ -127,7 +127,7 @@ window.DMLazy = (() => {
     "dtz30.js?v=20261112a"
   ],
   "lieder": [
-    "lieder-data.js?v=20261217a"
+    "lieder-data.js?v=20261222i"
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",
@@ -166,7 +166,7 @@ window.DMLazy = (() => {
     "ui-i18n-rows.js?v=20261222c"
   ],
   "mini": [
-    "mini-data.js?v=20261218m",
+    "mini-data.js?v=20261222i",
     "mini.js?v=20261218o"
   ],
   "berufe": [

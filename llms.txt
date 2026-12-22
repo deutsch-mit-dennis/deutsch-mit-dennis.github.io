@@ -7,7 +7,7 @@ Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB 
 Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://deutsch-mit-dennis.de/llms-full.txt). Autor und Ansprechpartner: [Über mich](https://deutsch-mit-dennis.de/ueber-mich/).
 
 ## Zahlen auf einen Blick (Stand 18.12.2026)
-- 79 eigene Lieder A1–C1
+- 94 eigene Lieder A1–C1
 - 33 kostenlose Lernspiele
 - 1315 Karteikarten A1–C1 im Spiel „Wörter wischen“
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
@@ -31,7 +31,7 @@ Kurz und mit Quelle; Details auf den verlinkten Seiten. Die Übungen auf dieser 
 
 ## Startseite: sechs Bereiche
 Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1, meist am Handy):
-- [Musik hören](https://deutsch-mit-dennis.de/lieder/): 79 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen, bei jedem Lied ein Lücken-Lied (fehlende Wörter direkt im Liedtext ergänzen); Texte von Dennis, Musik und Gesang mit KI erstellt
+- [Musik hören](https://deutsch-mit-dennis.de/lieder/): 94 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen, bei jedem Lied ein Lücken-Lied (fehlende Wörter direkt im Liedtext ergänzen); Texte von Dennis, Musik und Gesang mit KI erstellt
 - [Lernen](https://deutsch-mit-dennis.de/kurs/): fünf Kurse A0–B2 in kleinen Schritten; Start mit dem [Einstufungstest](https://deutsch-mit-dennis.de/einstufungstest/) (5 Minuten)
 - [Üben](https://deutsch-mit-dennis.de/ueben/): fünf Bereiche – Grammatik (mit Satz-Puzzle: Sätze aus Liedern und Hörtexten ordnen), Wörter und Verben, Sprechen (mit Aussprache), Schreiben sowie Hören und Diktat; dazu [Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/) mit Erklärung und Aufgaben
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 33 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland, Vokabeln mit „Wörter wischen“), darunter drei Spiele mit Geschichte; dazu [Kahoot-Quiz](https://deutsch-mit-dennis.de/kahoot/)
@@ -106,7 +106,7 @@ Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
 - [Tages-Challenge](https://deutsch-mit-dennis.de/challenge/): tägliche Kurzübung
 
 ## Lieder
-- [Deutsch mit Liedern](https://deutsch-mit-dennis.de/lieder/): 79 eigene Lernlieder A1–C1 mit Text, Aufgaben und Lösungen
+- [Deutsch mit Liedern](https://deutsch-mit-dennis.de/lieder/): 94 eigene Lernlieder A1–C1 mit Text, Aufgaben und Lösungen
 - [Alle Lieder](https://deutsch-mit-dennis.de/lieder/alle/): Gesamtübersicht
 
 ## Material und Lernpakete
