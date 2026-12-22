@@ -190,7 +190,7 @@ u4 = [
     "Sowohl meine Frau als auch ich arbeiten im Schichtdienst.",
     "Je mehr ich übe, desto ich mache weniger Fehler.",
     "Die Prüfung war zwar schwer, aber ich habe sie bestanden.",
-    "Entweder rufen Sie uns an, oder schreiben Sie uns eine E-Mail.",
+    "Entweder rufen Sie uns an, oder Sie uns eine E-Mail schreiben.",
 ]
 box_rf = sym("☐")
 for i, t in enumerate(u4, 1):

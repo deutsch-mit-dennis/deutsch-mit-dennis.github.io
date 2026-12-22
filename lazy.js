@@ -56,13 +56,13 @@ window.DMLazy = (() => {
     "bild.js?v=20261113q"
   ],
   "grammatik": [
-    "grammatik-data.js?v=20261217gr",
-    "grammatik-links.js?v=20261217gr",
-    "grammatik.js?v=20261217gr"
+    "grammatik-data.js?v=20261222e",
+    "grammatik-links.js?v=20261222e",
+    "grammatik.js?v=20261222e"
   ],
   "beruf2": [
     "beruf-b2-data.js?v=20261216a",
-    "grammatik.js?v=20261217gr"
+    "grammatik.js?v=20261222e"
   ],
   "laute": [
     "laute.js?v=20261218r"

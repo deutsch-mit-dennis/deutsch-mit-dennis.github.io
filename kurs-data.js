@@ -557,6 +557,7 @@
             "Sprechen",
             15,
           ),
+          S("Zweiteilige Konnektoren", "#grammatik/b2-zweiteilige-konnektoren", "Grammatik", 15),
           S("Konnektoren-Kette", "#spiele/b2-konnektor", "Spiel", 10),
           S("Hören im Beruf", "#hoeren/beruf", "Hören", 20),
         ]),

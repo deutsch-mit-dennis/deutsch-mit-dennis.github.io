@@ -16,7 +16,7 @@
     { key: "artikel", name: "Artikel, Nomen und Fälle", ids: ["artikel-genus", "personalpronomen", "a1-plural", "a1-possessiv", "a2-kasus", "b1-genitiv", "a2-komposita"] },
     { key: "praep", name: "Präpositionen", ids: ["a1-lokale-praepositionen", "a2-praepositionen-dativ-akkusativ", "a2-wechselpraepositionen", "b1-verben-praepositionen"] },
     { key: "fragen", name: "Fragen und Nein sagen", ids: ["a1-fragen", "a1-negation", "b1-indirekte-fragen"] },
-    { key: "saetze", name: "Sätze bauen und verbinden", ids: ["wortstellung", "a1-konnektoren", "a2-dass-wenn", "a2-weil-denn", "b1-als-wenn", "b1-relativsatz", "b1-um-zu-damit", "infinitiv-zu", "b1-obwohl-trotzdem"] },
+    { key: "saetze", name: "Sätze bauen und verbinden", ids: ["wortstellung", "a1-konnektoren", "a2-dass-wenn", "a2-weil-denn", "b1-als-wenn", "b1-relativsatz", "b1-um-zu-damit", "infinitiv-zu", "b1-obwohl-trotzdem", "b2-zweiteilige-konnektoren"] },
     { key: "adj", name: "Adjektive und Vergleiche", ids: ["a2-komparativ", "a2-adjektivendungen", "b2-partizipialattribute"] },
     { key: "schreiben", name: "Richtig schreiben", ids: ["rechtschreibung"] },
     { key: "profi", name: "Für Fortgeschrittene", ids: ["b2-indirekte-rede", "b2-nominalisierung", "b2-passiv-modalverb"] },

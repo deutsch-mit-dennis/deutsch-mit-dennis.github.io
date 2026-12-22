@@ -5950,6 +5950,72 @@ T({
   ],
 });
 
+T({
+  id: "b2-zweiteilige-konnektoren",
+  level: "B2",
+  title: "Zweiteilige Konnektoren: je … desto, sowohl … als auch",
+  kurz: "Zwei Teile gehören zusammen: *sowohl* … *als auch* (beides), *weder* … *noch* (keins von beiden), *entweder* … *oder* (eins von beiden), *zwar* … *aber* (ja, aber). Bei *je* … *desto* steht das Verb im je-Satz am Ende, nach desto + Komparativ kommt sofort das Verb: *Je* mehr ich übe, *desto* sicherer werde ich.",
+  kurz_i18n: {
+    en: "Two parts belong together: sowohl … als auch (both), weder … noch (neither), entweder … oder (one of the two), zwar … aber (yes, but). With je … desto the verb goes to the end of the je clause; after desto + comparative the verb follows at once: Je mehr ich übe, desto sicherer werde ich.",
+    uk: "Дві частини належать разом: sowohl … als auch (обидва), weder … noch (жоден з двох), entweder … oder (один з двох), zwar … aber (так, але). У конструкції je … desto дієслово в je-реченні стоїть у кінці, а після desto + вищий ступінь одразу йде дієслово: Je mehr ich übe, desto sicherer werde ich.",
+    ru: "Две части идут вместе: sowohl … als auch (и то и другое), weder … noch (ни то ни другое), entweder … oder (что-то одно), zwar … aber (да, но). В конструкции je … desto глагол в je-предложении стоит в конце, а после desto + сравнительная степень сразу идёт глагол: Je mehr ich übe, desto sicherer werde ich.",
+    ar: "جزآن يأتيان معًا: sowohl … als auch (كلاهما)، weder … noch (لا هذا ولا ذاك)، entweder … oder (أحدهما)، zwar … aber (صحيح، لكن). في تركيب je … desto يأتي الفعل في آخر جملة je، وبعد desto + صيغة المقارنة يأتي الفعل مباشرة: ‏Je mehr ich übe, desto sicherer werde ich.",
+    fa: "دو بخش با هم می‌آیند: sowohl … als auch (هر دو)، weder … noch (هیچ‌کدام)، entweder … oder (یکی از دو)، zwar … aber (بله، اما). در ساختار je … desto فعلِ جملهٔ je در آخر می‌آید و بعد از desto + صفت تفضیلی بلافاصله فعل می‌آید: Je mehr ich übe, desto sicherer werde ich.",
+    tr: "İki parça birlikte kullanılır: sowohl … als auch (ikisi de), weder … noch (ne biri ne öteki), entweder … oder (ikisinden biri), zwar … aber (evet, ama). je … desto yapısında je cümlesinde fiil sona gider; desto + karşılaştırma sözcüğünden sonra hemen fiil gelir: Je mehr ich übe, desto sicherer werde ich.",
+    es: "Dos partes van juntas: sowohl … als auch (ambos), weder … noch (ni uno ni otro), entweder … oder (uno de los dos), zwar … aber (sí, pero). Con je … desto el verbo va al final de la oración con je; después de desto + comparativo va enseguida el verbo: Je mehr ich übe, desto sicherer werde ich.",
+    it: "Due parti vanno insieme: sowohl … als auch (entrambi), weder … noch (né l’uno né l’altro), entweder … oder (uno dei due), zwar … aber (sì, ma). Con je … desto il verbo va in fondo alla frase con je; dopo desto + comparativo segue subito il verbo: Je mehr ich übe, desto sicherer werde ich.",
+  },
+  tabelle: {
+    head: ["Konnektor", "Bedeutung", "Beispiel"],
+    rows: [
+      ["*sowohl* … *als auch*", "beides", "Ich brauche sowohl den Pass als auch ein Foto."],
+      ["*nicht nur* … *sondern auch*", "beides, das Zweite ist betont", "Sie spricht nicht nur Arabisch, sondern auch Französisch."],
+      ["*weder* … *noch*", "keins von beiden", "Er hat weder Zeit noch Geld."],
+      ["*entweder* … *oder*", "eins von beiden", "Wir treffen uns entweder am Montag oder am Mittwoch."],
+      ["*zwar* … *aber*", "ja, aber", "Die Wohnung ist zwar klein, aber günstig."],
+      ["*einerseits* … *andererseits*", "zwei Seiten", "Einerseits verdiene ich mehr, andererseits habe ich weniger Zeit."],
+      ["*je* … *desto / umso*", "beides ändert sich zusammen", "Je früher du dich bewirbst, desto besser sind deine Chancen."],
+    ],
+  },
+  beispiele: [
+    "Die Stelle ist *zwar* gut bezahlt, *aber* der Weg ist weit.",
+    "*Sowohl* mein Mann *als auch* ich arbeiten im Schichtdienst.",
+    "*Entweder* rufen Sie uns an, *oder* Sie schreiben uns eine E-Mail.",
+    "*Je* länger ich hier lebe, *desto* besser verstehe ich den Dialekt.",
+    "*Einerseits* ist der Job interessant, *andererseits* verdiene ich wenig.",
+  ],
+  fehler: [
+    ["Ich habe weder Zeit noch keine Lust.", "Ich habe weder Zeit noch Lust.", "„weder … noch“ ist schon negativ → kein „kein“ dazu."],
+    ["Je mehr ich übe, desto ich mache weniger Fehler.", "Je mehr ich übe, desto weniger Fehler mache ich.", "Nach „desto“ kommt der Komparativ und dann sofort das Verb."],
+    ["Einerseits ist der Job interessant, andererseits ich verdiene wenig.", "Einerseits ist der Job interessant, andererseits verdiene ich wenig.", "„andererseits“ steht auf Position 1 → das Verb folgt direkt."],
+  ],
+  items: [
+    ...st(1,
+      mc("Ich brauche sowohl meinen Pass ___ ein Foto.", ["als auch", "noch", "desto"], "„sowohl“ gehört zu „als auch“: beides."),
+      mc("Leider habe ich weder einen Führerschein ___ ein Auto.", ["noch", "oder", "als auch"], "„weder“ gehört zu „noch“: keins von beiden."),
+      mc("Wir treffen uns entweder am Montag ___ am Mittwoch.", ["oder", "noch", "aber"], "„entweder“ gehört zu „oder“: eins von beiden."),
+      mc("Die Wohnung ist zwar klein, ___ günstig.", ["aber", "sondern", "desto"], "„zwar“ gehört zu „aber“: ja, aber."),
+      mc("Sie spricht nicht nur Arabisch, ___ auch Französisch.", ["sondern", "oder", "sowohl"], "„nicht nur“ gehört zu „sondern auch“."),
+      gap("Je mehr du sprichst, ___ schneller lernst du.", ["desto", "umso"], "Nach einem je-Satz steht „desto“ oder „umso“ + Komparativ."),
+      mc("„Er isst weder Fleisch noch Fisch.“ Was bedeutet das?", ["Er isst beides nicht.", "Er isst beides.", "Er isst nur Fisch."], "„weder … noch“ verneint beide Teile.")),
+    ...st(2,
+      gap("Einerseits möchte ich in München wohnen, ___ sind die Mieten dort hoch.", ["andererseits", "anderseits", "andrerseits"], "„einerseits“ gehört zu „andererseits“."),
+      mc("Je früher du dich bewirbst, desto besser ___ deine Chancen.", ["sind", "ist", "sein"], "Nach desto + Komparativ kommt sofort das Verb: sind."),
+      mc("Je länger ich in Deutschland ___, desto besser verstehe ich den Dialekt.", ["lebe", "leben", "lebt"], "Der je-Satz ist ein Nebensatz: Das Verb steht am Ende und passt zu „ich“: lebe."),
+      fix("Ich habe heute weder Zeit noch Lust.", "Ich habe heute weder Zeit noch keine Lust.", "„weder … noch“ ist schon negativ."),
+      fix("Einerseits verdiene ich mehr, andererseits habe ich weniger Freizeit.", "Einerseits verdiene ich mehr, andererseits ich habe weniger Freizeit.", "Nach „andererseits“ folgt direkt das Verb."),
+      mc("Sowohl mein Mann als auch ich ___ im Schichtdienst.", ["arbeiten", "arbeite", "arbeitest"], "Zwei Personen mit „sowohl … als auch“: Verb meistens im Plural."),
+      order("Er | hat | weder | Zeit | noch | Geld.", "„weder“ steht vor dem ersten Teil, „noch“ vor dem zweiten.")),
+    ...st(3,
+      order("Je | mehr | ich | übe, | desto | sicherer | werde | ich.", "je-Satz: Verb am Ende. desto + Komparativ: dann sofort das Verb."),
+      fix("Je weniger ich schlafe, desto unkonzentrierter bin ich.", "Je weniger ich schlafe, desto ich bin unkonzentrierter.", "„desto“ + Komparativ + Verb: desto unkonzentrierter bin ich."),
+      order("Die | Stelle | ist | zwar | gut | bezahlt, | aber | der | Weg | ist | weit.", "„zwar“ steht im ersten Satz, „aber“ beginnt den zweiten."),
+      fix("Die Prüfung war zwar schwer, aber ich habe sie bestanden.", "Die Prüfung war zwar schwer, aber habe ich sie bestanden.", "„aber“ steht auf Position 0 → danach normale Wortstellung: ich habe."),
+      gap("Die Kollegin ist nicht nur pünktlich, sondern ___ sehr hilfsbereit.", ["auch"], "Der zweite Teil heißt „sondern auch“."),
+      mc("Je zentraler die Wohnung ___, desto höher ist die Miete.", ["liegt", "liegen", "liegst"], "Nebensatz mit „je“: Verb am Ende, Singular → liegt.")),
+  ],
+});
+
   window.DMGrammatik = TOPICS;
   if (typeof module !== 'undefined' && module.exports) module.exports = TOPICS;
 })();
