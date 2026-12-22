@@ -5318,7 +5318,7 @@ window.DMLazy = (() => {
     "spiele/tagesmix.js?v=20261204d",
     "spiele/lid-spiele.js?v=20261107e",
     "spiele/lino-extra.js?v=20261222n",
-    "spiele/lino.js?v=20261222n"
+    "spiele/lino.js?v=20261222o"
   ],
   "hoeren": [
     "hoeren-data.js?v=20261216a",
