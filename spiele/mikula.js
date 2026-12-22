@@ -123,7 +123,7 @@
 
   DMGame.register({
     id: ID, title: 'Mikula sucht den Weg nach Hause', icon: '🧔', level: 'A1–B1', cat: 'abenteuer',
-    desc: 'Mikula aus dem Jahr 1024 braucht Zeitkristalle. Hilf ihm am Bahnhof und im Supermarkt!',
+    desc: 'Mikula aus dem Jahr 1024 braucht Zeitkristalle. Hilf ihm am Bahnhof, im Supermarkt, im Jobcenter und an drei weiteren Orten!',
     intro: 'Mikulas Zeitmaschine ist kaputt. An jeder Station löst du Aufgaben und bekommst einen Zeitkristall. Dein Niveau (A1, A2 oder B1) wählst du auf der Karte. Fehler sind kein Problem – Mikula hilft dir.',
     autoStart: () => !!get().story,   // returning players go straight to the map
     start(api) {
@@ -146,6 +146,8 @@
         api.speak(spoken(l), onend);
       };
       const playAll = (ls, k = 0) => { if (k < ls.length) play(ls[k], () => { if (ls === seqNow) playAll(ls, k + 1); }); };
+      // end the running line and everything that would follow it
+      const quiet = () => { seqNow = null; stopAudio(); try { DM.stopSpeaking?.(); } catch {} };
       const playSeq = ls => { const arr = (ls || []).filter(Boolean); seqNow = arr; playAll(arr); };
 
       // --- rendering helpers ---
@@ -183,7 +185,7 @@
 
       // --- map ---
       function map() {
-        stopAudio(); lines = []; api.clearFeedback();
+        quiet(); lines = []; api.clearFeedback();
         api.hud({ progress: crystals() / cfg.crystalsNeeded, step: 'Karte' });
         const next = cfg.stations.find(s => isActive(s) && !doneLv(s.id).length);
         const lvs = id => LEVELS.map(l => `${l.id} ${doneLv(id).includes(l.id) ? '★' : '☆'}`).join(' · ');
@@ -217,7 +219,7 @@
 
       // --- one station ---
       function station(s) {
-        lines = []; api.clearFeedback();
+        quiet(); lines = []; api.clearFeedback();
         el.innerHTML = '<p>Station wird geladen …</p>';
         load('stations/' + s.file).then(data => {
           const lv = st.level, tasks = (data.tasks || {})[lv] || [];
@@ -232,7 +234,7 @@
           api.next('Los geht’s', step);
 
           function step() {
-            stopAudio(); lines = []; api.clearFeedback(); tries = 0;
+            quiet(); lines = []; api.clearFeedback(); tries = 0;
             i++;
             if (i >= tasks.length) return win();
             api.hud({ progress: i / tasks.length, step: `${i + 1} / ${tasks.length}`, score: first });
@@ -310,8 +312,9 @@
               if (tries >= 1) { bEl.querySelectorAll('button').forEach(b => { b.disabled = true; }); cBtn.hidden = true; return giveUp(t); }
               // keep the correct beginning, give the rest back
               let ok = 0; while (ok < built.length && built[ok].w === t.words[ok]) ok++;
+              cBtn.disabled = true; // double tap must not use up the second try; draw() enables it again
               oops(t, t.hint || (ok ? 'Der Anfang ist schon richtig. Diese Wörter bleiben stehen.' : 'Tipp: Wo steht das Verb?'));
-              api.next('Nochmal versuchen', () => { api.clearFeedback(); bEl.classList.remove('is-wrong'); pool = api.shuffle([...pool, ...built.slice(ok)]); built = built.slice(0, ok); draw(); pEl.querySelector('button')?.focus(); });
+              api.next('Nochmal versuchen', () => { api.clearFeedback(); bEl.classList.remove('is-wrong'); pool = api.shuffle([...pool, ...built.slice(ok)]); built = built.slice(0, ok); draw(); pEl.querySelector('button')?.focus(); }, { keep: true });
             };
             draw();
           }
@@ -335,7 +338,7 @@
           }
 
           function win() {
-            stopAudio(); lines = []; api.clearFeedback();
+            quiet(); lines = []; api.clearFeedback();
             st = migrate(get()); st.level = lv;
             const had = doneLv(s.id).length, prev = st.done?.[s.id]?.[lv];
             st.done = { ...(st.done || {}), [s.id]: { ...(st.done?.[s.id] || {}), [lv]: { first: Math.max(first, prev?.first || 0), max: tasks.length } } };

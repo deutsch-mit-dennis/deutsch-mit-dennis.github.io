@@ -50,6 +50,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "ich wohne seit zwei Jahren in Köln.",
           "seit zwei Jahren wohne ich in Köln.",
           "in Köln wohne ich seit zwei Jahren.",
+          "ich wohne in Köln seit zwei Jahren.",
         ],
         "wohne",
         V2 + " Zeit oder Ort kann auch vorne stehen.",
@@ -63,6 +64,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "ich trinke morgens einen Kaffee.",
           "morgens trinke ich einen Kaffee.",
+          "einen Kaffee trinke ich morgens.",
         ],
         "trinke",
         V2 + " „morgens“ vorne → Verb, dann „ich“.",
@@ -71,6 +73,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "Ali spielt am Wochenende Fußball.",
           "am Wochenende spielt Ali Fußball.",
+          "Fußball spielt Ali am Wochenende.",
         ],
         "spielt",
         V2,
@@ -94,6 +97,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "wir kaufen Obst_und_Gemüse auf dem Markt.",
           "auf dem Markt kaufen wir Obst_und_Gemüse.",
           "wir kaufen auf dem Markt Obst_und_Gemüse.",
+          "Obst_und_Gemüse kaufen wir auf dem Markt.",
         ],
         "kaufen",
         V2,
@@ -109,7 +113,11 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
       ],
       ["wie viel Uhr ist es?", "ist", W + " „wie viel Uhr“ ist das Fragewort."],
       [
-        ["heute ist das Wetter schön.", "das Wetter ist heute schön."],
+        [
+          "heute ist das Wetter schön.",
+          "das Wetter ist heute schön.",
+          "schön ist das Wetter heute.",
+        ],
         "ist",
         V2,
       ],
@@ -127,14 +135,16 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         "kocht",
         V2,
       ],
-      ["wo ist hier die Toilette?", "ist", W],
-      ["Tom_und_Anna haben zwei Kinder.", "haben", V2],
+      [["wo ist hier die Toilette?", "wo ist die Toilette hier?"], "ist", W],
+      [["Tom_und_Anna haben zwei Kinder.", "zwei Kinder haben Tom_und_Anna."], "haben", V2],
       ["brauchst du eine Tüte?", "brauchst", JN],
       ["warum lernst du Deutsch?", "lernst", W],
       [
         [
           "ich habe am Montag einen Arzttermin.",
           "am Montag habe ich einen Arzttermin.",
+          "einen Arzttermin habe ich am Montag.",
+          "ich habe einen Arzttermin am Montag.",
         ],
         "habe",
         V2,
@@ -146,6 +156,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "am Wochenende besuche ich meine Oma.",
           "ich besuche am Wochenende meine Oma.",
           "ich besuche meine Oma am Wochenende.",
+          "meine Oma besuche ich am Wochenende.",
         ],
         "besuche",
         INV,
@@ -154,6 +165,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "heute Abend kocht Jonas Spaghetti.",
           "Jonas kocht heute Abend Spaghetti.",
+          "Spaghetti kocht Jonas heute Abend.",
         ],
         "kocht",
         INV,
@@ -162,6 +174,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "nach der Arbeit gehe ich ins Fitnessstudio.",
           "ich gehe nach der Arbeit ins Fitnessstudio.",
+          "ins Fitnessstudio gehe ich nach der Arbeit.",
         ],
         "gehe",
         INV,
@@ -170,6 +183,8 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "jeden Morgen fährt Herr_Yilmaz mit dem Fahrrad zur Arbeit.",
           "Herr_Yilmaz fährt jeden Morgen mit dem Fahrrad zur Arbeit.",
+          "mit dem Fahrrad fährt Herr_Yilmaz jeden Morgen zur Arbeit.",
+          "zur Arbeit fährt Herr_Yilmaz jeden Morgen mit dem Fahrrad.",
         ],
         "fährt",
         INV,
@@ -178,12 +193,17 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "im Sommer fliegen wir nach Spanien.",
           "wir fliegen im Sommer nach Spanien.",
+          "nach Spanien fliegen wir im Sommer.",
         ],
         "fliegen",
         INV,
       ],
       [
-        ["ich muss heute lange arbeiten.", "heute muss ich lange arbeiten."],
+        [
+          "ich muss heute lange arbeiten.",
+          "heute muss ich lange arbeiten.",
+          "lange muss ich heute arbeiten.",
+        ],
         "muss arbeiten",
         MOD,
       ],
@@ -193,7 +213,11 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         "Ja/Nein-Frage: Modalverb vorne, Infinitiv ans Ende.",
       ],
       [
-        ["hier darf man nicht rauchen.", "man darf hier nicht rauchen."],
+        [
+          "hier darf man nicht rauchen.",
+          "man darf hier nicht rauchen.",
+          "rauchen darf man hier nicht.",
+        ],
         "darf rauchen",
         MOD,
       ],
@@ -201,6 +225,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "wir wollen nächstes Jahr ein Auto kaufen.",
           "nächstes Jahr wollen wir ein Auto kaufen.",
+          "ein Auto wollen wir nächstes Jahr kaufen.",
         ],
         "wollen kaufen",
         MOD,
@@ -210,6 +235,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "Sie müssen das Formular bis Freitag abgeben.",
           "bis Freitag müssen Sie das Formular abgeben.",
           "Sie müssen bis Freitag das Formular abgeben.",
+          "das Formular müssen Sie bis Freitag abgeben.",
         ],
         "müssen abgeben",
         MOD,
@@ -223,12 +249,13 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "meine Kinder sollen um acht Uhr ins Bett gehen.",
           "um acht Uhr sollen meine Kinder ins Bett gehen.",
+          "ins Bett sollen meine Kinder um acht Uhr gehen.",
         ],
         "sollen gehen",
         MOD,
       ],
       [
-        "wo kann ich hier Fahrkarten kaufen?",
+        ["wo kann ich hier Fahrkarten kaufen?", "wo hier kann ich Fahrkarten kaufen?"],
         "kann kaufen",
         "W-Frage mit Modalverb: Fragewort, Modalverb … Infinitiv am Ende.",
       ],
@@ -236,6 +263,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "ich habe gestern einen Kuchen gebacken.",
           "gestern habe ich einen Kuchen gebacken.",
+          "einen Kuchen habe ich gestern gebacken.",
         ],
         "habe gebacken",
         PERF,
@@ -244,6 +272,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "Elena ist letzte Woche nach Hamburg gefahren.",
           "letzte Woche ist Elena nach Hamburg gefahren.",
+          "nach Hamburg ist Elena letzte Woche gefahren.",
         ],
         "ist gefahren",
         PERF + " fahren → mit „sein“.",
@@ -252,6 +281,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "wir haben am Sonntag lange geschlafen.",
           "am Sonntag haben wir lange geschlafen.",
+          "lange haben wir am Sonntag geschlafen.",
         ],
         "haben geschlafen",
         PERF,
@@ -270,12 +300,14 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "am Samstag haben wir unsere Freunde getroffen.",
           "wir haben am Samstag unsere Freunde getroffen.",
+          "wir haben unsere Freunde am Samstag getroffen.",
+          "unsere Freunde haben wir am Samstag getroffen.",
         ],
         "haben getroffen",
         PERF,
       ],
       [
-        "der Zug ist pünktlich angekommen.",
+        ["der Zug ist pünktlich angekommen.", "pünktlich ist der Zug angekommen."],
         "ist angekommen",
         PERF + " ankommen → mit „sein“.",
       ],
@@ -288,7 +320,11 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         TRENN,
       ],
       [
-        ["ich rufe dich heute Abend an.", "heute Abend rufe ich dich an."],
+        [
+          "ich rufe dich heute Abend an.",
+          "heute Abend rufe ich dich an.",
+          "dich rufe ich heute Abend an.",
+        ],
         "rufe an",
         TRENN,
       ],
@@ -326,6 +362,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "meine Schwester zieht morgen in eine neue Wohnung um.",
           "morgen zieht meine Schwester in eine neue Wohnung um.",
+          "in eine neue Wohnung zieht meine Schwester morgen um.",
         ],
         "zieht um",
         TRENN,
@@ -342,6 +379,10 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "ich bleibe heute zu Hause, weil ich krank bin.",
           "heute bleibe ich zu Hause, weil ich krank bin.",
           "weil ich krank bin, bleibe ich heute zu Hause.",
+          "ich bleibe zu Hause, weil ich heute krank bin.",
+          "weil ich heute krank bin, bleibe ich zu Hause.",
+          "zu Hause bleibe ich heute, weil ich krank bin.",
+          "zu Hause bleibe ich, weil ich heute krank bin.",
         ],
         "bleibe bin",
         "weil → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -350,6 +391,8 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "ich glaube, dass der Kurs am Montag beginnt.",
           "ich glaube, dass am Montag der Kurs beginnt.",
+          "dass der Kurs am Montag beginnt, glaube ich.",
+          "dass am Montag der Kurs beginnt, glaube ich.",
         ],
         "glaube beginnt",
         "dass → Verb ans Ende.",
@@ -358,6 +401,9 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "wenn das Wetter schön ist, gehen wir in den Park.",
           "wir gehen in den Park, wenn das Wetter schön ist.",
+          "in den Park gehen wir, wenn das Wetter schön ist.",
+          "das Wetter ist schön, wenn wir in den Park gehen.",
+          "wenn wir in den Park gehen, ist das Wetter schön.",
         ],
         "ist gehen",
         "wenn → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -367,6 +413,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "Karim geht zur Arbeit, obwohl er müde ist.",
           "obwohl Karim müde ist, geht er zur Arbeit.",
           "obwohl er müde ist, geht Karim zur Arbeit.",
+          "zur Arbeit geht Karim, obwohl er müde ist.",
         ],
         "geht ist",
         "obwohl → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -376,6 +423,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "ich lerne jeden Tag Deutsch, damit ich die Prüfung bestehe.",
           "jeden Tag lerne ich Deutsch, damit ich die Prüfung bestehe.",
           "damit ich die Prüfung bestehe, lerne ich jeden Tag Deutsch.",
+          "Deutsch lerne ich jeden Tag, damit ich die Prüfung bestehe.",
         ],
         "lerne bestehe",
         "damit → Verb ans Ende.",
@@ -389,6 +437,8 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "der Mann, der dort steht, ist mein Nachbar.",
           "mein Nachbar ist der Mann, der dort steht.",
+          "dort steht der Mann, der mein Nachbar ist.",
+          "der Mann, der mein Nachbar ist, steht dort.",
         ],
         "steht ist",
         "Relativsatz: Verb ans Ende – danach geht der Hauptsatz weiter.",
@@ -399,7 +449,10 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         "Indirekte Frage: „wann“ leitet den Nebensatz ein → Verb ans Ende (abfährt zusammen).",
       ],
       [
-        "ich hoffe, dass du bald wieder gesund bist.",
+        [
+          "ich hoffe, dass du bald wieder gesund bist.",
+          "dass du bald wieder gesund bist, hoffe ich.",
+        ],
         "hoffe bist",
         "dass → Verb ans Ende.",
       ],
@@ -407,6 +460,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "ich bin zu spät gekommen, weil der Bus Verspätung hatte.",
           "weil der Bus Verspätung hatte, bin ich zu spät gekommen.",
+          "zu spät bin ich gekommen, weil der Bus Verspätung hatte.",
         ],
         "bin gekommen hatte",
         "weil → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -424,17 +478,37 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "Sara macht einen Deutschkurs, weil sie in Deutschland arbeiten möchte.",
           "weil Sara in Deutschland arbeiten möchte, macht sie einen Deutschkurs.",
           "weil sie in Deutschland arbeiten möchte, macht Sara einen Deutschkurs.",
+          "einen Deutschkurs macht Sara, weil sie in Deutschland arbeiten möchte.",
+          "Sara macht in Deutschland einen Deutschkurs, weil sie arbeiten möchte.",
+          "Sara macht einen Deutschkurs in Deutschland, weil sie arbeiten möchte.",
+          "in Deutschland macht Sara einen Deutschkurs, weil sie arbeiten möchte.",
+          "weil Sara arbeiten möchte, macht sie in Deutschland einen Deutschkurs.",
+          "weil Sara arbeiten möchte, macht sie einen Deutschkurs in Deutschland.",
+          "weil sie arbeiten möchte, macht Sara in Deutschland einen Deutschkurs.",
+          "weil sie arbeiten möchte, macht Sara einen Deutschkurs in Deutschland.",
         ],
         "macht arbeiten möchte",
         "weil → konjugiertes Verb ganz ans Ende: „arbeiten möchte“.",
       ],
       [
-        "ich weiß nicht, ob der Laden heute geöffnet hat.",
+        [
+          "ich weiß nicht, ob der Laden heute geöffnet hat.",
+          "ich weiß nicht, ob heute der Laden geöffnet hat.",
+          "ich weiß heute nicht, ob der Laden geöffnet hat.",
+          "ob der Laden heute geöffnet hat, weiß ich nicht.",
+          "ob heute der Laden geöffnet hat, weiß ich nicht.",
+        ],
         "weiß geöffnet hat",
         "ob → Verb ans Ende.",
       ],
       [
-        "das Buch, das du mir geschenkt hast, ist sehr spannend.",
+        [
+          "das Buch, das du mir geschenkt hast, ist sehr spannend.",
+          "sehr spannend ist das Buch, das du mir geschenkt hast.",
+          "du hast mir das Buch geschenkt, das sehr spannend ist.",
+          "das Buch, das sehr spannend ist, hast du mir geschenkt.",
+          "das Buch hast du mir geschenkt, das sehr spannend ist.",
+        ],
         "geschenkt hast ist",
         "Relativsatz: Verb ans Ende („geschenkt hast“), dann geht der Hauptsatz weiter.",
       ],
@@ -442,6 +516,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "obwohl es regnet, fahre ich mit dem Fahrrad.",
           "ich fahre mit dem Fahrrad, obwohl es regnet.",
+          "mit dem Fahrrad fahre ich, obwohl es regnet.",
         ],
         "regnet fahre",
         "obwohl → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -450,6 +525,10 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "wir sparen Geld, damit wir im Sommer in Urlaub fahren können.",
           "damit wir im Sommer in Urlaub fahren können, sparen wir Geld.",
+          "Geld sparen wir, damit wir im Sommer in Urlaub fahren können.",
+          "wir sparen im Sommer Geld, damit wir in Urlaub fahren können.",
+          "im Sommer sparen wir Geld, damit wir in Urlaub fahren können.",
+          "damit wir in Urlaub fahren können, sparen wir im Sommer Geld.",
         ],
         "sparen fahren können",
         "damit → konjugiertes Verb ganz ans Ende: „fahren können“.",
@@ -458,6 +537,10 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "Herr_Becker sagt, dass die Heizung morgen repariert wird.",
           "Herr_Becker sagt, dass morgen die Heizung repariert wird.",
+          "dass die Heizung morgen repariert wird, sagt Herr_Becker.",
+          "dass morgen die Heizung repariert wird, sagt Herr_Becker.",
+          "Herr_Becker sagt morgen, dass die Heizung repariert wird.",
+          "morgen sagt Herr_Becker, dass die Heizung repariert wird.",
         ],
         "sagt repariert wird",
         "dass → konjugiertes Verb ganz ans Ende: „repariert wird“.",
@@ -467,17 +550,25 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "wenn ich nach Hause komme, mache ich zuerst einen Tee.",
           "ich mache zuerst einen Tee, wenn ich nach Hause komme.",
           "zuerst mache ich einen Tee, wenn ich nach Hause komme.",
+          "einen Tee mache ich zuerst, wenn ich nach Hause komme.",
         ],
         "komme mache",
         "wenn → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
       ],
       [
-        "ich suche eine Wohnung, die nicht so teuer ist.",
+        [
+          "ich suche eine Wohnung, die nicht so teuer ist.",
+          "eine Wohnung suche ich, die nicht so teuer ist.",
+          "eine Wohnung, die nicht so teuer ist, suche ich.",
+        ],
         "suche ist",
         "Relativsatz: Das Verb steht am Ende.",
       ],
       [
-        "ich bin froh, dass ich eine Arbeit gefunden habe.",
+        [
+          "ich bin froh, dass ich eine Arbeit gefunden habe.",
+          "froh bin ich, dass ich eine Arbeit gefunden habe.",
+        ],
         "bin gefunden habe",
         "dass → konjugiertes Verb ganz ans Ende: „gefunden habe“.",
       ],
@@ -486,6 +577,12 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "mein Sohn kann heute nicht in die Kita gehen, weil er Fieber hat.",
           "weil mein Sohn Fieber hat, kann er heute nicht in die Kita gehen.",
           "weil er Fieber hat, kann mein Sohn heute nicht in die Kita gehen.",
+          "heute kann mein Sohn nicht in die Kita gehen, weil er Fieber hat.",
+          "in die Kita kann mein Sohn heute nicht gehen, weil er Fieber hat.",
+          "mein Sohn kann nicht in die Kita gehen, weil er heute Fieber hat.",
+          "in die Kita kann mein Sohn nicht gehen, weil er heute Fieber hat.",
+          "weil mein Sohn heute Fieber hat, kann er nicht in die Kita gehen.",
+          "weil er heute Fieber hat, kann mein Sohn nicht in die Kita gehen.",
         ],
         "kann gehen hat",
         "weil → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -495,12 +592,23 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "Lukas hat die Prüfung nicht bestanden, obwohl er viel gelernt hat.",
           "obwohl Lukas viel gelernt hat, hat er die Prüfung nicht bestanden.",
           "obwohl er viel gelernt hat, hat Lukas die Prüfung nicht bestanden.",
+          "die Prüfung hat Lukas nicht bestanden, obwohl er viel gelernt hat.",
+          "Lukas hat die Prüfung bestanden, obwohl er nicht viel gelernt hat.",
+          "die Prüfung hat Lukas bestanden, obwohl er nicht viel gelernt hat.",
+          "obwohl Lukas nicht viel gelernt hat, hat er die Prüfung bestanden.",
+          "obwohl er nicht viel gelernt hat, hat Lukas die Prüfung bestanden.",
         ],
         "hat bestanden gelernt",
         "obwohl → „gelernt hat“ ans Ende. Nebensatz vorne → danach sofort das Verb.",
       ],
       [
-        "der Arzt, bei dem ich gestern war, ist sehr freundlich.",
+        [
+          "der Arzt, bei dem ich gestern war, ist sehr freundlich.",
+          "sehr freundlich ist der Arzt, bei dem ich gestern war.",
+          "ich war gestern bei dem Arzt, der sehr freundlich ist.",
+          "gestern war ich bei dem Arzt, der sehr freundlich ist.",
+          "bei dem Arzt, der sehr freundlich ist, war ich gestern.",
+        ],
         "war ist",
         "Relativsatz mit Präposition: „bei dem“ … Verb ans Ende.",
       ],
@@ -508,12 +616,18 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "ruf mich bitte an, wenn du am Bahnhof bist.",
           "wenn du am Bahnhof bist, ruf mich bitte an.",
+          "bitte ruf mich an, wenn du am Bahnhof bist.",
         ],
         "ruf an bist",
         "wenn → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
       ],
       [
-        "meine Kollegin hat erzählt, dass sie ein Baby bekommt.",
+        [
+          "meine Kollegin hat erzählt, dass sie ein Baby bekommt.",
+          "dass sie ein Baby bekommt, hat meine Kollegin erzählt.",
+          "sie hat erzählt, dass meine Kollegin ein Baby bekommt.",
+          "dass meine Kollegin ein Baby bekommt, hat sie erzählt.",
+        ],
         "hat erzählt bekommt",
         "dass → Verb ans Ende.",
       ],
@@ -521,6 +635,9 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "ich mache das Fenster auf, damit frische Luft ins Zimmer kommt.",
           "damit frische Luft ins Zimmer kommt, mache ich das Fenster auf.",
+          "das Fenster mache ich auf, damit frische Luft ins Zimmer kommt.",
+          "ich mache das Fenster auf, damit ins Zimmer frische Luft kommt.",
+          "damit ins Zimmer frische Luft kommt, mache ich das Fenster auf.",
         ],
         "mache auf kommt",
         "damit → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -529,6 +646,10 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "Frau_Schulz ist die Lehrerin, mit der ich oft spreche.",
           "die Lehrerin, mit der ich oft spreche, ist Frau_Schulz.",
+          "die Lehrerin ist Frau_Schulz, mit der ich oft spreche.",
+          "ich spreche oft mit der Lehrerin, die Frau_Schulz ist.",
+          "oft spreche ich mit der Lehrerin, die Frau_Schulz ist.",
+          "mit der Lehrerin, die Frau_Schulz ist, spreche ich oft.",
         ],
         "ist spreche",
         "Relativsatz mit Präposition: „mit der“ … Verb ans Ende.",
@@ -537,6 +658,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "wenn der Termin nicht passt, rufen Sie uns bitte an.",
           "rufen Sie uns bitte an, wenn der Termin nicht passt.",
+          "bitte rufen Sie uns an, wenn der Termin nicht passt.",
         ],
         "passt rufen an",
         "wenn → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -627,6 +749,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         placed = [],
         tries = 0,
         locked = true,
+        lastBad = "", // the order that was just marked wrong: checking it again does not cost the second try
         good = 0;
 
       if (onKey) document.removeEventListener("keydown", onKey);
@@ -673,6 +796,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         it = deck[i];
         placed = [];
         tries = 0;
+        lastBad = "";
         good = 0;
         locked = false;
         const order = api.shuffle(it.cards.map((_, k) => k));
@@ -745,12 +869,13 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           b.disabled = locked;
         });
         const full = placed.length === it.cards.length;
-        $("#sp-satzbau-check").disabled = locked || !full;
+        $("#sp-satzbau-check").disabled =
+          locked || !full || placed.map((k) => it.cards[k]).join(" ") === lastBad;
         $("#sp-satzbau-reset").disabled = locked || !placed.length;
       }
 
       function alsoHtml(skip) {
-        const rest = it.sols.filter((_, k) => k !== skip);
+        const rest = it.sols.filter((_, k) => k !== skip).slice(0, 2);
         return rest.length
           ? `<span class="sp-satzbau-alt">Auch richtig: ${rest.map((s) => html(it, s, e)).join(" · ")}</span>`
           : "";
@@ -779,6 +904,8 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         if (locked || placed.length !== it.cards.length) return;
         const seq = placed.map((k) => it.cards[k]),
           key = seq.join(" ");
+        if (key === lastBad) return;
+        lastBad = key;
         const hit = it.keys.indexOf(key);
         const built = $(".sp-satzbau-built");
         if (hit >= 0) {

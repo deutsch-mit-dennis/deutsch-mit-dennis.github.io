@@ -252,12 +252,12 @@
           const trHtml = tr && (!hideTr || showTr) ? `<span class="kk-tr" lang="${tl}" dir="${tl === 'ar' || tl === 'fa' ? 'rtl' : 'ltr'}">${esc(tr)}</span>` : '';
           f.innerHTML = `<span class="kk-kind">${KIND[c.k] || ''} · Rückseite</span><span class="kk-w${long}" lang="de">${word}</span>${trHtml}${c.f ? `<span class="kk-f" lang="de">${esc(plain(c.f))}</span>` : ''}<span class="kk-b" lang="de">${esc(c.b)}</span>${c.e ? `<span class="kk-e" lang="de">${esc(c.e)}</span>` : ''}`;
           f.setAttribute('aria-label', `Rückseite: ${plain(c.w)}. ${tr && (!hideTr || showTr) ? 'Übersetzung: ' + tr + '. ' : ''}${c.f ? plain(c.f) + '. ' : ''}Beispiel: ${c.b}${c.e ? ' Erklärung: ' + c.e : ''}`);
-          const inF = window.DMFehler && DMFehler.list && DMFehler.list().some(i => i.a && i.a.startsWith(plain(c.w)) && i.src === 'Spiel: Wörter wischen');
+          const inF = !!fhFind(c);
           tools.innerHTML = `${tr && hideTr && !showTr ? '<button type="button" id="kk-trb">Übersetzung zeigen</button>' : ''}${window.DMWoerter ? DMWoerter.star({ w: plain(c.w), f: plain(c.f || ''), b: c.b }) : ''}${window.DMFehler ? `<button type="button" id="kk-fh"${inF ? ' disabled' : ''}>${inF ? '✓ Im Fehlerheft' : 'Ins Fehlerheft'}</button>` : ''}`;
           tools.hidden = !tools.innerHTML;
           const tb = tools.querySelector('#kk-trb'); if (tb) tb.onclick = () => { showTr = true; draw(); f.focus(); };
           const fb = tools.querySelector('#kk-fh');
-          if (fb) fb.onclick = () => { DMFehler.add({ q: `${KIND[c.k] || 'Wort'}: ${plain(c.w, c.k === 'F')}${c.k === 'F' ? ' …' : ''}`, a: `${plain(c.w)}${c.f ? ' – ' + plain(c.f) : ''}`, hint: c.b, src: 'Spiel: Wörter wischen', level: LAB[lv], speak: plain(c.w) }); fb.disabled = true; fb.textContent = '✓ Im Fehlerheft'; };
+          if (fb) fb.onclick = () => { DMFehler.add({ ...fhItem(c), src: 'Spiel: Wörter wischen' }); fb.disabled = true; fb.textContent = '✓ Im Fehlerheft'; };
         }
         el.querySelector('.kk-say').setAttribute('aria-label', flipped ? 'Beispielsatz vorlesen' : 'Wort vorlesen');
         el.querySelector('.kk-stamp-r').textContent = firstSight() ? '✓ KENNE ICH SCHON' : '✓ KANN ICH';
@@ -279,6 +279,9 @@
         if (manual) gest = true;
         DM.speak(text, key ? { key } : {});
       }
+      // mistake notebook entry of a card (same q/a for the button and for "Noch mal", so DMFehler dedupes by id)
+      const fhItem = c => ({ q: `${KIND[c.k] || 'Wort'}: ${plain(c.w, c.k === 'F')}${c.k === 'F' ? ' …' : ''}`, a: `${plain(c.w)}${c.f ? ' – ' + plain(c.f) : ''}`, hint: c.b, level: LAB[lv], speak: plain(c.w) });
+      const fhFind = c => { if (!window.DMFehler || !DMFehler.list) return null; const it = fhItem(c), n = s => String(s || '').replace(/\s+/g, ' ').trim(); return DMFehler.list().find(i => n(i.q) === n(it.q) && n(i.a) === n(it.a)) || null; };
       // decision: 'r' = kann ich, 'l' = noch mal
       function decide(dir, fromSwipe) {
         if (busy || !cur || !R) return;
@@ -305,15 +308,18 @@
           R.q.shift();
           if (n < 3) { e[1] = t; R.q.splice(Math.min(R.q.length, n === 1 ? 4 : 8), 0, c.id); } else { e[1] = t + 1; R.done++; }
           S.d[k] = e; push(lv, c, 0);
-          // same q/a as the manual "Ins Fehlerheft" button, so DMFehler dedupes by id
-          if (window.DMFehler) DMFehler.add({ q: `${KIND[c.k] || 'Wort'}: ${plain(c.w, c.k === 'F')}${c.k === 'F' ? ' …' : ''}`, a: `${plain(c.w)}${c.f ? ' – ' + plain(c.f) : ''}`, hint: c.b, src: 'Wörter wischen ' + LAB[lv], level: LAB[lv], speak: plain(c.w) });
+          if (window.DMFehler) {
+            const had = !!fhFind(c);
+            DMFehler.add({ ...fhItem(c), src: 'Wörter wischen ' + LAB[lv] });
+            if (!had) undo[undo.length - 1].fh = true; // new entry: "Rückgängig" takes it out again
+          }
           R.again = R.again.filter(x => x !== c.id).concat(c.id); R.ok = R.ok.filter(x => x !== c.id);
         }
         save();
         try { navigator.vibrate && navigator.vibrate(10); } catch {}
         const left = R.q.length, over = !left || R.sw >= MAXSW;
         say(`${dir === 'r' ? (first ? 'Kenne ich schon' : 'Gelernt') : 'Noch mal'}: ${plain(c.w)}. ${over ? 'Runde fertig.' : `Noch ${nK(left)}.`}`);
-        if (dir === 'r') toast(stampTxt === 'Kenne ich schon' ? 'Kenne ich schon ✓' : 'Gelernt ✓');
+        toast(dir !== 'r' ? 'Kommt noch mal' : stampTxt === 'Kenne ich schon' ? 'Kenne ich schon ✓' : 'Gelernt ✓');
         // the next word is read right inside this tap/swipe handler (iOS only plays sound started by a gesture)
         if (!over && S.ap !== false) { cur = byId[R.q[0]]; speakCur(false, false); cur = c; }
         const cd = card(), st = cd.querySelector(dir === 'r' ? '.kk-stamp-r' : '.kk-stamp-l');
@@ -333,6 +339,7 @@
         if (!u) return;
         if (u.e) S.d[u.k] = u.e; else delete S.d[u.k];
         if (STORE[u.c.src]) pagePut(u.c, u.pv);
+        if (u.fh) { const it = fhFind(u.c); if (it) DMFehler.remove(it.id); }
         R = RS[lv] = u.R; R.seen[u.c.id]--; S.day = u.day; save(); hideToast();
         if (!el.querySelector('.kk-card')) frame();
         show(false);

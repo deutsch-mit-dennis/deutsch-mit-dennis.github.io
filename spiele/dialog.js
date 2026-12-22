@@ -148,7 +148,7 @@
               ['r', 'Ein Croissant? Mehr nicht?', 'Ähm … Es ist nur eine kleine Entschuldigung. Möchten Sie es?', 'Ein Geschenk nimmt man mit Dank an.']] },
         { s: 'Gern geschehen. Einen schönen Tag noch!', a: 'Danke, Ihnen auch! Auf Wiedersehen!', n: '„Danke, Ihnen auch!“ ist die feste Antwort auf gute Wünsche.',
           w: [['o', 'Auf Wiederhören!', 'Wir telefonieren doch nicht! Hier sagt man: Auf Wiedersehen.', '„Auf Wiederhören“ sagt man nur am Telefon. Im Geschäft: „Auf Wiedersehen!“'],
-              ['g', 'Danke, für Sie auch!', 'Bitte?', 'Die feste Antwort ist: „Danke, Ihnen auch!“ (Dativ).']] }
+              ['g', 'Danke, Sie auch!', 'Bitte?', '„Ich wünsche Ihnen einen schönen Tag“ → „Danke, Ihnen auch!“ (Dativ).']] }
       ],
       end: 'Auf Wiedersehen!' },
 
@@ -268,7 +268,7 @@
         const opts = api.shuffle([{ ok: true, text: T.a }, ...T.w.map(([k, text, react, tip]) => ({ k, text, react, tip }))]);
         bottom.innerHTML = `<div class="ch-opts sp-dialog-opts">${opts.map((o, i) => `<button type="button" class="ch-opt" data-k="${i}"><kbd>${i + 1}</kbd><span>${e(o.text)}</span></button>`).join('')}</div>`;
         bottom.querySelectorAll('.ch-opt').forEach((b, i) => { b.onclick = () => choose(T, opts[i], b); });
-        frame();
+        if (t) frame(); // first turn: the situation above the chat must stay visible
       }
       function choose(T, o, btn) {
         if (o.ok) {
