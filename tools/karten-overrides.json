@@ -1,5 +1,5 @@
 {
- "_note": "Exceptions for tools/build-karten.py: \"<src>|<id>\": {\"say\": spoken version (numbers written out), \"b\"/\"f\"/\"q\": corrections, \"skip\": true}. Permanent word fixes go to tools/pdf/arbeitsblaetter/.",
+ "_note": "Exceptions for tools/build-karten.py: \"<src>|<id>\": {\"say\": spoken version (numbers written out), \"b\"/\"f\"/\"q\": corrections, \"e\"/\"tr\": explanation and translations for this meaning, \"noimg\": true, \"skip\": true}. Permanent word fixes go to tools/pdf/arbeitsblaetter/.",
  "a1|der vater": {
   "say": "Mein Vater ist sechzig Jahre alt."
  },
@@ -125,5 +125,40 @@
  },
  "b2|sich vorbereiten (auf + akk.)": {
   "say": "Ich bereite mich auf die B-zwei-Prüfung vor."
+ },
+ "b1|selbstständig": {
+  "e": "Mit eigener Firma, nicht angestellt.",
+  "tr": {
+   "en": "self-employed",
+   "ru": "работающий на себя",
+   "uk": "самозайнятий",
+   "ar": "يعمل لحسابه الخاص",
+   "tr": "kendi işinin sahibi",
+   "fa": "دارای شغل آزاد",
+   "es": "autónomo, por cuenta propia",
+   "it": "in proprio, autonomo",
+   "zh": "自雇的"
+  }
+ },
+ "b1|persönlich": {
+  "e": "Im direkten Gespräch, nicht am Telefon oder schriftlich.",
+  "tr": {
+   "en": "in person",
+   "ru": "лично",
+   "uk": "особисто",
+   "ar": "شخصيًا، وجهًا لوجه",
+   "tr": "yüz yüze",
+   "fa": "حضوری",
+   "es": "en persona",
+   "it": "di persona",
+   "zh": "当面"
+  }
+ },
+ "lek-a2|weit": {
+  "b": "Der Bahnhof ist nicht weit.",
+  "noimg": true
+ },
+ "a1|weit": {
+  "noimg": true
  }
 }

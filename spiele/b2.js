@@ -10,7 +10,7 @@
     ['Der Kunde hat Kritik an unserem Service ___.', 'geübt', ['gemacht', 'gestellt', 'getroffen'], 'Kritik üben = kritisieren'],
     ['Bitte ___ Sie Rücksicht auf die Kollegen im Großraumbüro.', 'nehmen', ['geben', 'machen', 'halten'], 'Rücksicht nehmen auf = an andere denken'],
     ['Wir können Ihnen einen Laptop zur Verfügung ___.', 'stellen', ['geben', 'setzen', 'legen'], 'zur Verfügung stellen = bereitstellen'],
-    ['Das neue System wird im Januar in Betrieb ___.', 'genommen', ['gesetzt', 'gestellt', 'gebracht'], 'in Betrieb nehmen = starten, benutzen'],
+    ['Das neue System wird im Januar in Betrieb ___.', 'genommen', ['gegeben', 'gestellt', 'gebracht'], 'in Betrieb nehmen = starten, benutzen'],
     ['Können wir das Problem im nächsten Meeting zur Sprache ___?', 'bringen', ['stellen', 'nehmen', 'setzen'], 'zur Sprache bringen = ansprechen'],
     ['Herr Weber hat sich mit dem Lieferanten in Verbindung ___.', 'gesetzt', ['gestellt', 'gelegt', 'gebracht'], 'sich in Verbindung setzen = Kontakt aufnehmen'],
     ['Der Betriebsrat muss seine Zustimmung ___.', 'geben', ['machen', 'stellen', 'nehmen'], 'die Zustimmung geben = zustimmen'],
@@ -255,7 +255,9 @@
     start(api, opt) {
       const rows = RM.filter(r => opt === 'all' || !opt || r[2] === opt);
       const items = rows.map(([q, f, area]) => {
-        const funcs = [...new Set(RM.filter(r => r[2] === area).map(r => r[1]))];
+        // a compromise is often worded as a suggestion: these two are never offered together
+        const near = ['Einen Vorschlag machen', 'Einen Kompromiss finden'];
+        const funcs = [...new Set(RM.filter(r => r[2] === area).map(r => r[1]))].filter(x => !(near.includes(x) && near.includes(f)));
         return { q: q, a: f, opts: [f, ...DMKit.distract(api, funcs, f)], tag: area === 's' ? 'Sprechen' : 'E-Mail', sub: 'Wofür benutzt man diesen Satz?', tip: '', correct: `„${q}“ → ${f}` };
       });
       DMArcade.sorter(api, { items: items.map(x => ({ ...x, sub: null, tag: null })), rounds: 12, lives: 3, title: 'Wofür benutzt man den Satz?', sub: 'Steuere die Karte in den richtigen Korb.' });

@@ -817,7 +817,7 @@
           "Krankmeldung",
           "Bewerbung",
           "Abmahnung",
-          "Krankmeldung = Bescheinigung vom Arzt.",
+          "Krankmeldung = Sie sagen dem Arbeitgeber, dass Sie krank sind. Die Bescheinigung vom Arzt heißt Krankschreibung (AU).",
         ],
         [
           "Die monatliche Übersicht über Ihren Lohn heißt …",
@@ -1863,12 +1863,16 @@
           score = 0,
           busy = false;
         const wrong = [];
+        // "groß___" + option "großes" = "großes": the options are whole words, the stem is already in the sentence
+        const GAP = /([A-Za-zÄÖÜäöüß]*)_{3,}/;
+        const whole = (stem, fill) => (stem && fill.startsWith(stem) ? fill : stem + fill);
         const gap = (q, fill, cls) =>
           api
             .esc(q)
             .replace(
-              /_{3,}/,
-              `<span class="ch-gap${fill ? " is-filled" : ""}${cls ? " " + cls : ""}">${fill ? api.esc(fill) : "&nbsp;"}</span>`,
+              GAP,
+              (_, stem) =>
+                `${fill ? "" : stem}<span class="ch-gap${fill ? " is-filled" : ""}${cls ? " " + cls : ""}">${fill ? api.esc(whole(stem, fill)) : "&nbsp;"}</span>`,
             );
         api.hud({ progress: 0, score: 0, step: "1 / 5" });
 
@@ -1903,7 +1907,7 @@
           else
             wrong.push({
               correct: /_{3,}/.test(it.q)
-                ? it.q.replace(/_{3,}/, right)
+                ? it.q.replace(GAP, (_, stem) => whole(stem, right))
                 : right,
               tip: it.tip,
             });

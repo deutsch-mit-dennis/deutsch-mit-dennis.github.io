@@ -29,7 +29,7 @@
       ['🅿️', 'Hier stelle ich mein Auto ab.', 'der Parkplatz']]],
     einkaufen: ['Einkaufen', [
       ['🧾', 'Diesen Zettel bekomme ich an der Kasse.', 'der Kassenbon'],
-      ['🏷️', 'Die Ware ist diese Woche billiger.', 'das Sonderangebot'],
+      ['🏷️', 'Im Prospekt steht: Kaffee, nur diese Woche 3,99 statt 5,99 Euro.', 'das Sonderangebot'],
       ['🛒', 'Darin lege ich im Supermarkt meine Waren.', 'der Einkaufswagen'],
       ['🪙', 'Das Geld, das ich an der Kasse zurückbekomme.', 'das Wechselgeld'],
       ['🔁', 'Die Hose passt nicht. Ich bringe sie zurück und nehme eine andere.', 'umtauschen'],
@@ -49,7 +49,7 @@
       ['🥬', 'Einmal pro Woche verkaufen Händler auf einem Platz Obst und Gemüse.', 'der Wochenmarkt'],
       ['💶', 'Hier bezahle ich im Geschäft.', 'die Kasse'],
       ['📝', 'Darauf steht, was ich kaufen muss.', 'der Einkaufszettel'],
-      ['🛡️', 'Zwei Jahre lang repariert der Händler das kaputte Gerät kostenlos.', 'die Garantie']]],
+      ['🛡️', 'Der Hersteller verspricht freiwillig: Drei Jahre lang repariere ich das Gerät kostenlos.', 'die Garantie']]],
     amt: ['Behörden & Ämter', [
       ['📅', 'Am Montag um 9 Uhr muss ich beim Bürgeramt sein.', 'der Termin'],
       ['🏠', 'Nach dem Umzug melde ich meine neue Adresse beim Bürgeramt.', 'die Anmeldung'],
@@ -119,26 +119,29 @@
       ['📊', 'Einmal im Jahr: Habe ich zu viel oder zu wenig für Wasser und Heizung bezahlt?', 'die Nebenkostenabrechnung'],
       ['🔌', 'Er zeigt, wie viel Strom ich verbrauche.', 'der Stromzähler'],
       ['🪟', 'Etwas in der Wohnung ist kaputt, z. B. das Fenster schließt nicht. Das melde ich dem Vermieter.', 'der Mangel'],
-      ['🏢', 'Ein Zimmer in einer Wohnung, die ich mit anderen teile.', 'die WG']]]
+      ['🏢', 'Mehrere Personen teilen sich eine Wohnung. Jeder hat ein eigenes Zimmer.', 'die WG']]]
   };
 
-  /* Wo bin ich? [Ort, Satz] */
+  // words that fit the same picture: never offered together
+  const TWINS = [['das Sonderangebot', 'der Rabatt']];
+
+  /* Wo bin ich? [Ort, Satz, [Orte, an denen man das auch sagen kann: nie als falsche Antwort]] */
   const ORTE = [
     ['am Bahnhof', 'Einmal nach Dortmund, hin und zurück, bitte.'],
     ['am Bahnhof', 'Achtung an Gleis 3: Der Regionalexpress hat zehn Minuten Verspätung.'],
     ['am Bahnhof', 'Muss ich in Duisburg umsteigen?'],
     ['im Supermarkt', 'Wo finde ich das Mehl? – In Gang drei, ganz oben im Regal.'],
-    ['im Supermarkt', 'Möchten Sie den Kassenbon? Und haben Sie eine Kundenkarte?'],
+    ['im Supermarkt', 'Möchten Sie den Kassenbon? Und haben Sie eine Kundenkarte?', ['in der Bäckerei', 'in der Apotheke']],
     ['im Supermarkt', 'Die Pfandflaschen geben Sie bitte am Automaten neben dem Eingang ab.'],
     ['beim Bürgeramt', 'Ich möchte meine neue Adresse anmelden.'],
     ['beim Bürgeramt', 'Haben Sie die Wohnungsgeberbestätigung von Ihrem Vermieter dabei?'],
     ['beim Bürgeramt', 'Ihr neuer Personalausweis ist in ungefähr vier Wochen fertig.'],
     ['in der Arztpraxis', 'Haben Sie Ihre Gesundheitskarte dabei? Nehmen Sie bitte noch im Wartezimmer Platz.'],
     ['in der Arztpraxis', 'Machen Sie bitte den Oberkörper frei. Ich höre Sie jetzt ab.'],
-    ['in der Arztpraxis', 'Seit wann haben Sie die Schmerzen?'],
-    ['in der Apotheke', 'Für dieses Medikament brauchen Sie ein Rezept.'],
+    ['in der Arztpraxis', 'Seit wann haben Sie die Schmerzen?', ['in der Apotheke']],
+    ['in der Apotheke', 'Für dieses Medikament brauchen Sie ein Rezept.', ['in der Arztpraxis']],
     ['in der Apotheke', 'Das Medikament haben wir nicht da. Wir bestellen es, Sie können es heute Nachmittag abholen.'],
-    ['in der Apotheke', 'Gegen den Husten empfehle ich Ihnen diesen Saft.'],
+    ['in der Apotheke', 'Gegen den Husten empfehle ich Ihnen diesen Saft.', ['in der Arztpraxis']],
     ['bei der Bank', 'Ich möchte ein Girokonto eröffnen.'],
     ['bei der Bank', 'Ihre neue Karte und die PIN bekommen Sie getrennt per Post.'],
     ['bei der Bank', 'Der Geldautomat hat meine Karte nicht zurückgegeben.'],
@@ -148,8 +151,8 @@
     ['beim Jobcenter', 'Bitte bringen Sie zum nächsten Termin Ihren Lebenslauf und Ihre Kontoauszüge mit.'],
     ['beim Jobcenter', 'Haben Sie sich schon auf die Stelle als Lagerhelfer beworben?'],
     ['beim Jobcenter', 'Ihr Weiterbewilligungsantrag muss bis Ende des Monats bei uns sein.'],
-    ['im Restaurant', 'Haben Sie reserviert? – Ja, auf den Namen Ahmadi.'],
-    ['im Restaurant', 'Zahlen Sie zusammen oder getrennt?'],
+    ['im Restaurant', 'Haben Sie reserviert? – Ja, auf den Namen Ahmadi.', ['im Hotel']],
+    ['im Restaurant', 'Zahlen Sie zusammen oder getrennt?', ['in der Bäckerei']],
     ['im Restaurant', 'Was darf ich Ihnen zu trinken bringen?'],
     ['in der Schule', 'Der Elternabend ist am Donnerstag um 19 Uhr im Klassenraum.'],
     ['in der Schule', 'Bitte geben Sie die Einverständniserklärung für den Ausflug bis Freitag ab.'],
@@ -189,7 +192,7 @@
     options: Object.entries(SPRINT).map(([id, [label]]) => ({ id, label })),
     start(api, opt) {
       const [, rows] = SPRINT[opt] || SPRINT.reisen, words = rows.map(r => r[2]);
-      const items = rows.map(([pic, q, a]) => ({ pic, q: q.replace('___', '…'), a, opts: [a, ...DMKit.distract(api, words, a)], correct: `${a} – ${q.replace('___', '…')}` }));
+      const items = rows.map(([pic, q, a]) => ({ pic, q: q.replace('___', '…'), a, opts: [a, ...DMKit.distract(api, words.filter(w => !TWINS.some(t => t.includes(w) && t.includes(a))), a)], correct: `${a} – ${q.replace('___', '…')}` }));
       DMArcade.whack(api, { items, seconds: 75, lives: 3 });
     }
   });
@@ -203,7 +206,7 @@
     start(api, opt) {
       const places = [...new Set(ORTE.map(o => o[0]))];
       const hear = opt === 'hoeren';
-      const items = ORTE.map(([a, q]) => ({ q: `„${q}“`, say: hear ? q : null, a, opts: [a, ...DMKit.distract(api, places, a)], sub: 'Wo hörst du diesen Satz?', correct: `${a}: „${q}“` }));
+      const items = ORTE.map(([a, q, also = []]) => ({ q: `„${q}“`, say: hear ? q : null, a, opts: [a, ...DMKit.distract(api, places.filter(p => !also.includes(p)), a)], sub: 'Wo hörst du diesen Satz?', correct: `${a}: „${q}“` }));
       DMArcade.catcher(api, { items: items.map(x => ({ ...x, sub: null })), rounds: 12, lives: 3, autoSay: hear });
     }
   });
@@ -217,9 +220,11 @@
     start(api, opt) {
       const items = [];
       if (opt !== 'abk') PERSONEN.forEach(p => {
-        const keys = Object.keys(p.f);
+        const keys = Object.keys(p.f), low = k => p.f[k].toLowerCase();
+        // the card shows only the value: "Izmir" fits both places, "Haddad" could be both names
+        const pair = [['Geburtsort', 'Wohnort'], ['Vorname', 'Familienname']];
         // Karte = Angabe, Körbe = Formularfelder
-        keys.forEach(k => items.push({ pic: '📝', q: p.f[k], a: k, opts: [k, ...DMKit.distract(api, keys.filter(x => p.f[x] !== p.f[k]), k)], tip: `${p.name}: ${k} = ${p.f[k]}`, correct: `${k}: ${p.f[k]}` }));
+        keys.forEach(k => items.push({ pic: '📝', q: p.f[k], a: k, opts: [k, ...DMKit.distract(api, keys.filter(x => low(x) !== low(k) && !pair.some(t => t.includes(x) && t.includes(k))), k)], tip: `${p.name}: ${k} = ${p.f[k]}`, correct: `${k}: ${p.f[k]}` }));
       });
       if (opt !== 'felder') {
         const means = ABK.map(x => x[1]);
