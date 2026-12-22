@@ -474,6 +474,7 @@
         <h2>${citizen ? "Bestanden – auch für die Einbürgerung (ab 17 Punkten)." : pass ? "Bestanden (ab 15 Punkten). Für die Einbürgerung brauchst du 17." : "Noch nicht bestanden. Du brauchst mindestens 15 richtige Antworten."}</h2>
         ${test.land ? `<p class="dm-small">Bundesland in diesem Test: ${e(test.land)}</p>` : ""}
         <div class="lid-actions"><button type="button" class="dm-btn" id="lid-new">Neuer Test</button>${wrong.length ? '<a class="dm-btn dm-btn-quiet" href="#lid/fehler">Fehler wiederholen</a>' : ""}<a class="dm-btn dm-btn-quiet" href="#lid">Zur Übersicht</a></div></section>
+      ${DM.weakPkgHTML ? DM.weakPkgHTML("lid", { lid: { label: "LiD", got: score, max: N } }) : ""}
       ${wrong.length ? `<h2 class="lid-h2">Diese Fragen waren falsch oder offen</h2><div class="lid-review">${wrong.map(([q, a]) => `<section class="dm-card">${questionHTML(q, { chosen: a, reveal: true })}${warumHTML(q)}</section>`).join("")}</div>` : ""}${foot()}`,
       "lid-page",
     );

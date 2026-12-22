@@ -31,6 +31,13 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Wie viele Punkte brauche ich für telc Deutsch B1?](https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/): telc Deutsch B1 hat insgesamt 300 Punkte. Du brauchst 60 % in der schriftlichen Prüfung, also 135 von 225 Punkten, und 60 % in der mündlichen Prüfung, also 45 von 75 Punkten. Schriftlich zählen Lesen, Sprachbausteine, Hören und der Brief. Kostenlos üben kannst du hier mit 2 Modelltests mit Uhr.
 - [Wie viele Punkte brauche ich im DTZ für B1?](https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/): Für das Gesamtergebnis B1 im DTZ brauchst du B1 im Sprechen (75–100 Punkte) und B1 in einem schriftlichen Teil: Hören/Lesen (33–45 Punkte) oder Schreiben (15–20 Punkte). Im anderen Teil brauchst du seit 1. November 2026 mindestens A2. Kostenlos üben kannst du hier mit 3 Probeprüfungen mit Uhr.
 - [Was kostet telc Deutsch B1 – und kann ich einen Teil wiederholen?](https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/): Einen festen Preis für telc Deutsch B1 gibt es nicht: Preis und Termine sind verschieden, du fragst bei deinem telc Prüfungszentrum. Die ganze Prüfung kannst du beliebig oft wiederholen. Hast du nur den schriftlichen oder nur den mündlichen Teil nicht bestanden, kannst du diesen Teil innerhalb von 12 Monaten allein wiederholen.
+- [Wer braucht den Einbürgerungstest nicht?](https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/): Mit einem deutschen Schulabschluss brauchst du den Einbürgerungstest in der Regel nicht. Hast du im Test „Leben in Deutschland“ im Integrationskurs mindestens 17 Punkte, brauchst du auch keinen extra Einbürgerungstest. Ausnahmen gibt es außerdem bei Krankheit, Behinderung oder aus Altersgründen. Ob das für dich gilt, prüft immer die Einbürgerungsbehörde.
+- [Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?](https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/): Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Auf seiner Seite „Abschlussprüfung“ steht aber, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden. Dort kannst du nachsehen, ob dein Test schon dabei ist.
+- [Wie melde ich mich zum DTZ an – und wann sind die Termine?](https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/): Im Integrationskurs meldet dich dein Kursträger zum DTZ an. Prüfungen gibt es alle zwei Wochen, an einem Freitag und an einem Samstag. Die Anmeldung muss bis 21 Tage vor dem Termin da sein. Am Prüfungstag bringst du deinen Ausweis mit, er liegt während der Prüfung auf dem Tisch.
+- [Wie viele Wörter muss der Brief im DTZ haben?](https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/): Eine Mindestzahl an Wörtern gibt es im DTZ nicht. Bei einem sehr kurzen Text, zum Beispiel unter 40 Wörtern, ist B1 bei Korrektheit und Wortschatz aber kaum möglich. Du hast 30 Minuten und wählst Aufgabe A oder B. Schreib zu allen Punkten der Aufgabe ein bis zwei ganze Sätze.
+- [Wie schreibe ich die E-Mail in telc Deutsch B1 – und wie wird sie bewertet?](https://deutsch-mit-dennis.de/antworten/telc-b1-brief-schreiben/): Im Schriftlichen Ausdruck von telc Deutsch B1 schreibst du in 30 Minuten eine E-Mail, persönlich oder halbformell, mit 4 Leitpunkten. Bewertet wird nach drei Kriterien: Berücksichtigung der Leitpunkte, kommunikative Gestaltung und formale Richtigkeit. Aufbau: Anrede, Einleitung, alle Leitpunkte in eigener Reihenfolge, Schluss und Gruß.
+- [Wie läuft die mündliche Prüfung in telc Deutsch B1 ab?](https://deutsch-mit-dennis.de/antworten/telc-b1-muendliche-pruefung-ablauf/): Die mündliche Prüfung in telc Deutsch B1 dauert ca. 15 Minuten, du sprichst zu zweit. Vorher hast du 20 Minuten Vorbereitung. Es gibt 3 Teile: Einander kennenlernen (ca. 3 Min.), Über ein Thema sprechen (ca. 6 Min.) und Gemeinsam etwas planen (ca. 6 Min.). Es gibt 75 Punkte.
+- [telc Deutsch B2 nicht bestanden – kann ich nur einen Teil wiederholen?](https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/): Ja. Hast du nur den schriftlichen oder nur den mündlichen Teil von telc Deutsch B2 nicht bestanden, kannst du diesen Teil innerhalb von 12 Monaten allein wiederholen. Die Frist beginnt mit dem Ausstellungsdatum des Ergebnisbogens. Sag das bei der Anmeldung. Die ganze Prüfung kannst du beliebig oft wiederholen.
 
 ### Wichtige Fakten nach Thema (jede Zahl aus der genannten Quelle)
 
@@ -281,6 +288,49 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Nur einen Teil wiederholen: innerhalb von 12 Monaten ab dem Ausstellungsdatum des Ergebnisbogens – bei der Anmeldung sagen (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Ergebnis prüfen lassen: innerhalb von 6 Wochen bei telc · 40 Euro · zurück, wenn das Ergebnis geändert wird (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Gültigkeit: kein Ablaufdatum auf dem Zertifikat – ob ein älteres reicht, entscheidet die Stelle, die es verlangt (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+
+#### Wer braucht keinen Einbürgerungstest? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/
+- Deutscher Schulabschluss: Einbürgerungstest in der Regel nicht nötig (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
+- Test „Leben in Deutschland“ im Integrationskurs: mindestens 17 Punkte: kein extra Einbürgerungstest · 15 oder 16 Punkte: Einbürgerungstest noch machen (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
+- Krankheit, Behinderung, Alter: Ausnahme möglich, wenn du die Anforderungen deshalb nicht erfüllen kannst – die Behörde prüft das (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
+
+#### LiD-Test: Prüfungstag und Ergebnis – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/
+- Mitbringen: gültiger Ausweis mit Foto, gut sichtbar auf dem Tisch (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
+- Dauer bis zum Ergebnis: keine feste Dauer · das BAMF zeigt, bis zu welchem Prüfungsdatum ausgewertet wird (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
+- Nicht bestanden?: Einbürgerungstest wiederholen möglich · Wartezeit beim Prüfungszentrum fragen (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
+
+#### DTZ: Anmeldung und Termine – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/
+- Wer meldet an?: im Integrationskurs dein Kursträger (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
+- Termine: alle zwei Wochen, an einem Freitag und an einem Samstag (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
+- Anmeldeschluss: bis 21 Tage vor dem Termin (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
+- Wer zahlt?: mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme · Selbstzahler: Preis beim Prüfungszentrum fragen (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
+- Mitbringen: deinen Ausweis (Quelle: g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+
+#### DTZ-Brief: Wie viele Wörter? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/
+- Mindestzahl: keine · unter 40 Wörtern ist B1 bei Korrektheit und Wortschatz kaum möglich (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
+- Zeit: 30 Minuten (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+- Aufgabe: 1 Text, du wählst Aufgabe A oder B (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+- Punkte: 20 Punkte (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+
+#### telc B1: Brief schreiben – Stand: 24.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-brief-schreiben/
+- Aufgabe: 1 E-Mail (persönlich oder halbformell) mit 4 Leitpunkten (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Zeit: 30 Minuten (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Punkte: 45 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Bewertung: Berücksichtigung der Leitpunkte · kommunikative Gestaltung · formale Richtigkeit (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+
+#### telc B1: Mündliche Prüfung – Stand: 24.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-muendliche-pruefung-ablauf/
+- Dauer: ca. 15 Minuten, zu zweit (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Vorbereitung: 20 Minuten vorher (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Teile: Einander kennenlernen (ca. 3 Min.) · Über ein Thema sprechen (ca. 6 Min.) · Gemeinsam etwas planen (ca. 6 Min.) (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Punkte: 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+
+#### telc B2: Ergebnis und Wiederholung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/
+- Einen Teil wiederholen: schriftlich oder mündlich allein, innerhalb von 12 Monaten ab Ausstellungsdatum des Ergebnisbogens (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Ganze Prüfung: beliebig oft wiederholbar (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Dauer bis zum Ergebnis: beim Prüfungszentrum fragen (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Ergebnis überprüfen lassen: innerhalb von 6 Wochen bei telc · 40 Euro · Ergebnis kann auch schlechter werden (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Gültigkeit: kein Ablaufdatum auf dem Zertifikat · ob es reicht, entscheidet die Stelle, die es verlangt (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Anmeldung und Preis: bei einem telc Prüfungszentrum · Preis und Termine dort fragen (Quelle: telc – telc Deutsch B2)
 
 #### Der DTB wird digital (DTB digital) – Stand: 15.12.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/
 - Was ist neu? Was bleibt gleich? – Ab dem 01.05.2027 finden die DTB-Prüfungen für A2, B1, B2 und C1 nur noch am Computer statt. Die Prüfung läuft auf DIGItelc 2.0. Das ist die Prüfungsplattform von telc. Aufgaben, Inhalte und Struktur bleiben gleich. Nur das Format ändert sich. (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026); BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit); telc – Deutsch-Tests für den Beruf (DTB) digital)

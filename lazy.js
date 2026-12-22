@@ -108,11 +108,11 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261218a"
+    "simulation.js?v=20261222a"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
-    "lid-trainer.js?v=20261219a"
+    "lid-trainer.js?v=20261222a"
   ],
   "witz": [
     "witz.js?v=20261211kz1"

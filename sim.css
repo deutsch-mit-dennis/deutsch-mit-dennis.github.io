@@ -316,3 +316,6 @@
 .sim-print[open]>summary{margin-bottom:4px}
 .sim-run>.sim-print{margin:10px 0 4px}
 @media (max-width:480px){.sim-print>summary{width:100%;justify-content:center;box-sizing:border-box}}
+/* calm hint to the paid Lernpaket for the weakest part (DM.weakPkgHTML in site.js) */
+.dm-weakpkg{margin:0 0 16px;padding:12px 16px}.dm-weakpkg p{margin:4px 0}.dm-weakpkg-k{color:var(--dm-muted);font-size:.85rem;font-weight:700}
+.dm-weakpkg-a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}

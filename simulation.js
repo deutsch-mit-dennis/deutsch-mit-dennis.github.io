@@ -965,6 +965,8 @@
       const combo = !paper && isBlock(st) && ex.rule !== 'lid' ? combined(id, ex) : null;
       const other = st.mode === 'written' ? 'oral' : 'written';
       $('#sim-combo').innerHTML = combo ? `<div class="sim-verdict ${combo.verdict.pass ? 'ok' : 'no'}"><b>Gesamtergebnis: ${e(combo.verdict.head)}</b>${combo.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}<span class="dm-small">Aus deiner letzten schriftlichen (${combo.wDate}) und mündlichen Prüfung (${combo.oDate}).</span></div>` : '';
+      // paid package for the weakest part (table PKG_FOR_WEAK in site.js); not while self-ratings are missing
+      $('#sim-pkg').innerHTML = !r.unrated && DM.weakPkgHTML ? DM.weakPkgHTML(base(id), r.sk) : '';
       const nb = $('#sim-nextblock'); if (nb) nb.hidden = paper || !(isBlock(st) && groupIdx(ex, other).length && ex.rule !== 'lid');
     };
     const sections = st.secs.map(si => {
@@ -981,6 +983,7 @@
       <div class="dm-head"><h1>Dein Ergebnis: ${e(META[id].short)}</h1><p class="dm-lead">${paper ? `Auswertung deiner Antworten aus dem PDF${st.lidSet ? ` (Probetest ${st.lidSet})` : ''}. ` : ''}${paper ? '' : st.mode === 'full' ? 'Simulation vollständig.' : isBlock(st) ? (id === 'lid' ? 'Test vollständig.' : `${GROUP[st.mode].name} vollständig.`) : 'Einzelner Prüfungsteil.'} Unten findest du alle Lösungen mit Erklärung.${st.pauses ? ` <span class="sim-pausenote">⏸ ${st.pauses}× pausiert – in der echten Prüfung läuft die Uhr ohne Pause.</span>` : ''}</p></div>
       <section class="dm-card sim-sum" id="sim-sum" aria-live="polite"></section>
       <div id="sim-combo"></div>
+      <div id="sim-pkg"></div>
       <div class="dm-row sim-tools" id="sim-nextblock" hidden><button type="button" class="dm-btn" id="sim-other">${GROUP[other].ic} ${GROUP[other].name} starten (${groupMin(ex, other)} Min.)</button></div>
       <div class="dm-row sim-tools"><label class="sim-toggle"><input type="checkbox" id="sim-only"> Nur Fehler zeigen</label><button type="button" class="dm-btn dm-btn-quiet" id="sim-again">${paper ? '✎ Antworten ändern' : 'Neue Simulation'}</button><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Simulationen</a>${PREP.includes(base(id)) ? `<a class="dm-btn dm-btn-quiet" href="#vorbereitung/${base(id)}">Gezielt üben</a>` : ''}</div>
       <div class="sim-review">${sections}</div>

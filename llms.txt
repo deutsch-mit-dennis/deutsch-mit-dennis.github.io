@@ -13,9 +13,9 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
 - 16 Probeprüfungen: DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5
 - 8 Lesebücher in 2 Reihen: „Holunderhof 7“ und „Café Komma“ (je A1–A2, B1, B2, C1)
-- 30 Antwortseiten zu häufigen Fragen
+- 37 Antwortseiten zu häufigen Fragen
 
-Zuletzt aktualisiert: 21.12.2026
+Zuletzt aktualisiert: 22.12.2026
 
 <!-- fakten:start (tools/llms_facts.py, from pruefung-fakten.js) -->
 ## Wichtigste Prüfungsfakten (Stand, Quelle)
@@ -147,6 +147,13 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Wie viele Punkte brauche ich für telc Deutsch B1?](https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/): telc Deutsch B1 hat insgesamt 300 Punkte.
 - [Wie viele Punkte brauche ich im DTZ für B1?](https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/): Für das Gesamtergebnis B1 im DTZ brauchst du B1 im Sprechen (75–100 Punkte) und B1 in einem schriftlichen Teil: Hören/Lesen (33–45 Punkte) oder Schreiben …
 - [Was kostet telc Deutsch B1 – und kann ich einen Teil wiederholen?](https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/): Einen festen Preis für telc Deutsch B1 gibt es nicht: Preis und Termine sind verschieden, du fragst bei deinem telc Prüfungszentrum.
+- [Wer braucht den Einbürgerungstest nicht?](https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/): Mit einem deutschen Schulabschluss brauchst du den Einbürgerungstest in der Regel nicht.
+- [Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?](https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/): Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch.
+- [Wie melde ich mich zum DTZ an – und wann sind die Termine?](https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/): Im Integrationskurs meldet dich dein Kursträger zum DTZ an.
+- [Wie viele Wörter muss der Brief im DTZ haben?](https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/): Eine Mindestzahl an Wörtern gibt es im DTZ nicht.
+- [Wie schreibe ich die E-Mail in telc Deutsch B1 – und wie wird sie bewertet?](https://deutsch-mit-dennis.de/antworten/telc-b1-brief-schreiben/): Im Schriftlichen Ausdruck von telc Deutsch B1 schreibst du in 30 Minuten eine E-Mail, persönlich oder halbformell, mit 4 Leitpunkten.
+- [Wie läuft die mündliche Prüfung in telc Deutsch B1 ab?](https://deutsch-mit-dennis.de/antworten/telc-b1-muendliche-pruefung-ablauf/): Die mündliche Prüfung in telc Deutsch B1 dauert ca. 15 Minuten, du sprichst zu zweit.
+- [telc Deutsch B2 nicht bestanden – kann ich nur einen Teil wiederholen?](https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/): Ja.
 
 Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. Keine Rechtsberatung. Ob dein Zertifikat reicht, entscheidet immer die Behörde. Probeprüfungen sind eigene Aufgaben im Stil der Prüfung; Fragen zu „Leben in Deutschland“ stammen aus dem öffentlichen BAMF-Gesamtfragenkatalog, die Erklärungen sind nicht vom BAMF.
 <!-- antworten:end -->

@@ -13,9 +13,9 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
 - 16 Probeprüfungen: DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5
 - 8 Lesebücher in 2 Reihen: „Holunderhof 7“ und „Café Komma“ (je A1–A2, B1, B2, C1)
-- 30 Antwortseiten zu häufigen Fragen
+- 37 Antwortseiten zu häufigen Fragen
 
-Zuletzt aktualisiert: 21.12.2026
+Zuletzt aktualisiert: 22.12.2026
 
 <!-- fakten:start (tools/llms_facts.py, from pruefung-fakten.js) -->
 ## Wichtigste Prüfungsfakten (Stand, Quelle)
@@ -152,6 +152,13 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Wie viele Punkte brauche ich für telc Deutsch B1?](https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/): telc Deutsch B1 hat insgesamt 300 Punkte. Du brauchst 60 % in der schriftlichen Prüfung, also 135 von 225 Punkten, und 60 % in der mündlichen Prüfung, also 45 von 75 Punkten. Schriftlich zählen Lesen, Sprachbausteine, Hören und der Brief. Kostenlos üben kannst du hier mit 2 Modelltests mit Uhr.
 - [Wie viele Punkte brauche ich im DTZ für B1?](https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/): Für das Gesamtergebnis B1 im DTZ brauchst du B1 im Sprechen (75–100 Punkte) und B1 in einem schriftlichen Teil: Hören/Lesen (33–45 Punkte) oder Schreiben (15–20 Punkte). Im anderen Teil brauchst du seit 1. November 2026 mindestens A2. Kostenlos üben kannst du hier mit 3 Probeprüfungen mit Uhr.
 - [Was kostet telc Deutsch B1 – und kann ich einen Teil wiederholen?](https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/): Einen festen Preis für telc Deutsch B1 gibt es nicht: Preis und Termine sind verschieden, du fragst bei deinem telc Prüfungszentrum. Die ganze Prüfung kannst du beliebig oft wiederholen. Hast du nur den schriftlichen oder nur den mündlichen Teil nicht bestanden, kannst du diesen Teil innerhalb von 12 Monaten allein wiederholen.
+- [Wer braucht den Einbürgerungstest nicht?](https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/): Mit einem deutschen Schulabschluss brauchst du den Einbürgerungstest in der Regel nicht. Hast du im Test „Leben in Deutschland“ im Integrationskurs mindestens 17 Punkte, brauchst du auch keinen extra Einbürgerungstest. Ausnahmen gibt es außerdem bei Krankheit, Behinderung oder aus Altersgründen. Ob das für dich gilt, prüft immer die Einbürgerungsbehörde.
+- [Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?](https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/): Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Auf seiner Seite „Abschlussprüfung“ steht aber, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden. Dort kannst du nachsehen, ob dein Test schon dabei ist.
+- [Wie melde ich mich zum DTZ an – und wann sind die Termine?](https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/): Im Integrationskurs meldet dich dein Kursträger zum DTZ an. Prüfungen gibt es alle zwei Wochen, an einem Freitag und an einem Samstag. Die Anmeldung muss bis 21 Tage vor dem Termin da sein. Am Prüfungstag bringst du deinen Ausweis mit, er liegt während der Prüfung auf dem Tisch.
+- [Wie viele Wörter muss der Brief im DTZ haben?](https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/): Eine Mindestzahl an Wörtern gibt es im DTZ nicht. Bei einem sehr kurzen Text, zum Beispiel unter 40 Wörtern, ist B1 bei Korrektheit und Wortschatz aber kaum möglich. Du hast 30 Minuten und wählst Aufgabe A oder B. Schreib zu allen Punkten der Aufgabe ein bis zwei ganze Sätze.
+- [Wie schreibe ich die E-Mail in telc Deutsch B1 – und wie wird sie bewertet?](https://deutsch-mit-dennis.de/antworten/telc-b1-brief-schreiben/): Im Schriftlichen Ausdruck von telc Deutsch B1 schreibst du in 30 Minuten eine E-Mail, persönlich oder halbformell, mit 4 Leitpunkten. Bewertet wird nach drei Kriterien: Berücksichtigung der Leitpunkte, kommunikative Gestaltung und formale Richtigkeit. Aufbau: Anrede, Einleitung, alle Leitpunkte in eigener Reihenfolge, Schluss und Gruß.
+- [Wie läuft die mündliche Prüfung in telc Deutsch B1 ab?](https://deutsch-mit-dennis.de/antworten/telc-b1-muendliche-pruefung-ablauf/): Die mündliche Prüfung in telc Deutsch B1 dauert ca. 15 Minuten, du sprichst zu zweit. Vorher hast du 20 Minuten Vorbereitung. Es gibt 3 Teile: Einander kennenlernen (ca. 3 Min.), Über ein Thema sprechen (ca. 6 Min.) und Gemeinsam etwas planen (ca. 6 Min.). Es gibt 75 Punkte.
+- [telc Deutsch B2 nicht bestanden – kann ich nur einen Teil wiederholen?](https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/): Ja. Hast du nur den schriftlichen oder nur den mündlichen Teil von telc Deutsch B2 nicht bestanden, kannst du diesen Teil innerhalb von 12 Monaten allein wiederholen. Die Frist beginnt mit dem Ausstellungsdatum des Ergebnisbogens. Sag das bei der Anmeldung. Die ganze Prüfung kannst du beliebig oft wiederholen.
 
 ### Wichtige Fakten nach Thema (jede Zahl aus der genannten Quelle)
 
@@ -403,6 +410,49 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Ergebnis prüfen lassen: innerhalb von 6 Wochen bei telc · 40 Euro · zurück, wenn das Ergebnis geändert wird (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Gültigkeit: kein Ablaufdatum auf dem Zertifikat – ob ein älteres reicht, entscheidet die Stelle, die es verlangt (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 
+#### Wer braucht keinen Einbürgerungstest? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/
+- Deutscher Schulabschluss: Einbürgerungstest in der Regel nicht nötig (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
+- Test „Leben in Deutschland“ im Integrationskurs: mindestens 17 Punkte: kein extra Einbürgerungstest · 15 oder 16 Punkte: Einbürgerungstest noch machen (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
+- Krankheit, Behinderung, Alter: Ausnahme möglich, wenn du die Anforderungen deshalb nicht erfüllen kannst – die Behörde prüft das (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
+
+#### LiD-Test: Prüfungstag und Ergebnis – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/
+- Mitbringen: gültiger Ausweis mit Foto, gut sichtbar auf dem Tisch (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
+- Dauer bis zum Ergebnis: keine feste Dauer · das BAMF zeigt, bis zu welchem Prüfungsdatum ausgewertet wird (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
+- Nicht bestanden?: Einbürgerungstest wiederholen möglich · Wartezeit beim Prüfungszentrum fragen (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
+
+#### DTZ: Anmeldung und Termine – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/
+- Wer meldet an?: im Integrationskurs dein Kursträger (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
+- Termine: alle zwei Wochen, an einem Freitag und an einem Samstag (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
+- Anmeldeschluss: bis 21 Tage vor dem Termin (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
+- Wer zahlt?: mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme · Selbstzahler: Preis beim Prüfungszentrum fragen (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
+- Mitbringen: deinen Ausweis (Quelle: g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+
+#### DTZ-Brief: Wie viele Wörter? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/
+- Mindestzahl: keine · unter 40 Wörtern ist B1 bei Korrektheit und Wortschatz kaum möglich (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
+- Zeit: 30 Minuten (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+- Aufgabe: 1 Text, du wählst Aufgabe A oder B (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+- Punkte: 20 Punkte (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+
+#### telc B1: Brief schreiben – Stand: 24.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-brief-schreiben/
+- Aufgabe: 1 E-Mail (persönlich oder halbformell) mit 4 Leitpunkten (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Zeit: 30 Minuten (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Punkte: 45 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Bewertung: Berücksichtigung der Leitpunkte · kommunikative Gestaltung · formale Richtigkeit (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+
+#### telc B1: Mündliche Prüfung – Stand: 24.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-muendliche-pruefung-ablauf/
+- Dauer: ca. 15 Minuten, zu zweit (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Vorbereitung: 20 Minuten vorher (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Teile: Einander kennenlernen (ca. 3 Min.) · Über ein Thema sprechen (ca. 6 Min.) · Gemeinsam etwas planen (ca. 6 Min.) (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Punkte: 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+
+#### telc B2: Ergebnis und Wiederholung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/
+- Einen Teil wiederholen: schriftlich oder mündlich allein, innerhalb von 12 Monaten ab Ausstellungsdatum des Ergebnisbogens (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Ganze Prüfung: beliebig oft wiederholbar (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Dauer bis zum Ergebnis: beim Prüfungszentrum fragen (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Ergebnis überprüfen lassen: innerhalb von 6 Wochen bei telc · 40 Euro · Ergebnis kann auch schlechter werden (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Gültigkeit: kein Ablaufdatum auf dem Zertifikat · ob es reicht, entscheidet die Stelle, die es verlangt (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Anmeldung und Preis: bei einem telc Prüfungszentrum · Preis und Termine dort fragen (Quelle: telc – telc Deutsch B2)
+
 #### Der DTB wird digital (DTB digital) – Stand: 15.12.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/
 - Was ist neu? Was bleibt gleich? – Ab dem 01.05.2027 finden die DTB-Prüfungen für A2, B1, B2 und C1 nur noch am Computer statt. Die Prüfung läuft auf DIGItelc 2.0. Das ist die Prüfungsplattform von telc. Aufgaben, Inhalte und Struktur bleiben gleich. Nur das Format ändert sich. (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026); BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit); telc – Deutsch-Tests für den Beruf (DTB) digital)
 - Kostenloser Modelltest B2 – telc bietet einen kostenlosen digitalen Modelltest für den DTB B2 an. So lernt man die Prüfung am Computer schon vorher kennen. Den aktuellen Zugangscode findet man auf der telc-Seite. Modelltests für andere Niveaustufen folgen schrittweise. (Quelle: telc – Deutsch-Tests für den Beruf (DTB) digital)
@@ -479,7 +529,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (708 Seiten, dazu 180 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (715 Seiten, dazu 180 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ### Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2, ohne Anmeldung: mit Musik, Kurs, Übungen, Spielen und Lesebüchern. Dazu Prüfungstraining für DTZ, telc und DTB.
@@ -499,6 +549,8 @@ Automatisch aus der Sitemap erzeugt (708 Seiten, dazu 180 Arbeitsblätter als PD
 - [Deutsche Vokabeln lernen: so klappt es mit Karteikarten](https://deutsch-mit-dennis.de/antworten/deutsche-vokabeln-lernen-karteikarten/): Deutsche Vokabeln lernen: Nomen mit Artikel und Plural, Wörter im Beispielsatz, kurze Runden, Wiederholung nach Plan – kostenlos mit Karteikarten A1–C1.
 - [DTB B1 und B2: Ablauf der Prüfung Schritt für Schritt](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/): So läuft der DTB B1/B2 ab: schriftlich Lesen, Hören, Sprachbausteine und Schreiben, dann Sprechen zu zweit (ca. 16 Min.). Mit Zeiten und Quellen.
 - [DTB B1 und B2 üben: Deutsch-Test für den Beruf](https://deutsch-mit-dennis.de/antworten/dtb-deutsch-test-fuer-den-beruf-ueben/): Deutsch-Test für den Beruf kostenlos üben: Modelltests DTB B1 und DTB B2 mit Uhr. Aufbau, 240 Punkte, Bestehensregel und Anmeldung über den Kursträger.
+- [DTZ-Anmeldung: Wie, wo und bis wann?](https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/): Wer meldet dich zum Deutsch-Test für Zuwanderer an, wie oft gibt es Termine und bis wann musst du angemeldet sein? Antwort nach g.a.s.t., mit Stand.
+- [DTZ-Brief: Wie viele Wörter muss ich schreiben?](https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/): Gibt es im DTZ eine Mindestzahl an Wörtern? Was g.a.s.t. zur Länge des Briefs sagt und wie du sicher auf B1 kommst – mit Quelle und Stand.
 - [DTZ-Ergebnis: Wie lange? Was tun, wenn nicht bestanden?](https://deutsch-mit-dennis.de/antworten/dtz-ergebnis-und-wiederholung/): Wann kommt das DTZ-Ergebnis? Wer zahlt die Wiederholung? Antworten nach g.a.s.t. und Integrationskursverordnung, mit Quellen und Datum.
 - [DTZ mündliche Prüfung: Ablauf, Teile und Tipps](https://deutsch-mit-dennis.de/antworten/dtz-muendliche-pruefung-ablauf/): Mündliche DTZ-Prüfung: drei Teile, ca. 16 Minuten, zu zweit und ohne Vorbereitungszeit. Ablauf, Punkte, Tipps und Beispielsätze – kostenlos üben.
 - [DTZ oder telc B1? Die Unterschiede im Überblick](https://deutsch-mit-dennis.de/antworten/dtz-oder-telc-b1-unterschied/): DTZ oder telc Deutsch B1: Ergebnis, Prüfungsteile, Zeit, Anmeldung und Wiederholung im Vergleich – mit Quellen, von einem DTZ- und telc-Prüfer.
@@ -512,15 +564,20 @@ Automatisch aus der Sitemap erzeugt (708 Seiten, dazu 180 Arbeitsblätter als PD
 - [Indirekte Fragen Deutsch: Regel und Beispiele (B1)](https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/): Indirekte Fragen auf Deutsch: Können Sie mir sagen, wann der Kurs beginnt? Regel mit Fragewort und ob, Verb am Ende, Beispiele und Übungen für B1.
 - [Einbürgerungstest kostenlos üben: Leben in Deutschland](https://deutsch-mit-dennis.de/antworten/leben-in-deutschland-test-kostenlos-ueben/): Einbürgerungstest und Test „Leben in Deutschland“ kostenlos üben: alle 300 Fragen plus 10 zu deinem Bundesland, Probetest mit 33 Fragen, 60 Minuten.
 - [Leben in Deutschland Test: Wie viele Fragen richtig?](https://deutsch-mit-dennis.de/antworten/lid-fragen-anzahl-und-bestehen/): 33 Fragen in 60 Minuten: Ab wie vielen richtigen Antworten der Test „Leben in Deutschland“ und der Einbürgerungstest bestanden sind – mit Quelle.
+- [Leben in Deutschland: Was mitbringen? Wann Ergebnis?](https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/): Ausweis mit Foto, Ablauf am Prüfungstag und wie lange das Ergebnis dauert: kurze Antwort zum Test „Leben in Deutschland“ mit Quelle und Stand.
 - [liegen oder legen? stehen oder stellen? Einfach erklärt](https://deutsch-mit-dennis.de/antworten/liegen-oder-legen-unterschied/): liegen oder legen, stehen oder stellen, sitzen oder setzen, hängen: Wo? mit Dativ, wohin? mit Akkusativ – mit Perfekt, Beispielsätzen und Übungen.
 - [obwohl, trotzdem, deshalb: Unterschied und Regeln](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/): obwohl, trotzdem oder deshalb? Der Unterschied einfach erklärt: Gegensatz und Folge, wo das Verb steht, mit Beispielen und Übungen für B1.
+- [telc B1 Schreiben: Aufbau und Bewertung der E-Mail](https://deutsch-mit-dennis.de/antworten/telc-b1-brief-schreiben/): telc Deutsch B1 Schriftlicher Ausdruck: Aufgabe, Zeit, Punkte und die drei Kriterien der Bewertung – mit Aufbau-Tipps, Quelle und Stand.
 - [telc B1: Kosten und Wiederholung eines Teils](https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/): Was kostet telc B1? Preis und Termine sind verschieden – frag dein Prüfungszentrum. Einen Teil wiederholen: innerhalb von 12 Monaten. Mit Quelle.
 - [telc B1 Modelltest kostenlos: wo, wie, wie viele Punkte?](https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/): telc Deutsch B1 Modelltest kostenlos online: Probeprüfungen mit echter Zeit, Aufbau, Punkte und Bestehensregel – mit Quellen. Ohne Anmeldung.
+- [telc B1 mündliche Prüfung: Ablauf, Teile, Punkte](https://deutsch-mit-dennis.de/antworten/telc-b1-muendliche-pruefung-ablauf/): telc Deutsch B1 mündlich: drei Teile zu zweit, Vorbereitungszeit, Dauer und Punkte – kurz erklärt von einem telc-Prüfer, mit Quelle und Stand.
 - [telc B1 Punkte: Wie viele brauche ich zum Bestehen?](https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/): telc Deutsch B1 hat 300 Punkte: bestanden mit 60 % schriftlich (135 von 225) und 60 % mündlich (45 von 75). Punkte je Teil – mit Quelle und Stand.
+- [telc B2 nicht bestanden: Teil wiederholen? Ergebnis?](https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/): telc Deutsch B2: ganze Prüfung oder nur einen Teil wiederholen, Frist, Überprüfung des Ergebnisses und Gültigkeit – mit Quelle und Stand.
 - [telc Deutsch B2 Prüfung üben – kostenlos online](https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/): telc Deutsch B2 kostenlos üben: Modelltests mit Uhr, Sprachbausteine, Sprechen und Schreiben. Aufbau, Punkte und Bestehensregel mit Quellen.
 - [Uhrzeit auf Deutsch: offiziell und inoffiziell](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/): 9:30 = neun Uhr dreißig (offiziell) oder halb zehn (im Alltag): So sagst du die Uhrzeit auf Deutsch – mit Tabelle, Beispielen und Übungen für A1.
 - [Unregelmäßige Verben lernen: Liste, hat oder ist?](https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/): Unregelmäßige Verben lernen: drei Formen zusammen, Perfekt mit haben oder sein einfach erklärt, Liste mit Beispielsätzen und Quiz. Kostenlos.
 - [Was sind Sie von Beruf? Den Beruf auf Deutsch sagen](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/): „Ich bin Lehrerin“ – ohne Artikel! So sagst du deinen Beruf auf Deutsch (A1): Fragen, Antworten, der/die, Plural und Dialog. Kostenlos üben.
+- [Wer braucht keinen Einbürgerungstest? Ausnahmen](https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/): Deutscher Schulabschluss, Krankheit, Alter oder schon 17 Punkte im Test „Leben in Deutschland“: wann du keinen Einbürgerungstest brauchst – mit Quelle.
 - [Wie lange dauert der DTZ? Alle Prüfungsteile mit Zeit](https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/): DTZ-Dauer: Hören ca. 25 Min., Lesen 45 Min., Schreiben 30 Min., Sprechen ca. 16 Min. zu zweit. Mit Quelle, Stand und kostenloser Probeprüfung.
 
 ### Lernpläne 30 Tage

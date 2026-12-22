@@ -1645,6 +1645,26 @@
     $$('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
 
+  /* Result screens (simulation.js, lid-trainer.js): one calm box with the paid Lernpaket for the weakest part.
+     Table: exam base id -> { min: show only if the weakest part is below this % , <skill key>: package id from DM.packages }.
+     A part without a package (e.g. DTZ Hören/Lesen) shows nothing. */
+  const PKG_FOR_WEAK = {
+    dtz: { min: 75, s: 'dtz-schreiben-20-briefe', m: 'dtz-sprechen-schreiben-8' },
+    'dtb-b2': { min: 60, schreiben: 'b2-beruf-redemittel', sprechen: 'b2-beruf-redemittel' },
+    lid: { min: 17 / 33 * 100, lid: 'lid-lernheft', say: 'Für die Einbürgerung brauchst du 17 richtige Antworten.' }
+  };
+  DM.weakPkgHTML = (exam, sk) => {
+    const map = PKG_FOR_WEAK[exam], parts = Object.entries(sk || {}).filter(([, v]) => v && v.max);
+    if (!map || !parts.length) return '';
+    const pc = v => v.got / v.max * 100;
+    const [key, v] = parts.reduce((a, b) => pc(b[1]) < pc(a[1]) ? b : a);
+    const k = map[key] && (DM.packages || []).find(p => p.id === map[key]);
+    if (!k || !k.buy || pc(v) >= map.min) return '';
+    const lead = map.say || (parts.length > 1 ? `${x(v.label)} ist dein schwächster Teil.` : `Mehr Übung für ${x(v.label)}:`);
+    return `<aside class="dm-card dm-weakpkg" aria-label="Passendes Lernpaket"><p class="dm-weakpkg-k">Lernpaket${k.price ? ' · ' + x(k.price) : ''}</p>
+      <p>${lead}${map.say || parts.length > 1 ? ' Mehr Übung:' : ''}</p><a class="dm-weakpkg-a" href="/lernpakete/${x(k.id)}/">${x(k.title)} →</a></aside>`;
+  };
+
   function packagePage(id) {
     const P = DM.packages || [], k = P.find(q => q.id === id);
     if (id === 'buecher') { packages(); setTimeout(() => document.getElementById('buecher')?.scrollIntoView({ block: 'start' }), 60); return; }

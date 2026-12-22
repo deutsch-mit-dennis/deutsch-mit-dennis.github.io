@@ -2432,6 +2432,644 @@
         {"q": "Läuft das telc-B1-Zertifikat ab?", "a": "Auf dem Zertifikat steht kein Ablaufdatum. Ob ein älteres Zertifikat reicht, entscheidet die Stelle, die es verlangt.", "ref": ["telc-b1.blocks.3.2"]},
         {"q": "Kann ich mein Ergebnis prüfen lassen?", "a": "Ja, innerhalb von 6 Wochen bei telc. Das kostet 40 Euro. Das Ergebnis kann dabei auch schlechter werden. Wird es geändert, bekommst du die Kosten zurück.", "ref": ["telc-b1.blocks.3.4"]}
       ]
+    },
+    {
+      "slug": "wer-braucht-keinen-einbuergerungstest",
+      "og": "lid",
+      "lid": true,
+      "legal": true,
+      "crumb": "Wer braucht keinen Einbürgerungstest?",
+      "h1": "Wer braucht den Einbürgerungstest nicht?",
+      "title": "Wer braucht keinen Einbürgerungstest? Ausnahmen",
+      "desc": "Deutscher Schulabschluss, Krankheit, Alter oder schon 17 Punkte im Test „Leben in Deutschland“: wann du keinen Einbürgerungstest brauchst – mit Quelle.",
+      "answer": "Mit einem deutschen Schulabschluss brauchst du den Einbürgerungstest in der Regel nicht. Hast du im Test „Leben in Deutschland“ im Integrationskurs mindestens 17 Punkte, brauchst du auch keinen extra Einbürgerungstest. Ausnahmen gibt es außerdem bei Krankheit, Behinderung oder aus Altersgründen. Ob das für dich gilt, prüft immer die Einbürgerungsbehörde.",
+      "refs": [
+        "lid.blocks.5.0",
+        "lid.blocks.4.2",
+        "lid.blocks.5.1"
+      ],
+      "facts": [
+        {
+          "k": "Deutscher Schulabschluss",
+          "v": "Einbürgerungstest in der Regel nicht nötig",
+          "ref": [
+            "lid.blocks.5.0"
+          ]
+        },
+        {
+          "k": "Test „Leben in Deutschland“ im Integrationskurs",
+          "v": "mindestens 17 Punkte: kein extra Einbürgerungstest · 15 oder 16 Punkte: Einbürgerungstest noch machen",
+          "ref": [
+            "lid.blocks.4.2"
+          ]
+        },
+        {
+          "k": "Krankheit, Behinderung, Alter",
+          "v": "Ausnahme möglich, wenn du die Anforderungen deshalb nicht erfüllen kannst – die Behörde prüft das",
+          "ref": [
+            "lid.blocks.5.1"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "href": "/simulation/lid/",
+          "t": "Testsimulation mit Uhr",
+          "d": "Teste dich wie im echten Test, mit Auswertung."
+        },
+        {
+          "href": "/lid/fragen/",
+          "t": "Alle Fragen mit Antworten",
+          "d": "Die allgemeinen Fragen und die Fragen für dein Bundesland."
+        },
+        {
+          "href": "/pruefungsinfo/lid/",
+          "t": "Alles zum Test",
+          "d": "Anmeldung, Bestehen, Ergebnis – mit Quellen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Brauche ich den Einbürgerungstest, wenn ich in Deutschland zur Schule gegangen bin?",
+          "a": "Mit einem deutschen Schulabschluss brauchst du den Einbürgerungstest in der Regel nicht. Frag deine Einbürgerungsbehörde, welcher Nachweis bei dir reicht.",
+          "ref": [
+            "lid.blocks.5.0"
+          ]
+        },
+        {
+          "q": "Reicht mein Ergebnis aus dem Integrationskurs?",
+          "a": "Ja, wenn du im Test „Leben in Deutschland“ mindestens 17 Punkte hast. Mit 15 oder 16 Punkten hast du den Test zwar bestanden, für die Einbürgerung musst du den Einbürgerungstest aber noch machen.",
+          "ref": [
+            "lid.blocks.4.2"
+          ]
+        },
+        {
+          "q": "Gibt es Ausnahmen wegen Alter oder Krankheit?",
+          "a": "Ja. Wenn du die Anforderungen wegen Krankheit, Behinderung oder aus Altersgründen nicht erfüllen kannst, ist eine Ausnahme möglich. Das gilt auch für die Deutschkenntnisse. Die Behörde prüft das.",
+          "ref": [
+            "lid.blocks.5.1"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lid-test-mitbringen-und-ergebnis",
+      "og": "lid",
+      "lid": true,
+      "crumb": "LiD-Test: Prüfungstag und Ergebnis",
+      "h1": "Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?",
+      "title": "Leben in Deutschland: Was mitbringen? Wann Ergebnis?",
+      "desc": "Ausweis mit Foto, Ablauf am Prüfungstag und wie lange das Ergebnis dauert: kurze Antwort zum Test „Leben in Deutschland“ mit Quelle und Stand.",
+      "answer": "Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Auf seiner Seite „Abschlussprüfung“ steht aber, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden. Dort kannst du nachsehen, ob dein Test schon dabei ist.",
+      "refs": [
+        "lid.blocks.3.0",
+        "lid.blocks.3.1"
+      ],
+      "facts": [
+        {
+          "k": "Mitbringen",
+          "v": "gültiger Ausweis mit Foto, gut sichtbar auf dem Tisch",
+          "ref": [
+            "lid.blocks.3.0"
+          ]
+        },
+        {
+          "k": "Dauer bis zum Ergebnis",
+          "v": "keine feste Dauer · das BAMF zeigt, bis zu welchem Prüfungsdatum ausgewertet wird",
+          "ref": [
+            "lid.blocks.3.1"
+          ]
+        },
+        {
+          "k": "Nicht bestanden?",
+          "v": "Einbürgerungstest wiederholen möglich · Wartezeit beim Prüfungszentrum fragen",
+          "ref": [
+            "lid.blocks.2.3"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "href": "/simulation/lid/",
+          "t": "Testsimulation mit Uhr",
+          "d": "Probier den Ablauf vorher aus."
+        },
+        {
+          "href": "/lid/fragen/",
+          "t": "Alle Fragen mit Antworten",
+          "d": "Die allgemeinen Fragen und die Fragen für dein Bundesland."
+        },
+        {
+          "href": "/pruefungsinfo/lid/",
+          "t": "Alles zum Test",
+          "d": "Anmeldung, Bestehen, Ergebnis – mit Quellen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welchen Ausweis brauche ich für den Test „Leben in Deutschland“?",
+          "a": "Einen gültigen Ausweis mit Foto. Er liegt während des Tests gut sichtbar auf deinem Tisch.",
+          "ref": [
+            "lid.blocks.3.0"
+          ]
+        },
+        {
+          "q": "Wie lange dauert es bis zum Ergebnis?",
+          "a": "Eine feste Dauer nennt das BAMF nicht. Auf der BAMF-Seite „Abschlussprüfung“ steht, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden.",
+          "ref": [
+            "lid.blocks.3.1"
+          ]
+        },
+        {
+          "q": "Was mache ich, wenn ich den Einbürgerungstest nicht bestanden habe?",
+          "a": "Du kannst den Test wiederholen. Wie lange du bis zum nächsten Termin warten musst, sagt dir das Prüfungszentrum.",
+          "ref": [
+            "lid.blocks.2.3"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dtz-anmeldung-und-termine",
+      "og": "pruefung",
+      "crumb": "DTZ: Anmeldung und Termine",
+      "h1": "Wie melde ich mich zum DTZ an – und wann sind die Termine?",
+      "title": "DTZ-Anmeldung: Wie, wo und bis wann?",
+      "desc": "Wer meldet dich zum Deutsch-Test für Zuwanderer an, wie oft gibt es Termine und bis wann musst du angemeldet sein? Antwort nach g.a.s.t., mit Stand.",
+      "answer": "Im Integrationskurs meldet dich dein Kursträger zum DTZ an. Prüfungen gibt es alle zwei Wochen, an einem Freitag und an einem Samstag. Die Anmeldung muss bis 21 Tage vor dem Termin da sein. Am Prüfungstag bringst du deinen Ausweis mit, er liegt während der Prüfung auf dem Tisch.",
+      "refs": [
+        "dtz.blocks.3",
+        "dtz.blocks.5.0"
+      ],
+      "facts": [
+        {
+          "k": "Wer meldet an?",
+          "v": "im Integrationskurs dein Kursträger",
+          "ref": [
+            "dtz.blocks.3.0"
+          ]
+        },
+        {
+          "k": "Termine",
+          "v": "alle zwei Wochen, an einem Freitag und an einem Samstag",
+          "ref": [
+            "dtz.blocks.3.1"
+          ]
+        },
+        {
+          "k": "Anmeldeschluss",
+          "v": "bis 21 Tage vor dem Termin",
+          "ref": [
+            "dtz.blocks.3.2"
+          ]
+        },
+        {
+          "k": "Wer zahlt?",
+          "v": "mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme · Selbstzahler: Preis beim Prüfungszentrum fragen",
+          "ref": [
+            "dtz.blocks.4.0",
+            "dtz.blocks.4.2"
+          ]
+        },
+        {
+          "k": "Mitbringen",
+          "v": "deinen Ausweis",
+          "ref": [
+            "dtz.blocks.5.0"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "href": "/simulation/dtz/",
+          "t": "DTZ-Probeprüfung",
+          "d": "Teste vor der Anmeldung, wo du stehst."
+        },
+        {
+          "href": "/dtz-30-tage/",
+          "t": "DTZ-Lernplan",
+          "d": "Ein Lernplan für jeden Tag bis zur Prüfung."
+        },
+        {
+          "href": "/dtz-schreiben/",
+          "t": "DTZ Schreiben",
+          "d": "Briefgerüst, Musterbriefe und Checkliste."
+        },
+        {
+          "href": "/pruefungsinfo/dtz/",
+          "t": "Alles zum DTZ",
+          "d": "Punkte, Anmeldung, Kosten – mit Quellen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kann ich mich selbst zum DTZ anmelden?",
+          "a": "Im Integrationskurs macht das dein Kursträger. Ohne Kurs fragst du bei einer Prüfstelle nach Terminen und Preis.",
+          "ref": [
+            "dtz.blocks.3.0",
+            "dtz.blocks.4.2"
+          ]
+        },
+        {
+          "q": "Wie oft gibt es DTZ-Termine?",
+          "a": "Alle zwei Wochen, an einem Freitag und an einem Samstag.",
+          "ref": [
+            "dtz.blocks.3.1"
+          ]
+        },
+        {
+          "q": "Bis wann muss ich angemeldet sein?",
+          "a": "Bis 21 Tage vor dem Prüfungstermin.",
+          "ref": [
+            "dtz.blocks.3.2"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dtz-brief-wie-viele-woerter",
+      "og": "pruefung",
+      "crumb": "DTZ-Brief: Wie viele Wörter?",
+      "h1": "Wie viele Wörter muss der Brief im DTZ haben?",
+      "title": "DTZ-Brief: Wie viele Wörter muss ich schreiben?",
+      "desc": "Gibt es im DTZ eine Mindestzahl an Wörtern? Was g.a.s.t. zur Länge des Briefs sagt und wie du sicher auf B1 kommst – mit Quelle und Stand.",
+      "answer": "Eine Mindestzahl an Wörtern gibt es im DTZ nicht. Bei einem sehr kurzen Text, zum Beispiel unter 40 Wörtern, ist B1 bei Korrektheit und Wortschatz aber kaum möglich. Du hast 30 Minuten und wählst Aufgabe A oder B. Schreib zu allen Punkten der Aufgabe ein bis zwei ganze Sätze.",
+      "refs": [
+        "dtz.blocks.8.0",
+        "dtz.parts.2"
+      ],
+      "facts": [
+        {
+          "k": "Mindestzahl",
+          "v": "keine · unter 40 Wörtern ist B1 bei Korrektheit und Wortschatz kaum möglich",
+          "ref": [
+            "dtz.blocks.8.0"
+          ]
+        },
+        {
+          "k": "Zeit",
+          "v": "30 Minuten",
+          "ref": [
+            "dtz.parts.2"
+          ]
+        },
+        {
+          "k": "Aufgabe",
+          "v": "1 Text, du wählst Aufgabe A oder B",
+          "ref": [
+            "dtz.parts.2"
+          ]
+        },
+        {
+          "k": "Punkte",
+          "v": "20 Punkte",
+          "ref": [
+            "dtz.parts.2"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "href": "/dtz-schreiben/",
+          "t": "DTZ Schreiben",
+          "d": "Briefgerüst, Musterbriefe und Checkliste."
+        },
+        {
+          "href": "/ueben/schreiben/",
+          "t": "Schreiben üben",
+          "d": "Aufgaben mit Checkliste zum Selbstkorrigieren."
+        },
+        {
+          "href": "/simulation/dtz/",
+          "t": "DTZ-Probeprüfung",
+          "d": "Den Brief unter Zeitdruck schreiben."
+        },
+        {
+          "href": "/pruefungsinfo/dtz/",
+          "t": "Alles zum DTZ",
+          "d": "Punkte, Anmeldung, Kosten – mit Quellen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gibt es im DTZ eine Mindestwortzahl?",
+          "a": "Nein. Bei einem sehr kurzen Text, zum Beispiel unter 40 Wörtern, ist B1 bei Korrektheit und Wortschatz aber kaum möglich.",
+          "ref": [
+            "dtz.blocks.8.0"
+          ]
+        },
+        {
+          "q": "Wie viel Zeit habe ich für den Brief?",
+          "a": "30 Minuten für einen Text. Du wählst Aufgabe A oder B.",
+          "ref": [
+            "dtz.parts.2"
+          ]
+        },
+        {
+          "q": "Ist ein langer Brief besser?",
+          "a": "Nicht automatisch. Wichtig ist, dass du alle Punkte der Aufgabe bearbeitest und verständlich schreibst. Lieber kurze, richtige Sätze als lange Sätze mit vielen Fehlern.",
+          "ref": [
+            "dtz.blocks.8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "telc-b1-brief-schreiben",
+      "og": "pruefung",
+      "crumb": "telc B1: Brief schreiben",
+      "h1": "Wie schreibe ich die E-Mail in telc Deutsch B1 – und wie wird sie bewertet?",
+      "title": "telc B1 Schreiben: Aufbau und Bewertung der E-Mail",
+      "desc": "telc Deutsch B1 Schriftlicher Ausdruck: Aufgabe, Zeit, Punkte und die drei Kriterien der Bewertung – mit Aufbau-Tipps, Quelle und Stand.",
+      "answer": "Im Schriftlichen Ausdruck von telc Deutsch B1 schreibst du in 30 Minuten eine E-Mail, persönlich oder halbformell, mit 4 Leitpunkten. Bewertet wird nach drei Kriterien: Berücksichtigung der Leitpunkte, kommunikative Gestaltung und formale Richtigkeit. Aufbau: Anrede, Einleitung, alle Leitpunkte in eigener Reihenfolge, Schluss und Gruß.",
+      "refs": [
+        "telc-b1.parts.2",
+        "telc-b1.blocks.1.0"
+      ],
+      "facts": [
+        {
+          "k": "Aufgabe",
+          "v": "1 E-Mail (persönlich oder halbformell) mit 4 Leitpunkten",
+          "ref": [
+            "telc-b1.parts.2"
+          ]
+        },
+        {
+          "k": "Zeit",
+          "v": "30 Minuten",
+          "ref": [
+            "telc-b1.parts.2"
+          ]
+        },
+        {
+          "k": "Punkte",
+          "v": "45 Punkte",
+          "ref": [
+            "telc-b1.parts.2"
+          ]
+        },
+        {
+          "k": "Bewertung",
+          "v": "Berücksichtigung der Leitpunkte · kommunikative Gestaltung · formale Richtigkeit",
+          "ref": [
+            "telc-b1.blocks.1.0"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So baust du die E-Mail auf",
+        "ref": "telc-b1.parts.2",
+        "list": [
+          "Anrede passend zum Empfänger: persönlich (Liebe …) oder halbformell (Sehr geehrte …).",
+          "Einleitung: Warum schreibst du?",
+          "Alle Leitpunkte bearbeiten – zu jedem mindestens zwei Sätze.",
+          "Satzverbindungen benutzen: weil, deshalb, außerdem, trotzdem.",
+          "Schluss und Gruß, dann Fehler suchen: Verb an Position 2, Groß- und Kleinschreibung."
+        ]
+      },
+      "practice": [
+        {
+          "href": "/simulation/telc-b1/",
+          "t": "Probeprüfung telc B1",
+          "d": "Die E-Mail mit Uhr schreiben und selbst bewerten."
+        },
+        {
+          "href": "/vorbereitung/telc-b1/",
+          "t": "Vorbereitung telc B1",
+          "d": "Alle Prüfungsteile Schritt für Schritt."
+        },
+        {
+          "href": "/ueben/schreiben/",
+          "t": "Schreiben üben",
+          "d": "Aufgaben mit Checkliste zum Selbstkorrigieren."
+        },
+        {
+          "href": "/pruefungsinfo/telc-b1/",
+          "t": "Alles zu telc B1",
+          "d": "Punkte, Kosten, Wiederholung – mit Quellen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie viele Leitpunkte hat die E-Mail in telc B1?",
+          "a": "4 Leitpunkte. Bearbeite alle, denn die Berücksichtigung der Leitpunkte ist eines der drei Bewertungskriterien.",
+          "ref": [
+            "telc-b1.parts.2",
+            "telc-b1.blocks.1.0"
+          ]
+        },
+        {
+          "q": "Wie viele Punkte gibt es für das Schreiben?",
+          "a": "45 Punkte für eine E-Mail in 30 Minuten.",
+          "ref": [
+            "telc-b1.parts.2"
+          ]
+        },
+        {
+          "q": "Muss ich formell oder informell schreiben?",
+          "a": "Das steht in der Aufgabe: Die E-Mail ist persönlich oder halbformell. Anrede und Gruß müssen dazu passen.",
+          "ref": [
+            "telc-b1.parts.2"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "telc-b1-muendliche-pruefung-ablauf",
+      "og": "pruefung",
+      "crumb": "telc B1: Mündliche Prüfung",
+      "h1": "Wie läuft die mündliche Prüfung in telc Deutsch B1 ab?",
+      "title": "telc B1 mündliche Prüfung: Ablauf, Teile, Punkte",
+      "desc": "telc Deutsch B1 mündlich: drei Teile zu zweit, Vorbereitungszeit, Dauer und Punkte – kurz erklärt von einem telc-Prüfer, mit Quelle und Stand.",
+      "answer": "Die mündliche Prüfung in telc Deutsch B1 dauert ca. 15 Minuten, du sprichst zu zweit. Vorher hast du 20 Minuten Vorbereitung. Es gibt 3 Teile: Einander kennenlernen (ca. 3 Min.), Über ein Thema sprechen (ca. 6 Min.) und Gemeinsam etwas planen (ca. 6 Min.). Es gibt 75 Punkte.",
+      "refs": [
+        "telc-b1.parts.3"
+      ],
+      "facts": [
+        {
+          "k": "Dauer",
+          "v": "ca. 15 Minuten, zu zweit",
+          "ref": [
+            "telc-b1.parts.3"
+          ]
+        },
+        {
+          "k": "Vorbereitung",
+          "v": "20 Minuten vorher",
+          "ref": [
+            "telc-b1.parts.3"
+          ]
+        },
+        {
+          "k": "Teile",
+          "v": "Einander kennenlernen (ca. 3 Min.) · Über ein Thema sprechen (ca. 6 Min.) · Gemeinsam etwas planen (ca. 6 Min.)",
+          "ref": [
+            "telc-b1.parts.3"
+          ]
+        },
+        {
+          "k": "Punkte",
+          "v": "75 Punkte",
+          "ref": [
+            "telc-b1.parts.3"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "href": "/sprechen/",
+          "t": "Sprechen üben",
+          "d": "Fragen, Redemittel und Mustersätze."
+        },
+        {
+          "href": "/simulation/telc-b1/",
+          "t": "Probeprüfung telc B1",
+          "d": "Mündliche Prüfung mit Uhr und Checkliste."
+        },
+        {
+          "href": "/vorbereitung/telc-b1/",
+          "t": "Vorbereitung telc B1",
+          "d": "Alle Prüfungsteile Schritt für Schritt."
+        },
+        {
+          "href": "/pruefungsinfo/telc-b1/",
+          "t": "Alles zu telc B1",
+          "d": "Punkte, Kosten, Wiederholung – mit Quellen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mache ich die mündliche Prüfung allein?",
+          "a": "Nein, du sprichst zu zweit mit einer anderen Person, die die Prüfung auch macht.",
+          "ref": [
+            "telc-b1.parts.3"
+          ]
+        },
+        {
+          "q": "Wie lange habe ich Zeit zur Vorbereitung?",
+          "a": "20 Minuten vor der Prüfung.",
+          "ref": [
+            "telc-b1.parts.3"
+          ]
+        },
+        {
+          "q": "Was passiert im Teil „Gemeinsam etwas planen“?",
+          "a": "Ihr plant zusammen etwas, ca. 6 Minuten. Mach Vorschläge, reagiere auf die Ideen deines Partners und einigt euch am Ende.",
+          "ref": [
+            "telc-b1.parts.3"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "telc-b2-ergebnis-und-wiederholung",
+      "og": "pruefung",
+      "legal": true,
+      "crumb": "telc B2: Ergebnis und Wiederholung",
+      "h1": "telc Deutsch B2 nicht bestanden – kann ich nur einen Teil wiederholen?",
+      "title": "telc B2 nicht bestanden: Teil wiederholen? Ergebnis?",
+      "desc": "telc Deutsch B2: ganze Prüfung oder nur einen Teil wiederholen, Frist, Überprüfung des Ergebnisses und Gültigkeit – mit Quelle und Stand.",
+      "answer": "Ja. Hast du nur den schriftlichen oder nur den mündlichen Teil von telc Deutsch B2 nicht bestanden, kannst du diesen Teil innerhalb von 12 Monaten allein wiederholen. Die Frist beginnt mit dem Ausstellungsdatum des Ergebnisbogens. Sag das bei der Anmeldung. Die ganze Prüfung kannst du beliebig oft wiederholen.",
+      "refs": [
+        "telc-b2.blocks.3.1",
+        "telc-b2.blocks.3.0"
+      ],
+      "facts": [
+        {
+          "k": "Einen Teil wiederholen",
+          "v": "schriftlich oder mündlich allein, innerhalb von 12 Monaten ab Ausstellungsdatum des Ergebnisbogens",
+          "ref": [
+            "telc-b2.blocks.3.1"
+          ]
+        },
+        {
+          "k": "Ganze Prüfung",
+          "v": "beliebig oft wiederholbar",
+          "ref": [
+            "telc-b2.blocks.3.0"
+          ]
+        },
+        {
+          "k": "Dauer bis zum Ergebnis",
+          "v": "beim Prüfungszentrum fragen",
+          "ref": [
+            "telc-b2.blocks.3.3"
+          ]
+        },
+        {
+          "k": "Ergebnis überprüfen lassen",
+          "v": "innerhalb von 6 Wochen bei telc · 40 Euro · Ergebnis kann auch schlechter werden",
+          "ref": [
+            "telc-b2.blocks.3.4"
+          ]
+        },
+        {
+          "k": "Gültigkeit",
+          "v": "kein Ablaufdatum auf dem Zertifikat · ob es reicht, entscheidet die Stelle, die es verlangt",
+          "ref": [
+            "telc-b2.blocks.3.2"
+          ]
+        },
+        {
+          "k": "Anmeldung und Preis",
+          "v": "bei einem telc Prüfungszentrum · Preis und Termine dort fragen",
+          "ref": [
+            "telc-b2.blocks.2"
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "href": "/simulation/telc-b2/",
+          "t": "Probeprüfung telc B2",
+          "d": "Finde heraus, welcher Teil noch schwach ist."
+        },
+        {
+          "href": "/vorbereitung/telc-b2/",
+          "t": "Vorbereitung telc B2",
+          "d": "Alle Prüfungsteile Schritt für Schritt."
+        },
+        {
+          "href": "/b2-woerter/",
+          "t": "Wortschatz B2",
+          "d": "Wichtige Wörter für die Prüfung."
+        },
+        {
+          "href": "/pruefungsinfo/telc-b2/",
+          "t": "Alles zu telc B2",
+          "d": "Punkte, Kosten, Wiederholung – mit Quellen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie lange kann ich einen Teil von telc B2 allein wiederholen?",
+          "a": "Innerhalb von 12 Monaten. Die Frist beginnt mit dem Ausstellungsdatum des Ergebnisbogens.",
+          "ref": [
+            "telc-b2.blocks.3.1"
+          ]
+        },
+        {
+          "q": "Wie lange dauert es bis zum telc-B2-Ergebnis?",
+          "a": "Eine feste Dauer nennt telc dazu nicht. Frag bei deinem Prüfungszentrum nach.",
+          "ref": [
+            "telc-b2.blocks.3.3"
+          ]
+        },
+        {
+          "q": "Kann ich mein Ergebnis überprüfen lassen?",
+          "a": "Ja, innerhalb von 6 Wochen bei telc. Das kostet 40 Euro. Das Ergebnis kann dabei auch schlechter werden. Wird es geändert, bekommst du die Kosten zurück.",
+          "ref": [
+            "telc-b2.blocks.3.4"
+          ]
+        },
+        {
+          "q": "Wie lange ist das telc-B2-Zertifikat gültig?",
+          "a": "Auf dem Zertifikat steht kein Ablaufdatum. Ob ein älteres Zertifikat reicht, entscheidet die Stelle, die es verlangt.",
+          "ref": [
+            "telc-b2.blocks.3.2"
+          ]
+        }
+      ]
     }
   ]
 }

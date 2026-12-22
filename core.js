@@ -5384,11 +5384,11 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261218a"
+    "simulation.js?v=20261222a"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
-    "lid-trainer.js?v=20261219a"
+    "lid-trainer.js?v=20261222a"
   ],
   "witz": [
     "witz.js?v=20261211kz1"
@@ -8187,6 +8187,26 @@ try {
         <p class="dm-small">Selbstlernmaterial und Unterrichtsmaterial ohne individuelle Betreuung oder Korrektur. Unabhängiges Lernangebot – kein Angebot von g.a.s.t., telc oder BAMF, keine offiziellen Prüfungsaufgaben. Fragen? <a href="mailto:${T.email}">${T.email}</a></p></section>`);
     $$('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
+
+  /* Result screens (simulation.js, lid-trainer.js): one calm box with the paid Lernpaket for the weakest part.
+     Table: exam base id -> { min: show only if the weakest part is below this % , <skill key>: package id from DM.packages }.
+     A part without a package (e.g. DTZ Hören/Lesen) shows nothing. */
+  const PKG_FOR_WEAK = {
+    dtz: { min: 75, s: 'dtz-schreiben-20-briefe', m: 'dtz-sprechen-schreiben-8' },
+    'dtb-b2': { min: 60, schreiben: 'b2-beruf-redemittel', sprechen: 'b2-beruf-redemittel' },
+    lid: { min: 17 / 33 * 100, lid: 'lid-lernheft', say: 'Für die Einbürgerung brauchst du 17 richtige Antworten.' }
+  };
+  DM.weakPkgHTML = (exam, sk) => {
+    const map = PKG_FOR_WEAK[exam], parts = Object.entries(sk || {}).filter(([, v]) => v && v.max);
+    if (!map || !parts.length) return '';
+    const pc = v => v.got / v.max * 100;
+    const [key, v] = parts.reduce((a, b) => pc(b[1]) < pc(a[1]) ? b : a);
+    const k = map[key] && (DM.packages || []).find(p => p.id === map[key]);
+    if (!k || !k.buy || pc(v) >= map.min) return '';
+    const lead = map.say || (parts.length > 1 ? `${x(v.label)} ist dein schwächster Teil.` : `Mehr Übung für ${x(v.label)}:`);
+    return `<aside class="dm-card dm-weakpkg" aria-label="Passendes Lernpaket"><p class="dm-weakpkg-k">Lernpaket${k.price ? ' · ' + x(k.price) : ''}</p>
+      <p>${lead}${map.say || parts.length > 1 ? ' Mehr Übung:' : ''}</p><a class="dm-weakpkg-a" href="/lernpakete/${x(k.id)}/">${x(k.title)} →</a></aside>`;
+  };
 
   function packagePage(id) {
     const P = DM.packages || [], k = P.find(q => q.id === id);
