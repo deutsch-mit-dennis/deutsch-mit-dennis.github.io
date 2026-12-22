@@ -58,7 +58,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Einbürgerungstest online üben](https://deutsch-mit-dennis.de/simulation/lid/): Testsimulation „Leben in Deutschland“ mit 33 Fragen und Uhr, Fragen aus dem öffentlichen BAMF-Katalog
 - [Probeprüfungen](https://deutsch-mit-dennis.de/simulation/): komplette Simulationen für DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland, je Prüfung mehrere Modelltests
 - [Vorbereitung telc und DTB](https://deutsch-mit-dennis.de/vorbereitung/): Lernpläne für die Prüfungen
-- [DTZ Schreiben](https://deutsch-mit-dennis.de/dtz-schreiben/): Briefe schreiben mit Beispielen
+- [DTZ Schreiben](https://deutsch-mit-dennis.de/dtz-schreiben/): Briefe schreiben mit Beispielen und automatischer Text-Prüfung (Rechtschreibung, Grammatik; bewertet nicht den Inhalt)
   - Musterbriefe B1 mit Aufgabe und Erklärung: [Beschwerde](https://deutsch-mit-dennis.de/dtz-schreiben/beschwerde/), [Termin absagen](https://deutsch-mit-dennis.de/dtz-schreiben/termin-absagen/), [Bitte um Information](https://deutsch-mit-dennis.de/dtz-schreiben/bitte-um-information/)
 - [Bild beschreiben (DTZ)](https://deutsch-mit-dennis.de/bild/): Sprechen mit Bildern üben
 - [DTZ in 30 Tagen](https://deutsch-mit-dennis.de/dtz-30-tage/), [B1 in 30 Tagen](https://deutsch-mit-dennis.de/b1-30-tage/), [B2 in 30 Tagen](https://deutsch-mit-dennis.de/b2-30-tage/): Tagespläne
@@ -618,7 +618,7 @@ Automatisch aus der Sitemap erzeugt (715 Seiten, dazu 180 Arbeitsblätter als PD
 ### DTZ-Musterbriefe
 - [Beschwerde schreiben: DTZ-Muster-Brief (B1)](https://deutsch-mit-dennis.de/dtz-schreiben/beschwerde/): DTZ-Brief B1: Beschwerde an die Hausverwaltung schreiben – Aufgabe mit vier Leitpunkten, Redemittel und Musterbriefe für A2 und B1.
 - [DTZ-Brief B1: Bitte um Information – Muster](https://deutsch-mit-dennis.de/dtz-schreiben/bitte-um-information/): DTZ-Brief B1: nach einem Kurs fragen (Bitte um Information) – Aufgabe mit vier Leitpunkten, Redemittel und Musterbriefe für A2 und B1.
-- [DTZ Schreiben ab 1.11.2026: Vorbereitung mit Musterbriefen](https://deutsch-mit-dennis.de/dtz-schreiben/): Ab 1. November 2026 braucht ihr im DTZ beim Schreiben mindestens A2. Briefgerüst, Redemittel, 8 Übungsaufgaben, Mustertexte A2/B1, Lernplan – kostenlos.
+- [DTZ Schreiben ab 1.11.2026: Vorbereitung mit Musterbriefen](https://deutsch-mit-dennis.de/dtz-schreiben/): Ab 1. November 2026 braucht ihr im DTZ beim Schreiben mindestens A2. Briefgerüst, Redemittel, 8 Übungsaufgaben, Mustertexte A2/B1, Text-Prüfung – kostenlos.
 - [Termin absagen: Muster-Brief für den DTZ (B1)](https://deutsch-mit-dennis.de/dtz-schreiben/termin-absagen/): Termin absagen im DTZ-Brief (B1): Muster für einen Arzttermin, auch kurzfristig – Aufgabe mit vier Leitpunkten, Redemittel und Musterbriefe für A2 und B1.
 
 ### Einstufungstest
