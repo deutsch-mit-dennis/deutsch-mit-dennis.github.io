@@ -1007,6 +1007,9 @@
     };
     $$('.sim-play', main()).forEach(b => b.disabled = false);
   }
+  // printing must show the whole letter, not only the visible rows of the field
+  window.addEventListener('beforeprint', () => document.querySelectorAll('.sim-yours textarea').forEach(t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; }));
+  window.addEventListener('afterprint', () => document.querySelectorAll('.sim-yours textarea').forEach(t => { t.style.height = ''; }));
   const findPart = (ex, key) => { const [si, pi] = key.split('.').map(Number); return ex.sections[si].parts[pi]; };
   function checklist(p, st) {
     const r = st.rate[p._key] || [];
@@ -1019,7 +1022,7 @@
     const hints = w.text && window.DMSchreibcheck?.taskHints ? DMSchreibcheck.taskHints(w.text, { target: p.minWords, need: mTask?.need, leitpunkte: mTask?.leitpunkte || [] }) : '';
     return `${p.options.length > 1 ? `<p class="dm-small">Gewählt: ${e(o.h || '')}</p>` : ''}
       ${p.audio?.length ? `<details class="sim-det"><summary>Transkript</summary>${p.audio.map(transcript).join('')}</details>` : ''}
-      <div class="sim-yours"><b>Dein Text (${n} Wörter${p.minWords && n < p.minWords ? `${p.minStrict ? ' – zu kurz, mindestens ' : ' – eher kurz, Richtwert ca. '}${p.minWords}` : ''})</b><p class="sim-pre">${w.text ? e(w.text) : st.paper ? '<i>Dein Text steht in deinem Heft. Vergleiche ihn mit dem Mustertext und bewerte dich mit der Checkliste.</i>' : '<i>Kein Text geschrieben.</i>'}</p></div>
+      <div class="sim-yours"><b>Dein Text (${n} Wörter${p.minWords && n < p.minWords ? `${p.minStrict ? ' – zu kurz, mindestens ' : ' – eher kurz, Richtwert ca. '}${p.minWords}` : ''})</b>${w.text ? `<textarea class="sim-textarea" rows="8" aria-label="Dein Text – hier kannst du ihn prüfen und verbessern" autocomplete="off">${e(w.text)}</textarea>` : `<p class="sim-pre">${st.paper ? '<i>Dein Text steht in deinem Heft. Vergleiche ihn mit dem Mustertext und bewerte dich mit der Checkliste.</i>' : '<i>Kein Text geschrieben.</i>'}</p>`}</div>
       ${hints}
       <details class="sim-det" open><summary>Mustertext</summary><div class="sim-muster">${para(o.muster)}</div></details>
       ${window.DMMuster?.html(mKey) || ''}

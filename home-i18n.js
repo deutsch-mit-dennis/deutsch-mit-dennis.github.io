@@ -83,7 +83,7 @@
       tile_play: "Spielen",
       tile_play_s: "Lino, Mikula und mehr",
       tile_exam: "Prüfung",
-      tile_exam_s: "DTZ · telc · Einbürgerungstest",
+      tile_exam_s: "DTZ · telc · Beruf · Einbürgerung",
       tile_read: "Lesen",
       tile_read_s: "8 Bücher mit Geschichten",
       change_lv: "Niveau ändern",
@@ -112,6 +112,18 @@
     const n = list.find((x) => known(x));
     return n && n !== "de" ? n : "";
   }
+  // ?hl=ru from the static landing pages: remember it like a choice in the 🌐 menu
+  try {
+    const hl = new URLSearchParams(location.search).get("hl");
+    if (hl && known(hl)) {
+      localStorage.setItem(KEY, hl);
+      if (hl !== "de") localStorage.setItem("dmd.eslang", hl);
+      // drop the parameter, otherwise a reload would undo a later choice in the menu
+      const u = new URL(location.href);
+      u.searchParams.delete("hl");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    }
+  } catch (_) {}
   let cur = read() || "de";
   const t = (k, l) => (D[l || cur] && D[l || cur][k]) || D.de[k] || "";
   function apply(root) {

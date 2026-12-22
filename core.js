@@ -5324,8 +5324,8 @@ window.DMLazy = (() => {
     "lesebuch.js?v=20261219e"
   ],
   "erste": [
-    "erste-schritte-data.js?v=20261208uz1",
-    "erste-schritte.js?v=20261218c1"
+    "erste-schritte-data.js?v=20261222c",
+    "erste-schritte.js?v=20261222c"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -5384,7 +5384,7 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261222b"
+    "simulation.js?v=20261222d"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
@@ -5438,8 +5438,8 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261218r",
-    "ui-i18n-rows.js?v=20261219a"
+    "home-i18n-more.js?v=20261222c",
+    "ui-i18n-rows.js?v=20261222c"
   ],
   "mini": [
     "mini-data.js?v=20261218m",
@@ -5808,7 +5808,7 @@ try {
       tile_play: "Spielen",
       tile_play_s: "Lino, Mikula und mehr",
       tile_exam: "Prüfung",
-      tile_exam_s: "DTZ · telc · Einbürgerungstest",
+      tile_exam_s: "DTZ · telc · Beruf · Einbürgerung",
       tile_read: "Lesen",
       tile_read_s: "8 Bücher mit Geschichten",
       change_lv: "Niveau ändern",
@@ -5837,6 +5837,18 @@ try {
     const n = list.find((x) => known(x));
     return n && n !== "de" ? n : "";
   }
+  // ?hl=ru from the static landing pages: remember it like a choice in the 🌐 menu
+  try {
+    const hl = new URLSearchParams(location.search).get("hl");
+    if (hl && known(hl)) {
+      localStorage.setItem(KEY, hl);
+      if (hl !== "de") localStorage.setItem("dmd.eslang", hl);
+      // drop the parameter, otherwise a reload would undo a later choice in the menu
+      const u = new URL(location.href);
+      u.searchParams.delete("hl");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    }
+  } catch (_) {}
   let cur = read() || "de";
   const t = (k, l) => (D[l || cur] && D[l || cur][k]) || D.de[k] || "";
   function apply(root) {
@@ -6872,7 +6884,7 @@ try {
     ['learn', null, 'kompass', 'Lernen', 'Kurs Schritt für Schritt'],
     ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
     ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
-    ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Einbürgerungstest'],
+    ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Beruf · Einbürgerung'],
     ['read', '/lesen/', 'buecher', 'Lesen', '8 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
@@ -7891,7 +7903,7 @@ try {
     const pickG = pickMode === 'schriftlich' ? 'written' : 'oral', pickRun = pickG === 'written' ? ps.runWritten : ps.runOral;
     const pickSub = pickRun ? `⏸ Angefangen – weiter, noch ${S.mmss(pickRun.left)} Min.` : `${pickG === 'written' ? t.w : t.m}${minsOf(pickG) ? ' · ' + minsOf(pickG) : ''}`;
     const mainBtn = `<a class="dm-mt-btn dm-mt-solo" href="#simulation/${fam[pick]}/${pickMode}"><span aria-hidden="true">⏱</span><b>Modelltest ${pick + 1} starten</b><small>${x(pickSub)}</small></a>
-      <p class="dm-small dm-mt-note"><a href="#simulation/${fam[pick]}/${pickMode === 'schriftlich' ? 'muendlich' : 'schriftlich'}">${pickMode === 'schriftlich' ? '🗣 Mündlich' : '📝 Schriftlich'}</a></p>`;
+      <p class="dm-small dm-mt-note"><a href="#simulation/${fam[pick]}/${pickMode === 'schriftlich' ? 'muendlich' : 'schriftlich'}">${pickMode === 'schriftlich' ? '🗣 Mündlich' : '📝 Schriftlich'}</a>${tab === 'dtz' ? ' · <a href="#dtz-30-tage">Neu hier? 30-Tage-Plan</a>' : ''}</p>`;
     const tests = `<div class="dm-mt-list">${fam.map((id, i) => {
       const s = st(id), state = s.runWritten || s.runOral ? '⏸ angefangen' : s.written && s.oral ? '✓ schriftlich und mündlich gemacht' : s.written ? '✓ schriftlich gemacht' : s.oral ? '✓ mündlich gemacht' : 'noch nicht gemacht';
       return `<details class="dm-mt-item" name="dm-mt"${i === pick ? ' open' : ''}>

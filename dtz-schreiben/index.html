@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DTZ Schreiben ab 1.11.2026: Vorbereitung mit Musterbriefen</title>
-<meta name="description" content="Ab 1. November 2026 braucht ihr im DTZ beim Schreiben mindestens A2. Briefgerüst, Redemittel, 8 Übungsaufgaben, Mustertexte A2/B1, Lernplan – kostenlos.">
+<meta name="description" content="Ab 1. November 2026 braucht ihr im DTZ beim Schreiben mindestens A2. Briefgerüst, Redemittel, 8 Übungsaufgaben, Mustertexte A2/B1, Text-Prüfung – kostenlos.">
 <link rel="canonical" href="https://deutsch-mit-dennis.de/dtz-schreiben/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Deutsch mit Dennis"><meta property="og:locale" content="de_DE">
@@ -136,9 +136,46 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
   .ue{break-inside:avoid-page}.ue-sol[hidden]{display:block!important}
   main::after{content:"created by D.Prudnikau · deutsch-mit-dennis.de";display:block;text-align:center;font-size:9pt;color:#777;margin-top:12px}
 }
+/* writing check (copy of the .sc- rules in extras.css, this static page has no app CSS) */
+:root{--dm-gruen:#1D7A45;--dm-muted:#566078;--dm-line:#DADFEA;--dm-paper:#FBFBF8;--dm-marker:#FFE45C;--dm-tinte:#2341B5;--dm-tinte-soft:#EEF1FB}
+.sc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px}
+.sc-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--dm-gruen);color:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 3px 0 #135530;transition:transform .1s,box-shadow .1s}
+.sc-btn:hover{filter:brightness(1.08)}
+.sc-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #135530}
+.sc-btn[disabled]{opacity:.7;cursor:progress}
+.sc-note{font-size:14px;color:var(--dm-muted);flex:1 1 220px}
+.sc-panel{margin:8px 0 16px;padding:14px 16px;border:1px solid var(--dm-line);border-radius:14px;background:#fff;animation:dmRise .35s ease-out both}
+.sc-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:10px 14px;margin:-14px -16px 12px;border-radius:14px 14px 0 0;font-size:16px}
+.sc-head b{font-size:18px}
+.sc-good{background:#DDF4EA;color:#135530}.sc-mid{background:#FFF3CC;color:#6B4C00}.sc-bad{background:#FDE3DC;color:#8A2219}
+.sc-text{padding:12px 14px;background:var(--dm-paper);border-radius:10px;line-height:1.9;margin:8px 0 12px;font-size:17px}
+.sc-text mark{background:none;color:inherit;padding:0 1px;border-radius:3px;cursor:pointer;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:4px}
+.sc-text mark.sc-sp{text-decoration-color:#D93025;background:rgba(217,48,37,.08)}
+.sc-text mark.sc-gr{text-decoration-color:#1A73E8;background:rgba(26,115,232,.08)}
+.sc-text mark.sc-pu{text-decoration-color:#E37400;background:rgba(227,116,0,.08)}
+.sc-text mark.sc-st{text-decoration-color:#7B61FF;background:rgba(123,97,255,.08)}
+.sc-legend{display:flex;flex-wrap:wrap;gap:12px;margin:0;font-size:13px;color:var(--dm-muted)}
+.sc-legend span::before{content:'';display:inline-block;width:18px;height:3px;margin-right:5px;vertical-align:middle;border-radius:2px;background:currentColor}
+.sc-legend .sc-sp{color:#D93025}.sc-legend .sc-gr{color:#1A73E8}.sc-legend .sc-pu{color:#E37400}.sc-legend .sc-st{color:#7B61FF}
+.sc-list{margin:0 0 10px;padding-left:22px;display:grid;gap:8px;font-size:16px}
+.sc-list li{padding:6px 8px;border-radius:8px;transition:background .3s}
+.sc-list li.is-hl{background:var(--dm-marker)}
+.sc-list q{font-weight:700;quotes:'„' '“'}
+.sc-cat{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 8px;border-radius:999px;background:var(--dm-tinte-soft);color:var(--dm-tinte)}
+li.sc-sp .sc-cat{background:#FDE3DC;color:#A3281E}li.sc-gr .sc-cat{background:#DCEBFD;color:#1558B0}li.sc-pu .sc-cat{background:#FFE9CC;color:#9A5000}
+.sc-fix{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sc-fix button{border:1.5px solid var(--dm-gruen);background:#fff;color:var(--dm-gruen);border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px;cursor:pointer}
+.sc-fix button:hover{background:var(--dm-gruen);color:#fff}
+.sc-extra{margin:6px 0 10px;padding:10px 14px 10px 32px;background:#FFF8E1;border-radius:10px;font-size:16px}
+.sc-hint,.sc-privacy{font-size:14px;color:var(--dm-muted);margin:6px 0 0}
+.sc-loading{display:flex;align-items:center;gap:10px;margin:0}
+.sc-loading span{width:18px;height:18px;border-radius:50%;border:3px solid var(--dm-tinte-soft);border-top-color:var(--dm-tinte);animation:dmSpin .8s linear infinite}
+.ue-write .sc-note{display:none}.sc-once{font-size:14px;color:var(--muted)}
+@media print{.sc-bar,.sc-panel,.sc-once{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deutsch-mit-dennis.de/"}, {"@type": "ListItem", "position": 2, "name": "DTZ Schreiben: Vorbereitungspaket (neue Regel ab 1.11.2026)", "item": "https://deutsch-mit-dennis.de/dtz-schreiben/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://deutsch-mit-dennis.de/dtz-schreiben/#webpage", "url": "https://deutsch-mit-dennis.de/dtz-schreiben/", "name": "DTZ Schreiben: dein Vorbereitungspaket", "inLanguage": "de", "isPartOf": {"@id": "https://deutsch-mit-dennis.de/#website"}, "author": {"@type": "Person", "@id": "https://deutsch-mit-dennis.de/#dennis", "name": "Dennis Prudnikau"}, "dateModified": "2026-12-11"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://deutsch-mit-dennis.de/dtz-schreiben/#webpage", "url": "https://deutsch-mit-dennis.de/dtz-schreiben/", "name": "DTZ Schreiben: dein Vorbereitungspaket", "inLanguage": "de", "isPartOf": {"@id": "https://deutsch-mit-dennis.de/#website"}, "author": {"@type": "Person", "@id": "https://deutsch-mit-dennis.de/#dennis", "name": "Dennis Prudnikau"}, "dateModified": "2026-12-22"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://deutsch-mit-dennis.de/dtz-schreiben/#faq", "inLanguage": "de", "dateModified": "2026-12-22", "author": {"@id": "https://deutsch-mit-dennis.de/#dennis"}, "mainEntity": [{"@type": "Question", "name": "Kann ich meinen DTZ-Brief online prüfen lassen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, kostenlos und ohne Anmeldung. Auf deutsch-mit-dennis.de prüfst du deine Sätze mit „Text prüfen“ auf Rechtschreibung, Grammatik und Zeichensetzung; im Online-Modelltest DTZ geht das nach der Abgabe auch mit dem ganzen Brief. Die automatische Prüfung findet nicht alle Fehler und bewertet nicht den Inhalt."}}]}</script>
 </head>
 <body>
 <div class="top"><a href="/">← Deutsch mit Dennis</a><a href="#" class="noprint" id="print">🖨️ Drucken</a></div>
@@ -248,6 +285,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
     <div class="ue" id="ue5">
       <h4>Übung 5 · Aus Leitpunkten werden Sätze</h4>
       <p>Aufgabe: Deine Freundin Maria hat dich zum Geburtstag eingeladen, du kannst nicht kommen. Schreib zu jedem Leitpunkt 1–2 Sätze. Dann vergleiche mit dem Beispiel.</p>
+      <p class="sc-once">Mit „Text prüfen“ findest du Fehler in deinem Satz. Beim Klick wird der Text an LanguageTool gesendet (<a href="/datenschutz/">Datenschutz</a>).</p>
       <ol class="ue-write"><li><label for="w0"><b>Leitpunkt 1:</b> für die Einladung danken</label><textarea id="w0" rows="2" data-store="dm-dtz-w0" placeholder="Dein Satz …"></textarea><p class="ue-sol" hidden>Beispiel: Danke für deine Einladung! Ich habe mich sehr gefreut.</p></li><li><label for="w1"><b>Leitpunkt 2:</b> absagen und Grund nennen</label><textarea id="w1" rows="2" data-store="dm-dtz-w1" placeholder="Dein Satz …"></textarea><p class="ue-sol" hidden>Beispiel: Leider kann ich nicht kommen, weil ich am Samstag arbeiten muss.</p></li><li><label for="w2"><b>Leitpunkt 3:</b> Geschenk ansprechen</label><textarea id="w2" rows="2" data-store="dm-dtz-w2" placeholder="Dein Satz …"></textarea><p class="ue-sol" hidden>Beispiel: Ich habe schon ein kleines Geschenk für dich gekauft. Ich bringe es dir nächste Woche.</p></li><li><label for="w3"><b>Leitpunkt 4:</b> neues Treffen vorschlagen</label><textarea id="w3" rows="2" data-store="dm-dtz-w3" placeholder="Dein Satz …"></textarea><p class="ue-sol" hidden>Beispiel: Hast du am Sonntag Zeit? Dann können wir zusammen Kaffee trinken.</p></li></ol>
       <div class="ue-act noprint"><button class="btn btn-b" type="button" data-solve>👀 Beispiele zeigen</button></div>
     </div>
@@ -361,6 +399,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
     <p>Kurze Übungen dazu: <a href="/ueben/schreiben/">Satz verbessern und Nachricht beantworten (A2, B1)</a></p>
   </section>
   <!--briefe:end-->
+
+  <section class="card" id="pruefen">
+    <h2>Kann ich meinen DTZ-Brief online prüfen lassen?</h2>
+    <p>Ja, kostenlos und ohne Anmeldung. Auf deutsch-mit-dennis.de prüfst du deine Sätze mit „Text prüfen“ auf Rechtschreibung, Grammatik und Zeichensetzung; im Online-Modelltest DTZ geht das nach der Abgabe auch mit dem ganzen Brief. Die automatische Prüfung findet nicht alle Fehler und bewertet nicht den Inhalt. <a href="/#simulation/dtz/schriftlich">Zum Online-Modelltest DTZ →</a></p>
+  </section>
 
   <section class="card" id="checkliste">
     <h2>7 · Checkliste vor der Abgabe</h2>
@@ -502,6 +545,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
   document.getElementById('treset').addEventListener('click', function () { stop(); left = LEN; msg.textContent = ''; draw(); });
 })();
 </script>
+<script defer src="/schreibcheck.js?v=20261222c"></script>
 <script defer src="/kaffee.js?v=20261209k2"></script>
 </body>
 </html>

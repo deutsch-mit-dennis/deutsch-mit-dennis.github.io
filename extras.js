@@ -385,7 +385,7 @@ try {
      LanguageTool übersieht vieles, was Deutschlernende falsch machen (z. B. „ich heißen“, „mit eine Freundin“,
      „ich habe ein Hund“). Diese Regeln nutzen ein kleines Lexikon (schreibcheck-lex.json). */
   let LEX = null;
-  const lexReady = () => LEX ? Promise.resolve(LEX) : fetch('schreibcheck-lex.json').then(r => r.json()).then(j => {
+  const lexReady = () => LEX ? Promise.resolve(LEX) : fetch('/schreibcheck-lex.json').then(r => r.json()).then(j => {
     const forms = new Map();
     for (const [lemma, f] of Object.entries(j.verbs)) {
       f.forEach((w, p) => { const k = w.toLowerCase(); if (!forms.has(k)) forms.set(k, []); forms.get(k).push([lemma, p]); });

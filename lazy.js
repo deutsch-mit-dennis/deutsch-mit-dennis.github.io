@@ -48,8 +48,8 @@ window.DMLazy = (() => {
     "lesebuch.js?v=20261219e"
   ],
   "erste": [
-    "erste-schritte-data.js?v=20261208uz1",
-    "erste-schritte.js?v=20261218c1"
+    "erste-schritte-data.js?v=20261222c",
+    "erste-schritte.js?v=20261222c"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -108,7 +108,7 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261222b"
+    "simulation.js?v=20261222d"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
@@ -162,8 +162,8 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261218r",
-    "ui-i18n-rows.js?v=20261219a"
+    "home-i18n-more.js?v=20261222c",
+    "ui-i18n-rows.js?v=20261222c"
   ],
   "mini": [
     "mini-data.js?v=20261218m",

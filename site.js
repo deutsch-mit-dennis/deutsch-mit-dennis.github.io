@@ -329,7 +329,7 @@
     ['learn', null, 'kompass', 'Lernen', 'Kurs Schritt für Schritt'],
     ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
     ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
-    ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Einbürgerungstest'],
+    ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Beruf · Einbürgerung'],
     ['read', '/lesen/', 'buecher', 'Lesen', '8 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
@@ -1348,7 +1348,7 @@
     const pickG = pickMode === 'schriftlich' ? 'written' : 'oral', pickRun = pickG === 'written' ? ps.runWritten : ps.runOral;
     const pickSub = pickRun ? `⏸ Angefangen – weiter, noch ${S.mmss(pickRun.left)} Min.` : `${pickG === 'written' ? t.w : t.m}${minsOf(pickG) ? ' · ' + minsOf(pickG) : ''}`;
     const mainBtn = `<a class="dm-mt-btn dm-mt-solo" href="#simulation/${fam[pick]}/${pickMode}"><span aria-hidden="true">⏱</span><b>Modelltest ${pick + 1} starten</b><small>${x(pickSub)}</small></a>
-      <p class="dm-small dm-mt-note"><a href="#simulation/${fam[pick]}/${pickMode === 'schriftlich' ? 'muendlich' : 'schriftlich'}">${pickMode === 'schriftlich' ? '🗣 Mündlich' : '📝 Schriftlich'}</a></p>`;
+      <p class="dm-small dm-mt-note"><a href="#simulation/${fam[pick]}/${pickMode === 'schriftlich' ? 'muendlich' : 'schriftlich'}">${pickMode === 'schriftlich' ? '🗣 Mündlich' : '📝 Schriftlich'}</a>${tab === 'dtz' ? ' · <a href="#dtz-30-tage">Neu hier? 30-Tage-Plan</a>' : ''}</p>`;
     const tests = `<div class="dm-mt-list">${fam.map((id, i) => {
       const s = st(id), state = s.runWritten || s.runOral ? '⏸ angefangen' : s.written && s.oral ? '✓ schriftlich und mündlich gemacht' : s.written ? '✓ schriftlich gemacht' : s.oral ? '✓ mündlich gemacht' : 'noch nicht gemacht';
       return `<details class="dm-mt-item" name="dm-mt"${i === pick ? ' open' : ''}>

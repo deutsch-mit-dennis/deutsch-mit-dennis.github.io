@@ -65,7 +65,7 @@
       return `<img class="es-img" src="assets/${it.img}.webp" alt="" width="256" height="256" loading="lazy" data-w="${x(it.w)}">`;
     if (it.img)
       return `<span class="es-emoji" aria-hidden="true">${it.img}</span>`;
-    return `<span class="es-tile${it.w.length > 3 ? " es-tile-long" : ""}" aria-hidden="true">${x(it.w)}</span>`;
+    return `<span class="es-tile${it.w.length > 3 ? " es-tile-long" : ""}" aria-hidden="true">${x(it.lc ? it.w + " " + it.lc : it.w)}</span>`;
   }
   /* picture not there yet (assets/a0 is filled step by step): show the word tile / topic icon instead of a broken image */
   document.addEventListener("error", (e) => {

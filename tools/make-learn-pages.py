@@ -223,6 +223,13 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, stand=None,
     return url
 
 
+def lang_row(route):
+    """Help-language links under the headline (the app reads ?hl=)."""
+    langs = [("en", "English"), ("uk", "Українська"), ("ru", "Русский"), ("ar", "العربية"), ("fa", "فارسی"), ("tr", "Türkçe"), ("es", "Español"), ("it", "Italiano")]
+    links = " · ".join(f'<a rel="nofollow" lang="{c}" hreflang="{c}" style="display:inline-block;padding:10px 4px" href="/?hl={c}#{route}">{n}</a>' for c, n in langs)
+    return f'<p class="muted" dir="ltr"><span aria-hidden="true">🌐</span> Start in your language: {links}</p>'
+
+
 def qa_html(questions):
     """Questions with the solution folded away."""
     out = []
@@ -704,6 +711,7 @@ for lv, k in K.items():
         f'<a href="/kurs/{o.lower()}/">Kurs {o}</a>' for o in K if o != lv
     )
     body = f"""<h1>Deutschkurs {lv} online – kostenlos, Schritt für Schritt</h1>
+{lang_row("kurs/" + lv)}
 <p><span class="tag">Niveau {lv}</span><span class="tag">{steps} Schritte</span><span class="tag">ca. {round(mins / 60)} Stunden</span><span class="tag">Ohne Anmeldung</span></p>
 <p class="lead">{e(k.get("goal", ""))}</p>
 <p><a class="btn" href="/#kurs/{lv}">▶ Kurs {lv} starten</a> <a class="btn ghost" href="/einstufungstest/">Welches Niveau habe ich?</a></p>
@@ -759,6 +767,7 @@ if K:
     kkurz = json.load(open(os.path.join(R, "tools", "area-faq.json"), encoding="utf-8")).get("_kurz", {}).get("kurs")
     kkurz_html = f'<p class="kurz"><b>Kurz gesagt:</b> {e(kkurz["text"])}</p>\n' if kkurz else ""
     body = f"""<h1>Kostenlose Deutschkurse online: A0 bis B2</h1>
+{lang_row("kurs")}
 {kkurz_html or '<p class="lead">Fünf Kurse mit fester Reihenfolge: vom ersten Wort bis zur Prüfung B2. Jeder Kurs zeigt dir den nächsten Schritt.</p>'}
 <p><a class="btn" href="/#kurs">Kurs starten</a> <a class="btn ghost" href="/einstufungstest/">Einstufungstest (5 Minuten)</a></p>
 <ul class="grid">{cards}</ul>
@@ -1753,6 +1762,7 @@ urls.append(
         "Einstufungstest Deutsch kostenlos: A1 bis B2 in 5 Minuten",
         "Kostenloser Einstufungstest Deutsch: 16 Fragen von A1 bis B2, etwa 5 Minuten, ohne Anmeldung. Danach startest du direkt im passenden Kurs.",
         """<h1>Einstufungstest Deutsch: Welches Niveau habe ich?</h1>
+""" + lang_row("einstufung") + """
 <p><span class="tag">A1 bis B2</span><span class="tag">16 Fragen</span><span class="tag">ca. 5 Minuten</span><span class="tag">Kostenlos</span></p>
 <p class="lead">Du weißt nicht, ob du A1, A2, B1 oder B2 bist? Der kurze Test zeigt dir dein ungefähres Niveau. Danach startest du direkt im passenden Kurs.</p>
 <p><a class="btn" href="/#einstufung">▶ Test starten</a></p>

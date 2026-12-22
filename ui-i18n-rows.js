@@ -370,6 +370,7 @@
     "Weitere Spiele ({1})|More games ({1})|Інші ігри ({1})|Другие игры ({1})|ألعاب أخرى ({1})|بازی‌های دیگر ({1})|Diğer oyunlar ({1})|Más juegos ({1})|Altri giochi ({1})",
     "Gemeinsam spielen|Play together|Грати разом|Играть вместе|العب مع الآخرين|با هم بازی کن|Birlikte oyna|Jugar juntos|Giocare insieme",
     "Für den Kurs oder zu Hause – mit Freunden spielen|For class or at home – play with friends|Для курсу або вдома – грай із друзями|Для курса или дома – играй с друзьями|للدورة أو في البيت – العب مع الأصدقاء|برای کلاس یا خانه – با دوستان بازی کن|Kurs için ya da evde – arkadaşlarla oyna|Para el curso o en casa – juega con amigos|Per il corso o a casa – gioca con gli amici",
+    "Neu hier? 30-Tage-Plan|New here? 30-day plan|Вперше тут? План на 30 днів|Впервые здесь? План на 30 дней|جديد هنا؟ خطة 30 يومًا|تازه‌وارد هستی؟ برنامهٔ ۳۰ روزه|Yeni misin? 30 günlük plan|¿Nuevo aquí? Plan de 30 días|Nuovo qui? Piano di 30 giorni",
     "Modelltest {1} starten|Start model test {1}|Почати пробний тест {1}|Начать пробный тест {1}|ابدأ الاختبار التجريبي {1}|شروع آزمون نمونه {1}|{1}. deneme sınavını başlat|Empezar el examen de práctica {1}|Inizia la simulazione {1}",
     "Schriftlich|Written|Письмово|Письменно|كتابي|کتبی|Yazılı|Escrito|Scritto",
     "Mündlich|Oral|Усно|Устно|شفهي|شفاهی|Sözlü|Oral|Orale",
