@@ -260,7 +260,7 @@ def engines():
     """Anbieter-Kette (Wunsch von Dennis, 19.10.2026): zuerst Gemini; ist dort das Guthaben aufgebraucht,
     übernimmt ElevenLabs (bezahlter Starter-Tarif). Sind beide leer, vertont Google Cloud (Chirp 3 HD, 1 Mio. Zeichen/Monat frei),
     damit neue Hörtexte nie mit der Gerätestimme laufen. Reihenfolge änderbar über TTS_ORDER, z. B. "elevenlabs,gemini"."""
-    order = [x.strip() for x in os.environ.get('TTS_ORDER', 'gemini,elevenlabs,google').split(',') if x.strip()]
+    order = [x.strip() for x in os.environ.get('TTS_ORDER', 'elevenlabs').split(',') if x.strip()]
     env = {'gemini': 'GEMINI_API_KEY', 'elevenlabs': 'ELEVENLABS_API_KEY', 'google': 'GOOGLE_TTS_API_KEY'}
     chain = [k for k in order if os.environ.get(env.get(k, ''))]
     if not chain: chain = [engine()]
