@@ -395,7 +395,8 @@ card('Wörter wischen: Karteikarten A1–C1', f'{_kk_n} deutsche Vokabeln mit Ar
      os.path.join(R, O, 'karteikarten.jpg'), kicker='Lernspiel · Deutsch mit Dennis')
 # games with a clock that offer "In Ruhe – ohne Uhr"; games without the button "Nur meine Fehler üben"
 # (same lists as TIMED + STOPWATCH and NO_BUTTON in tools/qa/practice.py)
-GAME_CALM = {'alltag-sprint', 'alltag-wo', 'alltag-formular', 'b2-nvv', 'b2-redemittel', 'b2-recht', 'artikel', 'verben', 'endungen', 'memory', 'lid-zeitstrahl', 'b2-ablauf'}
+GAME_CALM = {'alltag-sprint', 'alltag-wo', 'alltag-formular', 'b2-nvv', 'b2-redemittel', 'b2-recht', 'artikel', 'verben', 'endungen', 'memory', 'lid-zeitstrahl', 'b2-ablauf',
+             'b1-bereiche', 'b1-stil', 'b2-konnektor', 'b2-nominal', 'b2-praep', 'lid-pruefung', 'lid-staat'}
 GAME_NO_PRACTICE = {'memory', 'karteikarten', 'lino'}
 GAME_DESC = {'satzbau': 'Satzbau üben von A1 bis B1: Wortkarten ordnen und sofort sehen, ob die Wortstellung richtig, möglich oder falsch ist. Kostenlos, ohne Anmeldung.'}
 # readable text for crawlers only (<noscript>), no extra block in the game

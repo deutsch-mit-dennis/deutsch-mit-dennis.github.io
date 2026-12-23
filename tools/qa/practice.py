@@ -18,7 +18,8 @@ except ModuleNotFoundError:
     sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 
 BASE = "http://localhost:8765/"
-TIMED = ["alltag-sprint", "alltag-wo", "alltag-formular", "b2-nvv", "b2-redemittel", "b2-recht", "artikel", "verben", "endungen"]
+TIMED = ["alltag-sprint", "alltag-wo", "alltag-formular", "b2-nvv", "b2-redemittel", "b2-recht", "artikel", "verben", "endungen",
+         "b1-bereiche", "b1-stil", "b2-konnektor", "b2-nominal", "b2-praep", "lid-pruefung", "lid-staat"]
 STOPWATCH = ["memory", "lid-zeitstrahl", "b2-ablauf"]  # clock without ready card: choice on the rules page
 NO_BUTTON = {"memory": "keine falschen Aufgaben", "karteikarten": "eigene Wiederholung", "lino": "eigenes Spiel"}
 INIT = """

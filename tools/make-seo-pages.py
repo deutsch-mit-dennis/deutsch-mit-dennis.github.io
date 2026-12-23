@@ -123,6 +123,9 @@ def song_og(lv):
     return k if os.path.isfile(os.path.join(R, "assets", "og", k + ".jpg")) else "lieder"
 
 
+SONG_GRAM = {"a2-06-als-ich-klein-war": "Präteritum von sein, haben und Modalverben", "b1-18-leg-einfach-auf": "nicht/nur brauchen + zu + Infinitiv"}  # short grammar for the meta description where no automatic cut reads well
+
+
 def song_title(t, lv):
     """Every song page the same pattern (2026-12-21): Lied „X“ (A1) – Deutsch lernen mit Musik, shorter only when needed (< 60)."""
     for c in (f"Lied „{t}“ ({lv}) – Deutsch lernen mit Musik", f"Lied „{t}“ ({lv}) – Deutsch mit Musik",
@@ -408,11 +411,13 @@ for i, s in enumerate(songs):
     # the longest version that fits (no cut "…" in the search result); goal is a topic, not an object of "lernen"
     has = f"Mit Liedtext{f', {nvoc} Wörtern' if nvoc else ''}{' und Lückentext' if ngap else ''}"
     name = f"Lied „{s['title']}“ ({s['level']})"
-    goal1, gram1 = goal.split(":")[0].strip(), re.split(r" \(|, |: | – ", gram)[0].strip()
-    for desc in (f"{name}: {goal}. Grammatik: {gram}. {has}, kostenlos." if gram else f"{name}: {goal}. {has}, kostenlos.",
-                 f"{name}: {goal}. Grammatik: {gram1}. {has}." if gram1 else f"{name}: {goal}. {has}.",
-                 f"{name}: {goal}. {has}, kostenlos.", f"{name}: {goal}. {has}.",
-                 f"{name}: {goal1}. Grammatik: {gram1}. {has}." if gram1 else f"{name}: {goal1}. {has}.", f"{name}: {goal1}. {has}."):
+    goal1 = goal.split(":")[0].strip()
+    # shorter grammar: without brackets, then only the first part before ";" or ":" – never cut at "," or "–" (that breaks lists)
+    gram0 = re.sub(r"\s*\([^)]*\)", "", gram)
+    grams = [SONG_GRAM[s["id"]]] if s["id"] in SONG_GRAM else [g for g in (gram, gram0, gram0.split(";")[0].strip(), re.split("[;:]", gram0)[0].strip()) if g]
+    for desc in ([f"{name}: {goal}. Grammatik: {g}. {has}{free}." for g in grams for free in (", kostenlos", "")]
+                 + [f"{name}: {goal}. {has}, kostenlos.", f"{name}: {goal}. {has}."]
+                 + [f"{name}: {goal1}. Grammatik: {g}. {has}." for g in grams] + [f"{name}: {goal1}. {has}."]):
         if len(desc) <= 154:
             break
     urls.append(

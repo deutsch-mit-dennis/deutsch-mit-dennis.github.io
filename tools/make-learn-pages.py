@@ -301,6 +301,36 @@ GRAM_KW = {
 }
 # hand-written title/description/teaches where the generic pattern misses how people search (2026-12-09)
 G_SEO = {
+    "a1-possessiv": (
+        "Mein, dein, sein, ihr A1: Übungen mit Lösungen",
+        "Possessivartikel A1: mein, dein, sein, ihr, unser, euer. Endungen wie bei „kein“, Beispiele, typische Fehler und {n} Übungen mit Lösungen, kostenlos.",
+        "Possessivartikel: mein, dein, sein, ihr, unser, euer",
+    ),
+    "a2-adjektivendungen": (
+        "Adjektivendungen A2: Übungen mit Lösungen",
+        "Adjektivendungen: der neue Job, ein neuer Job, ein neues Auto. Tabelle, einfache Regel, typische Fehler und {n} Übungen mit Lösungen. A2, kostenlos.",
+        "Adjektivendungen nach bestimmtem und unbestimmtem Artikel",
+    ),
+    "a2-komparativ": (
+        "Komparativ und Superlativ: Übungen A2",
+        "Vergleichen auf Deutsch: schneller als, am schnellsten, so groß wie. Einfache Regel, typische Fehler und {n} Übungen mit Lösungen. A2, kostenlos.",
+        "Komparativ und Superlativ: schneller als, am schnellsten, so groß wie",
+    ),
+    "b1-als-wenn": (
+        "Als oder wenn? Über früher erzählen B1: Übungen",
+        "Als oder wenn? Einmal früher: als. Mehrmals früher, jetzt und später: wenn. Beispiele, typische Fehler und {n} Übungen mit Lösungen. B1, kostenlos.",
+        "als und wenn in der Vergangenheit",
+    ),
+    "b1-genitiv": (
+        "Genitiv mit wegen und trotz: Übungen B1",
+        "Genitiv: das Büro des Chefs, wegen des Wetters, trotz der Probleme. Einfache Regel, typische Fehler und {n} Übungen mit Lösungen. B1, kostenlos.",
+        "Genitiv, auch nach wegen, trotz und während",
+    ),
+    "b2-nominalisierung": (
+        "Nominalisierung B2: Übungen mit Lösungen",
+        "Nominalisierung: weil es regnet → wegen des Regens. Tabelle mit Präpositionen, typische Fehler und {n} Übungen mit Lösungen. B2, kostenlos.",
+        "Nominalisierung: Nebensatz und Wortgruppe mit Präposition",
+    ),
     "wortstellung": (
         "Wortstellung: Verb auf Platz 2 – Übungen A1",
         "Im Aussagesatz steht das Verb auf Platz 2: Heute arbeite ich. Einfache Regel, typische Fehler und {n} Übungen mit Lösungen. A1, kostenlos.",
