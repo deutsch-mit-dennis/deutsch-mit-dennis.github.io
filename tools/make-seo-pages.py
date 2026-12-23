@@ -184,7 +184,7 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, ogtype="art
 {body}
 {report_line(url) if path.startswith("simulation/") else ""}
 </main>
-<footer><a href="/">Startseite</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis, DaZ-Lehrer und lizenziertem Prüfer.<br><span class="small">Stand: {STAND_DE}</span></footer>
+<footer><a href="/">Startseite</a><a href="/ueber-mich/">Über mich</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis Prudnikau, DaZ-Lehrer und lizenziertem Prüfer.<br><span class="small">Stand: {STAND_DE}</span></footer>
 {script}
 </body></html>
 '''
@@ -405,11 +405,16 @@ for i, s in enumerate(songs):
 <h2>Weitere Lieder</h2><p>{f'<a href="/lieder/{prev["id"]}/">← {e(prev["title"])} ({prev["level"]})</a><br>' if prev else ""}{f'<a href="/lieder/{nxt["id"]}/">{e(nxt["title"])} ({nxt["level"]}) →</a><br>' if nxt else ""}<a href="/lieder/alle/">Alle {len(songs)} Lieder im Überblick</a></p>"""
     goal = s.get("theme", "").rstrip(". ")
     gram = s.get("grammar", "").rstrip(". ")
-    desc = (
-        f"Lied „{s['title']}“ ({s['level']}): Du lernst {goal}"
-        + (f" und übst {gram}" if gram else "")
-        + f". Mit Liedtext{f', {nvoc} Wörtern' if nvoc else ''}{' und Lückentext' if ngap else ''}."
-    )
+    # the longest version that fits (no cut "…" in the search result); goal is a topic, not an object of "lernen"
+    has = f"Mit Liedtext{f', {nvoc} Wörtern' if nvoc else ''}{' und Lückentext' if ngap else ''}"
+    name = f"Lied „{s['title']}“ ({s['level']})"
+    goal1, gram1 = goal.split(":")[0].strip(), re.split(r" \(|, |: | – ", gram)[0].strip()
+    for desc in (f"{name}: {goal}. Grammatik: {gram}. {has}, kostenlos." if gram else f"{name}: {goal}. {has}, kostenlos.",
+                 f"{name}: {goal}. Grammatik: {gram1}. {has}." if gram1 else f"{name}: {goal}. {has}.",
+                 f"{name}: {goal}. {has}, kostenlos.", f"{name}: {goal}. {has}.",
+                 f"{name}: {goal1}. Grammatik: {gram1}. {has}." if gram1 else f"{name}: {goal1}. {has}.", f"{name}: {goal1}. {has}."):
+        if len(desc) <= 154:
+            break
     urls.append(
         page(
             f"lieder/{s['id']}",

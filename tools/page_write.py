@@ -33,6 +33,21 @@ def _same(old, doc):
     return len(o) == len(n) and all(b == TODAY or a == b for a, b in zip(o, n))
 
 
+FOOTER = re.compile(r'<footer>.*?</footer>', re.S)
+
+
+def _keep_dates(old, doc):
+    """Only the site footer changed (same content): write the new footer, but keep the run dates of the old file –
+    a footer edit is no content check, "Stand" and dateModified must not move on hundreds of pages."""
+    if '<footer>' not in doc or not _same(FOOTER.sub('', old), FOOTER.sub('', doc)):
+        return doc
+    dates = RUN_DATE.findall(old)
+    if len(dates) != len(RUN_DATE.findall(doc)):
+        return doc
+    it = iter(dates)
+    return RUN_DATE.sub(lambda m: next(it), doc)
+
+
 CONTACT = 'dennis.prudnikau@gmail.com'  # the public address from /impressum/
 
 # header of all readable static pages: brand, search (/#suche) and start page
@@ -60,6 +75,7 @@ def write_page(file, doc):
         old = open(file, encoding='utf-8').read()  # universal newlines: CRLF checkouts compare equal
         if _same(old, doc):
             return False
+        doc = _keep_dates(old, doc)
     os.makedirs(os.path.dirname(file), exist_ok=True)
     with open(file, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(doc)

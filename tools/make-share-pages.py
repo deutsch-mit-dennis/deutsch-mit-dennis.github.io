@@ -262,14 +262,14 @@ SECTIONS = [
     ('lernpakete', 'Lernpakete als PDF', 'Ausführliche PDF-Pakete mit Musterlösungen für DTZ, B2 Beruf, „Leben in Deutschland“ und für Lehrkräfte – zum Ausdrucken und Üben zu Hause.'),
     ('lieder', 'Deutsch lernen mit Liedern: A1 bis C1', f'Deutsch lernen mit Musik: {N_SONGS} eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen. Hör zu und sing mit – kostenlos.'),
     ('pruefung', 'B1 und B2 Prüfung üben: DTZ, telc, DTB', 'Kostenlose Modelltests für DTZ, Leben in Deutschland, telc B1/B2 und DTB B1/B2 auf einen Blick – schriftlich oder mündlich starten, mit Uhr und Lösungen.'),
-    ('dtz-30-tage', 'DTZ Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für den Deutsch-Test für Zuwanderer: 30 Tage, täglich 20–40 Minuten, sechs Probeprüfungen mit Uhr. Kostenlos, von einem DTZ-Prüfer.'),
+    ('dtz-30-tage', 'DTZ Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für den Deutsch-Test für Zuwanderer: 30 Tage, täglich 20–40 Minuten, drei komplette Probeprüfungen mit Uhr. Kostenlos, von einem DTZ-Prüfer.'),
     ('b2-30-tage', 'B2 Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für telc Deutsch B2 oder DTB B2: 30 Tage, meist 30–60 Minuten täglich, Einstiegstest und Generalprobe mit Uhr. Kostenlos, von einem telc-Prüfer.'),
     ('b2-woerter', 'B2-Wörter nach Prüfungsthemen: Karteikarten', '216 Karteikarten für telc Deutsch B2 und DTB B2 in 8 Themen – Arbeit, Kunden, Behörden, Wohnen, Gesundheit, Medien, Umwelt, Bildung. Mit Artikel, Plural, Beispielsatz und Vorlesen. Kostenlos.'),
     ('b1-30-tage', 'B1 Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für telc Deutsch B1 oder DTB B1: 30 Tage, meist 30–60 Minuten täglich, Einstiegstest und Generalprobe mit Uhr. Kostenlos, von einem telc-Prüfer.'),
     ('b1-woerter', 'B1-Wörter nach Prüfungsthemen: Karteikarten', 'Karteikarten für telc Deutsch B1 und DTB B1 in 8 Themen – Arbeit, Wohnen, Gesundheit, Lernen, Reisen, Reklamation, Medien, Umwelt. Mit Artikel, Plural, Beispielsatz und Vorlesen. Kostenlos.'),
-    ('sprachbausteine', 'Sprachbausteine üben: telc B2 und DTB B2', 'Lückentexte im Stil der Prüfung für telc Deutsch B2 und den Deutsch-Test für den Beruf B2 – Grammatik, Konnektoren und feste Verbindungen, mit sofortiger Kontrolle und Erklärung. Kostenlos.'),
+    ('sprachbausteine', 'Sprachbausteine üben: telc B2 und DTB B2', 'Lückentexte im Stil von telc Deutsch B2 und DTB B2: Grammatik, Konnektoren und feste Verbindungen, mit sofortiger Kontrolle und Erklärung. Kostenlos.'),
     ('telc-b2-sprechen', 'Sprechen üben für telc Deutsch B2', 'Mündliche Prüfung telc B2 üben: Präsentation, Diskussion und gemeinsam etwas planen – mit immer neuen Aufgaben, Timer, Redemitteln und Checkliste. Kostenlos.'),
-    ('dtz-woerter', 'DTZ-Wörter nach Prüfungsthemen: Karteikarten', 'Karteikarten für den Deutsch-Test für Zuwanderer (A2–B1) in 8 Themen – Wohnen, Arbeit, Ämter, Gesundheit, Kinder und Schule, Einkaufen, Verkehr, Freizeit. Mit Beispielsatz und Vorlesen. Kostenlos.'),
+    ('dtz-woerter', 'DTZ-Wörter nach Prüfungsthemen: Karteikarten', 'Karteikarten für den DTZ (A2–B1) in 8 Themen, zum Beispiel Wohnen, Arbeit, Ämter und Gesundheit. Mit Beispielsatz und Vorlesen, kostenlos.'),
     ('a1-woerter', 'A1-Wörter nach Alltagsthemen: Karteikarten', 'Die ersten wichtigen Wörter auf Deutsch als Karteikarten: Familie, Wohnen, Essen, Einkaufen, Stadt, Arbeit, Gesundheit, Freizeit. Mit Artikel, Plural, Beispielsatz und Vorlesen. Kostenlos.'),
     ('simulation', 'Modelltest online: DTZ, telc B1, DTB, B2', 'Prüfungen online üben: DTZ, Leben in Deutschland, telc B1, DTB B1, telc B2 und DTB B2 mit echter Zeit, Punkten, Bestehensregel und Lösungen. Kostenlos.'),
     ('vorbereitung', 'Prüfung vorbereiten: telc B1, telc B2, DTB', 'Aufbau, Strategien und typische Fallen für jeden Prüfungsteil bei telc B1, telc B2 und DTB, mit Mini-Übungen, Redemitteln und 4-Wochen-Lernplan.'),
@@ -393,6 +393,16 @@ GAME_OG = {'berufe-a1': 'berufe.jpg', 'karteikarten': 'karteikarten.jpg'}  # own
 _kk_n = sum(v['n'] for v in json.load(open(os.path.join(R, 'spiele', 'karten', 'index.json'), encoding='utf-8'))['levels'].values())
 card('Wörter wischen: Karteikarten A1–C1', f'{_kk_n} deutsche Vokabeln mit Artikel, Plural und Beispielsatz. Nach rechts: kann ich. Nach links: noch mal. Kostenlos.',
      os.path.join(R, O, 'karteikarten.jpg'), kicker='Lernspiel · Deutsch mit Dennis')
+# games with a clock that offer "In Ruhe – ohne Uhr"; games without the button "Nur meine Fehler üben"
+# (same lists as TIMED + STOPWATCH and NO_BUTTON in tools/qa/practice.py)
+GAME_CALM = {'alltag-sprint', 'alltag-wo', 'alltag-formular', 'b2-nvv', 'b2-redemittel', 'b2-recht', 'artikel', 'verben', 'endungen', 'memory', 'lid-zeitstrahl', 'b2-ablauf'}
+GAME_NO_PRACTICE = {'memory', 'karteikarten', 'lino'}
+GAME_DESC = {'satzbau': 'Satzbau üben von A1 bis B1: Wortkarten ordnen und sofort sehen, ob die Wortstellung richtig, möglich oder falsch ist. Kostenlos, ohne Anmeldung.'}
+# readable text for crawlers only (<noscript>), no extra block in the game
+GAME_EXTRA = {'satzbau': """<h3>Was bedeuten Grün und Gelb?</h3>
+<p>Im Deutschen ist oft mehr als eine Reihenfolge möglich. Grün heißt: Der Satz ist richtig und üblich. Gelb heißt: Der Satz ist grammatisch möglich, aber selten oder stark betont. Das Spiel nennt dann den Grund und den üblichen Satz.</p>
+<p>Die Regeln dazu: <a href="/antworten/wortstellung-deutscher-satz/">Wo steht das Verb im deutschen Satz?</a> · <a href="/grammatik/wortstellung/">Verb auf Platz 2</a> · <a href="/grammatik/a2-weil-denn/">weil und denn</a> · <a href="/grammatik/a2-dass-wenn/">dass und wenn</a></p>
+"""}
 GAME_BACK = {'berufe-a1': ('/berufe/', 'Zuerst die Liste: Berufe mit Artikel und Plural')}
 CAT_TXT = {'basis': 'Wörter und Grammatik', 'alltag': 'Alltag: Reisen, Einkaufen, Ämter', 'dtz': 'Prüfung DTZ',
            'b2': 'Beruf und Prüfung B1–B2', 'lid': 'Test „Leben in Deutschland“ und Einbürgerungstest', 'abenteuer': 'Abenteuer'}
@@ -412,12 +422,27 @@ def game_title(g):
     return t
 
 
+def game_desc(g):
+    """meta description: own text or game text + the longest ending that fits (no cut "…" in the search result)"""
+    if g['id'] in GAME_DESC:
+        return GAME_DESC[g['id']]
+    for end in ('kostenlos, ohne Anmeldung, auch auf dem Handy und am Computer.', 'kostenlos, ohne Anmeldung, auch auf dem Handy.', 'kostenlos, ohne Anmeldung.', 'kostenlos.'):
+        d = f"{g['desc']} Lernspiel {g['level']}: {end}"
+        if len(d) <= 154:
+            break
+    return d
+
+
 def game_html(g):
     same = [o for o in GAMES if o['cat'] == g['cat'] and o['id'] != g['id']]
     out = f'<h2>So spielst du „{esc(g["title"])}“</h2>\n<p>{esc(g["intro"] or g["desc"])}</p>\n'
     out += f'<p><b>Niveau:</b> {esc(g["level"])} · <b>Bereich:</b> {esc(CAT_TXT.get(g["cat"], ""))} · kostenlos, ohne Anmeldung, auch auf dem Handy.</p>\n'
     if g['options']:
         out += '<h3>Varianten</h3>\n<ul>' + ''.join(f'<li>{esc(o)}</li>' for o in g['options']) + '</ul>\n'
+    how = (['Du spielst mit Uhr oder in Ruhe ohne Uhr.'] if g['id'] in GAME_CALM else []) + (['Nach der Runde kannst du nur deine Fehler noch einmal üben.'] if g['id'] not in GAME_NO_PRACTICE else [])
+    if how:
+        out += f'<p>{" ".join(how)}</p>\n'
+    out += GAME_EXTRA.get(g['id'], '')
     if g['id'] in GAME_BACK:
         out += f'<p><a href="{GAME_BACK[g["id"]][0]}">{esc(GAME_BACK[g["id"]][1])}</a></p>\n'
     out += f'<p><a href="/#spiele/{g["id"]}">▶ Jetzt spielen</a></p>\n'
@@ -447,6 +472,7 @@ GAME_SEO = {
             ('Was ist „Lino läuft“?', 'Ein kostenloses Jump’n’Run-Lernspiel von Deutsch mit Dennis. Deine Figur läuft von selbst; du springst über Lücken und Fehlerkäfer und löst an jedem Tor eine Deutschfrage.'),
             ('Für welches Niveau ist das Spiel?', 'Für A1 bis C1. Es gibt 18 Welten, die Fragen steigen mit dem Niveau. Eine Welt heißt „DTZ-Training“ (A2–B1): Sprache üben mit Briefen, Durchsagen und Gesprächen – eine Übung, kein offizieller Test.'),
             ('Was übe ich damit?', 'Deutschfragen an den Toren, darunter Hören, Satzbau und der/die/das. Nach einer falschen Antwort erklärt das Spiel kurz, warum sie nicht passt, und stellt die Frage später noch einmal. Am Ende wartet ein Fehlermonster.'),
+            ('Gibt es einen leichteren Modus?', 'Ja. Im Modus „Entspannt“ kosten nur falsche Antworten ein Herz, Stürze und Käfer nicht. Du stellst ihn auf der Weltkarte ein.'),
             ('Kostet das Spiel etwas oder brauche ich ein Konto?', 'Nein. Das Spiel ist kostenlos und braucht keine Anmeldung. Es läuft im Browser auf Handy und Computer.'),
             ('Gibt es jeden Tag etwas Neues?', 'Ja, jeden Tag gibt es einen neuen Tageslauf. Mit gesammelten Münzen kannst du im Shop einkaufen; dazu gibt es Abzeichen.'),
         ]},
@@ -489,7 +515,7 @@ def kk_html():
         out += (f'<h2>Wörter für {l.upper()}{" (Alltag + DTZ)" if l == "a2" else ""}: {len(cards)} Karteikarten</h2>\n<p>Beispiele: {esc(", ".join(words))}.</p>\n'
                 + (f'<p>Als Liste mit Themen{" und deutscher Erklärung (noch ohne PDF)" if l == "c1" else " und PDF"}: <a href="{KK_PAGES[l][0]}">{esc(KK_PAGES[l][1])}</a> · <a href="/#spiele/karteikarten/{l}">▶ {l.upper()} wischen</a></p>\n' if l in KK_PAGES
                    else f'<p>Mit deutscher Erklärung auf jeder Karte (ohne Übersetzung) · <a href="/#spiele/karteikarten/{l}">▶ {l.upper()} wischen</a></p>\n'))
-    return out
+    return out + answer_html('karteikarten')
 
 
 GAME_SEO['karteikarten'] = {
@@ -756,7 +782,10 @@ def lb_html(b):
             '<h2>Kapitel</h2>\n<ol>' + ''.join(f'<li>{esc(c["title"])}</li>' for c in b['chapters']) + '</ol>\n'
             f'<h2>Leseprobe: {esc(b["chapters"][0]["title"])}</h2>\n' + ''.join(f'<p>{esc(lb_plain(p))}</p>\n' for p in b['chapters'][0]['paragraphs'][:6 if b.get('cast') else 2])
             + (('<h2>So sagt man das (Kapitel 1)</h2>\n<ul>' + ''.join(f'<li><b>{esc(q["phrase"])}</b> – {esc(q["use"])}</li>' for q in b['chapters'][0].get('phrases', [])) + '</ul>\n') if b['chapters'][0].get('phrases') else '')
+            + '<h2>Weitere Lesebücher</h2>\n<ul>' + ''.join(f'<li><a href="/lesen/buch/{o["id"]}/">{esc(o["title"])}</a> ({esc(o["level"])}, {esc(lb_ser(o)[1])})</li>' for o in LB
+                                                         if o is not b and (lb_ser(o) == lb_ser(b) or o['level'] == b['level'])) + '</ul>\n'
             + '<p>Illustrationen: KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>\n')
+LB_DESC = {'b1': 'Arbeit, Ämter und Feste', 'b2': 'Konflikte, Beruf und Medien', 'c1': 'Gesellschaft, Biografien und Entscheidungen'}  # short theme where the subtitle repeats level and number
 def lb_ld(b):
     return [{'@context': 'https://schema.org', '@type': 'Book', 'name': b['title'], 'alternativeHeadline': b['subtitle'], 'url': f'{SITE}/lesen/buch/{b["id"]}/',
              'inLanguage': 'de', 'isAccessibleForFree': True, 'bookFormat': 'https://schema.org/EBook', 'educationalLevel': b['level'],
@@ -863,7 +892,7 @@ for b in LB:
             f'{len(b["chapters"])} Kapitel ({lb_ser(b)[2]}), mit Worterklärungen, Übungen nach jedem Kapitel und PDF. ' + b['intro'])}
 for b in LB:
     lb_og(b)
-    urls.append(stub(f'lesen/buch/{b["id"]}', f'{b["title"]} – Lesebuch Deutsch {b["level"]}', f'Kostenloses Lesebuch Deutsch {b["level"]}: {b["subtitle"]}. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.', f'{O}/lesebuch-{b["id"]}.jpg', lb_html(b), lb_ld(b)))
+    urls.append(stub(f'lesen/buch/{b["id"]}', f'{b["title"]} – Lesebuch Deutsch {b["level"]}', f'Kostenloses Lesebuch Deutsch {b["level"]}: {LB_DESC.get(b["id"], b["subtitle"])}. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.', f'{O}/lesebuch-{b["id"]}.jpg', lb_html(b), lb_ld(b)))
 urls.append(stub('simulation/lid', 'Einbürgerungstest online üben: 33 Fragen mit Uhr',
                  'Kostenlose Testsimulation für den Einbürgerungstest und „Leben in Deutschland“: 33 Fragen wie im echten Test, 60 Minuten, mit Auswertung und Lösungen.',
                  f'{O}/lid.jpg', '''
@@ -881,7 +910,7 @@ for g in GAMES:
         S = GAME_SEO[g['id']]
         urls.append(stub('spiele/' + g['id'], S['title'], S['desc'], f"{O}/{GAME_OG.get(g['id'], 'spiele.jpg')}", game_seo_html(g['id']) + game_html(g), game_seo_ld(g), S['faq']))
         continue
-    urls.append(stub('spiele/' + g['id'], game_title(g), f"{g['desc']} Lernspiel {g['level']}: kostenlos, ohne Anmeldung, auch auf dem Handy" + (" und am Computer." if len(g['desc']) < 58 else "."), f"{O}/{GAME_OG.get(g['id'], 'spiele.jpg')}", game_html(g), game_ld(g)))
+    urls.append(stub('spiele/' + g['id'], game_title(g), game_desc(g), f"{O}/{GAME_OG.get(g['id'], 'spiele.jpg')}", game_html(g), game_ld(g)))
 for k in P:
     sub = f"{k['level']} · {k['target']} · {k['pages']} Seiten PDF" + (f" · {k['price']}" if k.get('price') else '')
     card(k['title'], sub, os.path.join(R, O, 'paket-' + k['id'] + '.jpg'), pic=os.path.join(R, k['img']), kicker='Lernpaket' if k['group'] != 'lehrende' else 'Für Lehrkräfte')

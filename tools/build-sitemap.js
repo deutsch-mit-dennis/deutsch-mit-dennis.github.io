@@ -85,6 +85,8 @@ function contentHash(txt) {
 const plainHash = txt => crypto.createHash('sha1').update(txt.replace(/\r\n/g, '\n')
   .replace(/<style>[\s\S]*?<\/style>/g, '')  // design only: a CSS tweak must not move <lastmod>
   .replace(/"dateModified": ?"\d{4}-\d\d-\d\d"/g, '')
+  // footer edit of 2026-12-23 (full author name, link "Über mich"): hashed like the old footer, so <lastmod> stays
+  .replace(/(<footer>[\s\S]*?)<a href="\/ueber-mich\/">Über mich<\/a>([\s\S]*?– von Dennis) Prudnikau(, DaZ-Lehrer)/, '$1$2$3')
   .replace(/Prüfer · (?:<span class="small">)?Stand: \d\d\.\d\d\.\d{4}(?:<\/span>)?/g, 'Prüfer ·')   // author byline
   .replace(/<br>(?:<span class="small">)?Stand: \d\d\.\d\d\.\d{4}(?:<\/span>)?<\/footer>/g, '</footer>')  // footer
   .replace(/<p class="small stand">Stand: \d\d\.\d\d\.\d{4}</g, '<p class="small stand">')).digest('hex').slice(0, 16);

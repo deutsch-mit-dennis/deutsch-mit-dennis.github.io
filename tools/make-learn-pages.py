@@ -215,7 +215,7 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, stand=None,
 {body}
 {report_line(url) if path.startswith(("grammatik", "pruefungsinfo")) else ""}
 </main>
-<footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/grammatik/">Grammatik</a><a href="/lektionen/">Lektionen</a><a href="/pruefung/">Prüfung</a><a href="/material/">Arbeitsblätter</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis, DaZ-Lehrer und lizenziertem Prüfer.</footer>
+<footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/grammatik/">Grammatik</a><a href="/lektionen/">Lektionen</a><a href="/pruefung/">Prüfung</a><a href="/material/">Arbeitsblätter</a><a href="/ueber-mich/">Über mich</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis Prudnikau, DaZ-Lehrer und lizenziertem Prüfer.</footer>
 </body></html>
 """
     f = os.path.join(R, path, "index.html")
@@ -301,6 +301,16 @@ GRAM_KW = {
 }
 # hand-written title/description/teaches where the generic pattern misses how people search (2026-12-09)
 G_SEO = {
+    "wortstellung": (
+        "Wortstellung: Verb auf Platz 2 – Übungen A1",
+        "Im Aussagesatz steht das Verb auf Platz 2: Heute arbeite ich. Einfache Regel, typische Fehler und {n} Übungen mit Lösungen. A1, kostenlos.",
+        "Wortstellung im Aussagesatz: Verb auf Platz 2",
+    ),
+    "b2-zweiteilige-konnektoren": (
+        "Zweiteilige Konnektoren B2: Übungen mit Lösungen",
+        "je … desto, sowohl … als auch, weder … noch, zwar … aber: Bedeutung, Wortstellung, typische Fehler und {n} Übungen mit Lösungen. B2, kostenlos.",
+        "Zweiteilige Konnektoren wie je … desto, sowohl … als auch und weder … noch",
+    ),
     "b1-indirekte-fragen": (
         "Indirekte Fragen B1: Können Sie mir sagen, wann …?",
         "Indirekte Fragen: Können Sie mir sagen, wann der Kurs beginnt? Regel, Verb am Ende, typische Fehler und {n} Übungen mit Lösungen, B1, kostenlos.",
@@ -409,6 +419,15 @@ for i, t in enumerate(G):
     topic = topic[:1].upper() + topic[1:]  # "haben und sein" -> "Haben und sein"
     short_topic = re.split(r"\s+[–-]\s+", topic)[0]  # 'Wo? Wohin? Woher? – in, nach…' -> 'Wo? Wohin? Woher?'
     desc = f"{topic} {lv}: kostenlos erklärt, mit {n_items} Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen. {plain(t['kurz'])}"
+    if len(desc) > 154:  # too long: the rule first (whole sentences), then the number of exercises – no cut "…"
+        head, tail = f"{short_topic} {lv}:", f" {n_items} Übungen mit Lösungen, kostenlos."
+        fit = ""
+        for sent in re.split(r"(?<=[.!?])(?<!\d\.)\s+(?=[A-ZÄÖÜ„])", plain(t["kurz"]).strip()):
+            if len(head + fit) + 1 + len(sent) + len(tail) > 154:
+                break
+            fit += " " + sent
+        if fit and fit[-1] in ".!?":
+            desc = head + fit + tail
     # full name first: 'Präteritum: war und hatte' ranks for 'präteritum war hatte' (Search Console 2026-11)
     # ...but only when the part after ':' is keywords ('war und hatte'), not an example sentence ('Ich stehe auf.')
     sub = name.split(":", 1)[1].strip() if ":" in name else ""
@@ -476,7 +495,7 @@ if G:
         page(
             "grammatik",
             "Deutsche Grammatik üben nach Thema: Regeln und Übungen",
-            f"{len(G)} Grammatik-Themen nach Thema sortiert – Verben, Zeiten, Artikel, Präpositionen, Sätze: einfache Regel, Beispiele, typische Fehler und {total} kostenlose Übungen mit Lösungen.",
+            f"{len(G)} Grammatik-Themen von A1 bis B2 mit einfacher Regel, Beispielen und typischen Fehlern. Dazu {total} kostenlose Übungen mit Lösungen, ohne Anmeldung.",
             body,
             [("Üben", "grammatik")],
         )
@@ -1543,6 +1562,8 @@ for pid, x in PREP.items():
 {practice_html(pid, f"/{path}/")}<p class="muted">Eigene Übungsaufgaben und Tipps – kein offizielles Material von telc. Unabhängiges Lernangebot.</p>
 <p>Weitere Vorbereitung: {others}{f' · <a href="/niveau/{lv.lower()}/">Alles für {e(lv)}</a>' if lv in ("B1", "B2") else ""}</p>"""
     desc = f"{x['title']}: Aufbau, Zeiten und Punkte, Strategien und Fallen für jeden Teil, Redemittel, typische Fehler und 4-Wochen-Lernplan – kostenlos."
+    if len(desc) > 154:
+        desc = f"{x['title']}: Aufbau, Zeiten, Punkte, Strategien für jeden Teil, Redemittel und 4-Wochen-Lernplan. Kostenlos."
     ld = [learning_resource(path, PREP_TITLE.get(pid, x["title"]), seo_desc(desc), lv, "Exam preparation")]
     if faq:
         ld.append(

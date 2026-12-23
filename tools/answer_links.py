@@ -44,6 +44,8 @@ ANSWERS = {  # slug -> short link text
     'telc-b1-brief-schreiben': 'telc B1: E-Mail schreiben und Bewertung',
     'telc-b1-muendliche-pruefung-ablauf': 'telc B1: Ablauf der mündlichen Prüfung',
     'telc-b2-ergebnis-und-wiederholung': 'telc B2: Ergebnis und Wiederholung',
+    'deutsche-vokabeln-lernen-karteikarten': 'Deutsche Vokabeln lernen: so klappt es',
+    'wortstellung-deutscher-satz': 'Wo steht das Verb im deutschen Satz?',
 }
 # exam / section id -> matching answer pages
 TOPIC = {
@@ -65,6 +67,12 @@ TOPIC = {
     'b1-indirekte-fragen': ['indirekte-fragen-deutsch'],
     'b1-obwohl-trotzdem': ['obwohl-trotzdem-deshalb-unterschied'],
     'rechtschreibung': ['das-oder-dass-regel'],
+    'wortstellung': ['wortstellung-deutscher-satz'],
+    'a1-fragen': ['wortstellung-deutscher-satz', 'indirekte-fragen-deutsch'],
+    'a2-weil-denn': ['wortstellung-deutscher-satz'],
+    'a2-dass-wenn': ['wortstellung-deutscher-satz'],
+    'karteikarten': ['deutsche-vokabeln-lernen-karteikarten'],
+    'kurs': ['deutsch-lernen-kostenlos-ohne-anmeldung', 'deutsche-vokabeln-lernen-karteikarten'],
     'a2-kasus': ['akkusativ-oder-dativ'],
     'a2-praepositionen-dativ-akkusativ': ['akkusativ-oder-dativ'],
 }

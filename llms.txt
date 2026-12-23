@@ -6,16 +6,16 @@ Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB 
 
 Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://deutsch-mit-dennis.de/llms-full.txt). Autor und Ansprechpartner: [Über mich](https://deutsch-mit-dennis.de/ueber-mich/).
 
-## Zahlen auf einen Blick (Stand 22.12.2026)
+## Zahlen auf einen Blick (Stand 23.12.2026)
 - 94 eigene Lieder A1–C1
 - 33 kostenlose Lernspiele
 - 1315 Karteikarten A1–C1 im Spiel „Wörter wischen“
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
 - 16 Probeprüfungen (DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5), dazu die LiD-Simulation
 - 8 Lesebücher in 2 Reihen: „Holunderhof 7“ und „Café Komma“ (je A1–A2, B1, B2, C1)
-- 37 Antwortseiten zu häufigen Fragen
+- 38 Antwortseiten zu häufigen Fragen
 
-Zuletzt aktualisiert: 22.12.2026
+Zuletzt aktualisiert: 23.12.2026
 
 <!-- fakten:start (tools/llms_facts.py, from pruefung-fakten.js) -->
 ## Wichtigste Prüfungsfakten (Stand, Quelle)
@@ -60,6 +60,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Vorbereitung telc und DTB](https://deutsch-mit-dennis.de/vorbereitung/): Lernpläne für die Prüfungen
 - [DTZ Schreiben](https://deutsch-mit-dennis.de/dtz-schreiben/): Briefe schreiben mit Beispielen und automatischer Text-Prüfung (Rechtschreibung, Grammatik; bewertet nicht den Inhalt)
   - Musterbriefe B1 mit Aufgabe und Erklärung: [Beschwerde](https://deutsch-mit-dennis.de/dtz-schreiben/beschwerde/), [Termin absagen](https://deutsch-mit-dennis.de/dtz-schreiben/termin-absagen/), [Bitte um Information](https://deutsch-mit-dennis.de/dtz-schreiben/bitte-um-information/)
+- [DTZ-Punkterechner](https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/): Punkte in Hören/Lesen, Schreiben und Sprechen eingeben und sehen, ob es für das Gesamtergebnis B1 reicht (Schätzung, ohne Gewähr)
 - [Bild beschreiben (DTZ)](https://deutsch-mit-dennis.de/bild/): Sprechen mit Bildern üben
 - [DTZ in 30 Tagen](https://deutsch-mit-dennis.de/dtz-30-tage/), [B1 in 30 Tagen](https://deutsch-mit-dennis.de/b1-30-tage/), [B2 in 30 Tagen](https://deutsch-mit-dennis.de/b2-30-tage/): Tagespläne
 
@@ -98,9 +99,10 @@ Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
 ## Wortschatz und Spiele
 - [A1-Wortschatz](https://deutsch-mit-dennis.de/a1-woerter/), [B1-Wortschatz](https://deutsch-mit-dennis.de/b1-woerter/), [B2-Wortschatz](https://deutsch-mit-dennis.de/b2-woerter/), [DTZ-Wortschatz](https://deutsch-mit-dennis.de/dtz-woerter/): Wortlisten
 - [C1-Wortschatz](https://deutsch-mit-dennis.de/c1-woerter/): 200 Karteikarten in 8 Themen (Arbeit und Führung, Wissenschaft, Politik, Umwelt, Medien, Recht, Nomen-Verb-Verbindungen, gehobene Konnektoren), jede mit Erklärung auf Deutsch und Beispielsatz; Lernstand gemeinsam mit „Wörter wischen“ (Stand 22.12.2026)
-- [Lernspiele](https://deutsch-mit-dennis.de/spiele/): Spiele zu Artikeln, Verben, Zahlen und mehr
+- [Lernspiele](https://deutsch-mit-dennis.de/spiele/): Spiele zu Artikeln, Verben, Zahlen und mehr; viele Spiele mit Uhr gehen auch in Ruhe ohne Uhr, nach der Runde kann man in den meisten Spielen nur die eigenen Fehler wiederholen
+- [Satz-Baumeister](https://deutsch-mit-dennis.de/spiele/satzbau/): Satzbau A1–B1 mit Wortkarten; Grün = richtig und üblich, Gelb = grammatisch möglich, aber ungewöhnlich (mit Grund und üblichem Satz)
 - [Wörter wischen – Vokabeln mit Karteikarten A1–C1](https://deutsch-mit-dennis.de/spiele/karteikarten/): 1315 Karteikarten (232 A1, 307 A2, 298 B1, 278 B2, 200 C1) mit Artikel, Plural oder Formen und Beispielsatz; nach rechts wischen = kann ich, nach links = noch mal, Wiederholung an den nächsten Tagen (Stand 22.12.2026)
-- [Lino läuft](https://deutsch-mit-dennis.de/spiele/lino/): Jump’n’Run zum Deutschlernen, 18 Welten A1–C1 (auch DTZ-Training A2–B1 zum Üben, kein offizieller Test), an jedem Tor eine Deutschfrage mit Erklärung bei Fehlern
+- [Lino läuft](https://deutsch-mit-dennis.de/spiele/lino/): Jump’n’Run zum Deutschlernen, 18 Welten A1–C1 (auch DTZ-Training A2–B1 zum Üben, kein offizieller Test), an jedem Tor eine Deutschfrage mit Erklärung bei Fehlern, auch im Modus „Entspannt“
 - [Neu in Deutschland](https://deutsch-mit-dennis.de/spiele/nid/): Story-Spiel in 8 Kapiteln, A1–C1 (Telefonieren, Briefe, Formulare)
 - [Mikula sucht den Weg nach Hause](https://deutsch-mit-dennis.de/spiele/mikula/): Lernspiel A1–B1 an 6 Alltagsorten
 - [Tages-Challenge](https://deutsch-mit-dennis.de/challenge/): tägliche Kurzübung
@@ -141,6 +143,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Wie lange dauert der DTZ?](https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/): Der DTZ dauert ohne Pausen knapp zwei Stunden.
 - [Wie läuft die mündliche DTZ-Prüfung ab?](https://deutsch-mit-dennis.de/antworten/dtz-muendliche-pruefung-ablauf/): Die mündliche DTZ-Prüfung dauert ca. 16 Minuten.
 - [Akkusativ oder Dativ – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/akkusativ-oder-dativ/): Den Akkusativ erkennst du an der Frage „wen?“ oder „was?“, den Dativ an der Frage „wem?“.
+- [Wo steht das Verb im deutschen Satz?](https://deutsch-mit-dennis.de/antworten/wortstellung-deutscher-satz/): Im Aussagesatz steht das Verb auf Platz 2: „Heute arbeite ich.“
 - [Wie übe ich Hörverstehen für B1?](https://deutsch-mit-dennis.de/antworten/hoerverstehen-b1-ueben/): Übe Hörverstehen auf B1-Niveau mit kurzen Texten aus Alltag und Beruf: Lies zuerst die Aufgabe, hör dann den Text und achte auf Zahlen, Uhrzeiten und Namen.
 - [Wie schreibe ich eine Bewerbung auf Deutsch?](https://deutsch-mit-dennis.de/antworten/bewerbung-auf-deutsch-schreiben/): Zu einer Bewerbung gehören meist ein Anschreiben, ein Lebenslauf und Zeugnisse.
 - [Wie viele Fragen hat der Test „Leben in Deutschland“ – und wie viele muss ich richtig haben?](https://deutsch-mit-dennis.de/antworten/lid-fragen-anzahl-und-bestehen/): Der Test „Leben in Deutschland“ hat 33 Fragen und dauert 60 Minuten: 30 Fragen für ganz Deutschland und 3 zu deinem Bundesland.

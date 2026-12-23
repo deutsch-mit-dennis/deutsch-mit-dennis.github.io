@@ -21,7 +21,11 @@
     "kasus": {"text": "Der Kasus zeigt die Rolle im Satz. Nominativ (wer?): Der Mann kauft ein. Akkusativ (wen? was?): Ich sehe den Mann. Dativ (wem?): Ich helfe dem Mann. Im Akkusativ ändert sich nur maskulin: der → den. Im Dativ: dem (m/n), der (f), den + -n (Plural). Pronomen: ich – mich – mir, du – dich – dir, er – ihn – ihm. haben + Akkusativ: einen Termin. helfen + Dativ: dir. gehören + Dativ: der Frau. mit + Dativ: mit dem Bus.", "page": "/grammatik/a2-kasus/", "name": "Deutsch mit Dennis – Nominativ, Akkusativ, Dativ (Grammatik A2)", "stand": "2026-12-20"},
     "praep-kasus": {"text": "Nach mit, bei, zu, von, nach, aus, seit: der/das → dem, die → der. Nach für, ohne, durch, gegen, um: der → den. Bei in, an, auf: Wo? → im Büro, in der Küche. Wohin? → ins Büro, in die Küche.", "page": "/grammatik/a2-praepositionen-dativ-akkusativ/", "name": "Deutsch mit Dennis – Präpositionen mit Dativ und Akkusativ (Grammatik A2)", "stand": "2026-12-20"},
     "hoeren": {"text": "Lies zuerst die Aufgaben, dann hör den Text. Achte auf Zahlen, Uhrzeiten und Namen. Bei den Alltagsgesprächen kannst du das Tempo „langsamer“ wählen und den Text danach mitlesen. Hörtexte wie in der Prüfung – Ansagen, Mailbox-Nachrichten, Gespräche und Durchsagen für DTZ, DTB B1 und B2 – mit Aufgaben und Lösungen.", "page": "/hoeren/", "name": "Deutsch mit Dennis – Hörverstehen üben", "stand": "2026-12-20"},
-    "bewerbung": {"text": "Mit großem Interesse habe ich Ihre Stellenanzeige gelesen. Ich verfüge über mehrere Jahre Berufserfahrung im Verkauf. Über eine Einladung zu einem Gespräch würde ich mich sehr freuen. Hiermit bewerbe ich mich als Koch (nach „als“ der Beruf ohne Artikel). sich bewerben um + Akkusativ. interessiert sein an + Dativ. Dürfte ich fragen, wie die Einarbeitung abläuft?", "page": "/beruf-b2/bewerbung/", "name": "Deutsch mit Dennis – Bewerbung und Vorstellungsgespräch (Deutsch im Beruf B2)", "stand": "2026-12-20"}
+    "bewerbung": {"text": "Mit großem Interesse habe ich Ihre Stellenanzeige gelesen. Ich verfüge über mehrere Jahre Berufserfahrung im Verkauf. Über eine Einladung zu einem Gespräch würde ich mich sehr freuen. Hiermit bewerbe ich mich als Koch (nach „als“ der Beruf ohne Artikel). sich bewerben um + Akkusativ. interessiert sein an + Dativ. Dürfte ich fragen, wie die Einarbeitung abläuft?", "page": "/beruf-b2/bewerbung/", "name": "Deutsch mit Dennis – Bewerbung und Vorstellungsgespräch (Deutsch im Beruf B2)", "stand": "2026-12-20"},
+    "satz-verb": {"text": "Im Aussagesatz steht das Verb immer auf Platz 2. Auf Platz 1 steht das Subjekt oder etwas anderes: Heute arbeite ich. Hat der Satz zwei Verbteile, bilden sie eine Klammer: Ich kann heute nicht kommen. Ich rufe dich an.", "page": "/grammatik/wortstellung/", "name": "Deutsch mit Dennis – Wortstellung (Grammatik A1)", "stand": "2026-12-23"},
+    "satz-frage": {"text": "W-Frage: zuerst das Fragewort, dann das Verb: Wo wohnen Sie? Ja/Nein-Frage: Das Verb steht auf Platz 1: Haben Sie Zeit?", "page": "/grammatik/a1-fragen/", "name": "Deutsch mit Dennis – Fragen (Grammatik A1)", "stand": "2026-12-23"},
+    "satz-weil": {"text": "Nach weil steht das Verb ganz am Ende: Ich komme nicht, weil ich krank bin. Nach denn bleibt das Verb auf Position 2: Ich komme nicht, denn ich bin krank. Weil ich krank bin, komme ich nicht.", "page": "/grammatik/a2-weil-denn/", "name": "Deutsch mit Dennis – weil und denn (Grammatik A2)", "stand": "2026-12-23"},
+    "satz-dass": {"text": "Nach dass und wenn steht das Verb ganz am Ende. Ich weiß, dass du heute keine Zeit hast. Wenn ich krank bin, bleibe ich zu Hause.", "page": "/grammatik/a2-dass-wenn/", "name": "Deutsch mit Dennis – Sätze mit dass und wenn (Grammatik A2)", "stand": "2026-12-23"}
   },
   "pages": [
     {
@@ -2084,6 +2088,126 @@
       ]
     },
     {
+      "slug": "wortstellung-deutscher-satz",
+      "og": "grammatik",
+      "crumb": "Wo steht das Verb?",
+      "h1": "Wo steht das Verb im deutschen Satz?",
+      "title": "Wo steht das Verb im deutschen Satz? Regeln A1–A2",
+      "desc": "Verb auf Platz 2, am Anfang oder am Ende? Die Wortstellung im deutschen Satz einfach erklärt: Aussagesatz, Frage, Nebensatz mit weil – mit Übungen.",
+      "answer": "Im Aussagesatz steht das Verb auf Platz 2: „Heute arbeite ich.“ Auch in der W-Frage steht es nach dem Fragewort: „Wo wohnen Sie?“ In der Ja/Nein-Frage steht es auf Platz 1: „Haben Sie Zeit?“ Nach weil, dass und wenn steht das Verb am Ende: „Ich komme nicht, weil ich krank bin.“",
+      "refs": [
+        "site:satz-verb",
+        "site:satz-frage",
+        "site:satz-weil",
+        "site:satz-dass"
+      ],
+      "facts": [
+        {
+          "k": "Aussagesatz",
+          "v": "Verb auf Platz 2: Ich arbeite heute. · Heute arbeite ich.",
+          "ref": [
+            "site:satz-verb"
+          ]
+        },
+        {
+          "k": "W-Frage",
+          "v": "Fragewort, dann das Verb: Wo wohnen Sie?",
+          "ref": [
+            "site:satz-frage"
+          ]
+        },
+        {
+          "k": "Ja/Nein-Frage",
+          "v": "Verb auf Platz 1: Haben Sie Zeit?",
+          "ref": [
+            "site:satz-frage"
+          ]
+        },
+        {
+          "k": "Zwei Verbteile",
+          "v": "Der erste Teil steht auf Platz 2, der zweite am Ende: Ich kann heute nicht kommen. · Ich rufe dich an.",
+          "ref": [
+            "site:satz-verb"
+          ]
+        },
+        {
+          "k": "Nach weil, dass, wenn",
+          "v": "Verb am Ende: Ich weiß, dass du heute keine Zeit hast.",
+          "ref": [
+            "site:satz-weil",
+            "site:satz-dass"
+          ]
+        },
+        {
+          "k": "Nach denn",
+          "v": "Verb auf Position 2: Ich komme nicht, denn ich bin krank.",
+          "ref": [
+            "site:satz-weil"
+          ]
+        }
+      ],
+      "steps": {
+        "h": "So baust du einen Satz",
+        "ref": "site:satz-verb",
+        "list": [
+          "Such zuerst das Verb und setz es auf Platz 2.",
+          "Auf Platz 1 steht das Subjekt oder etwas anderes, zum Beispiel die Zeit: „Heute“.",
+          "Steht die Zeit auf Platz 1, kommt das Subjekt direkt nach dem Verb: „Heute arbeite ich.“",
+          "Hat der Satz zwei Verbteile, setz den zweiten Teil ans Ende: „Ich kann heute nicht kommen.“"
+        ]
+      },
+      "practice": [
+        {
+          "href": "/spiele/satzbau/",
+          "t": "Satz-Baumeister",
+          "d": "Wortkarten ordnen von A1 bis B1. Gelb heißt: möglich, aber ungewöhnlich."
+        },
+        {
+          "href": "/grammatik/wortstellung/",
+          "t": "Wortstellung: Verb auf Platz 2",
+          "d": "Regel, typische Fehler und Übungen mit Lösungen (A1)."
+        },
+        {
+          "href": "/grammatik/a1-fragen/",
+          "t": "Fragen bilden",
+          "d": "W-Fragen und Ja/Nein-Fragen (A1)."
+        },
+        {
+          "href": "/grammatik/a2-weil-denn/",
+          "t": "weil und denn",
+          "d": "Gründe nennen und das Verb richtig stellen (A2)."
+        },
+        {
+          "href": "/grammatik/a2-dass-wenn/",
+          "t": "Sätze mit dass und wenn",
+          "d": "Verb am Ende – mit Übungen (A2)."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Heißt es „Heute ich arbeite“ oder „Heute arbeite ich“?",
+          "a": "Richtig ist „Heute arbeite ich.“ „Heute“ steht auf Platz 1, das Verb auf Platz 2. Das Subjekt kommt direkt danach.",
+          "ref": [
+            "site:satz-verb"
+          ]
+        },
+        {
+          "q": "Was kommt nach einem weil-Satz am Anfang?",
+          "a": "Nach dem weil-Satz kommt sofort das Verb: „Weil ich krank bin, komme ich nicht.“",
+          "ref": [
+            "site:satz-weil"
+          ]
+        },
+        {
+          "q": "Warum steht das Verb nach „weil“ am Ende und nach „denn“ nicht?",
+          "a": "„weil“ leitet einen Nebensatz ein, dort steht das Verb am Ende: „weil ich krank bin“. „denn“ verbindet zwei Hauptsätze, das Verb bleibt auf Position 2: „denn ich bin krank“.",
+          "ref": [
+            "site:satz-weil"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "hoerverstehen-b1-ueben",
       "og": "hoeren",
       "crumb": "Hörverstehen B1",
@@ -2380,8 +2504,8 @@
       "og": "pruefung",
       "crumb": "DTZ: Punkte für B1",
       "h1": "Wie viele Punkte brauche ich im DTZ für B1?",
-      "title": "DTZ Punkte: Wie viele brauche ich für B1?",
-      "desc": "DTZ-Ergebnis B1: Punkte in Hören/Lesen, Schreiben und Sprechen, die Regel für das Gesamtergebnis und was seit 1. November 2026 neu ist – mit Quelle.",
+      "title": "DTZ-Punkterechner: Wie viele Punkte für B1?",
+      "desc": "DTZ-Punkte für B1 berechnen: Punkte in Hören/Lesen, Schreiben und Sprechen eingeben. Dazu die Regel für das Gesamtergebnis seit 1. November 2026.",
       "answer": "Für das Gesamtergebnis B1 im DTZ brauchst du B1 im Sprechen (75–100 Punkte) und B1 in einem schriftlichen Teil: Hören/Lesen (33–45 Punkte) oder Schreiben (15–20 Punkte). Im anderen Teil brauchst du seit 1. November 2026 mindestens A2. Kostenlos üben kannst du hier mit {sims:dtz} Probeprüfungen mit Uhr.",
       "refs": ["dtz.blocks.1", "dtz.blocks.2"],
       "facts": [

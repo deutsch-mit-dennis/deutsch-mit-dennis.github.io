@@ -40,6 +40,10 @@
     [
       "Kosten die Spiele etwas?",
       "Nein. Alle Spiele sind kostenlos, ohne Anmeldung und laufen im Browser auf Handy und Computer."
+    ],
+    [
+      "Kann ich ohne Zeitdruck spielen und nur meine Fehler üben?",
+      "Ja. Bei vielen Spielen mit Uhr wählst du „In Ruhe – ohne Uhr“. Nach der Runde kannst du in den meisten Spielen nur die Aufgaben wiederholen, die falsch waren."
     ]
   ],
   "pruefung": [
@@ -402,8 +406,8 @@
       "stand": "22.12.2026"
     },
     "spiele": {
-      "text": "Die Lernspiele von Deutsch mit Dennis sind kurze Online-Spiele zum Deutschlernen. Es gibt über 30 kostenlose Spiele: Du übst der, die, das, Satzbau, Uhrzeit, Verben und Fragen zum Einbürgerungstest. Neu: „Wörter wischen“ mit Karteikarten A1–C1. Alle laufen im Browser auf Handy und Computer, ohne Anmeldung. Dazu kommen drei Spiele mit Geschichte: Lino läuft, Neu in Deutschland und Mikula.",
-      "stand": "18.12.2026"
+      "text": "Die Lernspiele von Deutsch mit Dennis sind kurze Online-Spiele zum Deutschlernen. Es gibt über 30 kostenlose Spiele: Du übst der, die, das, Satzbau, Uhrzeit, Verben und Fragen zum Einbürgerungstest. Viele Spiele mit Uhr gehen auch ohne Zeitdruck. Alle laufen im Browser auf Handy und Computer, ohne Anmeldung. Dazu kommen drei Spiele mit Geschichte: Lino läuft, Neu in Deutschland und Mikula.",
+      "stand": "23.12.2026"
     },
     "lernpakete": {
       "text": "Die Lernpakete von Deutsch mit Dennis sind ausführliche PDF-Hefte zum Ausdrucken. Es gibt Pakete für Lernende (DTZ, B2 Beruf, „Leben in Deutschland“) und für Lehrkräfte, jeweils mit Musterlösungen. Auf jeder Paketseite stehen Niveau, Seitenzahl, Preis und Inhalt. Die Übungen auf der Website bleiben unabhängig davon kostenlos.",
