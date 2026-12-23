@@ -10,9 +10,10 @@
 // Entries written to the manifest are voiced by the next run of audio.yml - push them only right before the approved run,
 // started with TTS_ORDER=elevenlabs (the default order in generate.py starts with Gemini). Voice: f2 = Louisa.
 //
-// Usage:  node tools/sync-karten-audio.mjs [--paket 1|2a|2b] [--level a1,b1] [--write] [--max-chars 9500]
+// Usage:  node tools/sync-karten-audio.mjs [--paket 1|2a|2b|2c] [--level a1,b1] [--write] [--max-chars 9500]
 //   --paket 1  = recording 1 for A1–B2 (words only)       (default)
 //   --paket 2a = recording 2 (sentences) for A1 + B1
+//   --paket 2c = recording 2 for B2
 //   --paket 2b = recording 2 for A2 (+ C1 both recordings, once spiele/karten/c1.json exists)
 //   --max-chars: hard cap per run (abort when the list is longer; split the run instead)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -32,7 +33,7 @@ const clean = t => t === spoken(t);
 const front = c => spoken(c.k === 'F' ? plain(c.w, true) : plain(c.w));
 const backT = c => `${spoken(plain(c.w))}. ${c.say || c.b}`;
 
-const PLAN = { '1': { levels: ['a1', 'a2', 'b1', 'b2'], rec: [1] }, '2a': { levels: ['a1', 'b1'], rec: [2] }, '2b': { levels: ['a2', 'c1'], rec: [2], c1both: true } };
+const PLAN = { '1': { levels: ['a1', 'a2', 'b1', 'b2'], rec: [1] }, '2a': { levels: ['a1', 'b1'], rec: [2] }, '2b': { levels: ['a2', 'c1'], rec: [2], c1both: true }, '2c': { levels: ['b2'], rec: [2] } };
 const plan = PLAN[PAKET]; if (!plan) throw new Error('unknown --paket ' + PAKET);
 const levels = (arg('level') ? arg('level').split(',') : plan.levels).filter(l => existsSync(new URL(`spiele/karten/${l}.json`, root)));
 const have = new Set(Object.keys(JSON.parse(await readFile(new URL('audio/tts/v.json', root), 'utf8'))));

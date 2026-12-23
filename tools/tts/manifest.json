@@ -56706,6 +56706,7429 @@
      "text": "ziehen. Ich habe eine Wartenummer gezogen."
     }
    ]
+  },
+  {
+   "key": "td18ed478",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Brief: „Sehr geehrte Frau Keller, …“"
+    }
+   ]
+  },
+  {
+   "key": "t7a55231b",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Brief: „Sehr geehrte Damen und Herren, …“"
+    }
+   ]
+  },
+  {
+   "key": "t16b207f5",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Am Ende vom Brief: „Mit freundlichen Grüßen“"
+    }
+   ]
+  },
+  {
+   "key": "t342f551a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Leider kann ich morgen nicht zum Kurs kommen, weil ich einen Arzttermin habe."
+    }
+   ]
+  },
+  {
+   "key": "t3d443940",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich habe Ihre Anzeige im Internet gelesen. Ist die Stelle noch frei?"
+    }
+   ]
+  },
+  {
+   "key": "t788a2076",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Könnten Sie mir bitte mitteilen, wie viel der Kurs kostet?"
+    }
+   ]
+  },
+  {
+   "key": "t44ec83af",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich warte seit zwei Wochen auf Ihre Antwort."
+    }
+   ]
+  },
+  {
+   "key": "td6e90c13",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die neue Waschmaschine ist kaputt. Ich möchte sie umtauschen."
+    }
+   ]
+  },
+  {
+   "key": "t10727a7d",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich danke Ihnen für Ihre Hilfe."
+    }
+   ]
+  },
+  {
+   "key": "t2dc4ff61",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wir möchten unsere Nachbarn zum Grillen einladen."
+    }
+   ]
+  },
+  {
+   "key": "tfb9846d1",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Zusammen planen: „Ich schlage vor, dass jeder etwas zu essen mitbringt.“"
+    }
+   ]
+  },
+  {
+   "key": "t0910fe96",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "„Treffen wir uns um drei?“ – „Ja, damit bin ich einverstanden.“"
+    }
+   ]
+  },
+  {
+   "key": "tf780cd2e",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich bin der Meinung, dass wir mit dem Zug fahren sollten."
+    }
+   ]
+  },
+  {
+   "key": "ted921d9b",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Bild beschreiben: „Auf dem Foto sieht man eine Familie in der Küche.“"
+    }
+   ]
+  },
+  {
+   "key": "t9b9b84f0",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Bild beschreiben: „Im Hintergrund sitzen zwei Kinder am Tisch.“"
+    }
+   ]
+  },
+  {
+   "key": "t1fcbffb7",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "In meiner Heimat feiert man Hochzeiten anders als in Deutschland."
+    }
+   ]
+  },
+  {
+   "key": "t3fb7bbed",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Schild: „Der Aufzug ist außer Betrieb. Bitte nehmen Sie die Treppe.“"
+    }
+   ]
+  },
+  {
+   "key": "tf63d3e61",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Brief: „Bitte überweisen Sie den Betrag bis zum 31. März.“"
+    }
+   ]
+  },
+  {
+   "key": "t405e2720",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Meine Tochter hat Fieber. Ich möchte sie für heute entschuldigen."
+    }
+   ]
+  },
+  {
+   "key": "td04ce144",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich kann am Montag nicht. Passt es Ihnen am Dienstag?"
+    }
+   ]
+  },
+  {
+   "key": "t7842b665",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Brief: „Hiermit kündige ich meinen Vertrag zum 31. Dezember.“"
+    }
+   ]
+  },
+  {
+   "key": "t2ae70675",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie den Termin nicht wahrnehmen? Dann sagen Sie ihn bitte ab."
+    }
+   ]
+  },
+  {
+   "key": "ta1f4928e",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Der Kurs ist leider voll. Wir können Sie aber auf die Warteliste setzen."
+    }
+   ]
+  },
+  {
+   "key": "t9857e990",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich arbeite vormittags. Deshalb kann ich nur am Nachmittag kommen."
+    }
+   ]
+  },
+  {
+   "key": "te28a7ae1",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Könnten wir den Termin auf nächste Woche verschieben?"
+    }
+   ]
+  },
+  {
+   "key": "t85679930",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Guten Tag, hier ist die Praxis Sommer. Ihr Termin am Montag fällt leider aus. Bitte rufen Sie uns zurück."
+    }
+   ]
+  },
+  {
+   "key": "tadb7c491",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Achtung an Gleis vier: Der Regionalexpress nach Münster fährt heute von Gleis neun."
+    }
+   ]
+  },
+  {
+   "key": "te143b039",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Liebe Kundinnen und Kunden, unser Geschäft schließt in zehn Minuten. Bitte gehen Sie jetzt zur Kasse."
+    }
+   ]
+  },
+  {
+   "key": "tca66bcec",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Hallo, hier ist deine Kollegin Sabine. Kannst du am Samstag für mich arbeiten? Dann arbeite ich am Sonntag für dich."
+    }
+   ]
+  },
+  {
+   "key": "t1ae3b141",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Und nun das Wetter: Am Vormittag scheint die Sonne, am Nachmittag gibt es Regen und Gewitter."
+    }
+   ]
+  },
+  {
+   "key": "t62e8b89c",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Auf der Autobahn zwischen Essen und Bochum gab es einen Unfall. Bitte fahren Sie dort langsam."
+    }
+   ]
+  },
+  {
+   "key": "t94ec2f6e",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Sie rufen außerhalb unserer Sprechzeiten an. Sie erreichen uns montags bis donnerstags von acht bis zwölf Uhr."
+    }
+   ]
+  },
+  {
+   "key": "ted275e79",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich finde es gut, wenn Kinder ein Handy haben. So kann ich meinen Sohn immer erreichen."
+    }
+   ]
+  },
+  {
+   "key": "t238ac760",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Unterschrift"
+    }
+   ]
+  },
+  {
+   "key": "taa47f655",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Nachricht"
+    }
+   ]
+  },
+  {
+   "key": "td4905770",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Anzeige"
+    }
+   ]
+  },
+  {
+   "key": "t3b77bca5",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Bescheid"
+    }
+   ]
+  },
+  {
+   "key": "tc1ba6875",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "das Formular"
+    }
+   ]
+  },
+  {
+   "key": "t56448e23",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Kündigung"
+    }
+   ]
+  },
+  {
+   "key": "tb2596e1a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Vielen Dank für Ihre schnelle Antwort."
+    }
+   ]
+  },
+  {
+   "key": "t2bc58422",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich schlage vor, dass wir zusammen kochen."
+    }
+   ]
+  },
+  {
+   "key": "t6cc754e3",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können wir uns am Samstag treffen?"
+    }
+   ]
+  },
+  {
+   "key": "te597505b",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mir bitte sagen, wann der Kurs anfängt?"
+    }
+   ]
+  },
+  {
+   "key": "tadd6c48a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Auf dem Bild sieht man einen Mann, der kocht."
+    }
+   ]
+  },
+  {
+   "key": "tbcde0169",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Leider kann ich morgen nicht zum Unterricht kommen."
+    }
+   ]
+  },
+  {
+   "key": "tc769b3ce",
+   "prio": 3,
+   "ord": 2008,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Wohnung. Wir suchen eine Wohnung mit drei Zimmern."
+    }
+   ]
+  },
+  {
+   "key": "ta95ce60c",
+   "prio": 3,
+   "ord": 2009,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Miete. Die Miete zahle ich immer am Monatsanfang."
+    }
+   ]
+  },
+  {
+   "key": "t14ff0ecf",
+   "prio": 3,
+   "ord": 2010,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Nebenkosten. Die Nebenkosten sind im letzten Jahr gestiegen."
+    }
+   ]
+  },
+  {
+   "key": "t672bb78f",
+   "prio": 3,
+   "ord": 2011,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Vermieter. Der Vermieter wohnt im Erdgeschoss."
+    }
+   ]
+  },
+  {
+   "key": "tf6b849e8",
+   "prio": 3,
+   "ord": 2012,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Mietvertrag. Ich habe den Mietvertrag gestern unterschrieben."
+    }
+   ]
+  },
+  {
+   "key": "tbbba4f34",
+   "prio": 3,
+   "ord": 2013,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Nachbar. Unsere Nachbarn sind sehr freundlich."
+    }
+   ]
+  },
+  {
+   "key": "taba95a23",
+   "prio": 3,
+   "ord": 2014,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Hausordnung. In der Hausordnung stehen die Ruhezeiten."
+    }
+   ]
+  },
+  {
+   "key": "tb9c9d359",
+   "prio": 3,
+   "ord": 2015,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Hausmeister. Der Hausmeister repariert die Haustür."
+    }
+   ]
+  },
+  {
+   "key": "ta8312fa0",
+   "prio": 3,
+   "ord": 2016,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Heizung. Die Heizung im Bad funktioniert nicht."
+    }
+   ]
+  },
+  {
+   "key": "te285df3f",
+   "prio": 3,
+   "ord": 2017,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Schlüssel. Ich habe meinen Schlüssel verloren."
+    }
+   ]
+  },
+  {
+   "key": "tfeba8984",
+   "prio": 3,
+   "ord": 2018,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Müll. Der Müll wird am Dienstag abgeholt."
+    }
+   ]
+  },
+  {
+   "key": "t3aa4958d",
+   "prio": 3,
+   "ord": 2019,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Treppenhaus. Im Treppenhaus dürfen keine Fahrräder stehen."
+    }
+   ]
+  },
+  {
+   "key": "tec2b5a69",
+   "prio": 3,
+   "ord": 2020,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Umzug. Für den Umzug brauchen wir einen Transporter."
+    }
+   ]
+  },
+  {
+   "key": "t5fa34cb9",
+   "prio": 3,
+   "ord": 2021,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umziehen. Wir sind im Mai nach Dortmund umgezogen."
+    }
+   ]
+  },
+  {
+   "key": "t815dcbfe",
+   "prio": 3,
+   "ord": 2022,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mieten. Wir haben eine kleine Wohnung gemietet."
+    }
+   ]
+  },
+  {
+   "key": "ted76504d",
+   "prio": 3,
+   "ord": 2023,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich beschweren. Der Nachbar hat sich über die laute Musik beschwert."
+    }
+   ]
+  },
+  {
+   "key": "tc17b49bf",
+   "prio": 3,
+   "ord": 2024,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "reparieren. Wer repariert die kaputte Klingel?"
+    }
+   ]
+  },
+  {
+   "key": "t4c10eb07",
+   "prio": 3,
+   "ord": 2025,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "klingeln. Der Paketbote hat zweimal geklingelt."
+    }
+   ]
+  },
+  {
+   "key": "tba66f9e4",
+   "prio": 3,
+   "ord": 2026,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "trennen. Wir trennen Papier, Glas und Plastik."
+    }
+   ]
+  },
+  {
+   "key": "t1f629e0a",
+   "prio": 3,
+   "ord": 2027,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "laut. Nach zweiundzwanzig Uhr darf es nicht mehr laut sein."
+    }
+   ]
+  },
+  {
+   "key": "t3c0c5b69",
+   "prio": 3,
+   "ord": 2028,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Wohnung besichtigen. Am Samstag können wir die Wohnung besichtigen."
+    }
+   ]
+  },
+  {
+   "key": "t7bc52a54",
+   "prio": 3,
+   "ord": 2029,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Müll rausbringen. Kannst du bitte den Müll rausbringen?"
+    }
+   ]
+  },
+  {
+   "key": "t50fe30ef",
+   "prio": 3,
+   "ord": 2030,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Miete überweisen. Ich überweise die Miete per Dauerauftrag."
+    }
+   ]
+  },
+  {
+   "key": "t557863af",
+   "prio": 3,
+   "ord": 2031,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Bescheid sagen. Sagen Sie mir bitte Bescheid, wenn das Paket kommt."
+    }
+   ]
+  },
+  {
+   "key": "t7f44f248",
+   "prio": 3,
+   "ord": 2032,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "auf die Ruhezeiten achten. Bitte achten Sie auf die Ruhezeiten."
+    }
+   ]
+  },
+  {
+   "key": "t91b6cc1c",
+   "prio": 3,
+   "ord": 2033,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Stelle. Ich suche eine Stelle als Verkäuferin."
+    }
+   ]
+  },
+  {
+   "key": "ta8b47efe",
+   "prio": 3,
+   "ord": 2034,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Bewerbung. Heute schreibe ich drei Bewerbungen."
+    }
+   ]
+  },
+  {
+   "key": "t25c4442d",
+   "prio": 3,
+   "ord": 2035,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Lebenslauf. Der Lebenslauf sollte nicht länger als zwei Seiten sein."
+    }
+   ]
+  },
+  {
+   "key": "t971a8d17",
+   "prio": 3,
+   "ord": 2036,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Vorstellungsgespräch. Morgen habe ich ein Vorstellungsgespräch."
+    }
+   ]
+  },
+  {
+   "key": "t59691124",
+   "prio": 3,
+   "ord": 2037,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Arbeitsvertrag. Im Arbeitsvertrag stehen die Arbeitszeiten."
+    }
+   ]
+  },
+  {
+   "key": "t6a11c697",
+   "prio": 3,
+   "ord": 2038,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Lohn. Der Lohn kommt am Ende des Monats."
+    }
+   ]
+  },
+  {
+   "key": "t3af9f1fa",
+   "prio": 3,
+   "ord": 2039,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Chef. Ich muss meinen Chef um einen freien Tag bitten."
+    }
+   ]
+  },
+  {
+   "key": "tf4a07bf7",
+   "prio": 3,
+   "ord": 2040,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kollege. Meine Kollegen helfen mir oft."
+    }
+   ]
+  },
+  {
+   "key": "t5c7f5d0c",
+   "prio": 3,
+   "ord": 2041,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Schicht. Diese Woche arbeite ich in der Frühschicht."
+    }
+   ]
+  },
+  {
+   "key": "t65ad3e0c",
+   "prio": 3,
+   "ord": 2042,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Urlaub. Wie viele Tage Urlaub haben Sie im Jahr?"
+    }
+   ]
+  },
+  {
+   "key": "t36e6809c",
+   "prio": 3,
+   "ord": 2043,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Teilzeit. Ich arbeite in Teilzeit, zwanzig Stunden pro Woche."
+    }
+   ]
+  },
+  {
+   "key": "t8f70cc0c",
+   "prio": 3,
+   "ord": 2044,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Praktikum. Ich mache ein Praktikum in einem Hotel."
+    }
+   ]
+  },
+  {
+   "key": "t644925fb",
+   "prio": 3,
+   "ord": 2045,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Erfahrung. Haben Sie Erfahrung im Verkauf?"
+    }
+   ]
+  },
+  {
+   "key": "tba706dbc",
+   "prio": 3,
+   "ord": 2046,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Jobcenter. Ich habe am Donnerstag einen Termin im Jobcenter."
+    }
+   ]
+  },
+  {
+   "key": "tcc813c22",
+   "prio": 3,
+   "ord": 2047,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich bewerben. Ich bewerbe mich um eine Stelle im Lager."
+    }
+   ]
+  },
+  {
+   "key": "t36020212",
+   "prio": 3,
+   "ord": 2048,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verdienen. Wie viel verdient man als Busfahrer?"
+    }
+   ]
+  },
+  {
+   "key": "t7065af1f",
+   "prio": 3,
+   "ord": 2049,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kündigen. Sie hat ihre Stelle gekündigt."
+    }
+   ]
+  },
+  {
+   "key": "t34516e99",
+   "prio": 3,
+   "ord": 2050,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "anfangen. Am Montag fange ich in der neuen Firma an."
+    }
+   ]
+  },
+  {
+   "key": "td1c1c64e",
+   "prio": 3,
+   "ord": 2051,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich krankmelden. Ich muss mich heute krankmelden."
+    }
+   ]
+  },
+  {
+   "key": "t42d86b21",
+   "prio": 3,
+   "ord": 2052,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "arbeitslos. Seit März bin ich arbeitslos."
+    }
+   ]
+  },
+  {
+   "key": "t3d1d0fa4",
+   "prio": 3,
+   "ord": 2053,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "befristet. Mein Vertrag ist auf ein Jahr befristet."
+    }
+   ]
+  },
+  {
+   "key": "tdbf079bf",
+   "prio": 3,
+   "ord": 2054,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Vollzeit arbeiten. Ich möchte gern in Vollzeit arbeiten."
+    }
+   ]
+  },
+  {
+   "key": "td4a2a409",
+   "prio": 3,
+   "ord": 2055,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Überstunden machen. Vor Weihnachten machen wir viele Überstunden."
+    }
+   ]
+  },
+  {
+   "key": "tcf9dc1c7",
+   "prio": 3,
+   "ord": 2056,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Urlaub nehmen. Im August nehme ich zwei Wochen Urlaub."
+    }
+   ]
+  },
+  {
+   "key": "t328909ac",
+   "prio": 3,
+   "ord": 2057,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Ausbildung machen. Sie macht eine Ausbildung zur Köchin."
+    }
+   ]
+  },
+  {
+   "key": "tc87907b2",
+   "prio": 3,
+   "ord": 2058,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Amt. Das Amt ist nur vormittags geöffnet."
+    }
+   ]
+  },
+  {
+   "key": "tc4624726",
+   "prio": 3,
+   "ord": 2059,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Behörde. Die Behörde hat mir einen Brief geschickt."
+    }
+   ]
+  },
+  {
+   "key": "tea544ffd",
+   "prio": 3,
+   "ord": 2060,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Formular. Das Formular gibt es auch online."
+    }
+   ]
+  },
+  {
+   "key": "t95db70f6",
+   "prio": 3,
+   "ord": 2061,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Antrag. Der Antrag ist noch nicht vollständig."
+    }
+   ]
+  },
+  {
+   "key": "ta351be2f",
+   "prio": 3,
+   "ord": 2062,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Termin. Ich brauche einen Termin beim Bürgeramt."
+    }
+   ]
+  },
+  {
+   "key": "tadeb6f84",
+   "prio": 3,
+   "ord": 2063,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Bescheinigung. Ich brauche eine Bescheinigung vom Arbeitgeber."
+    }
+   ]
+  },
+  {
+   "key": "t5423cfaf",
+   "prio": 3,
+   "ord": 2064,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Bescheid. Der Bescheid kam gestern mit der Post."
+    }
+   ]
+  },
+  {
+   "key": "t5f7922ca",
+   "prio": 3,
+   "ord": 2065,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Anmeldung. Für die Anmeldung brauchen Sie Ihren Ausweis."
+    }
+   ]
+  },
+  {
+   "key": "t43fb5c7f",
+   "prio": 3,
+   "ord": 2066,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ausländerbehörde. Mein Termin bei der Ausländerbehörde ist am Dienstag."
+    }
+   ]
+  },
+  {
+   "key": "tdd042e82",
+   "prio": 3,
+   "ord": 2067,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Aufenthaltserlaubnis. Meine Aufenthaltserlaubnis gilt noch ein Jahr."
+    }
+   ]
+  },
+  {
+   "key": "t2e521da3",
+   "prio": 3,
+   "ord": 2068,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ausfüllen. Haben Sie das Formular schon ausgefüllt?"
+    }
+   ]
+  },
+  {
+   "key": "tc34d0c79",
+   "prio": 3,
+   "ord": 2069,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unterschreiben. Unterschreiben Sie bitte unten rechts."
+    }
+   ]
+  },
+  {
+   "key": "tf1556ce5",
+   "prio": 3,
+   "ord": 2070,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verlängern. Ich möchte meine Aufenthaltserlaubnis verlängern."
+    }
+   ]
+  },
+  {
+   "key": "tc2257fef",
+   "prio": 3,
+   "ord": 2071,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich anmelden. Nach dem Umzug habe ich mich beim Bürgeramt angemeldet."
+    }
+   ]
+  },
+  {
+   "key": "t5c3c852b",
+   "prio": 3,
+   "ord": 2072,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mitbringen. Bringen Sie bitte alle Unterlagen mit."
+    }
+   ]
+  },
+  {
+   "key": "t986e5204",
+   "prio": 3,
+   "ord": 2073,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gültig. Ist Ihr Ausweis noch gültig?"
+    }
+   ]
+  },
+  {
+   "key": "tbb081a44",
+   "prio": 3,
+   "ord": 2074,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zuständig. Wer ist für meinen Antrag zuständig?"
+    }
+   ]
+  },
+  {
+   "key": "t6ae00b8e",
+   "prio": 3,
+   "ord": 2075,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Antrag stellen. Ich möchte einen Antrag auf Kindergeld stellen."
+    }
+   ]
+  },
+  {
+   "key": "te4975b88",
+   "prio": 3,
+   "ord": 2076,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Termin vereinbaren. Termine vereinbaren Sie online oder am Telefon."
+    }
+   ]
+  },
+  {
+   "key": "t00c068ca",
+   "prio": 3,
+   "ord": 2077,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Unterlagen einreichen. Bitte reichen Sie die Unterlagen bis Freitag ein."
+    }
+   ]
+  },
+  {
+   "key": "tc9666b24",
+   "prio": 3,
+   "ord": 2078,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Frist einhalten. Sie müssen die Frist unbedingt einhalten."
+    }
+   ]
+  },
+  {
+   "key": "t79a20a31",
+   "prio": 3,
+   "ord": 2079,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Widerspruch einlegen. Gegen den Bescheid können Sie Widerspruch einlegen."
+    }
+   ]
+  },
+  {
+   "key": "tfd089f8f",
+   "prio": 3,
+   "ord": 2080,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Arzt. Ich muss heute noch zum Arzt."
+    }
+   ]
+  },
+  {
+   "key": "tdf87c5f6",
+   "prio": 3,
+   "ord": 2081,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Praxis. Die Praxis ist mittwochs nachmittags geschlossen."
+    }
+   ]
+  },
+  {
+   "key": "t1463bb0b",
+   "prio": 3,
+   "ord": 2082,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Sprechstunde. Die Sprechstunde beginnt um acht Uhr."
+    }
+   ]
+  },
+  {
+   "key": "td4dff6b7",
+   "prio": 3,
+   "ord": 2083,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Krankenkasse. Die Krankenkasse bezahlt die Behandlung."
+    }
+   ]
+  },
+  {
+   "key": "t2603fe11",
+   "prio": 3,
+   "ord": 2084,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Rezept. Die Ärztin schreibt mir ein Rezept."
+    }
+   ]
+  },
+  {
+   "key": "ta2976e8b",
+   "prio": 3,
+   "ord": 2085,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Apotheke. Die nächste Apotheke ist gleich um die Ecke."
+    }
+   ]
+  },
+  {
+   "key": "t56983c24",
+   "prio": 3,
+   "ord": 2086,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Medikament. Das Medikament gibt es nur mit Rezept."
+    }
+   ]
+  },
+  {
+   "key": "t2702740e",
+   "prio": 3,
+   "ord": 2087,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Tablette. Ich nehme eine Tablette gegen Kopfschmerzen."
+    }
+   ]
+  },
+  {
+   "key": "t9b993208",
+   "prio": 3,
+   "ord": 2088,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Krankmeldung. Ich brauche eine Krankmeldung für drei Tage."
+    }
+   ]
+  },
+  {
+   "key": "td613eccb",
+   "prio": 3,
+   "ord": 2089,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Schmerz. Ich habe starke Schmerzen im Rücken."
+    }
+   ]
+  },
+  {
+   "key": "tb15ef539",
+   "prio": 3,
+   "ord": 2090,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Fieber. Das Kind hat seit gestern Fieber."
+    }
+   ]
+  },
+  {
+   "key": "t68b7b20a",
+   "prio": 3,
+   "ord": 2091,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Überweisung. Der Hausarzt gibt mir eine Überweisung zum Facharzt."
+    }
+   ]
+  },
+  {
+   "key": "t4cbd5439",
+   "prio": 3,
+   "ord": 2092,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Notfall. Im Notfall rufen Sie die eins eins zwei an."
+    }
+   ]
+  },
+  {
+   "key": "t37fa2fce",
+   "prio": 3,
+   "ord": 2093,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Erkältung. Ich habe eine leichte Erkältung."
+    }
+   ]
+  },
+  {
+   "key": "t974fdd1e",
+   "prio": 3,
+   "ord": 2094,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wehtun. Mein Knie tut seit gestern weh."
+    }
+   ]
+  },
+  {
+   "key": "tff0c5d4c",
+   "prio": 3,
+   "ord": 2095,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "untersuchen. Die Ärztin hat mich gründlich untersucht."
+    }
+   ]
+  },
+  {
+   "key": "tfc78c2eb",
+   "prio": 3,
+   "ord": 2096,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einnehmen. Nehmen Sie die Tabletten nach dem Essen ein."
+    }
+   ]
+  },
+  {
+   "key": "t6aec5962",
+   "prio": 3,
+   "ord": 2097,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich fühlen. Ich fühle mich heute nicht gut."
+    }
+   ]
+  },
+  {
+   "key": "te1d97c10",
+   "prio": 3,
+   "ord": 2098,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich erholen. Erholen Sie sich gut von der Operation!"
+    }
+   ]
+  },
+  {
+   "key": "t379184fd",
+   "prio": 3,
+   "ord": 2099,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "krank. Ich bin seit Montag krank."
+    }
+   ]
+  },
+  {
+   "key": "t129eb890",
+   "prio": 3,
+   "ord": 2100,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verletzt. Bei dem Unfall wurde niemand verletzt."
+    }
+   ]
+  },
+  {
+   "key": "t35a993aa",
+   "prio": 3,
+   "ord": 2101,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Termin machen. Ich möchte einen Termin beim Zahnarzt machen."
+    }
+   ]
+  },
+  {
+   "key": "t5e501660",
+   "prio": 3,
+   "ord": 2102,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Fieber messen. Haben Sie schon Fieber gemessen?"
+    }
+   ]
+  },
+  {
+   "key": "tc95a5b86",
+   "prio": 3,
+   "ord": 2103,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "im Bett bleiben. Bleiben Sie zwei Tage im Bett."
+    }
+   ]
+  },
+  {
+   "key": "t6e54baed",
+   "prio": 3,
+   "ord": 2104,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Blut abnehmen. Die Ärztin nimmt mir Blut ab."
+    }
+   ]
+  },
+  {
+   "key": "t20ea61f4",
+   "prio": 3,
+   "ord": 2105,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gute Besserung wünschen. Ich wünsche Ihnen gute Besserung!"
+    }
+   ]
+  },
+  {
+   "key": "t36fd32c9",
+   "prio": 3,
+   "ord": 2106,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kita. Unsere Tochter geht seit Mai in die Kita."
+    }
+   ]
+  },
+  {
+   "key": "t33d67ab8",
+   "prio": 3,
+   "ord": 2107,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kindergarten. Im Kindergarten spielen die Kinder viel draußen."
+    }
+   ]
+  },
+  {
+   "key": "t0ed2cc3a",
+   "prio": 3,
+   "ord": 2108,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kita-Platz. Wir suchen dringend einen Kita-Platz."
+    }
+   ]
+  },
+  {
+   "key": "t99eba2b6",
+   "prio": 3,
+   "ord": 2109,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Erzieherin. Die Erzieherin hat heute Mittag angerufen."
+    }
+   ]
+  },
+  {
+   "key": "te309a27e",
+   "prio": 3,
+   "ord": 2110,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Grundschule. Unser Sohn kommt im Sommer in die Grundschule."
+    }
+   ]
+  },
+  {
+   "key": "t23a94e87",
+   "prio": 3,
+   "ord": 2111,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Lehrer. Der Lehrer möchte mit uns sprechen."
+    }
+   ]
+  },
+  {
+   "key": "t4b4ac782",
+   "prio": 3,
+   "ord": 2112,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Elternabend. Der Elternabend ist am Donnerstag um neunzehn Uhr."
+    }
+   ]
+  },
+  {
+   "key": "t3a7f34db",
+   "prio": 3,
+   "ord": 2113,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Zeugnis. Vor den Sommerferien gibt es Zeugnisse."
+    }
+   ]
+  },
+  {
+   "key": "tc98d5c88",
+   "prio": 3,
+   "ord": 2114,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Hausaufgabe. Die Hausaufgaben sind heute schwer."
+    }
+   ]
+  },
+  {
+   "key": "tcd501b35",
+   "prio": 3,
+   "ord": 2115,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Klasse. Meine Tochter geht in die dritte Klasse."
+    }
+   ]
+  },
+  {
+   "key": "t15e6ed00",
+   "prio": 3,
+   "ord": 2116,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Schuljahr. Das neue Schuljahr beginnt nach den Sommerferien."
+    }
+   ]
+  },
+  {
+   "key": "t88334920",
+   "prio": 3,
+   "ord": 2117,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ferien. In den Ferien besuchen wir meine Schwester."
+    }
+   ]
+  },
+  {
+   "key": "t371a4873",
+   "prio": 3,
+   "ord": 2118,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ausflug. Die Klasse macht morgen einen Ausflug in den Zoo."
+    }
+   ]
+  },
+  {
+   "key": "tb6765266",
+   "prio": 3,
+   "ord": 2119,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Entschuldigung. Ich schreibe eine Entschuldigung für die Schule."
+    }
+   ]
+  },
+  {
+   "key": "tb760affb",
+   "prio": 3,
+   "ord": 2120,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Betreuung. Die Betreuung dauert bis sechzehn Uhr."
+    }
+   ]
+  },
+  {
+   "key": "taa807595",
+   "prio": 3,
+   "ord": 2121,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "abholen. Ich hole die Kinder um fünfzehn Uhr ab."
+    }
+   ]
+  },
+  {
+   "key": "t706c336f",
+   "prio": 3,
+   "ord": 2122,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "anmelden. Wir haben unseren Sohn in der Schule angemeldet."
+    }
+   ]
+  },
+  {
+   "key": "te48c98d0",
+   "prio": 3,
+   "ord": 2123,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erziehen. Wir erziehen unsere Kinder zweisprachig."
+    }
+   ]
+  },
+  {
+   "key": "tb6382b0c",
+   "prio": 3,
+   "ord": 2124,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "fehlen. Mein Sohn hat gestern in der Schule gefehlt."
+    }
+   ]
+  },
+  {
+   "key": "t68e16c72",
+   "prio": 3,
+   "ord": 2125,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich kümmern. Die Oma kümmert sich nachmittags um die Kinder."
+    }
+   ]
+  },
+  {
+   "key": "tf719d1b8",
+   "prio": 3,
+   "ord": 2126,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "pünktlich. Bitte bringen Sie Ihr Kind pünktlich in die Kita."
+    }
+   ]
+  },
+  {
+   "key": "t102c82dc",
+   "prio": 3,
+   "ord": 2127,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schulpflichtig. Ab wann ist mein Kind schulpflichtig?"
+    }
+   ]
+  },
+  {
+   "key": "t4d0d3bdd",
+   "prio": 3,
+   "ord": 2128,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Hausaufgaben machen. Nach dem Essen macht er seine Hausaufgaben."
+    }
+   ]
+  },
+  {
+   "key": "t862415b1",
+   "prio": 3,
+   "ord": 2129,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in die Schule gehen. Meine Tochter geht gern in die Schule."
+    }
+   ]
+  },
+  {
+   "key": "t4ce5162f",
+   "prio": 3,
+   "ord": 2130,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Gespräch vereinbaren. Ich möchte ein Gespräch mit der Lehrerin vereinbaren."
+    }
+   ]
+  },
+  {
+   "key": "t5b39239c",
+   "prio": 3,
+   "ord": 2131,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Bescheid geben. Bitte geben Sie der Kita Bescheid, wenn Ihr Kind krank ist."
+    }
+   ]
+  },
+  {
+   "key": "te48eea59",
+   "prio": 3,
+   "ord": 2132,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "am Elternabend teilnehmen. Ich nehme am Elternabend teil."
+    }
+   ]
+  },
+  {
+   "key": "tdc72d8ca",
+   "prio": 3,
+   "ord": 2133,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Geschäft. Das Geschäft öffnet um neun Uhr."
+    }
+   ]
+  },
+  {
+   "key": "t16b18d21",
+   "prio": 3,
+   "ord": 2134,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Angebot. Diese Woche ist Kaffee im Angebot."
+    }
+   ]
+  },
+  {
+   "key": "tca47e518",
+   "prio": 3,
+   "ord": 2135,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kassenbon. Bitte heben Sie den Kassenbon auf."
+    }
+   ]
+  },
+  {
+   "key": "te32ddbb4",
+   "prio": 3,
+   "ord": 2136,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kasse. Bitte zahlen Sie vorne an der Kasse."
+    }
+   ]
+  },
+  {
+   "key": "td39456ec",
+   "prio": 3,
+   "ord": 2137,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Bargeld. Haben Sie Bargeld dabei?"
+    }
+   ]
+  },
+  {
+   "key": "tccd1e991",
+   "prio": 3,
+   "ord": 2138,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die EC-Karte. Kann ich mit EC-Karte bezahlen?"
+    }
+   ]
+  },
+  {
+   "key": "te56268f7",
+   "prio": 3,
+   "ord": 2139,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Konto. Das Geld ist schon auf meinem Konto."
+    }
+   ]
+  },
+  {
+   "key": "tca063114",
+   "prio": 3,
+   "ord": 2140,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Rechnung. Die Rechnung kommt per Post."
+    }
+   ]
+  },
+  {
+   "key": "t497b3ae6",
+   "prio": 3,
+   "ord": 2141,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Umtausch. Ein Umtausch ist nur mit Kassenbon möglich."
+    }
+   ]
+  },
+  {
+   "key": "tc575d2d2",
+   "prio": 3,
+   "ord": 2142,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Garantie. Die Waschmaschine hat drei Jahre Garantie."
+    }
+   ]
+  },
+  {
+   "key": "tc87294ce",
+   "prio": 3,
+   "ord": 2143,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Größe. Haben Sie die Hose auch in Größe vierzig?"
+    }
+   ]
+  },
+  {
+   "key": "td41d22b4",
+   "prio": 3,
+   "ord": 2144,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Lieferung. Die Lieferung kommt morgen Vormittag."
+    }
+   ]
+  },
+  {
+   "key": "t806396b1",
+   "prio": 3,
+   "ord": 2145,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Gebühr. Für das Konto zahle ich keine Gebühr."
+    }
+   ]
+  },
+  {
+   "key": "ta7f897ab",
+   "prio": 3,
+   "ord": 2146,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Kleingeld. Ich habe leider kein Kleingeld."
+    }
+   ]
+  },
+  {
+   "key": "t716e36b2",
+   "prio": 3,
+   "ord": 2147,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bezahlen. Ich bezahle mit Karte."
+    }
+   ]
+  },
+  {
+   "key": "t9ba22c99",
+   "prio": 3,
+   "ord": 2148,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umtauschen. Ich möchte die Schuhe umtauschen."
+    }
+   ]
+  },
+  {
+   "key": "t9781fb66",
+   "prio": 3,
+   "ord": 2149,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "anprobieren. Kann ich die Jacke anprobieren?"
+    }
+   ]
+  },
+  {
+   "key": "t10231c59",
+   "prio": 3,
+   "ord": 2150,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sparen. Wir sparen für ein neues Auto."
+    }
+   ]
+  },
+  {
+   "key": "t3cb8adf6",
+   "prio": 3,
+   "ord": 2151,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ausgeben. Wie viel Geld gibst du im Monat für Essen aus?"
+    }
+   ]
+  },
+  {
+   "key": "t2adff2b8",
+   "prio": 3,
+   "ord": 2152,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "günstig. Auf dem Markt ist Obst oft günstiger."
+    }
+   ]
+  },
+  {
+   "key": "t2fd7f00f",
+   "prio": 3,
+   "ord": 2153,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kaputt. Der Toaster war schon beim Kauf kaputt."
+    }
+   ]
+  },
+  {
+   "key": "t77cc7f9c",
+   "prio": 3,
+   "ord": 2154,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Konto eröffnen. Für den Lohn muss ich ein Konto eröffnen."
+    }
+   ]
+  },
+  {
+   "key": "tb50ee903",
+   "prio": 3,
+   "ord": 2155,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Geld abheben. Ich hebe am Automaten fünfzig Euro ab."
+    }
+   ]
+  },
+  {
+   "key": "t8283ab9a",
+   "prio": 3,
+   "ord": 2156,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Raten zahlen. Den Kühlschrank kann man in Raten zahlen."
+    }
+   ]
+  },
+  {
+   "key": "td538ab35",
+   "prio": 3,
+   "ord": 2157,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Rechnung bezahlen. Bitte bezahlen Sie die Rechnung innerhalb von vierzehn Tagen."
+    }
+   ]
+  },
+  {
+   "key": "t5758e3d6",
+   "prio": 3,
+   "ord": 2158,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Geld zurückbekommen. Bekomme ich das Geld zurück?"
+    }
+   ]
+  },
+  {
+   "key": "t9452ae18",
+   "prio": 3,
+   "ord": 2159,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Haltestelle. Die Haltestelle ist direkt vor dem Haus."
+    }
+   ]
+  },
+  {
+   "key": "t461b5827",
+   "prio": 3,
+   "ord": 2160,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Fahrkarte. Die Fahrkarte kaufen Sie am Automaten oder in der App."
+    }
+   ]
+  },
+  {
+   "key": "t90ea97c3",
+   "prio": 3,
+   "ord": 2161,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Gleis. Der Zug fährt heute von Gleis fünf ab."
+    }
+   ]
+  },
+  {
+   "key": "tb46fa50f",
+   "prio": 3,
+   "ord": 2162,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Verspätung. Der Zug hat zwanzig Minuten Verspätung."
+    }
+   ]
+  },
+  {
+   "key": "t96065989",
+   "prio": 3,
+   "ord": 2163,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Anschluss. Der Anschluss in Hamm ist sehr knapp."
+    }
+   ]
+  },
+  {
+   "key": "t7d92f150",
+   "prio": 3,
+   "ord": 2164,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Abfahrt. Die Abfahrt ist um Viertel nach acht."
+    }
+   ]
+  },
+  {
+   "key": "tf39f8125",
+   "prio": 3,
+   "ord": 2165,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ankunft. Die Ankunft ist für zehn Uhr geplant."
+    }
+   ]
+  },
+  {
+   "key": "tb7a22fa6",
+   "prio": 3,
+   "ord": 2166,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Führerschein. Ist mein Führerschein aus der Heimat hier gültig?"
+    }
+   ]
+  },
+  {
+   "key": "tc74e6ab1",
+   "prio": 3,
+   "ord": 2167,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ampel. An der Ampel müssen Sie links abbiegen."
+    }
+   ]
+  },
+  {
+   "key": "t2aab231c",
+   "prio": 3,
+   "ord": 2168,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Baustelle. Wegen einer Baustelle fährt der Bus heute anders."
+    }
+   ]
+  },
+  {
+   "key": "t80c2fba1",
+   "prio": 3,
+   "ord": 2169,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Gepäck. Wie viel Gepäck darf ich mitnehmen?"
+    }
+   ]
+  },
+  {
+   "key": "t5c48251f",
+   "prio": 3,
+   "ord": 2170,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Unterkunft. Wir suchen eine günstige Unterkunft am Meer."
+    }
+   ]
+  },
+  {
+   "key": "t578f252a",
+   "prio": 3,
+   "ord": 2171,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Stau. Auf der Autobahn war ein langer Stau."
+    }
+   ]
+  },
+  {
+   "key": "t9445fa7d",
+   "prio": 3,
+   "ord": 2172,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Deutschlandticket. Mit dem Deutschlandticket fahre ich mit Bus und Bahn."
+    }
+   ]
+  },
+  {
+   "key": "tc0a634ab",
+   "prio": 3,
+   "ord": 2173,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umsteigen. In Duisburg müssen Sie umsteigen."
+    }
+   ]
+  },
+  {
+   "key": "tb3db4722",
+   "prio": 3,
+   "ord": 2174,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "abfahren. Der Bus ist gerade abgefahren."
+    }
+   ]
+  },
+  {
+   "key": "t408b5a97",
+   "prio": 3,
+   "ord": 2175,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ankommen. Wann kommt der Zug in Berlin an?"
+    }
+   ]
+  },
+  {
+   "key": "t929a2b2b",
+   "prio": 3,
+   "ord": 2176,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verpassen. Ich habe den letzten Bus verpasst."
+    }
+   ]
+  },
+  {
+   "key": "t56254dfb",
+   "prio": 3,
+   "ord": 2177,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "buchen. Wir haben die Reise im Internet gebucht."
+    }
+   ]
+  },
+  {
+   "key": "t5d06e8b4",
+   "prio": 3,
+   "ord": 2178,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "direkt. Gibt es eine direkte Verbindung nach Hamburg?"
+    }
+   ]
+  },
+  {
+   "key": "t648f0c59",
+   "prio": 3,
+   "ord": 2179,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Führerschein machen. Ich mache gerade den Führerschein."
+    }
+   ]
+  },
+  {
+   "key": "t9d6345da",
+   "prio": 3,
+   "ord": 2180,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in den Bus einsteigen. Steigen Sie bitte vorne in den Bus ein."
+    }
+   ]
+  },
+  {
+   "key": "taa9b555d",
+   "prio": 3,
+   "ord": 2181,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Urlaub machen. Im Sommer machen wir Urlaub an der Ostsee."
+    }
+   ]
+  },
+  {
+   "key": "t22d2b689",
+   "prio": 3,
+   "ord": 2182,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Koffer packen. Hast du schon den Koffer gepackt?"
+    }
+   ]
+  },
+  {
+   "key": "t3e348acd",
+   "prio": 3,
+   "ord": 2183,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mit Verspätung ankommen. Der Zug ist mit zehn Minuten Verspätung angekommen."
+    }
+   ]
+  },
+  {
+   "key": "ta28d5480",
+   "prio": 3,
+   "ord": 2184,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Freizeit. In meiner Freizeit gehe ich gern spazieren."
+    }
+   ]
+  },
+  {
+   "key": "t83b6bc1e",
+   "prio": 3,
+   "ord": 2185,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Verein. Mein Sohn spielt Fußball im Verein."
+    }
+   ]
+  },
+  {
+   "key": "ta094c87a",
+   "prio": 3,
+   "ord": 2186,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Fitnessstudio. Ich gehe zweimal pro Woche ins Fitnessstudio."
+    }
+   ]
+  },
+  {
+   "key": "tc34f40aa",
+   "prio": 3,
+   "ord": 2187,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Kino. Am Wochenende gehen wir ins Kino."
+    }
+   ]
+  },
+  {
+   "key": "t38d69e02",
+   "prio": 3,
+   "ord": 2188,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Veranstaltung. Die Veranstaltung beginnt um achtzehn Uhr."
+    }
+   ]
+  },
+  {
+   "key": "taba5412a",
+   "prio": 3,
+   "ord": 2189,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Volkshochschule. An der Volkshochschule gibt es viele Kurse."
+    }
+   ]
+  },
+  {
+   "key": "tda32212f",
+   "prio": 3,
+   "ord": 2190,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Kurs. Der Kurs findet montags und mittwochs statt."
+    }
+   ]
+  },
+  {
+   "key": "tbc1d73a5",
+   "prio": 3,
+   "ord": 2191,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Lehrkraft. Die Lehrkraft erklärt die Grammatik noch einmal."
+    }
+   ]
+  },
+  {
+   "key": "t6e774953",
+   "prio": 3,
+   "ord": 2192,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Prüfung. Die Prüfung ist am Samstag."
+    }
+   ]
+  },
+  {
+   "key": "tb2f656dc",
+   "prio": 3,
+   "ord": 2193,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Pause. Die Pause dauert fünfzehn Minuten."
+    }
+   ]
+  },
+  {
+   "key": "t3eb9aad2",
+   "prio": 3,
+   "ord": 2194,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Wörterbuch. Ich schlage das Wort im Wörterbuch nach."
+    }
+   ]
+  },
+  {
+   "key": "te499486a",
+   "prio": 3,
+   "ord": 2195,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Anwesenheit. Die Anwesenheit wird jeden Tag kontrolliert."
+    }
+   ]
+  },
+  {
+   "key": "t4dfbd8fe",
+   "prio": 3,
+   "ord": 2196,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Zertifikat. Nach der Prüfung bekommen Sie ein Zertifikat."
+    }
+   ]
+  },
+  {
+   "key": "tf1913d7c",
+   "prio": 3,
+   "ord": 2197,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "teilnehmen. Ich nehme an einem Kochkurs teil."
+    }
+   ]
+  },
+  {
+   "key": "t2dbe6d0a",
+   "prio": 3,
+   "ord": 2198,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich anmelden. Ich habe mich für den Kurs angemeldet."
+    }
+   ]
+  },
+  {
+   "key": "t8c6c32ea",
+   "prio": 3,
+   "ord": 2199,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich treffen. Am Sonntag treffe ich mich mit Freunden."
+    }
+   ]
+  },
+  {
+   "key": "t74d067df",
+   "prio": 3,
+   "ord": 2200,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich interessieren. Ich interessiere mich für Musik."
+    }
+   ]
+  },
+  {
+   "key": "t5ef22d60",
+   "prio": 3,
+   "ord": 2201,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wiederholen. Können Sie das bitte wiederholen?"
+    }
+   ]
+  },
+  {
+   "key": "t34152d3d",
+   "prio": 3,
+   "ord": 2202,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bestehen. Ich habe die Prüfung bestanden!"
+    }
+   ]
+  },
+  {
+   "key": "t5c7c031d",
+   "prio": 3,
+   "ord": 2203,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kostenlos. Der Eintritt ist kostenlos."
+    }
+   ]
+  },
+  {
+   "key": "tb6433cd3",
+   "prio": 3,
+   "ord": 2204,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Sport treiben. Ich treibe gern Sport."
+    }
+   ]
+  },
+  {
+   "key": "t7c06453d",
+   "prio": 3,
+   "ord": 2205,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Pause machen. Lass uns eine kurze Pause machen."
+    }
+   ]
+  },
+  {
+   "key": "t965f0b92",
+   "prio": 3,
+   "ord": 2206,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Prüfung machen. Am Ende des Kurses machen wir eine Prüfung."
+    }
+   ]
+  },
+  {
+   "key": "tfd2b9b3a",
+   "prio": 3,
+   "ord": 2207,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Spaß machen. Der Kurs macht mir viel Spaß."
+    }
+   ]
+  },
+  {
+   "key": "t4032b5db",
+   "prio": 3,
+   "ord": 2208,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Zeit haben. Hast du am Wochenende Zeit?"
+    }
+   ]
+  },
+  {
+   "key": "ta8675543",
+   "prio": 2,
+   "ord": 2209,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Führungskraft"
+    }
+   ]
+  },
+  {
+   "key": "teefc77df",
+   "prio": 3,
+   "ord": 2210,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Führungskraft. Als Führungskraft muss sie auch unbequeme Entscheidungen vertreten."
+    }
+   ]
+  },
+  {
+   "key": "t1ee1c4ab",
+   "prio": 2,
+   "ord": 2211,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Zielvereinbarung"
+    }
+   ]
+  },
+  {
+   "key": "t50d15e0f",
+   "prio": 3,
+   "ord": 2212,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Zielvereinbarung. In der Zielvereinbarung ist festgehalten, welche Projekte bis zum Jahresende abgeschlossen sein sollen."
+    }
+   ]
+  },
+  {
+   "key": "t5eee63ff",
+   "prio": 2,
+   "ord": 2213,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Umstrukturierung"
+    }
+   ]
+  },
+  {
+   "key": "t888ac519",
+   "prio": 3,
+   "ord": 2214,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Umstrukturierung. Im Zuge der Umstrukturierung wurden zwei Abteilungen zusammengelegt."
+    }
+   ]
+  },
+  {
+   "key": "t06eab3fe",
+   "prio": 2,
+   "ord": 2215,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Werdegang"
+    }
+   ]
+  },
+  {
+   "key": "t92b2b303",
+   "prio": 3,
+   "ord": 2216,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Werdegang. Ihr beruflicher Werdegang verlief alles andere als geradlinig."
+    }
+   ]
+  },
+  {
+   "key": "t15761a62",
+   "prio": 2,
+   "ord": 2217,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Befugnis"
+    }
+   ]
+  },
+  {
+   "key": "t3f762324",
+   "prio": 3,
+   "ord": 2218,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Befugnis. Für Ausgaben in dieser Höhe fehlt mir die Befugnis."
+    }
+   ]
+  },
+  {
+   "key": "t27d21673",
+   "prio": 2,
+   "ord": 2219,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Fusion"
+    }
+   ]
+  },
+  {
+   "key": "t869db5ca",
+   "prio": 3,
+   "ord": 2220,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Fusion. Nach der Fusion der beiden Konzerne fielen zahlreiche Stellen weg."
+    }
+   ]
+  },
+  {
+   "key": "tb061e01b",
+   "prio": 2,
+   "ord": 2221,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Fluktuation"
+    }
+   ]
+  },
+  {
+   "key": "tefcd8a9d",
+   "prio": 3,
+   "ord": 2222,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Fluktuation. Die hohe Fluktuation im Team deutet auf Probleme in der Führung hin."
+    }
+   ]
+  },
+  {
+   "key": "t54ef5459",
+   "prio": 2,
+   "ord": 2223,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Eigenverantwortung"
+    }
+   ]
+  },
+  {
+   "key": "tc7c51d1c",
+   "prio": 3,
+   "ord": 2224,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Eigenverantwortung. Die Teams arbeiten weitgehend in Eigenverantwortung."
+    }
+   ]
+  },
+  {
+   "key": "t3ed48a4e",
+   "prio": 2,
+   "ord": 2225,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Zielkonflikt"
+    }
+   ]
+  },
+  {
+   "key": "t4f688fb7",
+   "prio": 3,
+   "ord": 2226,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Zielkonflikt. Zwischen Kostensenkung und Qualität besteht ein klassischer Zielkonflikt."
+    }
+   ]
+  },
+  {
+   "key": "t2f618f48",
+   "prio": 2,
+   "ord": 2227,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Wertschätzung"
+    }
+   ]
+  },
+  {
+   "key": "t38479a0d",
+   "prio": 3,
+   "ord": 2228,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Wertschätzung. Viele Beschäftigte vermissen die Wertschätzung ihrer Vorgesetzten."
+    }
+   ]
+  },
+  {
+   "key": "td276bc0c",
+   "prio": 2,
+   "ord": 2229,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kernkompetenz"
+    }
+   ]
+  },
+  {
+   "key": "t91997d28",
+   "prio": 3,
+   "ord": 2230,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kernkompetenz. Die Beratung von Privatkunden gehört zu unseren Kernkompetenzen."
+    }
+   ]
+  },
+  {
+   "key": "teb5af215",
+   "prio": 2,
+   "ord": 2231,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Belegschaft"
+    }
+   ]
+  },
+  {
+   "key": "t086d86db",
+   "prio": 3,
+   "ord": 2232,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Belegschaft. Die Belegschaft wurde erst nach der Entscheidung informiert."
+    }
+   ]
+  },
+  {
+   "key": "t30a60325",
+   "prio": 2,
+   "ord": 2233,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "delegieren"
+    }
+   ]
+  },
+  {
+   "key": "ta00645be",
+   "prio": 3,
+   "ord": 2234,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "delegieren. Wer alles selbst erledigen will, statt Aufgaben zu delegieren, ist schnell überlastet."
+    }
+   ]
+  },
+  {
+   "key": "tf16d8bf6",
+   "prio": 2,
+   "ord": 2235,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "priorisieren"
+    }
+   ]
+  },
+  {
+   "key": "tb4eee86e",
+   "prio": 3,
+   "ord": 2236,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "priorisieren. Bei knappen Mitteln müssen wir die Projekte klar priorisieren."
+    }
+   ]
+  },
+  {
+   "key": "t7e3d785c",
+   "prio": 2,
+   "ord": 2237,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich behaupten"
+    }
+   ]
+  },
+  {
+   "key": "tdcec3304",
+   "prio": 3,
+   "ord": 2238,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich behaupten. Das kleine Unternehmen konnte sich gegen die großen Konkurrenten behaupten."
+    }
+   ]
+  },
+  {
+   "key": "t25df10af",
+   "prio": 2,
+   "ord": 2239,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "veranlassen"
+    }
+   ]
+  },
+  {
+   "key": "t97837b6d",
+   "prio": 3,
+   "ord": 2240,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "veranlassen. Die Geschäftsführung hat eine interne Prüfung veranlasst."
+    }
+   ]
+  },
+  {
+   "key": "t99d92faa",
+   "prio": 2,
+   "ord": 2241,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "honorieren"
+    }
+   ]
+  },
+  {
+   "key": "t80ebe2f9",
+   "prio": 3,
+   "ord": 2242,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "honorieren. Der zusätzliche Einsatz des Teams wurde mit einer Prämie honoriert."
+    }
+   ]
+  },
+  {
+   "key": "t3f46413d",
+   "prio": 2,
+   "ord": 2243,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zielführend"
+    }
+   ]
+  },
+  {
+   "key": "t5fe9b91b",
+   "prio": 3,
+   "ord": 2244,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zielführend. Ständige Kontrollen sind in diesem Fall nicht zielführend."
+    }
+   ]
+  },
+  {
+   "key": "td521533e",
+   "prio": 2,
+   "ord": 2245,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unabdingbar"
+    }
+   ]
+  },
+  {
+   "key": "tf1ecf557",
+   "prio": 3,
+   "ord": 2246,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unabdingbar. Verhandlungssicheres Englisch ist für diese Position unabdingbar."
+    }
+   ]
+  },
+  {
+   "key": "t6f409dc9",
+   "prio": 2,
+   "ord": 2247,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ausgelastet"
+    }
+   ]
+  },
+  {
+   "key": "t945b55b1",
+   "prio": 3,
+   "ord": 2248,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ausgelastet. Unsere Werkstatt ist bis Ende März voll ausgelastet."
+    }
+   ]
+  },
+  {
+   "key": "taf72663f",
+   "prio": 2,
+   "ord": 2249,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rechenschaft"
+    }
+   ]
+  },
+  {
+   "key": "t44bf8e18",
+   "prio": 3,
+   "ord": 2250,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rechenschaft ablegen. Der Vorstand muss gegenüber den Aktionären über die Verluste Rechenschaft ablegen."
+    }
+   ]
+  },
+  {
+   "key": "tbfd85ccf",
+   "prio": 2,
+   "ord": 2251,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Bilanz"
+    }
+   ]
+  },
+  {
+   "key": "t3e3d510c",
+   "prio": 3,
+   "ord": 2252,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Bilanz ziehen. Nach einem Jahr zog die Projektleiterin eine positive Bilanz."
+    }
+   ]
+  },
+  {
+   "key": "t4c54618a",
+   "prio": 2,
+   "ord": 2253,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Weichen"
+    }
+   ]
+  },
+  {
+   "key": "t7843331e",
+   "prio": 3,
+   "ord": 2254,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Weichen stellen. Mit der Fusion wurden die Weichen für die Zukunft gestellt."
+    }
+   ]
+  },
+  {
+   "key": "te24d84c6",
+   "prio": 2,
+   "ord": 2255,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rückendeckung"
+    }
+   ]
+  },
+  {
+   "key": "t60849482",
+   "prio": 3,
+   "ord": 2256,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rückendeckung geben. Die Chefin gab ihrem Team in dem Konflikt volle Rückendeckung."
+    }
+   ]
+  },
+  {
+   "key": "t7f04ad6a",
+   "prio": 2,
+   "ord": 2257,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "jemanden in die Pflicht"
+    }
+   ]
+  },
+  {
+   "key": "t923f7c6f",
+   "prio": 3,
+   "ord": 2258,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "jemanden in die Pflicht nehmen. Die Geschäftsführung will die Abteilungsleitungen stärker in die Pflicht nehmen."
+    }
+   ]
+  },
+  {
+   "key": "t37e3dbd8",
+   "prio": 2,
+   "ord": 2259,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Hypothese"
+    }
+   ]
+  },
+  {
+   "key": "t987d7647",
+   "prio": 3,
+   "ord": 2260,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Hypothese. Die Hypothese ließ sich durch die Messungen nicht bestätigen."
+    }
+   ]
+  },
+  {
+   "key": "t8edd76b6",
+   "prio": 2,
+   "ord": 2261,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Stichprobe"
+    }
+   ]
+  },
+  {
+   "key": "t131dee6d",
+   "prio": 3,
+   "ord": 2262,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Stichprobe. Die Stichprobe umfasste rund zweitausend Personen."
+    }
+   ]
+  },
+  {
+   "key": "t0caa6a4c",
+   "prio": 2,
+   "ord": 2263,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Versuchsanordnung"
+    }
+   ]
+  },
+  {
+   "key": "t5bb5462b",
+   "prio": 3,
+   "ord": 2264,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Versuchsanordnung. Erst eine veränderte Versuchsanordnung lieferte verlässliche Daten."
+    }
+   ]
+  },
+  {
+   "key": "t4e96e6b2",
+   "prio": 2,
+   "ord": 2265,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Befund"
+    }
+   ]
+  },
+  {
+   "key": "t0a27e72c",
+   "prio": 3,
+   "ord": 2266,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Befund. Die Befunde der Studie widersprechen früheren Annahmen."
+    }
+   ]
+  },
+  {
+   "key": "t4854e3ce",
+   "prio": 2,
+   "ord": 2267,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Fachzeitschrift"
+    }
+   ]
+  },
+  {
+   "key": "t82cf33ee",
+   "prio": 3,
+   "ord": 2268,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Fachzeitschrift. Ihr Aufsatz erscheint im Frühjahr in einer renommierten Fachzeitschrift."
+    }
+   ]
+  },
+  {
+   "key": "td4539e21",
+   "prio": 2,
+   "ord": 2269,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Korrelation"
+    }
+   ]
+  },
+  {
+   "key": "t0b36aa93",
+   "prio": 3,
+   "ord": 2270,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Korrelation. Eine Korrelation zwischen zwei Werten beweist noch keinen ursächlichen Zusammenhang."
+    }
+   ]
+  },
+  {
+   "key": "t91cbe960",
+   "prio": 2,
+   "ord": 2271,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kausalität"
+    }
+   ]
+  },
+  {
+   "key": "t3ab442b6",
+   "prio": 3,
+   "ord": 2272,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kausalität. Ob hier wirklich Kausalität vorliegt, ist umstritten."
+    }
+   ]
+  },
+  {
+   "key": "t0ab05d6e",
+   "prio": 2,
+   "ord": 2273,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Forschungsstand"
+    }
+   ]
+  },
+  {
+   "key": "t03171646",
+   "prio": 3,
+   "ord": 2274,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Forschungsstand. Nach dem aktuellen Forschungsstand ist das Risiko gering."
+    }
+   ]
+  },
+  {
+   "key": "t491173be",
+   "prio": 2,
+   "ord": 2275,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Methodik"
+    }
+   ]
+  },
+  {
+   "key": "t12d936f3",
+   "prio": 3,
+   "ord": 2276,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Methodik. Kritiker bemängeln die Methodik der Untersuchung."
+    }
+   ]
+  },
+  {
+   "key": "t64c651c9",
+   "prio": 2,
+   "ord": 2277,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Prämisse"
+    }
+   ]
+  },
+  {
+   "key": "tb74d1005",
+   "prio": 3,
+   "ord": 2278,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Prämisse. Die gesamte Argumentation beruht auf einer fragwürdigen Prämisse."
+    }
+   ]
+  },
+  {
+   "key": "t452afdbf",
+   "prio": 2,
+   "ord": 2279,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Phänomen"
+    }
+   ]
+  },
+  {
+   "key": "tadfde6c1",
+   "prio": 3,
+   "ord": 2280,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Phänomen. Das Phänomen ist seit Langem bekannt, aber kaum erforscht."
+    }
+   ]
+  },
+  {
+   "key": "tf4c870f3",
+   "prio": 2,
+   "ord": 2281,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Validität"
+    }
+   ]
+  },
+  {
+   "key": "t96f501c7",
+   "prio": 3,
+   "ord": 2282,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Validität. Die Validität des Tests wurde in mehreren Studien überprüft."
+    }
+   ]
+  },
+  {
+   "key": "t48e9792f",
+   "prio": 2,
+   "ord": 2283,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "belegen"
+    }
+   ]
+  },
+  {
+   "key": "t62fcb2c2",
+   "prio": 3,
+   "ord": 2284,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "belegen. Die Zahlen belegen, dass der Umsatz deutlich gestiegen ist."
+    }
+   ]
+  },
+  {
+   "key": "t559475c7",
+   "prio": 2,
+   "ord": 2285,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "widerlegen"
+    }
+   ]
+  },
+  {
+   "key": "tb9853f86",
+   "prio": 3,
+   "ord": 2286,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "widerlegen. Die neuen Daten widerlegen die bisherige Theorie."
+    }
+   ]
+  },
+  {
+   "key": "tdd93b8f2",
+   "prio": 2,
+   "ord": 2287,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erheben"
+    }
+   ]
+  },
+  {
+   "key": "t7671f845",
+   "prio": 3,
+   "ord": 2288,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erheben. Die Daten wurden zwischen Januar und März erhoben."
+    }
+   ]
+  },
+  {
+   "key": "tda4a1183",
+   "prio": 2,
+   "ord": 2289,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ableiten"
+    }
+   ]
+  },
+  {
+   "key": "tbf1f3b10",
+   "prio": 3,
+   "ord": 2290,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ableiten. Aus den Ergebnissen lassen sich klare Empfehlungen ableiten."
+    }
+   ]
+  },
+  {
+   "key": "tfec700a1",
+   "prio": 2,
+   "ord": 2291,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verifizieren"
+    }
+   ]
+  },
+  {
+   "key": "t5bb7c6a8",
+   "prio": 3,
+   "ord": 2292,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verifizieren. Die Ergebnisse müssen von einem zweiten Labor verifiziert werden."
+    }
+   ]
+  },
+  {
+   "key": "t34f37015",
+   "prio": 2,
+   "ord": 2293,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "empirisch"
+    }
+   ]
+  },
+  {
+   "key": "tbd0e73cc",
+   "prio": 3,
+   "ord": 2294,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "empirisch. Für diese Behauptung gibt es bislang keine empirischen Belege."
+    }
+   ]
+  },
+  {
+   "key": "tb8934848",
+   "prio": 2,
+   "ord": 2295,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "signifikant"
+    }
+   ]
+  },
+  {
+   "key": "taddf13f6",
+   "prio": 3,
+   "ord": 2296,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "signifikant. Zwischen den beiden Gruppen zeigte sich kein signifikanter Unterschied."
+    }
+   ]
+  },
+  {
+   "key": "t38b21e26",
+   "prio": 2,
+   "ord": 2297,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "fundiert"
+    }
+   ]
+  },
+  {
+   "key": "t3f1ffbe4",
+   "prio": 3,
+   "ord": 2298,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "fundiert. Ihre Kritik ist sachlich fundiert."
+    }
+   ]
+  },
+  {
+   "key": "tbf67ddd1",
+   "prio": 2,
+   "ord": 2299,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine These"
+    }
+   ]
+  },
+  {
+   "key": "t89106592",
+   "prio": 3,
+   "ord": 2300,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine These aufstellen. Die Autorin stellt die These auf, dass Langeweile kreativ macht."
+    }
+   ]
+  },
+  {
+   "key": "tdfe78f95",
+   "prio": 2,
+   "ord": 2301,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zu dem Schluss"
+    }
+   ]
+  },
+  {
+   "key": "tc3617abd",
+   "prio": 3,
+   "ord": 2302,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zu dem Schluss kommen. Die Forschenden kommen zu dem Schluss, dass weitere Studien nötig sind."
+    }
+   ]
+  },
+  {
+   "key": "td54bc722",
+   "prio": 2,
+   "ord": 2303,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Aufschluss"
+    }
+   ]
+  },
+  {
+   "key": "tcdd95c18",
+   "prio": 3,
+   "ord": 2304,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Aufschluss geben. Die Funde geben Aufschluss über das Leben in der Steinzeit."
+    }
+   ]
+  },
+  {
+   "key": "tb00f4a6e",
+   "prio": 2,
+   "ord": 2305,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Nachweis"
+    }
+   ]
+  },
+  {
+   "key": "t22d40ea4",
+   "prio": 3,
+   "ord": 2306,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "den Nachweis erbringen. Bisher konnte niemand den Nachweis erbringen, dass das Mittel wirkt."
+    }
+   ]
+  },
+  {
+   "key": "tcae64f1d",
+   "prio": 2,
+   "ord": 2307,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Grundlagenforschung"
+    }
+   ]
+  },
+  {
+   "key": "t933c3676",
+   "prio": 3,
+   "ord": 2308,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Grundlagenforschung betreiben. Das Institut betreibt vor allem Grundlagenforschung."
+    }
+   ]
+  },
+  {
+   "key": "t9fc41d8f",
+   "prio": 2,
+   "ord": 2309,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Teilhabe"
+    }
+   ]
+  },
+  {
+   "key": "t33291d93",
+   "prio": 3,
+   "ord": 2310,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Teilhabe. Barrierefreiheit ist eine Voraussetzung für gesellschaftliche Teilhabe."
+    }
+   ]
+  },
+  {
+   "key": "t42b35d63",
+   "prio": 2,
+   "ord": 2311,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Chancengleichheit"
+    }
+   ]
+  },
+  {
+   "key": "t3138b0fa",
+   "prio": 3,
+   "ord": 2312,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Chancengleichheit. Kostenlose Kitas sollen die Chancengleichheit verbessern."
+    }
+   ]
+  },
+  {
+   "key": "t058479f1",
+   "prio": 2,
+   "ord": 2313,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Spaltung"
+    }
+   ]
+  },
+  {
+   "key": "tba9c233c",
+   "prio": 3,
+   "ord": 2314,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Spaltung. Fachleute warnen vor einer zunehmenden Spaltung der Gesellschaft."
+    }
+   ]
+  },
+  {
+   "key": "tc21d78f1",
+   "prio": 2,
+   "ord": 2315,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Altersarmut"
+    }
+   ]
+  },
+  {
+   "key": "tdb4d8a27",
+   "prio": 3,
+   "ord": 2316,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Altersarmut. Wer lange in Teilzeit arbeitet, ist später eher von Altersarmut bedroht."
+    }
+   ]
+  },
+  {
+   "key": "t080c11a3",
+   "prio": 2,
+   "ord": 2317,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Zusammenhalt"
+    }
+   ]
+  },
+  {
+   "key": "t892fd061",
+   "prio": 3,
+   "ord": 2318,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Zusammenhalt. Vereine stärken den Zusammenhalt in der Nachbarschaft."
+    }
+   ]
+  },
+  {
+   "key": "t4fe4b83d",
+   "prio": 2,
+   "ord": 2319,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Zuwanderung"
+    }
+   ]
+  },
+  {
+   "key": "tedd6e123",
+   "prio": 3,
+   "ord": 2320,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Zuwanderung. Die Stadt ist durch Zuwanderung in den letzten Jahren stark gewachsen."
+    }
+   ]
+  },
+  {
+   "key": "td6043d2f",
+   "prio": 2,
+   "ord": 2321,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Wandel"
+    }
+   ]
+  },
+  {
+   "key": "t5f070a40",
+   "prio": 3,
+   "ord": 2322,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Wandel. Der demografische Wandel verändert den Arbeitsmarkt grundlegend."
+    }
+   ]
+  },
+  {
+   "key": "t8f25b259",
+   "prio": 2,
+   "ord": 2323,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Lobby"
+    }
+   ]
+  },
+  {
+   "key": "tbe032c63",
+   "prio": 3,
+   "ord": 2324,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Lobby. Pflegekräfte haben im Vergleich zur Industrie kaum eine Lobby."
+    }
+   ]
+  },
+  {
+   "key": "t725ed70e",
+   "prio": 2,
+   "ord": 2325,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Bürgerbegehren"
+    }
+   ]
+  },
+  {
+   "key": "t342c9566",
+   "prio": 3,
+   "ord": 2326,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Bürgerbegehren. Nach dem Bürgerbegehren durften die Einwohner selbst über das Einkaufszentrum abstimmen."
+    }
+   ]
+  },
+  {
+   "key": "t6a2baf34",
+   "prio": 2,
+   "ord": 2327,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Legitimität"
+    }
+   ]
+  },
+  {
+   "key": "ta695e58d",
+   "prio": 3,
+   "ord": 2328,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Legitimität. Kritiker bezweifeln die Legitimität der Entscheidung."
+    }
+   ]
+  },
+  {
+   "key": "tf7728c03",
+   "prio": 2,
+   "ord": 2329,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Konsens"
+    }
+   ]
+  },
+  {
+   "key": "t1126a35a",
+   "prio": 3,
+   "ord": 2330,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Konsens. Über das Ziel gab es im Parlament einen breiten Konsens, über den Weg nicht."
+    }
+   ]
+  },
+  {
+   "key": "tf3910e22",
+   "prio": 2,
+   "ord": 2331,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ausgrenzung"
+    }
+   ]
+  },
+  {
+   "key": "t3373bcdc",
+   "prio": 3,
+   "ord": 2332,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ausgrenzung. Langzeitarbeitslosigkeit führt oft zu sozialer Ausgrenzung."
+    }
+   ]
+  },
+  {
+   "key": "tf33a2a56",
+   "prio": 2,
+   "ord": 2333,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich auseinandersetzen"
+    }
+   ]
+  },
+  {
+   "key": "t49e5e4df",
+   "prio": 3,
+   "ord": 2334,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich auseinandersetzen. In ihrem Buch setzt sie sich kritisch mit dem Begriff Heimat auseinander."
+    }
+   ]
+  },
+  {
+   "key": "t358f77b6",
+   "prio": 2,
+   "ord": 2335,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "polarisieren"
+    }
+   ]
+  },
+  {
+   "key": "t2333a186",
+   "prio": 3,
+   "ord": 2336,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "polarisieren. Kaum ein Thema polarisiert so stark wie das Tempolimit auf Autobahnen."
+    }
+   ]
+  },
+  {
+   "key": "tb7b42597",
+   "prio": 2,
+   "ord": 2337,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "benachteiligen"
+    }
+   ]
+  },
+  {
+   "key": "t44a02cf8",
+   "prio": 3,
+   "ord": 2338,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "benachteiligen. Die Regelung benachteiligt Menschen, die kein Smartphone haben."
+    }
+   ]
+  },
+  {
+   "key": "t3dbde6d9",
+   "prio": 2,
+   "ord": 2339,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verankern"
+    }
+   ]
+  },
+  {
+   "key": "t5228d83b",
+   "prio": 3,
+   "ord": 2340,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verankern. Das Recht auf Bildung ist in vielen Verfassungen verankert."
+    }
+   ]
+  },
+  {
+   "key": "t7c05a5a1",
+   "prio": 2,
+   "ord": 2341,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich solidarisieren"
+    }
+   ]
+  },
+  {
+   "key": "t5cb61227",
+   "prio": 3,
+   "ord": 2342,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich solidarisieren. Viele Studierende solidarisierten sich mit den streikenden Pflegekräften."
+    }
+   ]
+  },
+  {
+   "key": "t52e0baea",
+   "prio": 2,
+   "ord": 2343,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umstritten"
+    }
+   ]
+  },
+  {
+   "key": "tedce7c98",
+   "prio": 3,
+   "ord": 2344,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umstritten. Die Reform ist in der Fachwelt nach wie vor umstritten."
+    }
+   ]
+  },
+  {
+   "key": "tccd1dbe1",
+   "prio": 2,
+   "ord": 2345,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mündig"
+    }
+   ]
+  },
+  {
+   "key": "t08f7fbfc",
+   "prio": 3,
+   "ord": 2346,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mündig. Eine Demokratie braucht mündige Bürgerinnen und Bürger."
+    }
+   ]
+  },
+  {
+   "key": "t8aa556f5",
+   "prio": 2,
+   "ord": 2347,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "tiefgreifend"
+    }
+   ]
+  },
+  {
+   "key": "t191d0951",
+   "prio": 3,
+   "ord": 2348,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "tiefgreifend. Die Digitalisierung hat tiefgreifende Folgen für die Arbeitswelt."
+    }
+   ]
+  },
+  {
+   "key": "t0531bd5e",
+   "prio": 2,
+   "ord": 2349,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Partei"
+    }
+   ]
+  },
+  {
+   "key": "t8506f783",
+   "prio": 3,
+   "ord": 2350,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Partei ergreifen. In dem Streit ergriff sie offen Partei für die Mieter."
+    }
+   ]
+  },
+  {
+   "key": "t2fb01ff8",
+   "prio": 2,
+   "ord": 2351,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Missstand"
+    }
+   ]
+  },
+  {
+   "key": "tf7455a6d",
+   "prio": 3,
+   "ord": 2352,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Missstand anprangern. Die Organisation prangert seit Jahren Missstände in der Fleischindustrie an."
+    }
+   ]
+  },
+  {
+   "key": "t52332750",
+   "prio": 2,
+   "ord": 2353,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Gehör"
+    }
+   ]
+  },
+  {
+   "key": "t2fe040e4",
+   "prio": 3,
+   "ord": 2354,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Gehör finden. Mit ihren Anliegen fanden die Eltern bei der Stadt endlich Gehör."
+    }
+   ]
+  },
+  {
+   "key": "tb722cbb1",
+   "prio": 2,
+   "ord": 2355,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Stimmung"
+    }
+   ]
+  },
+  {
+   "key": "t5031dce1",
+   "prio": 3,
+   "ord": 2356,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Stimmung machen. Einige Accounts machen gezielt Stimmung gegen das Projekt."
+    }
+   ]
+  },
+  {
+   "key": "tc36e796f",
+   "prio": 2,
+   "ord": 2357,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "an Bedeutung"
+    }
+   ]
+  },
+  {
+   "key": "te212e544",
+   "prio": 3,
+   "ord": 2358,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "an Bedeutung gewinnen. Das Ehrenamt gewinnt in ländlichen Regionen an Bedeutung."
+    }
+   ]
+  },
+  {
+   "key": "t010f2554",
+   "prio": 2,
+   "ord": 2359,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Emission"
+    }
+   ]
+  },
+  {
+   "key": "t27a36107",
+   "prio": 3,
+   "ord": 2360,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Emission. Das Werk muss seine Emissionen in den nächsten Jahren deutlich senken."
+    }
+   ]
+  },
+  {
+   "key": "t4afacca2",
+   "prio": 2,
+   "ord": 2361,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Artenvielfalt"
+    }
+   ]
+  },
+  {
+   "key": "t3a6d2fb7",
+   "prio": 3,
+   "ord": 2362,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Artenvielfalt. Monokulturen bedrohen die Artenvielfalt."
+    }
+   ]
+  },
+  {
+   "key": "te742f776",
+   "prio": 2,
+   "ord": 2363,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Raubbau"
+    }
+   ]
+  },
+  {
+   "key": "t9e90ffe9",
+   "prio": 3,
+   "ord": 2364,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Raubbau. Der Raubbau an den Wäldern zerstört ganze Lebensräume."
+    }
+   ]
+  },
+  {
+   "key": "tdbd31b27",
+   "prio": 2,
+   "ord": 2365,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Ökosystem"
+    }
+   ]
+  },
+  {
+   "key": "t390f5ee4",
+   "prio": 3,
+   "ord": 2366,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Ökosystem. Schon kleine Temperaturänderungen können ein Ökosystem aus dem Gleichgewicht bringen."
+    }
+   ]
+  },
+  {
+   "key": "t49e49c6a",
+   "prio": 2,
+   "ord": 2367,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Erderwärmung"
+    }
+   ]
+  },
+  {
+   "key": "t19f1ce98",
+   "prio": 3,
+   "ord": 2368,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Erderwärmung. Die Erderwärmung lässt die Gletscher in den Alpen schmelzen."
+    }
+   ]
+  },
+  {
+   "key": "t3d7dfdcf",
+   "prio": 2,
+   "ord": 2369,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Klimabilanz"
+    }
+   ]
+  },
+  {
+   "key": "t4c209c77",
+   "prio": 3,
+   "ord": 2370,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Klimabilanz. Die Firma will die Klimabilanz ihrer Produkte offenlegen."
+    }
+   ]
+  },
+  {
+   "key": "t309277a8",
+   "prio": 2,
+   "ord": 2371,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kreislaufwirtschaft"
+    }
+   ]
+  },
+  {
+   "key": "t3b91e23e",
+   "prio": 3,
+   "ord": 2372,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Kreislaufwirtschaft. In der Kreislaufwirtschaft werden Rohstoffe möglichst lange genutzt."
+    }
+   ]
+  },
+  {
+   "key": "ta5fe7367",
+   "prio": 2,
+   "ord": 2373,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Versiegelung"
+    }
+   ]
+  },
+  {
+   "key": "t48b7a884",
+   "prio": 3,
+   "ord": 2374,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Versiegelung. Die Versiegelung von Flächen erhöht die Gefahr von Überschwemmungen."
+    }
+   ]
+  },
+  {
+   "key": "te7c66f71",
+   "prio": 2,
+   "ord": 2375,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Dürre"
+    }
+   ]
+  },
+  {
+   "key": "tc19a48d2",
+   "prio": 3,
+   "ord": 2376,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Dürre. Die lange Dürre hat einen großen Teil der Ernte vernichtet."
+    }
+   ]
+  },
+  {
+   "key": "t07def6c1",
+   "prio": 2,
+   "ord": 2377,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Verzicht"
+    }
+   ]
+  },
+  {
+   "key": "t108903cd",
+   "prio": 3,
+   "ord": 2378,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Verzicht. Klimaschutz bedeutet nicht nur Verzicht, sondern auch neue Chancen."
+    }
+   ]
+  },
+  {
+   "key": "t5c58eef7",
+   "prio": 2,
+   "ord": 2379,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Energiewende"
+    }
+   ]
+  },
+  {
+   "key": "t2ffe2ff7",
+   "prio": 3,
+   "ord": 2380,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Energiewende. Für die Energiewende braucht es deutlich mehr Stromleitungen."
+    }
+   ]
+  },
+  {
+   "key": "t65407362",
+   "prio": 2,
+   "ord": 2381,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ausbeutung"
+    }
+   ]
+  },
+  {
+   "key": "t987575e1",
+   "prio": 3,
+   "ord": 2382,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Ausbeutung. Die Organisation kämpft gegen die Ausbeutung von Arbeitskräften in der Textilindustrie."
+    }
+   ]
+  },
+  {
+   "key": "t780b4cb7",
+   "prio": 2,
+   "ord": 2383,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eindämmen"
+    }
+   ]
+  },
+  {
+   "key": "t8972ca60",
+   "prio": 3,
+   "ord": 2384,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eindämmen. Strengere Regeln sollen den Plastikmüll im Meer eindämmen."
+    }
+   ]
+  },
+  {
+   "key": "t786941fd",
+   "prio": 2,
+   "ord": 2385,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kompensieren"
+    }
+   ]
+  },
+  {
+   "key": "tb9c4fa59",
+   "prio": 3,
+   "ord": 2386,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kompensieren. Manche Fluggesellschaften bieten an, die Emissionen eines Flugs zu kompensieren."
+    }
+   ]
+  },
+  {
+   "key": "tb8dad7ae",
+   "prio": 2,
+   "ord": 2387,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ausschöpfen"
+    }
+   ]
+  },
+  {
+   "key": "td4de013c",
+   "prio": 3,
+   "ord": 2388,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ausschöpfen. Das Potenzial der Windkraft ist längst nicht ausgeschöpft."
+    }
+   ]
+  },
+  {
+   "key": "t71c3dda9",
+   "prio": 2,
+   "ord": 2389,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "beeinträchtigen"
+    }
+   ]
+  },
+  {
+   "key": "tcc14c887",
+   "prio": 3,
+   "ord": 2390,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "beeinträchtigen. Der Lärm der Autobahn beeinträchtigt die Lebensqualität der Anwohner."
+    }
+   ]
+  },
+  {
+   "key": "t9201b9b0",
+   "prio": 2,
+   "ord": 2391,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umrüsten"
+    }
+   ]
+  },
+  {
+   "key": "t69959f8c",
+   "prio": 3,
+   "ord": 2392,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umrüsten. Die Stadt rüstet ihre Busse auf Elektroantrieb um."
+    }
+   ]
+  },
+  {
+   "key": "t8bb6b43e",
+   "prio": 2,
+   "ord": 2393,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "klimaneutral"
+    }
+   ]
+  },
+  {
+   "key": "tc2e88ab5",
+   "prio": 3,
+   "ord": 2394,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "klimaneutral. Das Unternehmen will in zehn Jahren klimaneutral produzieren."
+    }
+   ]
+  },
+  {
+   "key": "t13e9cf67",
+   "prio": 2,
+   "ord": 2395,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verheerend"
+    }
+   ]
+  },
+  {
+   "key": "t90cf34e5",
+   "prio": 3,
+   "ord": 2396,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verheerend. Die Überschwemmungen hatten verheerende Folgen für die Region."
+    }
+   ]
+  },
+  {
+   "key": "t5b196857",
+   "prio": 2,
+   "ord": 2397,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "irreversibel"
+    }
+   ]
+  },
+  {
+   "key": "t8f81b61b",
+   "prio": 3,
+   "ord": 2398,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "irreversibel. Manche Schäden an der Natur sind irreversibel."
+    }
+   ]
+  },
+  {
+   "key": "t7548f61e",
+   "prio": 2,
+   "ord": 2399,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ressourcen"
+    }
+   ]
+  },
+  {
+   "key": "t183df022",
+   "prio": 3,
+   "ord": 2400,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Ressourcen schonen. Wer Geräte repariert, statt sie zu ersetzen, schont Ressourcen."
+    }
+   ]
+  },
+  {
+   "key": "tc221c77a",
+   "prio": 2,
+   "ord": 2401,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Alarm"
+    }
+   ]
+  },
+  {
+   "key": "ta620e1f7",
+   "prio": 3,
+   "ord": 2402,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Alarm schlagen. Forschende schlagen wegen des Insektensterbens Alarm."
+    }
+   ]
+  },
+  {
+   "key": "t5ff6e16e",
+   "prio": 2,
+   "ord": 2403,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "auf dem Spiel"
+    }
+   ]
+  },
+  {
+   "key": "tbee65b14",
+   "prio": 3,
+   "ord": 2404,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "auf dem Spiel stehen. Für die Küstenregionen steht viel auf dem Spiel."
+    }
+   ]
+  },
+  {
+   "key": "ta062143a",
+   "prio": 2,
+   "ord": 2405,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Mitleidenschaft"
+    }
+   ]
+  },
+  {
+   "key": "t9f272878",
+   "prio": 3,
+   "ord": 2406,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Mitleidenschaft ziehen. Das Hochwasser hat auch die Felder in Mitleidenschaft gezogen."
+    }
+   ]
+  },
+  {
+   "key": "te64f1a73",
+   "prio": 2,
+   "ord": 2407,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Anreize"
+    }
+   ]
+  },
+  {
+   "key": "t440abaea",
+   "prio": 3,
+   "ord": 2408,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Anreize schaffen. Die Regierung will Anreize schaffen, damit mehr Menschen Bahn fahren."
+    }
+   ]
+  },
+  {
+   "key": "tefe00205",
+   "prio": 2,
+   "ord": 2409,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Berichterstattung"
+    }
+   ]
+  },
+  {
+   "key": "t33819e55",
+   "prio": 3,
+   "ord": 2410,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Berichterstattung. Die Berichterstattung über den Prozess war erstaunlich sachlich."
+    }
+   ]
+  },
+  {
+   "key": "te9e1c6e9",
+   "prio": 2,
+   "ord": 2411,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Desinformation"
+    }
+   ]
+  },
+  {
+   "key": "t8d0d8263",
+   "prio": 3,
+   "ord": 2412,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Desinformation. Gezielte Desinformation soll das Vertrauen in Wahlen untergraben."
+    }
+   ]
+  },
+  {
+   "key": "tb505853e",
+   "prio": 2,
+   "ord": 2413,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Filterblase"
+    }
+   ]
+  },
+  {
+   "key": "t066f84e2",
+   "prio": 3,
+   "ord": 2414,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Filterblase. In der eigenen Filterblase begegnet man kaum anderen Meinungen."
+    }
+   ]
+  },
+  {
+   "key": "t5402f431",
+   "prio": 2,
+   "ord": 2415,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Glaubwürdigkeit"
+    }
+   ]
+  },
+  {
+   "key": "t9c3878c8",
+   "prio": 3,
+   "ord": 2416,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Glaubwürdigkeit. Durch den gefälschten Artikel hat die Zeitung viel Glaubwürdigkeit verloren."
+    }
+   ]
+  },
+  {
+   "key": "tc45ce01c",
+   "prio": 2,
+   "ord": 2417,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Einschaltquote"
+    }
+   ]
+  },
+  {
+   "key": "tae89cb66",
+   "prio": 3,
+   "ord": 2418,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Einschaltquote. Trotz hoher Einschaltquoten wurde die Serie abgesetzt."
+    }
+   ]
+  },
+  {
+   "key": "t2b0fda1e",
+   "prio": 2,
+   "ord": 2419,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Leitartikel"
+    }
+   ]
+  },
+  {
+   "key": "t26b2b11b",
+   "prio": 3,
+   "ord": 2420,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Leitartikel. Im Leitartikel kritisiert die Chefredakteurin die Regierung scharf."
+    }
+   ]
+  },
+  {
+   "key": "ta690a105",
+   "prio": 2,
+   "ord": 2421,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Pressefreiheit"
+    }
+   ]
+  },
+  {
+   "key": "tc1c9ace4",
+   "prio": 3,
+   "ord": 2422,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Pressefreiheit. Die Pressefreiheit ist im Grundgesetz garantiert."
+    }
+   ]
+  },
+  {
+   "key": "t66903c7e",
+   "prio": 2,
+   "ord": 2423,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Zensur"
+    }
+   ]
+  },
+  {
+   "key": "taa00abcc",
+   "prio": 3,
+   "ord": 2424,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Zensur. In autoritären Staaten unterliegen Zeitungen einer strengen Zensur."
+    }
+   ]
+  },
+  {
+   "key": "td6f3ebe1",
+   "prio": 2,
+   "ord": 2425,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Algorithmus"
+    }
+   ]
+  },
+  {
+   "key": "t2e2bf71c",
+   "prio": 3,
+   "ord": 2426,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Algorithmus. Der Algorithmus entscheidet, welche Beiträge oben im Feed erscheinen."
+    }
+   ]
+  },
+  {
+   "key": "t819ea8fb",
+   "prio": 2,
+   "ord": 2427,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Deutungshoheit"
+    }
+   ]
+  },
+  {
+   "key": "te2290dcc",
+   "prio": 3,
+   "ord": 2428,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Deutungshoheit. Im Streit um die Reform kämpfen beide Seiten um die Deutungshoheit."
+    }
+   ]
+  },
+  {
+   "key": "ta9746ee0",
+   "prio": 2,
+   "ord": 2429,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Polemik"
+    }
+   ]
+  },
+  {
+   "key": "t862a7558",
+   "prio": 3,
+   "ord": 2430,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Polemik. Statt Argumenten lieferte der Kommentar vor allem Polemik."
+    }
+   ]
+  },
+  {
+   "key": "t25ba673d",
+   "prio": 2,
+   "ord": 2431,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Enthüllung"
+    }
+   ]
+  },
+  {
+   "key": "t58e0ce53",
+   "prio": 3,
+   "ord": 2432,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Enthüllung. Nach den Enthüllungen der Journalisten trat der Minister zurück."
+    }
+   ]
+  },
+  {
+   "key": "tdb5153ce",
+   "prio": 2,
+   "ord": 2433,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "recherchieren"
+    }
+   ]
+  },
+  {
+   "key": "t8e273dbc",
+   "prio": 3,
+   "ord": 2434,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "recherchieren. Das Team hat monatelang zu den Geldflüssen recherchiert."
+    }
+   ]
+  },
+  {
+   "key": "t8aa1ef3a",
+   "prio": 2,
+   "ord": 2435,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "manipulieren"
+    }
+   ]
+  },
+  {
+   "key": "t0de0e0bf",
+   "prio": 3,
+   "ord": 2436,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "manipulieren. Mit KI lassen sich Fotos und Videos täuschend echt manipulieren."
+    }
+   ]
+  },
+  {
+   "key": "t583d755b",
+   "prio": 2,
+   "ord": 2437,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "suggerieren"
+    }
+   ]
+  },
+  {
+   "key": "tbf1adf2b",
+   "prio": 3,
+   "ord": 2438,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "suggerieren. Die Überschrift suggeriert einen Skandal, den es gar nicht gibt."
+    }
+   ]
+  },
+  {
+   "key": "t9ab878c1",
+   "prio": 2,
+   "ord": 2439,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "aufgreifen"
+    }
+   ]
+  },
+  {
+   "key": "tb5599d74",
+   "prio": 3,
+   "ord": 2440,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "aufgreifen. Mehrere Zeitungen griffen das Thema am nächsten Tag auf."
+    }
+   ]
+  },
+  {
+   "key": "ta3dc8821",
+   "prio": 2,
+   "ord": 2441,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "relativieren"
+    }
+   ]
+  },
+  {
+   "key": "t694d38b7",
+   "prio": 3,
+   "ord": 2442,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "relativieren. Der Sprecher versuchte, die umstrittene Aussage zu relativieren."
+    }
+   ]
+  },
+  {
+   "key": "tfd7b0fa8",
+   "prio": 2,
+   "ord": 2443,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "tendenziös"
+    }
+   ]
+  },
+  {
+   "key": "t235bb956",
+   "prio": 3,
+   "ord": 2444,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "tendenziös. Zuschauer warfen dem Sender eine tendenziöse Berichterstattung vor."
+    }
+   ]
+  },
+  {
+   "key": "t99060019",
+   "prio": 2,
+   "ord": 2445,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "reißerisch"
+    }
+   ]
+  },
+  {
+   "key": "tcd9d4387",
+   "prio": 3,
+   "ord": 2446,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "reißerisch. Reißerische Überschriften sollen vor allem Klicks bringen."
+    }
+   ]
+  },
+  {
+   "key": "t6574447b",
+   "prio": 2,
+   "ord": 2447,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unverblümt"
+    }
+   ]
+  },
+  {
+   "key": "t1ff2106c",
+   "prio": 3,
+   "ord": 2448,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unverblümt. Im Interview kritisierte er die Pläne unverblümt."
+    }
+   ]
+  },
+  {
+   "key": "t439934cc",
+   "prio": 2,
+   "ord": 2449,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Schlagzeilen"
+    }
+   ]
+  },
+  {
+   "key": "td3766d5c",
+   "prio": 3,
+   "ord": 2450,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Schlagzeilen machen. Der Skandal machte wochenlang Schlagzeilen."
+    }
+   ]
+  },
+  {
+   "key": "t5ff21e13",
+   "prio": 2,
+   "ord": 2451,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "an die Öffentlichkeit"
+    }
+   ]
+  },
+  {
+   "key": "te4041f35",
+   "prio": 3,
+   "ord": 2452,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "an die Öffentlichkeit gelangen. Das interne Papier gelangte über eine Mitarbeiterin an die Öffentlichkeit."
+    }
+   ]
+  },
+  {
+   "key": "t4e52ef73",
+   "prio": 2,
+   "ord": 2453,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ins Kreuzfeuer"
+    }
+   ]
+  },
+  {
+   "key": "teec31943",
+   "prio": 3,
+   "ord": 2454,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ins Kreuzfeuer geraten. Nach dem Interview geriet die Moderatorin ins Kreuzfeuer der Kritik."
+    }
+   ]
+  },
+  {
+   "key": "t7a1380c1",
+   "prio": 2,
+   "ord": 2455,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Gegendarstellung"
+    }
+   ]
+  },
+  {
+   "key": "t1558ba1d",
+   "prio": 3,
+   "ord": 2456,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "eine Gegendarstellung verlangen. Der Politiker verlangte von der Zeitung eine Gegendarstellung."
+    }
+   ]
+  },
+  {
+   "key": "tf4cedf39",
+   "prio": 2,
+   "ord": 2457,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Quellen"
+    }
+   ]
+  },
+  {
+   "key": "t46a59ff3",
+   "prio": 3,
+   "ord": 2458,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Quellen offenlegen. Die Autorin hat alle Quellen offengelegt."
+    }
+   ]
+  },
+  {
+   "key": "t0435f221",
+   "prio": 2,
+   "ord": 2459,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Verordnung"
+    }
+   ]
+  },
+  {
+   "key": "t105d031e",
+   "prio": 3,
+   "ord": 2460,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Verordnung. Eine neue Verordnung regelt den Einsatz von Drohnen."
+    }
+   ]
+  },
+  {
+   "key": "tc062bec1",
+   "prio": 2,
+   "ord": 2461,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Rechtsgrundlage"
+    }
+   ]
+  },
+  {
+   "key": "t9eed5652",
+   "prio": 3,
+   "ord": 2462,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Rechtsgrundlage. Für die Speicherung der Daten fehlt eine Rechtsgrundlage."
+    }
+   ]
+  },
+  {
+   "key": "t6ca5113f",
+   "prio": 2,
+   "ord": 2463,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ermessensspielraum"
+    }
+   ]
+  },
+  {
+   "key": "t25540b7b",
+   "prio": 3,
+   "ord": 2464,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ermessensspielraum. Die Behörde hat in diesem Fall kaum Ermessensspielraum."
+    }
+   ]
+  },
+  {
+   "key": "td3191c38",
+   "prio": 2,
+   "ord": 2465,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Gutachten"
+    }
+   ]
+  },
+  {
+   "key": "t6446f55e",
+   "prio": 3,
+   "ord": 2466,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "das Gutachten. Ein unabhängiges Gutachten soll die Ursache des Schadens klären."
+    }
+   ]
+  },
+  {
+   "key": "t9b576bbf",
+   "prio": 2,
+   "ord": 2467,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Klage"
+    }
+   ]
+  },
+  {
+   "key": "t72683bc3",
+   "prio": 3,
+   "ord": 2468,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Klage. Die Klage der Anwohner wurde vom Gericht abgewiesen."
+    }
+   ]
+  },
+  {
+   "key": "taa3838cb",
+   "prio": 2,
+   "ord": 2469,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Vergleich"
+    }
+   ]
+  },
+  {
+   "key": "t7e8f3dfa",
+   "prio": 3,
+   "ord": 2470,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Vergleich. Die Parteien einigten sich vor Gericht auf einen Vergleich."
+    }
+   ]
+  },
+  {
+   "key": "te2bba352",
+   "prio": 2,
+   "ord": 2471,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Haftung"
+    }
+   ]
+  },
+  {
+   "key": "t1cc45ab0",
+   "prio": 3,
+   "ord": 2472,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Haftung. Der Vermieter lehnt jede Haftung für den Wasserschaden ab."
+    }
+   ]
+  },
+  {
+   "key": "t8618e201",
+   "prio": 2,
+   "ord": 2473,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Rechtsanspruch"
+    }
+   ]
+  },
+  {
+   "key": "t3d592a5c",
+   "prio": 3,
+   "ord": 2474,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Rechtsanspruch. Eltern haben einen Rechtsanspruch auf einen Kitaplatz für ihr Kind ab dem ersten Geburtstag."
+    }
+   ]
+  },
+  {
+   "key": "t4653a7a2",
+   "prio": 2,
+   "ord": 2475,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Auflage"
+    }
+   ]
+  },
+  {
+   "key": "tda67ee7a",
+   "prio": 3,
+   "ord": 2476,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Auflage. Die Genehmigung wurde nur unter strengen Auflagen erteilt."
+    }
+   ]
+  },
+  {
+   "key": "t1d19055d",
+   "prio": 2,
+   "ord": 2477,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Verjährung"
+    }
+   ]
+  },
+  {
+   "key": "tf853ee50",
+   "prio": 3,
+   "ord": 2478,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Verjährung. Nach Eintritt der Verjährung lässt sich die Forderung nicht mehr durchsetzen."
+    }
+   ]
+  },
+  {
+   "key": "t5614ac9a",
+   "prio": 2,
+   "ord": 2479,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Instanz"
+    }
+   ]
+  },
+  {
+   "key": "t9f65ba29",
+   "prio": 3,
+   "ord": 2480,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Instanz. Das Urteil wurde in zweiter Instanz bestätigt."
+    }
+   ]
+  },
+  {
+   "key": "t54f8ba96",
+   "prio": 2,
+   "ord": 2481,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Rechtsprechung"
+    }
+   ]
+  },
+  {
+   "key": "t285d2f79",
+   "prio": 3,
+   "ord": 2482,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Rechtsprechung. Die Rechtsprechung hat sich in dieser Frage mehrfach geändert."
+    }
+   ]
+  },
+  {
+   "key": "td115a33c",
+   "prio": 2,
+   "ord": 2483,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erlassen"
+    }
+   ]
+  },
+  {
+   "key": "td8abf6e6",
+   "prio": 3,
+   "ord": 2484,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "erlassen. Die Stadt hat eine neue Satzung erlassen."
+    }
+   ]
+  },
+  {
+   "key": "t7aa11203",
+   "prio": 2,
+   "ord": 2485,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "anfechten"
+    }
+   ]
+  },
+  {
+   "key": "t5370fa28",
+   "prio": 3,
+   "ord": 2486,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "anfechten. Der Unternehmer will das Urteil anfechten."
+    }
+   ]
+  },
+  {
+   "key": "t3dd585db",
+   "prio": 2,
+   "ord": 2487,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bewilligen"
+    }
+   ]
+  },
+  {
+   "key": "te2f9a5f5",
+   "prio": 3,
+   "ord": 2488,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "bewilligen. Die Krankenkasse hat die Reha nach langem Warten bewilligt."
+    }
+   ]
+  },
+  {
+   "key": "ta8d23fbb",
+   "prio": 2,
+   "ord": 2489,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "haften"
+    }
+   ]
+  },
+  {
+   "key": "tf0e2cc21",
+   "prio": 3,
+   "ord": 2490,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "haften. Wer haftet für den Schaden am Mietwagen?"
+    }
+   ]
+  },
+  {
+   "key": "td9ebb806",
+   "prio": 2,
+   "ord": 2491,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vorladen"
+    }
+   ]
+  },
+  {
+   "key": "tf05ebce8",
+   "prio": 3,
+   "ord": 2492,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vorladen. Der Zeuge wurde für Dienstag vor Gericht vorgeladen."
+    }
+   ]
+  },
+  {
+   "key": "t5d49da3e",
+   "prio": 2,
+   "ord": 2493,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "rechtskräftig"
+    }
+   ]
+  },
+  {
+   "key": "t42ec4c04",
+   "prio": 3,
+   "ord": 2494,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "rechtskräftig. Das Urteil ist inzwischen rechtskräftig."
+    }
+   ]
+  },
+  {
+   "key": "t2a0af488",
+   "prio": 2,
+   "ord": 2495,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unzulässig"
+    }
+   ]
+  },
+  {
+   "key": "t6a797fbc",
+   "prio": 3,
+   "ord": 2496,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unzulässig. Das Gericht erklärte die Klage für unzulässig."
+    }
+   ]
+  },
+  {
+   "key": "t740b1174",
+   "prio": 2,
+   "ord": 2497,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "rechtswidrig"
+    }
+   ]
+  },
+  {
+   "key": "tf7028dd5",
+   "prio": 3,
+   "ord": 2498,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "rechtswidrig. Das Gericht stufte die Überwachung als rechtswidrig ein."
+    }
+   ]
+  },
+  {
+   "key": "t15cd0786",
+   "prio": 2,
+   "ord": 2499,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Einspruch"
+    }
+   ]
+  },
+  {
+   "key": "tca2a9d53",
+   "prio": 3,
+   "ord": 2500,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Einspruch erheben. Gegen einen Bußgeldbescheid kann man innerhalb von zwei Wochen Einspruch erheben."
+    }
+   ]
+  },
+  {
+   "key": "t55c0c98c",
+   "prio": 2,
+   "ord": 2501,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Urteil"
+    }
+   ]
+  },
+  {
+   "key": "t864ee725",
+   "prio": 3,
+   "ord": 2502,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ein Urteil fällen. Das Gericht wird sein Urteil voraussichtlich im März fällen."
+    }
+   ]
+  },
+  {
+   "key": "t730d81a8",
+   "prio": 2,
+   "ord": 2503,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gegen eine Vorschrift"
+    }
+   ]
+  },
+  {
+   "key": "t1b256b72",
+   "prio": 3,
+   "ord": 2504,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gegen eine Vorschrift verstoßen. Die Firma hat gegen mehrere Vorschriften zum Datenschutz verstoßen."
+    }
+   ]
+  },
+  {
+   "key": "t517f962d",
+   "prio": 2,
+   "ord": 2505,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rechtsmittel"
+    }
+   ]
+  },
+  {
+   "key": "t669fe83b",
+   "prio": 3,
+   "ord": 2506,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rechtsmittel einlegen. Die Verteidigung kündigte an, Rechtsmittel einzulegen."
+    }
+   ]
+  },
+  {
+   "key": "tee15bd1e",
+   "prio": 2,
+   "ord": 2507,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Anspruch"
+    }
+   ]
+  },
+  {
+   "key": "t5bbca4ee",
+   "prio": 3,
+   "ord": 2508,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Anspruch geltend machen. Wer seinen Anspruch nicht rechtzeitig geltend macht, geht leer aus."
+    }
+   ]
+  },
+  {
+   "key": "t815fbea5",
+   "prio": 2,
+   "ord": 2509,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Betracht"
+    }
+   ]
+  },
+  {
+   "key": "tbdce5bfd",
+   "prio": 3,
+   "ord": 2510,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Betracht ziehen. Für die Stelle ziehen wir auch Bewerber ohne Studium in Betracht."
+    }
+   ]
+  },
+  {
+   "key": "tedb4e69a",
+   "prio": 2,
+   "ord": 2511,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Erwägung"
+    }
+   ]
+  },
+  {
+   "key": "tb998d306",
+   "prio": 3,
+   "ord": 2512,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Erwägung ziehen. Die Firma zieht in Erwägung, ihren Sitz nach Leipzig zu verlegen."
+    }
+   ]
+  },
+  {
+   "key": "t53c2393a",
+   "prio": 2,
+   "ord": 2513,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zur Sprache"
+    }
+   ]
+  },
+  {
+   "key": "t88040d2f",
+   "prio": 3,
+   "ord": 2514,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zur Sprache bringen. In der Sitzung brachte sie das Problem mit den Überstunden zur Sprache."
+    }
+   ]
+  },
+  {
+   "key": "tb8519b93",
+   "prio": 2,
+   "ord": 2515,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zum Ausdruck"
+    }
+   ]
+  },
+  {
+   "key": "t3a675d35",
+   "prio": 3,
+   "ord": 2516,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zum Ausdruck bringen. Mit dem Brief brachten die Eltern ihre Sorge zum Ausdruck."
+    }
+   ]
+  },
+  {
+   "key": "tc807556c",
+   "prio": 2,
+   "ord": 2517,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Anwendung"
+    }
+   ]
+  },
+  {
+   "key": "t542d2580",
+   "prio": 3,
+   "ord": 2518,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Anwendung finden. Das neue Verfahren findet bereits in vielen Kliniken Anwendung."
+    }
+   ]
+  },
+  {
+   "key": "tff80efcb",
+   "prio": 2,
+   "ord": 2519,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zur Debatte"
+    }
+   ]
+  },
+  {
+   "key": "ta45066d2",
+   "prio": 3,
+   "ord": 2520,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zur Debatte stehen. Eine Schließung des Standorts steht derzeit nicht zur Debatte."
+    }
+   ]
+  },
+  {
+   "key": "taa209be8",
+   "prio": 2,
+   "ord": 2521,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Anspruch"
+    }
+   ]
+  },
+  {
+   "key": "t1cffb0a1",
+   "prio": 3,
+   "ord": 2522,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Anspruch nehmen. Immer mehr Väter nehmen Elternzeit in Anspruch."
+    }
+   ]
+  },
+  {
+   "key": "t48fbd2d2",
+   "prio": 2,
+   "ord": 2523,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Bezug"
+    }
+   ]
+  },
+  {
+   "key": "t0a53c4a1",
+   "prio": 3,
+   "ord": 2524,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Bezug nehmen. Ich nehme Bezug auf Ihr Schreiben vom letzten Freitag."
+    }
+   ]
+  },
+  {
+   "key": "t4dbfc627",
+   "prio": 2,
+   "ord": 2525,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Stellung"
+    }
+   ]
+  },
+  {
+   "key": "t4ffe3dbc",
+   "prio": 3,
+   "ord": 2526,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Stellung nehmen. Die Ministerin wollte zu den Vorwürfen nicht Stellung nehmen."
+    }
+   ]
+  },
+  {
+   "key": "t7bb1dc78",
+   "prio": 2,
+   "ord": 2527,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zur Kenntnis"
+    }
+   ]
+  },
+  {
+   "key": "t5d9083d6",
+   "prio": 3,
+   "ord": 2528,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zur Kenntnis nehmen. Wir haben Ihre Beschwerde zur Kenntnis genommen."
+    }
+   ]
+  },
+  {
+   "key": "t1e583909",
+   "prio": 2,
+   "ord": 2529,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Gang"
+    }
+   ]
+  },
+  {
+   "key": "t0be326e5",
+   "prio": 3,
+   "ord": 2530,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Gang setzen. Der Bericht hat eine breite Diskussion in Gang gesetzt."
+    }
+   ]
+  },
+  {
+   "key": "t773d56b1",
+   "prio": 2,
+   "ord": 2531,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zum Abschluss"
+    }
+   ]
+  },
+  {
+   "key": "t15f6fc59",
+   "prio": 3,
+   "ord": 2532,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zum Abschluss bringen. Wir wollen die Verhandlungen bis Ende des Monats zum Abschluss bringen."
+    }
+   ]
+  },
+  {
+   "key": "te9bc3bf7",
+   "prio": 2,
+   "ord": 2533,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Anklang"
+    }
+   ]
+  },
+  {
+   "key": "t900689aa",
+   "prio": 3,
+   "ord": 2534,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Anklang finden. Die Idee fand bei den Kunden großen Anklang."
+    }
+   ]
+  },
+  {
+   "key": "t1fef480e",
+   "prio": 2,
+   "ord": 2535,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unter Beweis"
+    }
+   ]
+  },
+  {
+   "key": "t19d0f76b",
+   "prio": 3,
+   "ord": 2536,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "unter Beweis stellen. Im Praktikum konnte sie ihr Organisationstalent unter Beweis stellen."
+    }
+   ]
+  },
+  {
+   "key": "t682c4319",
+   "prio": 3,
+   "ord": 2537,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Frage kommen. Für die Stelle kommen nur zwei Bewerberinnen in Frage."
+    }
+   ]
+  },
+  {
+   "key": "tbdf0c219",
+   "prio": 2,
+   "ord": 2538,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Vorkehrungen"
+    }
+   ]
+  },
+  {
+   "key": "t1f39bc53",
+   "prio": 3,
+   "ord": 2539,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Vorkehrungen treffen. Die Stadt hat Vorkehrungen gegen Hochwasser getroffen."
+    }
+   ]
+  },
+  {
+   "key": "t5f0a3b6e",
+   "prio": 2,
+   "ord": 2540,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zur Geltung"
+    }
+   ]
+  },
+  {
+   "key": "t98179731",
+   "prio": 3,
+   "ord": 2541,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zur Geltung kommen. Vor der weißen Wand kommt das Bild besser zur Geltung."
+    }
+   ]
+  },
+  {
+   "key": "t379e1bbc",
+   "prio": 2,
+   "ord": 2542,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Gebrauch"
+    }
+   ]
+  },
+  {
+   "key": "t6361e115",
+   "prio": 3,
+   "ord": 2543,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Gebrauch machen. Nur wenige Beschäftigte machen von dem Angebot Gebrauch."
+    }
+   ]
+  },
+  {
+   "key": "t2269d482",
+   "prio": 2,
+   "ord": 2544,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "außer Acht"
+    }
+   ]
+  },
+  {
+   "key": "ta76c710d",
+   "prio": 3,
+   "ord": 2545,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "außer Acht lassen. Bei der Planung hat man die Kosten für die Wartung außer Acht gelassen."
+    }
+   ]
+  },
+  {
+   "key": "t02f1077d",
+   "prio": 2,
+   "ord": 2546,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Kauf"
+    }
+   ]
+  },
+  {
+   "key": "t5d91468f",
+   "prio": 3,
+   "ord": 2547,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Kauf nehmen. Für die bessere Stelle nimmt er einen längeren Arbeitsweg in Kauf."
+    }
+   ]
+  },
+  {
+   "key": "t3f62e6a2",
+   "prio": 2,
+   "ord": 2548,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zum Erliegen"
+    }
+   ]
+  },
+  {
+   "key": "t4a7b32b0",
+   "prio": 3,
+   "ord": 2549,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zum Erliegen kommen. Wegen des Streiks kam der Bahnverkehr fast völlig zum Erliegen."
+    }
+   ]
+  },
+  {
+   "key": "t5a3685f6",
+   "prio": 2,
+   "ord": 2550,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Folge"
+    }
+   ]
+  },
+  {
+   "key": "taeb83088",
+   "prio": 3,
+   "ord": 2551,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Folge leisten. Die Demonstranten leisteten der Aufforderung der Polizei Folge."
+    }
+   ]
+  },
+  {
+   "key": "t2539c40e",
+   "prio": 2,
+   "ord": 2552,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Abhilfe"
+    }
+   ]
+  },
+  {
+   "key": "t90ae23fe",
+   "prio": 3,
+   "ord": 2553,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Abhilfe schaffen. Ein zusätzlicher Bus soll in den Stoßzeiten Abhilfe schaffen."
+    }
+   ]
+  },
+  {
+   "key": "t76ed373d",
+   "prio": 2,
+   "ord": 2554,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rechnung"
+    }
+   ]
+  },
+  {
+   "key": "t13d6550b",
+   "prio": 3,
+   "ord": 2555,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rechnung tragen. Das neue Gesetz trägt der veränderten Lebenswirklichkeit von Familien Rechnung."
+    }
+   ]
+  },
+  {
+   "key": "t7ce88dd2",
+   "prio": 2,
+   "ord": 2556,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Aussicht"
+    }
+   ]
+  },
+  {
+   "key": "ta2a65cf2",
+   "prio": 3,
+   "ord": 2557,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Aussicht stellen. Der Chef hat mir eine Beförderung in Aussicht gestellt."
+    }
+   ]
+  },
+  {
+   "key": "t9fc965bd",
+   "prio": 2,
+   "ord": 2558,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "infolgedessen"
+    }
+   ]
+  },
+  {
+   "key": "tf9c64ceb",
+   "prio": 3,
+   "ord": 2559,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "infolgedessen. Die Lieferung kam zu spät, infolgedessen stand die Produktion still."
+    }
+   ]
+  },
+  {
+   "key": "t43edd0e1",
+   "prio": 2,
+   "ord": 2560,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "andernfalls"
+    }
+   ]
+  },
+  {
+   "key": "tf2c61cdb",
+   "prio": 3,
+   "ord": 2561,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "andernfalls. Bitte zahlen Sie bis Freitag, andernfalls müssen wir Mahngebühren berechnen."
+    }
+   ]
+  },
+  {
+   "key": "t0070a6cb",
+   "prio": 2,
+   "ord": 2562,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "demnach"
+    }
+   ]
+  },
+  {
+   "key": "t6dc68ac9",
+   "prio": 3,
+   "ord": 2563,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "demnach. Der Zeuge war zur Tatzeit im Ausland, demnach kann er nicht der Täter sein."
+    }
+   ]
+  },
+  {
+   "key": "tc74c3418",
+   "prio": 2,
+   "ord": 2564,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "nichtsdestotrotz"
+    }
+   ]
+  },
+  {
+   "key": "tad0649de",
+   "prio": 3,
+   "ord": 2565,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "nichtsdestotrotz. Das Projekt war teuer. Nichtsdestotrotz hat es sich gelohnt."
+    }
+   ]
+  },
+  {
+   "key": "ted19ed85",
+   "prio": 2,
+   "ord": 2566,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gleichwohl"
+    }
+   ]
+  },
+  {
+   "key": "taf607511",
+   "prio": 3,
+   "ord": 2567,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "gleichwohl. Die Kritik ist berechtigt, gleichwohl sollte man die Erfolge nicht vergessen."
+    }
+   ]
+  },
+  {
+   "key": "tc17949d6",
+   "prio": 2,
+   "ord": 2568,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "hingegen"
+    }
+   ]
+  },
+  {
+   "key": "t3b70b289",
+   "prio": 3,
+   "ord": 2569,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "hingegen. Mein Bruder liebt Großstädte, ich hingegen lebe lieber auf dem Land."
+    }
+   ]
+  },
+  {
+   "key": "t9d0b64b4",
+   "prio": 2,
+   "ord": 2570,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wohingegen"
+    }
+   ]
+  },
+  {
+   "key": "tf2d26dc1",
+   "prio": 3,
+   "ord": 2571,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wohingegen. Im Norden regnete es tagelang, wohingegen der Süden unter Trockenheit litt."
+    }
+   ]
+  },
+  {
+   "key": "t7072a5e2",
+   "prio": 2,
+   "ord": 2572,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zumal"
+    }
+   ]
+  },
+  {
+   "key": "t4e414b06",
+   "prio": 3,
+   "ord": 2573,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zumal. Ich nehme das Angebot nicht an, zumal das Gehalt kaum höher ist."
+    }
+   ]
+  },
+  {
+   "key": "t14fe32aa",
+   "prio": 2,
+   "ord": 2574,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sofern"
+    }
+   ]
+  },
+  {
+   "key": "t2cef5e21",
+   "prio": 3,
+   "ord": 2575,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sofern. Sofern nichts dazwischenkommt, beginnen die Bauarbeiten im Mai."
+    }
+   ]
+  },
+  {
+   "key": "t30439f7f",
+   "prio": 2,
+   "ord": 2576,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wenngleich"
+    }
+   ]
+  },
+  {
+   "key": "t76491c72",
+   "prio": 3,
+   "ord": 2577,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "wenngleich. Der Vortrag war informativ, wenngleich er etwas zu lang war."
+    }
+   ]
+  },
+  {
+   "key": "ta3a7efdf",
+   "prio": 2,
+   "ord": 2578,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "insofern als"
+    }
+   ]
+  },
+  {
+   "key": "td37a4371",
+   "prio": 3,
+   "ord": 2579,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "insofern als. Die Lösung ist insofern gut, als sie kaum Kosten verursacht."
+    }
+   ]
+  },
+  {
+   "key": "t258d97c9",
+   "prio": 2,
+   "ord": 2580,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "es sei denn"
+    }
+   ]
+  },
+  {
+   "key": "ta033a377",
+   "prio": 3,
+   "ord": 2581,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "es sei denn. Wir fahren morgen los, es sei denn, es schneit."
+    }
+   ]
+  },
+  {
+   "key": "t7fbc57ab",
+   "prio": 2,
+   "ord": 2582,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "geschweige denn"
+    }
+   ]
+  },
+  {
+   "key": "te45bd6c8",
+   "prio": 3,
+   "ord": 2583,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "geschweige denn. Ich habe kaum Zeit zum Essen, geschweige denn für ein Hobby."
+    }
+   ]
+  },
+  {
+   "key": "tfe730e1a",
+   "prio": 2,
+   "ord": 2584,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vorausgesetzt, dass"
+    }
+   ]
+  },
+  {
+   "key": "t88b5f53d",
+   "prio": 3,
+   "ord": 2585,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vorausgesetzt, dass. Wir schaffen es, vorausgesetzt, dass alle mithelfen."
+    }
+   ]
+  },
+  {
+   "key": "t81c6abab",
+   "prio": 2,
+   "ord": 2586,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ungeachtet dessen"
+    }
+   ]
+  },
+  {
+   "key": "tbe4c0e76",
+   "prio": 3,
+   "ord": 2587,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "ungeachtet dessen. Die Risiken sind bekannt. Ungeachtet dessen hält die Regierung an dem Plan fest."
+    }
+   ]
+  },
+  {
+   "key": "t29ac596c",
+   "prio": 2,
+   "ord": 2588,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "überdies"
+    }
+   ]
+  },
+  {
+   "key": "tfa93482a",
+   "prio": 3,
+   "ord": 2589,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "überdies. Die Wohnung ist hell und überdies erstaunlich günstig."
+    }
+   ]
+  },
+  {
+   "key": "t2bd3ddcc",
+   "prio": 2,
+   "ord": 2590,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mithin"
+    }
+   ]
+  },
+  {
+   "key": "t51c0afdd",
+   "prio": 3,
+   "ord": 2591,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "mithin. Alle Bedingungen sind erfüllt, mithin ist der Vertrag gültig."
+    }
+   ]
+  },
+  {
+   "key": "t9e4e9cd0",
+   "prio": 2,
+   "ord": 2592,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "inwiefern"
+    }
+   ]
+  },
+  {
+   "key": "tf582589e",
+   "prio": 3,
+   "ord": 2593,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "inwiefern. Es ist noch unklar, inwiefern die Reform den Menschen tatsächlich hilft."
+    }
+   ]
+  },
+  {
+   "key": "t11266b02",
+   "prio": 2,
+   "ord": 2594,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "soweit"
+    }
+   ]
+  },
+  {
+   "key": "t9d8d42b6",
+   "prio": 3,
+   "ord": 2595,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "soweit. Soweit ich weiß, ist die Stelle noch nicht besetzt."
+    }
+   ]
+  },
+  {
+   "key": "tc3bb82ef",
+   "prio": 2,
+   "ord": 2596,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umso mehr, als"
+    }
+   ]
+  },
+  {
+   "key": "t3828b66f",
+   "prio": 3,
+   "ord": 2597,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "umso mehr, als. Der Erfolg freut uns umso mehr, als niemand damit gerechnet hatte."
+    }
+   ]
+  },
+  {
+   "key": "tc8ea27f0",
+   "prio": 2,
+   "ord": 2598,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kaum dass"
+    }
+   ]
+  },
+  {
+   "key": "tfe7112b1",
+   "prio": 3,
+   "ord": 2599,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "kaum dass. Kaum dass sie zu Hause war, klingelte das Telefon."
+    }
+   ]
+  },
+  {
+   "key": "t5f5ee3b7",
+   "prio": 2,
+   "ord": 2600,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "abgesehen davon"
+    }
+   ]
+  },
+  {
+   "key": "t8e4707ff",
+   "prio": 3,
+   "ord": 2601,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "abgesehen davon. Das Hotel war laut. Abgesehen davon war der Urlaub wunderbar."
+    }
+   ]
+  },
+  {
+   "key": "t7c7f824d",
+   "prio": 2,
+   "ord": 2602,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "im Gegenzug"
+    }
+   ]
+  },
+  {
+   "key": "teeeef5dd",
+   "prio": 3,
+   "ord": 2603,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "im Gegenzug. Ich helfe dir beim Umzug, im Gegenzug kochst du für uns."
+    }
+   ]
+  },
+  {
+   "key": "t506df539",
+   "prio": 2,
+   "ord": 2604,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "je nachdem, ob"
+    }
+   ]
+  },
+  {
+   "key": "t92eb8383",
+   "prio": 3,
+   "ord": 2605,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "je nachdem, ob. Je nachdem, ob es regnet, findet das Fest drinnen oder draußen statt."
+    }
+   ]
+  },
+  {
+   "key": "t1d3e1385",
+   "prio": 2,
+   "ord": 2606,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "derweil"
+    }
+   ]
+  },
+  {
+   "key": "t93c429c2",
+   "prio": 3,
+   "ord": 2607,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "derweil. Die Eltern packten die Koffer, die Kinder spielten derweil im Garten."
+    }
+   ]
+  },
+  {
+   "key": "tb5b6fc2c",
+   "prio": 3,
+   "ord": 2608,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich bewerben. Ich bewerbe mich um eine Stelle als Lagerist."
+    }
+   ]
+  },
+  {
+   "key": "ta86f99a0",
+   "prio": 3,
+   "ord": 2609,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich kümmern. Ich kümmere mich um die Bestellungen."
+    }
+   ]
+  },
+  {
+   "key": "t054de67e",
+   "prio": 3,
+   "ord": 2610,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "zuständig. Wer ist für die Urlaubsplanung zuständig?"
+    }
+   ]
+  },
+  {
+   "key": "tbe415eee",
+   "prio": 3,
+   "ord": 2611,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Verantwortung übernehmen. Sie übernimmt die Verantwortung für das Team."
+    }
+   ]
+  },
+  {
+   "key": "t6b494752",
+   "prio": 3,
+   "ord": 2612,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Ansprechpartner, die Ansprechpartnerin. Wer ist meine Ansprechpartnerin für die Rechnung?"
+    }
+   ]
+  },
+  {
+   "key": "t89b7a5b6",
+   "prio": 3,
+   "ord": 2613,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "weiterleiten. Ich leite Ihre E-Mail an die Buchhaltung weiter."
+    }
+   ]
+  },
+  {
+   "key": "t478a31cc",
+   "prio": 3,
+   "ord": 2614,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich beschweren. Der Kunde beschwert sich über die lange Wartezeit."
+    }
+   ]
+  },
+  {
+   "key": "t7957258b",
+   "prio": 3,
+   "ord": 2615,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich entschuldigen. Ich entschuldige mich bei Ihnen für den Fehler."
+    }
+   ]
+  },
+  {
+   "key": "td530938e",
+   "prio": 3,
+   "ord": 2616,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verschieben. Wir verschieben die Besprechung auf Donnerstag."
+    }
+   ]
+  },
+  {
+   "key": "t0bc6850a",
+   "prio": 3,
+   "ord": 2617,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich einigen. Wir haben uns auf einen neuen Termin geeinigt."
+    }
+   ]
+  },
+  {
+   "key": "t0298c5b4",
+   "prio": 3,
+   "ord": 2618,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rücksprache halten. Ich halte kurz Rücksprache mit meiner Chefin."
+    }
+   ]
+  },
+  {
+   "key": "tb4085763",
+   "prio": 3,
+   "ord": 2619,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich anmelden. Nach dem Umzug melde ich mich beim Bürgeramt an."
+    }
+   ]
+  },
+  {
+   "key": "tf02bbcb8",
+   "prio": 3,
+   "ord": 2620,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "verpflichtet. Sie sind verpflichtet, Änderungen sofort mitzuteilen."
+    }
+   ]
+  },
+  {
+   "key": "t5f034e60",
+   "prio": 3,
+   "ord": 2621,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Antrag stellen. Ich stelle einen Antrag auf Kindergeld."
+    }
+   ]
+  },
+  {
+   "key": "t2ae23e7d",
+   "prio": 3,
+   "ord": 2622,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Widerspruch einlegen. Er legt Widerspruch gegen den Bescheid ein."
+    }
+   ]
+  },
+  {
+   "key": "t407d6e43",
+   "prio": 3,
+   "ord": 2623,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Auskunft geben. Die Mitarbeiterin gibt Auskunft über die Kosten."
+    }
+   ]
+  },
+  {
+   "key": "t642092ab",
+   "prio": 3,
+   "ord": 2624,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Mieter, die Mieterin. Die Mieter im Erdgeschoss haben einen Garten."
+    }
+   ]
+  },
+  {
+   "key": "ta62c648d",
+   "prio": 3,
+   "ord": 2625,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Vermieter, die Vermieterin. Ich habe die Vermieterin über den Schaden informiert."
+    }
+   ]
+  },
+  {
+   "key": "t98c4d4a6",
+   "prio": 3,
+   "ord": 2626,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "die Wohngemeinschaft. Ich wohne in einer Wohngemeinschaft mit zwei Studentinnen."
+    }
+   ]
+  },
+  {
+   "key": "t69559d13",
+   "prio": 3,
+   "ord": 2627,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Rücksicht nehmen. Bitte nehmen Sie Rücksicht auf die Nachbarn."
+    }
+   ]
+  },
+  {
+   "key": "t3bb31a0f",
+   "prio": 3,
+   "ord": 2628,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Facharzt, die Fachärztin. Auf einen Termin bei der Fachärztin warte ich oft lange."
+    }
+   ]
+  },
+  {
+   "key": "t648ed1a1",
+   "prio": 3,
+   "ord": 2629,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich erholen. Ich habe mich gut von der Operation erholt."
+    }
+   ]
+  },
+  {
+   "key": "t874363f2",
+   "prio": 3,
+   "ord": 2630,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "leiden. Viele Menschen leiden unter Rückenschmerzen."
+    }
+   ]
+  },
+  {
+   "key": "tf719ed3a",
+   "prio": 3,
+   "ord": 2631,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "vorbeugen. Mit Bewegung kann man vielen Krankheiten vorbeugen."
+    }
+   ]
+  },
+  {
+   "key": "t2fcf98e6",
+   "prio": 3,
+   "ord": 2632,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Behandlung sein. Ich bin seit Mai bei einem Physiotherapeuten in Behandlung."
+    }
+   ]
+  },
+  {
+   "key": "tfc67131d",
+   "prio": 3,
+   "ord": 2633,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "der Nutzer, die Nutzerin. Viele Nutzer lesen die Datenschutzerklärung nicht."
+    }
+   ]
+  },
+  {
+   "key": "t483124e1",
+   "prio": 3,
+   "ord": 2634,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich informieren. Ich informiere mich online über aktuelle Ereignisse."
+    }
+   ]
+  },
+  {
+   "key": "t4702acee",
+   "prio": 3,
+   "ord": 2635,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Kritik üben. Viele Leser üben Kritik an dem Artikel."
+    }
+   ]
+  },
+  {
+   "key": "t42040008",
+   "prio": 3,
+   "ord": 2636,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Einfluss nehmen. Werbung nimmt Einfluss auf unser Kaufverhalten."
+    }
+   ]
+  },
+  {
+   "key": "td9fbe2e0",
+   "prio": 3,
+   "ord": 2637,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "in Frage stellen. Er stellt die Informationen aus dem Video infrage."
+    }
+   ]
+  },
+  {
+   "key": "tf887dd66",
+   "prio": 3,
+   "ord": 2638,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "schützen. Bäume schützen die Stadt vor Hitze."
+    }
+   ]
+  },
+  {
+   "key": "teba4c3dc",
+   "prio": 3,
+   "ord": 2639,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "einen Beitrag leisten. Jeder kann einen Beitrag zum Umweltschutz leisten."
+    }
+   ]
+  },
+  {
+   "key": "t6c158be9",
+   "prio": 3,
+   "ord": 2640,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Wert legen. Ich lege Wert auf regionale Produkte."
+    }
+   ]
+  },
+  {
+   "key": "tbe48670a",
+   "prio": 3,
+   "ord": 2641,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "Verantwortung tragen. Wir alle tragen Verantwortung für die Umwelt."
+    }
+   ]
+  },
+  {
+   "key": "t56a32a16",
+   "prio": 3,
+   "ord": 2642,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "durchfallen. Er ist leider durch die Prüfung durchgefallen."
+    }
+   ]
+  },
+  {
+   "key": "t306ca26f",
+   "prio": 3,
+   "ord": 2643,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "teilnehmen. Ich nehme an einem Online-Kurs teil."
+    }
+   ]
+  },
+  {
+   "key": "t718c0175",
+   "prio": 3,
+   "ord": 2644,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "sich vorbereiten. Ich bereite mich auf die B-zwei-Prüfung vor."
+    }
+   ]
+  },
+  {
+   "key": "tb75b43f6",
+   "prio": 3,
+   "ord": 2645,
+   "segments": [
+    {
+     "voice": "f2",
+     "text": "qualifiziert. Für die Stelle sind Sie sehr gut qualifiziert."
+    }
+   ]
   }
  ]
 }
