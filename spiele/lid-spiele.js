@@ -98,7 +98,7 @@
       if (opt === 'laender') {
         const caps = LAENDER.map(l => l[1]), lands = LAENDER.map(l => l[0]);
         items = [
-          ...LAENDER.map(([l, c]) => ({ q: `Wie heißt die Landeshauptstadt ${l === 'Saarland' ? 'vom' : 'von'} ${l}?`, a: c, opts: [c, ...DMKit.distract(api, caps, c)], correct: `${l}: ${c}` })),
+          ...LAENDER.map(([l, c]) => ({ q: `Wie heißt die Landeshauptstadt ${l === 'Saarland' ? 'des Saarlandes' : 'von ' + l}?`, a: c, opts: [c, ...DMKit.distract(api, caps, c)], correct: `${l}: ${c}` })),
           ...LAENDER.map(([l, c]) => ({ q: `${c} ist die Hauptstadt von welchem Bundesland?`, a: l, opts: [l, ...DMKit.distract(api, lands, l)], correct: `${c}: ${l}` }))
         ];
         DMArcade.catcher(api, { items, rounds: 14, lives: 3 });
