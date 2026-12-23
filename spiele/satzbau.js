@@ -52,9 +52,9 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
 
   // reasons used several times in the "unusual" lists
   const U_MID =
-    "Ein Nebensatz in der Mitte ist richtig, aber selten. Meistens steht er vorne oder hinten.";
+    "Ein Nebensatz mit „weil“, „wenn“, „obwohl“ oder „damit“ kann in der Mitte stehen, aber das ist selten. Meistens steht er vorne oder hinten.";
   const U_VERB =
-    "Hier steht das Verb betont am Satzanfang. Ohne Betonung steht es hinten.";
+    "Hier steht der zweite Teil vom Verb betont am Satzanfang. Ohne Betonung steht er am Ende vom Hauptsatz.";
   const U_BITTE =
     "„Bitte“ ist hier nur angehängt (mit Komma). Meistens steht „bitte“ in der Mitte.";
   const U_ZIEL =
@@ -69,10 +69,15 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "ich wohne seit zwei Jahren in Köln.",
           "seit zwei Jahren wohne ich in Köln.",
           "in Köln wohne ich seit zwei Jahren.",
-          "ich wohne in Köln seit zwei Jahren.",
         ],
         "wohne",
         V2 + " Zeit oder Ort kann auch vorne stehen.",
+        [
+          [
+            "ich wohne in Köln seit zwei Jahren.",
+            "„seit zwei Jahren“ am Ende hört man manchmal beim Sprechen. Meistens steht es weiter vorne.",
+          ],
+        ],
       ],
       [["mein Name ist Leyla_Demir.", "Leyla_Demir ist mein Name."], "ist", V2],
       ["wie heißen Sie?", "heißen", W],
@@ -99,7 +104,6 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "Ali spielt am Wochenende Fußball.",
           "am Wochenende spielt Ali Fußball.",
           "Fußball spielt Ali am Wochenende.",
-          "Ali spielt Fußball am Wochenende.",
         ],
         "spielt",
         V2,
@@ -108,6 +112,10 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
             "Fußball spielt am Wochenende Ali.",
             "So betonst du „Ali“ (keine andere Person). Ohne Betonung steht „Ali“ direkt neben dem Verb.",
             "Fußball spielt Ali am Wochenende.",
+          ],
+          [
+            "Ali spielt Fußball am Wochenende.",
+            "„am Wochenende“ am Ende hört man manchmal beim Sprechen. Meistens steht es weiter vorne.",
           ],
         ],
       ],
@@ -126,7 +134,6 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "der Supermarkt ist am Sonntag geschlossen.",
           "am Sonntag ist der Supermarkt geschlossen.",
-          "geschlossen ist der Supermarkt am Sonntag.",
         ],
         "ist",
         V2,
@@ -138,6 +145,10 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           [
             "geschlossen ist am Sonntag der Supermarkt.",
             "So betonst du „der Supermarkt“ (kein anderes Geschäft). Ohne Betonung steht „der Supermarkt“ direkt neben dem Verb.",
+          ],
+          [
+            "geschlossen ist der Supermarkt am Sonntag.",
+            "So betonst du „geschlossen“. Ohne Betonung steht „geschlossen“ weiter hinten.",
           ],
         ],
       ],
@@ -168,8 +179,6 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "heute ist das Wetter schön.",
           "das Wetter ist heute schön.",
-          "schön ist das Wetter heute.",
-          "schön ist heute das Wetter.",
         ],
         "ist",
         V2,
@@ -178,6 +187,14 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
             "das Wetter ist schön heute.",
             "„heute“ am Ende hört man manchmal beim Sprechen. Meistens steht „heute“ weiter vorne.",
             "das Wetter ist heute schön.",
+          ],
+          [
+            "schön ist das Wetter heute.",
+            "So betonst du „schön“. Ohne Betonung steht „schön“ weiter hinten.",
+          ],
+          [
+            "schön ist heute das Wetter.",
+            "So betonst du „schön“. Ohne Betonung steht „schön“ weiter hinten.",
           ],
         ],
       ],
@@ -315,11 +332,19 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "ich muss heute lange arbeiten.",
           "heute muss ich lange arbeiten.",
-          "lange muss ich heute arbeiten.",
-          "arbeiten muss ich heute lange.",
         ],
         "muss arbeiten",
         MOD,
+        [
+          [
+            "lange muss ich heute arbeiten.",
+            "So betonst du „lange“. Ohne Betonung steht „lange“ weiter hinten.",
+          ],
+          [
+            "arbeiten muss ich heute lange.",
+            U_VERB,
+          ],
+        ],
       ],
       [
         "kannst du mir bitte helfen?",
@@ -340,10 +365,15 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "hier darf man nicht rauchen.",
           "man darf hier nicht rauchen.",
-          "rauchen darf man hier nicht.",
         ],
         "darf rauchen",
         MOD,
+        [
+          [
+            "rauchen darf man hier nicht.",
+            U_VERB,
+          ],
+        ],
       ],
       [
         [
@@ -363,6 +393,12 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         ],
         "müssen abgeben",
         MOD,
+        [
+          [
+            "abgeben müssen Sie das Formular bis Freitag.",
+            U_VERB,
+          ],
+        ],
       ],
       [
         "möchten Sie einen Termin vereinbaren?",
@@ -418,10 +454,15 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "wir haben am Sonntag lange geschlafen.",
           "am Sonntag haben wir lange geschlafen.",
-          "lange haben wir am Sonntag geschlafen.",
         ],
         "haben geschlafen",
         PERF,
+        [
+          [
+            "lange haben wir am Sonntag geschlafen.",
+            "So betonst du „lange“. Ohne Betonung steht „lange“ weiter hinten.",
+          ],
+        ],
       ],
       [
         "hast du schon gegessen?",
@@ -444,9 +485,15 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         PERF,
       ],
       [
-        ["der Zug ist pünktlich angekommen.", "pünktlich ist der Zug angekommen."],
+        ["der Zug ist pünktlich angekommen."],
         "ist angekommen",
         PERF + " ankommen → mit „sein“.",
+        [
+          [
+            "pünktlich ist der Zug angekommen.",
+            "So betonst du „pünktlich“. Ohne Betonung steht „pünktlich“ weiter hinten.",
+          ],
+        ],
       ],
       [
         [
@@ -460,14 +507,17 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "ich rufe dich heute Abend an.",
           "heute Abend rufe ich dich an.",
-          "dich rufe ich heute Abend an.",
         ],
         "rufe an",
         TRENN,
         [
           [
             "ich rufe heute Abend dich an.",
-            "So betonst du „dich“ (keine andere Person). Normal steht „dich“ direkt nach dem Verb.",
+            "So betonst du „dich“ (keine andere Person). Normal steht „dich“ vor der Zeit („heute Abend“).",
+          ],
+          [
+            "dich rufe ich heute Abend an.",
+            "So betonst du „dich“. Ohne Betonung steht „dich“ weiter hinten.",
           ],
         ],
       ],
@@ -482,7 +532,6 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "jeden Tag steht Marta um sechs Uhr auf.",
           "um sechs Uhr steht Marta jeden Tag auf.",
           "jeden Tag um sechs Uhr steht Marta auf.",
-          "Marta steht um sechs Uhr jeden Tag auf.",
         ],
         "steht auf",
         TRENN,
@@ -496,6 +545,10 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
             "um sechs Uhr steht jeden Tag Marta auf.",
             "So betonst du „Marta“ (keine andere Person). Ohne Betonung steht „Marta“ direkt neben dem Verb.",
             "um sechs Uhr steht Marta jeden Tag auf.",
+          ],
+          [
+            "Marta steht um sechs Uhr jeden Tag auf.",
+            "„Jeden Tag“ steht meistens vor der Uhrzeit („um sechs Uhr“).",
           ],
         ],
       ],
@@ -565,11 +618,11 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           [
             "ich bleibe zu Hause heute, weil ich krank bin.",
-            "„heute“ am Ende hört man manchmal beim Sprechen. Meistens steht „heute“ weiter vorne.",
+            "„heute“ am Ende vom Hauptsatz hört man manchmal beim Sprechen. Meistens steht „heute“ weiter vorne.",
           ],
           [
             "weil ich krank bin, bleibe ich zu Hause heute.",
-            "„heute“ am Ende hört man manchmal beim Sprechen. Meistens steht „heute“ weiter vorne.",
+            "„heute“ am Ende vom Hauptsatz hört man manchmal beim Sprechen. Meistens steht „heute“ weiter vorne.",
             "weil ich krank bin, bleibe ich heute zu Hause.",
           ],
           [
@@ -608,7 +661,6 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "wir gehen in den Park, wenn das Wetter schön ist.",
           "in den Park gehen wir, wenn das Wetter schön ist.",
           "das Wetter ist schön, wenn wir in den Park gehen.",
-          "schön ist das Wetter, wenn wir in den Park gehen.",
           "wenn wir in den Park gehen, ist das Wetter schön.",
         ],
         "ist gehen",
@@ -618,6 +670,11 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
             "wir gehen, wenn das Wetter schön ist, in den Park.",
             U_MID,
             "wir gehen in den Park, wenn das Wetter schön ist.",
+          ],
+          [
+            "schön ist das Wetter, wenn wir in den Park gehen.",
+            "So betonst du „schön“. Ohne Betonung steht „schön“ weiter hinten.",
+            "das Wetter ist schön, wenn wir in den Park gehen.",
           ],
         ],
       ],
@@ -643,8 +700,6 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "jeden Tag lerne ich Deutsch, damit ich die Prüfung bestehe.",
           "damit ich die Prüfung bestehe, lerne ich jeden Tag Deutsch.",
           "Deutsch lerne ich jeden Tag, damit ich die Prüfung bestehe.",
-          "ich lerne Deutsch jeden Tag, damit ich die Prüfung bestehe.",
-          "damit ich die Prüfung bestehe, lerne ich Deutsch jeden Tag.",
         ],
         "lerne bestehe",
         "damit → Verb ans Ende.",
@@ -667,6 +722,15 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
             U_MID,
             "Deutsch lerne ich jeden Tag, damit ich die Prüfung bestehe.",
           ],
+          [
+            "ich lerne Deutsch jeden Tag, damit ich die Prüfung bestehe.",
+            "„jeden Tag“ am Ende vom Hauptsatz hört man manchmal beim Sprechen. Meistens steht es weiter vorne.",
+          ],
+          [
+            "damit ich die Prüfung bestehe, lerne ich Deutsch jeden Tag.",
+            "„jeden Tag“ am Ende vom Hauptsatz hört man manchmal beim Sprechen. Meistens steht es weiter vorne.",
+            "damit ich die Prüfung bestehe, lerne ich jeden Tag Deutsch.",
+          ],
         ],
       ],
       [
@@ -684,13 +748,22 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "der Mann, der dort steht, ist mein Nachbar.",
           "mein Nachbar ist der Mann, der dort steht.",
-          "der Mann ist mein Nachbar, der dort steht.",
-          "der Mann steht dort, der mein Nachbar ist.",
           "dort steht der Mann, der mein Nachbar ist.",
           "der Mann, der mein Nachbar ist, steht dort.",
         ],
         "steht ist",
         "Relativsatz: Verb ans Ende – danach geht der Hauptsatz weiter.",
+        [
+          [
+            "der Mann ist mein Nachbar, der dort steht.",
+            U_REL,
+          ],
+          [
+            "der Mann steht dort, der mein Nachbar ist.",
+            U_REL,
+            "der Mann, der mein Nachbar ist, steht dort.",
+          ],
+        ],
       ],
       [
         "kannst du mir sagen, wann der Zug abfährt?",
@@ -709,7 +782,6 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           "ich bin zu spät gekommen, weil der Bus Verspätung hatte.",
           "weil der Bus Verspätung hatte, bin ich zu spät gekommen.",
-          "zu spät bin ich gekommen, weil der Bus Verspätung hatte.",
         ],
         "bin gekommen hatte",
         "weil → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -722,13 +794,16 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
             "zu spät gekommen bin ich, weil der Bus Verspätung hatte.",
             U_VERB,
           ],
+          [
+            "zu spät bin ich gekommen, weil der Bus Verspätung hatte.",
+            "So betonst du „zu spät“. Ohne Betonung steht „zu spät“ weiter hinten.",
+          ],
         ],
       ],
       [
         [
           "wenn du Zeit hast, kannst du mich besuchen.",
           "du kannst mich besuchen, wenn du Zeit hast.",
-          "mich kannst du besuchen, wenn du Zeit hast.",
         ],
         "hast kannst besuchen",
         "wenn → Verb ans Ende. Nebensatz vorne → danach sofort das Verb.",
@@ -741,6 +816,11 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           [
             "besuchen kannst du mich, wenn du Zeit hast.",
             U_VERB,
+            "du kannst mich besuchen, wenn du Zeit hast.",
+          ],
+          [
+            "mich kannst du besuchen, wenn du Zeit hast.",
+            "So betonst du „mich“. Ohne Betonung steht „mich“ weiter hinten.",
             "du kannst mich besuchen, wenn du Zeit hast.",
           ],
         ],
@@ -763,6 +843,9 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "weil Sara arbeiten möchte, macht sie einen Deutschkurs in Deutschland.",
           "weil sie arbeiten möchte, macht Sara in Deutschland einen Deutschkurs.",
           "weil sie arbeiten möchte, macht Sara einen Deutschkurs in Deutschland.",
+          "Sara möchte arbeiten, weil sie in Deutschland einen Deutschkurs macht.",
+          "weil Sara in Deutschland einen Deutschkurs macht, möchte sie arbeiten.",
+          "weil sie in Deutschland einen Deutschkurs macht, möchte Sara arbeiten.",
         ],
         "macht arbeiten möchte",
         "weil → konjugiertes Verb ganz ans Ende: „arbeiten möchte“.",
@@ -819,12 +902,8 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
       [
         [
           "das Buch, das du mir geschenkt hast, ist sehr spannend.",
-          "sehr spannend ist das Buch, das du mir geschenkt hast.",
-          "das Buch ist sehr spannend, das du mir geschenkt hast.",
-          "mir hast du das Buch geschenkt, das sehr spannend ist.",
           "du hast mir das Buch geschenkt, das sehr spannend ist.",
           "das Buch, das sehr spannend ist, hast du mir geschenkt.",
-          "das Buch hast du mir geschenkt, das sehr spannend ist.",
         ],
         "geschenkt hast ist",
         "Relativsatz: Verb ans Ende („geschenkt hast“), dann geht der Hauptsatz weiter.",
@@ -837,12 +916,30 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           [
             "mir hast du das Buch, das sehr spannend ist, geschenkt.",
             "„Geschenkt“ steht hier ganz allein am Ende. Meistens steht es vor dem Relativsatz.",
-            "mir hast du das Buch geschenkt, das sehr spannend ist.",
+            "du hast mir das Buch geschenkt, das sehr spannend ist.",
           ],
           [
             "geschenkt hast du mir das Buch, das sehr spannend ist.",
             U_VERB,
             "du hast mir das Buch geschenkt, das sehr spannend ist.",
+          ],
+          [
+            "sehr spannend ist das Buch, das du mir geschenkt hast.",
+            "So betonst du „sehr spannend“. Ohne Betonung steht „sehr spannend“ weiter hinten.",
+          ],
+          [
+            "mir hast du das Buch geschenkt, das sehr spannend ist.",
+            "So betonst du „mir“. Ohne Betonung steht „mir“ weiter hinten.",
+            "du hast mir das Buch geschenkt, das sehr spannend ist.",
+          ],
+          [
+            "das Buch ist sehr spannend, das du mir geschenkt hast.",
+            U_REL,
+          ],
+          [
+            "das Buch hast du mir geschenkt, das sehr spannend ist.",
+            U_REL,
+            "das Buch, das sehr spannend ist, hast du mir geschenkt.",
           ],
         ],
       ],
@@ -877,12 +974,12 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           [
             "wir sparen Geld im Sommer, damit wir in Urlaub fahren können.",
-            "„im Sommer“ am Ende hört man manchmal beim Sprechen. Meistens steht „im Sommer“ weiter vorne.",
+            "„im Sommer“ am Ende vom Hauptsatz hört man manchmal beim Sprechen. Meistens steht „im Sommer“ weiter vorne.",
             "wir sparen im Sommer Geld, damit wir in Urlaub fahren können.",
           ],
           [
             "damit wir in Urlaub fahren können, sparen wir Geld im Sommer.",
-            "„im Sommer“ am Ende hört man manchmal beim Sprechen. Meistens steht „im Sommer“ weiter vorne.",
+            "„im Sommer“ am Ende vom Hauptsatz hört man manchmal beim Sprechen. Meistens steht „im Sommer“ weiter vorne.",
             "damit wir in Urlaub fahren können, sparen wir im Sommer Geld.",
           ],
           [
@@ -909,16 +1006,10 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "dass morgen die Heizung repariert wird, sagt Herr_Becker.",
           "Herr_Becker sagt morgen, dass die Heizung repariert wird.",
           "morgen sagt Herr_Becker, dass die Heizung repariert wird.",
+          "dass die Heizung repariert wird, sagt Herr_Becker morgen.",
         ],
         "sagt repariert wird",
         "dass → konjugiertes Verb ganz ans Ende: „repariert wird“.",
-        [
-          [
-            "dass die Heizung repariert wird, sagt Herr_Becker morgen.",
-            "„Morgen“ gehört hier zu „sagt“ und steht dafür selten ganz am Ende.",
-            "Herr_Becker sagt morgen, dass die Heizung repariert wird.",
-          ],
-        ],
       ],
       [
         [
@@ -958,20 +1049,30 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
       [
         [
           "ich suche eine Wohnung, die nicht so teuer ist.",
-          "eine Wohnung suche ich, die nicht so teuer ist.",
           "eine Wohnung, die nicht so teuer ist, suche ich.",
           "eine Wohnung, die so teuer ist, suche ich nicht.",
         ],
         "suche ist",
         "Relativsatz: Das Verb steht am Ende.",
+        [
+          [
+            "eine Wohnung suche ich, die nicht so teuer ist.",
+            U_REL,
+          ],
+        ],
       ],
       [
         [
           "ich bin froh, dass ich eine Arbeit gefunden habe.",
-          "froh bin ich, dass ich eine Arbeit gefunden habe.",
         ],
         "bin gefunden habe",
         "dass → konjugiertes Verb ganz ans Ende: „gefunden habe“.",
+        [
+          [
+            "froh bin ich, dass ich eine Arbeit gefunden habe.",
+            "So betonst du „froh“. Ohne Betonung steht „froh“ weiter hinten.",
+          ],
+        ],
       ],
       [
         [
@@ -1029,7 +1130,6 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "obwohl er viel gelernt hat, hat Lukas die Prüfung nicht bestanden.",
           "die Prüfung hat Lukas nicht bestanden, obwohl er viel gelernt hat.",
           "Lukas hat viel gelernt, obwohl er die Prüfung nicht bestanden hat.",
-          "viel hat Lukas gelernt, obwohl er die Prüfung nicht bestanden hat.",
           "viel hat Lukas nicht gelernt, obwohl er die Prüfung bestanden hat.",
           "obwohl Lukas die Prüfung nicht bestanden hat, hat er viel gelernt.",
           "obwohl er die Prüfung nicht bestanden hat, hat Lukas viel gelernt.",
@@ -1106,13 +1206,20 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
             U_VERB,
             "Lukas hat nicht viel gelernt, obwohl er die Prüfung bestanden hat.",
           ],
+          [
+            "viel hat Lukas gelernt, obwohl er die Prüfung nicht bestanden hat.",
+            "So betonst du „viel“. Ohne Betonung steht „viel“ weiter hinten.",
+            "Lukas hat viel gelernt, obwohl er die Prüfung nicht bestanden hat.",
+          ],
+          [
+            "nicht bestanden hat Lukas die Prüfung, obwohl er viel gelernt hat.",
+            U_VERB,
+          ],
         ],
       ],
       [
         [
           "der Arzt, bei dem ich gestern war, ist sehr freundlich.",
-          "sehr freundlich ist der Arzt, bei dem ich gestern war.",
-          "der Arzt ist sehr freundlich, bei dem ich gestern war.",
           "ich war gestern bei dem Arzt, der sehr freundlich ist.",
           "gestern war ich bei dem Arzt, der sehr freundlich ist.",
           "bei dem Arzt, der sehr freundlich ist, war ich gestern.",
@@ -1124,6 +1231,14 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
             "bei dem Arzt war ich gestern, der sehr freundlich ist.",
             U_REL,
             "ich war gestern bei dem Arzt, der sehr freundlich ist.",
+          ],
+          [
+            "sehr freundlich ist der Arzt, bei dem ich gestern war.",
+            "So betonst du „sehr freundlich“. Ohne Betonung steht „sehr freundlich“ weiter hinten.",
+          ],
+          [
+            "der Arzt ist sehr freundlich, bei dem ich gestern war.",
+            U_REL,
           ],
         ],
       ],
@@ -1138,11 +1253,11 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           [
             "ruf bitte mich an, wenn du am Bahnhof bist.",
-            "So betonst du „mich“ (keine andere Person). Normal steht „mich“ vor „bitte“.",
+            "So betonst du „mich“ (keine andere Person). Normal steht „mich“ direkt nach „ruf“.",
           ],
           [
             "wenn du am Bahnhof bist, ruf bitte mich an.",
-            "So betonst du „mich“ (keine andere Person). Normal steht „mich“ vor „bitte“.",
+            "So betonst du „mich“ (keine andere Person). Normal steht „mich“ direkt nach „ruf“.",
             "wenn du am Bahnhof bist, ruf mich bitte an.",
           ],
           [
@@ -1210,17 +1325,26 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           "die Lehrerin, mit der ich oft spreche, ist Frau_Schulz.",
           "Frau_Schulz, mit der ich oft spreche, ist die Lehrerin.",
           "die Lehrerin ist Frau_Schulz, mit der ich oft spreche.",
-          "ich spreche oft mit der Lehrerin, die Frau_Schulz ist.",
-          "oft spreche ich mit der Lehrerin, die Frau_Schulz ist.",
-          "mit der Lehrerin, die Frau_Schulz ist, spreche ich oft.",
         ],
         "ist spreche",
         "Relativsatz mit Präposition: „mit der“ … Verb ans Ende.",
         [
           [
             "mit der Lehrerin spreche ich oft, die Frau_Schulz ist.",
-            U_REL,
+            "„Die Lehrerin, die Frau Schulz ist“ sagt man selten. Meistens beginnt man mit dem Namen.",
+            "Frau_Schulz ist die Lehrerin, mit der ich oft spreche.",
+          ],
+          [
             "ich spreche oft mit der Lehrerin, die Frau_Schulz ist.",
+            "„Die Lehrerin, die Frau Schulz ist“ sagt man selten. Meistens beginnt man mit dem Namen.",
+          ],
+          [
+            "oft spreche ich mit der Lehrerin, die Frau_Schulz ist.",
+            "„Die Lehrerin, die Frau Schulz ist“ sagt man selten. Meistens beginnt man mit dem Namen.",
+          ],
+          [
+            "mit der Lehrerin, die Frau_Schulz ist, spreche ich oft.",
+            "„Die Lehrerin, die Frau Schulz ist“ sagt man selten. Meistens beginnt man mit dem Namen.",
           ],
         ],
       ],
@@ -1235,12 +1359,12 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         [
           [
             "rufen Sie bitte uns an, wenn der Termin nicht passt.",
-            "So betonst du „uns“ (keine andere Person). Normal steht „uns“ vor „bitte“.",
+            "So betonst du „uns“ (keine andere Person). Normal steht „uns“ direkt nach „Sie“.",
             "rufen Sie uns bitte an, wenn der Termin nicht passt.",
           ],
           [
             "wenn der Termin nicht passt, rufen Sie bitte uns an.",
-            "So betonst du „uns“ (keine andere Person). Normal steht „uns“ vor „bitte“.",
+            "So betonst du „uns“ (keine andere Person). Normal steht „uns“ direkt nach „Sie“.",
           ],
           [
             "rufen Sie uns an, wenn der Termin nicht passt, bitte.",
@@ -1523,7 +1647,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           built.classList.add("is-right");
           api.feedback(
             true,
-            `<b>${tries ? "Richtig – im zweiten Versuch! +1" : "Super, richtig! +2"}</b><span class="sp-satzbau-sol">${html(it, it.sols[hit], e)}</span><span>💡 ${e(it.rule)}</span>${alsoHtml(hit)}`,
+            `<b>${tries ? "Richtig – im zweiten Versuch! +1" : "Super, richtig! +2"}</b> <span class="sp-satzbau-sol">${html(it, it.sols[hit], e)}</span> <span>💡 ${e(it.rule)}</span> ${alsoHtml(hit)}`,
           );
           return done();
         }
@@ -1539,7 +1663,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           built.classList.add("sp-satzbau-odd");
           api.feedback(
             true,
-            `<b class="sp-satzbau-oddh">Möglich, aber ungewöhnlich. ${pts ? "+1" : "Im zweiten Versuch: 0 Punkte"}</b><span>Üblich ist:</span><span class="sp-satzbau-sol">${html(it, odd.usual, e)}</span><span>💡 ${e(odd.why)}</span>${odd.sol.some((t) => t.endsWith(",")) ? `<span class="sp-satzbau-alt">Dein Satz mit Komma: ${html(it, odd.sol, e)}</span>` : ""}`,
+            `<b class="sp-satzbau-oddh">Möglich, aber ungewöhnlich. ${pts ? "+1" : "Im zweiten Versuch: 0 Punkte"}</b> <span>Üblich ist:</span> <span class="sp-satzbau-sol">${html(it, odd.usual, e)}</span> <span>💡 ${e(odd.why)}</span> ${odd.sol.some((t) => t.endsWith(",")) ? `<span class="sp-satzbau-alt">Dein Satz mit Komma: ${html(it, odd.sol, e)}</span>` : ""}`,
           );
           const fb = api.el.parentElement?.querySelector(".ch-feedback");
           if (fb) fb.classList.replace("is-ok", "sp-satzbau-odd");
@@ -1547,9 +1671,9 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         }
         tries++;
         if (tries < 2) {
-          // how many cards from the start are already right (best match over all accepted orders)
+          // how many cards from the start are already right (best match over all green and yellow orders)
           good = Math.max(
-            ...it.sols.map((s) => {
+            ...[...it.sols, ...it.odd.map((o) => o.sol)].map((s) => {
               const c = s.map(noComma);
               let n = 0;
               while (n < seq.length && seq[n] === c[n]) n++;
@@ -1560,7 +1684,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           built.classList.add("is-wrong");
           api.feedback(
             false,
-            `<b>Noch nicht ganz – versuch es noch einmal!</b>${good ? `<span>${good === 1 ? "Die erste Karte stimmt" : "Die ersten " + good + " Karten stimmen"} schon (grün).</span>` : "<span>Schon die erste Karte stimmt nicht.</span>"}<span>💡 Tipp: ${e(it.rule)}</span>`,
+            `<b>Noch nicht ganz – versuch es noch einmal!</b> ${good ? `<span>${good === 1 ? "Die erste Karte stimmt" : "Die ersten " + good + " Karten stimmen"} schon (grün).</span>` : "<span>Schon die erste Karte stimmt nicht.</span>"} <span>💡 Tipp: ${e(it.rule)}</span>`,
           );
           return;
         }
@@ -1570,7 +1694,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
         built.classList.add("is-wrong");
         api.feedback(
           false,
-          `<b>Leider falsch. So ist es richtig:</b><span class="sp-satzbau-sol">${html(it, it.sols[0], e)}</span><span>💡 ${e(it.rule)}</span>${alsoHtml(0)}`,
+          `<b>Leider falsch. So ist es richtig:</b> <span class="sp-satzbau-sol">${html(it, it.sols[0], e)}</span> <span>💡 ${e(it.rule)}</span> ${alsoHtml(0)}`,
         );
         done();
       }
