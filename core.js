@@ -2106,7 +2106,7 @@ try {
     const isBest = old == null || score > old, isRecord = old != null && score > old && (!max || pct >= 0.5);
     DM.page(`${crumbs(g)}
       <section class="ch-card ch-result sp-result"><p class="ch-kicker">${esc(g.title)}</p>
-        <h1>${isRecord ? 'Neuer Rekord! 🏆' : pct == null ? 'Runde geschafft!' : pct >= 0.9 ? 'Ausgezeichnet!' : pct >= 0.6 ? 'Gut gemacht!' : 'Weiter üben – du schaffst das!'}</h1>
+        <h1>${isRecord ? 'Neuer Rekord! 🏆' : pct == null && score > 0 ? 'Runde geschafft!' : pct >= 0.9 ? 'Ausgezeichnet!' : pct >= 0.6 ? 'Gut gemacht!' : 'Weiter üben – du schaffst das!'}</h1>
         <p class="ch-big">${score}${max ? ` <small>von ${max}</small>` : ' <small>Punkte</small>'}</p>
         ${!isBest ? `<p class="sp-best">Dein Rekord: <b>${old}</b></p>` : ''}
         <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-again">${esc(g.againLabel || 'Nochmal spielen')}</button><a class="dm-btn dm-btn-quiet" href="#spiele/${catOf(g)}">Andere Spiele</a></div>
@@ -5356,20 +5356,20 @@ window.DMLazy = (() => {
     "spiele/karteikarten.js?v=20261222q",
     "spiele/memory.js?v=20261222q",
     "spiele/kit.js?v=20261219a",
-    "spiele/arcade.js?v=20261222q",
-    "spiele/b2.js?v=20261222q",
-    "spiele/beruf.js?v=20261222q",
-    "spiele/alltag.js?v=20261222q",
+    "spiele/arcade.js?v=20261223a",
+    "spiele/b2.js?v=20261223a",
+    "spiele/beruf.js?v=20261223a",
+    "spiele/alltag.js?v=20261223a",
     "spiele/nid.js?v=20261222q",
-    "spiele/mikula.js?v=20261222q",
+    "spiele/mikula.js?v=20261223a",
     "spiele/endungen.js?v=20261222q",
-    "spiele/satzbau.js?v=20261222q",
+    "spiele/satzbau.js?v=20261223a",
     "berufe-data.js?v=20261126b",
     "spiele/berufe-a1.js?v=20261126c",
     "spiele/uhrzeit.js?v=20261118a",
     "spiele/planen.js?v=20261118a",
     "spiele/tagesmix.js?v=20261222q",
-    "spiele/lid-spiele.js?v=20261222q",
+    "spiele/lid-spiele.js?v=20261223a",
     "spiele/lino-extra.js?v=20261222n",
     "spiele/lino.js?v=20261222o"
   ],
