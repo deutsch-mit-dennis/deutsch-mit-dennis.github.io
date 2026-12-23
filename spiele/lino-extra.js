@@ -1717,7 +1717,7 @@ window.LINO_X = {
         ["Kündigung", "die", "-ung → immer die"],
       ],
       order: [
-        ["Vielen Dank für Ihre schnelle Antwort.", "danken und Dank: immer mit für"],
+        ["Vielen Dank für Ihre schnelle Antwort.", "Vielen Dank für + Akkusativ"],
         ["Ich schlage vor, dass wir zusammen kochen.", "dass-Satz: Verb am Ende"],
         ["Können wir uns am Samstag treffen?", "Ja/Nein-Frage: Modalverb zuerst, Infinitiv am Ende", ["Können wir am Samstag uns treffen?"]],
         ["Können Sie mir bitte sagen, wann der Kurs anfängt?", "indirekte Frage: Verb am Ende", ["Können Sie bitte mir sagen, wann der Kurs anfängt?"]],

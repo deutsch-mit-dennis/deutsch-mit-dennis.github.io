@@ -701,7 +701,7 @@
     if (end) rule = `Nomen mit der Endung -${end} sind immer feminin.`;
     else if (/chen$/.test(n) && it.a === "das") rule = "Nomen mit der Endung -chen sind immer neutral.";
     else if (/^(der|die|das) \S+ → /.test(tip)) rule = `Das letzte Wort entscheidet: ${tip}.`;
-    else if (/[(=→]/.test(tip)) rule = `${tip}.`;
+    else if (/[(=→]/.test(tip)) rule = `Merke: ${tip}.`;
     else if (it.a === "die" && /e$/.test(n)) rule = "Die meisten Nomen auf -e sind feminin.";
     else rule = "Lerne Nomen und Artikel immer zusammen.";
     const other = chosen && G[chosen] ? ` „${G[chosen][2]}“ gehört zu ${chosen === "die" ? "femininen Nomen und zum Plural" : chosen === "der" ? "maskulinen Nomen" : "neutralen Nomen"}.` : "";
@@ -2195,6 +2195,7 @@
           warm.step = 2;
           checkpoint = warm.end;
           if (skip) {
+            pendPause = false;
             P.x = warm.end;
             P.y = GROUND - P.h;
             P.vy = 0;
@@ -2781,13 +2782,14 @@
           if (nb.length) extra += `<div class="sp-lino-newbadge">${nb.map((x) => `<span>${x.ic} Neues Abzeichen: <b>${x.name}</b></span>`).join("")}</div>`;
           const nextW = W0.daily ? null : WORLDS[L + 1];
           const isLast = !nextW && !W0.daily;
+          const mapFirst = W0.daily || W0.group === "dtz"; // the DTZ world stands on its own: back to the map, not "end of the adventure"
           const show = (msg = "") => {
             panel.innerHTML = `<div class="sp-lino-res"><div class="sp-lino-stars" aria-label="${stars} von 3 Sternen">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div>
               <h2>${W0.daily ? "📅 Tageslauf" : wTitle(W0)} geschafft!</h2>
               <p>${right} von ${GATES} Fragen richtig · 👾 ${boss.name} besiegt · 🪙 ${coinsGot} Münzen · Herz-Bonus ${bonus}<br><b>${score} Punkte</b> · im Shop: 🪙 ${prog.coins}</p>
               ${msg ? `<p class="sp-lino-bonus">${msg}</p>` : extra}
-              <div class="ch-actions">${nextW ? `<button type="button" class="dm-btn ch-go" id="sp-lino-next">Weiter: ${nextW.lv ? `${nextW.emoji} ${nextW.name}` : `Welt ${nextW.id}`} ▶</button>` : W0.daily ? "" : `<button type="button" class="dm-btn ch-go" id="sp-lino-end">Abenteuer beenden 🏆</button>`}
-                ${missBtn("dm-btn-quiet")}<button type="button" class="dm-btn${W0.daily ? " ch-go" : " dm-btn-quiet"}" id="sp-lino-menu">Weltkarte</button></div></div>`;
+              <div class="ch-actions">${nextW ? `<button type="button" class="dm-btn ch-go" id="sp-lino-next">Weiter: ${nextW.lv ? `${nextW.emoji} ${nextW.name}` : `Welt ${nextW.id}`} ▶</button>` : W0.daily ? "" : `<button type="button" class="dm-btn ${mapFirst ? "dm-btn-quiet" : "ch-go"}" id="sp-lino-end">Abenteuer beenden 🏆</button>`}
+                ${missBtn("dm-btn-quiet")}<button type="button" class="dm-btn${mapFirst ? " ch-go" : " dm-btn-quiet"}" id="sp-lino-menu">Weltkarte</button></div></div>`;
             lock();
             if (panel.querySelector("#sp-lino-miss")) panel.querySelector("#sp-lino-miss").onclick = () => practiseMissed(show);
             panel
@@ -2803,6 +2805,7 @@
               menu();
           };
           (
+            (mapFirst && panel.querySelector("#sp-lino-menu")) ||
             panel.querySelector("#sp-lino-next") ||
             panel.querySelector("#sp-lino-end") ||
             panel.querySelector("#sp-lino-menu")
