@@ -230,7 +230,7 @@
         const means = ABK.map(x => x[1]);
         ABK.forEach(([k, m]) => items.push({ q: k, a: m, opts: [m, ...DMKit.distract(api, means, m)], correct: `${k} = ${m}` }));
       }
-      DMArcade.sorter(api, { items, rounds: 12, lives: 3, title: opt === 'abk' ? 'Was bedeutet die Abkürzung?' : 'In welches Feld gehört die Angabe?', sub: 'Steuere die Karte in den richtigen Korb.' });
+      DMArcade.sorter(api, { items, rounds: 12, lives: 3, title: opt === 'abk' ? 'Was bedeutet die Abkürzung?' : 'In welches Feld gehört die Angabe?', sub: api.calm ? 'Tippe auf den richtigen Korb.' : 'Steuere die Karte in den richtigen Korb.' });
     }
   });
 })();

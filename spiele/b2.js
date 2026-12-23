@@ -260,7 +260,7 @@
         const funcs = [...new Set(RM.filter(r => r[2] === area).map(r => r[1]))].filter(x => !(near.includes(x) && near.includes(f)));
         return { q: q, a: f, opts: [f, ...DMKit.distract(api, funcs, f)], tag: area === 's' ? 'Sprechen' : 'E-Mail', sub: 'Wofür benutzt man diesen Satz?', tip: '', correct: `„${q}“ → ${f}` };
       });
-      DMArcade.sorter(api, { items: items.map(x => ({ ...x, sub: null, tag: null })), rounds: 12, lives: 3, title: 'Wofür benutzt man den Satz?', sub: 'Steuere die Karte in den richtigen Korb.' });
+      DMArcade.sorter(api, { items: items.map(x => ({ ...x, sub: null, tag: null })), rounds: 12, lives: 3, title: 'Wofür benutzt man den Satz?', sub: api.calm ? 'Tippe auf den richtigen Korb.' : 'Steuere die Karte in den richtigen Korb.' });
     }
   });
 

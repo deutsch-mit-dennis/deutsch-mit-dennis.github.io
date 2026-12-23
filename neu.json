@@ -2,6 +2,12 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
+   "date": "2026-12-23",
+   "type": "besser",
+   "title": "Lernspiele: nur deine Fehler üben, in Ruhe ohne Uhr spielen und automatische Pause",
+   "link": "#spiele"
+  },
+  {
    "date": "2026-12-22",
    "type": "besser",
    "title": "Lino erklärt jetzt deine Fehler: mit „Warum?“, zweiter Chance, entspanntem Modus und der neuen Welt „DTZ-Training“",

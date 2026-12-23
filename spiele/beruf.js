@@ -69,7 +69,7 @@
     intro: 'Berufswortschatz brauchst du in allen Teilen des DTB. Ein Wort fällt herunter – steuere es in den Korb mit dem passenden Arbeitsbereich: Lager, Pflege, Büro oder Küche. 16 Wörter, 3 Leben.',
     start(api) {
       const items = WS.map(([w, b]) => ({ q: w, a: BEREICHE[b], opts: BEREICHE, correct: `${w} → ${BEREICHE[b]}` }));
-      DMArcade.sorter(api, { items: api.shuffle(items), bins: BEREICHE, rounds: 16, lives: 3, title: 'In welchem Bereich arbeitet man damit?', sub: 'Steuere die Karte in den richtigen Korb.' });
+      DMArcade.sorter(api, { items: api.shuffle(items), bins: BEREICHE, rounds: 16, lives: 3, title: 'In welchem Bereich arbeitet man damit?', sub: api.calm ? 'Tippe auf den richtigen Korb.' : 'Steuere die Karte in den richtigen Korb.' });
     }
   });
 

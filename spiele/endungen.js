@@ -420,6 +420,7 @@
         total = api.practice ? pool.length : api.calm ? Math.min(20, pool.length) : 0, // 0 = until the time is up
         later = api.after || ((ms, fn) => { const id = setTimeout(fn, ms); return { stop: () => clearTimeout(id) }; }), // stops in the automatic pause
         wrong = [];
+      const hearts = () => (api.practice ? {} : { lives, maxLives: LIVES }); // practice: no lives, every mistake is asked
       let order = api.shuffle(pool),
         i = 0,
         score = 0,
@@ -528,7 +529,7 @@
         } else {
           streak = 0;
           wrongN++;
-          lives--;
+          if (!api.practice) lives--;
           b.classList.add("is-wrong");
           if (!wrong.some((w) => w.correct === it.correct))
             wrong.push({ correct: it.correct, tip: it.tip, task: it });
@@ -545,7 +546,7 @@
               : streak > 0
                 ? `${streak} richtig in Folge`
                 : "";
-        api.hud({ score, lives, maxLives: LIVES });
+        api.hud({ score, ...hearts() });
         api.feedback(
           ok,
           ok
@@ -578,7 +579,7 @@
       };
 
       // short countdown, then the clock starts
-      api.hud({ score: 0, lives, maxLives: LIVES, time: SECONDS, progress: 0 });
+      api.hud({ score: 0, ...hearts(), time: SECONDS, progress: 0 });
       let c = api.calm ? 0 : 3;
       const tick = () => {
         if (!live()) return;

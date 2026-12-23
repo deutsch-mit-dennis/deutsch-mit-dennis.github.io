@@ -211,6 +211,7 @@
       const later = api.after || ((ms, fn) => { const id = setTimeout(fn, ms); return { stop: () => clearTimeout(id) }; });   // stops in the automatic pause
       const esc = api.esc, order = api.shuffle(pool), wrong = [];
       let i = 0, score = 0, lives = LIVES, over = false, busy = false, wait = null, clock = null, rest = SECONDS;
+      const hearts = () => (api.practice ? {} : { lives, maxLives: LIVES });   // practice: no lives, every mistake is asked
       const live = () => api.el.isConnected;
 
       function end() {
@@ -246,8 +247,8 @@
         const gap = api.el.querySelector('.sp-verben-gap');
         if (gap) { gap.textContent = it.answer; gap.classList.add('is-filled'); }
         if (ok) score++;
-        else { b.classList.add('is-wrong'); lives--; wrong.push({ correct: it.correct, tip: it.tip, task: it }); }
-        api.hud({ score, lives, maxLives: LIVES });
+        else { b.classList.add('is-wrong'); if (!api.practice) lives--; wrong.push({ correct: it.correct, tip: it.tip, task: it }); }
+        api.hud({ score, ...hearts() });
         api.feedback(ok, ok ? `Richtig! <span>${esc(it.tip)}</span>` : `Richtig ist: <b>${esc(it.answer)}</b><span>${esc(it.tip)}</span>`);
         if (ok) { if (api.calm) api.next(i >= total ? 'Ergebnis ansehen' : 'Weiter', show); else wait = later(OK_MS, show); return; }
         // mistake: the clock stops until the learner has read the explanation and taps on
@@ -259,7 +260,7 @@
       const startClock = () => { clock = api.timer(rest, r => { rest = r; api.hud({ time: r, ...(total ? {} : { progress: (SECONDS - r) / SECONDS }) }); }, end); };
 
       // kurzer Countdown, dann geht es los
-      api.hud({ score: 0, lives, maxLives: LIVES, time: SECONDS, progress: 0 });
+      api.hud({ score: 0, ...hearts(), time: SECONDS, progress: 0 });
       let c = api.calm ? 0 : 3;
       const tick = () => {
         if (!live()) return;

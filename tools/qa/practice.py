@@ -148,6 +148,8 @@ def fehler(t, gid, opt=None):
     if not own:
         t.expect(t.js("__api.practice.length === __want.length && __want.every(x => __api.practice.includes(x))"), "andere Aufgaben als die Fehler")
     t.go()
+    if gid in TIMED:  # practice has no clock and no lives: otherwise mistakes stay open and the result page still says "alle verbessert"
+        t.expect(not t.js("[...document.querySelectorAll('.sp-time:not([hidden]), .sp-lives:not([hidden])')].some(x => x.textContent.trim())"), "Uhr oder Leben in der Übungsrunde")
     if not t.play():
         return ""
     steps = t.js("[...__steps]")

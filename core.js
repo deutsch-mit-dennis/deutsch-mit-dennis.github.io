@@ -1892,7 +1892,7 @@ try {
      Sicherheitsnetz: startet api.timer, bevor der Spieler getippt hat, warnt die Konsole auf localhost (console.warn).
      api.vibrate()                – kurzes Vibrieren bei Fehlern (Handy)
    „Nur meine Fehler üben“: task = beliebiger Merker für die falsch gelöste Aufgabe. Der Knopf erscheint nur, wenn es solche gibt, und
-     startet das Spiel neu mit api.practice = [task, …] (sonst null). Das Spiel fragt dann genau diese Aufgaben. api.pick(pool, n)
+     startet das Spiel neu mit api.practice = [task, …] (sonst null). Das Spiel fragt dann genau diese Aufgaben. Dabei läuft nie eine Uhr (api.calm ist true) und es gibt keine Leben. api.pick(pool, n)
      liefert sie von selbst, wenn sie im pool liegen. Übungsrunden speichern keinen Rekord; keine Einträge ins Fehlerheft schreiben.
    „In Ruhe – ohne Uhr“: api.ready({ …, calm: 'Text ohne Uhr' }) zeigt die Auswahl; danach ist api.calm true. api.timer zählt dann nicht,
      die Zeit bleibt ausgeblendet, es gibt keinen Rekord. Das Spiel braucht selbst ein Ende (feste Zahl Aufgaben) und bewegt nichts.
@@ -2045,6 +2045,8 @@ try {
     // short lock against double taps: only real taps (detail > 0), keyboard and scripts pass
     let lockUntil = 0;
     root.addEventListener('click', e => { if (performance.now() < lockUntil && e.detail > 0 && !e.target.closest('.sp-rules')) { e.preventDefault(); e.stopPropagation(); } }, true);
+    let tapUntil = 0;   // the second tap of a double tap on the pause must not hit the game (some games react to pointerdown)
+    root.addEventListener('pointerdown', e => { if (performance.now() < tapUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
     root._locked = () => performance.now() < lockUntil;
     const own = g.id === 'lino';   // Lino scrolls and stops its sound itself
     // feedback and "Weiter" must be visible without scrolling by hand
@@ -2084,7 +2086,7 @@ try {
       window.removeEventListener('keydown', pauseKey, true);
       $('.sp-pause')?.remove();
       if (back?.isConnected) back.focus({ preventScroll: true });
-      api.lock(250);
+      api.lock(400); tapUntil = performance.now() + 400;
       jobs.forEach(j => j.go());
       if (again) { const a = again; again = null; api.speak(a.text, a.onend); }
     }
@@ -2109,7 +2111,7 @@ try {
     };
     const api = {
       practice: practice && practice.length ? practice : null,
-      calm: !!g.calm && !!(get()[g.id] || {}).calm,
+      calm: !!(practice && practice.length) || (!!g.calm && !!(get()[g.id] || {}).calm),   // practising mistakes: never a clock, every mistake is asked
       el: area, esc, shuffle,
       pick: (a, n) => api.practice?.every(t => a.includes(t)) ? shuffle(api.practice) : (picked = shuffle(a).slice(0, n)),
       hud(o) {
@@ -2142,6 +2144,7 @@ try {
       },
       ready(o, fn) {
         o = o || {};
+        if (api.practice && o.calm) o = { ...o, text: 'Übe nur deine Fehler. Du hast so viel Zeit, wie du brauchst.', calm: null, time: null };
         const title = o.title && api.practice ? `${o.title} – nur deine Fehler (${api.practice.length})` : o.title;
         api.hud({ step: 'Bereit?', ...(o.time ? { time: o.time } : {}) });
         area.innerHTML = `<div class="sp-ready">${title ? `<p class="sp-ready-t"><b>${esc(title)}</b></p>` : ''}${o.text ? `<p class="sp-ready-d" aria-live="polite"></p>` : ''}${o.calm ? calmChoice(!!(get()[g.id] || {}).calm) : ''}${o.calm ? '' : '<p class="dm-small">Das Spiel startet erst, wenn du tippst.</p>'}<button type="button" class="dm-btn ch-go" id="sp-los">Los geht\u2019s</button></div>`;
@@ -5458,18 +5461,18 @@ window.DMLazy = (() => {
     "spiele/wowohin.js?v=20261223g",
     "spiele/dialog.js?v=20261223g",
     "spiele/brief.js?v=20261223g",
-    "spiele/verben.js?v=20261223g",
+    "spiele/verben.js?v=20261223h",
     "spiele/artikel.js?v=20261223g",
     "spiele/karteikarten.js?v=20261222q",
     "spiele/memory.js?v=20261223g",
     "spiele/kit.js?v=20261223g",
     "spiele/arcade.js?v=20261223g",
-    "spiele/b2.js?v=20261223g",
-    "spiele/beruf.js?v=20261223a",
-    "spiele/alltag.js?v=20261223a",
+    "spiele/b2.js?v=20261223h",
+    "spiele/beruf.js?v=20261223h",
+    "spiele/alltag.js?v=20261223h",
     "spiele/nid.js?v=20261223g",
     "spiele/mikula.js?v=20261223g",
-    "spiele/endungen.js?v=20261223g",
+    "spiele/endungen.js?v=20261223h",
     "spiele/satzbau.js?v=20261223f",
     "berufe-data.js?v=20261126b",
     "spiele/berufe-a1.js?v=20261223g",
