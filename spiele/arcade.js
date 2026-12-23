@@ -32,6 +32,7 @@
 .ar-bin.is-ok{background:#2ba471!important}.ar-bin.is-no{background:#e5484d!important}
 .ar-pop{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:900 28px var(--dm-font);color:#2ba471;pointer-events:none;animation:arPop .8s ease-out forwards;white-space:nowrap}
 .ar-pop.is-bad{color:#e5484d}
+.ar-note{position:absolute;left:8px;right:8px;top:6px;z-index:4;padding:6px 10px;border-radius:12px;background:#fdecea;color:#8c1d18;font:600 15px/1.3 var(--dm-font);text-align:center;box-shadow:0 4px 14px rgba(23,32,54,.2);pointer-events:none}
 @keyframes arPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-120%) scale(1)}}
 .ar-shake{animation:arShake .35s}
 @keyframes arShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -67,6 +68,10 @@
 .ar-cards{display:grid;gap:8px}
 .ar-card{min-height:54px;padding:10px 12px;border:2px solid var(--dm-line,#dde2ee);border-radius:14px;background:#fff;font:700 16px/1.3 var(--dm-font);color:var(--dm-ink);text-align:left;cursor:pointer}
 .ar-card:active{transform:scale(.98)}
+/* phones: the falling-card games keep the feedback visible at the lower edge of the screen */
+.sp-play.ar-live .ch-feedback{position:sticky;bottom:8px;z-index:5;box-shadow:0 8px 24px rgba(23,32,54,.22)}
+.ar-mole:focus-visible{outline:4px solid #ffb300;outline-offset:-4px}
+@media (max-width:600px),(max-height:800px){.ar-ladder{display:none}.ar-clock{margin-bottom:8px}.ar-prompt{margin-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.ar-basket,.ar-mole{transition:none}.ar-pop,.ar-shake,.ar-line .ar-placed{animation:none}}
 `;
   if (!document.getElementById("ar-css")) {
@@ -115,6 +120,24 @@
     el.classList.add("ar-shake");
   }
 
+  /* Field height = free space below the question, so baskets/holes are never below the screen edge */
+  function fit(api, field) {
+    const root = api.el.closest(".sp-play"), hud = root && root.querySelector(".sp-hud");
+    if (!hud || !field.isConnected) return;
+    if (innerWidth <= 900 || innerHeight <= 800) api.frame();
+    const free = innerHeight - field.getBoundingClientRect().top - 10;
+    field.style.height = Math.max(250, Math.min(500, free)) + "px";
+  }
+  function autoFit(api, S, field, after) {
+    fit(api, field);
+    const on = () => {
+      if (!S.alive()) return removeEventListener("resize", on);
+      fit(api, field);
+      after?.();
+    };
+    addEventListener("resize", on);
+  }
+
   /* Gemeinsame Spielrunde: Leben, Punkte, Fehlerliste, Ende */
   function session(api, cfg, total) {
     if (!api._ready && !cfg.noReady) console.warn('[spiele] timed game started without ready card');
@@ -161,7 +184,9 @@
       if (S.over) return;
       S.over = true;
       cfg.onEnd?.();
-      api.finish({ score: S.score, max: 0, wrong: S.wrong });
+      // headline: share of right answers (too few answers = no rating)
+      const seen = S.right + S.wrong.length;
+      api.finish({ score: S.score, max: 0, rate: seen >= 3 ? S.right / seen : null, wrong: S.wrong });
     };
     return S;
   }
@@ -192,6 +217,8 @@
       basket.style.width = w - 16 + "px";
       basket.style.left = lane * w + 8 + "px";
     };
+    api.el.closest(".sp-play")?.classList.add("ar-live");
+    autoFit(api, S, field, () => setLane(lane));
     setLane(1);
     field.addEventListener("pointerdown", (e) => {
       const r = field.getBoundingClientRect();
@@ -209,7 +236,6 @@
       }
     };
     document.addEventListener("keydown", key);
-    addEventListener("resize", () => S.alive() && setLane(lane));
 
     function round() {
       if (!S.alive()) return;
@@ -218,6 +244,7 @@
       S.hud();
       box.innerHTML = promptHTML(api, it, cfg.autoSay && it.say);
       bindSay(api, box, it, cfg.autoSay);
+      fit(api, field); // the question may need more or fewer lines now
       const order = api.shuffle([...Array(lanes).keys()]),
         opts = api.shuffle(it.opts);
       const w = field.clientWidth / lanes,
@@ -315,6 +342,8 @@
       <p class="ar-help">Tippe auf einen Korb – die Karte fliegt dorthin. Zweimal tippen = schneller fallen lassen (mehr Punkte).</p>`;
     const field = api.el.querySelector(".ar-field"),
       binsEl = field.querySelector(".ar-bins");
+    api.el.closest(".sp-play")?.classList.add("ar-live");
+    autoFit(api, S, field);
     let it = null,
       card = null,
       y = 0,
@@ -440,9 +469,11 @@
     api.hud({ score: 0, lives: S.lives, maxLives: S.maxLives, step: "Los!" });
     api.el.innerHTML = `<div class="ar-prompt" aria-live="polite"></div>
       <div class="ar-field"><div class="ar-holes">${Array.from({ length: 9 }, (_, i) => `<div class="ar-hole"><button type="button" class="ar-mole" data-h="${i}" tabindex="-1"></button></div>`).join("")}</div></div>
-      <p class="ar-help">Tippe schnell auf die richtige Antwort, wenn sie auftaucht! Falsch tippen kostet ein Leben.</p>`;
+      <p class="ar-help">Tippe schnell auf die richtige Antwort, wenn sie auftaucht! Falsch tippen kostet ein Leben. Tastatur: 1–9 = Loch.</p>`;
     const field = api.el.querySelector(".ar-field"),
       box = api.el.querySelector(".ar-prompt");
+    api.el.closest(".sp-play")?.classList.add("ar-whack"); // runs on after a mistake: no scrolling to the feedback
+    autoFit(api, S, field);
     const moles = [...field.querySelectorAll(".ar-mole")],
       up = new Map(); // hole -> {text, until}
     let it = null,
@@ -453,6 +484,7 @@
       last = 0,
       since = 0,
       sinceRight = 0,
+      lock = false, // between a hit (or the last life) and the next question no tap counts
       timer = null;
     timer = api.timer(
       seconds,
@@ -468,9 +500,11 @@
       it = deck[idx++]; if (window.DM_TEST) window.DM_TEST.a = it.a;
       since = 0;
       sinceRight = 0;
+      lock = false;
       moles.forEach((m, h) => hide(h));
       box.innerHTML = promptHTML(api, it, false);
       bindSay(api, box, it, false);
+      fit(api, field);
       api.hud({ step: `Treffer: ${S.right}` });
     }
     function show(h, text) {
@@ -504,48 +538,80 @@
       sinceRight = text === it.a ? 0 : sinceRight + 1;
       show(free[Math.floor(Math.random() * free.length)], text);
     }
-    moles.forEach((m, h) =>
+    // the game runs on after a mistake and the feedback box may be below the screen: right answer inside the field
+    function note(text) {
+      field.querySelector(".ar-note")?.remove();
+      const n = document.createElement("div");
+      n.className = "ar-note";
+      n.setAttribute("aria-hidden", "true"); // the feedback box already tells screen readers
+      n.textContent = "Richtig war: " + text;
+      field.appendChild(n);
+      setTimeout(() => n.remove(), 2200);
+    }
+    function hit(h) {
+      if (lock || !S.alive() || !up.has(h)) return;
+      const m = moles[h],
+        v = up.get(h);
+      if (v.text === it.a) {
+        lock = true;
+        m.className = "ar-mole is-up is-ok";
+        const quick = v.until > stay * 0.5;
+        S.ok(quick ? 15 : 10);
+        pop(field, quick ? "+15 ⚡" : "+10");
+        api.clearFeedback();
+        up.delete(h);
+        setTimeout(() => {
+          if (S.alive()) {
+            hide(h);
+            next();
+          }
+        }, 260);
+        stay = Math.max(1.05, stay * 0.96);
+        gap = Math.max(0.38, gap * 0.97);
+      } else {
+        m.className = "ar-mole is-up is-no";
+        S.bad(it);
+        pop(field, "−1 ❤️", true);
+        note(it.a);
+        shake(field);
+        api.feedback(
+          false,
+          `<b>„${api.esc(v.text)}“ passt nicht.</b><span>Richtig: <b>${api.esc(it.a)}</b></span>${it.tip ? `<span>${api.esc(it.tip)}</span>` : ""}`,
+        );
+        up.delete(h);
+        setTimeout(() => S.alive() && hide(h), 350);
+        if (S.lives <= 0) {
+          lock = true;
+          setTimeout(() => S.alive() && S.end(), 600);
+        } else next();
+      }
+      api.hud({
+        score: S.score,
+        lives: S.lives,
+        maxLives: S.maxLives,
+        step: `Treffer: ${S.right}`,
+      });
+    }
+    moles.forEach((m, h) => {
       m.addEventListener("pointerdown", (e) => {
         e.preventDefault();
-        if (!S.alive() || !up.has(h)) return;
-        const v = up.get(h);
-        if (v.text === it.a) {
-          m.className = "ar-mole is-up is-ok";
-          const quick = v.until > stay * 0.5;
-          S.ok(quick ? 15 : 10);
-          pop(field, quick ? "+15 ⚡" : "+10");
-          api.clearFeedback();
-          up.delete(h);
-          setTimeout(() => {
-            if (S.alive()) {
-              hide(h);
-              next();
-            }
-          }, 260);
-          stay = Math.max(1.05, stay * 0.96);
-          gap = Math.max(0.38, gap * 0.97);
-        } else {
-          m.className = "ar-mole is-up is-no";
-          S.bad(it);
-          pop(field, "−1 ❤️", true);
-          shake(field);
-          api.feedback(
-            false,
-            `<b>„${api.esc(v.text)}“ passt nicht.</b><span>Richtig: <b>${api.esc(it.a)}</b></span>${it.tip ? `<span>${api.esc(it.tip)}</span>` : ""}`,
-          );
-          up.delete(h);
-          setTimeout(() => S.alive() && hide(h), 350);
-          if (S.lives <= 0) return setTimeout(() => S.end(), 600);
-          next();
-        }
-        api.hud({
-          score: S.score,
-          lives: S.lives,
-          maxLives: S.maxLives,
-          step: `Treffer: ${S.right}`,
-        });
-      }),
-    );
+        hit(h);
+      });
+      m.addEventListener("keydown", (e) => {
+        if ((e.key !== "Enter" && e.key !== " ") || e.repeat) return;
+        e.preventDefault();
+        e.stopPropagation();
+        hit(h);
+      });
+    });
+    // keys 1–9 = holes, row by row from the top left
+    const key = (e) => {
+      if (!S.alive()) return document.removeEventListener("keydown", key);
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || !/^[1-9]$/.test(e.key)) return;
+      e.preventDefault();
+      hit(+e.key - 1);
+    };
+    document.addEventListener("keydown", key);
     function tick(now) {
       if (!S.alive()) {
         timer?.stop();
@@ -605,7 +671,7 @@
         <div class="ar-prompt">${promptHTML(api, it, false)}</div>
         <div class="ch-opts ar-qopts">${opts.map((o, k) => `<button type="button" class="ch-opt" data-k="${k}" data-v="${api.esc(o)}"><kbd>${k + 1}</kbd><span>${api.esc(o)}</span></button>`).join("")}</div>
         <div class="ar-jokers"><button type="button" class="ar-joker" data-j="half" ${jok.half ? "" : "disabled"}>50 : 50</button><button type="button" class="ar-joker" data-j="time" ${jok.time ? "" : "disabled"}>⏱ +15 s</button><button type="button" class="ar-joker" data-j="swap" ${jok.swap ? "" : "disabled"}>🔄 Andere Frage</button></div>
-        ${endless ? "" : `<p class="ar-help">Gelbe Stufen sind sicher: Wenn du später einen Fehler machst, behältst du sie.</p>`}`;
+        ${endless ? "" : `<p class="ar-help">Sichere Stufen: ${safe.join(" und ")}. Wenn du später einen Fehler machst, behältst du sie.</p>`}`;
       bindSay(api, api.el.querySelector(".ar-prompt"), it, false);
       const btns = [...api.el.querySelectorAll(".ch-opt")];
       btns.forEach((b) => (b.onclick = () => answer(b, btns)));
@@ -641,7 +707,7 @@
         const wrong = btns.filter((b) => b.dataset.v !== it.a);
         api
           .shuffle(wrong)
-          .slice(0, 2)
+          .slice(0, Math.max(1, Math.min(2, wrong.length - 1))) // three options: one wrong answer stays
           .forEach((b) => {
             b.classList.add("is-gone");
             b.disabled = true;

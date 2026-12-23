@@ -1,7 +1,7 @@
 /* Verb-Rennen – schnelles Perfekt-Quiz: Partizip II und haben/sein. 60 Sekunden, 3 Leben. */
 (() => {
   if (!window.DMGame) return;
-  const SECONDS = 60, LIVES = 3, OK_MS = 700, BAD_MS = 1500;
+  const SECONDS = 60, LIVES = 3, OK_MS = 700;
 
   document.head.insertAdjacentHTML('beforeend', `<style id="sp-verben-css">
 .sp-verben-card{text-align:center;padding:4px 0 6px}
@@ -203,7 +203,7 @@
   DMGame.register({
     id: 'verben', title: 'Verb-Rennen', icon: '🏃', level: 'A2–B1',
     desc: 'Perfekt im Eiltempo: Partizip II und „haben oder sein?“ – 60 Sekunden.',
-    intro: 'Du hast 60 Sekunden und 3 Leben. Wähle schnell die richtige Form: Partizip II oder haben/sein. Jede richtige Antwort gibt einen Punkt.',
+    intro: 'Du hast 60 Sekunden und 3 Leben. Wähle schnell die richtige Form: Partizip II oder haben/sein. Jede richtige Antwort gibt einen Punkt. Nach einem Fehler hält die Uhr an, bis du weitertippst.',
     // timed game: the clock starts only after the learner taps "Los geht’s" (api.ready in spiele.js)
     start(api) {
       if (api.ready && !api._ready) return api.ready({ title: 'Verb-Rennen', text: 'Wähle schnell die richtige Form. Du hast 60 Sekunden und 3 Leben.', time: SECONDS }, () => this.start(api));
@@ -245,9 +245,14 @@
         else { b.classList.add('is-wrong'); lives--; wrong.push({ correct: it.correct, tip: it.tip }); }
         api.hud({ score, lives, maxLives: LIVES });
         api.feedback(ok, ok ? `Richtig! <span>${esc(it.tip)}</span>` : `Richtig ist: <b>${esc(it.answer)}</b><span>${esc(it.tip)}</span>`);
-        if (lives <= 0) { clock?.stop(); wait = setTimeout(end, BAD_MS); return; }
-        wait = setTimeout(show, ok ? OK_MS : BAD_MS);
+        if (ok) { wait = setTimeout(show, OK_MS); return; }
+        // mistake: the clock stops until the learner has read the explanation and taps on
+        clock?.stop();
+        if (lives <= 0) return api.next('Ergebnis ansehen', end);
+        api.next('Weiter', () => { startClock(); show(); });
       }
+
+      const startClock = () => { clock = api.timer(rest, r => { rest = r; api.hud({ time: r, progress: (SECONDS - r) / SECONDS }); }, end); };
 
       // kurzer Countdown, dann geht es los
       api.hud({ score: 0, lives, maxLives: LIVES, time: SECONDS, progress: 0 });
@@ -255,7 +260,7 @@
       const tick = () => {
         if (!live()) return;
         if (c > 0) { api.el.innerHTML = `<p class="sp-verben-go" aria-live="assertive">${c}</p>`; c--; wait = setTimeout(tick, 600); return; }
-        clock = api.timer(SECONDS, r => { rest = r; api.hud({ time: r, progress: (SECONDS - r) / SECONDS }); }, end);
+        startClock();
         show();
       };
       tick();

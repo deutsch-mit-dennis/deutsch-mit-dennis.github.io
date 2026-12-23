@@ -13,7 +13,7 @@
 .sp-artikel-h.is-u{top:8px;left:50%;transform:translateX(-50%)}
 .sp-artikel-h.is-r{right:10px;top:50%;transform:translateY(-50%)}
 .sp-artikel-h.is-hot{opacity:1;font-size:24px}
-.sp-artikel-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:min(230px,58%);height:clamp(150px,26vh,200px);padding:12px;background:#fff;border:3px solid var(--dm-line);border-radius:22px;box-shadow:0 12px 28px rgba(23,32,54,.14);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform}
+.sp-artikel-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:min(230px,calc(100% - 136px));height:clamp(150px,26vh,200px);padding:12px;background:#fff;border:3px solid var(--dm-line);border-radius:22px;box-shadow:0 12px 28px rgba(23,32,54,.14);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform}
 .sp-artikel-card:active{cursor:grabbing}
 .sp-artikel-card.is-anim{transition:transform .32s ease-in,opacity .32s ease-in}
 .sp-artikel-card.is-back{transition:transform .2s ease-out}
@@ -78,7 +78,7 @@
       const src = (window.DM_CHALLENGE && Array.isArray(window.DM_CHALLENGE.artikel) && window.DM_CHALLENGE.artikel.length) ? window.DM_CHALLENGE.artikel : FALLBACK;
       let pool = src.filter(x => x && x.w && /^(der|die|das)$/.test(x.a) && (opt === 'all' || !opt || x.lvl === opt));
       if (pool.length < 10) pool = src.filter(x => x && x.w && /^(der|die|das)$/.test(x.a));
-      let deck = api.shuffle(pool), idx = 0, cur = null, score = 0, streak = 0, shown = 0, busy = false, over = false;
+      let deck = api.shuffle(pool), idx = 0, cur = null, score = 0, streak = 0, shown = 0, right = 0, bad = 0, busy = false, over = false;
       const wrong = [], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       api.el.innerHTML = `
@@ -116,7 +116,7 @@
         if (busy || over || !cur) return;
         busy = true;
         const ok = a === cur.a, d = DIR[cur.a];
-        if (ok) { streak++; score += streak >= 3 ? 2 : 1; } else { streak = 0; if (!wrong.some(x => x.w === cur.w)) wrong.push({ w: cur.w, correct: `${cur.a} ${cur.w}`, tip: cur.tip || '' });
+        if (ok) { right++; streak++; score += streak >= 3 ? 2 : 1; } else { bad++; streak = 0; if (!wrong.some(x => x.w === cur.w)) wrong.push({ w: cur.w, correct: `${cur.a} ${cur.w}`, tip: cur.tip || '' });
           if (window.DMFehler) DMFehler.add({ q: `Der, die oder das? ___ ${cur.w}`, a: `${cur.a} ${cur.w}`, opts: ['der', 'die', 'das'].map(x => `${x} ${cur.w}`), hint: cur.tip || '', src: 'Spiel: Der, die, das', level: cur.lvl === 'B' ? 'B1' : 'A1–A2' }); }
         api.hud({ score });
         comboEl.innerHTML = streak >= 3 ? `<b>🔥 Combo x2 · ${streak} richtig in Folge</b>` : streak > 0 ? `${streak} richtig in Folge` : '';
@@ -174,7 +174,7 @@
       api.timer(60, rest => api.hud({ time: rest, progress: (60 - rest) / 60 }), () => {
         over = true;
         document.removeEventListener('keydown', onKey);
-        api.finish({ score, max: 0, wrong: wrong.map(({ correct, tip }) => ({ correct, tip })) });
+        api.finish({ score, max: 0, rate: right + bad >= 3 ? right / (right + bad) : null, wrong: wrong.map(({ correct, tip }) => ({ correct, tip })) });
       });
       deal();
     }

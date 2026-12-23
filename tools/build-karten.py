@@ -7,7 +7,8 @@ Sources (all generated or curated elsewhere - never edit them from here):
   verben-data.js (B1 verbs, src verb-b1) · vocab-b1.js (DM_VB1: more translations) · content.js (lesson level + title)
   c1-woerter-data.js (DM.woerter.c1, src c1; source tools/pdf/arbeitsblaetter/c1-wortliste-themen.py) - with its own
     German explanations (e) and connectors (k K); German only, no translations
-  tools/karten-overrides.json: "<src>|<id>": {"say": "...", "b": "...", "f": "...", "skip": true} (hand-made exceptions)
+  tools/karten-overrides.json: "<src>|<id>": {"say": "...", "b": "...", "f": "...", "e": "...", "tr": {"en": "..."}, "noimg": true, "skip": true}
+    (hand-made exceptions; e/tr = explanation and translations when the word has another meaning in this card's sentence)
 
 Output:
   spiele/karten/<lv>.json         {"lv", "n", "th": [theme names], "cards": [{id, src, ti, k, w, q?, f, b, say?, e?, t (index in th), img?}]}
@@ -122,9 +123,8 @@ def main():
                 used_ov.add(f"{c['src']}|{c['id']}")
                 if o.get('skip'):
                     continue
-                if 'e' in o and c['src'] != 'c1':
-                    errs.append(f"{lv}: override sets e for {c['src']}|{c['id']} (e only from wordLibrary / C1 list)")
-                c.update({k: v for k, v in o.items() if k in ('say', 'b', 'f', 'q')})
+                c.update({k: v for k, v in o.items() if k in ('say', 'b', 'f', 'q', 'e')})
+                c['_tr'], c['_noimg'], c['_e'] = o.get('tr'), o.get('noimg'), 'e' in o
             if c['id'] in seen:
                 dup.append(f"{c['src']}|{c['id']} (= {seen[c['id']]})")
                 continue
@@ -142,13 +142,13 @@ def main():
                 errs.append(f"{lv}: {c['src']}|{c['id']}: digits in sentence without say: {c['b']}")
             if c.get('say') and re.search(r'\d', c['say']):
                 errs.append(f"{lv}: {c['src']}|{c['id']}: say still has digits")
-            if c.get('e') and not (c.get('_key') in lib and lib[c['_key']].get('meaning') == c['e']) and c['src'] != 'c1':
+            if c.get('e') and not c.get('_e') and not (c.get('_key') in lib and lib[c['_key']].get('meaning') == c['e']) and c['src'] != 'c1':
                 errs.append(f"{lv}: {c['src']}|{c['id']}: e without a source")
             if c['k'] not in ('N', 'V', 'A', 'F', 'K'):  # K = connector (C1 list)
                 errs.append(f"{lv}: {c['src']}|{c['id']}: unknown kind {c['k']}")
             # picture only for an exact word match, only A1/A2 (concrete words); B1+ text cards only
             key = c.get('_key') or (c['q'] if c['k'] == 'N' else None)
-            if lv in ('a1', 'a2') and key and key in lib and plain(lib[key].get('word')) == plain(c['w']) and slug(key) + '.webp' in imgs:
+            if lv in ('a1', 'a2') and not c.get('_noimg') and key and key in lib and plain(lib[key].get('word')) == plain(c['w']) and slug(key) + '.webp' in imgs:
                 c['img'] = 'assets/wort/' + slug(key) + '.webp'
             # translations: exact key in wordTranslations (same word) or DM_VB1; fixed phrases have none
             tk = None if c['k'] == 'F' or lv == 'c1' else (c['q'] if c['k'] == 'N' else plain(c['w']))  # C1: German only
@@ -158,6 +158,8 @@ def main():
                     v = (src_t or {}).get(l) or (vb1.get(tk) or {}).get(l)
                     if v:
                         trans[l][c['id']] = v
+            for l, v in (c.get('_tr') or {}).items():
+                trans[l][c['id']] = v
         if errs:
             continue
         clean = [{k: c[k] for k in ('id', 'src', 'ti', 'k', 'w', 'q', 'f', 'b', 'say', 'e', 't', 'img') if c.get(k) not in (None, '') or k == 'ti'} for c in out]

@@ -1872,8 +1872,12 @@ try {
      api.hud({ progress: 0..1, score, lives, time })   – Kopfzeile aktualisieren (nur angegebene Felder)
      api.feedback(ok, html)       – grüne/rote Rückmeldebox unter dem Spiel (html = sichere, bereits escapte Zeichenkette)
      api.clearFeedback()
-     api.next(label, fn)          – zeigt den „Weiter“-Knopf (Enter löst ihn aus); fn wird beim Klick aufgerufen
-     api.finish({ score, max, wrong: [{ correct, tip }] })   – Ergebnisseite, speichert Highscore
+     api.next(label, fn, { keep }) – zeigt den „Weiter“-Knopf (Enter löst ihn aus); fn wird beim Klick aufgerufen. Stoppt den Ton,
+                                  scrollt Rückmeldung + Knopf ins Bild und danach die neue Aufgabe nach oben (keep: true = nicht nach oben scrollen)
+     api.frame()                  – Spiel so scrollen, dass die Kopfzeile (Punkte/Leben/Zeit) oben unter dem Seitenkopf steht
+     api.lock(ms)                 – Tippen und Zifferntasten kurz sperren (gegen Doppeltipp auf neue Antwortknöpfe)
+     api.finish({ score, max, rate, wrong: [{ correct, tip }] })   – Ergebnisseite, speichert Highscore (je Option);
+                                  rate 0..1 = Trefferquote für die Überschrift, wenn es keinen Höchstwert gibt (max 0)
      api.save({ score })          – speichert Highscore/Spielanzahl ohne Ergebnisseite (für Spiele mit eigenem Schlussbildschirm)
    Optional im Spiel: autoStart() → true = Startbildschirm überspringen (z. B. wenn schon einmal gespielt)
      api.speak(text, onend)       – liest vor (natürliche Aufnahme, falls vorhanden, sonst Gerätestimme)
@@ -1885,7 +1889,7 @@ try {
      Sicherheitsnetz: startet api.timer, bevor der Spieler getippt hat, warnt die Konsole auf localhost (console.warn).
      api.vibrate()                – kurzes Vibrieren bei Fehlern (Handy)
    Gestaltung: Klassen aus extras.css nutzen (ch-opt, ch-chip, ch-pool, ch-built, ch-feedback …), eigene Klassen mit Präfix sp-<id>-.
-   Fortschritt/Highscore: localStorage 'dm-spiele' { <id>: { best, plays, last } }. */
+   Fortschritt/Highscore: localStorage 'dm-spiele' { <id>: { best, bests: { <option>: n }, plays, last, opt } }. */
 (() => {
   const KEY = 'dm-spiele', games = [];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1894,7 +1898,19 @@ try {
   const put = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
   const $ = (s, r = document) => r.querySelector(s);
   let activeTimer = null, keyHandler = null;
-  const stopAll = () => { if (activeTimer) activeTimer.stop(); activeTimer = null; try { window.speechSynthesis?.cancel(); } catch {} };
+  const stopAll = () => { if (activeTimer) activeTimer.stop(); activeTimer = null; try { window.speechSynthesis?.cancel(); } catch {} try { window.DM?.stopSpeaking?.(); } catch {} };
+  // records per option (ladder and marathon are not comparable); an old single record belongs to the option played last
+  const bestsOf = (g, s) => s.bests || (s.best != null ? { [(g.options.find(o => o.id === s.opt) || g.options[0]).id]: s.best } : {});
+  const bestOf = (g, s, opt) => g.options && g.options.length ? bestsOf(g, s)[opt] : s.best;
+  const store = (g, opt, score) => {
+    const all = get(), s = all[g.id] || {}, r = { ...s, best: Math.max(score, s.best ?? 0), plays: (s.plays || 0) + 1, last: Date.now(), opt };
+    if (g.options && g.options.length && opt != null) { const b = bestsOf(g, s); r.bests = { ...b, [opt]: Math.max(score, b[opt] ?? 0) }; }
+    all[g.id] = r; put(all);
+    return s;
+  };
+  // bottom edge of the sticky page header
+  const headBottom = () => Math.max(0, document.querySelector('header.dm-header')?.getBoundingClientRect().bottom || 0);
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const crumbs = g => DM.crumbs([['Spielen', '#spiele'], [g.title]]);
 
@@ -1974,15 +1990,21 @@ try {
     const s = get()[g.id] || {};
     DM.page(`${crumbs(g)}
       <section class="ch-card sp-intro"><span class="sp-ic sp-ic-big" aria-hidden="true">${g.icon}</span><h1>${esc(g.title)}</h1><p class="sp-lead">${esc(g.intro || g.desc)}</p>
-        ${s.best != null ? `<p class="sp-best">🏆 Dein Rekord: <b>${s.best}</b> · ${s.plays || 0}× gespielt</p>` : ''}
+        <p class="sp-best" id="sp-best" hidden></p>
         ${g.options ? `<fieldset class="ch-level"><legend>${esc(g.optionsLabel || 'Wähle')}</legend>${g.options.map((o, i) => `<label><input type="radio" name="sp-opt" value="${esc(o.id)}"${(g.options.some(x => x.id === s.opt) ? s.opt === o.id : i === 0) ? ' checked' : ''}><span>${esc(o.label)}</span></label>`).join('')}</fieldset>` : ''}
         <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-start">Spiel starten</button></div>
         ${catOf(g) === 'lid' && window.LID_QUELLE_HTML ? window.LID_QUELLE_HTML : ''}
         <p class="dm-small"><a href="#spiele/${catOf(g)}">← Weitere Spiele: ${esc((CATS.find(k => k.id === catOf(g)) || CATS[0]).t)}</a></p>
       </section>`, 'sp-page');
+    const showBest = () => {
+      const b = bestOf(g, s, document.querySelector('input[name=sp-opt]:checked')?.value), p = $('#sp-best');
+      p.hidden = b == null; p.innerHTML = b == null ? '' : `🏆 Dein Rekord: <b>${b}</b> · ${s.plays || 0}× gespielt`;
+    };
+    showBest();
+    document.querySelectorAll('input[name=sp-opt]').forEach(i => i.addEventListener('change', showBest));
     $('#sp-start').onclick = () => {
       const opt = document.querySelector('input[name=sp-opt]:checked')?.value;
-      const all = get(); all[g.id] = { ...(all[g.id] || {}), opt }; put(all);
+      const all = get(), old = all[g.id] || {}; all[g.id] = { ...old, ...(g.options && old.best != null ? { bests: bestsOf(g, old) } : {}), opt }; put(all);
       play(g, opt);
     };
   }
@@ -2000,6 +2022,24 @@ try {
       </section>`, 'sp-page');
     window.scrollTo({ top: 0, behavior: 'instant' });
     const root = $('.sp-play'), area = $('.sp-area', root);
+    // "Regeln" while the address already is …/regeln (started from there): no hashchange, so draw the rules directly
+    const rl = $('.sp-rules', root);
+    rl.addEventListener('click', e => { if (location.hash === rl.getAttribute('href')) { e.preventDefault(); intro(g, true); window.scrollTo({ top: 0, behavior: 'instant' }); } });
+    // short lock against double taps: only real taps (detail > 0), keyboard and scripts pass
+    let lockUntil = 0;
+    root.addEventListener('click', e => { if (performance.now() < lockUntil && e.detail > 0 && !e.target.closest('.sp-rules')) { e.preventDefault(); e.stopPropagation(); } }, true);
+    root._locked = () => performance.now() < lockUntil;
+    const own = g.id === 'lino';   // Lino scrolls and stops its sound itself
+    // feedback and "Weiter" must be visible without scrolling by hand
+    const reveal = () => requestAnimationFrame(() => {
+      if (own || !root.isConnected || root.matches('.ar-live, .ar-whack')) return;
+      const n = $('#sp-next', root), fb = $('.ch-feedback', root), last = n.hidden ? fb : n;
+      if (last.hidden) return;
+      const over = last.getBoundingClientRect().bottom + 12 - innerHeight;
+      if (over <= 0) return;
+      const room = (fb.hidden ? last : fb).getBoundingClientRect().top - headBottom() - 8;   // never push the feedback under the header
+      if (room > 0) window.scrollBy({ top: Math.min(over, room), behavior: calm() ? 'instant' : 'smooth' });
+    });
     const dev = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
     const api = {
       el: area, esc, shuffle, pick: (a, n) => shuffle(a).slice(0, n),
@@ -2010,16 +2050,30 @@ try {
         if (o.lives != null) { const l = $('.sp-lives', root); l.hidden = false; l.textContent = '❤️'.repeat(Math.max(0, o.lives)) + '🤍'.repeat(Math.max(0, (o.maxLives || 3) - o.lives)); l.setAttribute('aria-label', o.lives + ' Leben'); }
         if (o.time != null) { const t = $('.sp-time', root); t.hidden = false; t.textContent = '⏱ ' + o.time; t.classList.toggle('is-low', o.time <= 5); }
       },
-      feedback(ok, html) { const f = $('.ch-feedback', root); f.hidden = false; f.className = 'ch-feedback ' + (ok ? 'is-ok' : 'is-bad'); f.innerHTML = html; const sr = $('.sp-sr', root); if (sr) sr.textContent = f.textContent.replace(/\s+/g, ' ').trim(); if (!ok) api.vibrate(); },
+      feedback(ok, html) { const f = $('.ch-feedback', root); f.hidden = false; f.className = 'ch-feedback ' + (ok ? 'is-ok' : 'is-bad'); f.innerHTML = html; const sr = $('.sp-sr', root); if (sr) sr.textContent = f.textContent.replace(/\s+/g, ' ').trim(); if (!ok) { api.vibrate(); reveal(); } },
       clearFeedback() { const f = $('.ch-feedback', root); f.hidden = true; f.innerHTML = ''; const sr = $('.sp-sr', root); if (sr) sr.textContent = ''; $('#sp-next').hidden = true; },
-      next(label, fn) { const b = $('#sp-next'); b.textContent = label || 'Weiter'; b.hidden = false; b.onclick = () => { b.hidden = true; fn(); }; b.focus({ preventScroll: true }); },
+      next(label, fn, o = {}) {
+        const b = $('#sp-next'); b.textContent = label || 'Weiter'; b.hidden = false;
+        b.onclick = () => {
+          b.hidden = true;
+          if (!own) { api.lock(350); try { DM.stopSpeaking?.(); } catch {} }
+          fn();
+          if (!own && !o.keep && root.isConnected && $('.sp-hud', root).getBoundingClientRect().top < headBottom()) api.frame();
+        };
+        b.focus({ preventScroll: true }); reveal();
+      },
+      lock(ms = 400) { lockUntil = performance.now() + ms; },
+      frame() { if (root.isConnected) window.scrollBy({ top: $('.sp-hud', root).getBoundingClientRect().top - headBottom() - 8, behavior: 'instant' }); },
       speak(text, onend) { if (DM.speak) return DM.speak(text, { onend }); onend?.(false); return false; },
       ready(o, fn) {
         o = o || {};
         api.hud({ step: 'Bereit?', ...(o.time ? { time: o.time } : {}) });
         area.innerHTML = `<div class="sp-ready">${o.title ? `<p class="sp-ready-t"><b>${esc(o.title)}</b></p>` : ''}${o.text ? `<p>${esc(o.text)}</p>` : ''}<p class="dm-small">Das Spiel startet erst, wenn du tippst.</p><button type="button" class="dm-btn ch-go" id="sp-los">Los geht\u2019s</button></div>`;
         const b = $('#sp-los', area);
-        b.onclick = () => { if (!area.isConnected || api._ready) return; api.go(); area.innerHTML = ''; api.hud({ step: '' }); fn(); };
+        b.onclick = () => { if (!area.isConnected || api._ready) return; api.go(); area.innerHTML = ''; api.hud({ step: '' });
+          // small screens: title and breadcrumbs scroll away, the whole game is visible before anything moves
+          if (!own && (innerWidth <= 900 || innerHeight <= 800)) api.frame();
+          fn(); };
         b.focus({ preventScroll: true });
       },
       go() { api._ready = true; },
@@ -2030,8 +2084,8 @@ try {
         const t = { stop() { clearInterval(id); } }; activeTimer = t; return t;
       },
       vibrate() { try { navigator.vibrate?.(60); } catch {} },
-      finish(r) { stopAll(); result(g, opt, r); },
-      save({ score = 0 } = {}) { const all = get(), s = all[g.id] || {}; all[g.id] = { ...s, best: Math.max(score, s.best ?? 0), plays: (s.plays || 0) + 1, last: Date.now(), opt }; put(all); }
+      finish(r) { if (!root.isConnected) return; stopAll(); result(g, opt, r); },   // page already left: never overwrite it
+      save({ score = 0 } = {}) { store(g, opt, score); }
     };
     try { g.start(api, opt); } catch (e) { console.error(e); area.innerHTML = '<p>Das Spiel konnte nicht starten. Bitte lade die Seite neu.</p>'; }
   }
@@ -2045,32 +2099,31 @@ try {
     lid: [['#lid', 'Alle LiD-Fragen'], ['#simulation/lid', 'LiD-Test simulieren']],
     abenteuer: [['#challenge', 'Tages-Challenge'], ['#spiele', 'Alle Lernspiele']],
   };
-  function result(g, opt, { score = 0, max = 0, wrong = [] } = {}) {
-    const all = get(), s = all[g.id] || {};
-    all[g.id] = { ...s, best: Math.max(score, s.best ?? 0), plays: (s.plays || 0) + 1, last: Date.now(), opt }; put(all);
-    const pct = max ? score / max : 0;
+  function result(g, opt, { score = 0, max = 0, rate = null, wrong = [] } = {}) {
+    const s = store(g, opt, score), old = bestOf(g, s, opt);
+    const pct = max ? score / max : rate;   // null = points only, no rating possible
     // a record only counts as one when it beats an earlier round and is a decent score (no confetti for 1 of 10)
-    const isBest = s.best == null || score > s.best, isRecord = s.best != null && score > s.best && (!max || pct >= 0.5);
+    const isBest = old == null || score > old, isRecord = old != null && score > old && (!max || pct >= 0.5);
     DM.page(`${crumbs(g)}
       <section class="ch-card ch-result sp-result"><p class="ch-kicker">${esc(g.title)}</p>
-        <h1>${isRecord ? 'Neuer Rekord! 🏆' : pct >= 0.9 ? 'Ausgezeichnet!' : pct >= 0.6 ? 'Gut gemacht!' : 'Weiter üben – du schaffst das!'}</h1>
+        <h1>${isRecord ? 'Neuer Rekord! 🏆' : pct == null && score > 0 ? 'Runde geschafft!' : pct >= 0.9 ? 'Ausgezeichnet!' : pct >= 0.6 ? 'Gut gemacht!' : 'Weiter üben – du schaffst das!'}</h1>
         <p class="ch-big">${score}${max ? ` <small>von ${max}</small>` : ' <small>Punkte</small>'}</p>
-        ${!isBest ? `<p class="sp-best">Dein Rekord: <b>${s.best}</b></p>` : ''}
+        ${!isBest ? `<p class="sp-best">Dein Rekord: <b>${old}</b></p>` : ''}
         <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-again">${esc(g.againLabel || 'Nochmal spielen')}</button><a class="dm-btn dm-btn-quiet" href="#spiele/${catOf(g)}">Andere Spiele</a></div>
         ${(g.next || NEXT[catOf(g)] || []).length ? `<p class="sp-next-step">Nächster Schritt: ${(g.next || NEXT[catOf(g)]).map(([h, t]) => `<a href="${esc(h)}">${esc(t)} →</a>`).join(' · ')}</p>` : ''}
         ${wrong.length ? `<details class="ch-review" open><summary>Das solltest du dir merken (${wrong.length})</summary><ul>${wrong.slice(0, 15).map(w => `<li><b>${esc(w.correct)}</b>${w.tip ? ` – ${esc(w.tip)}` : ''}</li>`).join('')}</ul></details>` : ''}
       </section>`, 'sp-page');
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (isRecord || pct >= 0.9) DM.celebrate?.($('.sp-result'));
+    if (isRecord || (pct != null && pct >= 0.9)) DM.celebrate?.($('.sp-result'));
     $('#sp-again').onclick = () => play(g, opt);
   }
 
   // Tastatur: Enter = Weiter, 1–4 = Antwortknopf (.ch-opt[data-k])
   document.addEventListener('keydown', e => {
-    if (!document.querySelector('.sp-play') || e.altKey || e.ctrlKey || e.metaKey) return;
+    const pl = document.querySelector('.sp-play'); if (!pl || e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = document.activeElement?.tagName;
     if (e.key === 'Enter') { const n = document.getElementById('sp-next'); if (n && !n.hidden && document.activeElement !== n && tag !== 'TEXTAREA') { e.preventDefault(); n.click(); } }
-    else if (/^[1-4]$/.test(e.key) && tag !== 'INPUT' && tag !== 'TEXTAREA') { const b = document.querySelector(`.sp-play .ch-opt[data-k="${+e.key - 1}"]`); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+    else if (/^[1-4]$/.test(e.key) && !e.repeat && !pl._locked?.() && tag !== 'INPUT' && tag !== 'TEXTAREA') { const b = document.querySelector(`.sp-play .ch-opt[data-k="${+e.key - 1}"]`); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
   });
   window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#spiele/')) stopAll(); });
 
@@ -5295,30 +5348,30 @@ window.DMLazy = (() => {
     "lid-katalog.js?v=20261218p",
     "challenge-data.js?v=20261218p",
     "spiele/zahlen.js?v=20261008e",
-    "spiele/wowohin.js?v=20261028a",
-    "spiele/dialog.js?v=20261008e",
+    "spiele/wowohin.js?v=20261222q",
+    "spiele/dialog.js?v=20261222q",
     "spiele/brief.js?v=20261008e",
-    "spiele/verben.js?v=20261219a",
-    "spiele/artikel.js?v=20261219a",
-    "spiele/karteikarten.js?v=20261218c2",
-    "spiele/memory.js?v=20261219a",
+    "spiele/verben.js?v=20261222q",
+    "spiele/artikel.js?v=20261222q",
+    "spiele/karteikarten.js?v=20261222q",
+    "spiele/memory.js?v=20261222q",
     "spiele/kit.js?v=20261219a",
-    "spiele/arcade.js?v=20261219a",
-    "spiele/b2.js?v=20261122a",
-    "spiele/beruf.js?v=20261103b",
-    "spiele/alltag.js?v=20261027a",
-    "spiele/nid.js?v=20261203b",
-    "spiele/mikula.js?v=20261203b",
-    "spiele/endungen.js?v=20261219a",
-    "spiele/satzbau.js?v=20261217a",
+    "spiele/arcade.js?v=20261223a",
+    "spiele/b2.js?v=20261223a",
+    "spiele/beruf.js?v=20261223a",
+    "spiele/alltag.js?v=20261223a",
+    "spiele/nid.js?v=20261222q",
+    "spiele/mikula.js?v=20261223a",
+    "spiele/endungen.js?v=20261222q",
+    "spiele/satzbau.js?v=20261223a",
     "berufe-data.js?v=20261126b",
     "spiele/berufe-a1.js?v=20261126c",
     "spiele/uhrzeit.js?v=20261118a",
     "spiele/planen.js?v=20261118a",
-    "spiele/tagesmix.js?v=20261204d",
-    "spiele/lid-spiele.js?v=20261107e",
-    "spiele/lino-extra.js?v=20261222p",
-    "spiele/lino.js?v=20261222q"
+    "spiele/tagesmix.js?v=20261222q",
+    "spiele/lid-spiele.js?v=20261223a",
+    "spiele/lino-extra.js?v=20261223a",
+    "spiele/lino.js?v=20261223a"
   ],
   "hoeren": [
     "hoeren-data.js?v=20261216a",
@@ -5426,7 +5479,7 @@ window.DMLazy = (() => {
     "suche.js?v=20261222k"
   ],
   "vdata": [
-    "vocab-data.js?v=20261220a",
+    "vocab-data.js?v=20261222q",
     "lid-data.js?v=20261218p",
     "ukrainian.js?v=20261218p"
   ],

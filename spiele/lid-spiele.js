@@ -65,7 +65,7 @@
   DMGame.register({
     id: 'lid-pruefung', cat: 'lid', title: 'LiD-Quizshow: Die Fragen-Leiter', icon: '🪜', level: 'A2–B1',
     desc: 'Echte Katalogfragen wie in einer Quizshow: Stufe für Stufe nach oben – mit Zeitlimit und drei Jokern.',
-    intro: 'Klettere die Leiter hoch: 12 Stufen, 30 Sekunden pro Frage, drei Joker (50:50, +15 Sekunden, andere Frage). Ein Fehler – und du fällst auf die letzte gelbe Sicherheitsstufe zurück. Im Marathon spielst du mit 3 Leben, so weit du kommst. Die Fragen kommen aus dem offiziellen Fragenkatalog. Eine echte Prüfung mit 33 Fragen findest du unter Prüfungssimulation.',
+    intro: 'Klettere die Leiter hoch: 12 Stufen, 30 Sekunden pro Frage, drei Joker (50:50, +15 Sekunden, andere Frage). Ein Fehler – und du fällst auf die letzte sichere Stufe (4 oder 8) zurück. Im Marathon spielst du mit 3 Leben, so weit du kommst. Die Fragen kommen aus dem offiziellen Fragenkatalog. Eine echte Prüfung mit 33 Fragen findest du unter Prüfungssimulation.',
     optionsLabel: 'Modus',
     options: [{ id: 'leiter', label: '🪜 Fragen-Leiter (12 Stufen)' }, { id: 'marathon', label: '❤️ Marathon (3 Leben)' }],
     start(api, opt) {
@@ -98,8 +98,8 @@
       if (opt === 'laender') {
         const caps = LAENDER.map(l => l[1]), lands = LAENDER.map(l => l[0]);
         items = [
-          ...LAENDER.map(([l, c]) => ({ q: `Wie heißt die Landeshauptstadt von ${l}?`, a: c, opts: [c, ...DMKit.distract(api, caps, c)], correct: `${l}: ${c}` })),
-          ...LAENDER.map(([l, c]) => ({ q: `${c} ist die Hauptstadt von …`, a: l, opts: [l, ...DMKit.distract(api, lands, l)], correct: `${c}: ${l}` }))
+          ...LAENDER.map(([l, c]) => ({ q: `Wie heißt die Landeshauptstadt ${l === 'Saarland' ? 'vom' : 'von'} ${l}?`, a: c, opts: [c, ...DMKit.distract(api, caps, c)], correct: `${l}: ${c}` })),
+          ...LAENDER.map(([l, c]) => ({ q: `${c} ist die Hauptstadt von welchem Bundesland?`, a: l, opts: [l, ...DMKit.distract(api, lands, l)], correct: `${c}: ${l}` }))
         ];
         DMArcade.catcher(api, { items, rounds: 14, lives: 3 });
         return;

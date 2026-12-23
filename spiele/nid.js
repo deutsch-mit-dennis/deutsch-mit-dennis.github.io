@@ -103,11 +103,11 @@
         ['Guten Abend, Frau Mira. Sehr erfreut.', 'Frau Mira? Wir sind doch Freunde! Sag einfach Mira.', 'Mit Freunden sprichst du locker: „Hallo Mira!“']] },
       { t: 'read', doc: { title: 'Bus 7 · Bahnhof → Rosenweg', lines: ['Bahnhof ab: 14:10 · 14:40 · 15:10', 'Marktplatz: 14:16 · 14:46 · 15:16', 'Rosenweg: 14:22 · 14:52 · 15:22', 'Fahrkarte: Erwachsene 2,50 € · Kinder 1,30 €'] }, q: 'Es ist 14:30 Uhr. Wann fährt der nächste Bus?', a: 'um 14:40 Uhr', w: ['um 14:10 Uhr', 'um 15:10 Uhr', 'um 14:22 Uhr'], n: '14:10 Uhr ist schon vorbei. Der nächste Bus fährt um 14:40 Uhr.' },
       { t: 'read', doc: { title: 'Bus 7 · Bahnhof → Rosenweg', lines: ['Bahnhof ab: 14:10 · 14:40 · 15:10', 'Marktplatz: 14:16 · 14:46 · 15:16', 'Rosenweg: 14:22 · 14:52 · 15:22', 'Fahrkarte: Erwachsene 2,50 € · Kinder 1,30 €'] }, q: 'Was kostet eine Fahrkarte für dich?', a: '2,50 €', w: ['1,30 €', '14,40 €', 'nichts'], n: 'Du bist erwachsen: 2,50 €. 1,30 € ist der Preis für Kinder.' },
-      { t: 'order', q: 'Im Bus fragt ein Mann: „Woher kommen Sie?“ Antworte.', a: ['Ich', 'komme', 'aus {aus}.'], n: 'Das Verb steht auf Position 2: „Ich komme aus …“' },
+      { t: 'order', q: 'Im Bus fragt ein Mann: „Woher kommen Sie?“ Antworte.', a: ['Ich', 'komme', 'aus {aus}.'], alt: ['Aus {aus} komme ich.'], n: 'Das Verb steht auf Position 2: „Ich komme aus …“' },
       { t: 'talk', p: 'mira', s: 'So, hier ist meine Wohnung. Möchtest du einen Tee oder einen Kaffee?', a: 'Einen Tee, bitte. Danke!', n: 'Bei einer Oder-Frage wählst du eins.', w: [
         ['Ich möchte ein Tee.', 'Einen Tee? Klar, gern!', '„der Tee“ – im Akkusativ: „einen Tee“.'],
         ['Ja.', 'Ja … was denn? Tee oder Kaffee?', 'Bei einer Oder-Frage wählst du eins: „Einen Tee, bitte.“']] },
-      { t: 'item', icon: '🗺️', name: 'Stadtplan', text: 'Mira schenkt dir einen Stadtplan von Lindenfeld. Morgen beginnt die Wohnungssuche!' }
+      { t: 'item', icon: '🗺️', name: 'Stadtplan', text: 'Mira schenkt dir einen Stadtplan von Lindenfeld. Bald beginnt die Wohnungssuche!' }
     ] },
     { id: 'wohnung', lv: 'A2', icon: '🏠', title: 'Die erste Wohnung', sum: 'Anzeige lesen, beim Vermieter anrufen, Wohnung besichtigen.', steps: [
       { t: 'story', text: 'Du bist {vn} {nn} aus {aus}. Seit zwei Wochen wohnst du bei deiner Freundin Mira in Lindenfeld und schläfst auf dem Sofa. Heute suchst du eine eigene Wohnung – in der Zeitung steht eine Anzeige.' },
@@ -129,7 +129,7 @@
       { t: 'talk', p: 'wagner', s: 'Das repariere ich bis zum Einzug. Ich brauche noch eine Kopie von Ihrem Ausweis und einen Nachweis über Ihr Einkommen.', a: 'Kein Problem, ich bringe Ihnen die Unterlagen morgen vorbei.', n: 'Vermieter fragen fast immer nach Ausweis und Einkommen (z. B. Gehaltsabrechnung oder Bescheid vom Jobcenter). Das ist normal.', w: [
         ['Warum brauchen Sie das? Das geht Sie nichts an.', 'Ohne Unterlagen kann ich Ihnen die Wohnung leider nicht geben.', 'Ausweis und Einkommensnachweis sind normal bei der Wohnungssuche.'],
         ['Kein Problem, ich bringe die Unterlagen gestern vorbei.', 'Gestern? Gestern ist doch schon vorbei.', '„Gestern“ ist Vergangenheit. Für die Zukunft: „morgen“.']] },
-      { t: 'order', q: 'Schreib Herrn Wagner eine SMS: Du möchtest die Wohnung nehmen.', a: ['Ich', 'möchte', 'die Wohnung', 'gern', 'mieten.'], alt: ['Gern möchte ich die Wohnung mieten.'], n: 'Das Modalverb „möchte“ steht auf Position 2, der Infinitiv „mieten“ am Ende.' },
+      { t: 'order', q: 'Schreib Herrn Wagner eine SMS: Du möchtest die Wohnung nehmen.', a: ['Ich', 'möchte', 'die Wohnung', 'gern', 'mieten.'], alt: ['Gern möchte ich die Wohnung mieten.', 'Ich möchte gern die Wohnung mieten.', 'Die Wohnung möchte ich gern mieten.'], n: 'Das Modalverb „möchte“ steht auf Position 2, der Infinitiv „mieten“ am Ende.' },
       { t: 'read', doc: { title: 'Mietvertrag · § 3 Miete und Kaution', lines: ['Die Kaltmiete beträgt 520 €.', 'Die Vorauszahlung für Nebenkosten beträgt 160 €.', 'Die Miete ist bis zum 3. Werktag jedes Monats zu zahlen.', 'Die Kaution beträgt zwei Kaltmieten (1.040 €).'] }, q: 'Bis wann musst du die Miete jeden Monat bezahlen?', a: 'bis zum 3. Werktag des Monats', w: ['am Ende des Monats', 'wann ich will', 'einmal im Jahr'], n: '„Bis zum 3. Werktag“ – also ganz am Anfang des Monats. Am einfachsten mit einem Dauerauftrag bei der Bank.' },
       { t: 'item', icon: '📄', name: 'Mietvertrag', text: 'Herr Wagner gibt dir den Mietvertrag und die Schlüssel. Beim Einzug bekommst du von ihm noch die Wohnungsgeberbestätigung – die brauchst du im nächsten Kapitel beim Amt!' }
     ] },
@@ -147,7 +147,7 @@
       { t: 'form', title: 'Anmeldung bei der Meldebehörde', f: [
         ['Familienname', '{nn}', ['{vn}', 'Lindenfeld'], 'Familienname = Nachname. Dein Familienname ist {nn}.'],
         ['Vorname', '{vn}', ['{nn}', 'Gartenstraße'], 'Der Vorname ist {vn}.'],
-        ['Geburtsdatum', '{born}', ['01.11.2026', '{ort}'], 'Das Geburtsdatum ist der Tag deiner Geburt – nicht das Datum von heute.'],
+        ['Geburtsdatum', '{born}', ['01.11.2026', '{ort}'], 'Das Geburtsdatum ist der Tag deiner Geburt – nicht der Tag des Einzugs.'],
         ['Geburtsort', '{ort}', ['Lindenfeld', '{nat}'], 'Geburtsort = die Stadt, in der du geboren bist.'],
         ['Staatsangehörigkeit', '{nat}', ['{ort}', 'deutsch'], 'Bei der Staatsangehörigkeit steht oft ein Adjektiv: syrisch, ukrainisch, türkisch …'],
         ['Neue Wohnung', ADR, ['Gartenstraße 34567, 12 Lindenfeld', '{ort}, {land}'], 'Erst Straße und Hausnummer, dann Postleitzahl und Ort.'],
@@ -183,7 +183,7 @@
         ['Also dreimal pro Woche vor dem Essen?', 'Nein, nein: dreimal täglich, nach dem Essen.', '„täglich“ = jeden Tag; „nach dem Essen“ = wenn du gegessen hast.']] },
       { t: 'talk', p: 'neumann', s: 'Bleiben Sie ein paar Tage zu Hause und trinken Sie viel Tee. Gute Besserung!', a: 'Danke schön, Herr Doktor. Auf Wiedersehen!', n: 'Auf „Gute Besserung!“ antwortest du einfach mit „Danke“.', w: [
         ['Danke, gleichfalls!', 'Ha, danke! Aber ich bin doch nicht krank.', '„Gleichfalls“ sagt man z. B. bei „Schönes Wochenende!“ – nicht bei „Gute Besserung!“.']] },
-      { t: 'order', q: 'In der Apotheke: Sag höflich, was du möchtest.', a: ['Ich', 'hätte', 'gern', 'dieses', 'Medikament.'], n: 'Höflich bitten mit „Ich hätte gern …“.' },
+      { t: 'order', q: 'In der Apotheke: Sag höflich, was du möchtest.', a: ['Ich', 'hätte', 'gern', 'dieses', 'Medikament.'], alt: ['Dieses Medikament hätte ich gern.', 'Ich hätte dieses Medikament gern.', 'Gern hätte ich dieses Medikament.'], n: 'Höflich bitten mit „Ich hätte gern …“.' },
       { t: 'read', doc: { title: 'Packungsbeilage · Dosierung', lines: ['Erwachsene: 3 × täglich 1 Tablette.', 'Nach den Mahlzeiten mit Wasser einnehmen.', 'Ohne ärztlichen Rat nicht länger als 5 Tage einnehmen.', 'Für Kinder unzugänglich aufbewahren.'] }, q: 'Wie lange darfst du die Tabletten ohne Arzt höchstens nehmen?', a: '5 Tage', w: ['3 Tage', '1 Tag', 'so lange ich will'], n: '„Nicht länger als 5 Tage ohne ärztlichen Rat“ – danach wieder zum Arzt.' },
       { t: 'item', icon: '💳', name: 'Gesundheitskarte', text: 'Gute Besserung! Deine Gesundheitskarte ist unterschrieben und liegt jetzt in deinem Ordner.' }
     ] },
@@ -203,7 +203,7 @@
         ['Anschrift', ADR, ['Sprachschule Wort für Wort', '{ort}, {land}'], 'Deine Adresse in Lindenfeld.'],
         ['Muttersprache', '{lang}', ['Deutsch', '{land}'], 'Muttersprache = die Sprache, die du als Kind gelernt hast.'],
         ['Kurszeit', 'Vormittag', ['Abend', 'Wochenende'], 'Du hast „lieber am Vormittag“ gesagt.']] },
-      { t: 'order', q: 'Herr Brandt sagt dir den Kursbeginn. Bilde den Satz.', a: ['Der Kurs', 'beginnt', 'am Montag', 'um 8:30 Uhr.'], alt: ['Am Montag beginnt der Kurs um 8:30 Uhr.'], n: 'Das Verb „beginnt“ steht auf Position 2.' },
+      { t: 'order', q: 'Herr Brandt sagt dir den Kursbeginn. Bilde den Satz.', a: ['Der Kurs', 'beginnt', 'am Montag', 'um 8:30 Uhr.'], alt: ['Am Montag beginnt der Kurs um 8:30 Uhr.', 'Um 8:30 Uhr beginnt der Kurs am Montag.', 'Der Kurs beginnt um 8:30 Uhr am Montag.'], n: 'Das Verb „beginnt“ steht auf Position 2.' },
       { t: 'read', doc: { title: 'E-Mail · Ihr Integrationskurs', lines: ['Guten Tag {vn} {nn},', 'Ihr Kurs beginnt am Montag, 7. Dezember, um 8:30 Uhr in Raum 3.', 'Bitte bringen Sie einen Stift, ein Heft und Ihre Bestätigung mit.', 'Wenn Sie krank sind, melden Sie sich bitte vor Kursbeginn ab.', 'Viele Grüße, Thomas Brandt'] }, q: 'Was machst du, wenn du krank bist?', a: 'mich vor Kursbeginn abmelden', w: ['einfach nicht kommen', 'nächsten Monat eine E-Mail schreiben', 'einen neuen Kurs suchen'], n: '„Wenn Sie krank sind, melden Sie sich bitte vor Kursbeginn ab.“ Also anrufen oder schreiben, bevor der Kurs beginnt.' },
       { t: 'item', icon: '🎓', name: 'Kursanmeldung', text: 'Montag, 8:30 Uhr, Raum 3: Neben dir sitzt … Frau Petrović, deine Nachbarin! Ein neues Kapitel in Lindenfeld beginnt.' }
     ] },
@@ -211,7 +211,7 @@
       { t: 'story', text: 'Dein Deutsch wird jeden Tag besser. Jetzt möchtest du arbeiten. Auf der Website der Stadtwerke Lindenfeld findest du eine interessante Stellenanzeige.' },
       { t: 'read', doc: { title: 'Stellenanzeige · Stadtwerke Lindenfeld', lines: ['Wir suchen ab sofort eine Mitarbeiterin / einen Mitarbeiter (m/w/d) im Kundenservice – Teilzeit, 25 Std./Woche.', 'Ihre Aufgaben: Beratung von Kundinnen und Kunden am Telefon und per E-Mail.', 'Ihr Profil: Deutsch mindestens B1, freundliches Auftreten, Teamfähigkeit.', 'Wir bieten: unbefristeten Vertrag, flexible Arbeitszeiten, Jobticket.'] }, q: 'Was bedeutet „unbefristeter Vertrag“?', a: 'Der Vertrag hat kein Enddatum.', w: ['Der Vertrag gilt nur ein Jahr.', 'Man arbeitet ohne Vertrag.', 'Der Vertrag gilt nur für Teilzeit.'], n: 'unbefristet = ohne Ende; befristet = nur bis zu einem bestimmten Datum.' },
       { t: 'read', doc: { title: 'Stellenanzeige · Stadtwerke Lindenfeld', lines: ['Wir suchen ab sofort eine Mitarbeiterin / einen Mitarbeiter (m/w/d) im Kundenservice – Teilzeit, 25 Std./Woche.', 'Ihre Aufgaben: Beratung von Kundinnen und Kunden am Telefon und per E-Mail.', 'Ihr Profil: Deutsch mindestens B1, freundliches Auftreten, Teamfähigkeit.', 'Wir bieten: unbefristeten Vertrag, flexible Arbeitszeiten, Jobticket.'] }, q: 'Was steht NICHT in der Anzeige?', a: 'Man braucht einen Führerschein.', w: ['Die Stelle ist in Teilzeit.', 'Man braucht Deutsch auf B1-Niveau.', 'Es gibt ein Jobticket.'], n: 'Ein Führerschein wird nicht verlangt. Anzeigen genau lesen – Prüfungen fragen oft genau so.' },
-      { t: 'order', q: 'Der erste Satz für dein Anschreiben:', a: ['Hiermit', 'bewerbe ich mich', 'um die Stelle', 'im Kundenservice.'], n: '„sich bewerben um“ + Akkusativ. Nach „Hiermit“ kommt das Verb: „Hiermit bewerbe ich mich …“' },
+      { t: 'order', q: 'Der erste Satz für dein Anschreiben:', a: ['Hiermit', 'bewerbe ich mich', 'um die Stelle', 'im Kundenservice.'], alt: ['Um die Stelle im Kundenservice bewerbe ich mich hiermit.', 'Hiermit bewerbe ich mich im Kundenservice um die Stelle.'], n: '„sich bewerben um“ + Akkusativ. Nach „Hiermit“ kommt das Verb: „Hiermit bewerbe ich mich …“' },
       { t: 'talk', p: 'lange', s: 'Guten Tag, schön, dass Sie da sind. Erzählen Sie doch bitte kurz etwas über sich.', a: 'Gern. Ich komme aus {aus}, lebe seit einem Jahr in Lindenfeld und habe schon Erfahrung im Kundenkontakt.', n: 'Herkunft, aktuelle Situation, passende Erfahrung – kurz und positiv.', w: [
         ['Ich bin {vn}. Ich habe keine Arbeit und brauche Geld.', 'Verstehe. Und was qualifiziert Sie für diese Stelle?', 'Im Vorstellungsgespräch stellst du deine Erfahrung und Stärken vor – sachlich und positiv.'],
         ['Das steht doch alles in meinem Lebenslauf.', 'Das stimmt, aber ich möchte es gern von Ihnen hören.', 'Auch wenn es im Lebenslauf steht: Erzähl es kurz und freundlich.']] },
@@ -232,7 +232,7 @@
       { t: 'read', doc: { title: 'Nebenkostenabrechnung 2027 · Gartenstraße 12, 3. OG', lines: ['Ihr Anteil an den Gesamtkosten: 2.340 €', 'Ihre Vorauszahlungen: 12 × 160 € = 1.920 €', 'Nachzahlung: 420 €, fällig innerhalb von 30 Tagen', 'Darin enthalten: Gartenpflege, anteilig 170 €'] }, q: 'Warum musst du nachzahlen?', a: 'Die Kosten waren höher als die Vorauszahlungen.', w: ['Ich habe die Miete nicht bezahlt.', 'Die Kaution wird erhöht.', 'Der Vermieter verlangt eine Strafe.'], n: '2.340 € Kosten minus 1.920 € Vorauszahlungen = 420 € Nachzahlung.' },
       { t: 'story', text: 'Du vergleichst die Abrechnung mit deinem Mietvertrag. Dort steht: „Den Garten nutzt ausschließlich die Wohnung im Erdgeschoss. Sie trägt die Kosten der Gartenpflege allein.“' },
       { t: 'read', q: 'Welcher Posten der Abrechnung ist wahrscheinlich falsch?', a: 'die Kosten für die Gartenpflege', w: ['die Vorauszahlungen', 'die Frist von 30 Tagen', 'die Gesamtsumme der Vorauszahlungen'], n: 'Laut Mietvertrag zahlt nur die Erdgeschosswohnung die Gartenpflege. Diesen Posten kannst du beanstanden.' },
-      { t: 'order', q: 'Beginne deinen Brief an Herrn Wagner formell:', a: ['Hiermit', 'erhebe ich', 'Einwände gegen', 'die Nebenkostenabrechnung.'], n: 'Formell: „Hiermit erhebe ich Einwände gegen …“ – nach „Hiermit“ steht das Verb auf Position 2.' },
+      { t: 'order', q: 'Beginne deinen Brief an Herrn Wagner formell:', a: ['Hiermit', 'erhebe ich', 'Einwände gegen', 'die Nebenkostenabrechnung.'], alt: ['Einwände gegen die Nebenkostenabrechnung erhebe ich hiermit.'], n: 'Formell: „Hiermit erhebe ich Einwände gegen …“ – nach „Hiermit“ steht das Verb auf Position 2.' },
       { t: 'read', q: 'Welche Formulierung ist Nominalstil?', a: 'nach Prüfung der Abrechnung', w: ['nachdem ich die Abrechnung geprüft habe', 'als ich die Abrechnung prüfte', 'ich habe die Abrechnung geprüft'], n: 'Nominalstil macht aus dem Verb ein Nomen: prüfen → die Prüfung. Typisch für Briefe an Firmen und Ämter.' },
       { t: 'read', q: 'Welcher Satz passt am besten in deinen formellen Brief?', a: 'Ich bitte Sie, die Kosten für die Gartenpflege aus der Abrechnung zu streichen.', w: ['Nimm die Gartenkosten raus, das ist unfair!', 'Ich will nicht zahlen, weil der Garten mir egal ist.', 'Könnten Sie vielleicht eventuell mal schauen, ob das so stimmt?'], n: 'Sachlich, höflich und konkret: „Ich bitte Sie, … zu …“' },
       { t: 'talk', p: 'wagner', s: 'Wagner hier. Ich habe Ihren Brief bekommen. Aber die Gartenpflege zahlen doch alle Mieter, das war schon immer so.', a: 'Das verstehe ich. Laut Mietvertrag trägt diese Kosten aber allein die Wohnung im Erdgeschoss.', n: 'Erst Verständnis zeigen, dann mit dem Vertrag argumentieren.', w: [
@@ -246,7 +246,7 @@
       { t: 'story', text: 'Du hast Wohngeld beantragt, einen Zuschuss zur Miete. Jetzt kommt der Bescheid: abgelehnt! Angeblich fehlten Unterlagen. Dabei hast du alles rechtzeitig abgegeben – du hast sogar eine Eingangsbestätigung.' },
       { t: 'read', doc: { title: 'Bescheid · Wohngeldstelle Lindenfeld', lines: ['Ihr Antrag vom 12.04. wird abgelehnt, da die angeforderten Einkommensnachweise nicht fristgerecht vorgelegt wurden.', 'Rechtsbehelfsbelehrung: Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden.', 'Der Widerspruch ist schriftlich oder zur Niederschrift bei der Wohngeldstelle einzulegen.'] }, q: 'Was bedeutet „nicht fristgerecht vorgelegt“?', a: 'Die Unterlagen kamen nicht innerhalb der Frist an.', w: ['Die Unterlagen waren gefälscht.', 'Die Unterlagen waren schlecht übersetzt.', 'Die Unterlagen wurden zu früh abgegeben.'], n: 'fristgerecht = rechtzeitig, innerhalb der Frist.' },
       { t: 'read', doc: { title: 'Bescheid · Wohngeldstelle Lindenfeld', lines: ['Rechtsbehelfsbelehrung: Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden.', 'Der Widerspruch ist schriftlich oder zur Niederschrift bei der Wohngeldstelle einzulegen.'] }, q: 'Was heißt „zur Niederschrift“?', a: 'Man geht persönlich hin, und die Behörde schreibt den Widerspruch auf.', w: ['Man muss den Widerspruch mit der Hand schreiben.', 'Man schickt eine Sprachnachricht.', 'Man muss einen Anwalt beauftragen.'], n: '„Zur Niederschrift“: Du sprichst bei der Behörde vor, und dein Widerspruch wird dort protokolliert. Die Frist (ein Monat) gilt trotzdem!' },
-      { t: 'order', q: 'Formuliere den ersten Satz deines Widerspruchs:', a: ['Hiermit', 'lege ich', 'gegen den Bescheid', 'vom 2. Mai', 'Widerspruch ein.'], n: 'Die feste Formel: „Hiermit lege ich gegen den Bescheid vom … Widerspruch ein.“ Das trennbare Verb „einlegen“ bildet eine Satzklammer.' },
+      { t: 'order', q: 'Formuliere den ersten Satz deines Widerspruchs:', a: ['Hiermit', 'lege ich', 'gegen den Bescheid', 'vom 2. Mai', 'Widerspruch ein.'], alt: ['Gegen den Bescheid vom 2. Mai lege ich hiermit Widerspruch ein.'], n: 'Die feste Formel: „Hiermit lege ich gegen den Bescheid vom … Widerspruch ein.“ Das trennbare Verb „einlegen“ bildet eine Satzklammer.' },
       { t: 'read', q: 'Welche Begründung ist am überzeugendsten?', a: 'Die Nachweise habe ich am 20. April fristgerecht eingereicht; eine Kopie der Eingangsbestätigung liegt bei.', w: ['Ich finde die Entscheidung ungerecht und bitte um Verständnis.', 'Ihre Behörde verliert ständig Unterlagen, das weiß jeder.', 'Ich habe alles abgegeben, glauben Sie mir bitte.'], n: 'Eine starke Begründung nennt Fakten (Datum) und Belege (Eingangsbestätigung) – ohne Vorwürfe.' },
       { t: 'read', q: 'Wie formulierst du deinen Antrag am Ende des Widerspruchs?', a: 'Ich beantrage, den Bescheid aufzuheben und meinem Antrag stattzugeben.', w: ['Heben Sie den Bescheid sofort auf!', 'Den Bescheid aufheben, bitte.', 'Kann man da vielleicht noch was machen?'], n: 'Typisch für Widersprüche: „Ich beantrage, … aufzuheben und … stattzugeben.“ (Infinitiv mit zu, Fachsprache).' },
       { t: 'talk', p: 'kraus', s: 'Kraus, Wohngeldstelle. Ich rufe wegen Ihres Widerspruchs an. Ihre Unterlagen wurden tatsächlich falsch zugeordnet. Das bedauern wir.', a: 'Danke für Ihren Anruf. Darf ich davon ausgehen, dass mein Antrag nun erneut geprüft wird?', n: 'Höflich bleiben und sich das weitere Vorgehen bestätigen lassen.', w: [
@@ -309,6 +309,7 @@
         const max = maxOf(ch), wrong = [], N = ch.steps.length;
         showHud(true);
         const step = () => {
+          try { DM.stopSpeaking?.(); } catch {}
           i++; api.clearFeedback(); top();
           api.hud({ step: `${i + 1}/${N}`, progress: i / N, score });
           const s = ch.steps[i], kick = `<p class="sp-nid-kick">${ch.icon} Kapitel ${CH.indexOf(ch) + 1}: ${e(ch.title)}</p>`;
@@ -372,6 +373,7 @@
             dds[f].classList.add('is-cur'); dds[f].textContent = '?';
             q.textContent = `Was schreibst du bei „${label}“?`;
             box.innerHTML = opts(list);
+            api.lock?.(400); // a double tap must not answer the next field
             if (f) box.lastElementChild.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
             const cur = f; // ignore a second tap on an old button (double tap would skip a field)
             box.querySelectorAll('.ch-opt').forEach((b, k) => {
@@ -394,20 +396,23 @@
         }
 
         function order(s, kick) {
-          const words = s.a.map(fill), target = words.join(' ');
+          const target = s.a.map(fill).join(' ');
+          // cards without capital first letter and full stop: they must not give away the first and the last place
+          const words = s.a.map((w, k) => { let t = fill(w); if (!k) t = t[0].toLowerCase() + t.slice(1); return k === s.a.length - 1 ? t.replace(/\.$/, '') : t; });
+          const norm = t => t.toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim(), good = [target, ...(s.alt || []).map(fill)].map(norm);
           let pool = api.shuffle(words.map((w, k) => ({ w, k })));
           if (pool.every((x, k) => x.k === k)) pool = [...pool.slice(1), pool[0]];
           const built = [];
           el.innerHTML = `${kick}<p class="sp-nid-q">${e(fill(s.q))}</p><p class="ch-label">Tippe die Wörter in der richtigen Reihenfolge an:</p><div class="ch-built" aria-live="polite"></div><div class="ch-pool"></div>`;
           const bEl = el.querySelector('.ch-built'), pEl = el.querySelector('.ch-pool');
           const draw = () => {
-            bEl.innerHTML = built.map((x, k) => `<button type="button" class="ch-chip is-placed" data-b="${k}">${e(x.w)}</button>`).join('');
+            bEl.innerHTML = built.map((x, k) => `<button type="button" class="ch-chip is-placed" data-b="${k}">${e((k ? x.w : x.w[0].toUpperCase() + x.w.slice(1)) + (!pool.length && k === built.length - 1 ? '.' : ''))}</button>`).join('');
             pEl.innerHTML = pool.map((x, k) => `<button type="button" class="ch-chip" data-p="${k}">${e(x.w)}</button>`).join('');
             bEl.querySelectorAll('button').forEach(b => { b.onclick = () => { pool.push(...built.splice(+b.dataset.b, 1)); draw(); }; });
             pEl.querySelectorAll('button').forEach(b => { b.onclick = () => { built.push(...pool.splice(+b.dataset.p, 1)); draw(); if (!pool.length) check(); }; });
           };
           const check = () => {
-            const said = built.map(x => x.w).join(' '), ok = said === target || (s.alt || []).includes(said);
+            const said = built.map(x => x.w).join(' '), ok = good.includes(norm(said));
             bEl.classList.add(ok ? 'is-right' : 'is-wrong'); bEl.querySelectorAll('button').forEach(b => { b.disabled = true; });
             if (ok) point(); else miss(target, s.n);
             api.feedback(ok, `${ok ? '✓ Perfekt! ' : `Richtig ist: <b>${e(target)}</b><br>`}${e(s.n)}`);

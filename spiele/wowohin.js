@@ -45,6 +45,7 @@
 .sp-wowohin-fix{display:block;margin:-4px 0 8px;color:#155c2f;font-weight:700}
 .sp-wowohin-opts{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .sp-wowohin-opts .ch-opt{min-height:52px;font-size:17px}
+@media (max-width:520px){.sp-wowohin-lbl{font-size:17px}}
 @media (max-width:520px){.sp-wowohin-opts{grid-template-columns:1fr}.sp-wowohin-obj{font-size:15px;padding:6px 10px 6px 6px}}
 @media (min-width:900px){.sp-wowohin-room{margin:0}}
 @media (prefers-reduced-motion:reduce){.sp-wowohin-placed{animation:none}}
@@ -81,7 +82,7 @@
     Bild: { n: 'Bild', g: 'das', hit: [214, 94, 66, 58], l: [247, 160] },
     Tisch: { n: 'Tisch', g: 'der', hit: [310, 182, 70, 52], l: [345, 222] },
     Fenster: { n: 'Fenster', g: 'das', hit: [304, 26, 82, 84], l: [345, 22] },
-    Kuehl: { n: 'Kühlschrank', g: 'der', hit: [380, 92, 58, 142], l: [402, 200] },
+    Kuehl: { n: 'Kühlschrank', g: 'der', hit: [380, 92, 58, 142], l: [390, 134] },
     Steckdose: { n: 'Steckdose', g: 'die', hit: [280, 128, 50, 50], l: [306, 176] },
     Bett: { n: 'Bett', g: 'das', hit: [8, 234, 154, 62], l: [96, 286] },
     Teppich: { n: 'Teppich', g: 'der', hit: [184, 252, 162, 40], l: [300, 284] }
@@ -261,6 +262,7 @@
           const first = box.querySelector('.ch-opt');
           first.focus({ preventScroll: true });
           box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          api.lock?.(400); // a double tap must not answer the next question
           box.querySelectorAll('.ch-opt').forEach(b => b.onclick = () => {
             if (!box.querySelector('.ch-opts')) return; // ignore double taps
             const s = b.dataset.s, kind = new Map(opts).get(s), good = s === right || kind === 'long';
