@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22T10:48:24Z",
+"updated": "2026-12-23T07:24:57Z",
 "engines": [
 "elevenlabs",
 "gemini",
@@ -5217,6 +5217,12 @@
 "sig": "415262ec66",
 "text": "0f2051a2e2"
 },
+"t0910fe96": {
+"v": "0fd2e5cf8f",
+"engine": "elevenlabs",
+"sig": "0fd2e5cf8f",
+"text": "ed411fb3d8"
+},
 "t091626b0": {
 "v": "b097ba0778",
 "engine": "elevenlabs",
@@ -6058,6 +6064,12 @@
 "sig": "a29d30ccb9",
 "text": "04b0f7a3f6"
 },
+"t10727a7d": {
+"v": "cf58f38d90",
+"engine": "elevenlabs",
+"sig": "cf58f38d90",
+"text": "e9af9c0370"
+},
 "t10848572": {
 "v": "70c17ec19e",
 "engine": "elevenlabs",
@@ -6763,6 +6775,12 @@
 "sig": "43c546c0dc",
 "text": "649983ae5a"
 },
+"t16b207f5": {
+"v": "6cf183866b",
+"engine": "elevenlabs",
+"sig": "6cf183866b",
+"text": "9ff11282f7"
+},
 "t16c4dc03": {
 "v": "ab96d9cdb5",
 "engine": "gemini",
@@ -7300,6 +7318,12 @@
 "engine": "elevenlabs",
 "sig": "ab99cedf57",
 "text": "dc9a17a289"
+},
+"t1ae3b141": {
+"v": "289f442eb4",
+"engine": "elevenlabs",
+"sig": "289f442eb4",
+"text": "046cf8529d"
 },
 "t1ae625ba": {
 "v": "221c126358",
@@ -7960,6 +7984,12 @@
 "text": "2a43bd1d5e",
 "whole": true
 },
+"t1fcbffb7": {
+"v": "3efbd9eb2a",
+"engine": "elevenlabs",
+"sig": "3efbd9eb2a",
+"text": "e31ff7d104"
+},
 "t1fda67d8": {
 "v": "9933031a36",
 "engine": "elevenlabs",
@@ -8356,6 +8386,12 @@
 "engine": "google",
 "sig": "3b357275e8",
 "text": "29a0666dfc"
+},
+"t238ac760": {
+"v": "bdbd7ce696",
+"engine": "elevenlabs",
+"sig": "bdbd7ce696",
+"text": "b944e3fcb8"
 },
 "t2396578d": {
 "v": "7229373667",
@@ -9189,6 +9225,12 @@
 "sig": "8a9b1c83f7",
 "text": "e711363b86"
 },
+"t2ae70675": {
+"v": "ecc25d7904",
+"engine": "elevenlabs",
+"sig": "ecc25d7904",
+"text": "6b1b718017"
+},
 "t2aebcd75": {
 "v": "bf781c1794",
 "engine": "elevenlabs",
@@ -9269,6 +9311,12 @@
 "engine": "elevenlabs",
 "sig": "a0667847a6",
 "text": "eb27bbd0c0"
+},
+"t2bc58422": {
+"v": "d63dd31f31",
+"engine": "elevenlabs",
+"sig": "d63dd31f31",
+"text": "cadbb1399e"
 },
 "t2be7bb4f": {
 "v": "bf1bd1c9a7",
@@ -9499,6 +9547,12 @@
 "engine": "elevenlabs",
 "sig": "4efc9d87d0",
 "text": "849e7dc075"
+},
+"t2dc4ff61": {
+"v": "e3d9d0bba9",
+"engine": "elevenlabs",
+"sig": "e3d9d0bba9",
+"text": "b9cc934449"
 },
 "t2dd4a8f3": {
 "v": "655932503c",
@@ -10271,6 +10325,12 @@
 "engine": "elevenlabs",
 "sig": "9999b8dd07",
 "text": "ba68942037"
+},
+"t342f551a": {
+"v": "2684215d9a",
+"engine": "elevenlabs",
+"sig": "2684215d9a",
+"text": "ab59479375"
 },
 "t3438a825": {
 "v": "68da659ada",
@@ -11205,6 +11265,12 @@
 "sig": "cd3b7c6219",
 "text": "b0c8f77527"
 },
+"t3b77bca5": {
+"v": "5f6b13aeac",
+"engine": "elevenlabs",
+"sig": "5f6b13aeac",
+"text": "ae3a39944c"
+},
 "t3b7dc281": {
 "v": "35881c0958",
 "engine": "elevenlabs",
@@ -11404,6 +11470,12 @@
 "engine": "elevenlabs",
 "sig": "607f068247",
 "text": "f5a0ec2cb1"
+},
+"t3d443940": {
+"v": "d586a39c23",
+"engine": "elevenlabs",
+"sig": "d586a39c23",
+"text": "3d8c80fb5a"
 },
 "t3d45134d": {
 "v": "2da58b5b96",
@@ -11705,6 +11777,12 @@
 "sig": "87096a2c0c",
 "text": "59459d6a25"
 },
+"t3fb7bbed": {
+"v": "ebd08478fa",
+"engine": "elevenlabs",
+"sig": "ebd08478fa",
+"text": "e275977d68"
+},
 "t3fc04e14": {
 "v": "3b1225a033",
 "engine": "elevenlabs",
@@ -11778,6 +11856,12 @@
 "engine": "gemini",
 "sig": "41624bd26e",
 "text": "c4ef5108f3"
+},
+"t405e2720": {
+"v": "387968639c",
+"engine": "elevenlabs",
+"sig": "387968639c",
+"text": "e95eb5015c"
 },
 "t4068b474": {
 "v": "8fb1a89a1d",
@@ -12295,6 +12379,12 @@
 "engine": "google",
 "sig": "27c9fa1961",
 "text": "f398286216"
+},
+"t44ec83af": {
+"v": "b7c1d0f1af",
+"engine": "elevenlabs",
+"sig": "b7c1d0f1af",
+"text": "87f4ce9779"
 },
 "t44f47e2f": {
 "v": "996fd47c4b",
@@ -14089,6 +14179,12 @@
 "sig": "77f94db12b",
 "text": "696c2badde"
 },
+"t56448e23": {
+"v": "da4799b354",
+"engine": "elevenlabs",
+"sig": "da4799b354",
+"text": "660079f62b"
+},
 "t5644a1e7": {
 "v": "f8fe898c1d",
 "engine": "elevenlabs",
@@ -15492,6 +15588,12 @@
 "sig": "21982f179b",
 "text": "7760bf0d36"
 },
+"t62e8b89c": {
+"v": "d995b9375f",
+"engine": "elevenlabs",
+"sig": "d995b9375f",
+"text": "0444fba630"
+},
 "t62ef4cc0": {
 "v": "598837dcb5",
 "engine": "elevenlabs",
@@ -16623,6 +16725,12 @@
 "sig": "815e8874c5",
 "text": "566608d32f",
 "whole": true
+},
+"t6cc754e3": {
+"v": "261c06cf0b",
+"engine": "elevenlabs",
+"sig": "261c06cf0b",
+"text": "c9a6ce4723"
 },
 "t6cd7fcd7": {
 "v": "d0a2f3022b",
@@ -17866,6 +17974,12 @@
 "sig": "c31044ece1",
 "text": "e4d5115229"
 },
+"t7842b665": {
+"v": "fb73d2208c",
+"engine": "elevenlabs",
+"sig": "fb73d2208c",
+"text": "a19f56f5d5"
+},
 "t784709a8": {
 "v": "7ff247b0cd",
 "engine": "elevenlabs",
@@ -17901,6 +18015,12 @@
 "engine": "elevenlabs",
 "sig": "f7da56b271",
 "text": "0c88cc5286"
+},
+"t788a2076": {
+"v": "2107af2535",
+"engine": "elevenlabs",
+"sig": "2107af2535",
+"text": "302252a68f"
 },
 "t78c10427": {
 "v": "2f566e9435",
@@ -18109,6 +18229,12 @@
 "engine": "elevenlabs",
 "sig": "498bece81a",
 "text": "95cd16c2ca"
+},
+"t7a55231b": {
+"v": "754650ec94",
+"engine": "elevenlabs",
+"sig": "754650ec94",
+"text": "09028290dd"
 },
 "t7a7eba81": {
 "v": "b6630aad9a",
@@ -19354,6 +19480,12 @@
 "engine": "elevenlabs",
 "sig": "7e8ea3c369",
 "text": "7d37b1a5ce"
+},
+"t85679930": {
+"v": "7bb859441b",
+"engine": "elevenlabs",
+"sig": "7bb859441b",
+"text": "95842f5b59"
 },
 "t85842a94": {
 "v": "284c05a35f",
@@ -21147,6 +21279,12 @@
 "sig": "4331220404",
 "text": "f7c03d477d"
 },
+"t94ec2f6e": {
+"v": "f1553b6423",
+"engine": "elevenlabs",
+"sig": "f1553b6423",
+"text": "c5e2859f0b"
+},
 "t950a29df": {
 "v": "7c09ad43ed",
 "engine": "elevenlabs",
@@ -21601,6 +21739,12 @@
 "sig": "eeb75852a1",
 "text": "a082f4bc77"
 },
+"t9857e990": {
+"v": "285f712697",
+"engine": "elevenlabs",
+"sig": "285f712697",
+"text": "43b89c9c72"
+},
 "t985ab05c": {
 "v": "4be714dea2",
 "engine": "elevenlabs",
@@ -21927,6 +22071,12 @@
 "engine": "elevenlabs",
 "sig": "13146d63c5",
 "text": "012714c3ba"
+},
+"t9b9b84f0": {
+"v": "92e88aa70e",
+"engine": "elevenlabs",
+"sig": "92e88aa70e",
+"text": "004d2e26d4"
 },
 "t9bb24e15": {
 "v": "1a4f4a3958",
@@ -22842,6 +22992,12 @@
 "engine": "manual",
 "sig": "951b804db0",
 "text": "6dcff47fe4"
+},
+"ta1f4928e": {
+"v": "b5858a65bd",
+"engine": "elevenlabs",
+"sig": "b5858a65bd",
+"text": "b0c57ee1ce"
 },
 "ta2121341": {
 "v": "b538ac6fd3",
@@ -23823,6 +23979,12 @@
 "sig": "a3ceb4470b",
 "text": "0d6b08fc6b"
 },
+"taa47f655": {
+"v": "e949e804a1",
+"engine": "elevenlabs",
+"sig": "e949e804a1",
+"text": "ada0d226ee"
+},
 "taa6a4b83": {
 "v": "04fbf11281",
 "engine": "elevenlabs",
@@ -24163,6 +24325,12 @@
 "sig": "bb12f38492",
 "text": "980092f8f2"
 },
+"tadb7c491": {
+"v": "dce7601ee3",
+"engine": "elevenlabs",
+"sig": "dce7601ee3",
+"text": "d89d28bac1"
+},
 "tadbe58fd": {
 "v": "dbd58809fe",
 "engine": "elevenlabs",
@@ -24180,6 +24348,12 @@
 "engine": "elevenlabs",
 "sig": "94beefbe8b",
 "text": "2614dae8da"
+},
+"tadd6c48a": {
+"v": "bd08b64af8",
+"engine": "elevenlabs",
+"sig": "bd08b64af8",
+"text": "7b6a71067c"
 },
 "tadd76196": {
 "v": "78d2c9171d",
@@ -24738,6 +24912,12 @@
 "engine": "elevenlabs",
 "sig": "08b0a220fb",
 "text": "2a2ee12041"
+},
+"tb2596e1a": {
+"v": "250aab9b9b",
+"engine": "elevenlabs",
+"sig": "250aab9b9b",
+"text": "d833c91ef2"
 },
 "tb25be54e": {
 "v": "e867c2d253",
@@ -25868,6 +26048,12 @@
 "text": "02a1a7e78c",
 "whole": true
 },
+"tbcde0169": {
+"v": "e346e947d4",
+"engine": "elevenlabs",
+"sig": "e346e947d4",
+"text": "4ca014f276"
+},
 "tbce15fa0": {
 "v": "1c02587b5e",
 "engine": "elevenlabs",
@@ -26326,6 +26512,12 @@
 "engine": "gemini",
 "sig": "242eb3cbb5",
 "text": "0eaa10e20e"
+},
+"tc1ba6875": {
+"v": "52459590fc",
+"engine": "elevenlabs",
+"sig": "52459590fc",
+"text": "a3364b6cb4"
 },
 "tc1c1531b": {
 "v": "d7739a2c80",
@@ -27389,6 +27581,12 @@
 "sig": "bc8cc8eb61",
 "text": "9a0827fc34"
 },
+"tca66bcec": {
+"v": "2680a34652",
+"engine": "elevenlabs",
+"sig": "2680a34652",
+"text": "0e21c939ff"
+},
 "tca7e8f2f": {
 "v": "89ab42f6e8",
 "engine": "elevenlabs",
@@ -28070,6 +28268,12 @@
 "sig": "b2f853ccd8",
 "text": "b67b075883"
 },
+"td04ce144": {
+"v": "b3efa9a4dc",
+"engine": "elevenlabs",
+"sig": "b3efa9a4dc",
+"text": "d96e342d45"
+},
 "td051ea64": {
 "v": "7716461172",
 "engine": "elevenlabs",
@@ -28197,6 +28401,12 @@
 "engine": "google",
 "sig": "f27acc84a4",
 "text": "79c1d8136f"
+},
+"td18ed478": {
+"v": "04010eb07c",
+"engine": "elevenlabs",
+"sig": "04010eb07c",
+"text": "2fb91296d6"
 },
 "td19d2db6": {
 "v": "5ac7c954a0",
@@ -28515,6 +28725,12 @@
 "sig": "ac8c618295",
 "text": "4cc3b1d70a"
 },
+"td4905770": {
+"v": "0c2270bc6d",
+"engine": "elevenlabs",
+"sig": "0c2270bc6d",
+"text": "c059c5ab5a"
+},
 "td49dcef0": {
 "v": "bf7161f588",
 "engine": "elevenlabs",
@@ -28744,6 +28960,12 @@
 "engine": "elevenlabs",
 "sig": "448006f790",
 "text": "547cc1b4ea"
+},
+"td6e90c13": {
+"v": "d50fc0bbb4",
+"engine": "elevenlabs",
+"sig": "d50fc0bbb4",
+"text": "85bf854926"
 },
 "td6f54a57": {
 "v": "2d76f69d7d",
@@ -29987,6 +30209,12 @@
 "sig": "8074852a82",
 "text": "c1ba8d1d74"
 },
+"te143b039": {
+"v": "ff468885b8",
+"engine": "elevenlabs",
+"sig": "ff468885b8",
+"text": "321194c3a7"
+},
 "te17d6cce": {
 "v": "c79bc04578",
 "engine": "elevenlabs",
@@ -30102,6 +30330,12 @@
 "engine": "elevenlabs",
 "sig": "2d22d69bfa",
 "text": "ab97caef96"
+},
+"te28a7ae1": {
+"v": "5c2bb325ba",
+"engine": "elevenlabs",
+"sig": "5c2bb325ba",
+"text": "23688ea691"
 },
 "te28bd5de": {
 "v": "7573d403a2",
@@ -30423,6 +30657,12 @@
 "engine": "elevenlabs",
 "sig": "82cf070f27",
 "text": "f194bc4c3f"
+},
+"te597505b": {
+"v": "0297db01a4",
+"engine": "elevenlabs",
+"sig": "0297db01a4",
+"text": "705cfc8aed"
 },
 "te59bec66": {
 "v": "fdbf63acc2",
@@ -31201,6 +31441,12 @@
 "sig": "2ba7ae985c",
 "text": "3f2ca8c9d1"
 },
+"ted275e79": {
+"v": "2ee708c21c",
+"engine": "elevenlabs",
+"sig": "2ee708c21c",
+"text": "ec2764b187"
+},
 "ted28330e": {
 "v": "8f96ebc512",
 "engine": "gemini",
@@ -31255,6 +31501,12 @@
 "engine": "google",
 "sig": "1376723cc6",
 "text": "7d3cec0d1a"
+},
+"ted921d9b": {
+"v": "b8e333b35e",
+"engine": "elevenlabs",
+"sig": "b8e333b35e",
+"text": "e74ff5a074"
 },
 "ted940a4d": {
 "v": "a73c4e2f1b",
@@ -32258,6 +32510,12 @@
 "sig": "c1c0bc47e8",
 "text": "e798f87233"
 },
+"tf63d3e61": {
+"v": "04598ed7a3",
+"engine": "elevenlabs",
+"sig": "04598ed7a3",
+"text": "73783e2b85"
+},
 "tf64a6ccc": {
 "v": "0be6f53dd4",
 "engine": "elevenlabs",
@@ -32403,6 +32661,12 @@
 "engine": "manual",
 "sig": "38a1488dc9",
 "text": "7892977576"
+},
+"tf780cd2e": {
+"v": "0f5ea8f64a",
+"engine": "elevenlabs",
+"sig": "0f5ea8f64a",
+"text": "065818f1e1"
 },
 "tf789bf71": {
 "v": "63a9244b86",
@@ -32928,6 +33192,12 @@
 "engine": "elevenlabs",
 "sig": "e07af19994",
 "text": "defbd31318"
+},
+"tfb9846d1": {
+"v": "9da61ef9a8",
+"engine": "elevenlabs",
+"sig": "9da61ef9a8",
+"text": "c288b49ea3"
 },
 "tfbba9228": {
 "v": "4e2613fa61",
