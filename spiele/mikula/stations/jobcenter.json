@@ -121,7 +121,7 @@
         "say": { "who": "mikula", "mood": "neutral", "text": "Ich habe eine Frage zum Formular. Morgen telefoniere ich. Was sage ich?", "audio": "" },
         "question": "Bau den Satz für Mikula.",
         "words": ["Ich", "rufe", "morgen", "im", "Jobcenter", "an."],
-        "alt": [],
+        "alt": [["Ich", "rufe", "im", "Jobcenter", "morgen", "an."]],
         "wrong": { "who": "mikula", "mood": "staunen", "text": "Hm, so geht das nicht. Zu Hause rufe ich einfach laut über das Feld!", "audio": "" },
         "explain": "„anrufen“ trennt sich: Ich rufe … an. Das „an“ steht am Ende."
       },

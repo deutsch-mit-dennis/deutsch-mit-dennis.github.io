@@ -249,7 +249,7 @@
     const isBest = old == null || score > old, isRecord = old != null && score > old && (!max || pct >= 0.5);
     DM.page(`${crumbs(g)}
       <section class="ch-card ch-result sp-result"><p class="ch-kicker">${esc(g.title)}</p>
-        <h1>${isRecord ? 'Neuer Rekord! 🏆' : pct == null ? 'Runde geschafft!' : pct >= 0.9 ? 'Ausgezeichnet!' : pct >= 0.6 ? 'Gut gemacht!' : 'Weiter üben – du schaffst das!'}</h1>
+        <h1>${isRecord ? 'Neuer Rekord! 🏆' : pct == null && score > 0 ? 'Runde geschafft!' : pct >= 0.9 ? 'Ausgezeichnet!' : pct >= 0.6 ? 'Gut gemacht!' : 'Weiter üben – du schaffst das!'}</h1>
         <p class="ch-big">${score}${max ? ` <small>von ${max}</small>` : ' <small>Punkte</small>'}</p>
         ${!isBest ? `<p class="sp-best">Dein Rekord: <b>${old}</b></p>` : ''}
         <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-again">${esc(g.againLabel || 'Nochmal spielen')}</button><a class="dm-btn dm-btn-quiet" href="#spiele/${catOf(g)}">Andere Spiele</a></div>

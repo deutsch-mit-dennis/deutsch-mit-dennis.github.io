@@ -276,7 +276,7 @@
   DMGame.register({
     id: 'b2-recht', cat: 'b2', title: 'Quiz-Leiter Arbeitsrecht', icon: '🪜', level: 'B1–B2 Beruf',
     desc: 'Kündigung, Urlaub, Krankmeldung, Probezeit: Klettere mit Jokern die Leiter hoch.',
-    intro: 'Was steht dir im Job zu? 12 Stufen, 30 Sekunden pro Frage und drei Joker (50:50, +15 Sekunden, andere Frage). Bei einem Fehler fällst du auf die letzte gelbe Sicherheitsstufe zurück. Nach jeder Antwort siehst du die Regel. Stand: deutsches Arbeitsrecht 2026 – keine Rechtsberatung.',
+    intro: 'Was steht dir im Job zu? 12 Stufen, 30 Sekunden pro Frage und drei Joker (50:50, +15 Sekunden, andere Frage). Bei einem Fehler fällst du auf die letzte sichere Stufe (4 oder 8) zurück. Nach jeder Antwort siehst du die Regel. Stand: deutsches Arbeitsrecht 2026 – keine Rechtsberatung.',
     optionsLabel: 'Modus',
     options: [{ id: 'leiter', label: '🪜 Leiter (12 Stufen)' }, { id: 'marathon', label: '❤️ Marathon (3 Leben)' }],
     start(api, opt) {

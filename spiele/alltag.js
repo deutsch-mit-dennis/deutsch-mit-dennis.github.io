@@ -152,7 +152,7 @@
     ['beim Jobcenter', 'Haben Sie sich schon auf die Stelle als Lagerhelfer beworben?'],
     ['beim Jobcenter', 'Ihr Weiterbewilligungsantrag muss bis Ende des Monats bei uns sein.'],
     ['im Restaurant', 'Haben Sie reserviert? – Ja, auf den Namen Ahmadi.', ['im Hotel']],
-    ['im Restaurant', 'Zahlen Sie zusammen oder getrennt?', ['in der Bäckerei']],
+    ['im Restaurant', 'Zahlen Sie zusammen oder getrennt?', ['in der Bäckerei', 'im Hotel']],
     ['im Restaurant', 'Was darf ich Ihnen zu trinken bringen?'],
     ['in der Schule', 'Der Elternabend ist am Donnerstag um 19 Uhr im Klassenraum.'],
     ['in der Schule', 'Bitte geben Sie die Einverständniserklärung für den Ausflug bis Freitag ab.'],

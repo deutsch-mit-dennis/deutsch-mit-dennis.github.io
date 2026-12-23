@@ -32,6 +32,7 @@
 .ar-bin.is-ok{background:#2ba471!important}.ar-bin.is-no{background:#e5484d!important}
 .ar-pop{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:900 28px var(--dm-font);color:#2ba471;pointer-events:none;animation:arPop .8s ease-out forwards;white-space:nowrap}
 .ar-pop.is-bad{color:#e5484d}
+.ar-note{position:absolute;left:8px;right:8px;top:6px;z-index:4;padding:6px 10px;border-radius:12px;background:#fdecea;color:#8c1d18;font:600 15px/1.3 var(--dm-font);text-align:center;box-shadow:0 4px 14px rgba(23,32,54,.2);pointer-events:none}
 @keyframes arPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-120%) scale(1)}}
 .ar-shake{animation:arShake .35s}
 @keyframes arShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -537,6 +538,16 @@
       sinceRight = text === it.a ? 0 : sinceRight + 1;
       show(free[Math.floor(Math.random() * free.length)], text);
     }
+    // the game runs on after a mistake and the feedback box may be below the screen: right answer inside the field
+    function note(text) {
+      field.querySelector(".ar-note")?.remove();
+      const n = document.createElement("div");
+      n.className = "ar-note";
+      n.setAttribute("aria-hidden", "true"); // the feedback box already tells screen readers
+      n.textContent = "Richtig war: " + text;
+      field.appendChild(n);
+      setTimeout(() => n.remove(), 2200);
+    }
     function hit(h) {
       if (lock || !S.alive() || !up.has(h)) return;
       const m = moles[h],
@@ -561,6 +572,7 @@
         m.className = "ar-mole is-up is-no";
         S.bad(it);
         pop(field, "−1 ❤️", true);
+        note(it.a);
         shake(field);
         api.feedback(
           false,

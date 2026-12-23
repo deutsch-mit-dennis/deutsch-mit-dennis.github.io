@@ -11,7 +11,7 @@
    After changing JSON files: raise VER below (cache) and see README (voices).  Format and how-to: spiele/mikula/README.md */
 (() => {
   if (!window.DMGame) return;
-  const ID = 'mikula', KEY = 'dm-mikula', VER = '20261107d', BASE = 'spiele/mikula/';
+  const ID = 'mikula', KEY = 'dm-mikula', VER = '20261223a', BASE = 'spiele/mikula/';
   const LEVELS = [{ id: 'A1', label: 'A1 – Wörter' }, { id: 'A2', label: 'A2 – Sätze' }, { id: 'B1', label: 'B1 – Gespräche' }];
   const LV_RANK = { A1: 1, A2: 2, B1: 3 };
   const VERDICT = { passend: '✅ passend', 'unhöflich': '😬 zu unhöflich', falsch: '❌ falsch' };
@@ -62,6 +62,9 @@
 .sp-mk-crystals{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:4px 0 14px;font-weight:700}
 .sp-mk-crystals svg{width:22px;height:22px}
 .sp-mk-crystals span{margin-left:6px}
+/* crystals of stations that are not open yet: only an outline */
+.sp-mk-crystals svg.is-soon path{fill:none;stroke-dasharray:2.5 2.5}
+.sp-mk-crystals svg.is-soon path+path{stroke:none}
 .sp-mk-crystals .sp-mk-soon{flex-basis:100%;font-weight:400;color:#5b6170;font-size:.85em}
 .sp-mk-lv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 .sp-mk-lv>span{width:100%;font-weight:700;font-size:15px}
@@ -106,7 +109,7 @@
 @media (max-width:420px){.sp-mk-face{flex-basis:58px;width:58px;height:58px}.sp-mk-emoji{font-size:50px;margin:0 0 4px}.sp-mk-bubble{font-size:16px;padding:8px 10px}.sp-mk-q{font-size:18px;margin:10px 2px 8px}.sp-mk-stimg{max-height:200px}}
 @media (max-width:359px){.sp-mk-face{flex-basis:50px;width:50px;height:50px}.sp-mk-st{min-height:96px}.sp-mk-crystals svg{width:19px;height:19px}}
 `;
-  const CRYSTAL = (on = true) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z" fill="${on ? '#7b5cff' : '#e3e6ee'}" stroke="${on ? '#4a2fc4' : '#c3c8d4'}" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 9h18M9 3l3 18M15 3l-3 18" stroke="${on ? '#cfc3ff' : '#d3d7e0'}" stroke-width="1"/></svg>`;
+  const CRYSTAL = (on = true, soon = false) => `<svg${soon ? ' class="is-soon"' : ''} viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z" fill="${on ? '#7b5cff' : '#e3e6ee'}" stroke="${on ? '#4a2fc4' : '#c3c8d4'}" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 9h18M9 3l3 18M15 3l-3 18" stroke="${on ? '#cfc3ff' : '#d3d7e0'}" stroke-width="1"/></svg>`;
 
   // localStorage may be blocked (private mode) – the game still works, it just forgets progress
   const canStore = (() => { try { localStorage.setItem(KEY + '-t', '1'); localStorage.removeItem(KEY + '-t'); return true; } catch { return false; } })();
@@ -167,7 +170,7 @@
       const isActive = s => s.status === 'active';
       const doneLv = id => Object.keys(st.done?.[id] || {}).filter(k => LV_RANK[k]);
       const crystals = () => cfg.stations.filter(s => isActive(s) && doneLv(s.id).length).length;
-      const bar = () => `<div class="sp-mk-crystals" role="img" aria-label="${crystals()} von ${cfg.crystalsNeeded} Zeitkristallen">${Array.from({ length: cfg.crystalsNeeded }, (_, i) => CRYSTAL(i < crystals())).join('')}<span aria-hidden="true">${crystals()} / ${cfg.crystalsNeeded}</span>${soonCount() ? `<small class="sp-mk-soon">${cfg.stations.filter(isActive).length} Orte offen · ${soonCount()} kommen bald</small>` : ''}</div>`;
+      const bar = () => `<div class="sp-mk-crystals" role="img" aria-label="${crystals()} von ${cfg.crystalsNeeded} Zeitkristallen">${Array.from({ length: cfg.crystalsNeeded }, (_, i) => CRYSTAL(i < crystals(), i >= cfg.stations.filter(isActive).length)).join('')}<span aria-hidden="true">${crystals()} / ${cfg.crystalsNeeded}</span>${soonCount() ? `<small class="sp-mk-soon">${cfg.stations.filter(isActive).length} Orte offen · ${soonCount()} kommen bald</small>` : ''}</div>`;
       const soonCount = () => Math.max(0, cfg.crystalsNeeded - cfg.stations.filter(isActive).length);
       const focusQ = () => { const q = el.querySelector('.sp-mk-q, h2, h3'); if (q) { q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: true }); } window.scrollTo({ top: 0, behavior: 'instant' }); };
       const allActiveDone = () => cfg.stations.filter(isActive).every(s => doneLv(s.id).length);

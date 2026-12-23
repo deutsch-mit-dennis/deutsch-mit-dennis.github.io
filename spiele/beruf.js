@@ -86,7 +86,7 @@
   DMGame.register({
     id: 'b2-nominal', cat: 'b2', title: 'Nominalstil-Leiter', icon: '🏛️', level: 'B2 Beruf',
     desc: 'weil → aufgrund, nachdem → nach: Formuliere Sätze im Stil formeller Briefe – mit Jokern die Leiter hoch.',
-    intro: 'In formellen E-Mails, Protokollen und in den Sprachbausteinen des DTB B2 begegnet dir oft der Nominalstil. Wähle den Satz, der dasselbe im Nominalstil sagt. 10 Stufen, 35 Sekunden pro Frage, drei Joker. Bei einem Fehler fällst du auf die letzte Sicherheitsstufe zurück.',
+    intro: 'In formellen E-Mails, Protokollen und in den Sprachbausteinen des DTB B2 begegnet dir oft der Nominalstil. Wähle den Satz, der dasselbe im Nominalstil sagt. 10 Stufen, 35 Sekunden pro Frage, drei Joker. Bei einem Fehler fällst du auf die letzte sichere Stufe (3 oder 7) zurück.',
     start(api) { DMArcade.ladder(api, { items: mcItems(NOM, 'Nominalstil'), steps: 10, safe: [3, 7], seconds: 35 }); }
   });
 })();
