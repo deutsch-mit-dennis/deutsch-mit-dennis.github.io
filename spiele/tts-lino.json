@@ -1866,5 +1866,185 @@
  {
   "text": "Meine Tochter geht seit einem Jahr in die Kita.",
   "voice": "m2"
+ },
+ {
+  "text": "Brief: „Sehr geehrte Frau Keller, …“",
+  "voice": "m2"
+ },
+ {
+  "text": "Brief: „Sehr geehrte Damen und Herren, …“",
+  "voice": "m2"
+ },
+ {
+  "text": "Am Ende vom Brief: „Mit freundlichen Grüßen“",
+  "voice": "m2"
+ },
+ {
+  "text": "Leider kann ich morgen nicht zum Kurs kommen, weil ich einen Arzttermin habe.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich habe Ihre Anzeige im Internet gelesen. Ist die Stelle noch frei?",
+  "voice": "m2"
+ },
+ {
+  "text": "Könnten Sie mir bitte mitteilen, wie viel der Kurs kostet?",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich warte seit zwei Wochen auf Ihre Antwort.",
+  "voice": "m2"
+ },
+ {
+  "text": "Die neue Waschmaschine ist kaputt. Ich möchte sie umtauschen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich danke Ihnen für Ihre Hilfe.",
+  "voice": "m2"
+ },
+ {
+  "text": "Wir möchten unsere Nachbarn zum Grillen einladen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Zusammen planen: „Ich schlage vor, dass jeder etwas zu essen mitbringt.“",
+  "voice": "m2"
+ },
+ {
+  "text": "„Treffen wir uns um drei?“ – „Ja, damit bin ich einverstanden.“",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich bin der Meinung, dass wir mit dem Zug fahren sollten.",
+  "voice": "m2"
+ },
+ {
+  "text": "Bild beschreiben: „Auf dem Foto sieht man eine Familie in der Küche.“",
+  "voice": "m2"
+ },
+ {
+  "text": "Bild beschreiben: „Im Hintergrund sitzen zwei Kinder am Tisch.“",
+  "voice": "m2"
+ },
+ {
+  "text": "In meiner Heimat feiert man Hochzeiten anders als in Deutschland.",
+  "voice": "m2"
+ },
+ {
+  "text": "Schild: „Der Aufzug ist außer Betrieb. Bitte nehmen Sie die Treppe.“",
+  "voice": "m2"
+ },
+ {
+  "text": "Brief: „Bitte überweisen Sie den Betrag bis zum 31. März.“",
+  "voice": "m2"
+ },
+ {
+  "text": "Meine Tochter hat Fieber. Ich möchte sie für heute entschuldigen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich kann am Montag nicht. Passt es Ihnen am Dienstag?",
+  "voice": "m2"
+ },
+ {
+  "text": "Brief: „Hiermit kündige ich meinen Vertrag zum 31. Dezember.“",
+  "voice": "m2"
+ },
+ {
+  "text": "Können Sie den Termin nicht wahrnehmen? Dann sagen Sie ihn bitte ab.",
+  "voice": "m2"
+ },
+ {
+  "text": "Der Kurs ist leider voll. Wir können Sie aber auf die Warteliste setzen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich arbeite vormittags. Deshalb kann ich nur am Nachmittag kommen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Könnten wir den Termin auf nächste Woche verschieben?",
+  "voice": "m2"
+ },
+ {
+  "text": "Guten Tag, hier ist die Praxis Sommer. Ihr Termin am Montag fällt leider aus. Bitte rufen Sie uns zurück.",
+  "voice": "m2"
+ },
+ {
+  "text": "Achtung an Gleis vier: Der Regionalexpress nach Münster fährt heute von Gleis neun.",
+  "voice": "m2"
+ },
+ {
+  "text": "Liebe Kundinnen und Kunden, unser Geschäft schließt in zehn Minuten. Bitte gehen Sie jetzt zur Kasse.",
+  "voice": "m2"
+ },
+ {
+  "text": "Hallo, hier ist deine Kollegin Sabine. Kannst du am Samstag für mich arbeiten? Dann arbeite ich am Sonntag für dich.",
+  "voice": "m2"
+ },
+ {
+  "text": "Und nun das Wetter: Am Vormittag scheint die Sonne, am Nachmittag gibt es Regen und Gewitter.",
+  "voice": "m2"
+ },
+ {
+  "text": "Auf der Autobahn zwischen Essen und Bochum gab es einen Unfall. Bitte fahren Sie dort langsam.",
+  "voice": "m2"
+ },
+ {
+  "text": "Sie rufen außerhalb unserer Sprechzeiten an. Sie erreichen uns montags bis donnerstags von acht bis zwölf Uhr.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich finde es gut, wenn Kinder ein Handy haben. So kann ich meinen Sohn immer erreichen.",
+  "voice": "m2"
+ },
+ {
+  "text": "die Unterschrift",
+  "voice": "m2"
+ },
+ {
+  "text": "die Nachricht",
+  "voice": "m2"
+ },
+ {
+  "text": "die Anzeige",
+  "voice": "m2"
+ },
+ {
+  "text": "der Bescheid",
+  "voice": "m2"
+ },
+ {
+  "text": "das Formular",
+  "voice": "m2"
+ },
+ {
+  "text": "die Kündigung",
+  "voice": "m2"
+ },
+ {
+  "text": "Vielen Dank für Ihre schnelle Antwort.",
+  "voice": "m2"
+ },
+ {
+  "text": "Ich schlage vor, dass wir zusammen kochen.",
+  "voice": "m2"
+ },
+ {
+  "text": "Können wir uns am Samstag treffen?",
+  "voice": "m2"
+ },
+ {
+  "text": "Können Sie mir bitte sagen, wann der Kurs anfängt?",
+  "voice": "m2"
+ },
+ {
+  "text": "Auf dem Bild sieht man einen Mann, der kocht.",
+  "voice": "m2"
+ },
+ {
+  "text": "Leider kann ich morgen nicht zum Unterricht kommen.",
+  "voice": "m2"
  }
 ]

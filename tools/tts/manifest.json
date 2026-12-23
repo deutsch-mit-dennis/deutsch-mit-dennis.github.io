@@ -56706,6 +56706,411 @@
      "text": "ziehen. Ich habe eine Wartenummer gezogen."
     }
    ]
+  },
+  {
+   "key": "td18ed478",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Brief: „Sehr geehrte Frau Keller, …“"
+    }
+   ]
+  },
+  {
+   "key": "t7a55231b",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Brief: „Sehr geehrte Damen und Herren, …“"
+    }
+   ]
+  },
+  {
+   "key": "t16b207f5",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Am Ende vom Brief: „Mit freundlichen Grüßen“"
+    }
+   ]
+  },
+  {
+   "key": "t342f551a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Leider kann ich morgen nicht zum Kurs kommen, weil ich einen Arzttermin habe."
+    }
+   ]
+  },
+  {
+   "key": "t3d443940",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich habe Ihre Anzeige im Internet gelesen. Ist die Stelle noch frei?"
+    }
+   ]
+  },
+  {
+   "key": "t788a2076",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Könnten Sie mir bitte mitteilen, wie viel der Kurs kostet?"
+    }
+   ]
+  },
+  {
+   "key": "t44ec83af",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich warte seit zwei Wochen auf Ihre Antwort."
+    }
+   ]
+  },
+  {
+   "key": "td6e90c13",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Die neue Waschmaschine ist kaputt. Ich möchte sie umtauschen."
+    }
+   ]
+  },
+  {
+   "key": "t10727a7d",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich danke Ihnen für Ihre Hilfe."
+    }
+   ]
+  },
+  {
+   "key": "t2dc4ff61",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Wir möchten unsere Nachbarn zum Grillen einladen."
+    }
+   ]
+  },
+  {
+   "key": "tfb9846d1",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Zusammen planen: „Ich schlage vor, dass jeder etwas zu essen mitbringt.“"
+    }
+   ]
+  },
+  {
+   "key": "t0910fe96",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "„Treffen wir uns um drei?“ – „Ja, damit bin ich einverstanden.“"
+    }
+   ]
+  },
+  {
+   "key": "tf780cd2e",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich bin der Meinung, dass wir mit dem Zug fahren sollten."
+    }
+   ]
+  },
+  {
+   "key": "ted921d9b",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Bild beschreiben: „Auf dem Foto sieht man eine Familie in der Küche.“"
+    }
+   ]
+  },
+  {
+   "key": "t9b9b84f0",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Bild beschreiben: „Im Hintergrund sitzen zwei Kinder am Tisch.“"
+    }
+   ]
+  },
+  {
+   "key": "t1fcbffb7",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "In meiner Heimat feiert man Hochzeiten anders als in Deutschland."
+    }
+   ]
+  },
+  {
+   "key": "t3fb7bbed",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Schild: „Der Aufzug ist außer Betrieb. Bitte nehmen Sie die Treppe.“"
+    }
+   ]
+  },
+  {
+   "key": "tf63d3e61",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Brief: „Bitte überweisen Sie den Betrag bis zum 31. März.“"
+    }
+   ]
+  },
+  {
+   "key": "t405e2720",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Meine Tochter hat Fieber. Ich möchte sie für heute entschuldigen."
+    }
+   ]
+  },
+  {
+   "key": "td04ce144",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich kann am Montag nicht. Passt es Ihnen am Dienstag?"
+    }
+   ]
+  },
+  {
+   "key": "t7842b665",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Brief: „Hiermit kündige ich meinen Vertrag zum 31. Dezember.“"
+    }
+   ]
+  },
+  {
+   "key": "t2ae70675",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie den Termin nicht wahrnehmen? Dann sagen Sie ihn bitte ab."
+    }
+   ]
+  },
+  {
+   "key": "ta1f4928e",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Der Kurs ist leider voll. Wir können Sie aber auf die Warteliste setzen."
+    }
+   ]
+  },
+  {
+   "key": "t9857e990",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich arbeite vormittags. Deshalb kann ich nur am Nachmittag kommen."
+    }
+   ]
+  },
+  {
+   "key": "te28a7ae1",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Könnten wir den Termin auf nächste Woche verschieben?"
+    }
+   ]
+  },
+  {
+   "key": "t85679930",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Guten Tag, hier ist die Praxis Sommer. Ihr Termin am Montag fällt leider aus. Bitte rufen Sie uns zurück."
+    }
+   ]
+  },
+  {
+   "key": "tadb7c491",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Achtung an Gleis vier: Der Regionalexpress nach Münster fährt heute von Gleis neun."
+    }
+   ]
+  },
+  {
+   "key": "te143b039",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Liebe Kundinnen und Kunden, unser Geschäft schließt in zehn Minuten. Bitte gehen Sie jetzt zur Kasse."
+    }
+   ]
+  },
+  {
+   "key": "tca66bcec",
+   "segments": [
+    {
+     "voice": "f1",
+     "text": "Hallo, hier ist deine Kollegin Sabine. Kannst du am Samstag für mich arbeiten? Dann arbeite ich am Sonntag für dich."
+    }
+   ]
+  },
+  {
+   "key": "t1ae3b141",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Und nun das Wetter: Am Vormittag scheint die Sonne, am Nachmittag gibt es Regen und Gewitter."
+    }
+   ]
+  },
+  {
+   "key": "t62e8b89c",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Auf der Autobahn zwischen Essen und Bochum gab es einen Unfall. Bitte fahren Sie dort langsam."
+    }
+   ]
+  },
+  {
+   "key": "t94ec2f6e",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Sie rufen außerhalb unserer Sprechzeiten an. Sie erreichen uns montags bis donnerstags von acht bis zwölf Uhr."
+    }
+   ]
+  },
+  {
+   "key": "ted275e79",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich finde es gut, wenn Kinder ein Handy haben. So kann ich meinen Sohn immer erreichen."
+    }
+   ]
+  },
+  {
+   "key": "t238ac760",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Unterschrift"
+    }
+   ]
+  },
+  {
+   "key": "taa47f655",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Nachricht"
+    }
+   ]
+  },
+  {
+   "key": "td4905770",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Anzeige"
+    }
+   ]
+  },
+  {
+   "key": "t3b77bca5",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "der Bescheid"
+    }
+   ]
+  },
+  {
+   "key": "tc1ba6875",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "das Formular"
+    }
+   ]
+  },
+  {
+   "key": "t56448e23",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "die Kündigung"
+    }
+   ]
+  },
+  {
+   "key": "tb2596e1a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Vielen Dank für Ihre schnelle Antwort."
+    }
+   ]
+  },
+  {
+   "key": "t2bc58422",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Ich schlage vor, dass wir zusammen kochen."
+    }
+   ]
+  },
+  {
+   "key": "t6cc754e3",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können wir uns am Samstag treffen?"
+    }
+   ]
+  },
+  {
+   "key": "te597505b",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Können Sie mir bitte sagen, wann der Kurs anfängt?"
+    }
+   ]
+  },
+  {
+   "key": "tadd6c48a",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Auf dem Bild sieht man einen Mann, der kocht."
+    }
+   ]
+  },
+  {
+   "key": "tbcde0169",
+   "segments": [
+    {
+     "voice": "m2",
+     "text": "Leider kann ich morgen nicht zum Unterricht kommen."
+    }
+   ]
   }
  ]
 }
