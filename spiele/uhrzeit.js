@@ -824,7 +824,7 @@
     ],
     start(api, opt) {
       const esc = api.esc,
-        rounds = choose(api, opt),
+        rounds = api.practice ? api.shuffle(api.practice) : choose(api, opt),
         wrong = [];
       let n = 0,
         score = 0,
@@ -888,10 +888,11 @@
               ? `Du kannst noch ${left}× hören.`
               : "Jetzt wählen!";
         };
-        const done = () => {
+        const done = (ok, why) => {
           if (!live()) return;
           clearTimeout(guard);
           playing = false;
+          if (why === "pause" && !answered) left++; // cut off by the automatic pause: this play does not count
           paint();
         };
         const play = () => {
@@ -938,7 +939,7 @@
                 streak++;
               } else {
                 streak = 0;
-                wrong.push({ correct: `${right} – „${it.say}“`, tip: rule });
+                wrong.push({ correct: `${right} – „${it.say}“`, tip: rule, task: it });
               }
               const said = info0
                 ? esc(it.say).replace(esc(info0.p), `<b>${esc(info0.p)}</b>`)

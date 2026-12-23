@@ -1638,7 +1638,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           const pts = tries ? 1 : 2;
           score += pts;
           if (tries)
-            wrong.push({ correct: plain(it, it.sols[hit]), tip: it.rule });
+            wrong.push({ correct: plain(it, it.sols[hit]), tip: it.rule, task: it });
           locked = true;
           render(it.sols[hit]);
           built.classList.add("is-right");
@@ -1654,7 +1654,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           const pts = tries ? 0 : 1;
           score += pts;
           // only the red first try goes on the review list, never the yellow sentence itself
-          if (tries) wrong.push({ correct: plain(it, odd.usual), tip: it.rule });
+          if (tries) wrong.push({ correct: plain(it, odd.usual), tip: it.rule, task: it });
           locked = true;
           render(odd.sol);
           built.classList.add("sp-satzbau-odd");
@@ -1685,7 +1685,7 @@ mark.sp-satzbau-v{background:#ffe08a;color:inherit;border-radius:5px;padding:0 3
           );
           return;
         }
-        wrong.push({ correct: plain(it, it.sols[0]), tip: it.rule });
+        wrong.push({ correct: plain(it, it.sols[0]), tip: it.rule, task: it });
         locked = true;
         render(it.sols[0]);
         built.classList.add("is-wrong");

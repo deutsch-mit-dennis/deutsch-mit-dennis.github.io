@@ -77,7 +77,7 @@
   });
 
   DMGame.register({
-    id: 'lid-zeitstrahl', cat: 'lid', title: 'Zeitstrahl Deutschland', icon: '📜', level: 'A2–B1',
+    id: 'lid-zeitstrahl', cat: 'lid', calm: true, title: 'Zeitstrahl Deutschland', icon: '📜', level: 'A2–B1',
     desc: 'Bring Mauerbau, Grundgesetz und Wiedervereinigung in die richtige Reihenfolge – gegen die Uhr.',
     intro: 'Bau deinen eigenen Zeitstrahl! Du bekommst Ereigniskarten und tippst sie von alt nach neu an. Jede Runde kommen mehr Karten dazu. Schnell sein bringt Bonuspunkte, ohne Fehler gibt es einen Extra-Bonus. 3 Leben.',
     optionsLabel: 'Schwierigkeit',

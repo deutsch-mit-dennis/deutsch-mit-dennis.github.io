@@ -304,19 +304,22 @@
         el.querySelectorAll('button.sp-nid-ch').forEach(b => { b.onclick = () => play(CH[+b.dataset.i]); });
       }
 
-      function play(ch) {
+      // only = mistakes of the last round [{ ch, s: step, f: field of a form }]: just these steps, no story, no stars
+      function play(ch, only) {
         let i = -1, score = 0;
-        const max = maxOf(ch), wrong = [], N = ch.steps.length;
+        const steps = only ? ch.steps.filter(s => only.some(x => x.s === s)) : ch.steps;
+        const max = only ? only.length : maxOf(ch), wrong = [], N = steps.length;
         showHud(true);
         const step = () => {
           try { DM.stopSpeaking?.(); } catch {}
-          i++; api.clearFeedback(); top();
+          i++; if (i >= N) { api.finish({ score, max, wrong }); return; }
+          api.clearFeedback(); top();
           api.hud({ step: `${i + 1}/${N}`, progress: i / N, score });
-          const s = ch.steps[i], kick = `<p class="sp-nid-kick">${ch.icon} Kapitel ${CH.indexOf(ch) + 1}: ${e(ch.title)}</p>`;
+          const s = steps[i], kick = `<p class="sp-nid-kick">${ch.icon} Kapitel ${CH.indexOf(ch) + 1}: ${e(ch.title)}</p>`;
           ({ story, talk, read, form, order, item })[s.t](s, kick);
         };
         const point = () => { score++; api.hud({ score }); };
-        const miss = (correct, tip) => wrong.push({ correct: fill(correct), tip: fill(tip || '') });
+        const miss = (correct, tip, f = null) => wrong.push({ correct: fill(correct), tip: fill(tip || ''), task: only?.find(x => x.s === steps[i] && x.f === f) || { ch, s: steps[i], f } });
 
         function story(s, kick) {
           el.innerHTML = `${kick}<div class="sp-nid-story"><span aria-hidden="true">📖</span><p>${e(fill(s.text))}</p></div>`;
@@ -365,8 +368,9 @@
         }
 
         function form(s, kick) {
-          let f = 0;
-          el.innerHTML = `${kick}<div class="sp-nid-doc"><h3>📝 ${e(s.title)}</h3><dl class="sp-nid-form">${s.f.map(x => `<dt>${e(x[0])}</dt><dd>……</dd>`).join('')}</dl></div><p class="sp-nid-q"></p><div class="sp-nid-fo"></div>`;
+          const asks = s.f.map((_, k) => k).filter(k => !only || only.some(x => x.s === s && x.f === k));
+          let f = asks[0];
+          el.innerHTML = `${kick}<div class="sp-nid-doc"><h3>📝 ${e(s.title)}</h3><dl class="sp-nid-form">${s.f.map((x, k) => `<dt>${e(x[0])}</dt>${asks.includes(k) ? '<dd>……</dd>' : `<dd class="is-ok">✓ ${e(fill(x[1]))}</dd>`}`).join('')}</dl></div><p class="sp-nid-q"></p><div class="sp-nid-fo"></div>`;
           const dds = el.querySelectorAll('.sp-nid-form dd'), q = el.querySelector('.sp-nid-q'), box = el.querySelector('.sp-nid-fo');
           const field = () => {
             const [label, a, w] = s.f[f], list = api.shuffle([a, ...w].map(fill));
@@ -374,16 +378,16 @@
             q.textContent = `Was schreibst du bei „${label}“?`;
             box.innerHTML = opts(list);
             api.lock?.(400); // a double tap must not answer the next field
-            if (f) box.lastElementChild.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            if (f !== asks[0]) box.lastElementChild.lastElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
             const cur = f; // ignore a second tap on an old button (double tap would skip a field)
             box.querySelectorAll('.ch-opt').forEach((b, k) => {
               b.onclick = () => {
                 if (cur !== f || b.disabled) return;
                 const [, a2, , tip] = s.f[f], ok = list[k] === fill(a2);
                 dds[f].className = ok ? 'is-ok' : 'is-bad'; dds[f].textContent = (ok ? '✓ ' : '✗ → ') + fill(a2);
-                if (ok) point(); else miss(`${label}: ${a2}`, tip);
-                f++;
-                const end = f === s.f.length;
+                if (ok) point(); else miss(`${label}: ${a2}`, tip, f);
+                const end = f === asks[asks.length - 1];
+                f = asks[asks.indexOf(f) + 1];
                 if (ok && !end) { api.clearFeedback(); field(); return; }
                 box.querySelectorAll('.ch-opt').forEach(x => { x.disabled = true; if (list[[...box.querySelectorAll('.ch-opt')].indexOf(x)] === fill(a2)) x.classList.add('is-right'); });
                 if (!ok) b.classList.add('is-wrong');
@@ -434,7 +438,8 @@
         step();
       }
 
-      fig ? map() : choose();
+      if (api.practice) play(api.practice[0].ch, api.practice);
+      else fig ? map() : choose();
     }
   });
 })();

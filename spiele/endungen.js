@@ -412,11 +412,13 @@
     start(api, opt) {
       if (api.ready && !api._ready)
         return api.ready(
-          { title: "Endungs-Blitz", text: "Tippe die richtige Adjektivendung. Du hast 60 Sekunden und 3 Leben.", time: SECONDS },
+          { title: "Endungs-Blitz", text: "Tippe die richtige Adjektivendung. Du hast 60 Sekunden und 3 Leben.", calm: "Tippe die richtige Adjektivendung. 20 Sätze, 3 Leben und so viel Zeit, wie du brauchst.", time: SECONDS },
           () => this.start(api, opt),
         );
       const esc = api.esc,
-        pool = poolFor(opt),
+        pool = api.practice || poolFor(opt),
+        total = api.practice ? pool.length : api.calm ? Math.min(20, pool.length) : 0, // 0 = until the time is up
+        later = api.after || ((ms, fn) => { const id = setTimeout(fn, ms); return { stop: () => clearTimeout(id) }; }), // stops in the automatic pause
         wrong = [];
       let order = api.shuffle(pool),
         i = 0,
@@ -461,7 +463,7 @@
       function end() {
         if (over) return;
         over = true;
-        clearTimeout(wait);
+        wait?.stop();
         clock?.stop();
         document.removeEventListener("keydown", onKey);
         if (live())
@@ -469,7 +471,7 @@
             score,
             max: 0,
             rate: shown ? right / Math.max(1, right + wrongN) : null,
-            wrong: wrong.map(({ correct, tip }) => ({ correct, tip })),
+            wrong,
           });
       }
 
@@ -486,6 +488,7 @@
 
       function show() {
         if (over || !live()) return;
+        if (total && shown >= total) return end();
         busy = false;
         api.clearFeedback();
         if (i >= order.length) {
@@ -506,7 +509,7 @@
         api.el
           .querySelectorAll(".ch-opt")
           .forEach((b) => (b.onclick = () => answer(it, b)));
-        api.hud({ step: `Satz ${shown}` });
+        api.hud(total ? { step: `${shown} / ${total}`, progress: (shown - 1) / total } : { step: `Satz ${shown}` });
       }
 
       function answer(it, b) {
@@ -528,7 +531,7 @@
           lives--;
           b.classList.add("is-wrong");
           if (!wrong.some((w) => w.correct === it.correct))
-            wrong.push({ correct: it.correct, tip: it.tip });
+            wrong.push({ correct: it.correct, tip: it.tip, task: it });
         }
         api.el.querySelector(".sp-endungen-sent").innerHTML = sentHtml(
           it,
@@ -550,13 +553,14 @@
             : `<b>Richtig ist: ${esc(it.stem + it.end)}</b><span>${esc(it.tip)}</span>`,
         );
         if (ok) {
-          wait = setTimeout(show, OK_MS);
+          if (api.calm) api.next(shown >= total ? "Ergebnis ansehen" : "Weiter", show);
+          else wait = later(OK_MS, show);
           return;
         }
         // mistake: the clock stops until the learner has read the rule and taps on
         clock?.stop();
         if (lives <= 0) return api.next("Ergebnis ansehen", end);
-        api.next("Weiter", () => {
+        api.next(total && shown >= total ? "Ergebnis ansehen" : "Weiter", () => {
           startClock();
           show();
         });
@@ -567,7 +571,7 @@
           rest,
           (r) => {
             rest = r;
-            api.hud({ time: r, progress: (SECONDS - r) / SECONDS });
+            api.hud({ time: r, ...(total ? {} : { progress: (SECONDS - r) / SECONDS }) });
           },
           end,
         );
@@ -575,13 +579,13 @@
 
       // short countdown, then the clock starts
       api.hud({ score: 0, lives, maxLives: LIVES, time: SECONDS, progress: 0 });
-      let c = 3;
+      let c = api.calm ? 0 : 3;
       const tick = () => {
         if (!live()) return;
         if (c > 0) {
           api.el.innerHTML = `<p class="sp-endungen-go" aria-live="assertive">${c}</p>`;
           c--;
-          wait = setTimeout(tick, 600);
+          wait = later(600, tick);
           return;
         }
         startClock();

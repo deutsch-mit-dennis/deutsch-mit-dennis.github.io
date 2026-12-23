@@ -6,7 +6,9 @@
    DMArcade.whack(api, cfg)   – Hau den Maulwurf: Antworten tauchen in Löchern auf, tippe schnell die richtige.
    DMArcade.ladder(api, cfg)  – Quiz-Leiter: Stufe für Stufe nach oben, Zeitlimit, Joker (50:50, +15 s, Frage tauschen).
    DMArcade.order(api, cfg)   – Zeitstrahl: Ereigniskarten in die richtige Reihenfolge tippen.
-   cfg: { items, rounds, lives, seconds, ... } – siehe einzelne Funktionen. */
+   cfg: { items, rounds, lives, seconds, ... } – siehe einzelne Funktionen.
+   api.practice (nur Fehler üben): genau diese Aufgaben, ohne Leben, dann Schluss. api.calm (ohne Uhr): nichts fällt oder
+   verschwindet, nach jeder Antwort „Weiter“. Uhr und Bewegung laufen nur über api.timer/after/loop (automatische Pause). */
 (() => {
   if (!window.DMGame) return;
   const css = `
@@ -26,6 +28,9 @@
 .ar-fall.is-hit{background:#dff7e8;border-color:#2ba471}
 .ar-fall.is-bad{background:#ffe2e2;border-color:#e5484d}
 .ar-basket{position:absolute;bottom:8px;height:58px;border-radius:14px 14px 22px 22px;background:linear-gradient(180deg,#ffb54a,#f08c00);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 6px 12px rgba(240,140,0,.3);transition:left .14s ease-out;display:flex;align-items:center;justify-content:center;font-size:26px}
+/* calm mode: the cards stand still */
+.ar-still{height:auto;min-height:220px;padding:14px 6px 80px}.ar-still .ar-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ar-still .ar-fall{position:static;min-height:72px;font-size:16px;cursor:pointer}.ar-still .ar-fall:focus-visible{outline:4px solid #ffb300;outline-offset:-2px}
 .ar-bins{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:6px}
 .ar-bin{flex:1;min-width:0;min-height:72px;border:0;border-radius:16px 16px 12px 12px;color:#fff;font:800 14px/1.2 var(--dm-font);padding:8px 6px;cursor:pointer;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
 .ar-bin.is-on{outline:4px solid #ffd43b;outline-offset:-4px;transform:translateY(-3px)}
@@ -99,13 +104,17 @@
       ${it.say ? `<button type="button" class="ar-say">🔊 ${hidden ? "Nochmal hören" : "Anhören"}</button>` : ""}
       <span class="ar-q${len > 70 ? " is-long" : ""}">${hidden ? "Hör gut zu …" : q}</span>${it.sub ? `<span class="ar-sub">${api.esc(it.sub)}</span>` : ""}`;
   }
+  /* the tasks of this round: only the mistakes (practice) or the first n of a mixed deck */
+  function deckOf(api, cfg, opts, n) {
+    return api.practice ? api.shuffle(api.practice) : api.shuffle(prep(cfg.items, opts)).slice(0, n);
+  }
   function bindSay(api, box, it, auto) {
     const b = box.querySelector(".ar-say");
     if (b) b.onclick = () => api.speak(it.say);
     if (auto && it.say)
-      setTimeout(() => {
+      api.after(250, () => {
         if (box.isConnected) api.speak(it.say);
-      }, 250);
+      });
   }
   function pop(field, txt, bad) {
     const p = document.createElement("div");
@@ -141,23 +150,30 @@
   /* Gemeinsame Spielrunde: Leben, Punkte, Fehlerliste, Ende */
   function session(api, cfg, total) {
     if (!api._ready && !cfg.noReady) console.warn('[spiele] timed game started without ready card');
+    const max = api.practice ? Infinity : (cfg.lives ?? 3); // practice: every mistake is asked, no lives
     const S = {
       score: 0,
       right: 0,
       n: 0,
-      lives: cfg.lives ?? 3,
-      maxLives: cfg.lives ?? 3,
+      lives: max,
+      maxLives: max,
       streak: 0,
       wrong: [],
       over: false,
       total,
     };
     S.alive = () => !S.over && api.el.isConnected;
+    S.hearts = () => (Number.isFinite(max) ? { lives: S.lives, maxLives: max } : {});
+    S.minus = Number.isFinite(max) ? "−1 ❤️" : "✗";
+    // go on after an answer: by itself in a timed game, with "Weiter" in calm mode
+    S.then = (ms, fn) =>
+      api.calm
+        ? api.next(S.lives <= 0 || S.n >= S.total ? "Ergebnis ansehen" : "Weiter", fn)
+        : api.after(ms, fn);
     S.hud = () =>
       api.hud({
         score: S.score,
-        lives: S.lives,
-        maxLives: S.maxLives,
+        ...S.hearts(),
         ...(total
           ? {
               progress: Math.min(1, S.n / total),
@@ -177,6 +193,7 @@
         S.wrong.push({
           correct: it.correct || `${it.q} → ${it.a}`,
           tip: it.tip || "",
+          task: it,
         });
       api.vibrate();
     };
@@ -186,17 +203,17 @@
       cfg.onEnd?.();
       // headline: share of right answers (too few answers = no rating)
       const seen = S.right + S.wrong.length;
-      api.finish({ score: S.score, max: 0, rate: seen >= 3 ? S.right / seen : null, wrong: S.wrong });
+      api.finish({ score: S.score, max: 0, rate: seen >= 3 || (api.practice && seen) ? S.right / seen : null, wrong: S.wrong });
     };
     return S;
   }
 
   /* ---------- 1) Fangen ---------- */
   function catcher(api, cfg) {
+    if (api.calm) return calmCatcher(api, cfg);
     const lanes = Math.min(3, cfg.lanes || 3);
-    let deck = api.shuffle(prep(cfg.items, lanes));
-    const total = Math.min(cfg.rounds || 12, deck.length);
-    deck = deck.slice(0, total);
+    const deck = deckOf(api, cfg, lanes, cfg.rounds || 12),
+      total = deck.length;
     const S = session(api, cfg, total);
     S.hud();
     api.el.innerHTML = `<div class="ar-prompt" aria-live="polite"></div>
@@ -208,8 +225,7 @@
     let lane = 1,
       cards = [],
       it = null,
-      raf = 0,
-      last = 0,
+      move = null,
       speed = cfg.speed || 0.16; // Spielfeldhöhen pro Sekunde
     const setLane = (l) => {
       lane = Math.max(0, Math.min(lanes - 1, l));
@@ -265,18 +281,17 @@
           h: el.offsetHeight,
         };
       });
-      last = performance.now();
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(tick);
+      move?.stop();
+      move = api.loop(tick);
     }
     function finishRound(ok, card) {
-      cancelAnimationFrame(raf);
+      move?.stop();
       if (ok) {
         S.ok();
         pop(field, S.streak >= 3 ? "+20 🔥" : "+10");
       } else {
         S.bad(it);
-        pop(field, "−1 ❤️", true);
+        pop(field, S.minus, true);
         shake(field);
       }
       S.n++;
@@ -286,20 +301,15 @@
         : `<b>${card && card.o !== it.a ? "Falsch gefangen." : "Verpasst!"}</b><span>Richtig: <b>${api.esc(it.a)}</b></span>${it.tip ? `<span>${api.esc(it.tip)}</span>` : ""}`;
       api.feedback(ok, msg);
       speed = Math.min(0.42, speed * 1.07);
-      setTimeout(
-        () => {
-          if (!S.alive()) return;
-          cards.forEach((c) => c.el.remove());
-          api.clearFeedback();
-          round();
-        },
-        ok ? 900 : 2200,
-      );
+      S.then(ok ? 900 : 2200, () => {
+        if (!S.alive()) return;
+        cards.forEach((c) => c.el.remove());
+        api.clearFeedback();
+        round();
+      });
     }
-    function tick(now) {
-      if (!S.alive()) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
+    function tick(dt) {
+      if (!S.alive()) return move.stop();
       const H = field.clientHeight,
         catchY = H - 66;
       for (const c of cards) {
@@ -323,33 +333,91 @@
         }
       }
       if (cards.every((c) => c.done)) return finishRound(false, null);
-      raf = requestAnimationFrame(tick);
     }
-    cfg.onEnd = () => cancelAnimationFrame(raf);
+    cfg.onEnd = () => move?.stop();
+    round();
+  }
+
+  /* Fangen in Ruhe: the three answers stand still, tapping one moves the basket under it */
+  function calmCatcher(api, cfg) {
+    const deck = deckOf(api, cfg, 3, cfg.rounds || 12);
+    const S = session(api, cfg, deck.length);
+    api.el.innerHTML = `<div class="ar-prompt" aria-live="polite"></div>
+      <div class="ar-field ar-still"><div class="ar-row" role="group" aria-label="Antworten"></div><div class="ar-basket" aria-hidden="true">🧺</div></div>
+      <p class="ar-help">Tippe auf die richtige Antwort (Tastatur: 1–3). Du hast so viel Zeit, wie du brauchst.</p>`;
+    const box = api.el.querySelector(".ar-prompt"),
+      row = api.el.querySelector(".ar-row"),
+      basket = api.el.querySelector(".ar-basket");
+    const setLane = (k) => {
+      basket.style.width = "calc(33.33% - 16px)";
+      basket.style.left = `calc(${(k * 100) / 3}% + 8px)`;
+    };
+    setLane(1);
+    const key = (e) => {
+      if (!S.alive()) return document.removeEventListener("keydown", key);
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || !/^[1-3]$/.test(e.key)) return;
+      row.children[+e.key - 1]?.click();
+    };
+    document.addEventListener("keydown", key);
+    function round() {
+      if (!S.alive()) return;
+      if (S.n >= deck.length || S.lives <= 0) return S.end();
+      const it = deck[S.n]; if (window.DM_TEST) window.DM_TEST.a = it.a;
+      api.clearFeedback();
+      S.hud();
+      box.innerHTML = promptHTML(api, it, cfg.autoSay && it.say);
+      bindSay(api, box, it, cfg.autoSay);
+      row.innerHTML = api.shuffle(it.opts).map((o) => `<button type="button" class="ar-fall" data-v="${api.esc(o)}">${api.esc(o)}</button>`).join("");
+      const btns = [...row.children];
+      btns.forEach((b, k) => (b.onclick = () => {
+        if (b.disabled || !S.alive()) return;
+        const ok = b.dataset.v === it.a;
+        setLane(k);
+        btns.forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.v === it.a) x.classList.add("is-hit");
+        });
+        if (ok) S.ok();
+        else {
+          S.bad(it);
+          b.classList.add("is-bad");
+        }
+        S.n++;
+        S.hud();
+        api.feedback(
+          ok,
+          `<b>${ok ? "Gefangen!" : "Falsch gefangen."}</b>${ok ? "" : `<span>Richtig: <b>${api.esc(it.a)}</b></span>`}${it.tip ? `<span>${api.esc(it.tip)}</span>` : ""}`,
+        );
+        S.then(0, round);
+      }));
+    }
     round();
   }
 
   /* ---------- 2) Sortieren ---------- */
   function sorter(api, cfg) {
     const nb = cfg.bins ? cfg.bins.length : 3;
-    let deck = api.shuffle(prep(cfg.items, nb));
-    const total = Math.min(cfg.rounds || 15, deck.length);
-    deck = deck.slice(0, total);
+    const calm = !!api.calm; // the card stands still, one tap on a basket is the answer
+    const deck = deckOf(api, cfg, nb, cfg.rounds || 15),
+      total = deck.length;
     const S = session(api, cfg, total);
     S.hud();
     api.el.innerHTML = `<div class="ar-prompt">${cfg.title ? `<span class="ar-q">${api.esc(cfg.title)}</span>` : ""}${cfg.sub ? `<span class="ar-sub">${api.esc(cfg.sub)}</span>` : ""}</div>
       <div class="ar-field" role="application"><div class="ar-bins"></div></div>
-      <p class="ar-help">Tippe auf einen Korb – die Karte fliegt dorthin. Zweimal tippen = schneller fallen lassen (mehr Punkte).</p>`;
+      <p class="ar-help">${calm ? `Tippe auf den richtigen Korb (Tastatur: 1–${nb}). Du hast so viel Zeit, wie du brauchst.` : "Tippe auf einen Korb – die Karte fliegt dorthin. Zweimal tippen = schneller fallen lassen (mehr Punkte)."}</p>`;
     const field = api.el.querySelector(".ar-field"),
       binsEl = field.querySelector(".ar-bins");
-    api.el.closest(".sp-play")?.classList.add("ar-live");
-    autoFit(api, S, field);
+    if (!calm) api.el.closest(".sp-play")?.classList.add("ar-live");
+    // calm mode: the card rests in the middle of the free space above the baskets
+    const rest = () => {
+      if (card) card.style.transform = `translateY(${Math.max(4, (field.clientHeight - binsEl.offsetHeight - card.offsetHeight) / 2)}px)`;
+    };
+    autoFit(api, S, field, () => calm && rest());
     let it = null,
       card = null,
       y = 0,
       target = -1,
-      raf = 0,
-      last = 0,
+      move = null,
       speed = cfg.speed || 0.075,
       fast = false,
       bins = [];
@@ -379,8 +447,8 @@
       field.appendChild(card);
       y = -card.offsetHeight;
       if (it.say) api.speak(it.say);
-      last = performance.now();
-      raf = requestAnimationFrame(tick);
+      if (calm) rest();
+      else move = api.loop(tick);
     }
     function choose(k) {
       if (!card || !S.alive()) return;
@@ -398,6 +466,7 @@
       card.style.transition = "left .18s ease-out";
       card.style.left =
         Math.max(4, Math.min(W - cw - 4, k * bw + bw / 2 - cw / 2)) + "px";
+      if (calm) land();
     }
     const key = (e) => {
       if (!S.alive()) return document.removeEventListener("keydown", key);
@@ -408,18 +477,16 @@
       if (e.key === "ArrowDown") fast = true;
     };
     document.addEventListener("keydown", key);
-    function tick(now) {
-      if (!S.alive()) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
+    function tick(dt) {
+      if (!S.alive()) return move.stop();
       const H = field.clientHeight,
         floor = H - binsEl.offsetHeight - 4;
       y += (fast ? 1.2 : speed) * H * dt;
       card.style.transform = `translateY(${y}px)`;
-      if (y + card.offsetHeight >= floor) return land(floor - y);
-      raf = requestAnimationFrame(tick);
+      if (y + card.offsetHeight >= floor) land();
     }
-    function land(left) {
+    function land() {
+      move?.stop();
       const ok = target >= 0 && bins[target] === it.a,
         kAns = bins.indexOf(it.a);
       const btns = binsEl.querySelectorAll(".ar-bin");
@@ -432,7 +499,7 @@
       } else {
         S.bad(it);
         card.classList.add("is-bad");
-        pop(field, target < 0 ? "Zu spät!" : "−1 ❤️", true);
+        pop(field, target < 0 ? "Zu spät!" : S.minus, true);
         shake(field);
       }
       S.n++;
@@ -446,33 +513,32 @@
       speed = Math.min(0.2, speed * 1.06);
       const c = card;
       card = null;
-      setTimeout(
-        () => {
-          c.remove();
-          if (!S.alive()) return;
-          api.clearFeedback();
-          round();
-        },
-        ok ? 900 : 2300,
-      );
+      S.then(ok ? 900 : 2300, () => {
+        c.remove();
+        if (!S.alive()) return;
+        api.clearFeedback();
+        round();
+      });
     }
-    cfg.onEnd = () => cancelAnimationFrame(raf);
+    cfg.onEnd = () => move?.stop();
     round();
   }
 
   /* ---------- 3) Hau den Maulwurf ---------- */
   function whack(api, cfg) {
-    let deck = api.shuffle(prep(cfg.items, 4)),
+    const calm = !!api.calm; // all answers stay up, one tap is the answer
+    let deck = deckOf(api, cfg, 4, calm ? 15 : Infinity),
       idx = 0;
-    const seconds = cfg.seconds || 60;
-    const S = session(api, cfg, 0);
-    api.hud({ score: 0, lives: S.lives, maxLives: S.maxLives, step: "Los!" });
+    const seconds = cfg.seconds || 60,
+      total = calm || api.practice ? deck.length : 0; // 0 = as many as possible until the time is up
+    const S = session(api, cfg, total);
+    api.hud({ score: 0, ...S.hearts(), step: total ? "" : "Los!" });
     api.el.innerHTML = `<div class="ar-prompt" aria-live="polite"></div>
       <div class="ar-field"><div class="ar-holes">${Array.from({ length: 9 }, (_, i) => `<div class="ar-hole"><button type="button" class="ar-mole" data-h="${i}" tabindex="-1"></button></div>`).join("")}</div></div>
-      <p class="ar-help">Tippe schnell auf die richtige Antwort, wenn sie auftaucht! Falsch tippen kostet ein Leben. Tastatur: 1–9 = Loch.</p>`;
+      <p class="ar-help">${calm ? "Tippe auf die richtige Antwort. Du hast so viel Zeit, wie du brauchst. Tastatur: 1–9 = Loch." : `Tippe schnell auf die richtige Antwort, wenn sie auftaucht!${api.practice ? "" : " Falsch tippen kostet ein Leben."} Tastatur: 1–9 = Loch.`}</p>`;
     const field = api.el.querySelector(".ar-field"),
       box = api.el.querySelector(".ar-prompt");
-    api.el.closest(".sp-play")?.classList.add("ar-whack"); // runs on after a mistake: no scrolling to the feedback
+    if (!calm) api.el.closest(".sp-play")?.classList.add("ar-whack"); // runs on after a mistake: no scrolling to the feedback
     autoFit(api, S, field);
     const moles = [...field.querySelectorAll(".ar-mole")],
       up = new Map(); // hole -> {text, until}
@@ -480,32 +546,35 @@
       spawnT = 0,
       stay = cfg.stay || 1.9,
       gap = 0.62,
-      raf = 0,
-      last = 0,
-      since = 0,
+      move = null,
       sinceRight = 0,
       lock = false, // between a hit (or the last life) and the next question no tap counts
       timer = null;
     timer = api.timer(
       seconds,
       (r) => {
-        if (S.alive()) api.hud({ time: r, progress: (seconds - r) / seconds });
+        if (S.alive()) api.hud({ time: r, ...(total ? {} : { progress: (seconds - r) / seconds }) });
       },
       () => S.end(),
     );
+    const step = () => (total ? S.hud() : api.hud({ score: S.score, ...S.hearts(), step: `Treffer: ${S.right}` }));
     function next() {
+      if (total && idx >= total) return S.end();
       if (idx >= deck.length) {
         deck = deck.concat(api.shuffle(deck));
       }
       it = deck[idx++]; if (window.DM_TEST) window.DM_TEST.a = it.a;
-      since = 0;
       sinceRight = 0;
       lock = false;
       moles.forEach((m, h) => hide(h));
       box.innerHTML = promptHTML(api, it, false);
       bindSay(api, box, it, false);
       fit(api, field);
-      api.hud({ step: `Treffer: ${S.right}` });
+      step();
+      if (calm) {
+        const holes = api.shuffle([...moles.keys()]);
+        it.opts.forEach((o, k) => show(holes[k], o));
+      }
     }
     function show(h, text) {
       const m = moles[h];
@@ -548,8 +617,31 @@
       field.appendChild(n);
       setTimeout(() => n.remove(), 2200);
     }
+    // calm mode: show right and wrong, keep the explanation until "Weiter"
+    function calmHit(h) {
+      const ok = up.get(h).text === it.a;
+      lock = true;
+      for (const [k, v] of up) if (v.text === it.a) moles[k].classList.add("is-ok");
+      if (ok) S.ok();
+      else {
+        S.bad(it);
+        moles[h].classList.add("is-no");
+      }
+      S.n++;
+      S.hud();
+      api.feedback(
+        ok,
+        `<b>${ok ? "Richtig!" : `„${api.esc(up.get(h).text)}“ passt nicht.`}</b>${ok ? "" : `<span>Richtig: <b>${api.esc(it.a)}</b></span>`}${it.tip ? `<span>${api.esc(it.tip)}</span>` : ""}`,
+      );
+      S.then(0, () => {
+        api.clearFeedback();
+        S.lives <= 0 ? S.end() : next();
+      });
+    }
     function hit(h) {
       if (lock || !S.alive() || !up.has(h)) return;
+      if (calm) return calmHit(h);
+      S.n++;
       const m = moles[h],
         v = up.get(h);
       if (v.text === it.a) {
@@ -560,18 +652,18 @@
         pop(field, quick ? "+15 ⚡" : "+10");
         api.clearFeedback();
         up.delete(h);
-        setTimeout(() => {
+        api.after(260, () => {
           if (S.alive()) {
             hide(h);
             next();
           }
-        }, 260);
+        });
         stay = Math.max(1.05, stay * 0.96);
         gap = Math.max(0.38, gap * 0.97);
       } else {
         m.className = "ar-mole is-up is-no";
         S.bad(it);
-        pop(field, "−1 ❤️", true);
+        pop(field, S.minus, true);
         note(it.a);
         shake(field);
         api.feedback(
@@ -579,18 +671,15 @@
           `<b>„${api.esc(v.text)}“ passt nicht.</b><span>Richtig: <b>${api.esc(it.a)}</b></span>${it.tip ? `<span>${api.esc(it.tip)}</span>` : ""}`,
         );
         up.delete(h);
-        setTimeout(() => S.alive() && hide(h), 350);
-        if (S.lives <= 0) {
+        if (S.lives <= 0 || (total && idx >= total)) {
           lock = true;
-          setTimeout(() => S.alive() && S.end(), 600);
-        } else next();
+          api.after(S.lives <= 0 ? 600 : 2200, () => S.alive() && S.end()); // practice: time to read the last explanation
+        } else {
+          api.after(350, () => S.alive() && hide(h));
+          next();
+        }
       }
-      api.hud({
-        score: S.score,
-        lives: S.lives,
-        maxLives: S.maxLives,
-        step: `Treffer: ${S.right}`,
-      });
+      if (S.alive()) step();
     }
     moles.forEach((m, h) => {
       m.addEventListener("pointerdown", (e) => {
@@ -612,15 +701,12 @@
       hit(+e.key - 1);
     };
     document.addEventListener("keydown", key);
-    function tick(now) {
+    function tick(dt) {
       if (!S.alive()) {
         timer?.stop();
-        return;
+        return move.stop();
       }
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
       spawnT -= dt;
-      since += dt;
       for (const [h, v] of up) {
         v.until -= dt;
         if (v.until <= 0) hide(h);
@@ -629,29 +715,29 @@
         spawn();
         spawnT = gap;
       }
-      raf = requestAnimationFrame(tick);
     }
     cfg.onEnd = () => {
-      cancelAnimationFrame(raf);
+      move?.stop();
       timer?.stop();
     };
     next();
-    last = performance.now();
-    raf = requestAnimationFrame(tick);
+    if (!calm) move = api.loop(tick);
   }
 
   /* ---------- 4) Quiz-Leiter ---------- */
   function ladder(api, cfg) {
     const steps = cfg.steps || 12,
       safe = cfg.safe || [4, 8],
-      endless = !!cfg.endless,
+      calm = !!api.calm,
+      drill = api.practice ? api.practice.length : 0, // only the mistakes: no steps to climb, each one once
+      endless = !!cfg.endless || !!drill,
       sec = cfg.seconds || 30;
-    let pool = api.shuffle(prep(cfg.items, 4)),
+    let pool = deckOf(api, cfg, 4, Infinity),
       p = 0;
     const S = session(
       api,
       { ...cfg, lives: endless ? cfg.lives || 3 : 1 },
-      endless ? 0 : steps,
+      drill || (endless ? 0 : steps),
     );
     const jok = { half: true, time: true, swap: true };
     let it = null,
@@ -667,10 +753,10 @@
       api.clearFeedback();
       const opts = api.shuffle(it.opts);
       api.el.innerHTML = `${endless ? "" : `<div class="ar-ladder" aria-label="Stufe ${level + 1} von ${steps}">${Array.from({ length: steps }, (_, i) => `<span class="ar-step${i < level ? " is-done" : ""}${i === level ? " is-cur" : ""}${safe.includes(i + 1) ? " is-safe" : ""}">${i + 1}</span>`).join("")}</div>`}
-        <div class="ar-clock"><i style="width:100%"></i></div>
+        ${calm ? "" : '<div class="ar-clock"><i style="width:100%"></i></div>'}
         <div class="ar-prompt">${promptHTML(api, it, false)}</div>
         <div class="ch-opts ar-qopts">${opts.map((o, k) => `<button type="button" class="ch-opt" data-k="${k}" data-v="${api.esc(o)}"><kbd>${k + 1}</kbd><span>${api.esc(o)}</span></button>`).join("")}</div>
-        <div class="ar-jokers"><button type="button" class="ar-joker" data-j="half" ${jok.half ? "" : "disabled"}>50 : 50</button><button type="button" class="ar-joker" data-j="time" ${jok.time ? "" : "disabled"}>⏱ +15 s</button><button type="button" class="ar-joker" data-j="swap" ${jok.swap ? "" : "disabled"}>🔄 Andere Frage</button></div>
+        <div class="ar-jokers"><button type="button" class="ar-joker" data-j="half" ${jok.half ? "" : "disabled"}>50 : 50</button>${calm ? "" : `<button type="button" class="ar-joker" data-j="time" ${jok.time ? "" : "disabled"}>⏱ +15 s</button>`}${drill ? "" : `<button type="button" class="ar-joker" data-j="swap" ${jok.swap ? "" : "disabled"}>🔄 Andere Frage</button>`}</div>
         ${endless ? "" : `<p class="ar-help">Sichere Stufen: ${safe.join(" und ")}. Wenn du später einen Fehler machst, behältst du sie.</p>`}`;
       bindSay(api, api.el.querySelector(".ar-prompt"), it, false);
       const btns = [...api.el.querySelectorAll(".ch-opt")];
@@ -681,7 +767,7 @@
       api.hud({
         score: S.score,
         ...(endless
-          ? { lives: S.lives, maxLives: S.maxLives, step: `Frage ${S.n + 1}` }
+          ? { ...S.hearts(), step: drill ? `${S.n + 1} / ${drill}` : `Frage ${S.n + 1}`, ...(drill ? { progress: S.n / drill } : {}) }
           : { step: `Stufe ${level + 1} / ${steps}`, progress: level / steps }),
       });
       timer?.stop();
@@ -737,6 +823,10 @@
       }
       api.el.querySelector(`[data-j="${j}"]`).disabled = true;
     }
+    const go = () => {
+      const last = S.lives <= 0 || (drill && S.n >= drill);
+      api.next(last ? "Ergebnis ansehen" : "Weiter", last ? () => S.end() : draw);
+    };
     function answer(btn, btns) {
       if (busy || !S.alive()) return;
       busy = true;
@@ -753,7 +843,7 @@
         level++;
         S.right++;
         S.score = endless
-          ? S.score + 10 + Math.max(0, left)
+          ? S.score + 10 + (calm ? 0 : Math.max(0, left))
           : level * 10 + (safe.includes(level) ? 5 : 0);
         api.feedback(
           true,
@@ -763,6 +853,7 @@
           api.hud({ progress: 1, score: S.score });
           return api.next("Ganz oben! Ergebnis ansehen", () => S.end());
         }
+        if (drill) return go();
         return api.next("Nächste Stufe", draw);
       }
       S.bad(it);
@@ -771,10 +862,8 @@
         `<b>${btn ? "Leider falsch." : "Die Zeit ist um!"}</b><span>Richtig: <b>${api.esc(it.a)}</b></span>${it.tip ? `<span>${api.esc(it.tip)}</span>` : ""}`,
       );
       if (endless) {
-        api.hud({ lives: S.lives, maxLives: S.maxLives, score: S.score });
-        return S.lives > 0
-          ? api.next("Weiter", draw)
-          : api.next("Ergebnis ansehen", () => S.end());
+        api.hud({ ...S.hearts(), score: S.score });
+        return go();
       }
       const keep = [...safe].reverse().find((s) => s <= level) || 0;
       S.score = keep * 10 + (keep ? 5 : 0);
@@ -792,16 +881,20 @@
     const events = cfg.events; // [[jahr, kurz, lang]] – oder cfg.sets: [{ title, steps: [...] }] für Arbeitsabläufe
     const proc = !!cfg.sets;
     let title = "";
-    const sizes = cfg.sizes || [3, 3, 4, 4, 5, 5, 6, 6];
+    const drill = api.practice && api.shuffle(api.practice); // wrong rounds: { title, set }
+    const sizes = drill ? drill.map((t) => t.set.length) : cfg.sizes || [3, 3, 4, 4, 5, 5, 6, 6];
     const S = session(api, cfg, sizes.length);
     S.hud();
-    let r = 0;
+    let r = 0,
+      clock = null;
+    cfg.onEnd = () => clock?.stop();
     function round() {
       if (!S.alive()) return;
       if (r >= sizes.length || S.lives <= 0) return S.end();
       // Ereignisse mit verschiedenen Jahren
       let set = [];
-      if (proc) {
+      if (drill) ({ title, set } = drill[r]);
+      else if (proc) {
         // ein Ablauf pro Runde; k Schritte in der richtigen Reihenfolge auswählen
         const fit = cfg.sets.filter((x) => x.steps.length >= sizes[r]);
         const pick = api.shuffle(fit.length ? fit : cfg.sets)[0];
@@ -813,10 +906,13 @@
           if (!set.some((x) => x[0] === e[0])) set.push(e);
           if (set.length === sizes[r]) break;
         }
+      const task = drill ? drill[r] : { title, set };
       const sorted = [...set].sort((a, b) => a[0] - b[0]);
       let pos = 0,
         mistakes = 0;
-      const t0 = Date.now();
+      // time bonus: 20 points, one less per second (none in calm mode)
+      let bonus = 0;
+      clock = api.timer(20, (s) => (bonus = s));
       api.clearFeedback();
       S.hud();
       api.el.innerHTML = `<div class="ar-prompt">${proc ? `<span class="ar-tag">${api.esc(title)}</span><span class="ar-q">Was kommt zuerst?</span><span class="ar-sub">Tippe die Schritte in der richtigen Reihenfolge an. Runde ${r + 1}: ${set.length} Karten</span>` : `<span class="ar-q">Was war zuerst?</span><span class="ar-sub">Tippe die Ereignisse von alt nach neu an. Runde ${r + 1}: ${set.length} Karten</span>`}</div>
@@ -844,8 +940,7 @@
               b.remove();
               pos++;
               if (pos === sorted.length) {
-                const secs = (Date.now() - t0) / 1000,
-                  bonus = Math.max(0, Math.round(20 - secs));
+                clock.stop();
                 S.score += sorted.length * 10 + bonus + (mistakes ? 0 : 10);
                 if (!mistakes) S.right++;
                 r++;
@@ -853,7 +948,7 @@
                 S.hud();
                 api.feedback(
                   true,
-                  `<b>${mistakes ? "Geschafft!" : "Perfekt! +10 Bonus"}</b><span>Zeitbonus: +${bonus}</span>`,
+                  `<b>${mistakes ? "Geschafft!" : "Perfekt! +10 Bonus"}</b>${api.calm ? "" : `<span>Zeitbonus: +${bonus}</span>`}`,
                 );
                 api.next(
                   r < sizes.length ? "Nächste Runde" : "Ergebnis ansehen",
@@ -864,14 +959,15 @@
               mistakes++;
               S.bad(null);
               shake(b);
-              api.hud({ lives: S.lives, maxLives: S.maxLives });
+              api.hud(S.hearts());
               const e = set.find((x) => x[0] === y);
-              S.wrong.push(proc ? { correct: `${title}: „${e[1]}“ ist Schritt ${e[0]} von ${set.length}`, tip: "" } : { correct: `${e[0]}: ${e[2] || e[1]}`, tip: "" });
+              S.wrong.push({ correct: proc ? `${title}: „${e[1]}“ ist Schritt ${e[0]} von ${set.length}` : `${e[0]}: ${e[2] || e[1]}`, tip: "", task });
               api.feedback(
                 false,
                 proc ? `<b>Noch nicht!</b><span>„${api.esc(e[1])}“ kommt später. Es gibt einen früheren Schritt.</span>` : `<b>Noch nicht!</b><span>„${api.esc(e[1])}“ war erst ${e[0]}. Es gibt ein früheres Ereignis.</span>`,
               );
               if (S.lives <= 0) {
+                clock.stop();
                 api.el
                   .querySelectorAll(".ar-card")
                   .forEach((c) => (c.disabled = true));
@@ -886,16 +982,16 @@
 
   /* Ready card: timed games never start by themselves – the learner taps "Los geht's" first (id sp-los). */
   const READY = {
-    catcher: ['Fangen', 'Antworten fallen von oben. Tippe auf die Bahn mit der richtigen Antwort.'],
-    sorter: ['Sortieren', 'Eine Karte fällt herunter. Tippe auf den richtigen Korb, bevor sie unten ankommt.'],
-    whack: ['Schnell tippen', 'Antworten tauchen auf. Tippe schnell auf die richtige. Die Zeit läuft.'],
-    ladder: ['Quiz-Leiter', 'Beantworte die Fragen Stufe für Stufe. Für jede Frage hast du wenig Zeit.'],
+    catcher: ['Fangen', 'Antworten fallen von oben. Tippe auf die Bahn mit der richtigen Antwort.', 'Die Antworten stehen still. Tippe auf die richtige.'],
+    sorter: ['Sortieren', 'Eine Karte fällt herunter. Tippe auf den richtigen Korb, bevor sie unten ankommt.', 'Die Karte steht still. Tippe auf den richtigen Korb.'],
+    whack: ['Schnell tippen', 'Antworten tauchen auf. Tippe schnell auf die richtige. Die Zeit läuft.', 'Alle Antworten bleiben stehen. Tippe auf die richtige.'],
+    ladder: ['Quiz-Leiter', 'Beantworte die Fragen Stufe für Stufe. Für jede Frage hast du wenig Zeit.', 'Beantworte die Fragen Stufe für Stufe. Du hast so viel Zeit, wie du brauchst.'],
   };
   function gated(kind, fn) {
     return (api, cfg) => {
-      const [title, text] = READY[kind];
-      if (!api.ready) { api._ready = true; return fn(api, cfg); }   // old spiele.js in the cache: start as before
-      api.ready({ title, text, time: kind === 'whack' || kind === 'ladder' ? cfg.seconds || (kind === 'whack' ? 60 : 30) : null }, () => fn(api, cfg));
+      const [title, text, calm] = READY[kind];
+      if (!api.loop) throw new Error('old spiele.js in the cache');   // start() then asks to reload the page
+      api.ready({ title, text, calm, time: kind === 'whack' || kind === 'ladder' ? cfg.seconds || (kind === 'whack' ? 60 : 30) : null }, () => fn(api, cfg));
     };
   }
   window.DMArcade = {
@@ -903,6 +999,6 @@
     sorter: gated('sorter', sorter),
     whack: gated('whack', whack),
     ladder: gated('ladder', ladder),
-    order: (api, cfg) => { api._ready = true; return order(api, cfg); },
+    order: (api, cfg) => { if (!api.loop) throw new Error('old spiele.js in the cache'); api._ready = true; return order(api, cfg); },
   };
 })();

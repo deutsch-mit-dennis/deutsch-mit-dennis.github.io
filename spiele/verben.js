@@ -206,22 +206,26 @@
     intro: 'Du hast 60 Sekunden und 3 Leben. Wähle schnell die richtige Form: Partizip II oder haben/sein. Jede richtige Antwort gibt einen Punkt. Nach einem Fehler hält die Uhr an, bis du weitertippst.',
     // timed game: the clock starts only after the learner taps "Los geht’s" (api.ready in spiele.js)
     start(api) {
-      if (api.ready && !api._ready) return api.ready({ title: 'Verb-Rennen', text: 'Wähle schnell die richtige Form. Du hast 60 Sekunden und 3 Leben.', time: SECONDS }, () => this.start(api));
-      const esc = api.esc, order = api.shuffle(POOL), wrong = [];
+      if (api.ready && !api._ready) return api.ready({ title: 'Verb-Rennen', text: 'Wähle schnell die richtige Form. Du hast 60 Sekunden und 3 Leben.', calm: 'Wähle die richtige Form. 20 Aufgaben, 3 Leben und so viel Zeit, wie du brauchst.', time: SECONDS }, () => this.start(api));
+      const pool = api.practice || POOL, total = api.practice ? pool.length : api.calm ? 20 : 0;   // 0 = until the time is up
+      const later = api.after || ((ms, fn) => { const id = setTimeout(fn, ms); return { stop: () => clearTimeout(id) }; });   // stops in the automatic pause
+      const esc = api.esc, order = api.shuffle(pool), wrong = [];
       let i = 0, score = 0, lives = LIVES, over = false, busy = false, wait = null, clock = null, rest = SECONDS;
       const live = () => api.el.isConnected;
 
       function end() {
         if (over) return; over = true;
-        clearTimeout(wait); clock?.stop();
+        wait?.stop(); clock?.stop();
         if (live()) api.finish({ score, max: score + wrong.length, wrong });
       }
 
       function show() {
         if (over || !live()) return;
+        if (total && i >= total) return end();
+        if (total) api.hud({ step: `${i + 1} / ${total}`, progress: i / total });
         busy = false;
         api.clearFeedback();
-        if (i >= order.length) { i = 0; order.splice(0, order.length, ...api.shuffle(POOL)); }
+        if (i >= order.length) { i = 0; order.splice(0, order.length, ...api.shuffle(pool)); }
         const it = order[i++];
         const opts = api.shuffle([it.answer, ...it.wrong]);
         const head = it.kind === 'p'
@@ -242,24 +246,24 @@
         const gap = api.el.querySelector('.sp-verben-gap');
         if (gap) { gap.textContent = it.answer; gap.classList.add('is-filled'); }
         if (ok) score++;
-        else { b.classList.add('is-wrong'); lives--; wrong.push({ correct: it.correct, tip: it.tip }); }
+        else { b.classList.add('is-wrong'); lives--; wrong.push({ correct: it.correct, tip: it.tip, task: it }); }
         api.hud({ score, lives, maxLives: LIVES });
         api.feedback(ok, ok ? `Richtig! <span>${esc(it.tip)}</span>` : `Richtig ist: <b>${esc(it.answer)}</b><span>${esc(it.tip)}</span>`);
-        if (ok) { wait = setTimeout(show, OK_MS); return; }
+        if (ok) { if (api.calm) api.next(i >= total ? 'Ergebnis ansehen' : 'Weiter', show); else wait = later(OK_MS, show); return; }
         // mistake: the clock stops until the learner has read the explanation and taps on
         clock?.stop();
         if (lives <= 0) return api.next('Ergebnis ansehen', end);
-        api.next('Weiter', () => { startClock(); show(); });
+        api.next(total && i >= total ? 'Ergebnis ansehen' : 'Weiter', () => { startClock(); show(); });
       }
 
-      const startClock = () => { clock = api.timer(rest, r => { rest = r; api.hud({ time: r, progress: (SECONDS - r) / SECONDS }); }, end); };
+      const startClock = () => { clock = api.timer(rest, r => { rest = r; api.hud({ time: r, ...(total ? {} : { progress: (SECONDS - r) / SECONDS }) }); }, end); };
 
       // kurzer Countdown, dann geht es los
       api.hud({ score: 0, lives, maxLives: LIVES, time: SECONDS, progress: 0 });
-      let c = 3;
+      let c = api.calm ? 0 : 3;
       const tick = () => {
         if (!live()) return;
-        if (c > 0) { api.el.innerHTML = `<p class="sp-verben-go" aria-live="assertive">${c}</p>`; c--; wait = setTimeout(tick, 600); return; }
+        if (c > 0) { api.el.innerHTML = `<p class="sp-verben-go" aria-live="assertive">${c}</p>`; c--; wait = later(600, tick); return; }
         startClock();
         show();
       };

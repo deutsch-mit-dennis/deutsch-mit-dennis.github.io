@@ -151,6 +151,7 @@
       const playAll = (ls, k = 0) => { if (k < ls.length) play(ls[k], () => { if (ls === seqNow) playAll(ls, k + 1); }); };
       // end the running line and everything that would follow it
       const quiet = () => { seqNow = null; stopAudio(); try { DM.stopSpeaking?.(); } catch {} };
+      api.onPause = quiet;   // app in the background
       const playSeq = ls => { const arr = (ls || []).filter(Boolean); seqNow = arr; playAll(arr); };
 
       // --- rendering helpers ---
@@ -221,25 +222,28 @@
       }
 
       // --- one station ---
-      function station(s) {
+      // only: just these tasks (mistakes of the last round) – no story around them, nothing is saved
+      function station(s, only) {
         quiet(); lines = []; api.clearFeedback();
         el.innerHTML = '<p>Station wird geladen …</p>';
         load('stations/' + s.file).then(data => {
-          const lv = st.level, tasks = (data.tasks || {})[lv] || [];
+          const lv = st.level, tasks = only || (data.tasks || {})[lv] || [];
           if (!tasks.length) return fail('Für dieses Niveau gibt es hier noch keine Aufgaben.');
           let i = -1, first = 0, tries = 0;
           const wrong = [];
           const intro = (data.intro || {})[lv] || [];
-          api.hud({ progress: 0, step: data.title, score: 0 });
-          el.innerHTML = `${data.img ? `<img class="sp-mk-stimg" src="${e(data.img)}" alt="${e(data.imgAlt || '')}" width="960" height="640">` : ''}<h2 class="sp-mk-q">${e(data.icon || '')} ${e(data.title)}</h2>${scene(intro, moodOf(intro))}`;
-          bindSay(el); focusQ();
-          playSeq(intro);
-          api.next('Los geht’s', step);
+          if (!only) {
+            api.hud({ progress: 0, step: data.title, score: 0 });
+            el.innerHTML = `${data.img ? `<img class="sp-mk-stimg" src="${e(data.img)}" alt="${e(data.imgAlt || '')}" width="960" height="640">` : ''}<h2 class="sp-mk-q">${e(data.icon || '')} ${e(data.title)}</h2>${scene(intro, moodOf(intro))}`;
+            bindSay(el); focusQ();
+            playSeq(intro);
+            api.next('Los geht’s', step);
+          }
 
           function step() {
             quiet(); lines = []; api.clearFeedback(); tries = 0;
             i++;
-            if (i >= tasks.length) return win();
+            if (i >= tasks.length) return only ? drillEnd() : win();
             api.hud({ progress: i / tasks.length, step: `${i + 1} / ${tasks.length}`, score: first });
             const t = tasks[i];
             ({ choice, order, rate }[t.type] || choice)(t);
@@ -265,17 +269,17 @@
           const solution = t => t.type === 'order' ? t.words.join(' ') : t.type === 'rate' ? t.options.find(o => o.verdict === 'passend').text : t.options[t.answer];
           const good = (t, note) => {
             if (tries === 0) first++;
-            else wrong.push({ correct: solution(t), tip: t.explain || '' });
+            else wrong.push({ correct: solution(t), tip: t.explain || '', task: t });
             api.hud({ score: first });
             const noteLine = note ? narr(note) : null;
             showFeedback(true, `✓ ${PRAISE[i % 4]}${noteLine ? `<span class="sp-mk-tip"><span>${e(note)}</span>${sayBtn(noteLine)}</span>` : ''}`);
-            api.next(i + 1 < tasks.length ? 'Weiter' : 'Zum Kristall 💎', step);
+            api.next(i + 1 < tasks.length ? 'Weiter' : only ? 'Ergebnis ansehen' : 'Zum Kristall 💎', step);
           };
           // after the second miss: show the answer and move on (counts as "to remember")
           const giveUp = (t, markRight) => {
             markRight?.();
             oops(t, `Richtig ist: „${solution(t)}“. ${t.explain || ''}`.trim(), true);
-            wrong.push({ correct: solution(t), tip: t.explain || '' });
+            wrong.push({ correct: solution(t), tip: t.explain || '', task: t });
             api.next('Verstanden – weiter', step);
           };
 
@@ -340,6 +344,16 @@
             });
           }
 
+          const review = () => wrong.length ? `<section class="sp-mk-review" aria-labelledby="sp-mk-rvh"><h3 id="sp-mk-rvh">Das merkst du dir</h3><ul>${wrong.map(w => `<li><b>${e(w.correct)}</b>${w.tip ? ` – ${e(w.tip)}` : ''}</li>`).join('')}</ul><p><button type="button" class="dm-btn dm-btn-quiet" id="sp-errors">Nur meine Fehler üben (${wrong.length})</button></p></section>` : '';
+          const bindErrors = () => { const b = el.querySelector('#sp-errors'); if (b) b.onclick = () => station(s, wrong.map(w => w.task)); };
+          function drillEnd() {
+            quiet(); lines = []; api.clearFeedback();
+            api.hud({ progress: 1, step: 'Geschafft!', score: first });
+            el.innerHTML = `<div class="sp-mk-win sp-done"><h2 class="sp-mk-q"><span>${wrong.length ? 'Übungsrunde geschafft!' : 'Super – alle Fehler verbessert!'}</span></h2><p>${first} von ${tasks.length} beim ersten Versuch richtig</p></div>${review()}`;
+            bindErrors(); focusQ();
+            api.next('Zur Karte', map);
+          }
+
           function win() {
             quiet(); lines = []; api.clearFeedback();
             st = migrate(get()); st.level = lv;
@@ -352,13 +366,14 @@
             const words = (data.words || []).filter(w => !w.level || (LV_RANK[w.level] || 1) <= LV_RANK[lv]);
             const title = !had ? 'Du hast einen Zeitkristall!' : prev ? 'Station nochmal geschafft!' : `Neuer Stern: ${lv} geschafft!`;
             el.innerHTML = `<div class="sp-mk-win sp-done"><div class="sp-mk-big">${CRYSTAL(true)}</div><h2 class="sp-mk-q"><span>${e(title)}</span></h2><p>${first} von ${tasks.length} beim ersten Versuch richtig${first === tasks.length ? ' – perfekt! 🌟' : ''}</p></div>${bar()}${scene([out], 'freude')}
-              ${wrong.length ? `<section class="sp-mk-review" aria-labelledby="sp-mk-rvh"><h3 id="sp-mk-rvh">Das merkst du dir</h3><ul>${wrong.map(w => `<li><b>${e(w.correct)}</b>${w.tip ? ` – ${e(w.tip)}` : ''}</li>`).join('')}</ul></section>` : ''}
+              ${review()}
               <h3>Neue Wörter</h3><ul class="sp-mk-words">${words.map(w => `<li><span class="sp-mk-wi" aria-hidden="true">${w.emoji || '📌'}</span><div><b>${e(w.article)} ${e(w.word)}</b><small>Plural: ${e(w.plural || '–')}${w.level ? ` · ${e(w.level)}` : ''}</small><em>${e(w.example)}</em></div>${sayBtn({ text: `${w.article} ${w.word}. ${w.example}`, audio: w.audio || '' }, `Vorlesen: ${e(w.article + ' ' + w.word)}`)}</li>`).join('')}</ul>
               ${allActiveDone() ? endBlock() : ''}`;
-            bindSay(el); focusQ(); play(out);
+            bindSay(el); bindErrors(); focusQ(); play(out);
             DM.celebrate?.(el.querySelector('.sp-mk-win'));
             api.next('Zur Karte', map);
           }
+          if (only) { api.hud({ score: 0 }); step(); }   // last line: step() needs all helpers above
         }).catch(err => { console.error(err); fail('Die Station konnte nicht geladen werden. Prüfe deine Internetverbindung.'); });
       }
 

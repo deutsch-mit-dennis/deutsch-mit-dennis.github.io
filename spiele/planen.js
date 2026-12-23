@@ -1476,21 +1476,23 @@
           `<style id="sp-planen-css">${CSS}</style>`,
         );
       const e = api.esc,
-        n = Math.max(1, Math.min(SC.length, +opt || 3));
+        drill = api.practice, // only the mistakes: [{ s: situation, t: number of the turn }]
+        n = drill ? new Set(drill.map((x) => x.s)).size : Math.max(1, Math.min(SC.length, +opt || 3));
       // prefer situations the learner has not played recently
       const seen = getSeen(),
         fresh = api.shuffle(SC.filter((s) => !seen.includes(s.id))),
         old = api.shuffle(SC.filter((s) => seen.includes(s.id)));
-      const deck = [...fresh, ...old].slice(0, n);
-      putSeen([
+      const deck = drill ? [...new Set(drill.map((x) => x.s))] : [...fresh, ...old].slice(0, n);
+      if (!drill) putSeen([
         ...seen.filter((id) => !deck.some((s) => s.id === id)),
         ...deck.map((s) => s.id),
       ]);
-      const max = n * 5,
+      const max = drill ? drill.length : n * 5,
         wrong = [],
         log = [];
       let si = 0,
         t = 0,
+        asks = [], // turns of this situation that are asked
         score = 0,
         done = 0,
         sc = null,
@@ -1500,7 +1502,8 @@
 
       function situation() {
         sc = deck[si];
-        t = 0;
+        asks = drill ? drill.filter((x) => x.s === sc).map((x) => x.t).sort((a, b) => a - b) : [...sc.turns.keys()];
+        t = asks[0];
         api.clearFeedback();
         api.el.innerHTML = `
           <div class="sp-planen-card">
@@ -1528,13 +1531,25 @@
           li.className = k < t ? "is-done" : k === t ? "is-now" : "";
         });
 
+      const theySay = (text) =>
+        add(
+          `<div class="sp-planen-msg"><span class="sp-planen-av" style="background:${sc.color}" aria-hidden="true">${e(ini(sc.who))}</span><div class="sp-planen-b"><p><small>${e(sc.who)}</small>${e(text)}</p><button type="button" class="sp-planen-say" data-line="${e(text)}" aria-label="Satz von ${e(sc.who)} anhören">🔊</button></div></div>`,
+        );
+      const iSay = (text) =>
+        add(
+          `<div class="sp-planen-msg is-me is-ok"><div class="sp-planen-b"><p><span class="dm-sr">Du: </span>${e(text)}</p></div></div>`,
+        );
+
       function turn() {
         const T = sc.turns[t];
         points();
+        // only the mistakes: show the exchange before it, so the talk makes sense
+        if (drill && t && !asks.includes(t - 1)) {
+          theySay(sc.turns[t - 1][1]);
+          iSay(sc.turns[t - 1][2]);
+        }
         api.hud({ progress: done / max, step: `${done + 1} / ${max}`, score });
-        add(
-          `<div class="sp-planen-msg"><span class="sp-planen-av" style="background:${sc.color}" aria-hidden="true">${e(ini(sc.who))}</span><div class="sp-planen-b"><p><small>${e(sc.who)}</small>${e(T[1])}</p><button type="button" class="sp-planen-say" data-line="${e(T[1])}" aria-label="Satz von ${e(sc.who)} anhören">🔊</button></div></div>`,
-        );
+        theySay(T[1]);
         const opts = api.shuffle([
           { ok: true, text: T[2] },
           ...T.slice(4).map(([k, text, why]) => ({ k, text, why })),
@@ -1556,9 +1571,7 @@
           tag = `<span class="sp-planen-type">${e(type.label)}</span>`;
         if (o.ok) {
           score++;
-          add(
-            `<div class="sp-planen-msg is-me is-ok"><div class="sp-planen-b"><p><span class="dm-sr">Du: </span>${e(T[2])}</p></div></div>`,
-          );
+          iSay(T[2]);
           api.feedback(true, `<b>Richtig!</b> <span>${tag}${e(T[3])}</span>`);
         } else {
           btn.classList.add("is-wrong");
@@ -1572,16 +1585,17 @@
             false,
             `<b>${e(KIND[o.k])}</b> <span>${e(o.why)}</span><span>Besser: <b>${e(T[2])}</b></span><span>${tag}${e(T[3])}</span>`,
           );
-          wrong.push({ correct: T[2], tip: `${type.label}: ${T[3]}` });
+          wrong.push({ correct: T[2], tip: `${type.label}: ${T[3]}`, task: drill ? drill.find((x) => x.s === sc && x.t === t) : { s: sc, t } });
         }
         log.push({ type: T[0], text: T[2], ok: o.ok });
         done++;
-        t++;
+        const end = t === asks[asks.length - 1];
+        t = end ? sc.turns.length : asks[asks.indexOf(t) + 1];
         api.hud({ score, progress: done / max });
-        if (t >= sc.turns.length) points();
-        const last = t >= sc.turns.length && si + 1 >= n;
+        if (end) points();
+        const last = end && si + 1 >= n;
         if (last) api.next("Redemittel-Sammlung ansehen", summary);
-        else if (t >= sc.turns.length)
+        else if (end)
           api.next("Nächste Situation", () => {
             si++;
             situation();

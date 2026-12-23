@@ -141,7 +141,9 @@
     start(api, opt) {
       if (!document.getElementById('sp-brief-css')) document.head.insertAdjacentHTML('beforeend', `<style id="sp-brief-css">${CSS}</style>`);
       const T = TASKS.find(t => t.id === opt) || TASKS[0], e = api.esc, L = slotLabels(T), S = L.length;
-      const max = S + 1, wrong = [];
+      // only the mistakes: 'reg' (Sie/du) and/or the numbers of the wrong places; all other places are already filled
+      const drill = api.practice, todo = i => !drill || drill.includes(i), some = !drill || drill.some(x => x !== 'reg');
+      const max = drill ? drill.length : S + 1, wrong = [];
       let score = 0;
       const taskBox = `<div class="sp-brief-task"><span class="sp-brief-to">✉️ ${e(T.to)}</span><p>${e(T.sit)}</p><p><b>Schreiben Sie etwas zu diesen Punkten:</b></p><ul>${T.lp.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>`;
 
@@ -159,9 +161,9 @@
               if (first) score++;
               api.hud({ score, progress: 1 / 3 });
               api.feedback(true, `<b>Richtig – ${T.kind}!</b> <span>${e(T.why)}</span>`);
-              api.next('Weiter zu den Bausteinen', step2);
+              some ? api.next('Weiter zu den Bausteinen', step2) : api.next('Ergebnis ansehen', () => api.finish({ score, max, wrong }));
             } else {
-              if (first) wrong.push({ correct: `Mit „${T.reg}“ schreiben (${T.kind})`, tip: T.why });
+              if (first) wrong.push({ correct: `Mit „${T.reg}“ schreiben (${T.kind})`, tip: T.why, task: 'reg' });
               first = false;
               b.disabled = true; b.classList.add('is-wrong');
               api.feedback(false, `<b>Nicht ganz.</b> <span>${e(T.why)}</span>`);
@@ -175,7 +177,7 @@
         api.clearFeedback();
         api.hud({ progress: 1 / 3, step: 'Schritt 2/3' });
         const pool = api.shuffle([...T.b.map((text, i) => ({ text, slot: i })), ...T.d.map(([text, why]) => ({ text, slot: -1, why }))]);
-        const fill = Array(S).fill(null), locked = Array(S).fill(false);
+        const fill = Array.from({ length: S }, (_, i) => todo(i) ? null : pool.findIndex(p => p.slot === i)), locked = fill.map(x => x != null);
         let active = 0, checked = false;
         api.el.innerHTML = `${taskBox}
           <div class="sp-brief-paper" aria-label="Dein Brief">${L.map((l, i) => `${i === 2 || i === S - 3 || i === S - 2 ? '<div class="sp-brief-gap"></div>' : ''}<button type="button" class="sp-brief-slot" data-s="${i}"><small>${e(l)}</small><span></span></button>`).join('')}</div>
@@ -199,6 +201,7 @@
           check.disabled = filled < S;
         }
         slots.forEach((s, i) => {
+          if (locked[i]) s.classList.add('is-right');
           s.onclick = () => {
             if (locked[i]) return;
             if (fill[i] != null) { fill[i] = null; s.classList.remove('is-wrong'); }
@@ -229,10 +232,10 @@
           const used = fill.filter(p => pool[p].slot === -1).map(p => pool[p]);
           if (!checked) {
             checked = true;
-            score += Math.max(0, right - used.length);
+            score += Math.max(0, right - (drill ? fill.filter((_, i) => !todo(i)).length : used.length));
             api.hud({ score });
-            bad.forEach(i => { if (pool[fill[i]].slot !== -1) wrong.push({ correct: T.b[i], tip: `gehört zu: ${L[i]}` }); });
-            used.forEach(p => wrong.push({ correct: `„${p.text}“ passt nicht`, tip: p.why }));
+            bad.forEach(i => { if (pool[fill[i]].slot !== -1) wrong.push({ correct: T.b[i], tip: `gehört zu: ${L[i]}`, task: i }); });
+            used.forEach(p => wrong.push({ correct: `„${p.text}“ passt nicht`, tip: p.why, task: fill.findIndex(x => pool[x] === p) }));
             sol.hidden = false;
           }
           if (!bad.length) {
@@ -267,7 +270,7 @@
         api.next('Ergebnis ansehen', () => api.finish({ score, max, wrong }));
       }
 
-      step1();
+      todo('reg') ? step1() : step2();
     }
   });
 })();

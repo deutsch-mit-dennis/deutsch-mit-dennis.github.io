@@ -182,7 +182,7 @@
     desc: 'Räum das Zimmer auf – und übe Wechselpräpositionen mit Akkusativ und Dativ.',
     intro: 'Lies die Aufgabe und bewege den Gegenstand: erst auf den Gegenstand tippen, dann auf das Ziel im Zimmer. Danach ergänzt du zwei Sätze: Wohin? (Akkusativ) und Wo? (Dativ). 10 Runden.',
     start(api) {
-      const N = 10, rounds = api.pick(TASKS, N), wrong = [];
+      const rounds = api.practice || api.pick(TASKS, 10), N = rounds.length, wrong = [];
       let i = 0, score = 0;
       const $ = s => api.el.querySelector(s);
 
@@ -287,7 +287,7 @@
           const contr = [raw(p, 'Akk', t), raw(p, 'Dat', t)].filter(r => p !== 'zwischen' && CONTR[r]).map(r => `${r} → ${CONTR[r]}`);
           const tip = `Wohin? → Akkusativ: ${akk}. Wo? → Dativ: ${dat}.`;
           const full = `Ich ${V.ich} ${objNP(O, 'Akk')} ${akk}. – Jetzt ${V.er} ${objNP(O, 'Nom')} ${dat}.`;
-          if (!perfect) wrong.push({ correct: full, tip });
+          if (!perfect) wrong.push({ correct: full, tip, task });
           api.feedback(perfect, `<b>${perfect ? 'Super, alles richtig!' : 'Nicht ganz – merk dir:'}</b>
             <span>💡 ${api.esc(tip)}${contr.length ? ' Kurzform: ' + api.esc(contr.join(', ')) + '.' : ''}</span>
             <span>${api.esc(V.pair)}</span>`);

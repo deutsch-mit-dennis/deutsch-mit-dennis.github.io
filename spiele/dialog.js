@@ -221,7 +221,7 @@
     tts: () => SC.flatMap(s => [...s.turns.flatMap(t => [t.s, ...t.w.map(w => w[2])]), s.end].map(text => ({ text, voice: s.p.voice }))),
     start(api, opt) {
       if (!document.getElementById('sp-dialog-css')) document.head.insertAdjacentHTML('beforeend', `<style id="sp-dialog-css">${CSS}</style>`);
-      const sc = SC.find(s => s.id === opt) || SC[0], P = sc.p, N = sc.turns.length, e = api.esc;
+      const sc = SC.find(s => s.id === opt) || SC[0], P = sc.p, ask = api.practice ? [...api.practice].sort((a, b) => a - b) : [...sc.turns.keys()], N = ask.length, e = api.esc;
       let t = 0, score = 0, firstTry = true, timer = null;
       const wrong = [];
       const av = sm => `<span class="sp-dialog-av${sm ? ' is-sm' : ''}" style="background:${P.color}" aria-hidden="true">${e(ini(P.full))}</span>`;
@@ -243,13 +243,14 @@
       };
       chat.addEventListener('click', ev => { const b = ev.target.closest('.sp-dialog-say'); if (b) api.speak(b.dataset.line); });
 
+      const said = text => add(`<div class="sp-dialog-msg is-them">${av(true)}<div class="sp-dialog-b"><p><span class="dm-sr">${e(P.name)}: </span>${e(text)}</p><button type="button" class="sp-dialog-say" data-line="${e(text)}" aria-label="Noch einmal anhören">🔊</button></div></div>`);
       function them(text, cb) {
         const typing = add(`<div class="sp-dialog-msg sp-dialog-typing" aria-hidden="true">${av(true)}<div class="sp-dialog-b"><i></i><i></i><i></i></div></div>`);
         clearTimeout(timer);
         timer = setTimeout(() => {
           if (!alive()) return;
           typing.remove();
-          add(`<div class="sp-dialog-msg is-them">${av(true)}<div class="sp-dialog-b"><p><span class="dm-sr">${e(P.name)}: </span>${e(text)}</p><button type="button" class="sp-dialog-say" data-line="${e(text)}" aria-label="Noch einmal anhören">🔊</button></div></div>`);
+          said(text);
           api.speak(text);
           cb?.();
         }, 700);
@@ -258,10 +259,12 @@
       const wait = () => { bottom.innerHTML = '<p class="sp-dialog-wait">… hör zu …</p>'; };
 
       function turn() {
-        const T = sc.turns[t];
+        const k = ask[t], T = sc.turns[k], before = sc.turns[k - 1];
         firstTry = true;
         api.hud({ progress: t / N, step: `${t + 1}/${N}`, score });
         wait();
+        // only the mistakes: show the line before it, so the talk makes sense
+        if (api.practice && before && ask[t - 1] !== k - 1) { said(before.s); me(before.a, true); }
         them(T.s, () => options(T));
       }
       function options(T) {
@@ -282,7 +285,7 @@
           setTimeout(() => { if (!alive()) return; t < N ? turn() : end(); }, 650);
         } else {
           btn.disabled = true; btn.classList.add('is-wrong');
-          if (firstTry) wrong.push({ correct: T.a, tip: o.tip });
+          if (firstTry) wrong.push({ correct: T.a, tip: o.tip, task: sc.turns.indexOf(T) });
           firstTry = false;
           me(o.text, false);
           api.feedback(false, `<b>${KIND[o.k]}</b> <span>${e(o.tip)}</span>`);
@@ -290,14 +293,16 @@
           them(o.react, () => bottom.querySelectorAll('.ch-opt:not(.is-wrong)').forEach(b => { b.disabled = false; }));
         }
       }
+      const result = () => { clearTimeout(timer); api.finish({ score, max: N, wrong }); };
       function end() {
+        if (api.practice) { label.hidden = true; bottom.innerHTML = ''; api.next('Ergebnis ansehen', result); return; }
         wait();
         them(sc.end, () => {
           label.hidden = true;
           api.clearFeedback();
           bottom.innerHTML = `<section class="sp-dialog-rm"><h2>Redemittel</h2><p>Diese Sätze helfen dir in solchen Gesprächen:</p><ol>${sc.turns.map(T => `<li><small>${e(P.name)}: ${e(T.s)}</small><b>${e(T.a)}</b></li>`).join('')}</ol></section>`;
           api.hud({ progress: 1, step: `${N}/${N}` });
-          api.next('Ergebnis ansehen', () => { clearTimeout(timer); api.finish({ score, max: N, wrong }); });
+          api.next('Ergebnis ansehen', result);
         });
       }
       turn();
