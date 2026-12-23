@@ -171,7 +171,7 @@
     optionsLabel: 'Was möchtest du üben?',
     options: [{ id: 'mix', label: 'Alles gemischt' }, { id: 'zeit', label: 'Uhrzeiten' }, { id: 'preis', label: 'Preise' }, { id: 'tel', label: 'Telefon & Hausnummern' }],
     start(api, opt) {
-      const esc = api.esc, rounds = choose(api, opt), wrong = [];
+      const esc = api.esc, rounds = api.practice ? api.shuffle(api.practice) : choose(api, opt), wrong = [];
       let n = 0, score = 0, streak = 0;
       const live = () => api.el.isConnected;
 
@@ -200,7 +200,8 @@
           btn.disabled = playing || left <= 0;
           info.textContent = playing ? '' : left > 0 ? `Du kannst noch ${left}× hören.` : 'Jetzt wählen!';
         };
-        const done = () => { if (!live()) return; clearTimeout(guard); playing = false; paint(); };
+        // cut off by the automatic pause: this play does not count
+        const done = (ok, why) => { if (!live()) return; clearTimeout(guard); playing = false; if (why === 'pause' && !answered) left++; paint(); };
         const play = () => {
           if (playing || !live()) return;
           playing = true; paint();
@@ -218,7 +219,7 @@
           const pickd = opts[+b.dataset.k], ok = pickd === it.answer;
           api.el.querySelectorAll('.ch-opt').forEach(x => { x.disabled = true; if (opts[+x.dataset.k] === it.answer) x.classList.add('is-right'); });
           if (!ok) b.classList.add('is-wrong');
-          if (ok) { score++; streak++; } else { streak = 0; wrong.push({ correct: it.answer, tip: it.show }); }
+          if (ok) { score++; streak++; } else { streak = 0; wrong.push({ correct: it.answer, tip: it.show, task: it }); }
           const shown = esc(it.show).replace(esc(it.mark), `<b>${esc(it.mark)}</b>`);
           api.feedback(ok, `${ok ? (streak >= 3 ? `Richtig! 🔥 ${streak} in Folge` : 'Richtig! ✅') : `Leider falsch. Richtig ist: <b>${esc(it.answer)}</b>`}
             <span class="sp-zahlen-say">„${shown}“</span>`);

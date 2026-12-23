@@ -265,7 +265,7 @@
   });
 
   DMGame.register({
-    id: 'b2-ablauf', cat: 'b2', title: 'Arbeitsabläufe ordnen', icon: '🔢', level: 'B1–B2 Beruf',
+    id: 'b2-ablauf', cat: 'b2', calm: true, title: 'Arbeitsabläufe ordnen', icon: '🔢', level: 'B1–B2 Beruf',
     desc: 'Bewerbung, Krankmeldung, Wareneingang, Übergabe: Bring die Schritte in die richtige Reihenfolge – gegen die Uhr.',
     intro: 'Im Beruf musst du Abläufe beschreiben können – auch in der mündlichen Prüfung. Du bekommst die Schritte eines Ablaufs durcheinander und tippst sie in der richtigen Reihenfolge an. Jede Runde ein neuer Ablauf mit mehr Karten. Schnell sein bringt Bonuspunkte. 3 Leben.',
     optionsLabel: 'Schwierigkeit',

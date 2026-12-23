@@ -7,6 +7,7 @@
      intro: 'Ein, zwei Sätze Spielregel',   // Startbildschirm
      options: [{ id: 'A', label: 'A1–A2' }, { id: 'B', label: 'B1' }],   // optional: Auswahl vor dem Start (z. B. Niveau/Thema)
      cat: 'basis' | 'alltag' | 'b2' | 'lid',  // Bereich auf der Übersicht (Standard: basis)
+     calm: true,                            // Spiel mit Uhr, aber ohne Bereit-Karte: Auswahl „Mit Uhr / In Ruhe“ auf der Regelseite
      start(api, option) { … }              // baut das Spiel in api.el
    });
 
@@ -19,20 +20,29 @@
                                   scrollt Rückmeldung + Knopf ins Bild und danach die neue Aufgabe nach oben (keep: true = nicht nach oben scrollen)
      api.frame()                  – Spiel so scrollen, dass die Kopfzeile (Punkte/Leben/Zeit) oben unter dem Seitenkopf steht
      api.lock(ms)                 – Tippen und Zifferntasten kurz sperren (gegen Doppeltipp auf neue Antwortknöpfe)
-     api.finish({ score, max, rate, wrong: [{ correct, tip }] })   – Ergebnisseite, speichert Highscore (je Option);
+     api.finish({ score, max, rate, wrong: [{ correct, tip, task }] })   – Ergebnisseite, speichert Highscore (je Option);
                                   rate 0..1 = Trefferquote für die Überschrift, wenn es keinen Höchstwert gibt (max 0)
      api.save({ score })          – speichert Highscore/Spielanzahl ohne Ergebnisseite (für Spiele mit eigenem Schlussbildschirm)
    Optional im Spiel: autoStart() → true = Startbildschirm überspringen (z. B. wenn schon einmal gespielt)
      api.speak(text, onend)       – liest vor (natürliche Aufnahme, falls vorhanden, sonst Gerätestimme)
      api.esc(str), api.shuffle(arr), api.pick(arr, n)
      api.timer(seconds, onTick(rest), onEnd) → { stop() }   – Countdown
-     api.ready({ title, text, time }, fn)  – Bereit-Karte: zeigt Regel + Knopf „Los geht’s“ (id sp-los); fn läuft erst nach dem Tippen.
+     api.after(ms, fn) → { stop() }        – wie setTimeout, für Spiele mit Uhr (hält bei Pause an)
+     api.loop(fn(dt)) → { stop() }         – Bewegung (fallende Karten), dt in Sekunden (hält bei Pause an)
+     api.ready({ title, text, time, calm }, fn)  – Bereit-Karte: zeigt Regel + Knopf „Los geht’s“ (id sp-los); fn läuft erst nach dem Tippen.
                                   PFLICHT für jedes Spiel mit Uhr (api.timer, Countdown, fallende Karten): die Uhr startet nie von selbst.
      api.go()                     – „der Spieler hat getippt“ ohne Bereit-Karte (z. B. Memory: Stoppuhr ab der ersten Karte)
      Sicherheitsnetz: startet api.timer, bevor der Spieler getippt hat, warnt die Konsole auf localhost (console.warn).
      api.vibrate()                – kurzes Vibrieren bei Fehlern (Handy)
+   „Nur meine Fehler üben“: task = beliebiger Merker für die falsch gelöste Aufgabe. Der Knopf erscheint nur, wenn es solche gibt, und
+     startet das Spiel neu mit api.practice = [task, …] (sonst null). Das Spiel fragt dann genau diese Aufgaben. api.pick(pool, n)
+     liefert sie von selbst, wenn sie im pool liegen. Übungsrunden speichern keinen Rekord; keine Einträge ins Fehlerheft schreiben.
+   „In Ruhe – ohne Uhr“: api.ready({ …, calm: 'Text ohne Uhr' }) zeigt die Auswahl; danach ist api.calm true. api.timer zählt dann nicht,
+     die Zeit bleibt ausgeblendet, es gibt keinen Rekord. Das Spiel braucht selbst ein Ende (feste Zahl Aufgaben) und bewegt nichts.
+   Automatische Pause: geht der Tab in den Hintergrund, halten api.timer/after/loop an und der Ton stoppt; danach „Pause“ bis zum Tippen.
+     Läuft gerade nichts (Erklärung, Spiel ohne Uhr), erscheint keine Pause. onend bekommt (false, 'pause'); api.onPause = eigener Ton aus.
    Gestaltung: Klassen aus extras.css nutzen (ch-opt, ch-chip, ch-pool, ch-built, ch-feedback …), eigene Klassen mit Präfix sp-<id>-.
-   Fortschritt/Highscore: localStorage 'dm-spiele' { <id>: { best, bests: { <option>: n }, plays, last, opt } }. */
+   Fortschritt/Highscore: localStorage 'dm-spiele' { <id>: { best, bests: { <option>: n }, plays, last, opt, calm } }. */
 (() => {
   const KEY = 'dm-spiele', games = [];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -40,8 +50,8 @@
   const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
   const put = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
   const $ = (s, r = document) => r.querySelector(s);
-  let activeTimer = null, keyHandler = null;
-  const stopAll = () => { if (activeTimer) activeTimer.stop(); activeTimer = null; try { window.speechSynthesis?.cancel(); } catch {} try { window.DM?.stopSpeaking?.(); } catch {} };
+  let live = null;   // clocks, movement and sound of the open game (built in play)
+  const stopAll = () => { live?.end(); live = null; try { window.speechSynthesis?.cancel(); } catch {} try { window.DM?.stopSpeaking?.(); } catch {} };
   // records per option (ladder and marathon are not comparable); an old single record belongs to the option played last
   const bestsOf = (g, s) => s.bests || (s.best != null ? { [(g.options.find(o => o.id === s.opt) || g.options[0]).id]: s.best } : {});
   const bestOf = (g, s, opt) => g.options && g.options.length ? bestsOf(g, s)[opt] : s.best;
@@ -54,6 +64,10 @@
   // bottom edge of the sticky page header
   const headBottom = () => Math.max(0, document.querySelector('header.dm-header')?.getBoundingClientRect().bottom || 0);
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // choice "with clock / without clock", remembered per game
+  const saveCalm = (g, on) => { const all = get(), s = all[g.id] || {}; if (!!s.calm === on) return; s.calm = on; all[g.id] = s; put(all); };
+  const calmChoice = on => `<fieldset class="ch-level sp-calm"><legend class="dm-sr">Mit oder ohne Uhr?</legend><label><input type="radio" name="sp-calm" value=""${on ? '' : ' checked'}><span>Mit Uhr</span></label><label><input type="radio" name="sp-calm" value="1"${on ? ' checked' : ''}><span>In Ruhe – ohne Uhr</span></label></fieldset>`;
+  const calmPicked = () => !!$('input[name=sp-calm]:checked')?.value;
 
   const crumbs = g => DM.crumbs([['Spielen', '#spiele'], [g.title]]);
 
@@ -135,6 +149,7 @@
       <section class="ch-card sp-intro"><span class="sp-ic sp-ic-big" aria-hidden="true">${g.icon}</span><h1>${esc(g.title)}</h1><p class="sp-lead">${esc(g.intro || g.desc)}</p>
         <p class="sp-best" id="sp-best" hidden></p>
         ${g.options ? `<fieldset class="ch-level"><legend>${esc(g.optionsLabel || 'Wähle')}</legend>${g.options.map((o, i) => `<label><input type="radio" name="sp-opt" value="${esc(o.id)}"${(g.options.some(x => x.id === s.opt) ? s.opt === o.id : i === 0) ? ' checked' : ''}><span>${esc(o.label)}</span></label>`).join('')}</fieldset>` : ''}
+        ${g.calm ? calmChoice(!!s.calm) : ''}
         <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-start">Spiel starten</button></div>
         ${catOf(g) === 'lid' && window.LID_QUELLE_HTML ? window.LID_QUELLE_HTML : ''}
         <p class="dm-small"><a href="#spiele/${catOf(g)}">← Weitere Spiele: ${esc((CATS.find(k => k.id === catOf(g)) || CATS[0]).t)}</a></p>
@@ -148,11 +163,13 @@
     $('#sp-start').onclick = () => {
       const opt = document.querySelector('input[name=sp-opt]:checked')?.value;
       const all = get(), old = all[g.id] || {}; all[g.id] = { ...old, ...(g.options && old.best != null ? { bests: bestsOf(g, old) } : {}), opt }; put(all);
+      if (g.calm) saveCalm(g, calmPicked());
       play(g, opt);
     };
   }
 
-  function play(g, opt) {
+  // practice: tasks answered wrong in the last round (button "Nur meine Fehler üben"), otherwise null
+  function play(g, opt, practice = null) {
     stopAll();
     DM.page(`${crumbs(g)}
       <section class="ch-card sp-play sp-${g.id}">
@@ -184,14 +201,66 @@
       if (room > 0) window.scrollBy({ top: Math.min(over, room), behavior: calm() ? 'instant' : 'smooth' });
     });
     const dev = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    // everything that runs by itself in a timed game is a job here, so the pause can hold all of it at once
+    const jobs = new Set();
+    let held = false, dead = false, said = null, again = null, picked = null;
+    const add = j => { if (!dead) { jobs.add(j); if (!held) j.go(); } return j; };
+    const wait = (ms, fn) => {
+      let left = ms, at = 0, id = 0;
+      const j = {
+        go() { at = performance.now(); id = setTimeout(() => { jobs.delete(j); fn(); }, Math.max(0, left)); },
+        hold() { clearTimeout(id); left -= performance.now() - at; },
+        stop() { clearTimeout(id); jobs.delete(j); }
+      };
+      return add(j);
+    };
+    const pauseKey = e => {
+      e.stopImmediatePropagation();
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'Tab') e.preventDefault();
+      else if (!e.repeat && ['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); resume(); }
+    };
+    let back = null;
+    function resume() {
+      if (!held) return;
+      held = false;
+      window.removeEventListener('keydown', pauseKey, true);
+      $('.sp-pause')?.remove();
+      if (back?.isConnected) back.focus({ preventScroll: true });
+      api.lock(250);
+      jobs.forEach(j => j.go());
+      if (again) { const a = again; again = null; api.speak(a.text, a.onend); }
+    }
+    const mine = live = {
+      end() { dead = true; jobs.forEach(j => j.stop()); jobs.clear(); if (held) { $('.sp-pause')?.remove(); window.removeEventListener('keydown', pauseKey, true); } },
+      show() { if (held) $('.sp-pause button')?.focus({ preventScroll: true }); },
+      pause() {
+        if (own || dead || held || !root.isConnected) return;   // Lino pauses itself
+        try { api.onPause?.(); } catch {}
+        const cut = said; said = null;
+        if (cut) cut.off = true;
+        try { DM.stopSpeaking?.(); } catch {}
+        if (!jobs.size) { cut?.onend?.(false, 'pause'); return; }   // no clock is running: nothing to continue, no overlay
+        again = cut;
+        held = true; jobs.forEach(j => j.hold());
+        back = document.activeElement;
+        document.body.insertAdjacentHTML('beforeend', '<div class="sp-pause" role="dialog" aria-modal="true" aria-labelledby="sp-pause-t" aria-describedby="sp-pause-d"><div><p class="sp-pause-t" id="sp-pause-t"><span aria-hidden="true">⏸</span> Pause</p><p id="sp-pause-d">Das Spiel wartet auf dich. Tippe, wenn du bereit bist.</p><button type="button" class="dm-btn ch-go">Weiter</button></div></div>');
+        $('.sp-pause').onclick = resume;
+        window.addEventListener('keydown', pauseKey, true);
+        mine.show();
+      }
+    };
     const api = {
-      el: area, esc, shuffle, pick: (a, n) => shuffle(a).slice(0, n),
+      practice: practice && practice.length ? practice : null,
+      calm: !!g.calm && !!(get()[g.id] || {}).calm,
+      el: area, esc, shuffle,
+      pick: (a, n) => api.practice?.every(t => a.includes(t)) ? shuffle(api.practice) : (picked = shuffle(a).slice(0, n)),
       hud(o) {
         if (o.progress != null) { $('.ch-bar i', root).style.width = Math.round(o.progress * 100) + '%'; }
         if (o.step != null) $('.sp-prog-n', root).textContent = o.step;
         if (o.score != null) $('.ch-score', root).textContent = '⭐ ' + o.score;
         if (o.lives != null) { const l = $('.sp-lives', root); l.hidden = false; l.textContent = '❤️'.repeat(Math.max(0, o.lives)) + '🤍'.repeat(Math.max(0, (o.maxLives || 3) - o.lives)); l.setAttribute('aria-label', o.lives + ' Leben'); }
-        if (o.time != null) { const t = $('.sp-time', root); t.hidden = false; t.textContent = '⏱ ' + o.time; t.classList.toggle('is-low', o.time <= 5); }
+        if (o.time != null && !api.calm) { const t = $('.sp-time', root); t.hidden = false; t.textContent = '⏱ ' + o.time; t.classList.toggle('is-low', o.time <= 5); }
       },
       feedback(ok, html) { const f = $('.ch-feedback', root); f.hidden = false; f.className = 'ch-feedback ' + (ok ? 'is-ok' : 'is-bad'); f.innerHTML = html; const sr = $('.sp-sr', root); if (sr) sr.textContent = f.textContent.replace(/\s+/g, ' ').trim(); if (!ok) { api.vibrate(); reveal(); } },
       clearFeedback() { const f = $('.ch-feedback', root); f.hidden = true; f.innerHTML = ''; const sr = $('.sp-sr', root); if (sr) sr.textContent = ''; $('#sp-next').hidden = true; },
@@ -199,7 +268,7 @@
         const b = $('#sp-next'); b.textContent = label || 'Weiter'; b.hidden = false;
         b.onclick = () => {
           b.hidden = true;
-          if (!own) { api.lock(350); try { DM.stopSpeaking?.(); } catch {} }
+          if (!own) { api.lock(350); said = null; try { DM.stopSpeaking?.(); } catch {} }
           fn();
           if (!own && !o.keep && root.isConnected && $('.sp-hud', root).getBoundingClientRect().top < headBottom()) api.frame();
         };
@@ -207,28 +276,59 @@
       },
       lock(ms = 400) { lockUntil = performance.now() + ms; },
       frame() { if (root.isConnected) window.scrollBy({ top: $('.sp-hud', root).getBoundingClientRect().top - headBottom() - 8, behavior: 'instant' }); },
-      speak(text, onend) { if (DM.speak) return DM.speak(text, { onend }); onend?.(false); return false; },
+      speak(text, onend) {
+        if (!DM.speak) { onend?.(false); return false; }
+        if (own) return DM.speak(text, { onend });
+        if (document.hidden) { setTimeout(() => onend?.(false, 'pause')); return true; }   // never start to talk in the background
+        const my = said = { text, onend };
+        return DM.speak(text, { onend: (...a) => { if (my.off) return; if (said === my) said = null; onend?.(...a); } });
+      },
       ready(o, fn) {
         o = o || {};
+        const title = o.title && api.practice ? `${o.title} – nur deine Fehler (${api.practice.length})` : o.title;
         api.hud({ step: 'Bereit?', ...(o.time ? { time: o.time } : {}) });
-        area.innerHTML = `<div class="sp-ready">${o.title ? `<p class="sp-ready-t"><b>${esc(o.title)}</b></p>` : ''}${o.text ? `<p>${esc(o.text)}</p>` : ''}<p class="dm-small">Das Spiel startet erst, wenn du tippst.</p><button type="button" class="dm-btn ch-go" id="sp-los">Los geht\u2019s</button></div>`;
-        const b = $('#sp-los', area);
-        b.onclick = () => { if (!area.isConnected || api._ready) return; api.go(); area.innerHTML = ''; api.hud({ step: '' });
+        area.innerHTML = `<div class="sp-ready">${title ? `<p class="sp-ready-t"><b>${esc(title)}</b></p>` : ''}${o.text ? `<p class="sp-ready-d" aria-live="polite"></p>` : ''}${o.calm ? calmChoice(!!(get()[g.id] || {}).calm) : ''}${o.calm ? '' : '<p class="dm-small">Das Spiel startet erst, wenn du tippst.</p>'}<button type="button" class="dm-btn ch-go" id="sp-los">Los geht\u2019s</button></div>`;
+        const b = $('#sp-los', area), paint = () => {
+          const off = !!o.calm && calmPicked();
+          if (o.text) $('.sp-ready-d', area).textContent = off ? o.calm : o.text;
+          if (o.time) $('.sp-time', root).hidden = off;
+        };
+        paint();
+        area.querySelectorAll('input[name=sp-calm]').forEach(i => i.addEventListener('change', paint));
+        b.onclick = () => { if (!area.isConnected || api._ready) return;
+          if (o.calm) { api.calm = calmPicked(); saveCalm(g, api.calm); }
+          api.go(); area.innerHTML = ''; api.hud({ step: '' });
           // small screens: title and breadcrumbs scroll away, the whole game is visible before anything moves
           if (!own && (innerWidth <= 900 || innerHeight <= 800)) api.frame();
           fn(); };
         b.focus({ preventScroll: true });
       },
       go() { api._ready = true; },
+      after(ms, fn) { if (!api.calm) return wait(ms, fn); const id = setTimeout(fn, ms); return { stop() { clearTimeout(id); } }; },
+      loop(fn) {
+        let last = 0, id = 0;
+        const tick = now => { const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now; id = requestAnimationFrame(tick); fn(dt); };
+        return add({ go() { last = performance.now(); id = requestAnimationFrame(tick); }, hold() { cancelAnimationFrame(id); }, stop() { cancelAnimationFrame(id); jobs.delete(this); } });
+      },
       timer(sec, onTick, onEnd) {
+        if (api.calm) return { stop() {} };   // "In Ruhe – ohne Uhr"
         if (!api._ready && dev) console.warn(`[spiele] ${g.id}: api.timer started before the player tapped "Los geht’s" (use api.ready)`);
-        let rest = sec; onTick?.(rest);
-        const id = setInterval(() => { rest--; onTick?.(rest); if (rest <= 0) { clearInterval(id); activeTimer = null; onEnd?.(); } }, 1000);
-        const t = { stop() { clearInterval(id); } }; activeTimer = t; return t;
+        let rest = sec, off = false, j = null;
+        const step = () => { rest--; onTick?.(rest); if (off || dead) return; if (rest <= 0) onEnd?.(); else j = wait(1000, step); };
+        onTick?.(rest); j = wait(1000, step);
+        return { stop() { off = true; j.stop(); } };
       },
       vibrate() { try { navigator.vibrate?.(60); } catch {} },
-      finish(r) { if (!root.isConnected) return; stopAll(); result(g, opt, r); },   // page already left: never overwrite it
-      save({ score = 0 } = {}) { store(g, opt, score); }
+      finish(r) {
+        if (!root.isConnected) return;   // page already left: never overwrite it
+        stopAll();
+        // sentence tasks from api.pick (Satz-Baumeister) are found again by their text
+        const plain = t => String(t).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+        const from = api.practice || picked || [];
+        (r?.wrong || []).forEach(w => { w.task ??= from.find(t => Array.isArray(t?.sols) && t.sols.some(x => plain(x) === plain(w.correct))); });
+        result(g, opt, r, api);
+      },
+      save({ score = 0 } = {}) { if (!api.practice && !api.calm) store(g, opt, score); }
     };
     try { g.start(api, opt); } catch (e) { console.error(e); area.innerHTML = '<p>Das Spiel konnte nicht starten. Bitte lade die Seite neu.</p>'; }
   }
@@ -242,23 +342,27 @@
     lid: [['#lid', 'Alle LiD-Fragen'], ['#simulation/lid', 'LiD-Test simulieren']],
     abenteuer: [['#challenge', 'Tages-Challenge'], ['#spiele', 'Alle Lernspiele']],
   };
-  function result(g, opt, { score = 0, max = 0, rate = null, wrong = [] } = {}) {
-    const s = store(g, opt, score), old = bestOf(g, s, opt);
+  function result(g, opt, { score = 0, max = 0, rate = null, wrong = [] } = {}, { practice, calm: quiet } = {}) {
+    const free = !!practice || !!quiet;   // practice rounds and rounds without a clock never touch the record
+    const tasks = [...new Set(wrong.map(w => w.task).filter(t => t != null))];
+    const s = free ? get()[g.id] || {} : store(g, opt, score), old = bestOf(g, s, opt);
     const pct = max ? score / max : rate;   // null = points only, no rating possible
     // a record only counts as one when it beats an earlier round and is a decent score (no confetti for 1 of 10)
-    const isBest = old == null || score > old, isRecord = old != null && score > old && (!max || pct >= 0.5);
+    const isBest = free || old == null || score > old, isRecord = !free && old != null && score > old && (!max || pct >= 0.5);
     DM.page(`${crumbs(g)}
       <section class="ch-card ch-result sp-result"><p class="ch-kicker">${esc(g.title)}</p>
-        <h1>${isRecord ? 'Neuer Rekord! 🏆' : pct == null && score > 0 ? 'Runde geschafft!' : pct >= 0.9 ? 'Ausgezeichnet!' : pct >= 0.6 ? 'Gut gemacht!' : 'Weiter üben – du schaffst das!'}</h1>
+        <h1>${practice && !wrong.length ? 'Super – alle Fehler verbessert!' : isRecord ? 'Neuer Rekord! 🏆' : pct == null && score > 0 ? 'Runde geschafft!' : pct >= 0.9 ? 'Ausgezeichnet!' : pct >= 0.6 ? 'Gut gemacht!' : 'Weiter üben – du schaffst das!'}</h1>
         <p class="ch-big">${score}${max ? ` <small>von ${max}</small>` : ' <small>Punkte</small>'}</p>
         ${!isBest ? `<p class="sp-best">Dein Rekord: <b>${old}</b></p>` : ''}
-        <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-again">${esc(g.againLabel || 'Nochmal spielen')}</button><a class="dm-btn dm-btn-quiet" href="#spiele/${catOf(g)}">Andere Spiele</a></div>
+        ${free ? `<p class="sp-best">${practice ? 'Übungsrunde' : 'Runde ohne Uhr'} – ohne Rekord</p>` : ''}
+        <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-again">${esc(g.againLabel || (practice ? 'Neue Runde spielen' : 'Nochmal spielen'))}</button>${tasks.length ? `<button type="button" class="dm-btn dm-btn-quiet" id="sp-errors">Nur meine Fehler üben (${tasks.length})</button>` : ''}<a class="dm-btn dm-btn-quiet" href="#spiele/${catOf(g)}">Andere Spiele</a></div>
         ${(g.next || NEXT[catOf(g)] || []).length ? `<p class="sp-next-step">Nächster Schritt: ${(g.next || NEXT[catOf(g)]).map(([h, t]) => `<a href="${esc(h)}">${esc(t)} →</a>`).join(' · ')}</p>` : ''}
         ${wrong.length ? `<details class="ch-review" open><summary>Das solltest du dir merken (${wrong.length})</summary><ul>${wrong.slice(0, 15).map(w => `<li><b>${esc(w.correct)}</b>${w.tip ? ` – ${esc(w.tip)}` : ''}</li>`).join('')}</ul></details>` : ''}
       </section>`, 'sp-page');
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (isRecord || (pct != null && pct >= 0.9)) DM.celebrate?.($('.sp-result'));
     $('#sp-again').onclick = () => play(g, opt);
+    const er = $('#sp-errors'); if (er) er.onclick = () => play(g, opt, tasks);
   }
 
   // Tastatur: Enter = Weiter, 1–4 = Antwortknopf (.ch-opt[data-k])
@@ -268,6 +372,9 @@
     if (e.key === 'Enter') { const n = document.getElementById('sp-next'); if (n && !n.hidden && document.activeElement !== n && tag !== 'TEXTAREA') { e.preventDefault(); n.click(); } }
     else if (/^[1-4]$/.test(e.key) && !e.repeat && !pl._locked?.() && tag !== 'INPUT' && tag !== 'TEXTAREA') { const b = document.querySelector(`.sp-play .ch-opt[data-k="${+e.key - 1}"]`); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
   });
+  // app or tab in the background: hold the clock, stop the sound (see "Automatische Pause" above)
+  document.addEventListener('visibilitychange', () => document.hidden ? live?.pause() : live?.show());
+  window.addEventListener('pagehide', () => live?.pause());
   window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#spiele/')) stopAll(); });
 
   window.DMGame = { register: g => { const i = games.findIndex(x => x.id === g.id); i >= 0 ? games.splice(i, 1, g) : games.push(g); }, list: () => games };

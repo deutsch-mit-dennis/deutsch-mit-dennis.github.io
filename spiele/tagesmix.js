@@ -1845,11 +1845,13 @@
         } catch {}
       };
 
-      function run(practice) {
+      // only: just these questions (mistakes of the last round)
+      function run(practice, only) {
         root?.classList.remove("sp-tagesmix-end");
         if (practice) window.scrollTo({ top: 0, behavior: "instant" });
         let set = pickSet(today, lvl);
-        if (practice) {
+        if (only) set = api.shuffle(only);
+        else if (practice) {
           const ids = set.map((x) => x.id).join();
           for (let k = 0; k < 20; k++) {
             const s = pickSet("p" + Math.random(), lvl);
@@ -1862,7 +1864,8 @@
         let i = 0,
           score = 0,
           busy = false;
-        const wrong = [];
+        const wrong = [],
+          N = set.length;
         // "groß___" + option "großes" = "großes": the options are whole words, the stem is already in the sentence
         const GAP = /([A-Za-zÄÖÜäöüß]*)_{3,}/;
         const whole = (stem, fill) => (stem && fill.startsWith(stem) ? fill : stem + fill);
@@ -1874,7 +1877,7 @@
               (_, stem) =>
                 `${fill ? "" : stem}<span class="ch-gap${fill ? " is-filled" : ""}${cls ? " " + cls : ""}">${fill ? api.esc(whole(stem, fill)) : "&nbsp;"}</span>`,
             );
-        api.hud({ progress: 0, score: 0, step: "1 / 5" });
+        api.hud({ progress: 0, score: 0, step: `1 / ${N}` });
 
         function show() {
           if (!api.el.isConnected) return;
@@ -1886,7 +1889,7 @@
             <div class="ch-opts sp-tagesmix-opts" role="group" aria-label="Antworten">${it.options.map((o, k) => `<button type="button" class="ch-opt" data-k="${k}"><kbd>${k + 1}</kbd><span>${api.esc(o)}</span></button>`).join("")}</div>`;
           const btns = [...api.el.querySelectorAll(".ch-opt")];
           btns.forEach((b, k) => (b.onclick = () => answer(k, btns)));
-          api.hud({ step: `${i + 1} / 5` });
+          api.hud({ step: `${i + 1} / ${N}` });
         }
 
         function answer(k, btns) {
@@ -1910,9 +1913,10 @@
                 ? it.q.replace(GAP, (_, stem) => whole(stem, right))
                 : right,
               tip: it.tip,
+              id: it.id,
             });
           i++;
-          api.hud({ score, progress: i / 5 });
+          api.hud({ score, progress: i / N });
           api.feedback(
             ok,
             ok
@@ -1920,8 +1924,8 @@
               : `<b>Leider falsch.</b><span>Richtig: <b>${api.esc(right)}</b></span><span>${api.esc(it.tip)}</span>`,
           );
           api.next(
-            i >= 5 ? "Ergebnis ansehen" : "Weiter",
-            i >= 5 ? done : show,
+            i >= N ? "Ergebnis ansehen" : "Weiter",
+            i >= N ? done : show,
           );
           const nb = document.getElementById("sp-next");
           if (nb && nb.getBoundingClientRect().bottom > innerHeight)
@@ -1929,7 +1933,7 @@
         }
 
         function done() {
-          if (practice) return end({ practice: true, score, wrong });
+          if (practice) return end({ practice: true, score, wrong, n: N });
           const s = record(today, lvl, score, wrong);
           api.save({ score });
           save({ opt: lvl });
@@ -1958,6 +1962,7 @@
         wrong = [],
         practice = false,
         fresh = false,
+        n = 5,
       } = {}) {
         root?.classList.add("sp-tagesmix-end");
         api.clearFeedback();
@@ -1965,6 +1970,8 @@
         const sc = practice ? score : day ? day.score : (score ?? 0);
         const wr = practice ? wrong : day ? day.wrong || [] : wrong;
         const streak = curStreak(s, today);
+        // mistakes saved before 2026-12-23 have no id: no button for them
+        const tasks = BANK.filter((x) => wr.some((w) => w.id != null && w.id === x.id));
         const head = practice
           ? "Übungsrunde geschafft!"
           : sc === 5
@@ -1975,7 +1982,7 @@
         api.el.innerHTML = `<div class="ch-result sp-done sp-tagesmix-res">
           <p class="ch-kicker">${practice ? "Übung (zählt nicht für die Serie)" : `Tagesmix vom ${today.split("-").reverse().join(".")}${day ? " · " + api.esc(LV[day.lvl] || "") : ""}`}</p>
           <h2 class="sp-res-h">${head}</h2>
-          <p class="ch-big">${sc} <small>von 5</small></p>
+          <p class="ch-big">${sc} <small>von ${n}</small></p>
           ${!practice && !fresh ? '<p class="ch-done">✅ Den Tagesmix für heute hast du schon geschafft.</p>' : ""}
           <div class="ch-streak${streak ? " is-on" : ""}"><span class="ch-flame" aria-hidden="true">🔥</span><div><b>Serie: ${streak} ${streak === 1 ? "Tag" : "Tage"} in Folge</b><span>Rekord: ${s.best || streak} ${(s.best || streak) === 1 ? "Tag" : "Tage"}</span></div></div>
           ${calendar(s)}
@@ -1989,7 +1996,7 @@
                 `<label><input type="radio" name="sp-tagesmix-lv" value="${k}"${k === lvl ? " checked" : ""}><span>${LV[k]}</span></label>`,
             )
             .join("")}</fieldset>
-          <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-tagesmix-again">${practice ? "Noch eine Übungsrunde" : "Trotzdem noch einmal üben"}</button><a class="dm-btn dm-btn-quiet" href="#spiele/b2">Andere Spiele</a></div>
+          <div class="ch-actions"><button type="button" class="dm-btn ch-go" id="sp-tagesmix-again">${practice ? "Noch eine Übungsrunde" : "Trotzdem noch einmal üben"}</button>${tasks.length ? `<button type="button" class="dm-btn dm-btn-quiet" id="sp-errors">Nur meine Fehler üben (${tasks.length})</button>` : ""}<a class="dm-btn dm-btn-quiet" href="#spiele/b2">Andere Spiele</a></div>
           <p class="sp-tagesmix-hint">Für A1–B1 gibt es die <a href="#challenge">Tages-Challenge</a>.</p>
         </div>`;
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -1997,6 +2004,8 @@
           try {
             window.DM?.celebrate?.(api.el.querySelector(".sp-tagesmix-res"));
           } catch {}
+        const er = api.el.querySelector("#sp-errors");
+        if (er) er.onclick = () => run(true, tasks);
         api.el.querySelector("#sp-tagesmix-again").onclick = () => {
           lvl =
             api.el.querySelector("input[name=sp-tagesmix-lv]:checked")?.value ||

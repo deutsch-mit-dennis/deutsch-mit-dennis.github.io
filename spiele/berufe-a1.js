@@ -52,7 +52,7 @@
       if (!B.length) { api.el.innerHTML = '<p>Die Berufe konnten nicht geladen werden. Bitte lade die Seite neu.</p>'; return; }
       const mode = ['bild', 'taetigkeit', 'ort', 'ichbin'].includes(opt) ? opt : 'bild';
       const pool = B.filter(b => mode === 'bild' ? !NO_PIC.includes(b.id) : mode === 'ort' ? !NO_ORT.includes(b.id) : true);
-      const round = api.pick(pool, 10), N = round.length, wrong = [];
+      const round = api.practice || api.pick(pool, 10).map((b, n) => [b, n % 2 === 1]), N = round.length, wrong = [];
       let i = 0, score = 0;
       const picHTML = b => isImg(b.bild) ? `<img src="assets/${api.esc(b.bild)}.webp" width="256" height="256" alt="">` : `<span class="sp-berufe-a1-emo" aria-hidden="true">${api.esc(b.bild)}</span>`;
       // 2 wrong answers: other professions, never the same text as the right answer, never two equal texts
@@ -63,7 +63,7 @@
       };
       function ask() {
         api.clearFeedback();
-        const b = round[i], fem = i % 2 === 1, form = fem ? b.f : b.m;
+        const [b, fem] = round[i], form = fem ? b.f : b.m;
         let q, say = '', hint = '', right, wrongs, tip, top = '';
         if (mode === 'bild') {
           q = 'Wer ist das?'; top = picHTML(b); right = `${b.m} · ${b.f}`;
@@ -99,8 +99,8 @@
             if (ok) score++;
             else {
               btn.classList.add('is-wrong');
-              wrong.push({ correct: mode === 'ichbin' ? `Ich bin ${right}.` : right, tip });
-              if (window.DMFehler) DMFehler.add({ q: mode === 'bild' ? `Wer ist das? (${b.taetigkeit})` : mode === 'ichbin' ? `Ich bin ___ . (${form})` : q,
+              wrong.push({ correct: mode === 'ichbin' ? `Ich bin ${right}.` : right, tip, task: round[i] });
+              if (window.DMFehler && !api.practice) DMFehler.add({ q: mode === 'bild' ? `Wer ist das? (${b.taetigkeit})` : mode === 'ichbin' ? `Ich bin ___ . (${form})` : q,
                 a: right, opts, hint: tip, src: 'Spiel: Berufe-Quiz A1', level: 'A1', ...(isImg(b.bild) ? { img: `assets/${b.bild}.webp` } : {}) });
             }
             api.hud({ score, progress: (i + 1) / N });

@@ -49,11 +49,11 @@
   function mc(api, cfg) {
     const items = cfg.items.filter(x => x && Array.isArray(x.opts) && x.opts.includes(x.a));
     // timed round: the clock starts only after the learner taps "Los geht’s" (api.ready in spiele.js)
-    if (cfg.seconds && api.ready && !api._ready) return api.ready({ title: 'Gegen die Uhr', text: 'Beantworte so viele Fragen wie möglich, bevor die Zeit abläuft.', time: cfg.seconds }, () => mc(api, cfg));
-    const seconds = cfg.seconds || null, lives0 = cfg.lives ?? null, cols = cfg.cols || 1;
-    let deck = api.shuffle(items);
-    if (!seconds && !cfg.endless) deck = deck.slice(0, Math.min(cfg.rounds || 15, deck.length));
-    const total = seconds || cfg.endless ? 0 : deck.length;
+    if (cfg.seconds && api.ready && !api._ready) return api.ready({ title: 'Gegen die Uhr', text: 'Beantworte so viele Fragen wie möglich, bevor die Zeit abläuft.', calm: 'Beantworte die Fragen. Du hast so viel Zeit, wie du brauchst.', time: cfg.seconds }, () => mc(api, cfg));
+    const seconds = (!api.calm && !api.practice && cfg.seconds) || null, lives0 = api.practice ? null : cfg.lives ?? null, endless = cfg.endless && !api.practice, cols = cfg.cols || 1;
+    let deck = api.shuffle(api.practice || items);   // practice: exactly the wrong questions of the last round
+    if (!seconds && !endless && !api.practice) deck = deck.slice(0, Math.min(cfg.rounds || 15, deck.length));
+    const total = seconds || endless ? 0 : deck.length;
     let i = 0, score = 0, right = 0, streak = 0, life = lives0, over = false, busy = false, timer = null, cur = null;
     const wrong = [], alive = () => !over && api.el.isConnected;
 
@@ -69,7 +69,7 @@
     function show() {
       if (!alive()) return;
       if (i >= deck.length) {
-        if (seconds || cfg.endless) deck = deck.concat(api.shuffle(items));
+        if (seconds || endless) deck = deck.concat(api.shuffle(items));
         else return end();
       }
       cur = deck[i]; busy = false; api.clearFeedback();
@@ -102,15 +102,15 @@
       const pr = api.el.querySelector('.sp-kit-prompt');
       if (pr) { pr.classList.remove('is-hidden'); pr.innerHTML = promptHtml(it, ok ? 'ok' : 'bad'); }
       if (ok) { right++; streak++; score += seconds && streak >= 3 ? 2 : 1; }
-      else { streak = 0; wrong.push({ correct: it.correct || it.a, tip: it.tip || '' }); if (life != null) life--; }
+      else { streak = 0; wrong.push({ correct: it.correct || it.a, tip: it.tip || '', task: it }); if (life != null) life--; }
       i++;
       api.hud({ score, ...(total ? { progress: i / total } : {}), ...(life != null ? { lives: life, maxLives: lives0 } : {}) });
       const tip = it.tip ? `<span>${api.esc(it.tip)}</span>` : '';
       api.feedback(ok, ok ? `<b>Richtig!${seconds && streak >= 3 ? ' 🔥 Combo – doppelte Punkte' : ''}</b>${seconds ? '' : tip}`
         : `<b>Leider falsch.</b><span>Richtig: <b>${api.esc(it.correct || it.a)}</b></span>${tip}`);
       if (life === 0) { api.next('Ergebnis ansehen', end); return; }
-      if (seconds) { setTimeout(() => { if (alive()) show(); }, ok ? 650 : 1700); return; }
-      if (!cfg.endless && i >= deck.length) { api.next('Ergebnis ansehen', end); }
+      if (seconds) { api.after(ok ? 650 : 1700, () => { if (alive()) show(); }); return; }
+      if (!endless && i >= deck.length) { api.next('Ergebnis ansehen', end); }
       else api.next('Weiter', show);
       const nb = document.getElementById('sp-next');
       if (nb && nb.getBoundingClientRect().bottom > innerHeight) nb.scrollIntoView({ block: 'end', behavior: 'smooth' });

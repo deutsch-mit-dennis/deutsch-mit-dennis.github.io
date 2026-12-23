@@ -63,12 +63,14 @@
     id: 'memory', title: 'Wort-Memory', icon: '🃏', level: 'A1–A2',
     desc: 'Finde die Paare: Bild und Wort mit Artikel – in den Farben der, die, das.',
     intro: 'Decke immer zwei Karten auf und finde Bild und Wort, die zusammenpassen. Merk dir den Artikel: der (blau), die (rot), das (grün). Je weniger Züge und je schneller, desto mehr Punkte.',
+    calm: true,   // choice "with clock / without clock" on the rules page (the stopwatch starts with the first card, no ready card)
     optionsLabel: 'Thema',
     options: [{ id: 'essen', label: 'Essen & Trinken' }, { id: 'kleidung', label: 'Kleidung' }, { id: 'wohnung', label: 'Wohnung' },
       { id: 'koerper', label: 'Körper & Gesundheit' }, { id: 'arbeit', label: 'Arbeit & Berufe' }],
     start(api, opt) {
       const words = api.pick(THEMES[opt] || THEMES.essen, PAIRS);
       const cards = api.shuffle(words.flatMap((w, id) => [{ id, kind: 'pic', w }, { id, kind: 'word', w }]));
+      const later = api.after || ((ms, fn) => { const id = setTimeout(fn, ms); return { stop: () => clearTimeout(id) }; });   // stops in the automatic pause
       let open = [], moves = 0, found = 0, secs = 0, lock = false, done = false;
 
       api.el.innerHTML = `<p class="sp-memory-info"><span>Finde ${PAIRS} Paare: Bild + Wort</span><span>Paare: <b class="sp-memory-found">0</b> / ${PAIRS}</span></p>
@@ -93,7 +95,7 @@
         done = true; timer?.stop();
         const extra = Math.max(0, moves - PAIRS);
         const score = Math.max(0, Math.round(100 - extra * 3 - secs / 5));
-        api.feedback(true, `<b>Alle ${PAIRS} Paare gefunden!</b><span>${moves} Züge · ${mmss(secs)} Minuten</span>`);
+        api.feedback(true, `<b>Alle ${PAIRS} Paare gefunden!</b><span>${moves} Züge${api.calm ? '' : ` · ${mmss(secs)} Minuten`}</span>`);
         api.next('Ergebnis', () => api.finish({ score, max: 100 }));
       }
 
@@ -115,14 +117,14 @@
           api.el.querySelector('.sp-memory-found').textContent = found;
           api.hud({ progress: found / PAIRS, score: found });
           api.speak(`${a.w[1]} ${clean(a.w[2])}`);
-          if (found === PAIRS) setTimeout(end, 500);
+          if (found === PAIRS) later(500, end);
         } else {
           lock = true;
           pair.forEach(x => x.classList.add('is-miss'));
-          setTimeout(() => {
+          later(950, () => {
             pair.forEach(x => { x.classList.remove('is-open', 'is-miss'); x.setAttribute('aria-label', `Karte ${+x.dataset.n + 1}, verdeckt`); });
             lock = false;
-          }, 950);
+          });
         }
       });
     }

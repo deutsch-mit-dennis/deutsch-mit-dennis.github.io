@@ -74,10 +74,14 @@
     options: [{ id: 'A', label: 'A1–A2' }, { id: 'B', label: 'B1' }, { id: 'all', label: 'Alle' }],
     // timed game: the clock starts only after the learner taps "Los geht’s" (api.ready in spiele.js)
     start(api, opt) {
-      if (api.ready && !api._ready) return api.ready({ title: 'Der, die, das – Wisch!', text: 'Wisch die Karte zum richtigen Artikel. Du hast 60 Sekunden.', time: 60 }, () => this.start(api, opt));
+      if (api.ready && !api._ready) return api.ready({ title: 'Der, die, das – Wisch!', text: 'Wisch die Karte zum richtigen Artikel. Du hast 60 Sekunden.', calm: 'Wisch die Karte zum richtigen Artikel. 20 Karten, so viel Zeit, wie du brauchst.', time: 60 }, () => this.start(api, opt));
       const src = (window.DM_CHALLENGE && Array.isArray(window.DM_CHALLENGE.artikel) && window.DM_CHALLENGE.artikel.length) ? window.DM_CHALLENGE.artikel : FALLBACK;
       let pool = src.filter(x => x && x.w && /^(der|die|das)$/.test(x.a) && (opt === 'all' || !opt || x.lvl === opt));
       if (pool.length < 10) pool = src.filter(x => x && x.w && /^(der|die|das)$/.test(x.a));
+      if (api.practice) pool = api.practice;
+      const later = api.after || ((ms, fn) => { const id = setTimeout(fn, ms); return { stop: () => clearTimeout(id) }; });   // stops in the automatic pause
+      const total = api.practice ? pool.length : api.calm ? Math.min(20, pool.length) : 0;   // 0 = as many as possible until the time is up
+      const SEC = Math.max(60, api.practice ? total * 4 : 0);
       let deck = api.shuffle(pool), idx = 0, cur = null, score = 0, streak = 0, shown = 0, right = 0, bad = 0, busy = false, over = false;
       const wrong = [], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -98,6 +102,7 @@
 
       function deal() {
         if (over) return;
+        if (total && shown >= total) return end();
         if (idx >= deck.length) { deck = api.shuffle(pool); idx = 0; }
         cur = deck[idx++]; shown++;
         const fresh = card.cloneNode(false);
@@ -108,7 +113,7 @@
         card.innerHTML = `${pic ? `<span class="sp-artikel-pic" aria-hidden="true">${pic}</span>` : ''}<span class="sp-artikel-a" aria-hidden="true">?</span><span class="sp-artikel-w${cur.w.length > 11 ? ' is-long' : ''}" lang="de">${api.esc(cur.w)}</span>`;
         card.setAttribute('aria-label', `Welcher Artikel? ${cur.w}`);
         bindSwipe(card);
-        api.hud({ step: `Karte ${shown}` });
+        api.hud(total ? { step: `${shown} / ${total}`, progress: (shown - 1) / total } : { step: `Karte ${shown}` });
         busy = false;
       }
 
@@ -116,8 +121,8 @@
         if (busy || over || !cur) return;
         busy = true;
         const ok = a === cur.a, d = DIR[cur.a];
-        if (ok) { right++; streak++; score += streak >= 3 ? 2 : 1; } else { bad++; streak = 0; if (!wrong.some(x => x.w === cur.w)) wrong.push({ w: cur.w, correct: `${cur.a} ${cur.w}`, tip: cur.tip || '' });
-          if (window.DMFehler) DMFehler.add({ q: `Der, die oder das? ___ ${cur.w}`, a: `${cur.a} ${cur.w}`, opts: ['der', 'die', 'das'].map(x => `${x} ${cur.w}`), hint: cur.tip || '', src: 'Spiel: Der, die, das', level: cur.lvl === 'B' ? 'B1' : 'A1–A2' }); }
+        if (ok) { right++; streak++; score += streak >= 3 ? 2 : 1; } else { bad++; streak = 0; if (!wrong.some(x => x.w === cur.w)) wrong.push({ w: cur.w, correct: `${cur.a} ${cur.w}`, tip: cur.tip || '', task: cur });
+          if (window.DMFehler && !api.practice) DMFehler.add({ q: `Der, die oder das? ___ ${cur.w}`, a: `${cur.a} ${cur.w}`, opts: ['der', 'die', 'das'].map(x => `${x} ${cur.w}`), hint: cur.tip || '', src: 'Spiel: Der, die, das', level: cur.lvl === 'B' ? 'B1' : 'A1–A2' }); }
         api.hud({ score });
         comboEl.innerHTML = streak >= 3 ? `<b>🔥 Combo x2 · ${streak} richtig in Folge</b>` : streak > 0 ? `${streak} richtig in Folge` : '';
         api.el.querySelectorAll('.sp-artikel-btns .ch-opt').forEach(b => { b.classList.remove('is-right', 'is-wrong'); if (b.dataset.a === cur.a) b.classList.add('is-right'); else if (b.dataset.a === a) b.classList.add('is-wrong'); });
@@ -128,12 +133,15 @@
         api.feedback(ok, ok ? `<b>✓ ${api.esc(cur.a + ' ' + cur.w)}</b>` : `<b>Richtig: ${api.esc(cur.a + ' ' + cur.w)}</b>${cur.tip ? `<span>💡 ${api.esc(cur.tip)}</span>` : ''}`);
         hot(d);
         const wait = ok ? 260 : 900;
-        setTimeout(() => {
+        const fly = () => {
           if (over) return;
+          if (api.calm) api.clearFeedback();
           card.classList.remove('is-back'); card.classList.add('is-anim');
           card.style.transform = reduce ? '' : FLY[d]; card.style.opacity = '0';
-          setTimeout(() => { hot(null); api.el.querySelectorAll('.sp-artikel-btns .ch-opt').forEach(b => b.classList.remove('is-right', 'is-wrong')); deal(); }, reduce ? 200 : 320);
-        }, wait);
+          later(reduce ? 200 : 320, () => { hot(null); api.el.querySelectorAll('.sp-artikel-btns .ch-opt').forEach(b => b.classList.remove('is-right', 'is-wrong')); deal(); });
+        };
+        if (api.calm && !ok) api.next('Weiter', fly, { keep: true });   // time to read the tip
+        else later(wait, fly);
       }
 
       function bindSwipe(el) {
@@ -171,11 +179,13 @@
       };
       document.addEventListener('keydown', onKey);
 
-      api.timer(60, rest => api.hud({ time: rest, progress: (60 - rest) / 60 }), () => {
-        over = true;
+      function end() {
+        if (over) return;
+        over = true; clock?.stop();
         document.removeEventListener('keydown', onKey);
-        api.finish({ score, max: 0, rate: right + bad >= 3 ? right / (right + bad) : null, wrong: wrong.map(({ correct, tip }) => ({ correct, tip })) });
-      });
+        api.finish({ score, max: 0, rate: right + bad >= (total ? 1 : 3) ? right / (right + bad) : null, wrong: wrong.map(({ correct, tip, task }) => ({ correct, tip, task })) });
+      }
+      const clock = api.timer(SEC, rest => api.hud({ time: rest, ...(total ? {} : { progress: (SEC - rest) / SEC }) }), end);
       deal();
     }
   });
