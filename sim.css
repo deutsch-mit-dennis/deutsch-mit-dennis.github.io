@@ -198,8 +198,9 @@
 .sim-week h3{margin:0}
 .sim-cta{margin:26px 0 16px}
 /* Toast */
-.sim-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;z-index:999;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:12px;background:var(--dm-ink);color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;pointer-events:none;text-align:center}
+.sim-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;z-index:2147483001;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:12px;background:var(--dm-ink);color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;pointer-events:none;text-align:center}
 .sim-toast.on{opacity:1;transform:translate(-50%,0)}
+.sim-asking .sim-toast{top:8px;bottom:auto}
 @media (max-width:380px){.sim-bar{flex-wrap:wrap;row-gap:4px}.sim-bar-t{flex:1 1 100%}.sim-bar-t small{display:none}.sim-bar-t b{-webkit-line-clamp:1;overflow-wrap:normal;word-break:normal}}
 @media print{.sim-bar,.sim-chips,.sim-end{display:none!important}}
 
@@ -262,9 +263,18 @@
 .sim-pausebtn{flex:0 0 auto;min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 .sim-pausebtn:hover,.sim-pausebtn:focus-visible{background:rgba(255,255,255,.22)}
 .sim-pausebox{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(23,32,54,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.sim-pausecard{max-width:440px;width:100%;text-align:center;background:var(--dm-surface,#fff);margin:0}
+.sim-pausecard{max-width:440px;max-height:100%;overflow:auto;width:100%;text-align:center;background:var(--dm-surface,#fff);margin:0}
 .sim-pausecard h2{margin:.2em 0}
 .sim-pausecard .dm-btn{min-height:48px;min-width:180px;margin-top:8px}
+.sim-askcard{overflow:auto;outline:0;display:flex;flex-direction:column;padding:18px}
+.sim-askcard>*{flex:none}
+.sim-askcard p{margin:4px 0}
+.sim-askcard ul{flex:0 1 auto;min-height:104px;overflow:auto;list-style:none;margin:10px 0 4px;padding:0 0 4px;display:grid;gap:6px}
+.sim-askcard li button{width:100%;min-height:48px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;align-items:baseline;text-align:left;font:inherit;color:inherit;background:none;border:1px solid var(--dm-line);border-radius:12px;cursor:pointer}
+.sim-askcard li span{color:var(--dm-muted)}
+.sim-askcard .dm-btn{width:100%}
+@media (max-height:420px) and (min-width:480px){.sim-askcard{max-width:640px;flex-flow:row wrap;justify-content:center;gap:0 10px;padding:12px 16px}.sim-askcard h2,.sim-askcard p,.sim-askcard ul{width:100%}.sim-askcard p{margin:2px 0}.sim-askcard ul{min-height:0;max-height:78px;margin:6px 0 2px}.sim-askcard .dm-btn{width:auto;flex:1 1 40%;min-width:0;margin-top:4px}}
+.sim-reslink{display:inline-flex;align-items:center;min-height:44px}
 .sim-pausenote{display:block;margin-top:6px;font-size:.9em}
 @media (max-width:560px){.sim-pausebtn{min-width:40px;min-height:40px;font-size:16px;padding:0}}
 

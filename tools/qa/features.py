@@ -12,9 +12,11 @@
              Lücken-Lied (all gaps of a song), Verben „Wo? oder Wohin?“, language bar hint, no horizontal overflow
   lesebuch   level filter on the shelf; one riddle chapter per book "Fundbüro Gleis 9": text behind the riddle is not on the
              page, wrong/right answer, keyboard, reload, back button, "Weiterlesen" without an answer, all exercises
+  simulation model test: question before handing in (what is missing, jump there), finished results open again after
+             another exam and a reload, self-rating goes to the right result, time up while the question is open
 Every check also fails on JS errors / console errors on the way.
 
-Usage (site served on :8765):  py -X utf8 tools/qa/features.py [laute diktat hoeren slowlist spiele heute lesebuch]
+Usage (site served on :8765):  py -X utf8 tools/qa/features.py [laute diktat hoeren slowlist spiele heute lesebuch simulation]
 Results: qa-out/features.json; exit code 1 when a check failed."""
 import json, os, re, subprocess, sys, time
 try:
@@ -355,7 +357,85 @@ def t_lesebuch(run):
     run.done("lesebuch", pg, prob, f"Niveau-Filter, 4 Bücher: Rätsel, Neu laden, Zurück, Weiterlesen, {n_ex} Übungen")
 
 
-TESTS = {"laute": t_laute, "diktat": t_diktat, "hoeren": t_hoeren, "slowlist": t_slowlist, "spiele": t_spiele, "heute": t_heute, "lesebuch": t_lesebuch}
+def t_simulation(run):
+    """Model test DTZ + LiD: question before handing in, results can be opened again, ratings go to the right result."""
+    pg, prob = run.page(), []
+    pg.set_default_timeout(8000)
+    def want(c, msg):
+        if not c: prob.append(msg)
+    sim = lambda: pg.evaluate("JSON.parse(JSON.stringify(DM.store.sim))")
+    def start(tid, g):
+        go(pg, f"#simulation/{tid}"); pg.wait_for_selector(f'[data-start="{g}"]')
+        pg.click(f'[data-start="{g}"]'); pg.click("#sim-c-free"); pg.wait_for_selector("#sim-submit2"); pg.wait_for_timeout(300)
+    small = "[...document.querySelectorAll('#sim-ask button')].filter(b=>b.offsetHeight<44).length"
+    # 1. written part: one right, one wrong answer, the rest open
+    start("dtz", "written")
+    pg.evaluate("window.__it=DM.sim.prepare(SIM.dtz).sections.flatMap(s=>s.parts).flatMap(p=>p.items||[])")
+    a1, a2 = pg.evaluate("[__it[0].a, __it[1].a ? 0 : 1]")
+    pg.click(f'.sim-opt[data-n="1"][data-i="{a1}"]'); pg.click(f'.sim-opt[data-n="2"][data-i="{a2}"]')
+    want("Ein Text ist noch leer" in pg.inner_text("#sim-open"), "Zeile am Ende nennt den leeren Text nicht")
+    pg.click("#sim-submit"); pg.wait_for_selector("#sim-ask")
+    txt = pg.inner_text("#sim-ask")
+    want("Schreiben" in txt and "noch kein Text" in txt and "ohne Antwort" in txt and "nichts beantwortet" in txt, "Frage vor der Abgabe unvollständig: " + txt[:120])
+    want(pg.evaluate(small) == 0, "Knöpfe in der Frage unter 44 px")
+    want(pg.evaluate("(()=>{const r=document.querySelector('#sim-ask-go').getBoundingClientRect();return r.bottom<=innerHeight&&r.top>=0})()"), "Trotzdem abgeben ist nicht im Bild")
+    want("Uhr läuft" not in txt, "Uhr-Hinweis ohne Uhr")
+    for w, h in ((568, 320), (640, 300), (844, 340), (320, 480)):   # phone held sideways: both buttons can be reached and tapped
+        pg.set_viewport_size({"width": w, "height": h})
+        for b in ("#sim-ask-back", "#sim-ask-go"):
+            try: pg.click(b, trial=True, timeout=2000)
+            except Exception: prob.append(f"{b} bei {w}×{h} nicht antippbar")
+    pg.set_viewport_size({"width": 360, "height": 780})
+    pg.click("#sim-ask-h")   # tap on plain text: Escape must still work
+    pg.keyboard.press("Escape")
+    want(pg.locator("#sim-ask").count() == 0 and pg.evaluate("!document.querySelector('main').inert && document.activeElement.id") == "sim-submit", "Escape schließt nicht sauber")
+    pg.click("#sim-submit2"); pg.click("#sim-ask [data-miss] >> nth=1")
+    want(pg.evaluate("document.activeElement.closest('.sim-item')?.dataset.item") == "3", "Sprung zur ersten offenen Aufgabe")
+    pg.click("#sim-submit2"); pg.locator("#sim-ask [data-miss]").first.click()
+    want(pg.evaluate("document.activeElement.matches('[data-w]')"), "Sprung zum Schreiben")
+    pg.keyboard.type("Liebe Frau Muster, vielen Dank."); pg.wait_for_timeout(200)
+    pg.click("#sim-submit"); want("erst 5 Wörter" in pg.inner_text("#sim-ask"), "kurzer Text wird nicht genannt")
+    pg.click("#sim-ask-go"); pg.wait_for_selector("#sim-sum"); pg.wait_for_timeout(300)
+    # 2. oral part afterwards: nothing to ask, two taps hand in
+    start("dtz", "oral")
+    pg.click("#sim-submit2"); want(pg.locator("#sim-ask").count() == 0, "mündlich: Frage, obwohl nichts prüfbar ist")
+    go(pg, "#simulation/dtz"); want(pg.locator(".sim-startcard a.sim-reslink").count() == 1, "Ergebnis fehlt, während die mündliche Prüfung läuft")
+    pg.click(".sim-startcard a.sim-reslink"); pg.wait_for_selector("#sim-sum")
+    pg.click("#sim-again"); pg.wait_for_timeout(500)
+    want(sim()["dtz"]["mode"] == "oral" and not sim()["dtz"]["done"] and pg.evaluate("location.hash") == "#simulation/dtz", "laufende Prüfung ging beim Zurückblicken verloren")
+    go(pg, "#simulation/dtz/run"); pg.click("#sim-submit2"); pg.click("#sim-submit2"); pg.wait_for_selector("#sim-sum"); pg.wait_for_timeout(300)
+    # 3. reload, open the written result again, rate the text
+    go(pg, "#simulation/dtz"); pg.reload(); pg.wait_for_selector(".sim-startcard a.sim-reslink")
+    want(pg.locator(".sim-startcard a.sim-reslink").count() == 2 and pg.locator(".sim-hist a.sim-reslink").count() == 2, "Links zu beiden Ergebnissen fehlen")
+    want(pg.evaluate("[...document.querySelectorAll('.sim-reslink')].every(a=>a.offsetHeight>=44)"), "Ergebnis-Link unter 44 px")
+    before = sim()["dtz_hist"]
+    pg.locator(".sim-startcard a.sim-reslink").first.click(); pg.wait_for_selector("#sim-sum"); pg.wait_for_timeout(300)
+    want("Abgegeben am" in pg.inner_text(".dm-lead") and "Liebe Frau Muster" in pg.input_value(".sim-yours textarea"), "altes Ergebnis ohne Datum oder Text")
+    want(pg.locator(".sim-item.rv-ok").count() == 1 and pg.locator('[data-item="2"] .is-wrong').count() == 1, "alte Antworten falsch angezeigt")
+    pg.locator("[data-rate]").first.check(); pg.wait_for_timeout(200)
+    h = json.loads(pg.evaluate("JSON.stringify(DM.store.sim.dtz_hist)"))
+    want(h[0]["sk"] != before[0]["sk"] and h[1] == before[1], "Bewertung landet beim falschen Ergebnis")
+    pg.reload(); pg.wait_for_selector("[data-rate]"); want(pg.locator("[data-rate]").first.is_checked(), "Bewertung nach Neuladen weg")
+    # 4. LiD with clock: the question does not stop the clock; time up closes it and hands in
+    go(pg, "#simulation/lid"); pg.click('[data-start="written"]'); pg.click("#sim-c-clock"); pg.wait_for_selector("#sim-submit")
+    pg.click("#sim-submit"); want("Uhr läuft weiter" in pg.inner_text("#sim-ask"), "Uhr-Hinweis fehlt")
+    pg.evaluate("DM.store.sim.lid.left = 62"); pg.wait_for_selector("#sim-toast.on", timeout=5000); pg.wait_for_timeout(400)
+    over = "(()=>{const t=document.querySelector('#sim-toast').getBoundingClientRect();return [...document.querySelectorAll('#sim-ask .dm-btn')].some(b=>{const r=b.getBoundingClientRect();return t.bottom>r.top&&t.top<r.bottom})})()"
+    for w, h in ((320, 568), (360, 640), (568, 320), (1280, 800)):
+        pg.set_viewport_size({"width": w, "height": h}); want(not pg.evaluate(over), f"Zeitwarnung liegt bei {w}×{h} auf einem Knopf")
+    pg.set_viewport_size({"width": 360, "height": 780})
+    pg.evaluate("DM.store.sim.lid.left = 1"); pg.wait_for_selector("#sim-sum", timeout=6000)
+    want(pg.locator("#sim-ask").count() == 0 and not pg.evaluate("document.querySelector('main').inert"), "Frage bleibt nach Ablauf der Zeit stehen")
+    # 5. LiD complete: no question, second tap hands in
+    start("lid", "written")
+    for i in range(1, 34): pg.click(f'.sim-opt[data-n="{i}"][data-i="0"]')
+    want("Alle Aufgaben beantwortet" in pg.inner_text("#sim-open"), "Zeile am Ende: alles beantwortet")
+    pg.click("#sim-submit2"); want(pg.locator("#sim-ask").count() == 0, "Frage, obwohl alles beantwortet ist")
+    pg.click("#sim-submit2"); pg.wait_for_selector("#sim-sum")
+    run.done("simulation", pg, prob, "Frage vor der Abgabe, Ergebnis wieder öffnen, Bewertung, Zeit um, LiD")
+
+
+TESTS = {"laute": t_laute, "diktat": t_diktat, "hoeren": t_hoeren, "slowlist": t_slowlist, "spiele": t_spiele, "heute": t_heute, "lesebuch": t_lesebuch, "simulation": t_simulation}
 
 
 def main():

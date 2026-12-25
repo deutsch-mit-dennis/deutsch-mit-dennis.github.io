@@ -46,6 +46,20 @@
     const d = (store().done ||= {})[id] ||= {};
     (mode === 'full' ? ['written', 'oral'] : [mode]).forEach(m => { d[m] = Date.now(); });
   }
+  /* Finished runs stay readable: the last one of each kind is kept when the next exam starts.
+     The newest run lives in store()[id], older ones in store()[id + '_res'][mode]. */
+  const RES = { written: 'schriftlich', oral: 'muendlich', full: 'teil-fuer-teil', single: 'einzeln' };
+  function keepResult(id) { const st = store()[id]; if (st?.done && RES[st.mode]) (store()[id + '_res'] ||= {})[st.mode] = st; }
+  const finishedRun = (id, mode) => { const st = store()[id]; return st?.done && st.mode === mode ? st : store()[id + '_res']?.[mode] || null; };
+  // same run? older entries have no exact time stamp in common, they were written within milliseconds
+  const sameRun = (h, st) => !!st?.finished && Math.abs(st.finished - h.date) < 2000;
+  /* address of the full result behind a line of the history ('' = answers are not stored any more) */
+  function resultHref(id, h) {
+    if (!h) return '';
+    if (/^paper/.test(h.mode || '')) return sameRun(h, store()[id + '_paper']) ? `#simulation/${id}/ergebnis-papier` : '';
+    const mode = h.mode || (h.single ? 'single' : 'full');
+    return sameRun(h, finishedRun(id, mode)) ? `#simulation/${id}/ergebnis/${RES[mode]}` : '';
+  }
   const infoLink = id => `<p class="sim-infolink"><a href="#pruefungsinfo${id ? '/' + base(id) : ''}">Prüfungsinfos: Dauer, Punkte, Anmeldung →</a></p>`;
   const PREP = ['telc-b1', 'telc-b2', 'dtb-b1', 'dtb-b2'];
   /* Paper practice: PDFs + listening MP3 (built by tools/pdf/build_sim_pdf.py and tools/sim/build_listening_mp3.py) */
@@ -335,7 +349,7 @@
       return `<div class="sim-startcard dm-card"><h3>${GROUP[g].ic} ${id === 'lid' ? 'Test „Leben in Deutschland“' : GROUP[g].name}</h3>
         <p class="sim-startmin">⏱ <b>${mins} Minuten</b>${prep ? ` <span>(davon ${prep} Min. Vorbereitung)</span>` : ''}</p>
         <ul>${idx.map(i => `<li>${e(ex.sections[i].title)} <span>· ${ex.sections[i].minutes}${ex.sections[i].prepMinutes ? ` + ${ex.sections[i].prepMinutes}` : ''} Min.</span></li>`).join('')}</ul>
-        ${last ? `<p class="dm-small">Zuletzt: <b>${last.pct} %</b> am ${new Date(last.date).toLocaleDateString('de-DE')}</p>` : ''}
+        ${last ? `<p class="dm-small">Zuletzt: <b>${last.pct} %</b> am ${new Date(last.date).toLocaleDateString('de-DE')}${resultHref(id, last) ? `<br><a class="sim-reslink" href="${resultHref(id, last)}">Ergebnis und Fehler ansehen</a>` : ''}</p>` : ''}
         ${running && st.mode === g ? `<a class="dm-btn" href="#simulation/${id}/run">▶ Fortsetzen · ${leftTxt(st)}</a><p class="dm-small sim-startnote">Angefangen – deine Antworten sind gespeichert.</p>`
         : parked && parked.mode === g ? `<button type="button" class="dm-btn" data-unpark>▶ Fortsetzen · ${leftTxt(parked)}</button><p class="dm-small sim-startnote">Angefangen und pausiert – deine Antworten sind gespeichert.</p>`
         : `<button type="button" class="dm-btn" data-start="${g}" aria-haspopup="true">▶ ${id === 'lid' ? 'Test' : GROUP[g].name} starten</button>${running ? `<p class="dm-small sim-startnote">Angefangen: ${e(runTitle)} (${leftTxt(st)}). Sie wird pausiert und bleibt gespeichert – du kannst sie danach fortsetzen.</p>` : ''}`}
@@ -364,7 +378,7 @@
         <button type="button" class="dm-btn dm-btn-quiet" id="sim-go">▶ Ganze Prüfung Teil für Teil (${e(m.total)})</button>
         <ol class="sim-steps">${rows}</ol></details>` : ''}
       ${PREP.includes(base(id)) ? `<div class="dm-row sim-start"><a class="dm-btn dm-btn-quiet" href="#vorbereitung/${base(id)}">Gezielte Vorbereitung</a></div>` : ''}
-      ${hist.length ? `<section class="dm-card"><h2>Deine Ergebnisse</h2><ul class="sim-hist">${hist.slice(-6).reverse().map(h => `<li><span>${new Date(h.date).toLocaleDateString('de-DE')}</span><span class="sim-hmode">${e(modeLabel(h.mode || (h.single ? 'single' : 'full')))}${h.noClock ? ' · ohne Uhr' : ''}</span><b>${h.pct} %</b><span>${h.pass === true ? '✓ bestanden' : h.pass === false && (h.mode === 'full' || !h.mode) && !h.single ? '✗ noch nicht bestanden' : ''}</span></li>`).join('')}</ul></section>` : ''}
+      ${hist.length ? `<section class="dm-card"><h2>Deine Ergebnisse</h2><ul class="sim-hist">${hist.slice(-6).reverse().map(h => `<li><span>${new Date(h.date).toLocaleDateString('de-DE')}</span><span class="sim-hmode">${e(modeLabel(h.mode || (h.single ? 'single' : 'full')))}${h.noClock ? ' · ohne Uhr' : ''}</span><b>${h.pct} %</b><span>${h.pass === true ? '✓ bestanden' : h.pass === false && (h.mode === 'full' || !h.mode) && !h.single ? '✗ noch nicht bestanden' : ''}</span>${resultHref(id, h) ? `<a class="sim-reslink" href="${resultHref(id, h)}" aria-label="Ergebnis vom ${new Date(h.date).toLocaleDateString('de-DE')} ansehen (${e(modeLabel(h.mode || (h.single ? 'single' : 'full')))})">Ansehen</a>` : ''}</li>`).join('')}</ul></section>` : ''}
       ${id === 'lid' ? (window.LID_QUELLE_HTML || '') + (window.LID_WARUM ? '<p class="dm-small">Erklärungen: Deutsch mit Dennis – nicht vom BAMF.</p>' : '') : '<p class="dm-small">Eigene Übungsaufgaben im Stil der Prüfung – keine offiziellen Aufgaben.</p>'}`, 'sim-page');
     /* Already finished this model test? Offer the next new one first – repeating is still possible. */
     const startOrAsk = (mode, noClock) => {
@@ -440,6 +454,7 @@
   function park(id) {
     const st = store()[id];
     if (st && !st.done) { st.paused = true; store()[id + '_park'] = st; }
+    keepResult(id);
     delete store()[id];
   }
   /* replace: from a direct start link (#simulation/<id>/schriftlich) – "back" must not land on the start link again */
@@ -447,6 +462,7 @@
   function unpark(id, replace) {
     const p = store()[id + '_park']; if (!p) return;
     const st = store()[id];
+    keepResult(id);
     delete store()[id + '_park'];
     if (st && !st.done) { st.paused = true; store()[id + '_park'] = st; }
     store()[id] = p; save();
@@ -487,7 +503,7 @@
     else { st.phase = 'work'; st.left = workMin(s, st) * 60; }
   }
   let timer = null, lastTick = 0, cur = null;
-  function stopAll() { clearInterval(timer); timer = null; stopAudio(); stopRec(); cur = null; $('#sim-pausebox')?.remove(); main()?.removeAttribute('inert'); }
+  function stopAll() { clearInterval(timer); timer = null; stopAudio(); stopRec(); cur = null; closeAsk(); $('#sim-pausebox')?.remove(); main()?.removeAttribute('inert'); }
   window.addEventListener('hashchange', () => {
     if (cur && !/^#simulation\/[^/]+\/run/.test(location.hash)) { save(); stopAll(); }
     stopAudio();
@@ -657,14 +673,14 @@
   }
   function finishSection() {
     const { id, ex, st } = cur;
-    stopAudio(); stopRec();
+    stopAudio(); stopRec(); closeAsk();
     st.k = isBlock(st) ? st.secs.length : st.k + 1;
     if (st.k >= st.secs.length) {
       st.done = true; st.finished = Date.now();
       markDone(id, st.mode);
       const r = score(ex, st);
       const hist = store()[id + '_hist'] ||= [];
-      hist.push({ date: Date.now(), mode: st.mode, noClock: !!st.noClock, pauses: st.pauses || 0, pct: r.pct, pass: r.verdict ? (r.verdict.pass ?? null) : null, single: st.mode === 'single', sk: skMap(r.sk) });
+      hist.push({ date: st.finished, mode: st.mode, noClock: !!st.noClock, pauses: st.pauses || 0, pct: r.pct, pass: r.verdict ? (r.verdict.pass ?? null) : null, single: st.mode === 'single', sk: skMap(r.sk) });
       if (hist.length > 20) hist.splice(0, hist.length - 20);
       save(); clearInterval(timer); cur = null;
       if (st.mode !== 'single' && !handedInEmpty(ex, st)) { try { window.DMKurs?.complete?.('simulation/' + id); } catch { /* the course is optional here */ } }
@@ -673,27 +689,85 @@
     }
     st.phase = 'break'; save(); clearInterval(timer); draw();
   }
+  /* parts on the page with the id suffix of their <section id="sim-p…"> */
+  function partList() {
+    const { ex, st } = cur;
+    return isBlock(st) ? st.secs.flatMap(si => ex.sections[si].parts.map((p, pi) => [p, `${si}-${pi}`])) : secParts(ex.sections[st.secs[st.k]], st).map((p, pi) => [p, String(pi)]);
+  }
+  /* What is still missing: unanswered tasks, empty or very short texts. Speaking cannot be checked. */
+  function missing() {
+    const { st } = cur;
+    return partList().flatMap(([p, k]) => {
+      const its = p.items || [], open = its.filter(it => st.ans[it._n] == null);
+      if (open.length) return [{ p, k, open: open.length, n: open[0]._n, text: open.length === its.length ? 'noch nichts beantwortet' : `${open.length} Aufgabe${open.length === 1 ? '' : 'n'} ohne Antwort` }];
+      if (p.kind !== 'write') return [];
+      const w = words(st.write[p._key]?.text);
+      if (!w) return [{ p, k, empty: true, text: 'noch kein Text' }];
+      return p.minWords && w < p.minWords * 0.5 ? [{ p, k, text: `erst ${w} ${w === 1 ? 'Wort' : 'Wörter'} (${p.minStrict ? 'mindestens' : 'Richtwert ca.'} ${p.minWords})` }] : [];
+    });
+  }
   function counts() {
     if (!cur) return;
-    const { ex, st } = cur;
-    const list = isBlock(st) ? st.secs.flatMap(si => ex.sections[si].parts.map((p, pi) => [p, `${si}-${pi}`])) : secParts(ex.sections[st.secs[st.k]], st).map((p, pi) => [p, String(pi)]);
-    let open = 0;
-    list.forEach(([p, k]) => {
-      const its = p.items || []; const done = its.filter(it => st.ans[it._n] != null).length; open += its.length - done;
-      const el = $(`[data-count="${k}"]`);
-      if (el) el.textContent = its.length ? ` ${done}/${its.length}` : p.kind === 'write' ? ` ${words(st.write[p._key]?.text)} W.` : '';
+    const { st } = cur;
+    partList().forEach(([p, k]) => {
+      const its = p.items || [], el = $(`[data-count="${k}"]`);
+      if (el) el.textContent = its.length ? ` ${its.filter(it => st.ans[it._n] != null).length}/${its.length}` : p.kind === 'write' ? ` ${words(st.write[p._key]?.text)} W.` : '';
     });
-    const o = $('#sim-open'); if (o) o.textContent = open ? `Noch ${open} Aufgabe${open === 1 ? '' : 'n'} ohne Antwort.` : st.phase === 'prep' ? '' : 'Alle Aufgaben beantwortet.';
+    const o = $('#sim-open'); if (!o) return;
+    if (st.phase === 'prep') { o.textContent = ''; return; }
+    const miss = missing(), open = miss.reduce((a, x) => a + (x.open || 0), 0), empty = miss.filter(x => x.empty).length;
+    o.textContent = [open ? `Noch ${open} Aufgabe${open === 1 ? '' : 'n'} ohne Antwort.` : '', empty ? (empty === 1 ? 'Ein Text ist noch leer.' : `${empty} Texte sind noch leer.`) : ''].filter(Boolean).join(' ')
+      || (miss.length ? (miss.length === 1 ? 'Dein Text ist noch sehr kurz.' : 'Deine Texte sind noch sehr kurz.') : partList().some(([p]) => p.items?.length || p.kind === 'write') ? 'Alle Aufgaben beantwortet.' : '');
+  }
+  function closeAsk(back) {
+    const box = $('#sim-ask'); if (!box) return;
+    box.remove(); main()?.removeAttribute('inert'); document.body.classList.remove('sim-asking');
+    if (back) back.focus({ preventScroll: true });
+  }
+  /* Something is missing: say what, offer the way there. The clock keeps running, as in the exam. */
+  function askSubmit(miss, btn) {
+    closeAsk();
+    const box = document.createElement('div');
+    box.id = 'sim-ask'; box.className = 'sim-pausebox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'sim-ask-h');
+    const short = miss.every(x => !x.open && !x.empty), one = miss.length === 1;   // short: only texts that are too short
+    const head = !short ? 'Es fehlt noch etwas' : one ? 'Dein Text ist noch sehr kurz' : 'Deine Texte sind noch sehr kurz';
+    const lead = `${short ? 'Für einen sehr kurzen Text gibt es nur wenige Punkte.' : 'Ohne Antwort gibt es keinen Punkt.'} ${one ? 'Tippe unten auf den Teil, dann kommst du direkt dorthin.' : 'Tippe auf einen Teil, dann kommst du direkt dorthin.'}`;
+    box.innerHTML = `<div class="sim-pausecard sim-askcard dm-card" tabindex="-1"><h2 id="sim-ask-h">${head}</h2>
+      <p>${lead}</p>
+      <ul>${miss.map((x, i) => `<li><button type="button" data-miss="${i}"><b>${e(x.p.title.replace(/:.*$/, ''))}</b><span>${e(x.text)}</span></button></li>`).join('')}</ul>
+      ${cur.st.noClock ? '' : '<p class="dm-small">Die Uhr läuft weiter.</p>'}
+      <button type="button" class="dm-btn" id="sim-ask-back">Weiter bearbeiten</button>
+      <button type="button" class="dm-btn dm-btn-quiet" id="sim-ask-go">Trotzdem abgeben</button></div>`;
+    document.body.append(box); document.body.classList.add('sim-asking');   // time warning moves to the top, away from the buttons
+    main()?.setAttribute('inert', '');
+    $('#sim-ask-back').onclick = () => closeAsk(btn);
+    $('#sim-ask-go').onclick = () => { closeAsk(); if (cur) finishSection(); };
+    $$('[data-miss]', box).forEach(b => { b.onclick = () => {
+      const x = miss[+b.dataset.miss], sec = $('#sim-p' + x.k);
+      closeAsk();
+      const item = x.n != null ? sec?.querySelector(`[data-item="${x.n}"]`) : null, field = item ? item.querySelector('button,select') : sec?.querySelector('textarea');
+      (item || field || sec)?.scrollIntoView({ block: 'center' });
+      field?.focus({ preventScroll: true });
+    }; });
+    box.onkeydown = ev => {
+      if (ev.key === 'Escape') { ev.preventDefault(); closeAsk(btn); return; }
+      if (ev.key !== 'Tab') return;
+      const all = $$('button', box), first = all[0], last = all[all.length - 1];
+      if (ev.shiftKey && (document.activeElement === first || !all.includes(document.activeElement))) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    };
+    $('#sim-ask-back').focus({ preventScroll: true });
   }
   function bindRun() {
     const m = main();
     const submit = btn => {
       const { st } = cur;
       if (st.phase === 'prep') { endPrep(); return; }
-      const open = $$('.sim-item', m).filter(el => cur.st.ans[el.dataset.item] == null).length;
+      const miss = missing();
+      if (miss.length) { askSubmit([...miss.filter(x => x.empty), ...miss.filter(x => !x.empty)], btn); return; }   // empty texts first: they cost the most points
       if (!btn.dataset.sure) {
         const btns = $$('#sim-submit,#sim-submit2'), old = btns.map(b => b.textContent);
-        btns.forEach(b => { b.dataset.sure = 1; b.textContent = open ? `Wirklich abgeben? ${open} offen` : 'Wirklich abgeben?'; b.classList.add('dm-btn-sun'); });
+        btns.forEach(b => { b.dataset.sure = 1; b.textContent = 'Wirklich abgeben?'; b.classList.add('dm-btn-sun'); });
         setTimeout(() => btns.forEach((b, i) => { if (!b.isConnected) return; delete b.dataset.sure; b.textContent = old[i]; b.classList.remove('dm-btn-sun'); }), 5000);
         return;
       }
@@ -772,6 +846,7 @@
 
   /* ---------- Sprechen ---------- */
   const recs = {}, recTexts = {};
+  const recId = (id, st, key) => `${id || ''}-${st?.started || ''}-${key}`;   // a recording belongs to one run of one test
   let recorder = null, recKey = null, recChunks = [], recMit = null;
   function stopRec() { try { recorder?.state === 'recording' && recorder.stop(); } catch {} }
   function bindMit(box) {
@@ -796,7 +871,7 @@
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { toast('Kein Zugriff auf das Mikrofon.'); return; }
     recChunks = []; recKey = key;
     recorder = new MediaRecorder(stream);
-    const tid = (cur?.id || '') + key; recTexts[tid] = { fin: '', live: '' }; let recOn = true;
+    const tid = recId(cur?.id, cur?.st, key); recTexts[tid] = { fin: '', live: '' }; let recOn = true;
     const showMit = () => { const b = $(`[data-mitbox="${key}"]`); if (b) { b.innerHTML = mitBox(tid, !recOn); bindMit(b); } };
     try { recMit?.stop(); } catch {}
     recMit = window.DMMitschrift?.start((fin, live) => { const T = recTexts[tid]; if (T.busy || T.whisperDone) return; T.fin = fin; T.live = recOn ? live : ''; showMit(); }) || null;
@@ -810,7 +885,7 @@
       if (window.DMMitschrift?.whisper) { T.busy = true; window.DMMitschrift.whisper(blob).then(w => { if (w && !T.edited) { T.fin = w; T.whisperDone = true; delete T.edit; } }).catch(() => {}).finally(() => { T.busy = false; showMit(); }); }
       showMit();
       const url = URL.createObjectURL(blob);
-      recs[(cur?.id || '') + key] = url;
+      recs[tid] = url;
       const box = $(`[data-recbox="${key}"]`);
       if (box) box.innerHTML = `<audio controls src="${url}"></audio>`;
       $$(`.sim-recbtn[data-rec="${key}"]`).forEach(b => { b.textContent = '🎙 Neu aufnehmen'; b.classList.remove('is-rec'); });
@@ -821,7 +896,7 @@
   function speakHTML(p, st, isPrep, withNotes = false) {
     const key = p._key, n = st.prompt[key] || 0, total = (p.prompts || []).length;
     const canRec = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
-    const url = recs[(cur?.id || '') + key];
+    const url = recs[recId(cur?.id, st, key)];
     const notes = `<label class="sim-wlabel" for="n-${key}">Deine Notizen (Stichpunkte)</label><textarea id="n-${key}" class="sim-textarea sim-notes" data-notes="${key}" rows="4">${e(st.notes[key] || '')}</textarea>`;
     const photo = p.img ? `<figure class="sim-photo"><img src="${e(p.img.src)}?v=${V}" alt="${e(p.img.alt)}" width="1536" height="1024"><figcaption>KI-erstelltes Übungsbild</figcaption></figure>` : '';
     return `${photo}<div class="sim-taskcard">${para(p.task)}</div>${materialHTML(p)}${withNotes && !isPrep ? notes : ''}
@@ -829,7 +904,7 @@
         : `${st.notes[key] && !withNotes ? `<details class="sim-det"><summary>Deine Notizen</summary><p class="sim-pre">${e(st.notes[key])}</p></details>` : ''}
         ${total ? `<div class="sim-prompts"><button type="button" class="dm-btn dm-btn-quiet sim-ask" data-key="${key}" ${n >= total ? 'disabled' : ''}>${n === 0 ? '▶ Gespräch beginnen' : n >= total ? 'Alle Fragen gestellt' : `▶ Nächste Äußerung (${n + 1}/${total})`}</button><p class="sim-said" data-said="${key}">${n ? `<b>Gesprächspartner/in:</b> ${e(p.prompts[n - 1])}` : 'Die Prüferin oder deine Partnerin spricht. Antworte laut.'}</p></div>` : ''}
         <div class="sim-recrow">${canRec ? `<button type="button" class="dm-btn dm-btn-quiet sim-recbtn" data-rec="${key}">${url ? '🎙 Neu aufnehmen' : '🎙 Mich aufnehmen'}</button>` : '<span class="dm-small">Aufnehmen ist in diesem Browser nicht möglich.</span>'}<span data-recbox="${key}">${url ? `<audio controls src="${url}"></audio>` : ''}</span></div>${canRec && !url ? '<p class="dm-small sim-recnote">🔒 Beim Aufnehmen wandelt dein Browser die Sprache in Text um (Chrome/Edge: über Google bzw. Microsoft). Danach geht die Aufnahme zur genaueren Erkennung an meinen Server und wird nicht gespeichert. <a href="/datenschutz/">Mehr im Datenschutz</a></p>' : ''}
-        <div class="sim-mit" data-mitbox="${key}">${url ? mitBox((cur?.id || '') + key, true) : ''}</div>`}
+        <div class="sim-mit" data-mitbox="${key}">${url ? mitBox(recId(cur?.id, st, key), true) : ''}</div>`}
       ${p.redemittel?.length ? `<details class="sim-det"><summary>Hilfe: Redemittel</summary><ul class="sim-chiplist">${p.redemittel.map(r => `<li>${e(r)}</li>`).join('')}</ul></details>` : ''}`;
   }
   function askNext(btn) {
@@ -997,10 +1072,10 @@
     return out;
   }
 
-  async function result(id, paper = false) {
+  async function result(id, paper = false, mode = '') {
     let ex;
     try { ex = await load(id); } catch { return failPage(); }
-    const st = store()[paper ? id + '_paper' : id];
+    const st = mode ? finishedRun(id, mode) : store()[paper ? id + '_paper' : id];
     if (!st) { location.replace(paper ? `#simulation/${id}/pruefen` : `#simulation/${id}`); return; }
     if (!st.done) { location.replace(`#simulation/${id}/run`); return; }
     if (id === 'lid') ex = lidExam(st); else prepare(ex);
@@ -1018,6 +1093,8 @@
       }
     }
     stopAll();
+    // looking back while another exam of this test is running: start buttons lead to the start page, nothing gets lost
+    const busy = !paper && !!store()[id] && !store()[id].done;
     const other = st.mode === 'written' ? 'oral' : 'written';
     const paint = () => {
       const r = score(ex, st);
@@ -1025,14 +1102,14 @@
       $('#sim-sum').innerHTML = `${r.verdict ? `<div class="sim-verdict ${r.verdict.pass === true ? 'ok' : r.verdict.pass === false ? 'no' : ''}"><b>${e(r.verdict.head)}</b>${r.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}</div>` : `<div class="sim-verdict"><b>${r.pct} % richtig</b><span>Einzelner Prüfungsteil – für ein Gesamtergebnis mach die schriftliche und die mündliche Prüfung.</span></div>`}
         <ul class="sim-bars">${bars}</ul>
         ${r.unrated ? `<p class="sim-hint">✍️ Noch ${r.unrated} Schreib- bzw. Sprechaufgabe${r.unrated === 1 ? '' : 'n'} ohne Bewertung (zählt bis dahin mit 0 Punkten). Bewerte dich unten mit der Checkliste.</p>` : id === 'lid' ? (lidWrong ? `<p class="dm-row"><a class="dm-btn" href="#lid/fehler">🔁 Diese ${lidWrong} Fehler jetzt üben</a></p>` : `<p class="dm-small">${lidOpen ? `${lidOpen === 1 ? 'Eine Frage hast' : `${lidOpen} Fragen hast`} du nicht beantwortet. Ohne Antwort gibt es keinen Punkt.` : 'Keine Fehler – stark!'} Übe weiter im <a href="#lid">LiD-Trainer</a>.</p>`) : '<p class="dm-small">Schreiben und Sprechen hast du selbst bewertet – das ist eine Schätzung. Sei ehrlich streng, dann ist das Ergebnis realistisch.</p>'}`;
-      const hist = store()[id + '_hist']; if (hist?.length && !paper) { const h = hist[hist.length - 1]; h.pct = r.pct; h.pass = r.verdict ? (r.verdict.pass ?? null) : null; h.sk = skMap(r.sk); h.mode ||= st.mode; }
+      const hist = store()[id + '_hist']; const h = [...(hist || [])].reverse().find(x => (paper ? /^paper/.test(x.mode || '') : (x.mode || st.mode) === st.mode) && sameRun(x, st)); if (h) { h.pct = r.pct; h.pass = r.verdict ? (r.verdict.pass ?? null) : null; h.sk = skMap(r.sk); h.mode ||= st.mode; }
       const combo = !paper && isBlock(st) && ex.rule !== 'lid' ? combined(id, ex) : null;
       const other = st.mode === 'written' ? 'oral' : 'written';
       $('#sim-combo').innerHTML = combo ? `<div class="sim-verdict ${combo.verdict.pass ? 'ok' : 'no'}"><b>Gesamtergebnis: ${e(combo.verdict.head)}</b>${combo.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}<span class="dm-small">Aus deiner letzten schriftlichen (${combo.wDate}) und mündlichen Prüfung (${combo.oDate}).</span></div>` : '';
       // paid package for the weakest part (table PKG_FOR_WEAK in site.js); not while self-ratings are missing
       $('#sim-pkg').innerHTML = !r.unrated && DM.weakPkgHTML ? DM.weakPkgHTML(base(id), r.sk) : '';
       $('#sim-practice').innerHTML = practiceLink(ex, st, id);
-      const nb = $('#sim-nextblock'); if (nb) nb.hidden = paper || !(isBlock(st) && groupIdx(ex, other).length && ex.rule !== 'lid');
+      const nb = $('#sim-nextblock'); if (nb) nb.hidden = paper || busy || !(isBlock(st) && groupIdx(ex, other).length && ex.rule !== 'lid');
     };
     const mistakes = wrongForNotebook(ex, st, id), heftSig = JSON.stringify(st.ans);
     const sections = st.secs.map(si => {
@@ -1046,13 +1123,13 @@
       }).join('')}</details>`;
     }).join('');
     DM.page(`${DM.crumbs([['Prüfungstraining', '#pruefung'], ['Simulationen', '#simulation'], [META[id].short, `#simulation/${id}`], ['Ergebnis']])}
-      <div class="dm-head"><h1>Dein Ergebnis: ${e(META[id].short)}</h1><p class="dm-lead">${paper ? `Auswertung deiner Antworten aus dem PDF${st.lidSet ? ` (Probetest ${st.lidSet})` : ''}. ` : ''}${paper ? '' : st.mode === 'full' ? 'Simulation vollständig.' : isBlock(st) ? (id === 'lid' ? 'Test vollständig.' : `${GROUP[st.mode].name} vollständig.`) : 'Einzelner Prüfungsteil.'} Unten findest du alle Lösungen mit Erklärung.${st.pauses ? ` <span class="sim-pausenote">⏸ ${st.pauses}× pausiert – in der echten Prüfung läuft die Uhr ohne Pause.</span>` : ''}</p></div>
+      <div class="dm-head"><h1>Dein Ergebnis: ${e(META[id].short)}</h1><p class="dm-lead">${mode && st.finished ? `Abgegeben am ${new Date(st.finished).toLocaleDateString('de-DE')}. ` : ''}${paper ? `Auswertung deiner Antworten aus dem PDF${st.lidSet ? ` (Probetest ${st.lidSet})` : ''}. ` : ''}${paper ? '' : st.mode === 'full' ? 'Simulation vollständig.' : isBlock(st) ? (id === 'lid' ? 'Test vollständig.' : `${GROUP[st.mode].name} vollständig.`) : 'Einzelner Prüfungsteil.'} Unten findest du alle Lösungen mit Erklärung.${st.pauses ? ` <span class="sim-pausenote">⏸ ${st.pauses}× pausiert – in der echten Prüfung läuft die Uhr ohne Pause.</span>` : ''}</p></div>
       <section class="dm-card sim-sum" id="sim-sum" aria-live="polite"></section>
       <div id="sim-combo"></div>
       <div id="sim-practice"></div>
       <div id="sim-pkg"></div>
       <div class="dm-row sim-tools" id="sim-nextblock" hidden><button type="button" class="dm-btn" id="sim-other">${GROUP[other].ic} ${GROUP[other].name} starten (${groupMin(ex, other)} Min.)</button></div>
-      <div class="dm-row sim-tools"><label class="sim-toggle"><input type="checkbox" id="sim-only"> Nur Fehler zeigen</label>${mistakes.length && window.DMFehler ? `<button type="button" class="dm-btn dm-btn-quiet" id="sim-heft" ${st.heft === heftSig ? 'disabled' : ''}>${st.heft === heftSig ? `✓ ${mistakes.length} im Fehlerheft` : 'Fehler ins Fehlerheft'}</button>` : ''}<button type="button" class="dm-btn dm-btn-quiet" id="sim-again">${paper ? '✎ Antworten ändern' : 'Neue Simulation'}</button><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Simulationen</a>${PREP.includes(base(id)) ? `<a class="dm-btn dm-btn-quiet" href="#vorbereitung/${base(id)}">Gezielt üben</a>` : ''}</div>
+      <div class="dm-row sim-tools"><label class="sim-toggle"><input type="checkbox" id="sim-only"> Nur Fehler zeigen</label>${mistakes.length && window.DMFehler ? `<button type="button" class="dm-btn dm-btn-quiet" id="sim-heft" ${st.heft === heftSig ? 'disabled' : ''}>${st.heft === heftSig ? `✓ ${mistakes.length} im Fehlerheft` : 'Fehler ins Fehlerheft'}</button>` : ''}<button type="button" class="dm-btn dm-btn-quiet" id="sim-again">${paper ? '✎ Antworten ändern' : busy ? 'Zurück zum Modelltest' : 'Neue Simulation'}</button><a class="dm-btn dm-btn-quiet" href="#simulation">Alle Simulationen</a>${PREP.includes(base(id)) ? `<a class="dm-btn dm-btn-quiet" href="#vorbereitung/${base(id)}">Gezielt üben</a>` : ''}</div>
       <div class="sim-review">${sections}</div>
       ${id === 'lid' ? (window.LID_QUELLE_HTML || '') + (window.LID_WARUM ? '<p class="dm-small">Erklärungen: Deutsch mit Dennis – nicht vom BAMF.</p>' : '') : '<p class="dm-small">Eigene Übungsaufgaben im Stil der Prüfung – keine offiziellen Aufgaben. Die Bewertung ist eine Schätzung.</p>'}`, 'sim-page');
     paint();
@@ -1063,7 +1140,7 @@
       st.heft = heftSig; save();
       heft.disabled = true; heft.textContent = `✓ ${n} im Fehlerheft`;
     };
-    $('#sim-again').onclick = () => paper ? (location.hash = `#simulation/${id}/pruefen`) : begin(id, ex, st.mode, st.secs[0], st.only);
+    $('#sim-again').onclick = () => paper ? (location.hash = `#simulation/${id}/pruefen`) : busy ? (location.hash = `#simulation/${id}`) : begin(id, ex, st.mode, st.secs[0], st.only);
     $('#sim-other').onclick = () => begin(id, ex, other);
     main().onclick = ev => {
       const play = ev.target.closest('.sim-play');
@@ -1075,7 +1152,7 @@
         const [key, i] = t.dataset.rate.split('|');
         const p = findPart(ex, key);
         const arr = st.rate[key] ||= p.check.map(() => false);
-        arr[+i] = t.checked; save(); paint();
+        arr[+i] = t.checked; paint(); save();
       }
     };
     $$('.sim-play', main()).forEach(b => b.disabled = false);
@@ -1102,7 +1179,7 @@
       ${checklist(p, st)}`;
   }
   function reviewSpeak(p, st, id) {
-    const url = recs[id + p._key];
+    const url = recs[recId(id, st, p._key)];
     return `${url ? `<div class="sim-yours"><b>Deine Aufnahme</b><audio controls src="${url}"></audio></div>` : '<p class="dm-small">Keine Aufnahme (Aufnahmen bleiben nur, solange die Seite offen ist).</p>'}
       <details class="sim-det" open><summary>Musterlösung</summary><div class="sim-muster">${para(p.muster)}</div></details>
       ${p.redemittel?.length ? `<details class="sim-det"><summary>Redemittel</summary><ul class="sim-chiplist">${p.redemittel.map(r => `<li>${e(r)}</li>`).join('')}</ul></details>` : ''}
@@ -1295,7 +1372,7 @@
     const id = p[1];
     if (!id || !META[id]) { stopAll(); return hub(); }
     if (p[2] === 'run') return fixTitle(run(id));
-    if (p[2] === 'ergebnis') return fixTitle(result(id));
+    if (p[2] === 'ergebnis') return fixTitle(result(id, false, p[3] ? Object.keys(RES).find(m => RES[m] === p[3]) || '' : ''));
     if (p[2] === 'ergebnis-papier') { stopAll(); return fixTitle(result(id, true)); }
     if (p[2] === 'pruefen') { stopAll(); return fixTitle(paperCheck(id)); }
     if (p[2] === 'schriftlich' || p[2] === 'muendlich') { stopAll(); return direct(id, p[2] === 'schriftlich' ? 'written' : 'oral'); }

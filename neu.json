@@ -3,6 +3,12 @@
  "items": [
   {
    "date": "2026-12-25",
+   "type": "besser",
+   "title": "Modelltests: Dein Ergebnis mit allen Fehlern kannst du wieder öffnen. Vor der Abgabe siehst du, was noch fehlt",
+   "link": "/simulation/"
+  },
+  {
+   "date": "2026-12-25",
    "type": "neu",
    "title": "Neu: 4 Lesebücher „Fundbüro Gleis 9“ von A1 bis C1 – in jedem Kapitel ein Rätsel zum Mitraten, mit Worterklärungen, Übungen, Lösungen und PDF",
    "link": "/lesen/"
