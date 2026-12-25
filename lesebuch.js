@@ -1,7 +1,11 @@
-﻿/* Reading books "Holunderhof 7" (#lesen, #lesen/buch/<id>, #lesen/buch/<id>/<n>, #lesen/buch/<id>/loesungen).
+﻿/* Reading books "Holunderhof 7", "Café Komma", "Fundbüro Gleis 9" (#lesen, #lesen/buch/<id>, #lesen/buch/<id>/<n>, #lesen/buch/<id>/loesungen).
    Loaded lazily with the "lesen" group (lazy.js). Book data: lesebuch/<id>.json (fetched only on the book pages),
    pictures: assets/lesebuch/ (tools/make-lesebuch.py), PDFs: material/lesebuch/<id>.pdf (tools/pdf/build_lesebuch.py).
-   Footnote markup in the text: [[Wort|Erklärung]]. Progress: DM.store.lesebuch = { <id>: last chapter }. */
+   Footnote markup in the text: [[Wort|Erklärung]]. Progress: DM.store.lesebuch = { <id>: last chapter }.
+   Paragraph types: string (story, or "Name: text" when the book has a cast) and { doc: title, lines: [...] } (document box).
+   Optional per chapter: phrases (box "So sagt man das") and riddle { q, options, answer, after, why }: it stands after
+   paragraph no. <after> (from 0). Everything behind it (text, words, exercises) is not on the page before the learner
+   answers correctly or taps "Weiterlesen", so nothing gives the solution away. */
 (function () {
   'use strict';
   const DM = window.DM; const x = DM.esc;
@@ -14,20 +18,27 @@
     { id: 'ck-a1a2', series: 'ck', level: 'A1–A2', title: 'Ein Kaffee, bitte!', sub: 'Erste Gespräche im neuen Alltag' },
     { id: 'ck-b1', series: 'ck', level: 'B1', title: 'Stammgäste', sub: 'Arbeit, Ämter und Nachbarn' },
     { id: 'ck-b2', series: 'ck', level: 'B2', title: 'Krach im Café Komma', sub: 'Konflikte, Verhandlungen, Meinungen' },
-    { id: 'ck-c1', series: 'ck', level: 'C1', title: 'Letzte Runde?', sub: 'Debatten, Lebenswege, eine große Entscheidung' }
+    { id: 'ck-c1', series: 'ck', level: 'C1', title: 'Letzte Runde?', sub: 'Debatten, Lebenswege, eine große Entscheidung' },
+    { id: 'fb-a1a2', series: 'fb', level: 'A1–A2', title: 'Wem gehört der Koffer?', sub: 'Dinge, Farben, Uhrzeiten und Wege' },
+    { id: 'fb-b1', series: 'fb', level: 'B1', title: 'Der Ring in der Manteltasche', sub: 'Arbeit, Ämter und Missverständnisse' },
+    { id: 'fb-b2', series: 'fb', level: 'B2', title: 'Das Handy, das nicht schweigt', sub: 'Datenschutz, Konflikte und Verantwortung' },
+    { id: 'fb-c1', series: 'fb', level: 'C1', title: 'Was niemand abholt', sub: 'Erinnerung, Herkunft und ein Fundbüro vor dem Ende' }
   ];
   /* series: books without "series" belong to Holunderhof 7; audio only where MP3s exist (AUDIO) */
   const SERIES = [
     { key: 'hh', name: 'Holunderhof 7', lead: 'Geschichten aus einem Haus in Essen.' },
-    { key: 'ck', name: 'Café Komma', lead: 'Viele Dialoge: Gespräche in einem Café in Dortmund.' }
+    { key: 'ck', name: 'Café Komma', lead: 'Viele Dialoge: Gespräche in einem Café in Dortmund.' },
+    { key: 'fb', name: 'Fundbüro Gleis 9', lead: 'Geschichten zum Mitraten: Wem gehört das?', w: [800, 540] }  /* w: height of chapter pictures (1200 wide) and small covers (360 wide) */
   ];
   const ser = b => b.series || 'hh';
+  const serOf = b => SERIES.find(s => s.key === ser(b));
+  const size = b => serOf(b).w || [805, 537];
   const AUDIO = { a1a2: 1, b1: 1, b2: 1, c1: 1, 'ck-a1a2': 'ck', 'ck-b1': 'ck' };  /* 1 = one ElevenLabs voice, 'ck' = several ElevenLabs voices, 'vs' = VoiceStudio (Dennis' clone voice + role voices) */
   const AUDIO_NOTE = { 1: 'KI-Stimme (ElevenLabs)', ck: 'KI-Stimmen (ElevenLabs), eine Stimme pro Figur', vs: 'KI-Stimmen: Erzähler = Dennis’ geklonte Stimme, Figuren = KI-Stimmen (VoiceStudio)' };
-  const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma' };
+  const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma', fb: 'eine Szene aus dem Fundbüro auf Gleis 9' };
   const meta = id => BOOKS.find(b => b.id === id);
   const cache = {};
-  const load = id => cache[id] || (cache[id] = fetch(`lesebuch/${id}.json?v=20261219b`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[id]; throw e; }));
+  const load = id => cache[id] || (cache[id] = fetch(`lesebuch/${id}.json?v=20261225a`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[id]; throw e; }));
   const mem = () => { const m = DM.store || {}; if (!m.lesebuch || typeof m.lesebuch !== 'object') m.lesebuch = {}; return m; };
   const pdf = id => `material/lesebuch/${id}.pdf`;
   const norm = t => String(t || '').toLocaleLowerCase('de').replace(/[.,!?;:„“"'»«…]/g, '').replace(/\s+/g, ' ').trim();
@@ -35,7 +46,8 @@
   const css = `
 .lb-page .lb-lead{margin:.3em 0 0;color:var(--dm-muted)}
 .lb-shelf{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.lb-shelf li{margin:0;min-width:0}
+.lb-shelf li{margin:0;min-width:0;display:flex;flex-direction:column}
+.lb-shelf li .lb-book{height:auto;flex:1 0 auto}
 .lb-book{display:flex;flex-direction:column;height:100%;box-sizing:border-box;border:2px solid var(--dm-line);border-radius:var(--dm-r);background:var(--dm-surface);text-decoration:none;color:var(--dm-ink);overflow:hidden;transition:transform .15s ease}
 .lb-book:hover,.lb-book:focus-visible{border-color:var(--dm-tinte);transform:translateY(-2px)}
 .lb-book:focus-visible{outline:3px solid var(--dm-tinte);outline-offset:3px}
@@ -53,6 +65,7 @@
 .lb-train small{display:block;color:var(--dm-muted)}
 .lb-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;margin:6px 0 0}
 .lb-top img{width:120px;height:auto;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media(max-width:350px){.lb-page h1{font-size:1.45rem;hyphens:auto;-webkit-hyphens:auto}}
 .lb-top h1{margin:4px 0 2px;font-size:1.5rem;line-height:1.2}
 .lb-top p{margin:4px 0}
 @media (min-width:600px){.lb-top{grid-template-columns:180px minmax(0,1fr)}.lb-top img{width:180px}}
@@ -116,6 +129,29 @@
 .lb-phr ul{margin:0;padding-left:20px}
 .lb-phr li{margin:5px 0;line-height:1.4}
 .lb-phr small{display:block;color:var(--dm-muted)}
+.lb-lv{margin:14px 0 0}
+.lb-text .lb-doc{margin:0 0 1.1em;padding:12px 16px 10px;border:1px solid var(--dm-line);border-radius:6px;background:#FFFDF5;box-shadow:0 2px 6px rgba(0,0,0,.08);overflow-wrap:anywhere}
+.lb-text .lb-doc p{margin:0 0 .4em;line-height:1.5}
+.lb-text .lb-doc p.lb-doc-h{margin:0 0 .5em;padding-bottom:.4em;border-bottom:1px dashed var(--dm-line);font-weight:800}
+.lb-rid{margin:22px 0;padding:16px;border:2px solid var(--dm-tinte);border-radius:var(--dm-r);background:var(--dm-surface);font-size:calc(1rem * var(--dm-fs,1));overflow-wrap:anywhere}
+.lb-rid h2{margin:0 0 4px;font-size:1.25em}
+.lb-rid p{margin:0 0 8px}
+.lb-rid .lb-rq{font-size:1.1em;font-weight:700}
+.lb-opt{display:flex;gap:10px;align-items:center;width:100%;box-sizing:border-box;min-height:52px;margin:8px 0;padding:10px 14px;border:2px solid var(--dm-line);border-radius:12px;background:var(--dm-surface);color:var(--dm-ink);font:inherit;text-align:left;cursor:pointer}
+.lb-opt:hover,.lb-opt:focus-visible{border-color:var(--dm-tinte)}
+.lb-opt:focus-visible{outline:3px solid var(--dm-tinte);outline-offset:2px}
+.lb-opt::before{content:"○";flex:none;width:1.2em;text-align:center;font-weight:800}
+.lb-opt.is-good{border-color:var(--dm-gruen);background:#eef7f1}
+.lb-opt.is-good::before{content:"✓";color:var(--dm-gruen)}
+.lb-opt.is-bad{border-color:var(--dm-rot);background:#fbeeed}
+.lb-opt.is-bad::before{content:"✗";color:var(--dm-rot)}
+.lb-opt:disabled{cursor:default}
+.lb-rfb:empty{margin:0}
+.lb-rfb b{color:var(--dm-gruen)}
+.lb-rfb.bad b{color:var(--dm-rot)}
+.lb-rid .lb-go{min-height:48px;margin-top:4px}
+#lb-rest:focus{outline:none}
+.lb-text p.lb-rsol{padding-top:.9em;border-top:2px solid var(--dm-line)}
 `;
   if (!document.getElementById('lb-css')) { const s = document.createElement('style'); s.id = 'lb-css'; s.textContent = css; document.head.appendChild(s); }
 
@@ -138,13 +174,16 @@
     return m && d.cast.includes(m[1]) ? { who: m[1], dir: m[2] || '', text: m[3] } : null;
   }
 
+  let lvPick = '';  /* level filter on the shelf, kept while the page is open (back button) */
   function shelf(trainingHtml) {
-    const m = mem().lesebuch;
-    const card = b => `<li><a class="lb-book" href="#lesen/buch/${b.id}/${m[b.id] || 1}"><img src="assets/lesebuch/${b.id}-cover-s.webp" alt="" width="360" height="537" loading="lazy"><span><i>${x(b.level)}</i><b>${x(b.title)}</b><small>${m[b.id] ? `▶ Weiterlesen: Kapitel ${m[b.id]}` : '▶ Kapitel 1 lesen'}</small></span></a><a class="lb-all" href="#lesen/buch/${b.id}">Alle Kapitel · PDF</a></li>`;
+    const m = mem().lesebuch, inLv = b => !lvPick || b.level === lvPick;
+    const card = b => `<li><a class="lb-book" href="#lesen/buch/${b.id}/${m[b.id] || 1}"><img src="assets/lesebuch/${b.id}-cover-s.webp" alt="" width="360" height="${size(b)[1]}" loading="lazy"><span><i>${x(b.level)}</i><b>${x(b.title)}</b><small>${m[b.id] ? `▶ Weiterlesen: Kapitel ${m[b.id]}` : '▶ Kapitel 1 lesen'}</small></span></a><a class="lb-all" href="/lesen/buch/${b.id}/">Alle Kapitel · PDF</a></li>`;
     DM.page(`<div class="dm-head"><h1>Lesen</h1><p class="dm-lead lb-lead">${BOOKS.length} Bücher in ${SERIES.length} Reihen. Wähle dein Niveau.</p></div>
-      ${SERIES.map(s => `<h2 class="lb-ser">${x(s.name)}</h2><p class="lb-ser-lead">${x(s.lead)}</p><ul class="lb-shelf" aria-label="Bücher: ${x(s.name)}">${BOOKS.filter(b => ser(b) === s.key).map(card).join('')}</ul>`).join('')}
+      <div class="lh-chips lb-lv" role="group" aria-label="Niveau">${['', ...new Set(BOOKS.map(b => b.level))].map(l => `<button type="button" data-lv="${l}" aria-pressed="${l === lvPick}">${l || 'Alle Niveaus'}</button>`).join('')}</div>
+      ${SERIES.map(s => `<h2 class="lb-ser">${x(s.name)}</h2><p class="lb-ser-lead">${x(s.lead)}</p><ul class="lb-shelf" aria-label="Bücher: ${x(s.name)}">${BOOKS.filter(b => ser(b) === s.key && inLv(b)).map(card).join('')}</ul>`).join('')}
       ${trainingHtml || ''}
       <p class="lb-ai">Bilder in den Büchern: KI-generiert (Gemini). Alle Figuren sind erfunden.</p>`, 'lb-page');
+    $$('.lb-lv button').forEach(b => { b.onclick = () => { lvPick = b.dataset.lv; const y = window.scrollY; shelf(trainingHtml); window.scrollTo(0, y); $(`.lb-lv button[data-lv="${lvPick}"]`).focus({ preventScroll: true }); }; });
   }
 
   function loading(id, h) {
@@ -156,9 +195,10 @@
   }
 
   function book(d) {
-    const last = mem().lesebuch[d.id], st = DM.store.done || {};
+    const last = mem().lesebuch[d.id], st = DM.store.done || {}, b = meta(d.id), s = serOf(b);
     DM.page(`${DM.crumbs([['Lesen', '#lesen'], [d.title]])}
-      <div class="lb-top"><img src="assets/lesebuch/${d.id}-cover-s.webp" alt="Buchcover „${x(d.title)}“ (KI-Bild)" width="360" height="537"><div><p><span class="dm-path-meta">Niveau ${x(d.level)} · 10 Kapitel</span></p><h1>${x(d.title)}</h1><p class="dm-small">${x(d.subtitle)}</p></div></div>
+      <div class="lb-top"><img src="assets/lesebuch/${d.id}-cover-s.webp" alt="Buchcover „${x(d.title)}“ (KI-Bild)" width="360" height="${size(b)[1]}"><div><p><span class="dm-path-meta">Niveau ${x(d.level)} · 10 Kapitel</span></p><h1>${x(d.title)}</h1><p class="dm-small">${x(d.subtitle)}</p></div></div>
+      <p class="lb-ser-lead"><b>Reihe „${x(s.name)}“:</b> <span>${x(s.lead)}</span></p>
       <p class="lb-intro">${x(d.intro)}</p>
       <div class="lb-actions"><a class="dm-btn" href="#lesen/buch/${d.id}/${last || 1}">${last ? `▶ Weiterlesen: Kapitel ${last}` : '▶ Kapitel 1 lesen'}</a><a class="dm-btn dm-btn-quiet" href="${pdf(d.id)}" download>📄 PDF herunterladen</a></div>
       <h2>Kapitel</h2>
@@ -183,32 +223,64 @@
     return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<p class="lb-q"><label for="${id}-${j}"><b>${j + 1}.</b> ${x(it.q)}</label></p>${e.type === 'open' ? `<textarea class="lb-in" id="${id}-${j}" rows="2"></textarea>` : `<input class="lb-in" id="${id}-${j}" data-answer="${x(it.answer)}" autocomplete="off" autocapitalize="off" spellcheck="false">`}<p class="lb-ans" hidden>${e.type === 'open' ? 'Mögliche Antwort' : 'Lösung'}: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
   }
 
+  /* riddle inside the story: option buttons (try again as often as you like) + "Weiterlesen" without an answer */
+  function riddle(r) {
+    return `<section class="lb-rid" aria-labelledby="lb-rid-h"><h2 id="lb-rid-h">🔎 Rate mit!</h2><p class="lb-rq" id="lb-rid-q">${x(r.q)}</p><p>Die Hinweise stehen im Text. Tippe auf eine Antwort.</p>
+      <div role="group" aria-labelledby="lb-rid-q">${r.options.map(o => `<button type="button" class="lb-opt">${x(o)}</button>`).join('')}</div>
+      <p class="lb-rfb" role="status"></p><button type="button" class="dm-btn dm-btn-quiet lb-go">Weiterlesen</button></section>`;
+  }
+  /* key: sessionStorage remembers "ok" (solved) or "open" (read on), so reload and back button keep the page as it was */
+  function riddlePlay(main, r, key, restHtml) {
+    const box = $('.lb-rid', main), rest = $('#lb-rest', main), fb = $('.lb-rfb', box), go = $('.lb-go', box), opts = $$('.lb-opt', box);
+    const keep = v => { try { sessionStorage.setItem(key, v); } catch (e) { /* storage blocked */ } };
+    const open = solved => { if (go.hidden) return; go.hidden = true; rest.innerHTML = restHtml(solved); };
+    const right = () => {
+      opts.forEach((o, i) => { o.classList.remove('is-bad'); o.textContent = r.options[i]; if (r.options[i] === r.answer) o.classList.add('is-good'); else o.disabled = true; });
+      fb.className = 'lb-rfb'; fb.innerHTML = `<b>Richtig!</b> <span>${x(r.why)}</span>`;
+      keep('ok'); open(true);
+    };
+    opts.forEach((o, i) => { o.onclick = () => {
+      if (r.options[i] === r.answer) { right(); return; }
+      opts.forEach(p => { p.classList.toggle('is-bad', p === o); p.innerHTML = x(r.options[opts.indexOf(p)]) + (p === o ? '<span class="dm-vh"> (passt nicht)</span>' : ''); });
+      fb.className = 'lb-rfb bad'; fb.innerHTML = '';
+      setTimeout(() => { if (o.classList.contains('is-bad')) fb.innerHTML = '<b>Noch nicht.</b> <span>Lies die Hinweise noch einmal und versuch es noch einmal.</span>'; }, 30);  // emptied first: screen readers read it again
+    }; });
+    go.onclick = () => { keep('open'); open(false); rest.focus({ preventScroll: true }); };
+    let was = null; try { was = sessionStorage.getItem(key); } catch (e) { /* storage blocked */ }
+    if (was === 'ok') right(); else if (was) open(false);
+  }
+
   function chapter(d, n) {
     const c = d.chapters.find(c => c.n === n) || d.chapters[0]; n = c.n;
     const M = mem(); M.lesebuch[d.id] = n; M.done[`lb:${d.id}:${n}`] = 1; DM.save();
     const notes = []; let prev = '', alt = false;
-    const text = c.paragraphs.map(p => {
+    const para = p => {
+      if (p.doc) { prev = ''; return `<div class="lb-doc" role="group" aria-label="Dokument: ${x(p.doc)}"><p class="lb-doc-h">${x(p.doc)}</p>${p.lines.map(l => `<p>${richText(l, notes)}</p>`).join('')}</div>`; }
       const s = speaker(d, p);
       if (!s) { prev = ''; return `<p>${richText(p, notes)}</p>`; }
       if (s.who !== prev) { alt = !alt; prev = s.who; }
       return `<p class="lb-say${alt ? ' lb-alt' : ''}"><span class="lb-who">${x(s.who)}</span>${s.dir ? ` <span class="lb-dir">(${x(s.dir)})</span>` : ''}: ${richText(s.text, notes)}</p>`;
-    }).join('');
+    };
+    const rid = c.riddle, cut = rid ? rid.after + 1 : c.paragraphs.length;
+    const text = c.paragraphs.slice(0, cut).map(para).join(''), more = c.paragraphs.slice(cut).map(para).join('');
     const phr = (c.phrases || []).length ? `<aside class="lb-phr" aria-labelledby="lb-phr-h"><h2 id="lb-phr-h">💬 So sagt man das</h2><ul>${c.phrases.map(q => `<li><b>${x(q.phrase)}</b><small>${x(q.use)}</small></li>`).join('')}</ul></aside>` : '';
     const audio = AUDIO[d.id] ? `<section class="lb-audio" aria-label="Kapitel anhören"><p>🎧 Kapitel anhören</p><audio controls preload="none" src="audio/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.mp3?v=20261211b"></audio><div class="lb-row"><button type="button" class="dm-btn dm-btn-quiet lb-slow" aria-pressed="false">🐢 Langsamer</button><small>${AUDIO_NOTE[AUDIO[d.id]]}. Tipp: Hören und mitlesen.</small></div></section>` : '';
     const total = d.chapters.length, next = n < total ? n + 1 : 0;
-    DM.page(`${DM.crumbs([['Lesen', '#lesen'], [d.title, `#lesen/buch/${d.id}`], [`Kapitel ${n}`]])}
-      <p class="dm-path-meta">${x(d.title)} · Kapitel ${n} von ${total} · ${x(d.level)}</p>
-      <h1>${n}. ${x(c.title)}</h1>
-      <figure class="lb-fig"><img src="assets/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.webp" alt="${c.img_alt ? x(c.img_alt) : `Bild zur Geschichte „${x(c.title)}“: ${SCENE[ser(meta(d.id))]}`}" width="1200" height="805" loading="lazy" decoding="async"><figcaption>KI-Bild (Gemini)</figcaption></figure>
-      ${audio}
-      <p class="dm-small">Tipp: Tippe auf ein <span class="lb-fn" style="cursor:default">markiertes Wort</span>. Dann siehst du die Erklärung.</p>
-      <div class="lb-text" lang="de">${text}</div>
-      ${notes.length ? `<h2 class="dm-vh">Wörter</h2><ol class="lb-notes" aria-label="Wörter erklärt">${notes.map(([w, e]) => `<li><b>${x(w)}</b>: ${x(e)}</li>`).join('')}</ol>` : ''}
+    const tail = `${notes.length ? `<h2 class="dm-vh">Wörter</h2><ol class="lb-notes" aria-label="Wörter erklärt">${notes.map(([w, e]) => `<li><b>${x(w)}</b>: ${x(e)}</li>`).join('')}</ol>` : ''}
       ${phr}
       <h2>Übungen</h2>
       ${c.exercises.map((e, i) => exercise(e, i, i)).join('')}
-      <nav class="lb-next" aria-label="Weiter">${next ? `<a class="dm-btn" href="#lesen/buch/${d.id}/${next}">Nächstes Kapitel →</a>` : `<a class="dm-btn" href="#lesen/buch/${d.id}/loesungen">✅ Alle Lösungen</a>`}<a class="dm-btn dm-btn-quiet" href="#lesen/buch/${d.id}">Alle Kapitel</a></nav>`, 'lb-page');
+      <nav class="lb-next" aria-label="Weiter">${next ? `<a class="dm-btn" href="#lesen/buch/${d.id}/${next}">Nächstes Kapitel →</a>` : `<a class="dm-btn" href="#lesen/buch/${d.id}/loesungen">✅ Alle Lösungen</a>`}<a class="dm-btn dm-btn-quiet" href="#lesen/buch/${d.id}">Alle Kapitel</a></nav>`;
+    DM.page(`${DM.crumbs([['Lesen', '#lesen'], [d.title, `#lesen/buch/${d.id}`], [`Kapitel ${n}`]])}
+      <p class="dm-path-meta">${x(d.title)} · Kapitel ${n} von ${total} · ${x(d.level)}</p>
+      <h1>${n}. ${x(c.title)}</h1>
+      <figure class="lb-fig"><img src="assets/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.webp" alt="${c.img_alt ? x(c.img_alt) : `Bild zur Geschichte „${x(c.title)}“: ${SCENE[ser(meta(d.id))]}`}" width="1200" height="${size(meta(d.id))[0]}" loading="lazy" decoding="async"><figcaption>KI-Bild (Gemini)</figcaption></figure>
+      ${audio}
+      <p class="dm-small">Tipp: Tippe auf ein <span class="lb-fn" style="cursor:default">markiertes Wort</span>. Dann siehst du die Erklärung.</p>
+      <div class="lb-text" lang="de">${text}</div>
+      ${rid ? riddle(rid) + '<div id="lb-rest" tabindex="-1"></div>' : tail}`, 'lb-page');
     const main = $('main .dm-page');
+    if (rid) riddlePlay(main, rid, `lbr:${d.id}:${n}`, solved => `<div class="lb-text" lang="de">${more}${solved ? '' : `<p class="lb-rsol"><b>Auflösung des Rätsels:</b> ${x(rid.answer.replace(/([^.!?])$/, '$1.'))} ${x(rid.why)}</p>`}</div>${tail}`);
     main.addEventListener('click', ev => {
       const b = ev.target.closest('.lb-fn[aria-controls]');
       if (b) { const tip = document.getElementById(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); tip.hidden = !open; return; }
@@ -243,7 +315,7 @@
     const ans = (e, it) => e.type === 'order' ? x(it.answer) : `${x(it.q)} <b>→ ${x(it.answer)}</b>`;
     DM.page(`${DM.crumbs([['Lesen', '#lesen'], [d.title, `#lesen/buch/${d.id}`], ['Lösungen']])}
       <h1>Lösungen: ${x(d.title)}</h1><p class="dm-small">Bei Schreibaufgaben ist die Lösung nur ein Beispiel – andere passende Antworten sind auch richtig.</p>
-      <div class="lb-sol">${d.chapters.map(c => `<h2>Kapitel ${c.n}: ${x(c.title)}</h2>${c.exercises.map((e, i) => `<h3>Übung ${i + 1}</h3><ol>${e.items.map(it => `<li>${ans(e, it)}</li>`).join('')}</ol>`).join('')}`).join('')}</div>
+      <div class="lb-sol">${d.chapters.map(c => `<h2>Kapitel ${c.n}: ${x(c.title)}</h2>${c.riddle ? `<h3>Rätsel</h3><p>${x(c.riddle.q)} <b>→ ${x(c.riddle.answer)}</b><br>${x(c.riddle.why)}</p>` : ''}${c.exercises.map((e, i) => `<h3>Übung ${i + 1}</h3><ol>${e.items.map(it => `<li>${ans(e, it)}</li>`).join('')}</ol>`).join('')}`).join('')}</div>
       <nav class="lb-next" aria-label="Weiter"><a class="dm-btn" href="#lesen/buch/${d.id}">Zurück zum Buch</a><a class="dm-btn dm-btn-quiet" href="#lesen">Alle Bücher</a></nav>`, 'lb-page');
   }
 

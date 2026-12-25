@@ -81,8 +81,11 @@
     }
   }
 
+  let opener = null; // the button that opened the panel gets the focus back
   function panel(url, title, text, qrUrl) {
+    const from = document.activeElement;
     close();
+    opener = from && from !== document.body ? from : null;
     const heading = !text || text === TEXT || isPackage() ? "Seite teilen" : "Übung teilen";
     text = text || TEXT;
     const u = encodeURIComponent(url),
@@ -113,7 +116,7 @@
     wrap.addEventListener("click", (e) => {
       if (e.target === wrap) close();
     });
-    wrap.querySelector(".dm-share-x").onclick = close;
+    wrap.querySelector(".dm-share-x").onclick = () => close(true);
     inp.onfocus = () => inp.select();
     wrap.querySelector(".dm-share-copy").onclick = async () => {
       ok.textContent = (await copy(url))
@@ -184,12 +187,15 @@
   function onKey(e) {
     if (qr && e.key === "Tab") e.preventDefault(); // only one control in the QR view
     if (e.key !== "Escape") return;
-    if (qr) closeQr(); else close();
+    if (qr) closeQr(); else close(true);
   }
-  function close() {
+  function close(back) {
+    const from = opener;
+    opener = null;
     qr = null;
     document.querySelectorAll(".dm-share-wrap").forEach((w) => w.remove());
     document.removeEventListener("keydown", onKey);
+    if (back === true && from && from.isConnected) from.focus(); // keyboard users go on where they were
   }
   function track(how) {
     try {

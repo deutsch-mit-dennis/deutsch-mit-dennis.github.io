@@ -14,6 +14,8 @@
   }).catch(e => { busy = null; throw e; }));
   const plain = t => String(t).toLocaleLowerCase('de').normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss');
   const KIND = { kurs: '🧭 Kurs', lektion: '📘 Lektion', grammatik: '🧩 Grammatik', hoeren: '🎧 Hören', lesen: '📖 Lesen', ueben: '✍️ Üben', spiele: '🎮 Spiel', lieder: '🎵 Lied', simulation: '📝 Probeprüfung', pruefung: '📝 Prüfung', lid: '🇩🇪 Leben in Deutschland', material: '📄 PDF', antworten: '💬 Antwort', brief: '✉️ Musterbrief', wort: '🗂️ Wörter' };
+  /* words people type for a kind of page ("dativ pdf", "Arbeitsblatt Artikel"): they count although they are not in the title */
+  const ALSO = { material: 'pdf arbeitsblatt arbeitsblaetter material uebungsblatt ausdrucken', lieder: 'lied lieder song musik', spiele: 'spiel spiele', simulation: 'probepruefung modelltest pruefung', pruefung: 'pruefung', grammatik: 'grammatik', brief: 'brief briefe schreiben', hoeren: 'hoeren hoertext', lesen: 'lesen lesetext', lektion: 'lektion' };
   /* second try without dots: 'Prufung' finds 'Prüfung' */
   const search = q => { const r = find(q, norm, 'nt', 'nd', 'nw', 'nf'); return r.p.length || r.w.length ? r : find(q, plain, 'pt', 'pd', 'pw', 'pf'); };
   function find(q, nrm, T, D, W, F) {
@@ -28,6 +30,7 @@
         const at = e[T].indexOf(t);
         if (at >= 0) s += at === 0 || !/[a-z0-9]/.test(e[T][at - 1]) ? 6 : 3;
         else if (e[D].includes(t)) s += 1;
+        else if (t.length > 2 && (' ' + (ALSO[e.k] || '')).includes(' ' + t.replace(/ü/g, 'ue').replace(/ö/g, 'oe').replace(/ä/g, 'ae'))) s += 1;
         else return 0;
       }
       return s + (e[T].startsWith(one) ? 3 : 0) + (e.k === 'lid' && /frage/.test(e.u) ? -2 : 0);

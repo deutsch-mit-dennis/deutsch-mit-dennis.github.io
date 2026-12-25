@@ -211,7 +211,7 @@
     },
     learned() {
       try {
-        return (state() || {}).learned || 0;
+        return Number((state() || {}).learned) || 0;
       } catch {
         return 0;
       }
@@ -498,7 +498,7 @@
         ${Object.entries(groups)
           .map(
             ([src, list]) =>
-              `<section class="fh-group"><h3>${esc(src)} <small>(${list.length})</small></h3><ul>${list.map((o) => `<li data-id="${o.id}"><div><p class="fh-q">${esc(o.q || (o.listen ? "🔊 " + o.listen : "Was ist das?"))}</p><p class="fh-a">✓ ${esc(o.a)}</p><p class="dm-small">Fach ${o.box || 1} · ${whenText(o)}</p></div><button type="button" class="fh-del" data-del="${o.id}" aria-label="Löschen: ${esc(o.a)}"><span aria-hidden="true">🗑</span><span class="fh-del-t">Löschen</span></button></li>`).join("")}</ul></section>`,
+              `<section class="fh-group"><h3>${esc(src)} <small>(${list.length})</small></h3><ul>${list.map((o) => `<li data-id="${esc(o.id)}"><div><p class="fh-q">${esc(o.q || (o.listen ? "🔊 " + o.listen : "Was ist das?"))}</p><p class="fh-a">✓ ${esc(o.a)}</p><p class="dm-small">Fach ${Number(o.box) || 1} · ${whenText(o)}</p></div><button type="button" class="fh-del" data-del="${esc(o.id)}" aria-label="Löschen: ${esc(o.a)}"><span aria-hidden="true">🗑</span><span class="fh-del-t">Löschen</span></button></li>`).join("")}</ul></section>`,
           )
           .join("")}
       </details>
@@ -533,7 +533,7 @@
       `${crumbs()}<div class="fh-top"><span>${i + 1} / ${cards.length}</span><div class="fh-bar"><i style="width:${(i / cards.length) * 100}%"></i></div><a href="#fehler" class="fh-quit" id="fh-quit">Beenden</a></div>`;
     const prompt = (
       it,
-    ) => `<p class="fh-src"><span class="dm-tag">${esc(it.src)}</span> <span class="dm-small">Fach ${it.box || 1}</span></p>
+    ) => `<p class="fh-src"><span class="dm-tag">${esc(it.src)}</span> <span class="dm-small">Fach ${Number(it.box) || 1}</span></p>
       ${it.ctx ? `<details class="fh-ctx"><summary>Text lesen</summary><p>${esc(it.ctx)}</p></details>` : ""}
       ${it.img ? `<img class="fh-img" src="${esc(it.img)}" alt="" onerror="this.remove()">` : ""}
       ${it.listen ? `<p><button type="button" class="dm-btn dm-btn-quiet fh-listen"><span aria-hidden="true">🔊</span> Anhören${tr("listen")}</button></p>` : ""}

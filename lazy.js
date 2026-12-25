@@ -40,16 +40,16 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261223a"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261216a",
-    "hoeren-extra.js?v=20261217hu"
+    "hoeren-data.js?v=20261225a",
+    "hoeren-extra.js?v=20261225s"
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
-    "lesebuch.js?v=20261219e"
+    "lesebuch.js?v=20261225f"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261222c",
-    "erste-schritte.js?v=20261222c"
+    "erste-schritte.js?v=20261225b"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -72,16 +72,16 @@ window.DMLazy = (() => {
     "lid-warum.js?v=20261111m"
   ],
   "muster": [
-    "muster-data.js?v=20261215mt5"
+    "muster-data.js?v=20261225a"
   ],
   "fakten": [
-    "pruefung-fakten.js?v=20261217sd"
+    "pruefung-fakten.js?v=20261225s"
   ],
   "b230": [
     "b2-30.js?v=20261113g2"
   ],
   "b2t": [
-    "sprachbausteine-data.js?v=20261117y",
+    "sprachbausteine-data.js?v=20261225a",
     "telc-b2-sprechen-data.js?v=20261217a",
     "b2-training.js?v=20261117z"
   ],
@@ -108,17 +108,17 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261222k"
+    "simulation.js?v=20261225s"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
-    "lid-trainer.js?v=20261222a"
+    "lid-trainer.js?v=20261225a"
   ],
   "witz": [
     "witz.js?v=20261211kz1"
   ],
   "mikula": [
-    "mikula.js?v=20261211kz1"
+    "mikula.js?v=20261225a"
   ],
   "mikulab": [
     "mikula-buch.js?v=20261107d"
@@ -127,7 +127,7 @@ window.DMLazy = (() => {
     "dtz30.js?v=20261112a"
   ],
   "lieder": [
-    "lieder-data.js?v=20261222i"
+    "lieder-data.js?v=20261225a"
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",
@@ -142,10 +142,10 @@ window.DMLazy = (() => {
     "verbliste.js?v=20261222k"
   ],
   "suche": [
-    "suche.js?v=20261222k"
+    "suche.js?v=20261225a"
   ],
   "vdata": [
-    "vocab-data.js?v=20261222q",
+    "vocab-data.js?v=20261225a",
     "lid-data.js?v=20261218p",
     "ukrainian.js?v=20261218p"
   ],
@@ -162,12 +162,12 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261222c",
-    "ui-i18n-rows.js?v=20261222c"
+    "home-i18n-more.js?v=20261225f",
+    "ui-i18n-rows.js?v=20261225f"
   ],
   "mini": [
-    "mini-data.js?v=20261222k",
-    "mini.js?v=20261222k"
+    "mini-data.js?v=20261225c",
+    "mini.js?v=20261225a"
   ],
   "berufe": [
     "berufe-data.js?v=20261126b",

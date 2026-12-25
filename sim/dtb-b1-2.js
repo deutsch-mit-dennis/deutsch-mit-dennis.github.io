@@ -27,7 +27,7 @@ const CALL = [
           { h: 'a) Restaurant Seeblick, Bochum', t: 'Wir suchen Küchenhilfe (m/w/d) in Vollzeit. Arbeitszeit: Di–Sa ab 15 Uhr, Sonntag und Montag frei. Erfahrung in der Gastronomie erwünscht. Kostenloses Personalessen.' },
           { h: 'b) Ambulanter Pflegedienst Herzenssache', t: 'Pflegehelfer/innen in Teilzeit (20 Std.) für die Frühtour, 6:30–11:00 Uhr. Führerschein Klasse B ist Pflicht, Dienstwagen wird gestellt. Pflegebasiskurs kann bei uns gemacht werden.' },
           { h: 'c) Malerbetrieb Farbenfroh', t: 'Wir bilden aus! Ausbildung Maler/in und Lackierer/in ab 1. August. Hauptschulabschluss reicht. Auch für Quereinsteiger über 25 Jahre.' },
-          { h: 'd) Stadtbäckerei Möller', t: 'Verkäufer/in für unsere Filiale am Bahnhof, Minijob (538 €), nur am Wochenende, Sa und So 6–12 Uhr. Freundliches Auftreten, gute Deutschkenntnisse.' },
+          { h: 'd) Stadtbäckerei Möller', t: 'Verkäufer/in für unsere Filiale am Bahnhof, Minijob, nur am Wochenende, Sa und So 6–12 Uhr. Freundliches Auftreten, gute Deutschkenntnisse.' },
           { h: 'e) Kita Regenbogen', t: 'Hauswirtschaftskraft (m/w/d) für unsere Kita-Küche, 30 Std./Woche, Mo–Fr 8–14 Uhr. Sie kochen frisch für 60 Kinder. Gesundheitszeugnis erforderlich.' },
           { h: 'f) Elektro Kaya GmbH', t: 'Elektroniker/in für Energie- und Gebäudetechnik mit abgeschlossener Ausbildung. Ausländische Abschlüsse willkommen – wir helfen bei der Anerkennung.' },
           { h: 'g) Hotel Rheinterrasse', t: 'Rezeptionist/in in Vollzeit, Schichtdienst. Sehr gute Englischkenntnisse sind Voraussetzung, weitere Sprachen ein Plus. Erfahrung mit Buchungssoftware.' },

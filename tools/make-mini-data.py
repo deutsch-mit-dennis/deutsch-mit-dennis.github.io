@@ -31,6 +31,12 @@ in im ins an am ans auf aus bei beim mit nach von vom zu zum zur für um über u
 und oder aber denn sondern dass weil wenn ob als wie sehr so zu nicht noch schon auch ganz
 vielen viele zwei drei vier fünf sechs sieben acht neun zehn elf zwölf zwanzig dreißig vierzig fünfzig hundert tausend halb einige alle beiden guten schönen""".split())
 
+PREFIX = {"auf", "aus", "an", "ab", "mit", "zu", "ein"}
+# first names, titles and nouns that belong to the name or noun after them
+NAMES = set("Geschäftsführer Thomas Projektleiterin Sandra Jens Kevin Claudia Birgit Rami Kemal Natalia Restaurant Doktor Praxis Thema Radio Familie".split())
+# fixed groups the rules below do not recognise: never cut inside them
+KEEP = [k.split() for k in ("um Viertel nach", "Agentur für Arbeit", "morgen früh", "bis morgen um zwölf", "doppelte Arbeit", "unserer Öffnungszeiten",
+                            "Hausverwaltung Ruhrblick", "manche Firmen", "schon um Viertel nach vier")]
 COLLOQ = re.compile(r"\b(wär|nehm|freu|hab|geh|komm|glaub|mach|seh|sag|find|denk|n|nen|ne|'s|'n)\b")
 BAD = re.compile(r"\d|\b(Dr|Nr|bzw|usw|ca|z\. ?B|d\. ?h|Str)\.|[„“\"()\[\]/=:;…]|\s[–-]\s|^[–-]|\.\.\.")
 
@@ -56,7 +62,7 @@ ALT = {
     "Und wer erklärt dem Praktikanten den Scanner?": ["Und wer erklärt den Scanner dem Praktikanten?"],
     "Um zwei Uhr ist Feierabend.": ["Feierabend ist um zwei Uhr."],
     "Das Fahrrad des Kollegen steht neben meinem Rad.": ["Neben meinem Rad steht das Fahrrad des Kollegen."],
-    "Zum ersten Mal seit Wochen wird im Meeting gelacht.": [],
+    "Zum ersten Mal seit Wochen wird im Meeting gelacht.": ["Im Meeting gelacht wird zum ersten Mal seit Wochen.", ],
     "Bis dahin wartet die Nacht mit mir.": ["Die Nacht wartet bis dahin mit mir.", "Die Nacht wartet mit mir bis dahin.", "Mit mir wartet die Nacht bis dahin.", "Mit mir wartet bis dahin die Nacht.", "Bis dahin wartet mit mir die Nacht."],
     "Vor mir nur Grau und Blau.": ["Nur Grau und Blau vor mir."],
     "Das eine Schild liegt, das andere ist stehen geblieben.": ["Das andere ist stehen geblieben, das eine Schild liegt."],
@@ -69,7 +75,7 @@ ALT = {
     "Unter der Woche habe ich oft lange Schichten.": ["Lange Schichten habe ich oft unter der Woche."],
     "Wohnen Sie allein in der Wohnung?": ["Wohnen Sie in der Wohnung allein?"],
     "Sie kommt aber nächste Woche selbst, sie arbeitet heute.": ["Sie arbeitet heute, sie kommt aber nächste Woche selbst."],
-    "Sie braucht dann aber einen eigenen Termin.": ["Dann braucht sie aber einen eigenen Termin."],
+    "Sie braucht dann aber einen eigenen Termin.": ["Aber einen eigenen Termin braucht sie dann.", "Dann braucht sie aber einen eigenen Termin."],
     "Mein Sohn hat mit neun Jahren sein erstes Handy bekommen.": ["Sein erstes Handy hat mit neun Jahren mein Sohn bekommen."],
     "Das klappt eigentlich ganz gut.": ["Das klappt ganz gut eigentlich."],
     "Ich finde, ein Smartphone braucht man frühestens mit zwölf.": [],
@@ -84,7 +90,7 @@ ALT = {
     "Ja, die Heizkosten sind in den Nebenkosten.": ["Ja, in den Nebenkosten sind die Heizkosten."],
     "Jetzt besuche ich einen Integrationskurs in Hagen.": ["Jetzt besuche ich in Hagen einen Integrationskurs."],
     "Für mich ist der Alltag die beste Schule.": ["Der Alltag ist für mich die beste Schule.", "Der Alltag ist die beste Schule für mich.", "Die beste Schule ist für mich der Alltag.", "Die beste Schule für mich ist der Alltag.", "Die beste Schule ist der Alltag für mich.", "Für mich ist die beste Schule der Alltag."],
-    "Einmal pro Woche treffe ich außerdem eine Tandempartnerin im Café.": ["Einmal pro Woche treffe ich im Café außerdem eine Tandempartnerin."],
+    "Einmal pro Woche treffe ich außerdem eine Tandempartnerin im Café.": ["Im Café treffe ich einmal pro Woche außerdem eine Tandempartnerin.", "Einmal pro Woche treffe ich im Café außerdem eine Tandempartnerin."],
     "Es geht um das Medikament für Ihren Sohn.": ["Um das Medikament für Ihren Sohn geht es."],
     "Ihre Fahrkarte gilt auch im Ersatzbus.": ["Auch im Ersatzbus gilt Ihre Fahrkarte."],
     "Wir bitten um Ihr Verständnis.": ["Um Ihr Verständnis bitten wir."],
@@ -96,7 +102,6 @@ ALT = {
     "Oder möchten Sie lieber zwei Termine?": ["Oder möchten Sie zwei Termine lieber?"],
     "Die Tür stört uns nicht so sehr.": ["Uns stört die Tür nicht so sehr."],
     "Jana, hast du kurz Zeit?": ["Hast du kurz Zeit, Jana?"],
-    "Geschäftsführer Thomas Rüdiger zieht eine erste Bilanz.": ["Eine erste Bilanz zieht Geschäftsführer Thomas Rüdiger."],
     "Ehrlich gesagt war ich am Anfang skeptisch.": ["Skeptisch war ich am Anfang, ehrlich gesagt."],
     "Wir arbeiten einfach konzentrierter, zum Beispiel mit kürzeren Meetings.": ["Wir arbeiten zum Beispiel einfach konzentrierter, mit kürzeren Meetings.", "Wir arbeiten zum Beispiel mit kürzeren Meetings einfach konzentrierter.", "Wir arbeiten einfach konzentrierter, mit kürzeren Meetings zum Beispiel."],
     "Sie müssen auf Ihrem Diensthandy einmalig die Authenticator-App einrichten.": ["Sie müssen einmalig auf Ihrem Diensthandy die Authenticator-App einrichten."],
@@ -104,11 +109,9 @@ ALT = {
     "Am liebsten nachmittags, vormittags arbeite ich.": ["Vormittags arbeite ich, am liebsten nachmittags."],
     "Herr Petrović, fangen Sie an?": ["Fangen Sie an, Herr Petrović?"],
     "Das Problem ist ganz klar das Frühstück.": ["Das Frühstück ist ganz klar das Problem.", "Ganz klar ist das Frühstück das Problem.", "Ganz klar ist das Problem das Frühstück.", "Das Problem ist das Frühstück, ganz klar.", "Das Frühstück ist das Problem, ganz klar.", "Ganz klar, das Problem ist das Frühstück.", "Ganz klar, das Frühstück ist das Problem."],
-    "Können Sie das bis nächsten Montag mit der IT klären?": [],
     "Ich habe das Angebot gerade fertig gemacht.": ["Ich habe gerade das Angebot fertig gemacht."],
     "Zwei Tage sind kein Problem.": ["Kein Problem sind zwei Tage."],
     "Schicken Sie mir das Angebot bitte schriftlich?": ["Schicken Sie mir bitte schriftlich das Angebot?"],
-    "Wir schauen nicht mehr nur auf Zeugnisse.": ["Wir schauen nur nicht mehr auf Zeugnisse."],
     "Das Wichtigste ist, dass die Person ins Team passt.": ["Dass die Person ins Team passt, ist das Wichtigste."],
     "Damit das klappt, arbeitet der Betrieb mit einem Bildungsträger zusammen.": ["Der Betrieb arbeitet mit einem Bildungsträger zusammen, damit das klappt.", "Mit einem Bildungsträger zusammen arbeitet der Betrieb, damit das klappt."],
     "Einer der Teilnehmer ist Rami Saleh.": ["Rami Saleh ist einer der Teilnehmer."],
@@ -137,7 +140,6 @@ ALT = {
     "Der Regionalexpress hält heute zusätzlich in Bochum-Langendreer.": ["In Bochum-Langendreer hält heute zusätzlich der Regionalexpress.", "In Bochum-Langendreer hält der Regionalexpress heute zusätzlich."],
     "Sie sind verbunden mit dem Bürgerbüro der Stadt Recklinghausen.": ["Sie sind mit dem Bürgerbüro der Stadt Recklinghausen verbunden."],
     "Den buchen Sie bitte online auf unserer Internetseite.": ["Den buchen Sie bitte auf unserer Internetseite online.", "Den buchen Sie online bitte auf unserer Internetseite.", "Den buchen Sie online auf unserer Internetseite bitte."],
-    "Die Reparatur dauert voraussichtlich bis zum Ende des Jahres.": ["Bis zum Ende des Jahres dauert voraussichtlich die Reparatur."],
     "Ich hätte noch mal zwei Jahre studieren müssen.": ["Ich hätte zwei Jahre noch mal studieren müssen."],
     "Das war tatsächlich in meinem Deutschkurs.": ["Das war in meinem Deutschkurs tatsächlich."],
     "Aber den braucht man für die Straßenbahn gar nicht.": ["Aber den braucht man gar nicht für die Straßenbahn."],
@@ -162,13 +164,12 @@ ALT = {
     "Die müssen abends an die Ladestation hier auf dem Hof.": ["Die müssen hier auf dem Hof abends an die Ladestation.", "Die müssen hier abends an die Ladestation auf dem Hof.", "Die müssen auf dem Hof hier abends an die Ladestation.", "Die müssen abends an die Ladestation auf dem Hof hier."],
     "Herr Nowak, ginge das nächste Woche?": ["Ginge das nächste Woche, Herr Nowak?"],
     "Die Unterlagen liegen auf meinem Schreibtisch, in der blauen Mappe.": ["Die Unterlagen liegen in der blauen Mappe auf meinem Schreibtisch.", "Auf meinem Schreibtisch liegen die Unterlagen in der blauen Mappe.", "Auf meinem Schreibtisch liegen in der blauen Mappe die Unterlagen.", "In der blauen Mappe liegen die Unterlagen auf meinem Schreibtisch.", "In der blauen Mappe liegen auf meinem Schreibtisch die Unterlagen.", "Auf meinem Schreibtisch, in der blauen Mappe, liegen die Unterlagen.", "In der blauen Mappe auf meinem Schreibtisch liegen die Unterlagen.", "Die Unterlagen in der blauen Mappe liegen auf meinem Schreibtisch.", "Die Unterlagen auf meinem Schreibtisch liegen in der blauen Mappe."],
-    "Eine Nachricht für Herrn Ferreira vom Restaurant Porto.": ["Eine Nachricht vom Restaurant Porto für Herrn Ferreira.", "Für Herrn Ferreira eine Nachricht vom Restaurant Porto."],
     "Es geht um Ihre Bestellung für Freitag.": ["Um Ihre Bestellung für Freitag geht es."],
     "Das alkoholfreie Bier ist leider gerade nicht lieferbar.": ["Leider gerade nicht lieferbar ist das alkoholfreie Bier."],
     "Danke und schönen Tag noch!": ["Und schönen Tag noch, danke!"],
     "Die Stunde wird natürlich auf Ihrem Arbeitszeitkonto gutgeschrieben.": ["Auf Ihrem Arbeitszeitkonto wird natürlich die Stunde gutgeschrieben."],
     "Warnwesten bekommen Sie am Empfang an Tor eins.": ["Warnwesten bekommen Sie an Tor eins am Empfang."],
-    "Drei Zimmer, so ungefähr siebzig Quadratmeter.": ["Siebzig Quadratmeter, so ungefähr drei Zimmer.", "Drei Zimmer, siebzig Quadratmeter so ungefähr."],
+    "Drei Zimmer, so ungefähr siebzig Quadratmeter.": ["Drei Zimmer, siebzig Quadratmeter so ungefähr."],
     "Ginge es diese Woche Donnerstag?": ["Ginge es Donnerstag diese Woche?"],
     "Schluss ist aber wie bisher um sechs.": ["Um sechs ist aber wie bisher Schluss."],
     "Und wer macht die Stunde am Morgen?": ["Und wer macht am Morgen die Stunde?"],
@@ -191,6 +192,7 @@ ALT = {
     "Ich esse dreimal am Tag.": ["Ich esse am Tag dreimal."],
     "Ich hätte gern zwei Kilo Kartoffeln.": ["Ich hätte zwei Kilo Kartoffeln gern."],
     "Ich kaufe Fleisch und Fisch auf dem Markt.": ["Ich kaufe auf dem Markt Fleisch und Fisch."],
+    "Kann ich statt Pommes Reis haben?": ["Kann ich Reis haben statt Pommes?"],
     "Ich denke, das ist eine gute Idee.": ["Das ist eine gute Idee, denke ich."],
     "Ich habe eine andere Idee.": ["Eine andere Idee habe ich."],
     "Lädst du deine Freunde am Samstag ein?": ["Lädst du am Samstag deine Freunde ein?"],
@@ -200,6 +202,150 @@ ALT = {
     "Ich habe auch einen Onkel und zwei Cousinen in Deutschland.": ["Ich habe in Deutschland auch einen Onkel und zwei Cousinen.", "Ich habe auch einen Onkel in Deutschland und zwei Cousinen."],
     "Was essen die Menschen in Ihrer Heimat zum Frühstück?": ["Was essen die Menschen zum Frühstück in Ihrer Heimat?", "Was essen in Ihrer Heimat die Menschen zum Frühstück?", "Was essen zum Frühstück die Menschen in Ihrer Heimat?"],
     "Meine Familie reist diesen Sommer nach Italien.": ["Diesen Sommer reist meine Familie nach Italien.", "Nach Italien reist meine Familie diesen Sommer.", "Nach Italien reist diesen Sommer meine Familie."],
+    # songs of 2026-12-22 (review of 2026-12-25)
+    "Herr Kaya, darf ich Sie einladen?": ["Darf ich Sie einladen, Herr Kaya?"],
+    "Ich brauche bitte einen Termin.": ["Ich brauche einen Termin bitte.", "Bitte, ich brauche einen Termin."],
+    "Du fragst nach mir, das ist so nett!": ["Das ist so nett, du fragst nach mir!"],
+    "Gestern war gestern, heute bist du hier.": ["Heute bist du hier, gestern war gestern."],
+    "Heute ist hier niemand allein.": ["Heute ist niemand allein hier."],
+    "Wo kann denn nur mein Rucksack sein?": ["Wo kann mein Rucksack denn nur sein?"],
+    "Mein Rucksack ist zurück, hurra!": ["Hurra, mein Rucksack ist zurück!"],
+    "Im Gespräch fragt die Chefin, warum ich hier bin.": ["Warum ich hier bin, fragt die Chefin im Gespräch."],
+    "Es klingelt um acht, die Nummer kenne ich nicht.": ["Die Nummer kenne ich nicht, es klingelt um acht."],
+    "Haben Sie Geld oder Schmuck in der Wohnung?": ["Haben Sie in der Wohnung Geld oder Schmuck?"],
+    "Zum ersten Mal seit Wochen wird im Meeting gelacht.": ["Seit Wochen wird zum ersten Mal im Meeting gelacht."],
+    "Gekommen ist der Brief nach Tagen.": ["Gekommen ist nach Tagen der Brief.", "Nach Tagen gekommen ist der Brief."],
+    "Verdoppelt hatte sich der Preis.": ["Verdoppelt hatte der Preis sich."],
+    "Wir haben doch erst im Frühjahr eine Erhöhung akzeptiert.": ["Wir haben im Frühjahr doch erst eine Erhöhung akzeptiert."],
+    "Nachmittags ist schwierig, da sind wir auf einer anderen Baustelle.": ["Da sind wir auf einer anderen Baustelle, nachmittags ist schwierig."],
+    "Leg auf und wähl dann selbst die Eins-eins-null!": ["Leg auf und wähl die Eins-eins-null dann selbst!"],
+    "Die echte Polizei holt kein Geld bei dir ab.": ["Kein Geld holt die echte Polizei bei dir ab."],
+    "Die Bank fragt am Telefon nie nach deiner PIN.": ["Nie fragt am Telefon die Bank nach deiner PIN.", "Nach deiner PIN fragt am Telefon die Bank nie."],
+    "Möge er niemals leer sein.": ["Niemals möge er leer sein."],
+    "Man nehme einen grauen Hof.": ["Einen grauen Hof nehme man."],
+    "Muss ich dafür etwas bezahlen?": ["Muss ich etwas bezahlen dafür?"],
+    "Projektleiterin Sandra Kaya sieht das Modell gemischt.": ["Das Modell sieht Projektleiterin Sandra Kaya gemischt.", "Gemischt sieht Projektleiterin Sandra Kaya das Modell."],
+    "Ansonsten melde ich mich morgen früh noch mal bei Ihnen.": ["Ansonsten melde ich mich bei Ihnen morgen früh noch mal."],
+    "Ich würde gern eine Fortbildung zum Thema Mahnwesen machen.": ["Ich würde zum Thema Mahnwesen gern eine Fortbildung machen."],
+    "Bis Ende Januar läuft die Mappe parallel weiter.": ["Die Mappe läuft bis Ende Januar parallel weiter.", "Die Mappe läuft parallel weiter bis Ende Januar."],
+    "Das heißt also doppelte Arbeit für zwei Monate.": ["Das heißt also für zwei Monate doppelte Arbeit.", "Das heißt für zwei Monate also doppelte Arbeit.", "Also, das heißt doppelte Arbeit für zwei Monate.", "Also, das heißt für zwei Monate doppelte Arbeit.", "Das heißt doppelte Arbeit für zwei Monate also."],
+    "Ich rufe wegen Ihrer Fortbildung zum Thema Arbeitssicherheit an.": ["Ich rufe zum Thema Arbeitssicherheit wegen Ihrer Fortbildung an.", "Ich rufe an wegen Ihrer Fortbildung zum Thema Arbeitssicherheit."],
+    "Das machen manche Firmen ja mit Absicht.": ["Das machen ja manche Firmen mit Absicht.", "Ja, das machen manche Firmen mit Absicht.", "Das machen manche Firmen mit Absicht, ja."],
+    "Sie können das Auto heute bis achtzehn Uhr abholen.": ["Sie können heute bis achtzehn Uhr das Auto abholen."],
+    "Bis wann brauchen Sie eine Antwort?": ["Eine Antwort brauchen Sie bis wann?"],
+    "Na, dann habe ich ja im Januar einiges zu tun.": ["Na, dann habe ich ja einiges zu tun im Januar."],
+    "Ja, das passiert am Anfang jedem.": ["Das passiert am Anfang jedem, ja."],
+    "Ja, das wissen viele nicht.": ["Das wissen viele nicht, ja."],
+    "Okay, ich sage es ihr.": ["Ich sage es ihr, okay?"],
+    "Gut, dann fangen wir an.": ["Dann fangen wir an, gut?"],
+    "Guten Morgen, liebe Kolleginnen und Kollegen.": ["Liebe Kolleginnen und Kollegen, guten Morgen."],
+    "Hi Daniel, hier ist Melanie.": ["Hier ist Melanie, hi Daniel."],
+    "Und hier bei mir im Studio sitzt jetzt Kemal Aydın.": ["Und hier im Studio sitzt bei mir jetzt Kemal Aydın.", "Und hier im Studio sitzt jetzt Kemal Aydın bei mir."],
+    "Ich hatte ja nicht mal einen Führerschein.": ["Ja, ich hatte nicht mal einen Führerschein."],
+    "Bring einfach was zu trinken mit, okay?": ["Okay, bring einfach was zu trinken mit."],
+    "Könnten Ihre Leute vielleicht schon am Montag kommen?": ["Könnten schon am Montag Ihre Leute vielleicht kommen?"],
+    "Aber bitte vorher mit mir absprechen.": ["Vorher aber bitte mit mir absprechen."],
+    "Du musst also nicht in die Werkstatt kommen.": ["Also, du musst nicht in die Werkstatt kommen."],
+    "Ich habe noch nicht gearbeitet.": ["Noch nicht gearbeitet habe ich."],
+    "Ja, ich habe einen Bruder und eine Schwester.": ["Ich habe einen Bruder und eine Schwester, ja."],
+    "Dann nehmen wir das so ins Protokoll.": ["Wir nehmen dann das so ins Protokoll."],
+    "Hallo Herr Demir, Peters hier von der Hausverwaltung Ruhrblick.": ["Hallo Herr Demir, hier Peters von der Hausverwaltung Ruhrblick."],
+    "Einen Teil der Kosten übernimmt die Agentur für Arbeit.": ["Die Agentur für Arbeit übernimmt einen Teil der Kosten."],
+}
+
+# "3 Fragen für heute", song gap: wrong words by hand where the automatic ones would also fit: (part of the task, solution) -> two words.
+# After new songs read the new gaps in mini-data.js once and add the ones where a wrong word is possible too.
+WRONG = {
+    ("Mach die ___ zu", "Augen"): ("Herz", "Kopf"),
+    ("die ___ ist schwer", "Tasche"): ("Sofa", "Dach"),
+    ("Ich stehe vor der ___", "Tür"): ("Sofa", "Dach"),
+    ("an der ___!", "Wand"): ("Sofa", "Dach"),
+    ("Ich bringe einen ___", "Kuchen"): ("heiß", "Dezember"),
+    ("der ___ ist da.", "Wind"): ("heiß", "trinke"),
+    ("muss ich die ___ putzen", "Treppe"): ("blaue", "Licht"),
+    ("Am Morgen war mein ___", "Kopf"): ("Tür", "Schwester"),
+    ("Nachtschicht im ___", "Lager"): ("frei", "Pause"),
+    ("machen wir ___, wir trinken", "Pause"): ("Regen", "Lager"),
+    ("ein kleines ___", "Lächeln"): ("Regen", "Brille"),
+    ("der erste ___.", "Schnee"): ("träume", "Stelle"),
+    ("die grüne ___", "Mütze"): ("weich", "Kassenbon"),
+    ("jemand mit ___ raus", "Kerzen"): ("Treppe", "Gitarre"),
+    ("jemand holt ___", "Decken"): ("Treppe", "Gitarre"),
+    ("packt die ___ aus", "Gitarre"): ("koche", "kalt"),
+    ("Wo ist mein ___?", "Regenschirm"): ("Mütze", "blaue"),
+    ("malst ein ___", "Bild"): ("Hand", "Schuhen"),
+    ("um meine ___ geht", "Zukunft"): ("Hemd", "obwohl"),
+    ("ich kaufe lieber ___", "regional"): ("mitmachen", "trenne"),
+    ("die Kinder im ___", "Verein"): ("darum", "Tafel"),
+    ("___ des Regens", "Trotz"): ("durch", "Spiegels"),
+    ("als auch die ___", "Bahn"): ("noch", "Entweder"),
+    ("die Straße war ___", "nass"): ("Flur", "gelaufen"),
+    ("die Nacht war ___", "kalt"): ("Flur", "gelaufen"),
+    ("der Himmel war ___ –", "grau"): ("Flur", "gelaufen"),
+    ("Ich freue mich auf ___", "morgen"): ("Wort", "hell"),
+    ("hat einen ___ gemacht", "Witz"): ("Neues", "Schönes"),
+    ("die ___, die Kaffeemaschine", "Spinde"): ("Anfang", "leicht"),
+    ("kein ___ ist wirklich leicht", "Anfang"): ("Spinde", "erklärt"),
+    ("kommt noch ein ___", "Praktikant"): ("Spinde", "erklärt"),
+    ("Haben Sie Geld oder ___", "Schmuck"): ("Kantine", "hören"),
+    ("Der Bericht muss bis Freitag ___", "fertiggestellt"): ("gibt", "kommt"),
+    ("die Zahlen müssen noch ___", "geprüft"): ("gibt", "kommt"),
+    ("könnten fair ___ werden", "verteilt"): ("gibt", "kommt"),
+    ("doch ___ wurde mein Geld", "abgebucht"): ("Warteschleife", "dankbar"),
+    ("der Kauf wird ___", "storniert"): ("Warteschleife", "dankbar"),
+    ("Versandkosten werden ___", "erstattet"): ("Warteschleife", "dankbar"),
+    ("Die ___ der Arbeit", "Digitalisierung"): ("Grenzen", "erreichbar"),
+    ("Zwischen Fortschritt und ___", "Überforderung"): ("erreichbar", "ständig"),
+    ("die ständige ___", "Erreichbarkeit"): ("Grenzen", "schneller"),
+    ("ob du die ___ in den Händen", "Kontrolle"): ("schneller", "ständig"),
+    ("Meiner ___ nach", "Ansicht"): ("Kunden", "Kompromiss"),
+    ("anderer ___", "Meinung"): ("Kunden", "Jahr"),
+    ("die ___ blinkt", "Anzeige"): ("Seitdem", "Solange"),
+    ("in der Tasche die ___", "Monatskarte"): ("Seitdem", "Solange"),
+    ("___ mein Akku hält", "Solange"): ("Monatskarte", "Anzeige"),
+    ("noch jemand ___.", "lacht"): ("deren", "hergezogen"),
+    ("dreht sich wie ein ___", "Rad"): ("Uhr", "kalt"),
+    ("sein ___ so kalt", "Ton"): ("Uhr", "still"),
+    ("Kein ___ nach zehn", "Bildschirm"): ("Uhr", "kalt"),
+    ("ich lasse die ___ zu", "Tränen"): ("drei", "Haken"),
+    ("Mit ___ in meinen Schuhen", "Sand"): ("kalt", "fragt"),
+    ("Hier lag mein ___", "Diplom"): ("stolpern", "abends"),
+    ("morgens Station, abends ___", "Fachvokabular"): ("stolpern", "gestern"),
+    ("Wir sprechen über ___", "Umwelt"): ("lang", "putze"),
+    ("Der ___ ist lang", "Flur"): ("Umwelt", "Nachbarin"),
+    ("Das ___ bleibt stehen", "Bild"): ("Löffel", "Abschied"),
+    ("Das ___ ist gebucht", "Ticket"): ("Löffel", "Abschied"),
+    ("Unsere ___ ist kein Problem", "Vielfalt"): ("Angesichts", "Schicksal"),
+    ("Bleib auf dem ___", "Teppich"): ("Wand", "Karte"),
+    ("jede Leistung ist ___", "erfassbar"): ("empfinde", "Bericht"),
+    ("Was sich nicht messen lässt, ist ___", "unbezahlbar"): ("empfinde", "Bericht"),
+    ("doch nicht alles ist ___", "erklärbar"): ("empfinde", "Bericht"),
+    ("das nach ___ klingt", "Wahrheit"): ("verworfen", "berührt"),
+    ("den ___ kaum berührt", "Kaffee"): ("verworfen", "Wahrheit"),
+    ("dein Blick wird ___", "weich"): ("Wand", "geglaubt"),
+    ("Dann – ___.", "Stille"): ("man", "leeren"),
+    ("ich bringe dir Suppe und ___", "Schweigen"): ("Stuhl", "bewusst"),
+    ("Du schämst dich deiner ___", "Tränen"): ("Stuhl", "Abwasch"),
+    ("Wir gedenken ihrer beim ___", "Abwasch"): ("Stuhl", "Tränen"),
+    ("den ___ hatte er schon dabei", "Stift"): ("scheut", "verdoppelt"),
+    ("Schwester kann sehr gut ___", "singen"): ("Tür", "blau"),
+    ("ich sehe ___,", "ihn"): ("er", "der"),
+    ("Pizza esse ich ___", "gern"): ("rufe", "Mantel"),
+    ("Die Nachbarin hat ___ und Kuchen", "geklingelt"): ("wohnen", "groß"),
+    ("Am Wochenende habe ich ___", "frei"): ("nass", "müde"),
+    ("Zehn Minuten ___", "Verspätung"): ("gebucht", "angekommen"),
+    ("dass sie ___ suchen", "Pflegekräfte"): ("obwohl", "perfekt"),
+    ("übe ich zum ersten Mal ___", "Kritik"): ("stellen", "bevor"),
+    ("Mein Chef nimmt ___", "Stellung"): ("stellen", "bevor"),
+    ("Ich habe ___ nach dem Meer", "Sehnsucht"): ("kalt", "fragt"),
+    ("nächsten Tage trocknen die ___", "Wände"): ("knöcheltief", "niemand"),
+    ("Erst putze ich die ___", "Fenster"): ("Moment", "lang"),
+    ("der ___ am Bahnhof", "Abschied"): ("Handy", "gebucht"),
+    ("Die Stadt steht nicht zum ___", "Verkauf"): ("Frage", "legen"),
+    ("___ jemand schreiben", "sollte"): ("ausgeschaltet", "Feierabend"),
+    ("ein Glas ___", "Wein"): ("man", "gelöscht"),
+    ("neben ihrem leeren ___", "Stuhl"): ("Trauer", "bewusst"),
+    ("wie ein ___.", "Freund"): ("scheut", "verdoppelt"),
 }
 
 SKIP = {
@@ -246,14 +392,29 @@ def clean(s):
 def chunk(sentence):
     """Split into 3 (5-6 words) or 4 (7+ words) blocks near even sizes; no block may end with a STOP word."""
     w = sentence.split()
+    bare = [x.strip(".,!?") for x in w]  # KEEP also matches at the end of a sentence ("Agentur für Arbeit.")
     n = len(w)
     k = 3 if n <= 6 else 4
     stop = {s.lower() for s in STOP}
 
     def can_cut(i):  # cut between w[i-1] and w[i]
         a, b = w[i - 1], w[i]
+        if any(bare[j:j + len(k)] == k for k in KEEP for j in range(max(0, i - len(k) + 1), i)):
+            return False
         if a.endswith(","):
             return True
+        # separated prefix before "und" ("Leg auf | und wähl", never "Leg | auf und wähl")
+        if a.lower() in PREFIX and b == "und":
+            return True
+        if b in PREFIX and i + 1 < n and w[i + 1] == "und":
+            return False
+        # names and fixed groups stay together: "Thomas Rüdiger", "Restaurant Porto", "Ende Januar", "pro Woche", "sechzig Jahren", "Die ersten zwanzig"
+        if a in NAMES and b[0].isupper():
+            return False
+        if a.lower() in {"pro", "ende"} or (b[0].isupper() and re.search(r"(zig|ßig|zehn|hundert|tausend)$", a)):
+            return False
+        if a.endswith("en") and i > 1 and w[i - 2].lower() in {"die", "den"} and re.search(r"^(zwei|drei|vier|fünf|zehn)$|(zig|zehn)$", b):
+            return False
         if a.lower() in stop:
             return False
         # adjective + noun ("eigenen | Termin", "ersten | Mal") stays together
@@ -302,7 +463,7 @@ def songs():
 
 def main():
     random.seed(7)
-    puzzle, gaps, seen = [], [], set()
+    puzzle, gaps, seen, used = [], [], set(), set()
 
     def add(sent, level, src):
         sent = clean(sent)
@@ -322,6 +483,17 @@ def main():
                 raise SystemExit(f"ALT cannot be built from {parts}: {a}")
         puzzle.append([level, src, parts] + ([alts] if alts else []))
 
+    def wrong_words(item, sol, all_words):
+        """Two words for the gap that clearly do not fit: from the same song, another kind of word first (noun <-> no noun)."""
+        rest = [w for w in dict.fromkeys(all_words) if plain(w) != plain(sol) and not re.search(r"\b" + re.escape(w) + r"\b", item)]
+        for (part, s), hand in WRONG.items():
+            if s == sol and part in item:
+                used.add((part, s))
+                return list(hand)
+        noun = sol[0].isupper()
+        rest.sort(key=lambda w: (w[0].isupper() == noun, w[-2:] == sol[-2:]))
+        return rest[:2]
+
     for sg in songs():
         lv = sg.get("level", "A1")
         for line in sg.get("lyrics", "").split("\n"):
@@ -333,7 +505,10 @@ def main():
         if g and sg.get("suno"):
             for item, sol in zip(g.get("items", []), g.get("solutions", [])):
                 if item.count("___") == 1 and sol and len(sol.split()) <= 2:
-                    gaps.append([lv, sg["id"], sg["title"], item, sol])
+                    wrong = wrong_words(item, sol, [s for s in g["solutions"] if s and len(s.split()) <= 2])
+                    if len(wrong) == 2:
+                        shown = sol[0].upper() + sol[1:] if item.startswith("___") else sol  # the gap opens the line: capital letter
+                        gaps.append([lv, sg["id"], sg["title"], item, shown, wrong])
 
     src = (ROOT / "hoeren-data.js").read_text(encoding="utf-8")
     # each set: "level": "...", then its segments' "text"
@@ -353,11 +528,15 @@ def main():
     for s in [s for s in ALT if s not in seen]:
         print("ALT without a sentence (text changed or removed?):", s)
 
+    for k in WRONG:
+        if k not in used:
+            print("WRONG without a gap (text changed or removed?):", k)
+
     by = {lv: sum(1 for p in puzzle if p[0] == lv) for lv in LEVELS}
     out = ROOT / "mini-data.js"
     out.write_text(
         "/* Generated by tools/make-mini-data.py – do not edit by hand.\n"
-        "   puzzle: [level, source, blocks in the right order, other correct sentences?]  ·  gaps: [level, songId, song title, task with ___, solution] */\n"
+        "   puzzle: [level, source, blocks in the right order, other correct sentences?]  ·  gaps: [level, songId, song title, task with ___, solution, two wrong words] */\n"
         "window.DM = window.DM || {};\n"
         "DM.mini = " + json.dumps({"puzzle": puzzle, "gaps": gaps}, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8",

@@ -4352,7 +4352,7 @@ u("B2", 3, 85,
   });
   const TELC_NOTE =
     "Für das Schreiben allein gibt es keine Bestehensgrenze. Die schriftliche Prüfung ist mit 135 von 225 Punkten bestanden.";
-  const DTB_PASS = "Die Prüfung ist mit 144 von 240 Punkten bestanden.";
+  const DTB_PASS = "Zum Bestehen brauchst du mindestens 144 von 240 Punkten. Dazu in drei Teilen je mindestens 36 von 60 Punkten, im schwächsten Teil mindestens 24.";
   const INFO = ["fehlt oder falsch", "unvollständig", "richtig und vollständig"];
   /* DTB: points of criterion I depend on the text type */
   const DTB_PART = {

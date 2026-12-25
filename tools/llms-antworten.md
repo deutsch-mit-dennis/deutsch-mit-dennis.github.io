@@ -21,7 +21,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Liegen oder legen, stehen oder stellen – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/liegen-oder-legen-unterschied/): liegen, stehen, sitzen und hängen (hing) sagen, wo etwas ist: Frage „wo?“, danach Dativ – „Das Buch liegt auf dem Tisch.“ legen, stellen, setzen und hängen (hängte) sagen, wohin man etwas bringt: Frage „wohin?“, danach Akkusativ – „Ich lege das Buch auf den Tisch.“ Kurz: Wer etwas bewegt, braucht legen, stellen, setzen oder hängen (hängte).
 - [Wie lerne ich deutsche Vokabeln am besten?](https://deutsch-mit-dennis.de/antworten/deutsche-vokabeln-lernen-karteikarten/): Lerne jedes Nomen mit Artikel und Plural (der Tisch, die Tische) und jedes Wort in einem Beispielsatz. Übe in kurzen Runden und wiederhole die schwierigen Wörter an den nächsten Tagen – so wie mit einem Karteikasten. Kostenlos geht das auf Deutsch mit Dennis mit „Wörter wischen“: 1315 Karteikarten von A1 bis C1, ohne Anmeldung.
 - [Was ist der Unterschied zwischen DTZ und telc B1?](https://deutsch-mit-dennis.de/antworten/dtz-oder-telc-b1-unterschied/): Der DTZ ist die Abschlussprüfung des Integrationskurses und zeigt, ob du Deutsch auf A2 oder B1 kannst. telc Deutsch B1 ist eine allgemeine Deutschprüfung auf dem Niveau B1; du kannst sie ohne Kurs machen. Beide prüfen Hören, Lesen, Schreiben und Sprechen. Sie unterscheiden sich bei Aufbau, Bewertung, Anmeldung und Wiederholung.
-- [Wie lange dauert der DTZ?](https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/): Der DTZ dauert ohne Pausen knapp zwei Stunden. Die schriftliche Prüfung hat drei Teile: Hören (ca. 25 Minuten), Lesen (45 Minuten) und Schreiben (30 Minuten). Die mündliche Prüfung dauert ca. 16 Minuten; du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Pausen und Uhrzeiten erfährst du bei deiner Prüfstelle.
+- [Wie lange dauert der DTZ?](https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/): Die schriftliche DTZ-Prüfung dauert insgesamt 100 Minuten: Hören (ca. 25 Minuten), Lesen (45 Minuten) und Schreiben (30 Minuten). In dieser Zeit gibt es keine Pausen. Die mündliche Prüfung dauert ca. 16 Minuten; du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Wann du mündlich dran bist, erfährst du bei deiner Prüfstelle.
 - [Wie läuft die mündliche DTZ-Prüfung ab?](https://deutsch-mit-dennis.de/antworten/dtz-muendliche-pruefung-ablauf/): Die mündliche DTZ-Prüfung dauert ca. 16 Minuten. Du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Teil 1: Über sich sprechen (ca. 4 Min.). Teil 2: Über Erfahrungen sprechen mit Bild (ca. 6 Min.). Teil 3: Gemeinsam etwas planen (ca. 6 Min.). Für B1 im Sprechen brauchst du mindestens 75 von 100 Punkten.
 - [Akkusativ oder Dativ – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/akkusativ-oder-dativ/): Den Akkusativ erkennst du an der Frage „wen?“ oder „was?“, den Dativ an der Frage „wem?“. Viele Verben brauchen den Akkusativ: „Ich sehe den Mann.“ Andere brauchen den Dativ: „Ich helfe dem Mann.“ Im Akkusativ ändert sich nur der maskuline Artikel (der → den). Im Dativ heißt es dem (maskulin und neutral), der (feminin) und den (Plural).
 - [Wo steht das Verb im deutschen Satz?](https://deutsch-mit-dennis.de/antworten/wortstellung-deutscher-satz/): Im Aussagesatz steht das Verb auf Platz 2: „Heute arbeite ich.“ Auch in der W-Frage steht es auf Platz 2, direkt nach dem Fragewort: „Wo wohnen Sie?“ In der Ja/Nein-Frage steht es auf Platz 1: „Haben Sie Zeit?“ Nach weil, dass und wenn steht das Verb am Ende: „Ich komme nicht, weil ich krank bin.“
@@ -33,7 +33,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Wie viele Punkte brauche ich im DTZ für B1?](https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/): Für das Gesamtergebnis B1 im DTZ brauchst du B1 im Sprechen (75–100 Punkte) und B1 in einem schriftlichen Teil: Hören/Lesen (33–45 Punkte) oder Schreiben (15–20 Punkte). Im anderen Teil brauchst du seit 1. November 2026 mindestens A2. Kostenlos üben kannst du hier mit 3 Probeprüfungen mit Uhr.
 - [Was kostet telc Deutsch B1 – und kann ich einen Teil wiederholen?](https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/): Einen festen Preis für telc Deutsch B1 gibt es nicht: Preis und Termine sind verschieden, du fragst bei deinem telc Prüfungszentrum. Die ganze Prüfung kannst du beliebig oft wiederholen. Hast du nur den schriftlichen oder nur den mündlichen Teil nicht bestanden, kannst du diesen Teil innerhalb von 12 Monaten allein wiederholen.
 - [Wer braucht den Einbürgerungstest nicht?](https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/): Mit einem deutschen Schulabschluss brauchst du den Einbürgerungstest in der Regel nicht. Hast du im Test „Leben in Deutschland“ im Integrationskurs mindestens 17 Punkte, brauchst du auch keinen extra Einbürgerungstest. Ausnahmen gibt es außerdem bei Krankheit, Behinderung oder aus Altersgründen. Ob das für dich gilt, prüft immer die Einbürgerungsbehörde.
-- [Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?](https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/): Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Auf seiner Seite „Abschlussprüfung“ steht aber, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden. Dort kannst du nachsehen, ob dein Test schon dabei ist.
+- [Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?](https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/): Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Am 25.12.2026 hat es Tests bis zum Prüfungsdatum 27.10.2026 ausgewertet, das sind etwa acht Wochen Abstand. Das kann sich ändern: Den aktuellen Stand findest du auf der BAMF-Seite „Abschlussprüfung“.
 - [Wie melde ich mich zum DTZ an – und wann sind die Termine?](https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/): Im Integrationskurs meldet dich dein Kursträger zum DTZ an. Prüfungen gibt es alle zwei Wochen, an einem Freitag und an einem Samstag. Die Anmeldung muss bis 21 Tage vor dem Termin da sein. Am Prüfungstag bringst du deinen Ausweis mit, er liegt während der Prüfung auf dem Tisch.
 - [Wie viele Wörter muss der Brief im DTZ haben?](https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/): Eine Mindestzahl an Wörtern gibt es im DTZ nicht. Bei einem sehr kurzen Text, zum Beispiel unter 40 Wörtern, ist B1 bei Korrektheit und Wortschatz aber kaum möglich. Du hast 30 Minuten und wählst Aufgabe A oder B. Schreib zu allen Punkten der Aufgabe ein bis zwei ganze Sätze.
 - [Wie schreibe ich die E-Mail in telc Deutsch B1 – und wie wird sie bewertet?](https://deutsch-mit-dennis.de/antworten/telc-b1-brief-schreiben/): Im Schriftlichen Ausdruck von telc Deutsch B1 schreibst du in 30 Minuten eine E-Mail, persönlich oder halbformell, mit 4 Leitpunkten. Bewertet wird nach drei Kriterien: Berücksichtigung der Leitpunkte, kommunikative Gestaltung und formale Richtigkeit. Aufbau: Anrede, Einleitung, alle Leitpunkte in eigener Reihenfolge, Schluss und Gruß.
@@ -52,14 +52,14 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Kosten: Einbürgerungstest: 25 Euro. Mit Zulassung zum Integrationskurs zahlt das BAMF die einmalige Teilnahme am Abschlusstest. (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
 - So viele bestehen: 2025: 89,6 % von 318.633 Teilnehmenden hatten mindestens 15 Punkte · 272.727 hatten mindestens 17 Punkte (gerechnet 85,6 %) (Quelle: BAMF: Bericht zur Integrationskursgeschäftsstatistik für das Jahr 2025 (Abfragestand 1. April 2026), S. 21–22)
 
-#### DTZ online üben – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-pruefung-online-ueben/
+#### DTZ online üben – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-pruefung-online-ueben/
 - Hören: ca. 25 Min. · 4 Teile · 20 Aufgaben · alle Texte einmal (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Lesen: 45 Min. · 5 Teile · 25 Aufgaben (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Punkte Hören + Lesen: zusammen 45 Punkte · B1: 33–45 · A2: 20–32 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Schreiben: 30 Min. · 1 Text (Aufgabe A oder B) · 20 Punkte · B1: 15–20 · A2: 7–14 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Sprechen: ca. 16 Min. · zu zweit, 2 Prüfende · 100 Punkte · B1: 75–100 · A2: 35–74,5 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Gesamtergebnis B1: B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2 (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Neu seit 1. November 2026: Auch der dritte Teil muss mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten)
+- Neu seit 1. November 2026: Auch der dritte Teil muss mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten; BAMF – Abschlussprüfung im Integrationskurs)
 - Kosten: Mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme, eine zweite nur in bestimmten Fällen. Selbstzahler: Preis beim Prüfungszentrum fragen. (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
 - Wiederholen: beliebig oft, aber immer komplett (schriftlich und mündlich) (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
 - Ergebnisse 2025: 55,0 % von 318.550 Teilnehmenden erreichten B1, 32,2 % A2 (Quelle: BAMF: Bericht zur Integrationskursgeschäftsstatistik für das Jahr 2025 (Abfragestand 1. April 2026), S. 17)
@@ -74,7 +74,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Gesamtergebnis B1: B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2 (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Unter A2: kein Zertifikat, nur ein Ergebnisbogen (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 
-#### telc B1 Modelltest – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/
+#### telc B1 Modelltest – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/
 - Leseverstehen und Sprachbausteine: 90 Min. · Lesen 3 Teile (75 Punkte) · Sprachbausteine 2 Teile (30 Punkte) (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Hörverstehen: ca. 30 Min. · 3 Teile mit 5 + 10 + 5 Aufgaben (richtig oder falsch) · 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Schriftlicher Ausdruck: 30 Min. · 1 E-Mail mit 4 Leitpunkten · 45 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
@@ -83,7 +83,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Wiederholen: Ganze Prüfung beliebig oft. Nur ein Teil nicht bestanden? Diesen Teil kannst du innerhalb von 12 Monaten allein wiederholen (ab Ausstellung des Ergebnisbogens). (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Kosten und Termine: verschieden – bitte beim Prüfungszentrum fragen (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1)
 
-#### telc B2 üben – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/
+#### telc B2 üben – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/
 - Leseverstehen und Sprachbausteine: 90 Min. · Lesen 3 Teile (5 + 5 + 10 Aufgaben, 75 Punkte) · Sprachbausteine 2 Teile (10 + 10 Aufgaben, 30 Punkte) (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
 - Hörverstehen: ca. 20 Min. · 3 Teile · alle Texte nur einmal · 75 Punkte (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
 - Schriftlicher Ausdruck: 30 Min. · 1 halbformelle E-Mail, Aufgabe A oder B · 45 Punkte (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
@@ -103,7 +103,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Ergebnisse 2024: DTB B1: 45,3 % von 14.117 erreichten B1 · DTB B2: 58,3 % von 111.281 erreichten B2 (Quelle: BAMF: Jahresbericht Berufssprachkurse 2024, Tabelle 17c, S. 43)
 - Neu: am Computer: ab dem 01.05.2027 nur noch am Computer (A2 bis C1) · Aufgaben und Struktur bleiben gleich (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026); BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit); telc – Deutsch-Tests für den Beruf (DTB) digital)
 
-#### Einbürgerung: Deutsch und Test – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/
+#### Einbürgerung: Deutsch und Test – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/
 - Deutsch-Niveau: in der Regel B1 (Quelle: BAMF – Sprachnachweise und Zertifikate; BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
 - Nachweis für B1: zum Beispiel das „Zertifikat Integrationskurs“ (Quelle: BAMF – Sprachnachweise und Zertifikate; BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
 - Zertifikat Integrationskurs: DTZ mit Gesamtergebnis B1 + bestandener Test „Leben in Deutschland“ (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; BAMF – Abschlussprüfung im Integrationskurs)
@@ -124,11 +124,11 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Probeprüfungen: 16 Probeprüfungen für DTZ, telc B1, telc B2, DTB B1 und DTB B2, dazu die LiD-Simulation (Quelle: deutsch-mit-dennis.de/simulation/)
 - Wer macht die Seite?: Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB (Quelle: deutsch-mit-dennis.de/ueber-mich/)
 
-#### DTZ Schreiben: Brief-Muster – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/
+#### DTZ Schreiben: Brief-Muster – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/
 - Zeit: 30 Minuten (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Aufgabe: 1 Text – du wählst Aufgabe A oder B (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Punkte: 20 Punkte · B1: 15–20 · A2: 7–14 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Neu seit 1. November 2026: Für das Gesamtergebnis B1 muss auch der dritte Teil mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten)
+- Neu seit 1. November 2026: Für das Gesamtergebnis B1 muss auch der dritte Teil mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten; BAMF – Abschlussprüfung im Integrationskurs)
 - Wie viele Wörter?: Erfahrungswert von Dennis, keine offizielle Vorgabe: ca. 60–80 Wörter für A2, 80–100 Wörter für B1 (Quelle: deutsch-mit-dennis.de/dtz-schreiben/)
 
 #### Unregelmäßige Verben – Stand: 24.11.2026 – https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/
@@ -206,7 +206,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Wiederholung: Wörter, die du noch übst, kommen in der Runde und an den nächsten Tagen wieder (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
 - Karteikarten: 1315 Karten: 232 für A1, 307 für A2, 298 für B1, 278 für B2, 200 für C1 (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
 
-#### DTZ oder telc B1 – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-oder-telc-b1-unterschied/
+#### DTZ oder telc B1 – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-oder-telc-b1-unterschied/
 - Wofür?: DTZ: Abschlusstest für Deutsch im Integrationskurs · telc B1: allgemeine Deutschprüfung auf dem Niveau B1 (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; BAMF – Abschlussprüfung im Integrationskurs; telc – Zertifikat Deutsch / telc Deutsch B1)
 - Ergebnis: DTZ: A2 oder B1 (Gesamtergebnis B1: B1 im Sprechen, B1 in einem schriftlichen Teil, im anderen Teil mindestens A2) · telc B1: bestanden mit 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten) (Quelle: g.a.s.t. – DTZ: Fragen und Antworten; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Schriftliche Prüfung: DTZ: Hören ca. 25 Min., Lesen 45 Min., Schreiben 30 Min. · telc B1: Leseverstehen und Sprachbausteine 90 Min., Hörverstehen ca. 30 Min., Schriftlicher Ausdruck 30 Min. (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF); telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
@@ -215,7 +215,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Kosten: DTZ: Mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme · telc B1: Preis beim Prüfungszentrum fragen (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten; telc – Zertifikat Deutsch / telc Deutsch B1)
 - Wiederholen: DTZ: beliebig oft, aber immer komplett · telc B1: beliebig oft; ist nur ein Teil nicht bestanden, kannst du ihn innerhalb von 12 Monaten allein wiederholen (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten; telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 
-#### Wie lange dauert der DTZ? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/
+#### Wie lange dauert der DTZ? – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/
 - Hören: ca. 25 Min. · 4 Teile · 20 Aufgaben · alle Texte einmal (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Lesen: 45 Min. · 5 Teile · 25 Aufgaben (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Schreiben: 30 Min. · 1 Text, du wählst Aufgabe A oder B (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
@@ -265,7 +265,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Bestanden im Einbürgerungstest: ab 17 richtigen Antworten (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
 - Fragenkatalog: 300 Fragen für ganz Deutschland und 10 Fragen für jedes Bundesland, alle öffentlich (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung; BAMF – Gesamtfragenkatalog)
 
-#### Einbürgerungstest: Kosten – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerungstest-kosten/
+#### Einbürgerungstest: Kosten – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerungstest-kosten/
 - Preis Einbürgerungstest: 25 Euro (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
 - Anmeldung: bei einer Prüfstelle des BAMF – die Einbürgerungsbehörde nennt dir Prüfstellen in deiner Nähe (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
 - Im Integrationskurs: Mit Zulassung zum Integrationskurs zahlt das BAMF die einmalige Teilnahme am Abschlusstest. (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
@@ -273,7 +273,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Kosten der Einbürgerung: 255 Euro pro Person · 51 Euro für minderjährige Kinder, die mit den Eltern eingebürgert werden und keine eigenen Einkünfte haben (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
 - Der Test: 33 Fragen in 60 Minuten · bestanden ab 17 richtigen Antworten (Quelle: BAMF – Einbürgerung; BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
 
-#### telc B1: Punkte – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/
+#### telc B1: Punkte – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/
 - Punkte insgesamt: 300 (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Bestehen schriftlich: 60 %: 135 von 225 Punkten (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Bestehen mündlich: 60 %: 45 von 75 Punkten (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
@@ -282,15 +282,15 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Schriftlicher Ausdruck: 30 Min. · 1 E-Mail · 45 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Mündliche Prüfung: ca. 15 Min. zu zweit · 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 
-#### DTZ: Punkte für B1 – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/
+#### DTZ: Punkte für B1 – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/
 - Hören und Lesen: B1: 33–45 Punkte · A2: 20–32 Punkte (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Schreiben: B1: 15–20 Punkte · A2: 7–14 Punkte (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Sprechen: B1: 75–100 Punkte · A2: 35–74,5 Punkte (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Gesamtergebnis B1: B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2 (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Neu seit 1. November 2026: Auch der dritte Teil muss mindestens A2 sein – ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten)
+- Neu seit 1. November 2026: Auch der dritte Teil muss mindestens A2 sein – ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten; BAMF – Abschlussprüfung im Integrationskurs)
 - Unter A2: kein Zertifikat, nur ein Ergebnisbogen (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 
-#### telc B1: Kosten und Wiederholung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/
+#### telc B1: Kosten und Wiederholung – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/
 - Anmeldung: bei einem telc Prüfungszentrum (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1)
 - Preis und Termine: verschieden – beim Prüfungszentrum fragen (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1)
 - Ganze Prüfung wiederholen: beliebig oft (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
@@ -298,24 +298,24 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Ergebnis prüfen lassen: innerhalb von 6 Wochen bei telc · 40 Euro · zurück, wenn das Ergebnis geändert wird (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Gültigkeit: kein Ablaufdatum auf dem Zertifikat – ob ein älteres reicht, entscheidet die Stelle, die es verlangt (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 
-#### Wer braucht keinen Einbürgerungstest? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/
+#### Wer braucht keinen Einbürgerungstest? – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/
 - Deutscher Schulabschluss: Einbürgerungstest in der Regel nicht nötig (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
 - Test „Leben in Deutschland“ im Integrationskurs: mindestens 17 Punkte: kein extra Einbürgerungstest · 15 oder 16 Punkte: Einbürgerungstest noch machen (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
 - Krankheit, Behinderung, Alter: Ausnahme möglich, wenn du die Anforderungen deshalb nicht erfüllen kannst – die Behörde prüft das (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
 
-#### LiD-Test: Prüfungstag und Ergebnis – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/
-- Mitbringen: gültiger Ausweis mit Foto, gut sichtbar auf dem Tisch (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
+#### LiD-Test: Prüfungstag und Ergebnis – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/
+- Mitbringen: gültiger Ausweis mit Foto · blauer oder schwarzer Kugelschreiber (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
 - Dauer bis zum Ergebnis: keine feste Dauer · das BAMF zeigt, bis zu welchem Prüfungsdatum ausgewertet wird (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
 - Nicht bestanden?: Einbürgerungstest wiederholen möglich · Wartezeit beim Prüfungszentrum fragen (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
 
-#### DTZ: Anmeldung und Termine – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/
+#### DTZ: Anmeldung und Termine – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/
 - Wer meldet an?: im Integrationskurs dein Kursträger (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
 - Termine: alle zwei Wochen, an einem Freitag und an einem Samstag (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
 - Anmeldeschluss: bis 21 Tage vor dem Termin (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
 - Wer zahlt?: mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme · Selbstzahler: Preis beim Prüfungszentrum fragen (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
-- Mitbringen: deinen Ausweis (Quelle: g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+- Mitbringen: deinen Ausweis (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF))
 
-#### DTZ-Brief: Wie viele Wörter? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/
+#### DTZ-Brief: Wie viele Wörter? – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/
 - Mindestzahl: keine · unter 40 Wörtern ist B1 bei Korrektheit und Wortschatz kaum möglich (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Zeit: 30 Minuten (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Aufgabe: 1 Text, du wählst Aufgabe A oder B (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
@@ -333,10 +333,10 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Teile: Einander kennenlernen (ca. 3 Min.) · Über ein Thema sprechen (ca. 6 Min.) · Gemeinsam etwas planen (ca. 6 Min.) (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Punkte: 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 
-#### telc B2: Ergebnis und Wiederholung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/
+#### telc B2: Ergebnis und Wiederholung – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/
 - Einen Teil wiederholen: schriftlich oder mündlich allein, innerhalb von 12 Monaten ab Ausstellungsdatum des Ergebnisbogens (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Ganze Prüfung: beliebig oft wiederholbar (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
-- Dauer bis zum Ergebnis: beim Prüfungszentrum fragen (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Dauer bis zum Ergebnis: keine feste Dauer · höchstens zwei Wochen, nachdem das Ergebnis beim Prüfungszentrum ist (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Ergebnis überprüfen lassen: innerhalb von 6 Wochen bei telc · 40 Euro · Ergebnis kann auch schlechter werden (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Gültigkeit: kein Ablaufdatum auf dem Zertifikat · ob es reicht, entscheidet die Stelle, die es verlangt (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Anmeldung und Preis: bei einem telc Prüfungszentrum · Preis und Termine dort fragen (Quelle: telc – telc Deutsch B2)

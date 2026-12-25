@@ -34,7 +34,7 @@
       "og": "lid",
       "crumb": "Leben in Deutschland kostenlos üben",
       "h1": "Wo kann ich den Test „Leben in Deutschland“ kostenlos online üben?",
-      "title": "Einbürgerungstest kostenlos üben: Leben in Deutschland",
+      "title": "Leben in Deutschland Test: Wo kann ich kostenlos üben?",
       "desc": "Einbürgerungstest und Test „Leben in Deutschland“ kostenlos üben: alle 300 Fragen plus 10 zu deinem Bundesland, Probetest mit 33 Fragen, 60 Minuten.",
       "answer": "Der Test „Leben in Deutschland“ hat 33 Fragen und dauert 60 Minuten. Bestanden ist er im Orientierungskurs ab 15 richtigen Antworten, der Einbürgerungstest ab 17. Alle Fragen sind öffentlich: 300 für ganz Deutschland und 10 für jedes Bundesland. Kostenlos und ohne Anmeldung üben kannst du hier mit allen Fragen und einem Probetest wie im echten Test.",
       "refs": ["lid.parts.0", "lid.blocks.0.2", "lid.blocks.1.0", "lid.blocks.1.1", "site:datenschutz"],
@@ -305,7 +305,7 @@
         {"k": "Kosten Einbürgerungstest", "v": "25 Euro", "ref": ["lid.blocks.2.2"]},
         {"k": "Andere Zertifikate (z. B. telc B1)", "v": "Das BAMF hat eine Übersicht anerkannter B1-Sprachnachweise für den Integrationskurs. Ob dein Zertifikat reicht, entscheidet die Behörde.", "ref": ["telc-b1.blocks.5.1"]},
         {"k": "Ausnahmen", "v": "deutscher Schulabschluss (kein Einbürgerungstest) · Krankheit, Behinderung oder Alter, wenn man die Anforderungen deshalb nicht erfüllen kann", "ref": ["lid.blocks.5.0", "lid.blocks.5.1"]},
-        {"k": "Kosten der Einbürgerung", "v": "255 Euro pro Person · 51 Euro für minderjährige Kinder zusammen mit den Eltern und ohne eigene Einkünfte", "ref": ["lid.blocks.5.2"]}
+        {"k": "Kosten der Einbürgerung", "v": "255 Euro pro Person · 51 Euro für minderjährige Kinder zusammen mit den Eltern und ohne eigene Einkünfte", "ref": ["lid.blocks.5.4"]}
       ],
       "practice": [
         {"href": "/simulation/lid/", "t": "Einbürgerungstest üben", "d": "33 Fragen, 60 Minuten, mit Auswertung."},
@@ -321,7 +321,8 @@
         {"q": "Brauche ich den Einbürgerungstest, wenn ich „Leben in Deutschland“ bestanden habe?", "a": "Hast du im Test „Leben in Deutschland“ im Integrationskurs mindestens 17 Punkte, brauchst du keinen extra Einbürgerungstest. Mit 15 oder 16 Punkten musst du ihn noch machen.", "ref": ["lid.blocks.4.2"]},
         {"q": "Wie viele Fragen muss ich im Einbürgerungstest richtig haben?", "a": "Mindestens 17 von 33 Fragen. Du hast 60 Minuten Zeit.", "ref": ["lid.blocks.1.1", "lid.parts.0"]},
         {"q": "Was kostet der Einbürgerungstest und wo melde ich mich an?", "a": "Der Einbürgerungstest kostet 25 Euro. Du meldest dich bei einer Prüfstelle des BAMF an. Deine Einbürgerungsbehörde nennt dir Prüfstellen in deiner Nähe.", "ref": ["lid.blocks.2.1", "lid.blocks.2.2"]},
-        {"q": "Reicht ein telc-B1-Zertifikat?", "a": "Das Gesetz verlangt die Anforderungen einer Sprachprüfung auf dem Niveau B1. Das BAMF hat eine Übersicht anerkannter B1-Sprachnachweise für den Integrationskurs. Ob dein Zertifikat reicht, entscheidet die Behörde – frag vorher bei deiner Einbürgerungsbehörde.", "ref": ["telc-b1.blocks.5.1"]}
+        {"q": "Reicht ein telc-B1-Zertifikat?", "a": "Das Gesetz verlangt die Anforderungen einer Sprachprüfung auf dem Niveau B1. Das BAMF hat eine Übersicht anerkannter B1-Sprachnachweise für den Integrationskurs. Ob dein Zertifikat reicht, entscheidet die Behörde – frag vorher bei deiner Einbürgerungsbehörde.", "ref": ["telc-b1.blocks.5.1"]},
+        {"q": "Nach wie vielen Jahren kann ich mich einbürgern lassen?", "a": "In der Regel nach fünf Jahren rechtmäßigem Aufenthalt in Deutschland. Bist du mit einer Deutschen oder einem Deutschen verheiratet oder in einer eingetragenen Lebenspartnerschaft, reichen in der Regel drei Jahre, wenn die Ehe oder Partnerschaft seit zwei Jahren besteht. Es gibt noch weitere Voraussetzungen. Ob du sie erfüllst, prüft deine Einbürgerungsbehörde.", "ref": ["lid.blocks.6"]}
       ]
     },
     {
@@ -352,7 +353,7 @@
         {"href": "/grammatik/", "t": "Grammatik üben", "d": "Erklärung und Übungen von A1 bis B2."},
         {"href": "/lektionen/", "t": "Lektionen", "d": "Themen aus dem Alltag mit Dialogen."},
         {"href": "/hoeren/", "t": "Hören", "d": "Hörtexte mit Aufgaben nach Niveau."},
-        {"href": "/lesen/", "t": "Lesen", "d": "Lesetexte mit Aufgaben nach Niveau."},
+        {"href": "/lesen/", "t": "Lesen", "d": "Lesebücher und Lesetexte mit Aufgaben nach Niveau."},
         {"href": "/spiele/", "t": "Lernspiele", "d": "Artikel, Verben, Zahlen spielerisch üben."},
         {"href": "/material/", "t": "Arbeitsblätter als PDF", "d": "Kostenlos zum Ausdrucken."}
       ],
@@ -394,7 +395,8 @@
         {"q": "Darf ich beim Schreiben ein leeres Blatt abgeben?", "a": "Seit 1. November 2026 reicht das nicht mehr für B1. Auch der dritte Teil muss mindestens A2 sein. A2 im Schreiben schaffst du mit einem festen Briefaufbau und kurzen, richtigen Sätzen.", "ref": ["dtz.blocks.2"]},
         {"q": "Wie viele Wörter muss ich schreiben?", "a": "Eine Mindestzahl gibt es laut g.a.s.t. nicht. Bei einem sehr kurzen Text, zum Beispiel unter 40 Wörtern, ist B1 aber kaum möglich. Als Erfahrungswert empfiehlt Dennis ca. 60–80 Wörter für A2 und 80–100 Wörter für B1. Wichtiger ist: Bearbeite alle Leitpunkte aus der Aufgabe.", "ref": ["site:dtz-tipp", "dtz.blocks.8.0"]},
         {"q": "Schreibe ich „Sie“ oder „du“?", "a": "„Sie“ schreibst du an Firmen, Ämter, Vermieter und Lehrkräfte. „Du“ schreibst du an Freunde und Familie. Anrede und Gruß müssen dazu passen.", "ref": ["site:dtz-geruest"]},
-        {"q": "Wie lange habe ich Zeit?", "a": "Du hast 30 Minuten. Plane die letzten Minuten für die Kontrolle ein: Anrede, alle Leitpunkte, Gruß.", "ref": ["dtz.parts.2"]}
+        {"q": "Wie lange habe ich Zeit?", "a": "Du hast 30 Minuten. Plane die letzten Minuten für die Kontrolle ein: Anrede, alle Leitpunkte, Gruß.", "ref": ["dtz.parts.2"]},
+        {"q": "Brauche ich im DTZ-Brief einen Betreff, ein Datum oder eine Adresse?", "a": "Nein. Du darfst sie schreiben, aber es gibt dafür keine Extrapunkte und keinen Abzug. Auch ob du einen Brief oder eine E-Mail schreibst, spielt für die Bewertung keine Rolle. Wichtig sind eine passende Anrede, alle Punkte aus der Aufgabe und ein passender Gruß.", "ref": ["dtz.blocks.8.1", "site:dtz-geruest"]}
       ]
     },
     {
@@ -514,7 +516,7 @@
      "og": "diktat",
      "crumb": "Diktat online üben",
      "h1": "Wie kann ich Deutsch mit Diktaten online üben?",
-     "title": "Deutsch Diktat online üben: kostenlos, A1 bis B2",
+     "title": "Mit Diktaten Deutsch lernen: So übst du richtig",
      "desc": "Diktate zum Deutschlernen: Sätze hören, schreiben und sofort kontrollieren, von A1 bis B2. Kostenlos, ohne Anmeldung, mit Tipps zum Üben.",
      "answer": "Auf Deutsch mit Dennis übst du Diktate kostenlos und ohne Konto: Du hörst einen Satz, schreibst ihn und siehst sofort, welches Wort falsch ist. Es gibt {n:diktat} Sätze von A1 bis B2 und 5 Sätze pro Runde. Anfänger schreiben nur die fehlenden Wörter, Fortgeschrittene den ganzen Satz.",
      "refs": [
@@ -765,7 +767,7 @@
       "og": "uhrzeit",
       "crumb": "Uhrzeit offiziell und inoffiziell",
       "h1": "Wie sagt man die Uhrzeit auf Deutsch – offiziell und inoffiziell?",
-      "title": "Uhrzeit auf Deutsch: offiziell und inoffiziell",
+      "title": "Halb zehn oder neun Uhr dreißig? Uhrzeit richtig sagen",
       "desc": "9:30 = neun Uhr dreißig (offiziell) oder halb zehn (im Alltag): So sagst du die Uhrzeit auf Deutsch – mit Tabelle, Beispielen und Übungen für A1.",
       "answer": "Offiziell (Radio, Bahn, Termin) sagt man auf Deutsch erst die Stunde, dann die Minuten: 9:30 = neun Uhr dreißig. Im Alltag sagt man nach, vor, Viertel und halb: 9:30 = halb zehn, 7:15 = Viertel nach sieben, 7:45 = Viertel vor acht. Wichtig: „halb zehn“ ist die halbe Stunde vor zehn, also 9:30.",
       "refs": [
@@ -1210,7 +1212,7 @@
       "og": "start",
       "crumb": "obwohl, trotzdem, deshalb",
       "h1": "Was ist der Unterschied zwischen obwohl, trotzdem und deshalb?",
-      "title": "obwohl, trotzdem, deshalb: Unterschied und Regeln",
+      "title": "obwohl oder trotzdem? Der Unterschied einfach erklärt",
       "desc": "obwohl, trotzdem oder deshalb? Der Unterschied einfach erklärt: Gegensatz und Folge, wo das Verb steht, mit Beispielen und Übungen für B1.",
       "answer": "obwohl und trotzdem nennen einen Gegensatz, deshalb nennt eine Folge. obwohl beginnt einen Nebensatz, das Verb steht am Ende: „Ich gehe spazieren, obwohl es regnet.“ trotzdem und deshalb stehen im Hauptsatz, oft auf Platz 1, dann kommt sofort das Verb: „Es regnet. Trotzdem gehe ich spazieren.“ Sie können auch direkt nach dem Verb stehen: „Ich nehme deshalb den Bus.“",
       "refs": [
@@ -1759,13 +1761,12 @@
       "h1": "Wie lange dauert der DTZ?",
       "title": "Wie lange dauert der DTZ? Alle Prüfungsteile mit Zeit",
       "desc": "DTZ-Dauer: Hören ca. 25 Min., Lesen 45 Min., Schreiben 30 Min., Sprechen ca. 16 Min. zu zweit. Mit Quelle, Stand und kostenloser Probeprüfung.",
-      "answer": "Der DTZ dauert ohne Pausen knapp zwei Stunden. Die schriftliche Prüfung hat drei Teile: Hören (ca. 25 Minuten), Lesen (45 Minuten) und Schreiben (30 Minuten). Die mündliche Prüfung dauert ca. 16 Minuten; du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Pausen und Uhrzeiten erfährst du bei deiner Prüfstelle.",
+      "answer": "Die schriftliche DTZ-Prüfung dauert insgesamt 100 Minuten: Hören (ca. 25 Minuten), Lesen (45 Minuten) und Schreiben (30 Minuten). In dieser Zeit gibt es keine Pausen. Die mündliche Prüfung dauert ca. 16 Minuten; du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Wann du mündlich dran bist, erfährst du bei deiner Prüfstelle.",
       "refs": [
         "dtz.parts.0",
         "dtz.parts.1",
         "dtz.parts.2",
-        "dtz.parts.3"
-      ],
+        "dtz.parts.3", "dtz.blocks.5.1"],
       "facts": [
         {
           "k": "Hören",
@@ -1862,7 +1863,8 @@
             "dtz.blocks.7.0",
             "dtz.blocks.7.1"
           ]
-        }
+        },
+        {"q": "Gibt es im DTZ eine Pause?", "a": "Während der schriftlichen Prüfung nicht. Den Raum darfst du nur im Ausnahmefall und nur einzeln verlassen. Verpasste Zeit kannst du nicht nachholen.", "ref": ["dtz.blocks.5.1"]}
       ]
     },
     {
@@ -1944,6 +1946,8 @@
           "t": "Komplette DTZ-Probeprüfung",
           "d": "{sims:dtz} Probeprüfungen, eigene Aufgaben im Stil der Prüfung."
         },
+        {"href": "/bild/", "t": "Teil 2 üben: Bild beschreiben", "d": "Bilder, Beispiele und Redemittel."},
+        {"href": "/spiele/planen/", "t": "Teil 3 üben: gemeinsam planen", "d": "DTZ-Planungsduell: ein Lernspiel für Teil 3."},
         {
           "href": "/antworten/wie-lange-dauert-der-dtz/",
           "t": "Wie lange dauert der DTZ?",
@@ -2447,13 +2451,13 @@
       "title": "Was kostet der Einbürgerungstest? Preis und Anmeldung",
       "desc": "Der Einbürgerungstest kostet 25 Euro. Wo du dich anmeldest, was die Einbürgerung kostet und ob du den Test wiederholen kannst – mit Quelle und Stand.",
       "answer": "Der Einbürgerungstest kostet 25 Euro. Du meldest dich bei einer Prüfstelle des BAMF an; Prüfstellen in deiner Nähe nennt dir deine Einbürgerungsbehörde. Die Einbürgerung selbst kostet 255 Euro pro Person. Hast du im Test „Leben in Deutschland“ im Integrationskurs schon mindestens 17 Punkte, brauchst du keinen extra Einbürgerungstest.",
-      "refs": ["lid.blocks.2.1", "lid.blocks.2.2", "lid.blocks.5.2", "lid.blocks.4.2"],
+      "refs": ["lid.blocks.2.1", "lid.blocks.2.2", "lid.blocks.5.4", "lid.blocks.4.2"],
       "facts": [
         {"k": "Preis Einbürgerungstest", "v": "25 Euro", "ref": ["lid.blocks.2.2"]},
         {"k": "Anmeldung", "v": "bei einer Prüfstelle des BAMF – die Einbürgerungsbehörde nennt dir Prüfstellen in deiner Nähe", "ref": ["lid.blocks.2.1"]},
         {"k": "Im Integrationskurs", "v": "Mit Zulassung zum Integrationskurs zahlt das BAMF die einmalige Teilnahme am Abschlusstest.", "ref": ["lid.blocks.2.0"]},
         {"k": "Wiederholen", "v": "Bei weniger als 17 richtigen Antworten kannst du den Test wiederholen. Wartezeit: beim Prüfungszentrum fragen.", "ref": ["lid.blocks.2.3"]},
-        {"k": "Kosten der Einbürgerung", "v": "255 Euro pro Person · 51 Euro für minderjährige Kinder, die mit den Eltern eingebürgert werden und keine eigenen Einkünfte haben", "ref": ["lid.blocks.5.2"]},
+        {"k": "Kosten der Einbürgerung", "v": "255 Euro pro Person · 51 Euro für minderjährige Kinder, die mit den Eltern eingebürgert werden und keine eigenen Einkünfte haben", "ref": ["lid.blocks.5.4"]},
         {"k": "Der Test", "v": "33 Fragen in 60 Minuten · bestanden ab 17 richtigen Antworten", "ref": ["lid.parts.0", "lid.blocks.1.1"]}
       ],
       "practice": [
@@ -2464,7 +2468,7 @@
       "faq": [
         {"q": "Wer zahlt den Test im Integrationskurs?", "a": "Mit Zulassung zum Integrationskurs zahlt das BAMF die einmalige Teilnahme am Abschlusstest. Dein Kursträger meldet dich an.", "ref": ["lid.blocks.2.0"]},
         {"q": "Kann ich den Einbürgerungstest wiederholen?", "a": "Ja. Hast du weniger als 17 richtige Antworten, kannst du den Test wiederholen. Wie lange du warten musst, fragst du beim Prüfungszentrum.", "ref": ["lid.blocks.2.3"]},
-        {"q": "Was kostet die Einbürgerung selbst?", "a": "255 Euro pro Person. Für minderjährige Kinder, die zusammen mit ihren Eltern eingebürgert werden und keine eigenen Einkünfte haben, sind es 51 Euro.", "ref": ["lid.blocks.5.2"]},
+        {"q": "Was kostet die Einbürgerung selbst?", "a": "255 Euro pro Person. Für minderjährige Kinder, die zusammen mit ihren Eltern eingebürgert werden und keine eigenen Einkünfte haben, sind es 51 Euro.", "ref": ["lid.blocks.5.4"]},
         {"q": "Wer braucht den Einbürgerungstest nicht?", "a": "Wer einen deutschen Schulabschluss hat, braucht ihn in der Regel nicht. Ausnahmen gibt es auch bei Krankheit, Behinderung oder aus Altersgründen. Die Behörde prüft das.", "ref": ["lid.blocks.5.0", "lid.blocks.5.1"]}
       ]
     },
@@ -2526,7 +2530,8 @@
       "faq": [
         {"q": "Was ist im DTZ seit 1. November 2026 neu?", "a": "Früher reichte für B1: Sprechen B1 und ein schriftlicher Teil B1, der dritte Teil war egal. Jetzt muss auch der dritte Teil mindestens A2 sein.", "ref": ["dtz.blocks.2.0", "dtz.blocks.2.1"]},
         {"q": "Wie viele Punkte gibt es im Schreiben?", "a": "20 Punkte. B1 hast du mit 15–20 Punkten, A2 mit 7–14 Punkten.", "ref": ["dtz.parts.2", "dtz.blocks.1.2"]},
-        {"q": "Was bekomme ich unter A2?", "a": "Kein Zertifikat, nur einen Ergebnisbogen.", "ref": ["dtz.blocks.1.5"]}
+        {"q": "Was bekomme ich unter A2?", "a": "Kein Zertifikat, nur einen Ergebnisbogen.", "ref": ["dtz.blocks.1.5"]},
+        {"q": "Warum steht beim BAMF eine andere Regel?", "a": "Auf der BAMF-Seite zur Abschlussprüfung stand am 25.12.2026 noch die alte Regel. Es gilt aber der Text der Verordnung: Für B1 muss auch der dritte Teil mindestens A2 sein.", "ref": ["dtz.blocks.2"]}
       ]
     },
     {
@@ -2552,9 +2557,10 @@
         {"href": "/pruefungsinfo/telc-b1/", "t": "Alles zu telc B1", "d": "Aufbau, Punkte, Anmeldung – mit Quellen."}
       ],
       "faq": [
-        {"q": "Wie lange dauert es bis zum Ergebnis?", "a": "Das nennt telc nicht allgemein. Bitte beim Prüfungszentrum fragen.", "ref": ["telc-b1.blocks.3.3"]},
+        {"q": "Wie lange dauert es bis zum Ergebnis?", "a": "Eine feste Gesamtdauer nennt telc nicht. Fest ist nur: Hat dein Prüfungszentrum das Ergebnis bekommen, muss es dir das Ergebnis innerhalb von zwei Wochen geben. Voraussetzung ist zum Beispiel, dass du die Prüfung bezahlt hast. Frag dein Prüfungszentrum, wann das Ergebnis dort ankommt.", "ref": ["telc-b1.blocks.3.3"]},
         {"q": "Läuft das telc-B1-Zertifikat ab?", "a": "Auf dem Zertifikat steht kein Ablaufdatum. Ob ein älteres Zertifikat reicht, entscheidet die Stelle, die es verlangt.", "ref": ["telc-b1.blocks.3.2"]},
-        {"q": "Kann ich mein Ergebnis prüfen lassen?", "a": "Ja, innerhalb von 6 Wochen bei telc. Das kostet 40 Euro. Das Ergebnis kann dabei auch schlechter werden. Wird es geändert, bekommst du die Kosten zurück.", "ref": ["telc-b1.blocks.3.4"]}
+        {"q": "Kann ich mein Ergebnis prüfen lassen?", "a": "Ja, innerhalb von 6 Wochen bei telc. Das kostet 40 Euro. Das Ergebnis kann dabei auch schlechter werden. Wird es geändert, bekommst du die Kosten zurück.", "ref": ["telc-b1.blocks.3.4"]},
+        {"q": "Ich habe mein telc-Zertifikat verloren. Was kann ich tun?", "a": "Du kannst direkt bei telc ein Duplikat beantragen. Das geht bis zu zehn Jahre nach der Ausstellung und kostet 40 Euro.", "ref": ["telc-b1.blocks.3.5"]}
       ]
     },
     {
@@ -2633,7 +2639,9 @@
           "ref": [
             "lid.blocks.5.1"
           ]
-        }
+        },
+        {"q": "Ich bin als Gastarbeiter nach Deutschland gekommen. Brauche ich den Test?", "a": "Nein, wenn du bis zum 30. Juni 1974 als Gastarbeiter in die Bundesrepublik oder bis zum 13. Juni 1990 als Vertragsarbeitnehmer in die DDR gekommen bist. Dann brauchst du keinen Einbürgerungstest und kein B1-Zertifikat. Es reicht, wenn du dich im Alltag gut auf Deutsch verständigen kannst. Das gilt auch für Ehepartner, die in zeitlichem Zusammenhang nachgekommen sind. Die Behörde prüft das.", "ref": ["lid.blocks.5.2"]},
+        {"q": "Was ist, wenn ich B1 trotz langem Lernen nicht schaffe?", "a": "In einem Härtefall kann es reichen, dass du dich im Alltag gut auf Deutsch verständigen kannst. Du musst nachweisen, dass du dich ernsthaft und lange bemüht hast. Dann brauchst du auch keinen Einbürgerungstest. Darüber entscheidet die Einbürgerungsbehörde.", "ref": ["lid.blocks.5.3"]}
       ]
     },
     {
@@ -2644,7 +2652,7 @@
       "h1": "Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?",
       "title": "Leben in Deutschland: Was mitbringen? Wann Ergebnis?",
       "desc": "Ausweis mit Foto, Ablauf am Prüfungstag und wie lange das Ergebnis dauert: kurze Antwort zum Test „Leben in Deutschland“ mit Quelle und Stand.",
-      "answer": "Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Auf seiner Seite „Abschlussprüfung“ steht aber, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden. Dort kannst du nachsehen, ob dein Test schon dabei ist.",
+      "answer": "Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Am 25.12.2026 hat es Tests bis zum Prüfungsdatum 27.10.2026 ausgewertet, das sind etwa acht Wochen Abstand. Das kann sich ändern: Den aktuellen Stand findest du auf der BAMF-Seite „Abschlussprüfung“.",
       "refs": [
         "lid.blocks.3.0",
         "lid.blocks.3.1"
@@ -2652,9 +2660,9 @@
       "facts": [
         {
           "k": "Mitbringen",
-          "v": "gültiger Ausweis mit Foto, gut sichtbar auf dem Tisch",
+          "v": "gültiger Ausweis mit Foto · blauer oder schwarzer Kugelschreiber",
           "ref": [
-            "lid.blocks.3.0"
+            "lid.blocks.3.0", "lid.blocks.3.2"
           ]
         },
         {
@@ -2699,7 +2707,7 @@
         },
         {
           "q": "Wie lange dauert es bis zum Ergebnis?",
-          "a": "Eine feste Dauer nennt das BAMF nicht. Auf der BAMF-Seite „Abschlussprüfung“ steht, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden.",
+          "a": "Eine feste Dauer nennt das BAMF nicht. Am 25.12.2026 waren es etwa acht Wochen. Auf der BAMF-Seite „Abschlussprüfung“ steht, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden. Dort siehst du, ob dein Test schon dabei ist.",
           "ref": [
             "lid.blocks.3.1"
           ]
@@ -2710,7 +2718,8 @@
           "ref": [
             "lid.blocks.2.3"
           ]
-        }
+        },
+        {"q": "Darf ich mein Handy zum Test „Leben in Deutschland“ mitnehmen?", "a": "Du schaltest es vor dem Test aus und gibst es der Prüfungsaufsicht, genauso Smartwatch und Tablet. Auf dem Tisch dürfen nur dein Ausweis, der Fragebogen und dein Kugelschreiber liegen. Eigene Notizen sind verboten. Wer während des Tests verbotene Hilfsmittel dabeihat, wird sofort ausgeschlossen.", "ref": ["lid.blocks.3.2", "lid.blocks.3.3"]}
       ]
     },
     {
@@ -2807,7 +2816,9 @@
           "ref": [
             "dtz.blocks.3.2"
           ]
-        }
+        },
+        {"q": "Darf ich im DTZ ein Wörterbuch oder mein Handy benutzen?", "a": "Nein. Wörterbücher, Handys und andere elektronische Geräte sind nicht erlaubt. Auf dem Tisch dürfen nur dein Ausweis, Kugelschreiber, die Prüfungsunterlagen und ein Getränk in einer durchsichtigen Flasche ohne Etikett sein.", "ref": ["dtz.blocks.5.2", "dtz.blocks.5.3"]},
+        {"q": "Kann ich den DTZ mit einer Krankheit oder Behinderung machen?", "a": "Ja. Möglich sind zum Beispiel mehr Zeit, größere Prüfungsunterlagen oder eine Einzelprüfung. Melde dich spätestens drei Monate vor dem Termin an; bei Blindheit sprichst du mindestens sechs Monate vorher mit deiner Prüfstelle. Du brauchst ein ärztliches Attest auf Deutsch oder Englisch, das höchstens zwei Jahre alt ist. Bei Blindheit und Gehörlosigkeit reicht der Schwerbehindertenausweis.", "ref": ["dtz.blocks.9"]}
       ]
     },
     {
@@ -3115,7 +3126,7 @@
         },
         {
           "k": "Dauer bis zum Ergebnis",
-          "v": "beim Prüfungszentrum fragen",
+          "v": "keine feste Dauer · höchstens zwei Wochen, nachdem das Ergebnis beim Prüfungszentrum ist",
           "ref": [
             "telc-b2.blocks.3.3"
           ]
@@ -3174,7 +3185,7 @@
         },
         {
           "q": "Wie lange dauert es bis zum telc-B2-Ergebnis?",
-          "a": "Eine feste Dauer nennt telc dazu nicht. Frag bei deinem Prüfungszentrum nach.",
+          "a": "Eine feste Gesamtdauer nennt telc nicht. Fest ist nur: Hat dein Prüfungszentrum das Ergebnis bekommen, muss es dir das Ergebnis innerhalb von zwei Wochen geben. Voraussetzung ist zum Beispiel, dass du die Prüfung bezahlt hast. Frag dein Prüfungszentrum, wann das Ergebnis dort ankommt.",
           "ref": [
             "telc-b2.blocks.3.3"
           ]

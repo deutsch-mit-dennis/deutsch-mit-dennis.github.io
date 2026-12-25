@@ -181,3 +181,19 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Visitor counter for the static pages (answers, word lists, grammar, course diary …). They load only this file and were
+   missing in Cloudflare Web Analytics; the app counts itself (analytics.js, DM.analytics). No cookies, same public site
+   token as in site-data.js, only on the live domain (privacy text, section Cloudflare). */
+(() => {
+  'use strict';
+  if (window.DM && window.DM.analytics) return;
+  if (!/(^|\.)deutsch-mit-dennis\.de$/.test(location.hostname)) return;
+  if (document.querySelector('meta[http-equiv="refresh"]')) return;   // moved page: only the target counts
+  if (document.querySelector('script[data-cf-beacon]')) return;
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: '5baa2db512e542b7b389b4a14fd188aa' }));
+  document.head.appendChild(s);
+})();

@@ -26,6 +26,10 @@
     [
       "Brauche ich ein Konto?",
       "Nein. Die Kurse sind kostenlos und ohne Anmeldung. Dein Lernstand bleibt nur im Browser auf deinem Gerät."
+    ],
+    [
+      "Wie lange brauche ich von A1 bis B1?",
+      "Das ist bei jedem Menschen anders. Zum Vergleich: Der Sprachkurs im Integrationskurs hat 600 Unterrichtsstunden und führt zum Ziel B1. Wenn du allein lernst, übe lieber jeden Tag kurz als einmal in der Woche lang. (Stand: 25.12.2026, Quelle: Integrationskursverordnung, gesetze-im-internet.de)"
     ]
   ],
   "spiele": [
@@ -89,7 +93,7 @@
     ],
     [
       "Wann habe ich den DTB B1 oder DTB B2 bestanden?",
-      "Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du mit mindestens 144 Punkten, also 60 %. Stand der Prüfungsangaben: 11.11.2026."
+      "Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du mit mindestens 144 Punkten, also 60 %. Dazu brauchst du in mindestens drei Teilen mindestens 36 von 60 Punkten; ein schwächerer Teil muss mindestens 24 Punkte haben. Stand der Prüfungsangaben: 11.11.2026."
     ],
     [
       "Kosten die Modelltests etwas?",
@@ -135,7 +139,7 @@
     ],
     [
       "Wann habe ich den DTB B2 bestanden?",
-      "Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du mit mindestens 144 Punkten, also 60 %. Stand der Prüfungsangaben: 11.11.2026."
+      "Es gibt 240 Punkte, je 60 für Lesen, Hören, Schreiben und Sprechen. Bestanden hast du mit mindestens 144 Punkten, also 60 %. Dazu brauchst du in mindestens drei Teilen mindestens 36 von 60 Punkten; ein schwächerer Teil muss mindestens 24 Punkte haben. Stand der Prüfungsangaben: 11.11.2026."
     ]
   ],
   "vorbereitung": [
@@ -243,19 +247,23 @@
   "lesen": [
     [
       "Welche Lesebücher gibt es?",
-      "Acht Bücher in zwei Reihen, jeweils für A1–A2, B1, B2 und C1: „Holunderhof 7“ erzählt Geschichten aus einem Haus in Essen, „Café Komma“ besteht vor allem aus Dialogen in einem Café in Dortmund. Jedes Buch hat 10 Kapitel; schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen."
+      "Zwölf Bücher in drei Reihen, jeweils für A1–A2, B1, B2 und C1: „Holunderhof 7“ erzählt Geschichten aus einem Haus in Essen, „Café Komma“ besteht vor allem aus Dialogen in einem Café in Dortmund, und in „Fundbüro Gleis 9“ löst du in jedem Kapitel ein Rätsel um eine verlorene Sache. Jedes Buch hat 10 Kapitel; schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen."
     ],
     [
-      "Kostet das Lesen etwas?",
-      "Nein. Die Lesebücher und Lesetexte sind kostenlos und ohne Anmeldung. Jedes Buch gibt es auch als PDF zum Herunterladen."
+      "Gibt es kostenlose deutsche Bücher für A2?",
+      "Ja. Für A1–A2 gibt es drei Lesebücher: „Neu im Holunderhof“, „Ein Kaffee, bitte!“ und „Wem gehört der Koffer?“. Du kannst sie online lesen oder als PDF herunterladen. Alle Lesebücher und Lesetexte sind kostenlos und ohne Anmeldung, auch die für B1 bis C1."
     ],
     [
       "Welches Lesebuch hilft beim Sprechen?",
       "Die Reihe „Café Komma“: Die Geschichten sind zu etwa 70 Prozent Dialoge. Nach jedem Kapitel zeigt der Kasten „So sagt man das“ nützliche Sätze für Alltag, Amt und Arbeit."
     ],
     [
-      "Gibt es Lesetexte für die Prüfung?",
-      "Ja. Unter „Lesen im Alltag“ (A2–B1, DTZ) und „Lesen im Beruf“ (B1–B2, DTB) stehen Texte im Stil der Prüfung mit Lösungen."
+      "Wo finde ich Lesetexte für B1 mit Aufgaben und Lösungen?",
+      "In den drei B1-Lesebüchern gibt es nach jedem Kapitel Übungen mit Lösungen. Für die Prüfung passen kürzere Texte besser: „Lesen im Alltag“ (A2–B1) im Stil des DTZ und „Lesen im Beruf“ (B1–B2) im Stil des DTB, beide mit Lösungen."
+    ],
+    [
+      "Gibt es hier auch Krimis zum Deutschlernen?",
+      "Nein, richtige Krimis gibt es hier nicht. Wenn du beim Lesen gern miträtselst, passt die Reihe „Fundbüro Gleis 9“: Wem gehört die verlorene Sache? Die Hinweise stehen im Text, du wählst eine Antwort und liest dann weiter. Es gibt je ein Buch für A1–A2, B1, B2 und C1."
     ]
   ],
   "ueben": [
@@ -414,8 +422,8 @@
       "stand": "11.12.2026"
     },
     "lesen": {
-      "text": "Deutsch lesen üben geht hier auf zwei Wegen: mit acht kostenlosen Lesebüchern in zwei Reihen – „Holunderhof 7“ (Geschichten aus einem Haus in Essen) und „Café Komma“ (Dialoge aus einem Café in Dortmund), jeweils A1–A2 bis C1 – und mit Lesetexten im Stil von DTZ und DTB. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen und ein PDF.",
-      "stand": "19.12.2026"
+      "text": "Deutsch lesen üben geht hier auf zwei Wegen: mit zwölf kostenlosen Lesebüchern von A1–A2 bis C1 und mit Lesetexten im Stil von DTZ und DTB. Die Bücher gehören zu drei Reihen: „Holunderhof 7“ (Geschichten aus einem Haus), „Café Komma“ (viele Dialoge) und „Fundbüro Gleis 9“ (Rätsel zum Mitraten). Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen.",
+      "stand": "25.12.2026"
     },
     "ueben": {
       "text": "Unter „Üben“ findest du fünf Bereiche: Grammatik mit Satz-Puzzle, Wörter und Verben, Sprechen mit Aussprache, Schreiben sowie Hören und Diktat. Du wählst ein Niveau oder Thema und übst kurze Aufgaben mit sofortiger Rückmeldung. Lesen hat einen eigenen Bereich. Alles ist kostenlos, läuft im Browser auf dem Handy und braucht keine Anmeldung.",

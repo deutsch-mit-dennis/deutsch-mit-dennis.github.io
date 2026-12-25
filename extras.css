@@ -287,6 +287,7 @@ li.sc-sp .sc-cat{background:#FDE3DC;color:#A3281E}li.sc-gr .sc-cat{background:#D
   .dm-stage .dm-stage-art{min-height:120px}.dm-stage .dm-stage-art .dm-3d{width:84px}.dm-stage .dm-stage-disc{width:130px}
   .dm-head-art .dm-lead{font-size:17px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .dm-head-art .dm-lead.dm-lead-full{display:block;-webkit-line-clamp:unset;overflow:visible}
+  .dm-head-art .dm-lead:has(.ui-tr){display:block;-webkit-line-clamp:unset;overflow:visible} /* the translation sits below the German text */
 }
 @media (prefers-reduced-motion:reduce){.dm-3d,.dm-3d-float,.dm-3d-swing,.dm-3d-bounce,.dm-3d-glow{animation:none!important}.dm-tool-3d{transition:none}}
 .dm-music-list{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}

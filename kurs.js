@@ -7,6 +7,8 @@
      levels           – ['A0','A1','A2','B1','B2']
      t(key, vars)     – UI string in the learner's language (fallback German)
    A step counts as done when its route was open for 45 s (visible tab) or the learner went one level deeper inside it.
+   Exception (EXPLICIT): lessons (7 steps) and practice exams only count when their own page calls complete() –
+   "Fertig ✓" in the last lesson step (platform.js) or a handed-in exam (simulation.js).
    The review step (#fehler) appears once per unit: it is ticked off for the first unit whose other steps are all done. */
 (function () {
   "use strict";
@@ -14,6 +16,7 @@
   const LEVELS = ["A0", "A1", "A2", "B1", "B2"];
   const DWELL = 45000,
     DWELL_REVIEW = 15000;
+  const EXPLICIT = /^(lektion|simulation)\//;
   const EXAMS = {
     A2: [["Probeprüfung DTZ", "#simulation/dtz"]],
     B1: [
@@ -544,8 +547,10 @@
       d[s.key] = now;
     });
     save();
-    // short confirmation so learners see that the step was saved ("✓ gespeichert – Schritt 3 von 19")
-    const s0 = c[0],
+    // short confirmation so learners see that the step was saved ("✓ gespeichert – Schritt 3 von 19");
+    // a step that belongs to several courses is confirmed for the learner's own course
+    const mine = (DM.store && DM.store.level) || "",
+      s0 = c.find((s) => s.key.split(":")[0] === mine) || c[c.length - 1], // no level chosen: the highest course (lesson 1 = A1, not the A0 preview)
       lv = s0.key.split(":")[0];
     const info = { lv, no: s0.no, total: flat(lv).length };
     if (!quiet) savedToast(info);
@@ -589,7 +594,7 @@
     if (cur.visible) cur.acc += Math.min(now - cur.last, 5000); // cap: sleeping tabs must not count
     cur.last = now;
     cur.visible = document.visibilityState !== "hidden";
-    if (cur.credited) return;
+    if (cur.credited || EXPLICIT.test(cur.route)) return;
     const c = candidates(cur.route);
     if (!c.length) {
       stopTick();
@@ -609,7 +614,7 @@
     if (cur && cur.route === route) return;
     if (cur) {
       flush();
-      if (!cur.credited && route.indexOf(cur.route + "/") === 0)
+      if (!cur.credited && !EXPLICIT.test(cur.route) && route.indexOf(cur.route + "/") === 0)
         credit(cur.route); // went one level deeper inside the step
     }
     stopTick();
@@ -620,7 +625,7 @@
       visible: document.visibilityState !== "hidden",
       credited: false,
     };
-    if (route && candidates(route).length) tick = setInterval(flush, 1000);
+    if (route && !EXPLICIT.test(route) && candidates(route).length) tick = setInterval(flush, 1000);
   }
   document.addEventListener("visibilitychange", flush);
   window.addEventListener("pagehide", flush);
@@ -687,16 +692,17 @@
   };
 
   function overview() {
-    const mine = (DM.store && DM.store.level) || "",
-      test = state().test;
+    const test = state().test,
+      own = (DM.store && DM.store.level) || "",
+      mine = own || (test && LEVELS.includes(test.level) ? test.level : ""); // no course opened yet: use the test result
     const has = (lv) => DM.kurs && DM.kurs[lv];
     const big = (href, ico, b, sub, cls) =>
       `<li><a class="ku-pick${cls ? " " + cls : ""}" href="${href}"><span class="ku-pick-ic" aria-hidden="true">${ico}</span><span><b>${b}</b><small>${sub}</small></span><span class="ku-level-go" aria-hidden="true">▶</span></a></li>`;
     const picks = [
       mine && has(mine)
-        ? big(`#kurs/${mine}`, "▶", `Mein Kurs ${mine}`, esc(DM.kurs[mine].title), "is-mine")
+        ? big(`#kurs/${mine}`, "▶", `Mein Kurs ${mine}`, own ? esc(DM.kurs[mine].title) : "Dein Testergebnis", "is-mine")
         : has("A0") ? big("#kurs/A0", "🌱", "Ich fange ganz neu an", "Kurs A0 – Alphabet, Zahlen, erste Wörter", "is-mine") : big("#kurs/A1", "🌱", "Ich fange neu an", "Kurs A1 – Schritt für Schritt", "is-mine"),
-      has("A0") && has("A1") && mine !== "A1" ? big("#kurs/A1", "📗", "Ich kann schon ein bisschen", "Kurs A1 – Schritt für Schritt") : "",
+      has("A0") && has("A1") && (!mine || mine === "A0") ? big("#kurs/A1", "📗", "Ich kann schon ein bisschen", "Kurs A1 – Schritt für Schritt") : "",
       big("#einstufung", "🎯", "Niveau testen", "Einstufungstest – 5 Minuten"),
     ].join("");
     page(`${lvBar(mine)}${crumbs([["Kurs"]])}
@@ -938,6 +944,25 @@
     stopped: false,
   });
   let T = fresh();
+  /* a running test survives a reload (phones drop background tabs, e.g. after a call) – this browser tab only */
+  const TKEY = "dm-einstufung";
+  const keepTest = () => {
+    try {
+      if (T.phase === "q") sessionStorage.setItem(TKEY, JSON.stringify(T));
+      else sessionStorage.removeItem(TKEY);
+    } catch {
+      /* private mode */
+    }
+  };
+  const resumeTest = () => {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(TKEY) || "null");
+      if (s && s.phase === "q" && Array.isArray(s.ans) && s.i === s.ans.length && s.i < ITEMS.length)
+        T = Object.assign(fresh(), { phase: "q", i: s.i, ans: s.ans.map(Boolean) });
+    } catch {
+      /* start again */
+    }
+  };
 
   /* scores: { A1: 3, A2: 1 } (only levels that were asked). A level is passed with 3 of 4;
      2 of 4 still counts if the next level is passed with 3 of 4 (one slip should not send somebody back to the start). */
@@ -1006,6 +1031,7 @@
   }
   const testHead = () => `${crumbs([["Kurs", "#kurs"], ["Einstufungstest"]])}`;
   function drawTest() {
+    keepTest();
     if (T.phase === "start") {
       const last = state().test;
       page(
@@ -1138,6 +1164,7 @@
   };
   DM.routes.einstufung = () => {
     if (T.phase === "result") T = fresh();
+    if (T.phase === "start") resumeTest();
     drawTest();
   };
 

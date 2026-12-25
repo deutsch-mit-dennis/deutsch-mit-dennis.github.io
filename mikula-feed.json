@@ -10,7 +10,7 @@
       "explain": "„Hunger“ hat man auf Deutsch. Also: Ich habe Hunger.",
       "cover": "assets/mikula/folge-01-hunger.jpg",
       "ig": "https://www.instagram.com/deutsch_mit_dennis/reel/DfQGfA-RQHk/",
-      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7703665468485209366"
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7706626130228333846"
     },
     {
       "id": "folge-02-arzt",
@@ -22,7 +22,7 @@
       "explain": "Zum Arzt, nicht nach Arzt. „Nach“ sagt man bei Städten, zum Beispiel: nach Berlin.",
       "cover": "assets/mikula/folge-02-arzt.jpg",
       "ig": "",
-      "tt": ""
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7704035257984584982"
     },
     {
       "id": "folge-03-kennen",
@@ -34,7 +34,7 @@
       "explain": "Menschen kennt man. „Wissen“ sagt man bei Informationen. Also: Ich kenne ihn.",
       "cover": "assets/mikula/folge-03-kennen.jpg",
       "ig": "",
-      "tt": ""
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7704035907757706518"
     },
     {
       "id": "folge-04-seit",
@@ -46,7 +46,7 @@
       "explain": "Nach „seit“ kommt der Dativ. Also: seit tausend Jahren.",
       "cover": "assets/mikula/folge-04-seit.jpg",
       "ig": "",
-      "tt": ""
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7706252236849990934"
     },
     {
       "id": "folge-05-kalt",
@@ -58,7 +58,7 @@
       "explain": "„Ich bin kalt“ heißt: Ich bin ein kalter Mensch. Für das Gefühl sagt man: Mir ist kalt.",
       "cover": "assets/mikula/folge-05-kalt.jpg",
       "ig": "",
-      "tt": ""
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7706253919248223510"
     },
     {
       "id": "folge-06-gegangen",
@@ -70,7 +70,175 @@
       "explain": "Gehen bildet das Perfekt mit „sein“, und das Partizip ist unregelmäßig: Ich bin gegangen.",
       "cover": "assets/mikula/folge-06-gegangen.jpg",
       "ig": "",
-      "tt": ""
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7704038240310906134"
+    },
+    {
+      "id": "folge-09-nach-hause",
+      "n": 9,
+      "date": "2026-12-02T18:00",
+      "wrong": "Ich gehe zu Hause.",
+      "right": "Ich gehe nach Hause.",
+      "rule": "Wohin? nach Hause · Wo? zu Hause",
+      "explain": "Wohin? → nach Hause (ich gehe nach Hause). Wo? → zu Hause (ich bin zu Hause).",
+      "cover": "assets/mikula/folge-09-nach-hause.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7704645438728637718"
+    },
+    {
+      "id": "folge-11-verlaufen",
+      "n": 11,
+      "date": "2026-12-09T18:00",
+      "wrong": "Ich bin verloren.",
+      "right": "Ich habe mich verlaufen.",
+      "rule": "Weg nicht gefunden = verlaufen",
+      "explain": "„Ich bin verloren“ klingt dramatisch (ohne Hoffnung). Wer zu Fuß den Weg nicht findet, sagt: Ich habe mich verlaufen. Mit dem Auto: Ich habe mich verfahren.",
+      "cover": "assets/mikula/folge-11-verlaufen.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7706626339855551766"
+    },
+    {
+      "id": "folge-17-freue-mich",
+      "n": 17,
+      "date": "2026-11-27T18:00",
+      "wrong": "Danke! Ich freue sich!",
+      "right": "Ich freue mich!",
+      "rule": "ich → mich",
+      "explain": "sich freuen: ich freue mich, du freust dich, er/sie freut sich, wir freuen uns. Das Pronomen passt zur Person.",
+      "cover": "assets/mikula/folge-17-freue-mich.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7711655162783255830"
+    },
+    {
+      "id": "folge-18-koch-werden",
+      "n": 18,
+      "date": "2026-11-28T18:00",
+      "wrong": "Ich bekomme Koch!",
+      "right": "Ich werde Koch!",
+      "rule": "Beruf: werden",
+      "explain": "bekommen = erhalten (Ich bekomme ein Paket). Für Berufe und Zukunft: werden (Ich werde Koch). Achtung: Englisch „become“ = werden!",
+      "cover": "assets/mikula/folge-18-koch-werden.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7711655422297558275"
+    },
+    {
+      "id": "folge-19-mir-geht-es-gut",
+      "n": 19,
+      "date": "2026-12-03T12:00",
+      "wrong": "Ich bin gut!",
+      "right": "Mir geht es gut!",
+      "rule": "Wie geht’s? → Mir geht es gut",
+      "explain": "„Ich bin gut“ heißt: Ich kann etwas sehr gut. Auf „Wie geht’s?“ sagt man: Mir geht es gut.",
+      "cover": "assets/mikula/folge-19-mir-geht-es-gut.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714768699315555606"
+    },
+    {
+      "id": "folge-20-kopfschmerzen",
+      "n": 20,
+      "date": "2026-12-06T12:00",
+      "wrong": "Ich habe Kopf!",
+      "right": "Ich habe Kopfschmerzen!",
+      "rule": "Kopf + Schmerzen",
+      "explain": "Schmerzen: Kopfschmerzen, Bauchschmerzen, Zahnschmerzen. Einen Kopf hat jeder!",
+      "cover": "assets/mikula/folge-20-kopfschmerzen.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714770362738691350"
+    },
+    {
+      "id": "folge-21-bus-verpassen",
+      "n": 21,
+      "date": "2026-12-08T12:00",
+      "wrong": "Ich vermisse den Bus!",
+      "right": "Ich verpasse den Bus!",
+      "rule": "verpassen ≠ vermissen",
+      "explain": "verpassen = zu spät kommen, der Bus ist weg (Ich verpasse den Bus). vermissen = traurig sein, weil jemand fehlt (Ich vermisse meine Familie).",
+      "cover": "assets/mikula/folge-21-bus-verpassen.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714771318008204566"
+    },
+    {
+      "id": "folge-22-geschenk",
+      "n": 22,
+      "date": "2026-12-10T12:00",
+      "wrong": "Das ist ein Gift für dich!",
+      "right": "Das ist ein Geschenk für dich!",
+      "rule": "Gift ≠ Geschenk",
+      "explain": "Achtung, falscher Freund! Englisch „gift“ = Geschenk. Deutsch „das Gift“ ist gefährlich und macht krank.",
+      "cover": "assets/mikula/folge-22-geschenk.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714771756740840726"
+    },
+    {
+      "id": "folge-23-licht-an",
+      "n": 23,
+      "date": "2026-12-13T18:00",
+      "wrong": "Ich öffne das Licht!",
+      "right": "Ich mache das Licht an!",
+      "rule": "Licht: anmachen",
+      "explain": "Licht macht man an und aus: Ich mache das Licht an. Öffnen kann man eine Tür oder ein Fenster.",
+      "cover": "assets/mikula/folge-23-licht-an.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714772086702492950"
+    },
+    {
+      "id": "folge-24-fahrrad-fahren",
+      "n": 24,
+      "date": "2026-12-15T12:00",
+      "wrong": "Ich reite Fahrrad!",
+      "right": "Ich fahre Fahrrad!",
+      "rule": "Fahrrad fahren, Pferd reiten",
+      "explain": "Fahrrad, Auto, Bus: fahren. Reiten kann man auf einem Tier, z. B. auf einem Pferd. Achtung: Englisch „ride a bike“ = Fahrrad fahren!",
+      "cover": "assets/mikula/folge-24-fahrrad-fahren.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714772978902256918"
+    },
+    {
+      "id": "folge-25-beibringen",
+      "n": 25,
+      "date": "2026-12-17T18:00",
+      "wrong": "Ich lerne dich Deutsch!",
+      "right": "Ich bringe dir Deutsch bei!",
+      "rule": "lernen ≠ beibringen",
+      "explain": "lernen = selbst etwas Neues lernen: Ich lerne Deutsch. Einer anderen Person etwas zeigen: beibringen. Ich bringe dir Deutsch bei.",
+      "cover": "assets/mikula/folge-25-beibringen.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714773819038240022"
+    },
+    {
+      "id": "folge-26-tablette-nehmen",
+      "n": 26,
+      "date": "2026-12-20T18:00",
+      "wrong": "Ich esse eine Tablette!",
+      "right": "Ich nehme eine Tablette!",
+      "rule": "Tablette: nehmen",
+      "explain": "Medikamente nimmt man: Ich nehme eine Tablette. Nicht: Ich esse oder trinke eine Tablette. Essen kann man Brot oder Suppe.",
+      "cover": "assets/mikula/folge-26-tablette-nehmen.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714774342260788502"
+    },
+    {
+      "id": "folge-27-umziehen",
+      "n": 27,
+      "date": "2026-12-22T12:00",
+      "wrong": "Ich bewege mich!",
+      "right": "Ich ziehe um!",
+      "rule": "umziehen ≠ sich bewegen",
+      "explain": "umziehen = in eine neue Wohnung ziehen. sich bewegen = den Körper bewegen, z. B. beim Sport. Achtung: Englisch „move“ hat beide Bedeutungen!",
+      "cover": "assets/mikula/folge-27-umziehen.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714774823943114006"
+    },
+    {
+      "id": "folge-28-scharf",
+      "n": 28,
+      "date": "2026-12-24T18:00",
+      "wrong": "Das ist zu heiß!",
+      "right": "Das ist zu scharf!",
+      "rule": "scharf ≠ heiß",
+      "explain": "heiß = sehr warm (Der Tee ist heiß). scharf = mit viel Chili oder Pfeffer (Die Suppe ist scharf). Achtung: Englisch „hot“ hat beide Bedeutungen!",
+      "cover": "assets/mikula/folge-28-scharf.jpg",
+      "ig": "",
+      "tt": "https://www.tiktok.com/@deutsch_mit_dennis/video/7714775159609003286"
     }
   ]
 }

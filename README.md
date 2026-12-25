@@ -75,6 +75,23 @@ JSON-LD: Startseite `WebSite` + `Person` + `EducationalOrganization` (in `index.
 | **Lesbare Seiten für Google** `/grammatik/…`, `/lektion/…`, `/kurs/…`, `/lesen/…`, `/hoeren/…`, `/pruefungsinfo/…` | `python3 tools/make-learn-pages.py` (läuft automatisch mit `make-seo-pages.py`) |
 | **Lesbare Seiten (seit 2026-11-13)** `/niveau/<a0…b2>/` (Inhalt der App-Niveauseite aus `erste-schritte.js`), `/material/` + `/material/<a1…b2>/` (alle PDFs aus `DM.materials`, JSON-LD `ItemList`), `/vorbereitung/<telc-b1…dtb-b2>/` (Daten `prep` in `sim/<id>.js`, FAQ für B2 aus `tools/pdf/b2-formate-offiziell.md`), `/ueben/sprechen/b2/` (B2-Sprechaufgaben) | ebenfalls `make-learn-pages.py`. Lesbarer `<noscript>`-Text für `/b2-30-tage/` (Tagesplan, JSON-LD `Course`) und `/b2-woerter/` (Wortliste) kommt aus `make-share-pages.py`. In-App-Klicks auf diese Adressen routet `site.js` (`SECTION_LINK`, `appRoute`). |
 
+## Lesebücher (Stand 2026-12-25: 12 Bücher in 3 Reihen)
+**Text geändert oder Bild ausgetauscht?** Datei im Quellordner ersetzen (gleicher Name), dann zwei Befehle mit der id des Buches (Python mit `pillow`, `reportlab`, `pypdf`; auf dem Mac `~/Dennis-Projekte/.venv-web/bin/python`):
+```bash
+python tools/make-lesebuch.py <quellordner>/lesebuecher fb-a1a2   # Daten + Bilder verkleinern (1200 px, Cover klein 360 px)
+python tools/pdf/build_lesebuch.py fb-a1a2                        # PDF neu bauen
+```
+Ohne id werden alle Bücher neu gebaut. Bei geändertem Text danach `lesebuch/${id}.json?v=` in `lesebuch.js` erhöhen, bei neuem Cover das Vorschaubild `assets/og/lesebuch-<id>.jpg` in den Papierkorb legen und `make-share-pages.py` laufen lassen (baut es neu).
+
+**Neues Buch oder neue Reihe:**
+1. Quelle `<ordner>/<id>.json` + `<ordner>/bilder/<id>-cover.webp`, `<id>-k01.webp` … (Hochformat 2:3, Querformat 3:2). Neue Reihe: Präfix und Ordner in `FOLDER` (`tools/make-lesebuch.py`) und `SERIES` (`tools/pdf/build_lesebuch.py`).
+2. `lesebuch.js`: `BOOKS`, bei neuer Reihe `SERIES` (Name, ein Satz) und `SCENE`. Hörfassung nur eintragen, wenn die MP3s da sind (`AUDIO`) – sonst erscheint kein Player.
+3. `tools/make-share-pages.py`: `LB` und `LB_SER` (Buchseiten `/lesen/buch/<id>/`, Vorschaubild), Titel/Beschreibung von `lesen`.
+4. Anzahl der Bücher: `HOME_TILES` in `site.js`, `tile_read_s` in `home-i18n.js` + `home-i18n-more.js` (9 Sprachen), Bereichsliste in `index.html`, `tools/area-faq.json` (Frage + `_kurz`), `llms.txt`; dazu `neu.json` und `CLIPS-UND-LIZENZEN.md`. Neue Texte der Oberfläche: Zeile in `ui-i18n-rows.js`. `?v=` in `lazy.js` erhöhen.
+5. `build-bundle.py`, `node tools/make-feed.mjs`, Daten committen, dann `make-share-pages.py` (das „Stand“-Datum kommt aus Git).
+
+**Inhalt eines Kapitels:** `paragraphs` = Text, `"Name: …"` (Dialog, Name steht in `cast`) oder `{"doc": "Titel", "lines": […]}` (Zettel, Brief, Formular). `[[Wort|Erklärung]]` geht in allen dreien. `phrases` = Kasten „So sagt man das“. `riddle` = Rätsel nach Absatz Nr. `after` (ab 0) mit `q`, `options`, `answer`, `why`: Alles dahinter kommt erst auf die Seite, wenn die Antwort stimmt oder jemand auf „Weiterlesen“ tippt. `focus` bei Übungen ist nur eine Notiz für die Autoren.
+
 ## Suche, Diktat, Verben, Meine Wörter (seit 2026-11-24)
 | Was | Wo |
 |---|---|

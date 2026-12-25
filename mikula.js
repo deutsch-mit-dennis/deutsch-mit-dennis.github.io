@@ -60,7 +60,7 @@
     main.innerHTML = `<section class="dm-section mk-page">
       <p class="step-label">Typische Fehler · mit Lösung</p>
       <h1>Mikula lernt Deutsch</h1>
-      <p class="mk-intro">Mikula ist ein Bauer aus dem Jahr 1024. Seine Zeitmaschine ist kaputt, jetzt lernt er Deutsch. Dabei macht er die Fehler, die viele Lernende machen. Lies den Satz, finde den Fehler und klick dann auf „Lösung zeigen“. Neue Folgen kommen mittwochs und samstags.</p>
+      <p class="mk-intro">Mikula ist ein Bauer aus dem Jahr 1024. Seine Zeitmaschine ist kaputt, jetzt lernt er Deutsch. Dabei macht er die Fehler, die viele Lernende machen. Lies den Satz, finde den Fehler und klick dann auf „Lösung zeigen“.</p>
       ${follow}
       <a class="mk-game" href="#spiele/mikula"><span aria-hidden="true">💎</span><span><b>Neu: Lernspiel „Mikula sucht den Weg nach Hause“</b><small>Hilf Mikula am Bahnhof und im Supermarkt – A1, A2 oder B1.</small></span><span aria-hidden="true">→</span></a>
       <div class="mk-list" aria-busy="true"><p class="dm-hint">Folgen werden geladen …</p></div>

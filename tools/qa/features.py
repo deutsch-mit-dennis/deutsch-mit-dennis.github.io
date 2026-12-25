@@ -10,9 +10,11 @@
   spiele     every learning game: tap targets (buttons, inputs) at least 44 px high on the first screen
   heute      features of 18.12.2026: Satz-Puzzle (right order -> green), 3 Fragen für heute (open, answer),
              Lücken-Lied (all gaps of a song), Verben „Wo? oder Wohin?“, language bar hint, no horizontal overflow
+  lesebuch   level filter on the shelf; one riddle chapter per book "Fundbüro Gleis 9": text behind the riddle is not on the
+             page, wrong/right answer, keyboard, reload, back button, "Weiterlesen" without an answer, all exercises
 Every check also fails on JS errors / console errors on the way.
 
-Usage (site served on :8765):  py -X utf8 tools/qa/features.py [laute diktat hoeren slowlist spiele heute]
+Usage (site served on :8765):  py -X utf8 tools/qa/features.py [laute diktat hoeren slowlist spiele heute lesebuch]
 Results: qa-out/features.json; exit code 1 when a check failed."""
 import json, os, re, subprocess, sys, time
 try:
@@ -295,7 +297,65 @@ def t_heute(run):
     run.done("neu am 18.12.", pg, prob, "Satz-Puzzle, 3 Fragen, Lücken-Lied, Wo/Wohin, Sprachleiste")
 
 
-TESTS = {"laute": t_laute, "diktat": t_diktat, "hoeren": t_hoeren, "slowlist": t_slowlist, "spiele": t_spiele, "heute": t_heute}
+def t_lesebuch(run):
+    pg, prob, n_ex = run.page(), [], 0
+    want = lambda ok, msg: None if ok else prob.append(msg)
+    go(pg, "#lesen", 1500)
+    want(pg.locator(".lb-book").count() == 12, "Regal: nicht 12 Bücher")
+    pg.click('.lb-lv button[data-lv="B1"]')
+    want(pg.locator(".lb-book").count() == 3 and pg.locator(".lb-ser").count() == 3, "Niveau-Filter B1: nicht 3 Bücher in 3 Reihen")
+    for bid, n in (("fb-a1a2", 2), ("fb-b1", 5), ("fb-b2", 3), ("fb-c1", 10)):
+        d = json.load(open(os.path.join(R, "lesebuch", bid + ".json"), encoding="utf-8"))
+        c = next(c for c in d["chapters"] if c["n"] == n); r = c["riddle"]; tag = f"{bid} Kap. {n}: "
+        right = r["options"].index(r["answer"]); wrong = (right + 1) % 3
+        go(pg, f"#lesen/buch/{bid}", 900)
+        pg.click(f'.lb-chs a[href$="/{n}"]'); pg.wait_for_selector(".lb-rid")
+        state = lambda: (pg.locator(".lb-text>*").count(), pg.locator(".lb-ex").count())
+        closed, full = (r["after"] + 1, 0), (len(c["paragraphs"]), len(c["exercises"]))
+        want(state() == closed, tag + f"Text hinter dem Rätsel ist schon da {state()}")
+        want(not pg.query_selector("main audio"), tag + "Audio-Player ohne Aufnahme")
+        pg.locator(".lb-opt").nth(wrong).tap(); pg.wait_for_timeout(120)
+        fb = pg.inner_text(".lb-rfb")
+        want(fb.startswith("Noch nicht.") and r["why"] not in fb and state() == closed, tag + f"falsche Antwort: „{fb}“")
+        pg.locator(".lb-opt").nth(right).focus(); pg.keyboard.press("Enter")   # keyboard
+        want(pg.inner_text(".lb-rfb") == "Richtig! " + r["why"] and state() == full, tag + "richtige Antwort öffnet den Text nicht")
+        want(not pg.query_selector(".lb-rsol") and not pg.is_visible(".lb-go"), tag + "nach der Lösung steht noch Auflösung/Weiterlesen")
+        pg.reload(); pg.wait_for_selector(".lb-rid"); pg.wait_for_timeout(300)
+        want(state() == full and pg.locator(".lb-opt.is-good").count() == 1, tag + "Neu laden vergisst das Rätsel")
+        for i, e in enumerate(c["exercises"]):
+            box = pg.locator(".lb-ex").nth(i); n_ex += 1
+            if e["type"] in ("mc", "tf"):
+                for j, it in enumerate(e["items"]):
+                    fs = box.locator("fieldset").nth(j); opts = ["richtig", "falsch"] if e["type"] == "tf" else it["options"]
+                    k = opts.index(it["answer"])
+                    fs.locator("label").nth((k + 1) % len(opts)).click()
+                    want("Richtig ist: " + it["answer"] in fs.locator(".dm-feedback").inner_text(), tag + f"Übung {i + 1}.{j + 1}: falsche Antwort")
+                    fs.locator("label").nth(k).click()
+                    want("Richtig!" in fs.locator(".dm-feedback").inner_text(), tag + f"Übung {i + 1}.{j + 1}: richtige Antwort")
+            else:
+                if e["type"] == "order":
+                    want(box.locator(".lb-order li").count() == sum(it["answer"].count("–") + 1 for it in e["items"]), tag + f"Übung {i + 1}: Teile falsch getrennt")
+                if e["type"] == "gap":
+                    for j, it in enumerate(e["items"]): box.locator("input").nth(j).fill(it["answer"])
+                box.locator(".lb-show").click()
+                want(all(it["answer"] in box.inner_text() for it in e["items"]), tag + f"Übung {i + 1}: Lösung fehlt")
+                if e["type"] == "gap": want(box.locator("input.is-good").count() == len(e["items"]), tag + f"Übung {i + 1}: Lücken nicht grün")
+        nxt = f"#lesen/buch/{bid}/{n + 1 if n < 10 else 'loesungen'}"
+        pg.click(f'.lb-next a[href="{nxt}"]'); pg.wait_for_timeout(500)
+        if n < 10:   # next chapter: read on without an answer
+            c2 = next(c for c in d["chapters"] if c["n"] == n + 1)
+            want(pg.locator(".lb-ex").count() == 0, tag + "nächstes Kapitel ist schon offen")
+            pg.focus(".lb-go"); pg.keyboard.press("Enter")
+            want(state() == (len(c2["paragraphs"]) + 1, len(c2["exercises"])) and c2["riddle"]["why"] in pg.inner_text(".lb-rsol"), tag + "Weiterlesen ohne Antwort")
+            want(pg.evaluate("document.activeElement.id") == "lb-rest", tag + "Fokus nach Weiterlesen")
+        else:
+            want(pg.inner_text(".lb-sol").count("Rätsel\n") == 10, tag + "Lösungsseite ohne Rätsel")
+        pg.go_back(); pg.wait_for_selector(".lb-rid"); pg.wait_for_timeout(400)
+        want(pg.inner_text("h1").startswith(f"{n}.") and state() == full, tag + "Zurück-Knopf")
+    run.done("lesebuch", pg, prob, f"Niveau-Filter, 4 Bücher: Rätsel, Neu laden, Zurück, Weiterlesen, {n_ex} Übungen")
+
+
+TESTS = {"laute": t_laute, "diktat": t_diktat, "hoeren": t_hoeren, "slowlist": t_slowlist, "spiele": t_spiele, "heute": t_heute, "lesebuch": t_lesebuch}
 
 
 def main():

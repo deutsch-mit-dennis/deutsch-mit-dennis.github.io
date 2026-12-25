@@ -185,6 +185,9 @@ def write(path, title, desc, body, crumbs, og, ld):
 """
     f = os.path.join(R, path, "index.html")
     os.makedirs(os.path.dirname(f), exist_ok=True)
+    left = re.search(r"\{(?:sims|n):[a-z0-9-]*\}", doc)
+    if left:  # a placeholder that fill() did not replace must never reach a visitor
+        raise SystemExit(f"{path}: placeholder {left.group(0)} is still in the page")
     write_page(f, doc)
     return url
 
@@ -266,6 +269,7 @@ def build(p):
 
     prac = []
     for it in p["practice"]:
+        it = {**it, "t": fill(it["t"]), "d": fill(it["d"])}
         check(f"{slug} link {it['href']}", it["t"] + " " + it["d"], refs_all)
         prac.append(f'<li><a href="{e(it["href"])}"><b>{e(it["t"])}</b><span class="d">{e(it["d"])}</span></a></li>')
     if p.get("letters"):

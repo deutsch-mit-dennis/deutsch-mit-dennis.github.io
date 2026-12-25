@@ -172,20 +172,18 @@
         nx.querySelector("button").focus({ preventScroll: true });
       };
       if (it.kind === "song") {
-        const [, id, title, item, sol] = it.g;
+        // the learner has not heard the song here: choose from 3 words instead of guessing the missing one
+        const [, id, title, item, sol, wrong] = it.g;
+        const opts = [sol, ...(wrong || [])].sort((a, b) => seed(d + a) - seed(d + b));
         box.innerHTML = `${top}<p class="dd-kind">🎵 Lied-Lücke · „${x(title)}“</p>
-          <form class="dd-form dm-gap"><p class="dd-q" lang="de">${x(item).replace("___", '<input class="dd-in" type="text" aria-label="Lücke" autocomplete="off" autocapitalize="off" spellcheck="false" data-nocheck>')}</p>
-          <div class="dd-row"><button class="dm-btn">Prüfen</button></div></form><div class="dd-fb" role="status"></div>`;
-        const inp = box.querySelector(".dd-in");
-        box.querySelector(".dd-form").onsubmit = (e) => {
-          e.preventDefault();
+          <p class="dd-q" lang="de">${x(item)}</p>
+          <div class="dd-opts" lang="de">${opts.map((o) => `<button type="button" class="dd-opt" data-o="${x(o)}">${x(o)}</button>`).join("")}</div><div class="dd-fb" role="status"></div>`;
+        box.querySelectorAll(".dd-opt").forEach((b) => (b.onclick = () => {
           if (answered) return;
-          if (!inp.value.trim()) { inp.focus(); return; }
-          const r = cmp(inp.value, sol);
-          inp.readOnly = true; inp.classList.add(r === "good" ? "is-good" : r === "near" ? "is-case" : "is-bad");
-          box.querySelector(".dd-form .dm-btn").hidden = true;
-          finish(r === "good", `<p class="szp-res ${r}">${r === "good" ? "✓ Richtig!" : r === "near" ? `Fast richtig – nur 1 Rechtschreibfehler: „${x(sol)}“` : `Richtig ist: „${x(sol)}“`}</p><p class="dm-small"><a href="#lieder/${x(id)}">Zum Lied →</a></p>`, r === "bad" ? { q: "Lied-Lücke („" + title + "“): " + item, a: sol } : null);
-        };
+          const ok = b.dataset.o === sol;
+          box.querySelectorAll(".dd-opt").forEach((o) => { o.disabled = true; if (o.dataset.o === sol) o.classList.add("is-right"); else if (o === b) o.classList.add("is-wrong"); });
+          finish(ok, `<p class="szp-res ${ok ? "good" : "bad"}">${ok ? "✓ Richtig!" : `Richtig ist: „${x(sol)}“`}</p><p class="dm-small"><a href="#lieder/${x(id)}">Zum Lied →</a></p>`, { q: "Lied-Lücke („" + title + "“): " + item, a: sol, opts });
+        }));
       } else if (it.kind === "lid") {
         const q = it.q;
         box.innerHTML = `${top}<p class="dd-kind">🇩🇪 Leben in Deutschland</p><p class="dd-q" lang="de">${x(q.q)}</p>

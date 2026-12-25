@@ -348,7 +348,7 @@
           ? `<p class="es-saved" role="status">✓ gespeichert – Schritt ${k.no} von ${k.total} · Kurs ${x(k.lv)}</p>${nx && !nx.allDone ? `<a class="dm-btn es-saved-go" href="${x(nx.href)}">Weiter im Kurs ${x(k.lv)} ▶<small>${x(nx.title)}</small></a>` : ""}`
           : `<p class="es-saved" role="status">✓ gespeichert</p>`;
       }
-      box.innerHTML = `<div class="es-result"><p class="es-score">${score} / ${rounds.length}</p><p>${good ? "Super! Thema geschafft. ✓" : "Gut gemacht! Hör dir die Karten noch einmal an und versuch es wieder."}</p>${saved}<p class="dm-row"><button type="button" class="dm-btn${saved.includes("es-saved-go") ? " dm-btn-quiet" : ""}" id="es-again">Neue Runde ↻</button></p></div>`;
+      box.innerHTML = `<div class="es-result"><p class="es-score">${score} / ${rounds.length}</p><p>${good ? "Super! Thema geschafft. ✓" : score * 2 < rounds.length ? "Noch nicht. Hör dir die Karten noch einmal an und versuch es wieder." : "Gut gemacht! Hör dir die Karten noch einmal an und versuch es wieder."}</p>${saved}<p class="dm-row"><button type="button" class="dm-btn${saved.includes("es-saved-go") ? " dm-btn-quiet" : ""}" id="es-again">Neue Runde ↻</button></p></div>`;
       $("#es-again").onclick = () => quiz(t, mode);
     }
     round();
@@ -708,6 +708,9 @@
           ),
           ...les.map((s) =>
             tile("#lesen/" + s.id, "📖", s.title, `Lesen · ${s.level}`),
+          ),
+          ...((DM.lesebuch || {}).books || []).filter((b) => hasLv(b.level, L)).map((b) =>
+            tile("#lesen/buch/" + b.id, "📚", b.title, `Lesebuch · ${b.level} · mit Übungen und PDF`),
           ),
         ]),
       );

@@ -110,7 +110,7 @@
           {
             q: "",
             a: 10,
-            why: "„einer aktuellen …“ verlangt ein feminines Nomen: „Laut einer Studie“; „Ergebnis“ ist neutral (eines Ergebnisses).",
+            why: "„Laut einer …“ verlangt ein feminines Nomen: „Laut einer Studie“; „Ergebnis“ ist neutral (eines Ergebnisses).",
           },
           {
             q: "",

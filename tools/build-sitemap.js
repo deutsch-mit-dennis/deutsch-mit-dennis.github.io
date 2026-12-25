@@ -84,6 +84,7 @@ function contentHash(txt) {
 // readable pages: whole file minus the run dates (same idea as tools/page_write.py RUN_DATE)
 const plainHash = txt => crypto.createHash('sha1').update(txt.replace(/\r\n/g, '\n')
   .replace(/<style>[\s\S]*?<\/style>/g, '')  // design only: a CSS tweak must not move <lastmod>
+  .replace(/<script defer src="\/kaffee\.js\?v=\w+"><\/script>\n?/g, '')  // version stamp of a script, not content
   .replace(/"dateModified": ?"\d{4}-\d\d-\d\d"/g, '')
   // footer edit of 2026-12-23 (full author name, link "Über mich"): hashed like the old footer, so <lastmod> stays
   .replace(/(<footer>[\s\S]*?)<a href="\/ueber-mich\/">Über mich<\/a>([\s\S]*?– von Dennis) Prudnikau(, DaZ-Lehrer)/, '$1$2$3')

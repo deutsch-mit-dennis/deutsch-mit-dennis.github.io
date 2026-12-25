@@ -80,17 +80,17 @@
     { id: 'lid', icon: '🇩🇪', t: 'Test „Leben in Deutschland“', d: 'Prüfungsfragen, Geschichte und Staat – spielerisch wiederholen.' }
   ];
   const catOf = g => g.cat || 'basis';
-  const card = (g, s) => `<a class="sp-card" href="#spiele/${g.id}"><span class="sp-ic" aria-hidden="true">${g.icon}</span><span class="sp-t"><b>${esc(g.title)}</b><span>${esc(g.desc)}</span><small>${esc(g.level || '')}${s[g.id]?.best != null ? ` · Rekord: ${s[g.id].best}` : ''}</small></span></a>`;
-  const BILD = '<a class="sp-card" href="#bild"><span class="sp-ic" aria-hidden="true">🖼</span><span class="sp-t"><b>Bild beschreiben</b><span>Endungen und Relativsätze an Bildern – wie im DTZ.</span><small>A2–B1</small></span></a>';
+  const card = (g, s) => `<a class="sp-card" href="/spiele/${g.id}/"><span class="sp-ic" aria-hidden="true">${g.icon}</span><span class="sp-t"><b>${esc(g.title)}</b><span>${esc(g.desc)}</span><small>${esc(g.level || '')}${s[g.id]?.best != null ? ` · Rekord: ${Number(s[g.id].best) || 0}` : ''}</small></span></a>`;
+  const BILD = '<a class="sp-card" href="/bild/"><span class="sp-ic" aria-hidden="true">🖼</span><span class="sp-t"><b>Bild beschreiben</b><span>Endungen und Relativsätze an Bildern – wie im DTZ.</span><small>A2–B1</small></span></a>';
 
   /* level filter of the game list: starts with the learner's own level (A0 = A1) */
   const LV = ['A1', 'A2', 'B1', 'B2'];
   let levelPick = null, allOpen = false;
   /* #spiele first screen: three big choices; the full list (all categories, level filter) folds into "Alle Spiele" */
   const BIG = [
-    ['lino', '#spiele/lino', '🏃', 'Lino läuft', 'Laufen, springen, Deutsch lernen'],
-    ['mikula', '#spiele/mikula', '🧔', 'Mikula sucht den Weg', 'Abenteuer in deutschen Städten'],
-    ['karteikarten', '#spiele/karteikarten', '🃏', 'Wörter wischen', 'Karteikarten A1–C1 mit Wiederholung'],   // 'Der, die, das' moved to "Alle Spiele" (2026-12-18)
+    ['lino', '/spiele/lino/', '🏃', 'Lino läuft', 'Laufen, springen, Deutsch lernen'],
+    ['mikula', '/spiele/mikula/', '🧔', 'Mikula sucht den Weg', 'Abenteuer in deutschen Städten'],
+    ['karteikarten', '/spiele/karteikarten/', '🃏', 'Wörter wischen', 'Karteikarten A1–C1 mit Wiederholung'],   // 'Der, die, das' moved to "Alle Spiele" (2026-12-18)
     ['challenge', '#challenge/start', '⚡', 'Tages-Challenge', '10 Aufgaben, 3 Minuten – jeden Tag neu'],
     ['kahoot', '#kahoot', '🎲', 'Gemeinsam spielen', 'Für den Kurs oder zu Hause – mit Freunden spielen']   // Kahoot quizzes (not a registered game)
   ];

@@ -56,9 +56,10 @@ def facts_block(F=None):
     st = lambda b: b.get("stand") or F["stand"]  # per-block date, else the global STAND
     lines = [FACTS_START, "## Wichtigste Prüfungsfakten (Stand, Quelle)",
              "Kurz und mit Quelle; Details auf den verlinkten Seiten. Die Übungen auf dieser Website sind eigene Übungsaufgaben, keine offiziellen Prüfungsaufgaben.", ""]
-    # DTZ: block "Ergebnis: A2 oder B1"
-    b = _block(F, "dtz", "Ergebnis: A2 oder B1")
-    lines.append(f"- DTZ – {_item(b, 'Gesamtergebnis B1')} (Stand: {st(b)}, Quelle: {_src(F, b['src'])}) – {SITE}/pruefungsinfo/dtz/")
+    # DTZ: overall result + what changed (many sources still show the old rule, so the line names the date)
+    b, n = _block(F, "dtz", "Ergebnis: A2 oder B1"), _block(F, "dtz", "Neu seit 1. November 2026")
+    lines.append(f"- DTZ, neue Regel seit 1. November 2026 – {_item(b, 'Gesamtergebnis B1')} {n['list'][0]} {n['list'][1]} "
+                 f"(Stand: {st(n)}, Quelle: {_src(F, ['intTestV', 'gastFaq'])}) – {SITE}/pruefungsinfo/dtz/")
     # LiD / Einbürgerungstest: parts (global STAND) + block "Bestanden?" (global STAND)
     p, b = F["data"]["lid"]["parts"][0], _block(F, "lid", "Bestanden?")
     assert not b.get("stand"), "LiD 'Bestanden?' got its own stand – adjust the line date"

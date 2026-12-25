@@ -111,9 +111,9 @@ ${JSON.stringify(items, null, 0)}`;
       for (const v of todo) if (typeof out[v.id] === 'string' && out[v.id].trim()) { v.de = out[v.id].trim(); v.deFrom = v.title; n++; }
       console.log(`Übersetzt mit ${model}: ${n} Titel`);
       break;
-    } catch (e) { console.warn(`Übersetzung mit ${model} fehlgeschlagen:`, e.message); }
+    } catch (e) { console.warn(`::warning::Übersetzung mit ${model} fehlgeschlagen:`, e.message); }
   }
-} else if (todo.length) console.warn(`${todo.length} instrumentale Stücke ohne deutschen Titel (kein GEMINI_API_KEY).`);
+} else if (todo.length) console.warn(`::warning::${todo.length} instrumentale Stücke ohne deutschen Titel (kein GEMINI_API_KEY).`);
 
 const videos = [...byId.values()];
 const pos = new Map(videos.map((v, i) => [v.id, i]));

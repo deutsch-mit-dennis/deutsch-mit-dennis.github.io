@@ -6,22 +6,22 @@ Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB 
 
 Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://deutsch-mit-dennis.de/llms-full.txt). Autor und Ansprechpartner: [Über mich](https://deutsch-mit-dennis.de/ueber-mich/).
 
-## Zahlen auf einen Blick (Stand 23.12.2026)
+## Zahlen auf einen Blick (Stand 25.12.2026)
 - 94 eigene Lieder A1–C1
 - 33 kostenlose Lernspiele
 - 1315 Karteikarten A1–C1 im Spiel „Wörter wischen“
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
 - 16 Probeprüfungen (DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5), dazu die LiD-Simulation
-- 8 Lesebücher in 2 Reihen: „Holunderhof 7“ und „Café Komma“ (je A1–A2, B1, B2, C1)
+- 12 Lesebücher in 3 Reihen: „Holunderhof 7“, „Café Komma“ und „Fundbüro Gleis 9“ (je A1–A2, B1, B2, C1)
 - 38 Antwortseiten zu häufigen Fragen
 
-Zuletzt aktualisiert: 23.12.2026
+Zuletzt aktualisiert: 25.12.2026
 
 <!-- fakten:start (tools/llms_facts.py, from pruefung-fakten.js) -->
 ## Wichtigste Prüfungsfakten (Stand, Quelle)
 Kurz und mit Quelle; Details auf den verlinkten Seiten. Die Übungen auf dieser Website sind eigene Übungsaufgaben, keine offiziellen Prüfungsaufgaben.
 
-- DTZ – Gesamtergebnis B1: Du brauchst B1 im Sprechen und B1 in einem schriftlichen Teil (Hören/Lesen oder Schreiben). Im anderen Teil brauchst du mindestens A2. (Stand: 11.11.2026, Quelle: g.a.s.t. – DTZ: Fragen und Antworten) – https://deutsch-mit-dennis.de/pruefungsinfo/dtz/
+- DTZ, neue Regel seit 1. November 2026 – Gesamtergebnis B1: Du brauchst B1 im Sprechen und B1 in einem schriftlichen Teil (Hören/Lesen oder Schreiben). Im anderen Teil brauchst du mindestens A2. Früher reichte für B1: Sprechen B1 und ein schriftlicher Teil B1. Der dritte Teil war egal. Jetzt muss auch der dritte Teil mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht also nicht mehr. (Stand: 25.12.2026, Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten) – https://deutsch-mit-dennis.de/pruefungsinfo/dtz/
 - Leben in Deutschland / Einbürgerungstest – 33 Fragen, 60 Min. Zu jeder Frage gibt es 4 Antworten. Eine ist richtig. 30 Fragen sind für ganz Deutschland, 3 Fragen sind zu deinem Bundesland. Orientierungskurs: bestanden mit mindestens 15 richtigen Antworten. Einbürgerungstest: bestanden mit mindestens 17 richtigen Antworten. (Stand: 11.11.2026, Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs) – https://deutsch-mit-dennis.de/pruefungsinfo/lid/
 - telc Deutsch B1 – Insgesamt gibt es 300 Punkte. Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten). (Stand: 11.11.2026, Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF)) – https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/
 - telc Deutsch B2 – Insgesamt gibt es 300 Punkte. Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten). (Stand: 11.11.2026, Quelle: telc – Handbuch Deutsch B2 (PDF)) – https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/
@@ -37,7 +37,7 @@ Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1,
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 33 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland, Vokabeln mit „Wörter wischen“), darunter drei Spiele mit Geschichte; dazu [Kahoot-Quiz](https://deutsch-mit-dennis.de/kahoot/)
 - [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, telc B1/B2 und DTB B1/B2 – ein Knopf für den nächsten Modelltest, „Üben ohne Uhr“ nach Prüfungsteil, dazu alle Modelltests, Infos und PDFs; eigene Aufgaben im Stil der Prüfung
   - [Leben in Deutschland / Einbürgerungstest](https://deutsch-mit-dennis.de/lid/): eigener Bereich unter Prüfung mit allen 310 Fragen je Bundesland (300 allgemeine + 10 zum Bundesland), Lernmodus und Testsimulation mit 33 Fragen und Uhr
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 8 Lesebücher in 2 Reihen (Holunderhof 7, Café Komma mit vielen Dialogen) zum Lesen und Lernen (A1–C1) und Lesetraining wie im DTZ und DTB
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 12 Lesebücher in 3 Reihen (Holunderhof 7, Café Komma mit vielen Dialogen, Fundbüro Gleis 9 mit Rätseln zum Mitraten) zum Lesen und Lernen (A1–C1) und Lesetraining wie im DTZ und DTB
 Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät.
 
 ## Niveaus A0–B2
@@ -78,7 +78,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Rechtschreibung: das oder dass, groß oder klein, ss oder ß](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): Regel mit Probe und Übungen (B1)
 - [Indirekte Fragen: höflich fragen](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/), [obwohl, trotzdem, deshalb](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/), [Lange Wörter (Komposita)](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): neue Grammatik-Themen B1 und A2 mit je 18 Übungen
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 8 Lesebücher in 2 Reihen und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 12 Lesebücher in 3 Reihen und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
 - [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute und Wortakzent üben, mit Hörquiz, „Hör und schreib das Wort“ und Nachsprechen
 
@@ -90,11 +90,18 @@ Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
 - [Lebenswege am Holunderhof (C1)](https://deutsch-mit-dennis.de/lesen/buch/c1/): Gesellschaft, Biografien und Entscheidungen
 
 ## Lesebücher „Café Komma“ (kostenlos, je 10 Kapitel, ca. 70 % Dialoge, Redemittel „So sagt man das“, Übungen, Lösungen, PDF)
-
+Geschichten aus einem erfundenen Café in Dortmund, online und als PDF.
 - [Ein Kaffee, bitte! (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/ck-a1a2/): erste Gespräche im neuen Alltag
 - [Stammgäste (B1)](https://deutsch-mit-dennis.de/lesen/buch/ck-b1/): Arbeit, Ämter und Nachbarn
 - [Krach im Café Komma (B2)](https://deutsch-mit-dennis.de/lesen/buch/ck-b2/): Konflikte, Verhandlungen, Meinungen
 - [Letzte Runde? (C1)](https://deutsch-mit-dennis.de/lesen/buch/ck-c1/): Debatten, Lebenswege und eine große Entscheidung
+
+## Lesebücher „Fundbüro Gleis 9“ (kostenlos, je 10 Kapitel mit einem Rätsel zum Mitraten, Worterklärungen, Übungen, Lösungen, PDF)
+Geschichten aus einem erfundenen Fundbüro am Bahnhof: Erzählung, Dialoge und kurze Dokumente; die Hinweise zur Lösung stehen im Text. Keine Krimis, sondern Alltagsrätsel (Wem gehört das?). Ein Kapitel hat im Schnitt rund 400 (A1–A2), 550 (B1), 700 (B2) oder 900 (C1) Wörter.
+- [Wem gehört der Koffer? (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/fb-a1a2/): Dinge, Farben, Uhrzeiten und Wege
+- [Der Ring in der Manteltasche (B1)](https://deutsch-mit-dennis.de/lesen/buch/fb-b1/): Arbeit, Ämter und Missverständnisse
+- [Das Handy, das nicht schweigt (B2)](https://deutsch-mit-dennis.de/lesen/buch/fb-b2/): Datenschutz, Konflikte und Verantwortung
+- [Was niemand abholt (C1)](https://deutsch-mit-dennis.de/lesen/buch/fb-c1/): Erinnerung, Herkunft und ein Fundbüro vor dem Ende
 
 ## Wortschatz und Spiele
 - [A1-Wortschatz](https://deutsch-mit-dennis.de/a1-woerter/), [B1-Wortschatz](https://deutsch-mit-dennis.de/b1-woerter/), [B2-Wortschatz](https://deutsch-mit-dennis.de/b2-woerter/), [DTZ-Wortschatz](https://deutsch-mit-dennis.de/dtz-woerter/): Wortlisten
@@ -145,7 +152,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Liegen oder legen, stehen oder stellen – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/liegen-oder-legen-unterschied/): liegen, stehen, sitzen und hängen (hing) sagen, wo etwas ist: Frage „wo?“, danach Dativ – „Das Buch liegt auf dem Tisch.“ legen, stellen, setzen und hängen (hängte) sagen, wohin man etwas bringt: Frage „wohin?“, danach Akkusativ – „Ich lege das Buch auf den Tisch.“ Kurz: Wer etwas bewegt, braucht legen, stellen, setzen oder hängen (hängte).
 - [Wie lerne ich deutsche Vokabeln am besten?](https://deutsch-mit-dennis.de/antworten/deutsche-vokabeln-lernen-karteikarten/): Lerne jedes Nomen mit Artikel und Plural (der Tisch, die Tische) und jedes Wort in einem Beispielsatz. Übe in kurzen Runden und wiederhole die schwierigen Wörter an den nächsten Tagen – so wie mit einem Karteikasten. Kostenlos geht das auf Deutsch mit Dennis mit „Wörter wischen“: 1315 Karteikarten von A1 bis C1, ohne Anmeldung.
 - [Was ist der Unterschied zwischen DTZ und telc B1?](https://deutsch-mit-dennis.de/antworten/dtz-oder-telc-b1-unterschied/): Der DTZ ist die Abschlussprüfung des Integrationskurses und zeigt, ob du Deutsch auf A2 oder B1 kannst. telc Deutsch B1 ist eine allgemeine Deutschprüfung auf dem Niveau B1; du kannst sie ohne Kurs machen. Beide prüfen Hören, Lesen, Schreiben und Sprechen. Sie unterscheiden sich bei Aufbau, Bewertung, Anmeldung und Wiederholung.
-- [Wie lange dauert der DTZ?](https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/): Der DTZ dauert ohne Pausen knapp zwei Stunden. Die schriftliche Prüfung hat drei Teile: Hören (ca. 25 Minuten), Lesen (45 Minuten) und Schreiben (30 Minuten). Die mündliche Prüfung dauert ca. 16 Minuten; du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Pausen und Uhrzeiten erfährst du bei deiner Prüfstelle.
+- [Wie lange dauert der DTZ?](https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/): Die schriftliche DTZ-Prüfung dauert insgesamt 100 Minuten: Hören (ca. 25 Minuten), Lesen (45 Minuten) und Schreiben (30 Minuten). In dieser Zeit gibt es keine Pausen. Die mündliche Prüfung dauert ca. 16 Minuten; du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Wann du mündlich dran bist, erfährst du bei deiner Prüfstelle.
 - [Wie läuft die mündliche DTZ-Prüfung ab?](https://deutsch-mit-dennis.de/antworten/dtz-muendliche-pruefung-ablauf/): Die mündliche DTZ-Prüfung dauert ca. 16 Minuten. Du sprichst zu zweit vor zwei Prüfenden und hast keine Vorbereitungszeit. Teil 1: Über sich sprechen (ca. 4 Min.). Teil 2: Über Erfahrungen sprechen mit Bild (ca. 6 Min.). Teil 3: Gemeinsam etwas planen (ca. 6 Min.). Für B1 im Sprechen brauchst du mindestens 75 von 100 Punkten.
 - [Akkusativ oder Dativ – was ist der Unterschied?](https://deutsch-mit-dennis.de/antworten/akkusativ-oder-dativ/): Den Akkusativ erkennst du an der Frage „wen?“ oder „was?“, den Dativ an der Frage „wem?“. Viele Verben brauchen den Akkusativ: „Ich sehe den Mann.“ Andere brauchen den Dativ: „Ich helfe dem Mann.“ Im Akkusativ ändert sich nur der maskuline Artikel (der → den). Im Dativ heißt es dem (maskulin und neutral), der (feminin) und den (Plural).
 - [Wo steht das Verb im deutschen Satz?](https://deutsch-mit-dennis.de/antworten/wortstellung-deutscher-satz/): Im Aussagesatz steht das Verb auf Platz 2: „Heute arbeite ich.“ Auch in der W-Frage steht es auf Platz 2, direkt nach dem Fragewort: „Wo wohnen Sie?“ In der Ja/Nein-Frage steht es auf Platz 1: „Haben Sie Zeit?“ Nach weil, dass und wenn steht das Verb am Ende: „Ich komme nicht, weil ich krank bin.“
@@ -157,7 +164,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - [Wie viele Punkte brauche ich im DTZ für B1?](https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/): Für das Gesamtergebnis B1 im DTZ brauchst du B1 im Sprechen (75–100 Punkte) und B1 in einem schriftlichen Teil: Hören/Lesen (33–45 Punkte) oder Schreiben (15–20 Punkte). Im anderen Teil brauchst du seit 1. November 2026 mindestens A2. Kostenlos üben kannst du hier mit 3 Probeprüfungen mit Uhr.
 - [Was kostet telc Deutsch B1 – und kann ich einen Teil wiederholen?](https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/): Einen festen Preis für telc Deutsch B1 gibt es nicht: Preis und Termine sind verschieden, du fragst bei deinem telc Prüfungszentrum. Die ganze Prüfung kannst du beliebig oft wiederholen. Hast du nur den schriftlichen oder nur den mündlichen Teil nicht bestanden, kannst du diesen Teil innerhalb von 12 Monaten allein wiederholen.
 - [Wer braucht den Einbürgerungstest nicht?](https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/): Mit einem deutschen Schulabschluss brauchst du den Einbürgerungstest in der Regel nicht. Hast du im Test „Leben in Deutschland“ im Integrationskurs mindestens 17 Punkte, brauchst du auch keinen extra Einbürgerungstest. Ausnahmen gibt es außerdem bei Krankheit, Behinderung oder aus Altersgründen. Ob das für dich gilt, prüft immer die Einbürgerungsbehörde.
-- [Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?](https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/): Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Auf seiner Seite „Abschlussprüfung“ steht aber, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden. Dort kannst du nachsehen, ob dein Test schon dabei ist.
+- [Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?](https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/): Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Am 25.12.2026 hat es Tests bis zum Prüfungsdatum 27.10.2026 ausgewertet, das sind etwa acht Wochen Abstand. Das kann sich ändern: Den aktuellen Stand findest du auf der BAMF-Seite „Abschlussprüfung“.
 - [Wie melde ich mich zum DTZ an – und wann sind die Termine?](https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/): Im Integrationskurs meldet dich dein Kursträger zum DTZ an. Prüfungen gibt es alle zwei Wochen, an einem Freitag und an einem Samstag. Die Anmeldung muss bis 21 Tage vor dem Termin da sein. Am Prüfungstag bringst du deinen Ausweis mit, er liegt während der Prüfung auf dem Tisch.
 - [Wie viele Wörter muss der Brief im DTZ haben?](https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/): Eine Mindestzahl an Wörtern gibt es im DTZ nicht. Bei einem sehr kurzen Text, zum Beispiel unter 40 Wörtern, ist B1 bei Korrektheit und Wortschatz aber kaum möglich. Du hast 30 Minuten und wählst Aufgabe A oder B. Schreib zu allen Punkten der Aufgabe ein bis zwei ganze Sätze.
 - [Wie schreibe ich die E-Mail in telc Deutsch B1 – und wie wird sie bewertet?](https://deutsch-mit-dennis.de/antworten/telc-b1-brief-schreiben/): Im Schriftlichen Ausdruck von telc Deutsch B1 schreibst du in 30 Minuten eine E-Mail, persönlich oder halbformell, mit 4 Leitpunkten. Bewertet wird nach drei Kriterien: Berücksichtigung der Leitpunkte, kommunikative Gestaltung und formale Richtigkeit. Aufbau: Anrede, Einleitung, alle Leitpunkte in eigener Reihenfolge, Schluss und Gruß.
@@ -176,14 +183,14 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Kosten: Einbürgerungstest: 25 Euro. Mit Zulassung zum Integrationskurs zahlt das BAMF die einmalige Teilnahme am Abschlusstest. (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
 - So viele bestehen: 2025: 89,6 % von 318.633 Teilnehmenden hatten mindestens 15 Punkte · 272.727 hatten mindestens 17 Punkte (gerechnet 85,6 %) (Quelle: BAMF: Bericht zur Integrationskursgeschäftsstatistik für das Jahr 2025 (Abfragestand 1. April 2026), S. 21–22)
 
-#### DTZ online üben – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-pruefung-online-ueben/
+#### DTZ online üben – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-pruefung-online-ueben/
 - Hören: ca. 25 Min. · 4 Teile · 20 Aufgaben · alle Texte einmal (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Lesen: 45 Min. · 5 Teile · 25 Aufgaben (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Punkte Hören + Lesen: zusammen 45 Punkte · B1: 33–45 · A2: 20–32 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Schreiben: 30 Min. · 1 Text (Aufgabe A oder B) · 20 Punkte · B1: 15–20 · A2: 7–14 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Sprechen: ca. 16 Min. · zu zweit, 2 Prüfende · 100 Punkte · B1: 75–100 · A2: 35–74,5 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Gesamtergebnis B1: B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2 (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Neu seit 1. November 2026: Auch der dritte Teil muss mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten)
+- Neu seit 1. November 2026: Auch der dritte Teil muss mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten; BAMF – Abschlussprüfung im Integrationskurs)
 - Kosten: Mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme, eine zweite nur in bestimmten Fällen. Selbstzahler: Preis beim Prüfungszentrum fragen. (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
 - Wiederholen: beliebig oft, aber immer komplett (schriftlich und mündlich) (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
 - Ergebnisse 2025: 55,0 % von 318.550 Teilnehmenden erreichten B1, 32,2 % A2 (Quelle: BAMF: Bericht zur Integrationskursgeschäftsstatistik für das Jahr 2025 (Abfragestand 1. April 2026), S. 17)
@@ -198,7 +205,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Gesamtergebnis B1: B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2 (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Unter A2: kein Zertifikat, nur ein Ergebnisbogen (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 
-#### telc B1 Modelltest – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/
+#### telc B1 Modelltest – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/
 - Leseverstehen und Sprachbausteine: 90 Min. · Lesen 3 Teile (75 Punkte) · Sprachbausteine 2 Teile (30 Punkte) (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Hörverstehen: ca. 30 Min. · 3 Teile mit 5 + 10 + 5 Aufgaben (richtig oder falsch) · 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Schriftlicher Ausdruck: 30 Min. · 1 E-Mail mit 4 Leitpunkten · 45 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
@@ -207,7 +214,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Wiederholen: Ganze Prüfung beliebig oft. Nur ein Teil nicht bestanden? Diesen Teil kannst du innerhalb von 12 Monaten allein wiederholen (ab Ausstellung des Ergebnisbogens). (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Kosten und Termine: verschieden – bitte beim Prüfungszentrum fragen (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1)
 
-#### telc B2 üben – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/
+#### telc B2 üben – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/
 - Leseverstehen und Sprachbausteine: 90 Min. · Lesen 3 Teile (5 + 5 + 10 Aufgaben, 75 Punkte) · Sprachbausteine 2 Teile (10 + 10 Aufgaben, 30 Punkte) (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
 - Hörverstehen: ca. 20 Min. · 3 Teile · alle Texte nur einmal · 75 Punkte (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
 - Schriftlicher Ausdruck: 30 Min. · 1 halbformelle E-Mail, Aufgabe A oder B · 45 Punkte (Quelle: telc – telc Deutsch B2; telc – Handbuch Deutsch B2 (PDF); telc – Übungstest 1, telc Deutsch B2 (2019))
@@ -227,7 +234,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Ergebnisse 2024: DTB B1: 45,3 % von 14.117 erreichten B1 · DTB B2: 58,3 % von 111.281 erreichten B2 (Quelle: BAMF: Jahresbericht Berufssprachkurse 2024, Tabelle 17c, S. 43)
 - Neu: am Computer: ab dem 01.05.2027 nur noch am Computer (A2 bis C1) · Aufgaben und Struktur bleiben gleich (Quelle: BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026); BAMF – Infoschreiben für die Träger der Berufssprachkurse (30.09.2026, PDF bei bag arbeit); telc – Deutsch-Tests für den Beruf (DTB) digital)
 
-#### Einbürgerung: Deutsch und Test – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/
+#### Einbürgerung: Deutsch und Test – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerung-deutschkenntnisse-test/
 - Deutsch-Niveau: in der Regel B1 (Quelle: BAMF – Sprachnachweise und Zertifikate; BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
 - Nachweis für B1: zum Beispiel das „Zertifikat Integrationskurs“ (Quelle: BAMF – Sprachnachweise und Zertifikate; BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
 - Zertifikat Integrationskurs: DTZ mit Gesamtergebnis B1 + bestandener Test „Leben in Deutschland“ (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; BAMF – Abschlussprüfung im Integrationskurs)
@@ -248,11 +255,11 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Probeprüfungen: 16 Probeprüfungen für DTZ, telc B1, telc B2, DTB B1 und DTB B2, dazu die LiD-Simulation (Quelle: deutsch-mit-dennis.de/simulation/)
 - Wer macht die Seite?: Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB (Quelle: deutsch-mit-dennis.de/ueber-mich/)
 
-#### DTZ Schreiben: Brief-Muster – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/
+#### DTZ Schreiben: Brief-Muster – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-schreiben-brief-muster/
 - Zeit: 30 Minuten (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Aufgabe: 1 Text – du wählst Aufgabe A oder B (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Punkte: 20 Punkte · B1: 15–20 · A2: 7–14 (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
-- Neu seit 1. November 2026: Für das Gesamtergebnis B1 muss auch der dritte Teil mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten)
+- Neu seit 1. November 2026: Für das Gesamtergebnis B1 muss auch der dritte Teil mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten; BAMF – Abschlussprüfung im Integrationskurs)
 - Wie viele Wörter?: Erfahrungswert von Dennis, keine offizielle Vorgabe: ca. 60–80 Wörter für A2, 80–100 Wörter für B1 (Quelle: deutsch-mit-dennis.de/dtz-schreiben/)
 
 #### Unregelmäßige Verben – Stand: 24.11.2026 – https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/
@@ -330,7 +337,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Wiederholung: Wörter, die du noch übst, kommen in der Runde und an den nächsten Tagen wieder (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
 - Karteikarten: 1315 Karten: 232 für A1, 307 für A2, 298 für B1, 278 für B2, 200 für C1 (Quelle: deutsch-mit-dennis.de/spiele/karteikarten/)
 
-#### DTZ oder telc B1 – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-oder-telc-b1-unterschied/
+#### DTZ oder telc B1 – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-oder-telc-b1-unterschied/
 - Wofür?: DTZ: Abschlusstest für Deutsch im Integrationskurs · telc B1: allgemeine Deutschprüfung auf dem Niveau B1 (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; BAMF – Abschlussprüfung im Integrationskurs; telc – Zertifikat Deutsch / telc Deutsch B1)
 - Ergebnis: DTZ: A2 oder B1 (Gesamtergebnis B1: B1 im Sprechen, B1 in einem schriftlichen Teil, im anderen Teil mindestens A2) · telc B1: bestanden mit 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten) (Quelle: g.a.s.t. – DTZ: Fragen und Antworten; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Schriftliche Prüfung: DTZ: Hören ca. 25 Min., Lesen 45 Min., Schreiben 30 Min. · telc B1: Leseverstehen und Sprachbausteine 90 Min., Hörverstehen ca. 30 Min., Schriftlicher Ausdruck 30 Min. (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF); telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
@@ -339,7 +346,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Kosten: DTZ: Mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme · telc B1: Preis beim Prüfungszentrum fragen (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten; telc – Zertifikat Deutsch / telc Deutsch B1)
 - Wiederholen: DTZ: beliebig oft, aber immer komplett · telc B1: beliebig oft; ist nur ein Teil nicht bestanden, kannst du ihn innerhalb von 12 Monaten allein wiederholen (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten; telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 
-#### Wie lange dauert der DTZ? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/
+#### Wie lange dauert der DTZ? – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/wie-lange-dauert-der-dtz/
 - Hören: ca. 25 Min. · 4 Teile · 20 Aufgaben · alle Texte einmal (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Lesen: 45 Min. · 5 Teile · 25 Aufgaben (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Schreiben: 30 Min. · 1 Text, du wählst Aufgabe A oder B (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
@@ -389,7 +396,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Bestanden im Einbürgerungstest: ab 17 richtigen Antworten (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
 - Fragenkatalog: 300 Fragen für ganz Deutschland und 10 Fragen für jedes Bundesland, alle öffentlich (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung; BAMF – Gesamtfragenkatalog)
 
-#### Einbürgerungstest: Kosten – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerungstest-kosten/
+#### Einbürgerungstest: Kosten – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/einbuergerungstest-kosten/
 - Preis Einbürgerungstest: 25 Euro (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
 - Anmeldung: bei einer Prüfstelle des BAMF – die Einbürgerungsbehörde nennt dir Prüfstellen in deiner Nähe (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
 - Im Integrationskurs: Mit Zulassung zum Integrationskurs zahlt das BAMF die einmalige Teilnahme am Abschlusstest. (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
@@ -397,7 +404,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Kosten der Einbürgerung: 255 Euro pro Person · 51 Euro für minderjährige Kinder, die mit den Eltern eingebürgert werden und keine eigenen Einkünfte haben (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
 - Der Test: 33 Fragen in 60 Minuten · bestanden ab 17 richtigen Antworten (Quelle: BAMF – Einbürgerung; BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
 
-#### telc B1: Punkte – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/
+#### telc B1: Punkte – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/
 - Punkte insgesamt: 300 (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Bestehen schriftlich: 60 %: 135 von 225 Punkten (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Bestehen mündlich: 60 %: 45 von 75 Punkten (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
@@ -406,15 +413,15 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Schriftlicher Ausdruck: 30 Min. · 1 E-Mail · 45 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Mündliche Prüfung: ca. 15 Min. zu zweit · 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 
-#### DTZ: Punkte für B1 – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/
+#### DTZ: Punkte für B1 – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-punkte-b1-bestehen/
 - Hören und Lesen: B1: 33–45 Punkte · A2: 20–32 Punkte (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Schreiben: B1: 15–20 Punkte · A2: 7–14 Punkte (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Sprechen: B1: 75–100 Punkte · A2: 35–74,5 Punkte (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Gesamtergebnis B1: B1 im Sprechen + B1 in einem schriftlichen Teil + im anderen Teil mindestens A2 (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
-- Neu seit 1. November 2026: Auch der dritte Teil muss mindestens A2 sein – ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten)
+- Neu seit 1. November 2026: Auch der dritte Teil muss mindestens A2 sein – ein leeres Blatt beim Schreiben reicht nicht mehr. (Quelle: § 10 Integrationskurstestverordnung (Gesetze im Internet); BGBl. 2026 I Nr. 306 vom 20.10.2026; g.a.s.t. – DTZ: Fragen und Antworten; BAMF – Abschlussprüfung im Integrationskurs)
 - Unter A2: kein Zertifikat, nur ein Ergebnisbogen (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 
-#### telc B1: Kosten und Wiederholung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/
+#### telc B1: Kosten und Wiederholung – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/
 - Anmeldung: bei einem telc Prüfungszentrum (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1)
 - Preis und Termine: verschieden – beim Prüfungszentrum fragen (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1)
 - Ganze Prüfung wiederholen: beliebig oft (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
@@ -422,24 +429,24 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Ergebnis prüfen lassen: innerhalb von 6 Wochen bei telc · 40 Euro · zurück, wenn das Ergebnis geändert wird (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Gültigkeit: kein Ablaufdatum auf dem Zertifikat – ob ein älteres reicht, entscheidet die Stelle, die es verlangt (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 
-#### Wer braucht keinen Einbürgerungstest? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/
+#### Wer braucht keinen Einbürgerungstest? – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/
 - Deutscher Schulabschluss: Einbürgerungstest in der Regel nicht nötig (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
 - Test „Leben in Deutschland“ im Integrationskurs: mindestens 17 Punkte: kein extra Einbürgerungstest · 15 oder 16 Punkte: Einbürgerungstest noch machen (Quelle: BAMF – Abschlussprüfung im Integrationskurs; BAMF – Einbürgerung)
 - Krankheit, Behinderung, Alter: Ausnahme möglich, wenn du die Anforderungen deshalb nicht erfüllen kannst – die Behörde prüft das (Quelle: BAMF – Einbürgerung; § 10 Staatsangehörigkeitsgesetz (Gesetze im Internet); § 38 Staatsangehörigkeitsgesetz (Gesetze im Internet))
 
-#### LiD-Test: Prüfungstag und Ergebnis – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/
-- Mitbringen: gültiger Ausweis mit Foto, gut sichtbar auf dem Tisch (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
+#### LiD-Test: Prüfungstag und Ergebnis – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/
+- Mitbringen: gültiger Ausweis mit Foto · blauer oder schwarzer Kugelschreiber (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
 - Dauer bis zum Ergebnis: keine feste Dauer · das BAMF zeigt, bis zu welchem Prüfungsdatum ausgewertet wird (Quelle: BAMF – Informationsblatt zum Test „Leben in Deutschland“ (PDF); BAMF – Abschlussprüfung im Integrationskurs)
 - Nicht bestanden?: Einbürgerungstest wiederholen möglich · Wartezeit beim Prüfungszentrum fragen (Quelle: BAMF – Einbürgerung; BAMF – Abschlussprüfung im Integrationskurs; § 17 Integrationskursverordnung (Gesetze im Internet))
 
-#### DTZ: Anmeldung und Termine – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/
+#### DTZ: Anmeldung und Termine – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-anmeldung-und-termine/
 - Wer meldet an?: im Integrationskurs dein Kursträger (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
 - Termine: alle zwei Wochen, an einem Freitag und an einem Samstag (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
 - Anmeldeschluss: bis 21 Tage vor dem Termin (Quelle: g.a.s.t. – Deutsch-Test für Zuwanderer; g.a.s.t. – DTZ: Fragen und Antworten)
 - Wer zahlt?: mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme · Selbstzahler: Preis beim Prüfungszentrum fragen (Quelle: § 17 Integrationskursverordnung (Gesetze im Internet); g.a.s.t. – DTZ: Fragen und Antworten)
-- Mitbringen: deinen Ausweis (Quelle: g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
+- Mitbringen: deinen Ausweis (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF))
 
-#### DTZ-Brief: Wie viele Wörter? – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/
+#### DTZ-Brief: Wie viele Wörter? – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/dtz-brief-wie-viele-woerter/
 - Mindestzahl: keine · unter 40 Wörtern ist B1 bei Korrektheit und Wortschatz kaum möglich (Quelle: g.a.s.t. – DTZ: Fragen und Antworten)
 - Zeit: 30 Minuten (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
 - Aufgabe: 1 Text, du wählst Aufgabe A oder B (Quelle: g.a.s.t. – DTZ Übungssatz 1 (Erwachsene), Oktober 2026 (PDF); g.a.s.t. – DTZ: Fragen und Antworten; g.a.s.t. – Der DTZ auf einen Blick; g.a.s.t. – DTZ Übungssatz 2 (Erwachsene), Oktober 2026 (PDF))
@@ -457,10 +464,10 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Teile: Einander kennenlernen (ca. 3 Min.) · Über ein Thema sprechen (ca. 6 Min.) · Gemeinsam etwas planen (ca. 6 Min.) (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Punkte: 75 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 
-#### telc B2: Ergebnis und Wiederholung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/
+#### telc B2: Ergebnis und Wiederholung – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/
 - Einen Teil wiederholen: schriftlich oder mündlich allein, innerhalb von 12 Monaten ab Ausstellungsdatum des Ergebnisbogens (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Ganze Prüfung: beliebig oft wiederholbar (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
-- Dauer bis zum Ergebnis: beim Prüfungszentrum fragen (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
+- Dauer bis zum Ergebnis: keine feste Dauer · höchstens zwei Wochen, nachdem das Ergebnis beim Prüfungszentrum ist (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Ergebnis überprüfen lassen: innerhalb von 6 Wochen bei telc · 40 Euro · Ergebnis kann auch schlechter werden (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Gültigkeit: kein Ablaufdatum auf dem Zertifikat · ob es reicht, entscheidet die Stelle, die es verlangt (Quelle: telc – Prüfungsregularien, gültig ab 15.04.2025 (PDF))
 - Anmeldung und Preis: bei einem telc Prüfungszentrum · Preis und Termine dort fragen (Quelle: telc – telc Deutsch B2)
@@ -479,7 +486,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 #### DTB B1: Aufbau, Punkte zum Bestehen, Anmeldung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b1/
 - Wie ist der DTB B1 aufgebaut? Der DTB B1 hat Lesen (40 Min.), Lesen und Schreiben (20 Min.), Hören (20 Min.), Hören und Schreiben (5 Min.), Sprachbausteine und Schreiben (10 Min.) und Sprechen (ca. 16 Min., zu zweit).
-- Wie viele Punkte braucht man für den DTB B1? Es gibt 240 Punkte (je 60 für Lesen, Hören, Schreiben und Sprechen). Bestanden hast du mit mindestens 144 Punkten (60 Prozent).
+- Wie viele Punkte braucht man für den DTB B1? Es gibt 240 Punkte (je 60 für Lesen, Hören, Schreiben und Sprechen). Bestanden hast du mit mindestens 144 Punkten (60 Prozent). Dazu brauchst du in mindestens drei Teilen mindestens 36 von 60 Punkten und im schwächsten Teil mindestens 24.
 - Gibt es beim DTB B1 Mindestpunkte pro Teil? Ja. Du brauchst in mindestens drei der vier Teile mindestens 36 von 60 Punkten. Im Übungstest von telc und BAMF steht: „ein Ergebnis über 60 Prozent … (36 Punkte)“. Ob genau 36 reichen, ist dort nicht eindeutig. Frag im Zweifel deine Prüfungsstelle. Ein schwächerer Teil ist möglich, wenn er mindestens 24 Punkte (40 %) hat.
 - Wer kann den DTB B1 machen? Der DTB gehört zu den Berufssprachkursen des BAMF. Die Anmeldung läuft über den Träger deines Berufssprachkurses.
 - Kann man einzelne Teile des DTB B1 wiederholen? In der Regel nein: Du kannst den Test nur ganz wiederholen, nicht einzelne Teile.
@@ -487,7 +494,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 #### DTB B2: Aufbau, Punkte zum Bestehen, Anmeldung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b2/
 - Wie ist der DTB B2 aufgebaut? Der DTB B2 hat Lesen (45 Min.), Lesen und Schreiben (20 Min.), Hören (20 Min.), Hören und Schreiben (5 Min.), Sprachbausteine und Schreiben (35 Min.) und Sprechen (ca. 16 Min., zu zweit).
 - Wie lange dauert die schriftliche Prüfung beim DTB B2? Die schriftliche Prüfung dauert 125 Minuten. Du kannst nicht nur einen Teil machen.
-- Wie viele Punkte braucht man für den DTB B2? Es gibt 240 Punkte (je 60 pro Fertigkeit). Bestanden hast du mit mindestens 144 Punkten (60 %).
+- Wie viele Punkte braucht man für den DTB B2? Es gibt 240 Punkte (je 60 pro Fertigkeit). Bestanden hast du mit mindestens 144 Punkten (60 %). Dazu brauchst du in mindestens drei Fertigkeiten mindestens 36 von 60 Punkten und in der schwächsten mindestens 24.
 - Gibt es beim DTB B2 Mindestpunkte pro Fertigkeit? Ja. In mindestens drei Fertigkeiten brauchst du mindestens 36 von 60 Punkten. Im Übungstest von telc und BAMF steht: „ein Ergebnis über 60 Prozent … (36 Punkte)“. Ob genau 36 reichen, ist dort nicht eindeutig. Frag im Zweifel deine Prüfungsstelle. Eine schwächere Fertigkeit ist erlaubt, wenn sie mindestens 24 Punkte hat.
 - Was kostet der DTB B2? Im Berufssprachkurs übernimmt das BAMF die Kosten der Prüfung. Das gilt auch für eine Wiederholung.
 - Kann man einzelne Teile des DTB B2 wiederholen? In der Regel nein: Du kannst den Test nur ganz wiederholen, nicht einzelne Teile.
@@ -500,7 +507,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 - Darf man den eigenen Laptop zur DTB-Prüfung mitbringen? Nein, private Geräte sind nicht erlaubt. Die Prüfungsstelle stellt die Geräte.
 - Kann man den digitalen DTB kostenlos üben? Ja. telc bietet einen kostenlosen digitalen Modelltest für den DTB B2 an. Andere Niveaustufen folgen schrittweise.
 
-#### DTZ: Punkte für B1, Dauer, Ablauf und Anmeldung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/dtz/
+#### DTZ: Punkte für B1, Dauer, Ablauf und Anmeldung – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/dtz/
 - Aus welchen Teilen besteht der DTZ? Der DTZ hat vier Teile: Hören (ca. 25 Min., 20 Aufgaben), Lesen (45 Min., 25 Aufgaben), Schreiben (30 Min., ein Text) und Sprechen (ca. 16 Min., zu zweit).
 - Wie viele Punkte braucht man im DTZ für B1? Für B1 brauchst du in Hören/Lesen 33–45 Punkte, im Schreiben 15–20 Punkte und im Sprechen 75–100 Punkte.
 - Wann hat man den DTZ mit B1 bestanden? Du brauchst B1 im Sprechen und B1 in einem schriftlichen Teil (Hören/Lesen oder Schreiben). Seit 1. November 2026 muss der dritte Teil mindestens A2 sein.
@@ -511,7 +518,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 - Wie melde ich mich zum DTZ an? Im Integrationskurs meldet dich dein Kursträger an. Die Anmeldung läuft bis 21 Tage vor dem Termin; Prüfungen gibt es alle zwei Wochen an einem Freitag und einem Samstag.
 - Wie viele Menschen schaffen im DTZ das Niveau B1? Im Jahr 2025 erreichten 55,0 % der 318.550 Teilnehmenden B1 und 32,2 % A2 (BAMF, Integrationskursgeschäftsstatistik 2025).
 
-#### Leben in Deutschland Test: 33 Fragen, Punkte, Kosten – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/lid/
+#### Leben in Deutschland Test: 33 Fragen, Punkte, Kosten – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/lid/
 - Wie viele Fragen hat der Test „Leben in Deutschland“? Der Test hat 33 Fragen mit je vier Antworten, von denen eine richtig ist. 30 Fragen gelten für ganz Deutschland, 3 betreffen dein Bundesland.
 - Wie lange dauert der Test „Leben in Deutschland“? Der Test dauert 60 Minuten.
 - Wie viele richtige Antworten braucht man für „Leben in Deutschland“? Im Orientierungskurs ist der Test mit mindestens 15 richtigen Antworten bestanden, der Einbürgerungstest mit mindestens 17.
@@ -520,28 +527,28 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 - Was braucht man am Prüfungstag? Du brauchst einen gültigen Ausweis mit Foto, der gut sichtbar auf deinem Tisch liegt.
 - Wie viele Menschen bestehen den Test „Leben in Deutschland“? Im Jahr 2025 erreichten 89,6 % der 318.633 Teilnehmenden mindestens 15 Punkte. 17 Punkte oder mehr, wie für die Einbürgerung nötig, hatten 272.727 Teilnehmende, gerechnet 85,6 % (BAMF, Integrationskursgeschäftsstatistik 2025).
 
-#### telc B1: Aufbau, Punkte zum Bestehen, Anmeldung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/
+#### telc B1: Aufbau, Punkte zum Bestehen, Anmeldung – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/
 - Wie ist telc Deutsch B1 aufgebaut? Die Prüfung hat Leseverstehen und Sprachbausteine (90 Min.), Hörverstehen (ca. 30 Min.), Schriftlicher Ausdruck (30 Min.) und eine Mündliche Prüfung (ca. 15 Min., zu zweit).
 - Wie viele Punkte braucht man für telc B1? Es gibt 300 Punkte. Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten).
 - Kann man einzelne Teile von telc B1 wiederholen? Ja. Hast du nur den schriftlichen oder nur den mündlichen Teil nicht bestanden, kannst du ihn innerhalb von 12 Monaten nach Ausstellung des Ergebnisbogens allein wiederholen.
 - Wie oft kann man telc B1 wiederholen? Die ganze Prüfung kannst du beliebig oft wiederholen.
 - Braucht man für telc B1 einen Kurs? Nein, du kannst die Prüfung ohne Kurs machen und meldest dich bei einem telc Prüfungszentrum an.
-- Läuft das telc-Zertifikat ab? Nein, auf dem Zertifikat steht kein Ablaufdatum.
+- Läuft das telc-Zertifikat ab? Auf dem Zertifikat steht kein Ablaufdatum. Ob ein älteres Zertifikat reicht, entscheidet aber die Stelle, die es verlangt.
 
-#### telc B2: Aufbau, Punkte zum Bestehen, Anmeldung – Stand: 25.11.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/
+#### telc B2: Aufbau, Punkte zum Bestehen, Anmeldung – Stand: 25.12.2026 – https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/
 - Wie ist telc Deutsch B2 aufgebaut? Die Prüfung hat Leseverstehen und Sprachbausteine (90 Min.), Hörverstehen (ca. 20 Min.), Schriftlicher Ausdruck (30 Min.) und eine Mündliche Prüfung (ca. 15 Min.).
 - Wie viele Punkte braucht man für telc B2? Es gibt 300 Punkte. Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten).
 - Kann man einzelne Teile von telc B2 wiederholen? Ja. Hast du nur den schriftlichen oder nur den mündlichen Teil nicht bestanden, kannst du ihn innerhalb von 12 Monaten nach Ausstellung des Ergebnisbogens allein wiederholen.
 - Wie oft kann man telc B2 wiederholen? Die ganze Prüfung kannst du beliebig oft wiederholen.
 - Braucht man für telc B2 einen Kurs? Nein, du kannst die Prüfung ohne Kurs machen und meldest dich bei einem telc Prüfungszentrum an.
 - Wie wird das Sprechen bei telc B2 bewertet? Es gibt vier Kriterien: Ausdrucksfähigkeit, Aufgabenbewältigung, formale Richtigkeit sowie Aussprache und Intonation.
-- Läuft das telc-Zertifikat ab? Nein, auf dem Zertifikat steht kein Ablaufdatum.
+- Läuft das telc-Zertifikat ab? Auf dem Zertifikat steht kein Ablaufdatum. Ob ein älteres Zertifikat reicht, entscheidet aber die Stelle, die es verlangt.
 
 ---
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (736 Seiten, dazu 180 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ### Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2, ohne Anmeldung: mit Musik, Kurs, Übungen, Spielen und Lesebüchern. Dazu Prüfungstraining für DTZ, telc und DTB.
@@ -556,7 +563,7 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [Akkusativ oder Dativ? Der Unterschied einfach erklärt](https://deutsch-mit-dennis.de/antworten/akkusativ-oder-dativ/): Akkusativ oder Dativ: Frage mit wen? oder wem?, der – den – dem, Pronomen und Präpositionen – einfach erklärt, mit Beispielen und Übungen (A2).
 - [Bewerbung auf Deutsch schreiben: Sätze und Tipps](https://deutsch-mit-dennis.de/antworten/bewerbung-auf-deutsch-schreiben/): Bewerbung auf Deutsch schreiben: Aufbau des Anschreibens, nützliche Sätze, typische Fehler und kostenlose Übungen – einfach erklärt, auch für B1.
 - [das oder dass? Die Regel mit einfacher Probe (B1)](https://deutsch-mit-dennis.de/antworten/das-oder-dass-regel/): das oder dass? Die Regel einfach erklärt: dass verbindet zwei Sätze, bei das passt welches oder dieses. Dazu groß oder klein, ss oder ß.
-- [Deutsch Diktat online üben: kostenlos, A1 bis B2](https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/): Diktate zum Deutschlernen: Sätze hören, schreiben und sofort kontrollieren, von A1 bis B2. Kostenlos, ohne Anmeldung, mit Tipps zum Üben.
+- [Mit Diktaten Deutsch lernen: So übst du richtig](https://deutsch-mit-dennis.de/antworten/deutsch-diktat-online-ueben/): Diktate zum Deutschlernen: Sätze hören, schreiben und sofort kontrollieren, von A1 bis B2. Kostenlos, ohne Anmeldung, mit Tipps zum Üben.
 - [Deutsch lernen kostenlos ohne Anmeldung: A0 bis B2](https://deutsch-mit-dennis.de/antworten/deutsch-lernen-kostenlos-ohne-anmeldung/): Deutsch kostenlos und ohne Anmeldung lernen: Kurse von A0 bis B2, Einstufungstest, Grammatik, Lektionen, Hören, Lesen, Lernspiele und Probeprüfungen.
 - [Deutsche Vokabeln lernen: so klappt es mit Karteikarten](https://deutsch-mit-dennis.de/antworten/deutsche-vokabeln-lernen-karteikarten/): Deutsche Vokabeln lernen: Nomen mit Artikel und Plural, Wörter im Beispielsatz, kurze Runden, Wiederholung nach Plan – kostenlos mit Karteikarten A1–C1.
 - [DTB B1 und B2: Ablauf der Prüfung Schritt für Schritt](https://deutsch-mit-dennis.de/antworten/dtb-b1-b2-ablauf/): So läuft der DTB B1/B2 ab: schriftlich Lesen, Hören, Sprachbausteine und Schreiben, dann Sprechen zu zweit (ca. 16 Min.). Mit Zeiten und Quellen.
@@ -574,11 +581,11 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [Hörverstehen B1 üben: kostenlos, mit Lösungen](https://deutsch-mit-dennis.de/antworten/hoerverstehen-b1-ueben/): Hörverstehen B1 üben: Hörtexte aus Alltag und Beruf mit Aufgaben und Lösungen, Tipps für DTZ und telc B1 – kostenlos und ohne Anmeldung.
 - [Antworten: DTZ, telc, DTB, LiD und Einbürgerung](https://deutsch-mit-dennis.de/antworten/): Kurze Antworten mit Quellen: DTZ, telc B1/B2, DTB, Leben in Deutschland, Einbürgerung und kostenlos Deutsch lernen – von einem lizenzierten Prüfer.
 - [Indirekte Fragen Deutsch: Regel und Beispiele (B1)](https://deutsch-mit-dennis.de/antworten/indirekte-fragen-deutsch/): Indirekte Fragen auf Deutsch: Können Sie mir sagen, wann der Kurs beginnt? Regel mit Fragewort und ob, Verb am Ende, Beispiele und Übungen für B1.
-- [Einbürgerungstest kostenlos üben: Leben in Deutschland](https://deutsch-mit-dennis.de/antworten/leben-in-deutschland-test-kostenlos-ueben/): Einbürgerungstest und Test „Leben in Deutschland“ kostenlos üben: alle 300 Fragen plus 10 zu deinem Bundesland, Probetest mit 33 Fragen, 60 Minuten.
+- [Leben in Deutschland Test: Wo kann ich kostenlos üben?](https://deutsch-mit-dennis.de/antworten/leben-in-deutschland-test-kostenlos-ueben/): Einbürgerungstest und Test „Leben in Deutschland“ kostenlos üben: alle 300 Fragen plus 10 zu deinem Bundesland, Probetest mit 33 Fragen, 60 Minuten.
 - [Leben in Deutschland Test: Wie viele Fragen richtig?](https://deutsch-mit-dennis.de/antworten/lid-fragen-anzahl-und-bestehen/): 33 Fragen in 60 Minuten: Ab wie vielen richtigen Antworten der Test „Leben in Deutschland“ und der Einbürgerungstest bestanden sind – mit Quelle.
 - [Leben in Deutschland: Was mitbringen? Wann Ergebnis?](https://deutsch-mit-dennis.de/antworten/lid-test-mitbringen-und-ergebnis/): Ausweis mit Foto, Ablauf am Prüfungstag und wie lange das Ergebnis dauert: kurze Antwort zum Test „Leben in Deutschland“ mit Quelle und Stand.
 - [liegen oder legen? stehen oder stellen? Einfach erklärt](https://deutsch-mit-dennis.de/antworten/liegen-oder-legen-unterschied/): liegen oder legen, stehen oder stellen, sitzen oder setzen, hängen: Wo? mit Dativ, wohin? mit Akkusativ – mit Perfekt, Beispielsätzen und Übungen.
-- [obwohl, trotzdem, deshalb: Unterschied und Regeln](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/): obwohl, trotzdem oder deshalb? Der Unterschied einfach erklärt: Gegensatz und Folge, wo das Verb steht, mit Beispielen und Übungen für B1.
+- [obwohl oder trotzdem? Der Unterschied einfach erklärt](https://deutsch-mit-dennis.de/antworten/obwohl-trotzdem-deshalb-unterschied/): obwohl, trotzdem oder deshalb? Der Unterschied einfach erklärt: Gegensatz und Folge, wo das Verb steht, mit Beispielen und Übungen für B1.
 - [telc B1 Schreiben: Aufbau und Bewertung der E-Mail](https://deutsch-mit-dennis.de/antworten/telc-b1-brief-schreiben/): telc Deutsch B1 Schriftlicher Ausdruck: Aufgabe, Zeit, Punkte und die drei Kriterien der Bewertung – mit Aufbau-Tipps, Quelle und Stand.
 - [telc B1: Kosten und Wiederholung eines Teils](https://deutsch-mit-dennis.de/antworten/telc-b1-kosten-und-wiederholung/): Was kostet telc B1? Preis und Termine sind verschieden – frag dein Prüfungszentrum. Einen Teil wiederholen: innerhalb von 12 Monaten. Mit Quelle.
 - [telc B1 Modelltest kostenlos: wo, wie, wie viele Punkte?](https://deutsch-mit-dennis.de/antworten/telc-b1-modelltest-kostenlos/): telc Deutsch B1 Modelltest kostenlos online: Probeprüfungen mit echter Zeit, Aufbau, Punkte und Bestehensregel – mit Quellen. Ohne Anmeldung.
@@ -586,7 +593,7 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [telc B1 Punkte: Wie viele brauche ich zum Bestehen?](https://deutsch-mit-dennis.de/antworten/telc-b1-punkte-bestehen/): telc Deutsch B1 hat 300 Punkte: bestanden mit 60 % schriftlich (135 von 225) und 60 % mündlich (45 von 75). Punkte je Teil – mit Quelle und Stand.
 - [telc B2 nicht bestanden: Teil wiederholen? Ergebnis?](https://deutsch-mit-dennis.de/antworten/telc-b2-ergebnis-und-wiederholung/): telc Deutsch B2: ganze Prüfung oder nur einen Teil wiederholen, Frist, Überprüfung des Ergebnisses und Gültigkeit – mit Quelle und Stand.
 - [telc Deutsch B2 Prüfung üben – kostenlos online](https://deutsch-mit-dennis.de/antworten/telc-b2-pruefung-ueben/): telc Deutsch B2 kostenlos üben: Modelltests mit Uhr, Sprachbausteine, Sprechen und Schreiben. Aufbau, Punkte und Bestehensregel mit Quellen.
-- [Uhrzeit auf Deutsch: offiziell und inoffiziell](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/): 9:30 = neun Uhr dreißig (offiziell) oder halb zehn (im Alltag): So sagst du die Uhrzeit auf Deutsch – mit Tabelle, Beispielen und Übungen für A1.
+- [Halb zehn oder neun Uhr dreißig? Uhrzeit richtig sagen](https://deutsch-mit-dennis.de/antworten/uhrzeit-offiziell-inoffiziell/): 9:30 = neun Uhr dreißig (offiziell) oder halb zehn (im Alltag): So sagst du die Uhrzeit auf Deutsch – mit Tabelle, Beispielen und Übungen für A1.
 - [Unregelmäßige Verben lernen: Liste, hat oder ist?](https://deutsch-mit-dennis.de/antworten/unregelmaessige-verben-lernen/): Unregelmäßige Verben lernen: drei Formen zusammen, Perfekt mit haben oder sein einfach erklärt, Liste mit Beispielsätzen und Quiz. Kostenlos.
 - [Was sind Sie von Beruf? Den Beruf auf Deutsch sagen](https://deutsch-mit-dennis.de/antworten/was-sind-sie-von-beruf/): „Ich bin Lehrerin“ – ohne Artikel! So sagst du deinen Beruf auf Deutsch (A1): Fragen, Antworten, der/die, Plural und Dialog. Kostenlos üben.
 - [Wer braucht keinen Einbürgerungstest? Ausnahmen](https://deutsch-mit-dennis.de/antworten/wer-braucht-keinen-einbuergerungstest/): Deutscher Schulabschluss, Krankheit, Alter oder schon 17 Punkte im Test „Leben in Deutschland“: wann du keinen Einbürgerungstest brauchst – mit Quelle.
@@ -644,13 +651,13 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [Fragen auf Deutsch: W-Fragen und Ja/Nein-Fragen (A1)](https://deutsch-mit-dennis.de/grammatik/a1-fragen/): Fragen A1: W-Frage: zuerst das Fragewort, dann das Verb, dann die Person: Wo wohnen Sie? 18 Übungen mit Lösungen, kostenlos.
 - [Haben und sein A1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a1-haben-sein/): Haben und sein A1: „sein“ sagt: Wer oder wie ist jemand? Ich bin Ali. Ich bin müde. „haben“ sagt: Was hat jemand? 19 Übungen mit Lösungen, kostenlos.
 - [Imperativ: Komm! Kommen Sie! – Übungen A1](https://deutsch-mit-dennis.de/grammatik/a1-imperativ/): Imperativ A1: So sagst du: Bitte mach das! Mit „Sie“: Kommen Sie bitte! 19 Übungen mit Lösungen, kostenlos.
-- [Sätze verbinden A1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a1-konnektoren/): Sätze verbinden A1: und = plus. aber = etwas ist anders. oder = A oder B. denn = Grund (Warum?). 20 Übungen mit Lösungen, kostenlos.
-- [Wo? Wohin? Woher? A1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a1-lokale-praepositionen/): Wo? Wohin? Woher? A1: Woher? → aus Syrien, vom Arzt. Wo? → in Köln, bei Anna, beim Arzt, zu Hause. 19 Übungen mit Lösungen, kostenlos.
+- [Sätze verbinden: und, aber, oder, denn – Übungen A1](https://deutsch-mit-dennis.de/grammatik/a1-konnektoren/): Sätze verbinden A1: und = plus. aber = etwas ist anders. oder = A oder B. denn = Grund (Warum?). 20 Übungen mit Lösungen, kostenlos.
+- [Wo, wohin, woher? in, nach, aus, bei, zu: Übungen A1](https://deutsch-mit-dennis.de/grammatik/a1-lokale-praepositionen/): Wo? Wohin? Woher? A1: Woher? → aus Syrien, vom Arzt. Wo? → in Köln, bei Anna, beim Arzt, zu Hause. 19 Übungen mit Lösungen, kostenlos.
 - [Modalverben: können, müssen, wollen – Übungen A1](https://deutsch-mit-dennis.de/grammatik/a1-modalverben/): Modalverben A1: können = es geht. müssen = es ist nötig. möchten und wollen = Wunsch. dürfen = es ist erlaubt. 19 Übungen mit Lösungen, kostenlos.
 - [Nicht oder kein? Nein sagen A1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a1-negation/): Nicht oder kein? Nein sagen A1: kein steht vor einem Nomen. 18 Übungen mit Lösungen, kostenlos.
 - [Perfekt mit haben oder sein: Regel und Übungen (A1)](https://deutsch-mit-dennis.de/grammatik/a1-perfekt/): Perfekt mit haben oder sein? Die Regel: Bewegung von A nach B und Veränderung mit sein, sonst meist haben. 18 Übungen mit Lösungen, A1.
-- [Plural ein Kind – zwei Kinder A1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a1-plural/): Plural A1: Bei zwei, drei oder vielen Dingen ist der Artikel immer die. 19 Übungen mit Lösungen, kostenlos.
-- [Mein, dein, sein, ihr A1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a1-possessiv/): Possessivartikel A1: mein, dein, sein, ihr, unser, euer. Endungen wie bei „kein“, Beispiele, typische Fehler und 18 Übungen mit Lösungen, kostenlos.
+- [Plural bilden auf Deutsch: Übungen A1 mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a1-plural/): Plural A1: Bei zwei, drei oder vielen Dingen ist der Artikel immer die. 19 Übungen mit Lösungen, kostenlos.
+- [Possessivartikel mein, dein, sein, ihr: Übungen A1](https://deutsch-mit-dennis.de/grammatik/a1-possessiv/): Possessivartikel A1: mein, dein, sein, ihr, unser, euer. Endungen wie bei „kein“, Beispiele, typische Fehler und 18 Übungen mit Lösungen, kostenlos.
 - [Verben im Präsens konjugieren: Übungen A1](https://deutsch-mit-dennis.de/grammatik/a1-praesens/): Präsens A1: Das Verb bekommt eine Endung: ich lerne, du lernst, er/sie lernt. 18 Übungen mit Lösungen, kostenlos.
 - [Trennbare Verben A1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a1-trennbare-verben/): Trennbare Verben A1: Manche Verben haben zwei Teile: aufstehen, anrufen, einkaufen. 49 Übungen mit Lösungen, kostenlos.
 - [Adjektivendungen A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a2-adjektivendungen/): Adjektivendungen: der neue Job, ein neuer Job, ein neues Auto. Tabelle, einfache Regel, typische Fehler und 20 Übungen mit Lösungen. A2, kostenlos.
@@ -663,7 +670,7 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [Reflexive Verben A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a2-reflexive-verben/): Reflexive Verben A2: Manche Verben brauchen ein kleines Wort dazu: mich, dich, sich, uns, euch. Ich freue mich. 20 Übungen mit Lösungen, kostenlos.
 - [Trennbare und untrennbare Verben im Perfekt (A2)](https://deutsch-mit-dennis.de/grammatik/a2-trennbare-verben/): Trennbar oder nicht? eingekauft, aufgestanden – aber besucht, verstanden. Einfache Regel, Tabelle und 20 Übungen mit Lösungen, A2, kostenlos.
 - [Wechselpräpositionen: Übungen mit Lösungen (A2)](https://deutsch-mit-dennis.de/grammatik/a2-wechselpraepositionen/): Wechselpräpositionen üben: in, an, auf, über, unter, vor, hinter, neben, zwischen – wo? mit Dativ, wohin? mit Akkusativ. 18 Übungen, A2.
-- [Gründe nennen weil und denn A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/a2-weil-denn/): Gründe nennen A2: Mit weil nennst du einen Grund. 18 Übungen mit Lösungen, kostenlos.
+- [weil oder denn? Unterschied und Übungen A2](https://deutsch-mit-dennis.de/grammatik/a2-weil-denn/): Gründe nennen A2: Mit weil nennst du einen Grund. 18 Übungen mit Lösungen, kostenlos.
 - [Artikel der, die, das – ein, eine, kein: Übungen A1](https://deutsch-mit-dennis.de/grammatik/artikel-genus/): Artikel A1: Jedes Nomen hat einen Artikel: der Tisch, die Lampe, das Buch. 18 Übungen mit Lösungen, kostenlos.
 - [Als oder wenn? Über früher erzählen B1: Übungen](https://deutsch-mit-dennis.de/grammatik/b1-als-wenn/): Als oder wenn? Einmal früher: als. Mehrmals früher, jetzt und später: wenn. Beispiele, typische Fehler und 18 Übungen mit Lösungen. B1, kostenlos.
 - [Genitiv mit wegen und trotz: Übungen B1](https://deutsch-mit-dennis.de/grammatik/b1-genitiv/): Genitiv: das Büro des Chefs, wegen des Wetters, trotz der Probleme. Einfache Regel, typische Fehler und 19 Übungen mit Lösungen. B1, kostenlos.
@@ -683,10 +690,10 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [Futur I mit werden: Übungen B1 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/grammatik/futur/): Futur I B1: Für die Zukunft reicht oft das Präsens mit Zeitangabe: Morgen fahre ich nach Berlin. 17 Übungen mit Lösungen, kostenlos.
 - [Deutsche Grammatik üben nach Thema: Regeln und Übungen](https://deutsch-mit-dennis.de/grammatik/): 47 Grammatik-Themen von A1 bis B2 mit einfacher Regel, Beispielen und typischen Fehlern. Dazu 910 kostenlose Übungen mit Lösungen, ohne Anmeldung.
 - [Infinitiv mit zu B1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/infinitiv-zu/): Infinitiv mit zu B1: Nach vielen Verben und Ausdrücken kommt ein Infinitiv mit zu: Ich versuche, pünktlich zu kommen. 17 Übungen mit Lösungen, kostenlos.
-- [Personalpronomen ich – mich – mir A2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/personalpronomen/): Personalpronomen A2: Pronomen ersetzen Nomen. Ihre Form hängt vom Kasus ab: Nominativ ich, Akkusativ mich, Dativ mir. 17 Übungen mit Lösungen, kostenlos.
+- [Personalpronomen Akkusativ und Dativ: Übungen A2](https://deutsch-mit-dennis.de/grammatik/personalpronomen/): Personalpronomen A2: Pronomen ersetzen Nomen. Ihre Form hängt vom Kasus ab: Nominativ ich, Akkusativ mich, Dativ mir. 17 Übungen mit Lösungen, kostenlos.
 - [Plusquamperfekt B1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/plusquamperfekt/): Plusquamperfekt B1: Das Plusquamperfekt zeigt: Etwas ist vor einer anderen Handlung in der Vergangenheit passiert. 17 Übungen mit Lösungen, kostenlos.
 - [Das oder dass? Groß oder klein? ss oder ß? (B1)](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): das oder dass, groß oder klein, ss oder ß: die Regeln mit einfacher Probe, typische Fehler und 18 Übungen mit Lösungen. Kostenlos, ohne Anmeldung, B1.
-- [Uhrzeit auf Deutsch: offiziell und inoffiziell (A1)](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): Uhrzeit auf Deutsch: offiziell (neun Uhr dreißig) und im Alltag (halb zehn). Regel, Tabelle, Bild-Uhr zum Anhören und 20 Übungen mit Lösungen.
+- [Uhrzeit auf Deutsch: Regel und Übungen (A1)](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): Uhrzeit auf Deutsch: offiziell (neun Uhr dreißig) und im Alltag (halb zehn). Regel, Tabelle, Bild-Uhr zum Anhören und 20 Übungen mit Lösungen.
 - [Wortstellung: Verb auf Platz 2 – Übungen A1](https://deutsch-mit-dennis.de/grammatik/wortstellung/): Im Aussagesatz steht das Verb auf Platz 2: Heute arbeite ich. Einfache Regel, typische Fehler und 17 Übungen mit Lösungen. A1, kostenlos.
 - [Zeitangaben: am, um, im, seit, vor – Übungen A2](https://deutsch-mit-dennis.de/grammatik/zeitangaben/): Zeitangaben A2: Tage, Datum und Tageszeiten mit am: am Montag, am 3. Mai, am Abend. Uhrzeit mit um: um 8 Uhr. 18 Übungen mit Lösungen, kostenlos.
 
@@ -739,58 +746,62 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [Deutsche Aussprache üben: Laute und Buchstaben](https://deutsch-mit-dennis.de/laute/): Deutsche Aussprache für Anfänger: lange und kurze Vokale, ä ö ü, ei und ie, ch und sch, Wortakzent. Mit Audio, Hörquiz und Nachsprechen – kostenlos.
 
 ### Lektionen
-- [Was war gestern? – Deutsch A2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/alltag/): Deutsch A2: Du erzählst im Perfekt von deinem Tag. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos. Ohne Anmeldung, auch auf dem Handy.
-- [Auf dem Amt – Deutsch A2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/amt/): Deutsch A2: Du fragst auf dem Amt höflich, wo, wann und was – mit indirekten Fragen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Hallo, das bin ich – Deutsch A1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/ankommen/): Deutsch A1: Du stellst dich vor und fragst nach persönlichen Angaben. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Eine Stelle finden – Deutsch B1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/arbeit/): Deutsch B1: Du verstehst Stellenanzeigen und beschreibst Erfahrungen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Professionell reagieren – Deutsch B2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/beschwerde-b2/): Deutsch B2: Du beantwortest eine Kundenbeschwerde lösungsorientiert. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Beruflich weiterkommen – Deutsch B2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/bewerbung-b2/): Deutsch B2: Du beschreibst Kompetenzen und begründest deine Eignung. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Einmal Brot, bitte – Deutsch A1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/einkaufen/): Deutsch A1: Du kaufst Lebensmittel ein und fragst nach Preisen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Das ist meine Familie – Deutsch A1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/familie/): Deutsch A1: Du stellst deine Familie vor und sagst, wie alt deine Familienmitglieder sind. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Herzlichen Glückwunsch! – Deutsch A2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/feste/): Deutsch A2: Du gratulierst, sprichst über Geschenke und nimmst eine Einladung an oder sagst höflich ab. Mit Lesetext, Grammatik, Fragen und Lösungen …
-- [Im Betrieb mitreden – Deutsch B2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/forum-b2/): Deutsch B2: Du verfasst einen begründeten Beitrag zu einer betrieblichen Veränderung. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Was machst du gern? – Deutsch A1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/freizeit/): Deutsch A1: Du sprichst über Hobbys, sagst, was du gern machst und was du kannst, und planst das Wochenende.
-- [Gute Besserung! – Deutsch A2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/gesundheit/): Deutsch A2: Du beschreibst Beschwerden und verstehst Ratschläge. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Was tragen die Menschen? – Deutsch B1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/kleidung/): Deutsch B1: Du beschreibst Kleidung und verwendest passende Adjektivendungen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Ein Problem. Ein Plan – Deutsch B2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/loesungen-b2/): Deutsch B2: Du klärst ein Problem und vereinbarst konkrete Maßnahmen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Ich sehe das so – Deutsch B1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/meinung/): Deutsch B1: Du äußerst deine Meinung und begründest sie. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos. Ohne Anmeldung, auch auf dem Handy.
-- [Zusammen geht mehr – Deutsch B1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/planen/): Deutsch B1: Du machst Vorschläge und handelst eine gemeinsame Lösung aus. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Das möchte ich reklamieren – Deutsch B1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/reklamation/): Deutsch B1: Du beschreibst einen Mangel und formulierst eine Bitte. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Eine Nachricht an die Schule – Deutsch A2 Lektion](https://deutsch-mit-dennis.de/lektion/schule/): Deutsch A2: Du nennst einen Grund und bittest höflich um Informationen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Zeit für einen Termin – Deutsch A1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/termine/): Deutsch A1: Du verstehst Uhrzeiten und vereinbarst einen Termin. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
-- [Unterwegs in der Stadt – Deutsch A2 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/unterwegs/): Deutsch A2: Du verstehst Wege und Verkehrsinformationen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos. Ohne Anmeldung, auch auf dem Handy.
-- [Hier wohne ich – Deutsch A1 Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/wohnen/): Deutsch A1: Du beschreibst eine Wohnung und verneinst Aussagen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Tagesablauf im Perfekt – Deutsch A2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/alltag/): Deutsch A2: Du erzählst im Perfekt von deinem Tag. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos. Ohne Anmeldung, auch auf dem Handy.
+- [Auf dem Amt – Deutsch A2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/amt/): Deutsch A2: Du fragst auf dem Amt höflich, wo, wann und was – mit indirekten Fragen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Sich vorstellen – Deutsch A1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/ankommen/): Deutsch A1: Du stellst dich vor und fragst nach persönlichen Angaben. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Stellenanzeigen verstehen – Deutsch B1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/arbeit/): Deutsch B1: Du verstehst Stellenanzeigen und beschreibst Erfahrungen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Beschwerde beantworten – Deutsch B2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/beschwerde-b2/): Deutsch B2: Du beantwortest eine Kundenbeschwerde lösungsorientiert. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Bewerbung – Deutsch B2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/bewerbung-b2/): Deutsch B2: Du beschreibst Kompetenzen und begründest deine Eignung. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Einkaufen – Deutsch A1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/einkaufen/): Deutsch A1: Du kaufst Lebensmittel ein und fragst nach Preisen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Familie vorstellen – Deutsch A1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/familie/): Deutsch A1: Du stellst deine Familie vor und sagst, wie alt deine Familienmitglieder sind. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Geburtstag und Einladung – Deutsch A2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/feste/): Deutsch A2: Du gratulierst, sprichst über Geschenke und nimmst eine Einladung an oder sagst höflich ab. Mit Lesetext, Grammatik, Fragen und Lösungen …
+- [Forumsbeitrag schreiben – Deutsch B2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/forum-b2/): Deutsch B2: Du verfasst einen begründeten Beitrag zu einer betrieblichen Veränderung. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Hobbys und Freizeit – Deutsch A1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/freizeit/): Deutsch A1: Du sprichst über Hobbys, sagst, was du gern machst und was du kannst, und planst das Wochenende.
+- [Beim Arzt – Deutsch A2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/gesundheit/): Deutsch A2: Du beschreibst Beschwerden und verstehst Ratschläge. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Kleidung beschreiben – Deutsch B1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/kleidung/): Deutsch B1: Du beschreibst Kleidung und verwendest passende Adjektivendungen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Probleme im Beruf lösen – Deutsch B2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/loesungen-b2/): Deutsch B2: Du klärst ein Problem und vereinbarst konkrete Maßnahmen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Meinung sagen – Deutsch B1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/meinung/): Deutsch B1: Du äußerst deine Meinung und begründest sie. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos. Ohne Anmeldung, auch auf dem Handy.
+- [Gemeinsam etwas planen – Deutsch B1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/planen/): Deutsch B1: Du machst Vorschläge und handelst eine gemeinsame Lösung aus. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Reklamation – Deutsch B1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/reklamation/): Deutsch B1: Du beschreibst einen Mangel und formulierst eine Bitte. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Nachricht an die Schule – Deutsch A2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/schule/): Deutsch A2: Du nennst einen Grund und bittest höflich um Informationen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Uhrzeit und Termine – Deutsch A1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/termine/): Deutsch A1: Du verstehst Uhrzeiten und vereinbarst einen Termin. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
+- [Wege und Verkehr – Deutsch A2: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/unterwegs/): Deutsch A2: Du verstehst Wege und Verkehrsinformationen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos. Ohne Anmeldung, auch auf dem Handy.
+- [Wohnung beschreiben – Deutsch A1: Lektion mit Übungen](https://deutsch-mit-dennis.de/lektion/wohnen/): Deutsch A1: Du beschreibst eine Wohnung und verneinst Aussagen. Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos.
 - [Deutsch-Lektionen A1 bis B2 – kostenlos mit Übungen](https://deutsch-mit-dennis.de/lektionen/): 21 kostenlose Deutsch-Lektionen von A1 bis B2 mit Wortschatz, Grammatik, Lesetext, Übungen und Lösungen – ohne Anmeldung.
 
 ### Lernpakete
-- [B2 Beruf: Redemittel für Telefonat, Besprechung und E-Mail](https://deutsch-mit-dennis.de/lernpakete/b2-beruf-redemittel/): Die wichtigsten Formulierungen für den Arbeitsalltag und die Prüfung: Meinung äußern, widersprechen, Vorschläge machen, Probleme lösen, Kunden antworten…
-- [B2-Wiederholer-Paket: gezielt zum zweiten Versuch](https://deutsch-mit-dennis.de/lernpakete/b2-wiederholer/): Für alle, die die B2-Prüfung wiederholen. Typische Gründe fürs Nichtbestehen, ein 4-Wochen-Plan, Grammatik-Schwerpunkte für B2 und Training für die…
-- [Bild beschreiben: 20 Bilder mit Redemitteln](https://deutsch-mit-dennis.de/lernpakete/bild-beschreiben-20-bilder/): 20 Alltagsbilder in Farbe – Arbeit, Familie, Gesundheit, Wohnen, Ämter, Freizeit. Zu jedem Bild Wortschatz, Leitfragen, eine Musterbeschreibung und…
-- [DTZ-Komplettpaket: Sprechen, Schreiben und Bild beschreiben](https://deutsch-mit-dennis.de/lernpakete/dtz-komplettpaket/): Alles für die mündliche Prüfung und das Schreiben im DTZ in einem Paket – drei Lernpakete zusammen: das Prüfungstraining Sprechen Teil 1–3 und…
-- [DTZ Schreiben: 20 Briefe mit Musterlösung](https://deutsch-mit-dennis.de/lernpakete/dtz-schreiben-20-briefe/): 20 Aufgaben wie im Deutsch-Test für Zuwanderer – vom Brief an den Vermieter bis zur Entschuldigung beim Kurs.
-- [DTZ Prüfungstraining: Sprechen Teil 1–3 und Schreiben](https://deutsch-mit-dennis.de/lernpakete/dtz-sprechen-schreiben-8/): Die ganze mündliche Prüfung und das Schreiben: Sich vorstellen mit Mustervorstellungen und 8 komplette Übungsvarianten im bekannten Prüfungsformat …
-- [Lernpakete als PDF – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lernpakete/): Ausführliche PDF-Pakete mit Musterlösungen für DTZ, B2 Beruf, „Leben in Deutschland“ und für Lehrkräfte – zum Ausdrucken und Üben zu Hause.
-- [Lehrerpaket: E-Mails im Beruf – DTB B2 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lernpakete/lehrer-briefe-dtb-b2/): Schreiben im Berufssprachkurs: Beschwerden beantworten, interne E-Mails, Stellungnahmen. 5 Unterrichtseinheiten, Kopiervorlagen und 16 Aufgaben mit…
-- [Lehrerpaket: Briefe schreiben DTZ – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lernpakete/lehrer-briefe-dtz/): Alles für den Schreibunterricht zur DTZ-Vorbereitung: 5 fertige Unterrichtseinheiten à 90 Minuten, Kopiervorlagen, 20 Schreibaufgaben mit Musterlösung…
-- [Lehrerpaket: Hören und Lesen DTZ](https://deutsch-mit-dennis.de/lernpakete/lehrer-hoeren-lesen-dtz/): Hören und Lesen für den DTZ gezielt trainieren: 5 fertige Unterrichtseinheiten à 90 Minuten, 16 Hörtexte zum Vorlesen (Ansagen, Gespräche, Meinungen)…
-- [Lehrerpaket: Sprechen DTZ – Kärtchen und Rollenspiele](https://deutsch-mit-dennis.de/lernpakete/lehrer-sprechen-dtz/): Freies Sprechen für die mündliche DTZ-Prüfung trainieren: 5 fertige Unterrichtseinheiten à 90 Minuten und Kopiervorlagen zum Ausschneiden …
-- [Lehrerpaket: 16 fertige Unterrichtsstunden A1–A2](https://deutsch-mit-dennis.de/lernpakete/lehrerpaket-16-stunden/): 16 erprobte Unterrichtsstunden aus dem Integrationskurs – mit Lehrerblatt, Ablauf mit Zeiten, eigenem Kahoot-Quiz pro Stunde, Übungen und Lösungen.
-- [Leben in Deutschland: Lernheft – 300 Fragen + 10 Fragen NRW](https://deutsch-mit-dennis.de/lernpakete/lid-lernheft/): Alle 300 allgemeinen Fragen und die 10 Fragen für NRW zum Ausdrucken – mit markierter Lösung, Lernplan für 10 Tage und Checkboxen für deinen…
+- [B2 Beruf: Redemittel für Telefonat, Besprechung und E-Mail](https://deutsch-mit-dennis.de/lernpakete/b2-beruf-redemittel/): Redemittel B2 für Telefonat, Besprechung und E-Mail im Beruf: Meinung äußern, Vorschläge machen, Kunden antworten. Mit Beispieldialogen, als PDF.
+- [B2-Wiederholer-Paket: gezielt zum zweiten Versuch](https://deutsch-mit-dennis.de/lernpakete/b2-wiederholer/): B2-Prüfung wiederholen: typische Gründe fürs Nichtbestehen, ein 4-Wochen-Plan und Grammatik-Schwerpunkte für B2. PDF mit Lösungen zum Ausdrucken.
+- [Bild beschreiben: 20 Bilder mit Redemitteln](https://deutsch-mit-dennis.de/lernpakete/bild-beschreiben-20-bilder/): 20 Alltagsbilder beschreiben wie im DTZ: zu jedem Bild Wortschatz, Leitfragen, eine Musterbeschreibung und Fragen zu deinen Erfahrungen. Als PDF.
+- [DTZ-Komplettpaket: Sprechen, Schreiben und Bild beschreiben](https://deutsch-mit-dennis.de/lernpakete/dtz-komplettpaket/): DTZ-Komplettpaket als PDF: Sprechen Teil 1–3, Briefe schreiben und Bilder beschreiben. Drei Lernpakete zusammen, zum Ausdrucken und Üben zu Hause.
+- [DTZ Schreiben: 20 Briefe mit Musterlösung](https://deutsch-mit-dennis.de/lernpakete/dtz-schreiben-20-briefe/): 20 Briefe für den DTZ als PDF: vom Brief an den Vermieter bis zur Entschuldigung beim Kurs. Mit Musterlösungen, Redemitteln und Checkliste.
+- [DTZ Prüfungstraining: Sprechen Teil 1–3 und Schreiben](https://deutsch-mit-dennis.de/lernpakete/dtz-sprechen-schreiben-8/): DTZ-Training als PDF: sich vorstellen, Bild beschreiben, gemeinsam planen, Briefe schreiben. 8 Übungsvarianten mit Redemitteln und Musterlösungen.
+- [DTZ- und B2-Lernpakete als PDF mit Musterlösungen](https://deutsch-mit-dennis.de/lernpakete/): Ausführliche PDF-Pakete mit Musterlösungen für DTZ, B2 Beruf, „Leben in Deutschland“ und für Lehrkräfte – zum Ausdrucken und Üben zu Hause.
+- [Lehrerpaket: E-Mails im Beruf – DTB B2 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lernpakete/lehrer-briefe-dtb-b2/): E-Mails im Beruf B2 unterrichten: Beschwerden beantworten, interne E-Mails, Stellungnahmen. 5 Einheiten, Kopiervorlagen, 16 Aufgaben mit Musterlösung.
+- [Lehrerpaket: Briefe schreiben DTZ – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lernpakete/lehrer-briefe-dtz/): Briefe schreiben für den DTZ unterrichten: 5 Einheiten à 90 Minuten, Kopiervorlagen, 20 Schreibaufgaben mit Musterlösung und ein Korrekturraster.
+- [Lehrerpaket: Hören und Lesen DTZ](https://deutsch-mit-dennis.de/lernpakete/lehrer-hoeren-lesen-dtz/): Hören und Lesen für den DTZ unterrichten: 5 Einheiten à 90 Minuten, 16 Hörtexte zum Vorlesen, Lesetexte und 12 Strategiekarten. Mit allen Lösungen.
+- [Lehrerpaket: Sprechen DTZ – Kärtchen und Rollenspiele](https://deutsch-mit-dennis.de/lernpakete/lehrer-sprechen-dtz/): Sprechen für den DTZ unterrichten: 5 Einheiten à 90 Minuten mit Karten zum Ausschneiden, Rollenspielen, Musterlösungen und Musterdialogen. Als PDF.
+- [Lehrerpaket: 16 fertige Unterrichtsstunden A1–A2](https://deutsch-mit-dennis.de/lernpakete/lehrerpaket-16-stunden/): 16 fertige Unterrichtsstunden A1–A2 aus dem Integrationskurs: Lehrerblatt, Ablauf mit Zeiten, Kahoot-Quiz, Übungen und Lösungen. PDF für Lehrkräfte.
+- [Leben in Deutschland: Lernheft – 300 Fragen + 10 Fragen NRW](https://deutsch-mit-dennis.de/lernpakete/lid-lernheft/): „Leben in Deutschland“ zum Ausdrucken: alle 300 allgemeinen Fragen und die 10 Fragen für NRW mit markierter Lösung und Lernplan für 10 Tage.
 
 ### Lesen
 - [Lesetexte A1: Schilder, Nachrichten, Formulare mit Lösungen](https://deutsch-mit-dennis.de/lesen/a1/): 14 Lesetexte Deutsch A1 kostenlos mit Fragen und Lösungen: Öffnungszeiten, Bitte nicht rauchen, Sprechzeiten, Ich komme später, Anmeldung zum…
 - [Lesetexte A2: Briefe, E-Mails, Pläne mit Lösungen](https://deutsch-mit-dennis.de/lesen/a2/): 10 Lesetexte Deutsch A2 kostenlos mit Fragen und Lösungen: Einladung zu einem Gespräch, Der Wasserhahn tropft, Regeln im Haus, Einladung zum…
 - [Lesetexte A2–B1 im Alltag mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lesen/alltag/): 11 Lesetexte Deutsch A2–B1 kostenlos mit Fragen und Lösungen: Aushang im Treppenhaus, Nachricht von der Kita, Neue Öffnungszeiten im Bürgerbüro…
 - [Lesetexte B1–B2 im Beruf mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lesen/beruf/): 10 Lesetexte Deutsch B1–B2 kostenlos mit Fragen und Lösungen: Neue Regelung zum mobilen Arbeiten, Eine Reklamation, Weiterbildung im Betrieb, Protokoll…
-- [Neu im Holunderhof – Lesebuch Deutsch A1–A2](https://deutsch-mit-dennis.de/lesen/buch/a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Erste Schritte im deutschen Alltag. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Alltag im Holunderhof – Lesebuch Deutsch B1](https://deutsch-mit-dennis.de/lesen/buch/b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Feste. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Stürmische Zeiten im Holunderhof – Lesebuch Deutsch B2](https://deutsch-mit-dennis.de/lesen/buch/b2/): Kostenloses Lesebuch Deutsch B2: Konflikte, Beruf und Medien. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Lebenswege am Holunderhof – Lesebuch Deutsch C1](https://deutsch-mit-dennis.de/lesen/buch/c1/): Kostenloses Lesebuch Deutsch C1: Gesellschaft, Biografien und Entscheidungen. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Ein Kaffee, bitte! – Lesebuch Deutsch A1–A2](https://deutsch-mit-dennis.de/lesen/buch/ck-a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Erste Gespräche im neuen Alltag. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Stammgäste – Lesebuch Deutsch B1 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lesen/buch/ck-b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Nachbarn. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Krach im Café Komma – Lesebuch Deutsch B2](https://deutsch-mit-dennis.de/lesen/buch/ck-b2/): Kostenloses Lesebuch Deutsch B2: Konflikte, Verhandlungen, Meinungen. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Letzte Runde? – Lesebuch Deutsch C1 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lesen/buch/ck-c1/): Kostenloses Lesebuch Deutsch C1: Debatten, Lebenswege und eine große Entscheidung. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Deutsch lesen: 8 Lesebücher A1–C1 und Lesetraining](https://deutsch-mit-dennis.de/lesen/): 8 kostenlose Lesebücher in 2 Reihen: Holunderhof 7 (Essen) und Café Komma (Dialoge, Dortmund), A1–C1 – mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Lesebuch Deutsch A1–A2 kostenlos (PDF): Neu im Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Erste Schritte im deutschen Alltag. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Lesebuch Deutsch B1 kostenlos (PDF): Alltag im Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Feste. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Lesebuch Deutsch B2: Stürmische Zeiten im Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/b2/): Kostenloses Lesebuch Deutsch B2: Konflikte, Beruf und Medien. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Lesebuch Deutsch C1: Lebenswege am Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/c1/): Kostenloses Lesebuch Deutsch C1: Gesellschaft, Biografien und Entscheidungen. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Dialoge Deutsch A1–A2 zum Lesen (PDF): Ein Kaffee, bitte!](https://deutsch-mit-dennis.de/lesen/buch/ck-a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Erste Gespräche im neuen Alltag. 10 Geschichten mit vielen Dialogen, Übungen, Lösungen und PDF.
+- [Dialoge Deutsch B1 zum Lesen (PDF): Stammgäste](https://deutsch-mit-dennis.de/lesen/buch/ck-b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Nachbarn. 10 Geschichten mit vielen Dialogen, Übungen, Lösungen und PDF.
+- [Dialoge Deutsch B2 zum Lesen (PDF): Krach im Café Komma](https://deutsch-mit-dennis.de/lesen/buch/ck-b2/): Kostenloses Lesebuch Deutsch B2: Konflikte, Verhandlungen, Meinungen. 10 Geschichten mit vielen Dialogen, Übungen, Lösungen und PDF.
+- [Dialoge Deutsch C1 zum Lesen (PDF): Letzte Runde?](https://deutsch-mit-dennis.de/lesen/buch/ck-c1/): Kostenloses Lesebuch Deutsch C1: Debatten, Lebenswege und eine große Entscheidung. 10 Geschichten mit vielen Dialogen, Übungen, Lösungen und PDF.
+- [Rätselgeschichten Deutsch A1–A2: Wem gehört der Koffer?](https://deutsch-mit-dennis.de/lesen/buch/fb-a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Dinge, Farben, Uhrzeiten und Wege. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Rätselgeschichten Deutsch B1: Der Ring in der Manteltasche](https://deutsch-mit-dennis.de/lesen/buch/fb-b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Missverständnisse. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Rätselgeschichten Deutsch B2: Das Handy, das nicht schweigt](https://deutsch-mit-dennis.de/lesen/buch/fb-b2/): Kostenloses Lesebuch Deutsch B2: Datenschutz, Konflikte und Verantwortung. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Rätselgeschichten Deutsch C1 (PDF): Was niemand abholt](https://deutsch-mit-dennis.de/lesen/buch/fb-c1/): Kostenloses Lesebuch Deutsch C1: Erinnerung, Herkunft und ein Fundbüro vor dem Ende. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Deutsch lesen: 12 Lesebücher A1–C1 und Lesetraining](https://deutsch-mit-dennis.de/lesen/): 12 kostenlose Lesebücher in 3 Reihen, A1–C1: Geschichten, Dialoge und Rätsel, mit Worterklärungen, Übungen und PDF. Dazu Lesetraining wie DTZ/DTB.
 
 ### Leben in Deutschland (Einbürgerungstest)
 - [In Deutschland dürfen Menschen offen etwas gegen die Regierung… | LiD](https://deutsch-mit-dennis.de/lid/frage-001/): Leben in Deutschland, Frage 1: Richtige Antwort ist „hier Meinungsfreiheit gilt“. Artikel 5 Grundgesetz: Meinungsfreiheit.
@@ -1241,9 +1252,9 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [Deutsch lernen mit Liedern: A1 bis C1 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lieder/): Deutsch lernen mit Musik: 94 eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen. Hör zu und sing mit – kostenlos.
 
 ### Arbeitsblätter
-- [Arbeitsblätter Deutsch A1 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/a1/): 61 kostenlose Arbeitsblätter Deutsch A1 als PDF: Erste Schritte, Erste Schritte, Erste Schritte, Erste Schritte und mehr – mit Lösungen.
-- [Arbeitsblätter Deutsch A2 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/a2/): 36 kostenlose Arbeitsblätter Deutsch A2 als PDF: Aushänge im Wohnhaus verstehen, DTZ Lesen Teil 4, DTZ Lesen, DTZ Hören Teil 1 und 2 und mehr – mit…
-- [Arbeitsblätter Deutsch B1 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/b1/): 34 kostenlose Arbeitsblätter Deutsch B1 als PDF: DTZ Lesen Teil 1, DTZ Lesen Teil 4, DTZ Lesen, DTZ Hören Teil 1 und 2 und mehr – mit Lösungen.
+- [Arbeitsblätter Deutsch A1 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/a1/): 61 kostenlose Arbeitsblätter Deutsch A1 als PDF: Alphabet, Zahlen, Uhrzeit, Familie, Berufe, Einkaufen und trennbare Verben. Zum Ausdrucken.
+- [Arbeitsblätter Deutsch A2 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/a2/): 36 kostenlose Arbeitsblätter Deutsch A2 als PDF: Dativ und Akkusativ, Präpositionen, Perfekt, Kleidung und DTZ-Übungen. Zum Ausdrucken.
+- [Arbeitsblätter Deutsch B1 als PDF – kostenlos](https://deutsch-mit-dennis.de/material/b1/): 34 kostenlose Arbeitsblätter Deutsch B1 als PDF: DTZ, telc B1 und DTB B1 – Lesen, Hören, Schreiben, Sprechen und Nebensätze. Zum Ausdrucken.
 - [telc B2 und DTB B2 Übungen als PDF – kostenlos](https://deutsch-mit-dennis.de/material/b2/): 32 kostenlose PDFs für B2: telc B2 Sprachbausteine (Grammatik, Wortschatz), Lesen, Hören, B2-Wortliste und DTB B2 – mit Lösungen.
 - [Arbeitsblätter Deutsch PDF kostenlos: A1 bis B2](https://deutsch-mit-dennis.de/material/): 146 kostenlose Arbeitsblätter Deutsch als PDF von A1 bis B2: Grammatik, Wortschatz, Sprechen, Lesen, Hören und Prüfung (DTZ, telc, DTB) – mit Lösungen.
 
@@ -1262,14 +1273,14 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [B1 und B2 Prüfung üben: DTZ, telc, DTB – Deutsch mit Dennis](https://deutsch-mit-dennis.de/pruefung/): Kostenlose Modelltests für DTZ, Leben in Deutschland, telc B1/B2 und DTB B1/B2 auf einen Blick – schriftlich oder mündlich starten, mit Uhr und Lösungen.
 
 ### Prüfungsinfos
-- [DTB B1: Aufbau, Punkte zum Bestehen, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b1/): Deutsch-Test für den Beruf B1: 240 Punkte, bestanden ab 144. Teile, Dauer und Anmeldung über den Kursträger. Mit Quelle, Stand 25.11.2026.
-- [DTB B2: Aufbau, Punkte zum Bestehen, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b2/): Deutsch-Test für den Beruf B2: 240 Punkte, bestanden ab 144. Teile, Dauer und Anmeldung über den Kursträger. Mit Quelle, Stand 25.11.2026.
+- [DTB B1: Aufbau, Punkte zum Bestehen, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b1/): Deutsch-Test für den Beruf B1: 240 Punkte, Regeln zum Bestehen, Teile, Dauer und Anmeldung über den Kursträger. Mit Quelle, Stand 25.11.2026.
+- [DTB B2: Aufbau, Punkte zum Bestehen, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-b2/): Deutsch-Test für den Beruf B2: 240 Punkte, Regeln zum Bestehen, Teile, Dauer und Anmeldung über den Kursträger. Mit Quelle, Stand 25.11.2026.
 - [DTB digital ab 01.05.2027: Was ändert sich?](https://deutsch-mit-dennis.de/pruefungsinfo/dtb-digital/): Der Deutsch-Test für den Beruf (DTB) wird digital: Was ändert sich ab 01.05.2027, was sollte man üben? Mit Link zum kostenlosen Modelltest B2 von telc.
-- [DTZ: Punkte für B1, Dauer, Ablauf und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtz/): DTZ (A2/B1): Hören, Lesen, Schreiben, Sprechen – wie viele Punkte du für B1 brauchst, Dauer, Anmeldung, Kosten. Mit Quelle, Stand 25.11.2026.
+- [DTZ: Punkte für B1, Dauer, Ablauf und Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/dtz/): DTZ (A2/B1): Hören, Lesen, Schreiben, Sprechen – wie viele Punkte du für B1 brauchst, Dauer, Anmeldung, Kosten. Mit Quelle, Stand 25.12.2026.
 - [Deutschprüfungen: Aufbau, Punkte, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/): DTZ, telc B1/B2, DTB B1/B2 und Leben in Deutschland: Aufbau, Dauer, Punkte, Bestehen, Anmeldung und Kosten – mit Quelle und Stand.
-- [Leben in Deutschland Test: 33 Fragen, Punkte, Kosten](https://deutsch-mit-dennis.de/pruefungsinfo/lid/): 33 Fragen in 60 Minuten: bestanden ab 15 (Orientierungskurs) oder 17 richtigen Antworten (Einbürgerungstest). Mit Quelle, Stand 25.11.2026.
-- [telc B1: Aufbau, Punkte zum Bestehen, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/): telc Deutsch B1: 300 Punkte, bestanden mit 60 % schriftlich und 60 % mündlich. Teile, Dauer, Anmeldung. Mit Quelle, Stand 25.11.2026.
-- [telc B2: Aufbau, Punkte zum Bestehen, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/): telc Deutsch B2: 300 Punkte, bestanden mit 60 % schriftlich und 60 % mündlich. Teile, Dauer, Anmeldung. Mit Quelle, Stand 25.11.2026.
+- [Leben in Deutschland Test: 33 Fragen, Punkte, Kosten](https://deutsch-mit-dennis.de/pruefungsinfo/lid/): 33 Fragen in 60 Minuten: bestanden ab 15 (Orientierungskurs) oder 17 richtigen Antworten (Einbürgerungstest). Mit Quelle, Stand 25.12.2026.
+- [telc B1: Aufbau, Punkte zum Bestehen, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b1/): telc Deutsch B1: 300 Punkte, bestanden mit 60 % schriftlich und 60 % mündlich. Teile, Dauer, Anmeldung. Mit Quelle, Stand 25.12.2026.
+- [telc B2: Aufbau, Punkte zum Bestehen, Anmeldung](https://deutsch-mit-dennis.de/pruefungsinfo/telc-b2/): telc Deutsch B2: 300 Punkte, bestanden mit 60 % schriftlich und 60 % mündlich. Teile, Dauer, Anmeldung. Mit Quelle, Stand 25.12.2026.
 
 ### Probeprüfungen (Simulationen)
 - [DTB B1 Modelltest 2 online – Deutsch-Test für den Beruf](https://deutsch-mit-dennis.de/simulation/dtb-b1-2/): DTB B1 Modelltest 2 kostenlos online: schriftlich und mündlich, mit Uhr, Punkten und Lösungen – Lesen, Hören, Sprachbausteine, Schreiben, Sprechen.
@@ -1295,7 +1306,7 @@ Automatisch aus der Sitemap erzeugt (732 Seiten, dazu 180 Arbeitsblätter als PD
 - [Formulare ausfüllen üben: Formular-Profi](https://deutsch-mit-dennis.de/spiele/alltag-formular/): Sortierspiel: Angaben und Abkürzungen in den richtigen Korb steuern – PLZ, Familienstand, z. Hd. … Lernspiel A2–B1: kostenlos, ohne Anmeldung.
 - [Wortschatz Alltag üben: Wort-Sprint Alltag](https://deutsch-mit-dennis.de/spiele/alltag-sprint/): Hau den Maulwurf: Das passende Wort taucht auf – schnell antippen! Fünf Alltagsthemen. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
 - [Orte auf Deutsch üben: Wo bin ich? – Deutsch mit Dennis](https://deutsch-mit-dennis.de/spiele/alltag-wo/): Fangspiel: Du hörst oder liest einen Satz – fang den richtigen Ort mit dem Korb! Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
-- [der, die, das üben: Der, die, das – Wisch!](https://deutsch-mit-dennis.de/spiele/artikel/): 60 Sekunden: Wisch die Karte zum richtigen Artikel. Mit Combo-Punkten! Lernspiel A1–B1: kostenlos, ohne Anmeldung, auch auf dem Handy und am Computer.
+- [Der, die, das üben: Artikel-Spiel A1–B1](https://deutsch-mit-dennis.de/spiele/artikel/): 60 Sekunden: Wisch die Karte zum richtigen Artikel. Mit Combo-Punkten! Lernspiel A1–B1: kostenlos, ohne Anmeldung, auch auf dem Handy und am Computer.
 - [Wortschatz Beruf üben: Wort-Sortierer Beruf](https://deutsch-mit-dennis.de/spiele/b1-bereiche/): Sortierspiel: Gabelstapler, Übergabe, Wiedervorlage … – ab in den richtigen Arbeitsbereich! Lernspiel A2–B1 Beruf: kostenlos, ohne Anmeldung.
 - [Formelle E-Mail schreiben üben: Formell oder locker?](https://deutsch-mit-dennis.de/spiele/b1-stil/): Sortierspiel: Gehört der Satz in die E-Mail an den Kunden oder in den Team-Chat? Lernspiel B1–B2 Beruf: kostenlos, ohne Anmeldung, auch auf dem Handy.
 - [Telefonieren im Beruf üben: Telefon-Profi Beruf](https://deutsch-mit-dennis.de/spiele/b1-telefon/): Melden, nachfragen, Nachricht aufnehmen, höflich beenden: Wähle die passende Reaktion am Telefon. Lernspiel B1 Beruf: kostenlos, ohne Anmeldung.

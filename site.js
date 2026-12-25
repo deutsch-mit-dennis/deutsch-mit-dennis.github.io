@@ -293,6 +293,8 @@
     el.removeAttribute('data-i18n');
     el.textContent = tr('course_of', 'Kurs {lv}: Schritt {n} von {total}').replace('{lv}', lv).replace('{n}', Math.min((c.done || 0) + 1, c.total || 1)).replace('{total}', c.total || '');
   }
+  // link to the 30-day DTZ plan: shows the next day once the learner has ticked one off
+  const planText = s => { const d = (s && s.done) || {}; if (!Object.keys(d).length) return 'Neu hier? 30-Tage-Plan'; let n = 1; while (n <= 30 && d[n]) n++; return n > 30 ? '30-Tage-Plan ✓' : `30-Tage-Plan: weiter mit Tag ${n}`; };
   /* ONE "today" block under the tiles (one button + at most one small link). Priority: due mistakes > 3 daily questions > continue. × hides it until tomorrow. */
   const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   function homeToday() {
@@ -341,7 +343,7 @@
     ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
     ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
     ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Beruf · Einbürgerung'],
-    ['read', '/lesen/', 'buecher', 'Lesen', '8 Bücher mit Geschichten']
+    ['read', '/lesen/', 'buecher', 'Lesen', '12 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
   function homeStand() {
@@ -360,7 +362,7 @@
     <nav class="dm-tiles" aria-labelledby="dm-tiles-h" data-i18n-dir><h2 id="dm-tiles-h" class="dm-vh" data-i18n="tiles_h">Was möchtest du machen?</h2><ul>${tiles}</ul></nav>
     <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="/lieder/">Alle Lieder</a></p>
     ${homeToday()}
-    <p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>
+    ${mem.kurs && mem.kurs.test && mem.kurs.test.level ? '' : `<p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>`}
     ${langRow()}
     <a class="dm-htrust" href="#ueber-mich"><img src="assets/dennis-112.webp" alt="Dennis Prudnikau" width="56" height="56" loading="lazy"><span>Dennis – Deutschlehrer, DTZ- und telc-Prüfer · <b>Über mich →</b></span></a>
     <p class="small dm-byline">Von <a href="#ueber-mich">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer${homeStand()}</p>
@@ -486,7 +488,7 @@
   }
 
   /* ---------- Lernstand sichern (alles lokal, nichts wird gesendet) ---------- */
-  const SAVE_KEYS = ['dmd.v1', 'dmd.lang', 'dm-challenge', 'dm-spiele', 'dm-nid', 'dm-mikula', 'dm-lino', 'dmd.vlang', 'dmd.eslang'];
+  const SAVE_KEYS = ['dmd.v1', 'dmd.lang', 'dm-challenge', 'dm-spiele', 'dm-tagesmix', 'dm-nid', 'dm-mikula', 'dm-lino', 'dmd.vlang', 'dmd.eslang'];
   const b64enc = t => btoa(unescape(encodeURIComponent(t)));
   const b64dec = t => decodeURIComponent(escape(atob(t)));
   function stateBundle() {
@@ -500,6 +502,24 @@
     if (!('download' in a)) a.target = '_blank'; // old iOS: opens the file in a new tab instead
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 60000);
   }
+  const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  // "only what is missing": fills empty values ('', null, undefined) of a from b, at every depth; existing entries win
+  const fillIn = (a, b) => { Object.keys(b).forEach(k => { if (a[k] === undefined || a[k] === null || a[k] === '') a[k] = b[k]; else if (isObj(a[k]) && isObj(b[k])) fillIn(a[k], b[k]); }); return a; };
+  // game records: like fillIn, but of two numbers the higher one stays (best, plays, points …)
+  const bestOf = (a, b) => { Object.keys(b).forEach(k => { if (a[k] === undefined || a[k] === null) a[k] = b[k]; else if (isObj(a[k]) && isObj(b[k])) bestOf(a[k], b[k]); else if (typeof a[k] === 'number' && typeof b[k] === 'number') a[k] = Math.max(a[k], b[k]); }); return a; };
+  // daily series (Tages-Challenge, B2-Tagesmix): the running series belongs to the device with the later day
+  const seriesOf = (a, b) => {
+    const newer = String(b.last || '') > String(a.last || ''), last = newer ? b.last : a.last, day = newer ? b.day : a.day;
+    const streak = b.last === a.last ? Math.max(a.streak || 0, b.streak || 0) : newer ? b.streak : a.streak;
+    const dates = [...new Set([...(a.doneDates || []), ...(b.doneDates || [])])].sort().slice(-30);
+    bestOf(a, b);
+    if (last) { a.last = last; a.streak = streak; }
+    if (day) a.day = day;
+    if (dates.length) a.doneDates = dates;
+    return a;
+  };
+  // a code from somebody else must not bring HTML into the page: "<" is replaced in every text
+  const clean = v => typeof v === 'string' ? v.replace(/</g, '‹') : Array.isArray(v) ? v.map(clean) : isObj(v) ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== '__proto__').map(([k, w]) => [clean(k), clean(w)])) : v;
   function restoreState(raw) {
     let obj; const t = String(raw || '').trim().replace(/^DMD1:/, '');
     if (!t) throw new Error('Bitte Datei auswählen oder Code einfügen.');
@@ -509,9 +529,15 @@
     Object.entries(obj.data).forEach(([k, v]) => {
       if (!SAVE_KEYS.includes(k) || typeof v !== 'string' || v.length > 2e6) return;
       if (k === 'dmd.v1') {
-        let imp; try { imp = JSON.parse(v) || {}; } catch { return; }
+        let imp; try { imp = clean(JSON.parse(v)); } catch { return; } if (!isObj(imp)) return;
+        // mistakes notebook: only well-formed entries (ids and boxes are written into the page)
+        if (imp.fehler) {
+          if (!isObj(imp.fehler) || !Array.isArray(imp.fehler.items)) imp.fehler = undefined;
+          else { imp.fehler.learned = Number(imp.fehler.learned) || 0; imp.fehler.items = imp.fehler.items.filter(i => isObj(i) && /^[\w-]+$/.test(String(i.id))).map(i => ({ ...i, box: Math.min(5, Math.max(1, Math.round(Number(i.box)) || 1)) })); }
+        }
         ['visited', 'done', 'drafts'].forEach(g => { mem[g] = Object.assign({}, imp[g] || {}, mem[g] || {}); });
-        // course, mistakes notebook, grammar, lessons …: merge one level deep, existing entries win
+        // course, 30-day plans, grammar, lessons, word pages …: everything that is missing here, existing entries win
+        Object.keys(imp).forEach(g => { if (!['visited', 'done', 'drafts', 'mw', 'fehler', 'last', 'daily'].includes(g) && isObj(imp[g]) && isObj(mem[g])) fillIn(mem[g], imp[g]); });
         ['kurs', 'fehler', 'grammatik', 'beruf-b2', 'lektion', 'laute', 'lid', 'sim', 'diktat', 'schreibtraining'].forEach(g => { if (imp[g] && typeof imp[g] === 'object' && mem[g] && typeof mem[g] === 'object' && !Array.isArray(mem[g])) Object.keys(imp[g]).forEach(k2 => { if (mem[g][k2] === undefined) mem[g][k2] = imp[g][k2]; else if (imp[g][k2] && typeof imp[g][k2] === 'object' && !Array.isArray(imp[g][k2]) && typeof mem[g][k2] === 'object' && !Array.isArray(mem[g][k2])) mem[g][k2] = Object.assign({}, imp[g][k2], mem[g][k2]); }); });
         // word notebook and mistakes: lists are joined, entries that exist on this device win
         if (Array.isArray(imp.mw) && window.DMWoerter) DMWoerter.merge(imp.mw);
@@ -520,7 +546,19 @@
         if (imp.fehler && mem.fehler && Array.isArray(a)) mem.fehler.learned = Math.max(Number(mem.fehler.learned) || 0, Number(imp.fehler.learned) || 0);
         Object.keys(imp).forEach(g => { if (!['visited', 'done', 'drafts', 'mw'].includes(g) && mem[g] === undefined) mem[g] = imp[g]; });
         save(); n++;
-      } else { try { if (localStorage.getItem(k) === null) { localStorage.setItem(k, v); n++; } } catch { /* privater Modus */ } }
+      } else {
+        try {
+          const here = localStorage.getItem(k); let val = clean(v), game = null;
+          if (/^dm-(spiele|tagesmix|challenge|mikula|lino)$/.test(k)) { try { game = clean(JSON.parse(v)); } catch { return; } if (!isObj(game)) return; val = JSON.stringify(game); }
+          if (here === null) { localStorage.setItem(k, val); n++; return; }
+          if (!game) return;
+          // Lino merges its own backup copy when the game starts (coins need its bookkeeping, see spiele/lino.js)
+          if (k === 'dm-lino') { localStorage.setItem('dm-lino-sicherung', val); n++; return; }
+          let cur = {}; try { cur = JSON.parse(here); } catch { /* unreadable: replaced */ }
+          const next = JSON.stringify((k === 'dm-spiele' || k === 'dm-mikula' ? bestOf : seriesOf)(isObj(cur) ? cur : {}, game));
+          if (next !== here) { localStorage.setItem(k, next); n++; }
+        } catch { /* privater Modus */ }
+      }
     });
     if (!n) throw new Error('Es gab nichts Neues zu übernehmen.');
     return n;
@@ -815,7 +853,7 @@
   /* ---------- Hören ---------- */
   const listenSet = id => (DM.listening || {})[id] || (DM.listeningExam || {})[id];
   const setCard = (id, set, color) => { const done = set.items.filter((_, i) => mem.done[`hoeren:${id}:${i}`] !== undefined).length;
-    return `<a class="dm-path dm-g-${color}" href="#hoeren/${id}"><span class="dm-path-icon" aria-hidden="true">🎧</span><span class="dm-path-text"><span class="dm-path-meta">${set.level} · ${set.exam}</span><b>${x(set.title)}</b><span>${set.items.length} Hörtexte: ${x([...new Set(set.items.map(i => i.type))].slice(0, 3).join(', '))} …</span>${done ? `<span class="dm-mini-progress"><i style="width:${Math.round(done / set.items.length * 100)}%"></i></span><small>${done} von ${set.items.length} bearbeitet</small>` : ''}</span></a>`; };
+    return `<a class="dm-path dm-g-${color}" href="${(DM.listening || {})[id] ? `/hoeren/${id}/` : `#hoeren/${id}`}"><span class="dm-path-icon" aria-hidden="true">🎧</span><span class="dm-path-text"><span class="dm-path-meta">${set.level} · ${set.exam}</span><b>${x(set.title)}</b><span>${set.items.length} Hörtexte: ${x([...new Set(set.items.map(i => i.type))].slice(0, 3).join(', '))} …</span>${done ? `<span class="dm-mini-progress"><i style="width:${Math.round(done / set.items.length * 100)}%"></i></span><small>${done} von ${set.items.length} bearbeitet</small>` : ''}</span></a>`; };
   function listeningHub() {
     const ex = DM.listeningExam || {};
     const group = g => Object.entries(ex).filter(([, s]) => s.group === g);
@@ -837,12 +875,19 @@
     const set = listenSet(setId); if (!set) return listeningHub();
     const n = Math.max(0, Math.min(set.items.length - 1, Number(raw) || 0)), item = set.items[n];
     const plays = { count: 0 };
+    // DTZ sets: in the exam every text is played only once – say so right at the player
+    const howTo = /^dtz/.test(setId) ? 'Lies zuerst die Fragen. Zum Üben kannst du den Text zweimal hören. Im DTZ hörst du ihn nur einmal.' : 'Lies zuerst die Fragen. Dann hör den Text – du kannst ihn zweimal hören.';
+    const got = i => mem.done[`hoeren:${setId}:${i}`], max = i => set.items[i].questions.length;
+    const tab = i => got(i) === undefined ? '' : got(i) >= max(i) ? 'is-done' : 'is-part';
+    const tabText = i => `${i + 1}. ${x(set.items[i].type)}${tab(i) === 'is-part' ? ` <small>${Number(got(i)) || 0}/${max(i)}</small>` : ''}`;
+    // all texts answered: result of the whole set (points are saved per text)
+    const total = () => set.items.length > 1 && set.items.every((it, i) => got(i) !== undefined) ? `${set.title}: ${set.items.reduce((s, it, i) => s + (Number(got(i)) || 0), 0)} von ${set.items.reduce((s, it, i) => s + max(i), 0)} richtig` : '';
     const rec = hasRecording(item.text, item.id);
     const canPlay = rec || !!synth;
     const transcript = item.segments ? item.segments.map(g => `<p class="dm-line dm-v-${g.voice[0]}"><b>${g.voice[0] === 'f' ? '♀' : '♂'}</b> ${x(g.text)}</p>`).join('') : `<p class="dm-model">${x(item.text)}</p>`;
     page(`${crumbs([['Üben', '#ueben'], ['Hören', '#hoeren'], [set.title]])}
       <div class="dm-head"><h1>${x(set.title)}</h1><p class="dm-lead">${x(set.intro)}</p></div>
-      <nav class="dm-scenes" aria-label="Hörtext wählen">${set.items.map((it, i) => `<a href="#hoeren/${setId}/${i}" ${i === n ? 'aria-current="page"' : ''} class="${mem.done[`hoeren:${setId}:${i}`] !== undefined ? 'is-done' : ''}">${i + 1}. ${x(it.type)}</a>`).join('')}</nav>
+      <nav class="dm-scenes" aria-label="Hörtext wählen">${set.items.map((it, i) => `<a href="#hoeren/${setId}/${i}" ${i === n ? 'aria-current="page"' : ''} class="${tab(i)}">${tabText(i)}</a>`).join('')}</nav>
       <div class="dm-practice">
         <section class="dm-card dm-listen">
           <p class="dm-path-meta">${item.teil ? x(item.teil) + ' · ' : ''}Hörtext ${n + 1} von ${set.items.length}</p>
@@ -852,7 +897,7 @@
             <button type="button" class="dm-play" id="dm-play" aria-describedby="dm-plays"><span aria-hidden="true">▶</span> Abspielen</button>
             <label class="dm-tempo">Tempo <select id="dm-rate"><option value="0.92">normal</option><option value="0.75">langsamer</option></select></label>
             <span class="dm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          </div><p class="dm-small" id="dm-plays">Lies zuerst die Fragen. Dann hör den Text – du kannst ihn zweimal hören.</p>` : '<p class="dm-warn">Dein Browser kann keine Texte vorlesen. Du kannst den Text unten lesen.</p>'}
+          </div><p class="dm-small" id="dm-plays">${howTo}</p>` : '<p class="dm-warn">Dein Browser kann keine Texte vorlesen. Du kannst den Text unten lesen.</p>'}
           <details id="dm-transcript" ${canPlay ? '' : 'open'}><summary>Text zum Mitlesen</summary><div class="dm-transcript">${transcript}</div></details>
           <p class="dm-small">${rec ? '🎙 Gesprochen mit KI-Stimmen.' : 'Computerstimme deines Geräts. Eine natürliche Aufnahme folgt in Kürze.'}</p>
         </section>
@@ -860,7 +905,7 @@
           <h2>Fragen</h2>
           <form id="dm-lq">${item.questions.map((q, i) => `<fieldset><legend>${i + 1}. ${x(q.q)}</legend>${q.options.map((o, j) => `<label class="dm-option"><input type="radio" name="q${i}" value="${j}"><span>${x(o)}</span></label>`).join('')}<p class="dm-feedback" id="dm-f${i}"></p></fieldset>`).join('')}
             <div class="dm-row"><button class="dm-btn">Antworten prüfen</button><button type="button" class="dm-btn dm-btn-quiet" id="dm-lq-reset">Neu versuchen</button></div>
-            <p id="dm-lq-score" role="status" aria-live="polite"></p></form>
+            <p id="dm-lq-score" role="status" aria-live="polite"></p><p id="dm-lq-total" class="dm-lq-total" role="status"></p></form>
         </section>
       </div>
       <div class="dm-row dm-next">${n < set.items.length - 1 ? `<a class="dm-btn" href="#hoeren/${setId}/${n + 1}">Nächster Hörtext</a>` : `<a class="dm-btn" href="#hoeren">Fertig – zur Übersicht</a>`}${n ? `<a class="dm-btn dm-btn-quiet" href="#hoeren/${setId}/${n - 1}">Vorheriger Hörtext</a>` : ''}</div>`);
@@ -869,7 +914,7 @@
     if (btn) btn.onclick = () => {
       const card = btn.closest('.dm-listen');
       if (btn.classList.contains('is-playing')) { run++; plays.count--; stopSpeaking(); btn.classList.remove('is-playing'); card.classList.remove('is-playing'); btn.innerHTML = '<span aria-hidden="true">▶</span> Abspielen'; return; }
-      plays.count++; const my = ++run; if (failed) { failed = false; $('#dm-plays').textContent = 'Lies zuerst die Fragen. Dann hör den Text – du kannst ihn zweimal hören.'; }
+      plays.count++; const my = ++run; if (failed) { failed = false; $('#dm-plays').textContent = howTo; }
       btn.classList.add('is-playing'); card.classList.add('is-playing'); btn.innerHTML = '<span aria-hidden="true">■</span> Stopp';
       const isDialogue = /\s–\s/.test(item.text);
       speak(item.text, { key: item.id, rate: Number($('#dm-rate').value), dialogue: isDialogue, onend: (ok, why) => {
@@ -885,7 +930,7 @@
       e.preventDefault(); const f = new FormData(e.target); let ok = 0, filled = 0;
       item.questions.forEach((q, i) => { const v = f.get('q' + i), el = $('#dm-f' + i), good = v !== null && Number(v) === q.answer; if (v !== null) filled++; if (good) ok++; el.className = 'dm-feedback ' + (v === null ? '' : good ? 'good' : 'bad'); el.textContent = v === null ? 'Wähle bitte eine Antwort.' : `${good ? 'Richtig.' : 'Noch nicht richtig.'} ${q.why}`; });
       $('#dm-lq-score').textContent = filled === item.questions.length ? `${ok} von ${item.questions.length} richtig.${ok < item.questions.length ? ' Lies den Text mit und hör noch einmal.' : ' 🎉'}` : 'Bitte beantworte alle Fragen.';
-      if (filled === item.questions.length) { noteWrong(item.questions, f, noted, { src: `Hören: ${set.title}`, listen: item.text, lkey: item.id, speak: false }); mem.done[`hoeren:${setId}:${n}`] = ok; save(); if (ok === item.questions.length) celebrate(e.target); DM.hoerenNachCheck?.(item, e.target); }
+      if (filled === item.questions.length) { noteWrong(item.questions, f, noted, { src: `Hören: ${set.title}`, listen: item.text, lkey: item.id, speak: false }); mem.done[`hoeren:${setId}:${n}`] = ok; save(); const a = $$('.dm-scenes a')[n]; if (a) { a.className = tab(n); a.innerHTML = tabText(n); } $('#dm-lq-total').textContent = total(); if (ok === item.questions.length) celebrate(e.target); DM.hoerenNachCheck?.(item, e.target); }
     };
     $('#dm-lq-reset').onclick = () => { $('#dm-lq').reset(); $$('.dm-feedback').forEach(el => { el.textContent = ''; el.className = 'dm-feedback'; }); $('#dm-lq-score').textContent = ''; };
   }
@@ -978,7 +1023,7 @@
   const songIsNew = sg => sg.added && Date.now() - new Date(sg.added) < 21 * 864e5;
   function songCard(sg) {
     const done = mem.done['lied:' + sg.id];
-    return `<a class="dm-song dm-lv-${sg.level.toLowerCase()}" href="#lieder/${sg.id}"><span class="dm-song-disc" aria-hidden="true"><i></i></span>
+    return `<a class="dm-song dm-lv-${sg.level.toLowerCase()}" href="/lieder/${sg.id}/"><span class="dm-song-disc" aria-hidden="true"><i></i></span>
       <span class="dm-song-text"><span class="dm-path-meta">${sg.level}${songIsNew(sg) && !done ? ' · <em class="dm-song-new">Neu</em>' : ''}${done ? ' · ✓ geübt' : ''}</span><b>${x(sg.title)}</b><span>${x(sg.theme)}</span></span></a>`;
   }
   function songsHub(sel) {
@@ -1383,7 +1428,7 @@
     const pickG = pickMode === 'schriftlich' ? 'written' : 'oral', pickRun = pickG === 'written' ? ps.runWritten : ps.runOral;
     const pickSub = pickRun ? `⏸ Angefangen – weiter, noch ${S.mmss(pickRun.left)} Min.` : `${pickG === 'written' ? t.w : t.m}${minsOf(pickG) ? ' · ' + minsOf(pickG) : ''}`;
     const mainBtn = `<a class="dm-mt-btn dm-mt-solo" href="#simulation/${fam[pick]}/${pickMode}"><span aria-hidden="true">⏱</span><b>Modelltest ${pick + 1} starten</b><small>${x(pickSub)}</small></a>
-      <p class="dm-small dm-mt-note"><a href="#simulation/${fam[pick]}/${pickMode === 'schriftlich' ? 'muendlich' : 'schriftlich'}">${pickMode === 'schriftlich' ? '🗣 Mündlich' : '📝 Schriftlich'}</a>${tab === 'dtz' ? ' · <a href="#dtz-30-tage">Neu hier? 30-Tage-Plan</a>' : ''}</p>`;
+      <p class="dm-small dm-mt-note"><a href="#simulation/${fam[pick]}/${pickMode === 'schriftlich' ? 'muendlich' : 'schriftlich'}">${pickMode === 'schriftlich' ? '🗣 Mündlich' : '📝 Schriftlich'}</a>${tab === 'dtz' ? ` · <a href="#dtz-30-tage">${planText(mem.dtz30)}</a>` : ''}</p>`;
     const tests = `<div class="dm-mt-list">${fam.map((id, i) => {
       const s = st(id), state = s.runWritten || s.runOral ? '⏸ angefangen' : s.written && s.oral ? '✓ schriftlich und mündlich gemacht' : s.written ? '✓ schriftlich gemacht' : s.oral ? '✓ mündlich gemacht' : 'noch nicht gemacht';
       return `<details class="dm-mt-item" name="dm-mt"${i === pick ? ' open' : ''}>
@@ -1968,7 +2013,7 @@
   /* The navigation and footer of index.html use real addresses (/pruefung/, /lieder/ …) so that Google can follow them.
      Inside the app a click is caught and routed as before (#pruefung …) – no page reload. Ctrl/Cmd/middle click and
      "open in new tab" still use the real address. Pages that are not part of the app (dtz-schreiben, impressum …) load normally. */
-  const SECTION_LINK = /^\/(pruefung|simulation|lid|lieder|ueben|hoeren|lesen|spiele|bild|challenge|diktat|verben|berufe|lernpakete|ueber-mich|vorbereitung|kurs|grammatik|beruf-b2|pruefungsinfo|laute|material|b2-30-tage|b2-woerter|sprachbausteine|telc-b2-sprechen|b1-30-tage|b1-woerter|a1-woerter|c1-woerter|dtz-woerter|dtz-30-tage|kahoot|videos|witz|mikula|lernpakete\/[\w-]+|vorbereitung\/[\w-]+|niveau\/a[0-2]|niveau\/b[12]|material\/[ab][12]|ueben\/sprechen\/b2)\/$/;
+  const SECTION_LINK = /^\/(pruefung|simulation|lid|lieder|ueben|hoeren|lesen|spiele|bild|challenge|diktat|verben|berufe|lernpakete|ueber-mich|vorbereitung|kurs|grammatik|beruf-b2|pruefungsinfo|laute|material|b2-30-tage|b2-woerter|sprachbausteine|telc-b2-sprechen|b1-30-tage|b1-woerter|a1-woerter|c1-woerter|dtz-woerter|dtz-30-tage|kahoot|videos|witz|mikula|lernpakete\/[\w-]+|vorbereitung\/[\w-]+|niveau\/a[0-2]|niveau\/b[12]|material\/[ab][12]|ueben\/sprechen\/b2|spiele\/[\w-]+|lesen\/buch\/[\w-]+|lieder\/[a-c][12]-\d\d-[\w-]+|simulation\/[\w-]+|hoeren\/(?:a1|a2|alltag|beruf|telefonnotiz))\/$/;
   /* readable pages use lower-case levels (/niveau/b2/), the app routes use upper case (#niveau/B2, #material/alle/B2) */
   const appRoute = r => r.replace(/^(niveau|ueben\/sprechen)\/(\w\d)$/, (_, a, l) => a + '/' + l.toUpperCase()).replace(/^material\/(\w\d)$/, (_, l) => 'material/alle/' + l.toUpperCase());
   document.addEventListener('click', e => {
@@ -2044,6 +2089,36 @@
     backBar.querySelector('.dm-back').onclick = e => { if (navDepth > 0) { e.preventDefault(); navDepth -= 2; history.back(); } };
   }
 
+  /* Back/forward returns to the place in the list where the learner was (songs, worksheets, listening …); every new page starts at the top.
+     Each history entry gets an id in history.state; its scroll position is kept for this browser tab. */
+  const scrollKeep = (() => {
+    const S = 'dm-scroll'; let pos = {}, key = '', frozen = 0, goal = null, tick = 0;
+    try { history.scrollRestoration = 'manual'; pos = JSON.parse(sessionStorage.getItem(S) || '{}') || {}; } catch { /* old browser or private mode */ }
+    const idOf = () => { try { return (history.state && history.state.dmScroll) || ''; } catch { return ''; } };
+    window.addEventListener('scroll', () => { if (key && !goal && Date.now() > frozen) pos[key] = Math.round(scrollY); }, { passive: true });
+    // a tap on a link may move the page before the new one is drawn ("#"): keep the position from before the tap
+    document.addEventListener('click', e => { if (key && !goal && e.target.closest && e.target.closest('a[href]')) { pos[key] = Math.round(scrollY); frozen = Date.now() + 600; } }, true);
+    window.addEventListener('pagehide', () => { try { const k = Object.keys(pos).slice(-60); sessionStorage.setItem(S, JSON.stringify(Object.fromEntries(k.map(i => [i, pos[i]])))); } catch { /* private mode */ } });
+    const stop = () => { goal = null; clearInterval(tick); };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, stop, { passive: true, capture: true }));
+    return () => {
+      const id = idOf(), same = id && id === key;
+      frozen = 0;
+      if (!same) stop();
+      if (!id) { key = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); try { history.replaceState({ ...(history.state || {}), dmScroll: key }, ''); } catch { /* keep the entry as it is */ } }
+      else if (!same) { key = id; if (pos[id] > 0) goal = pos[id]; }
+      window.scrollTo({ top: goal || 0, behavior: 'instant' });
+      if (!goal || same) return;
+      // lists that load their data later grow step by step: try again for a moment, unless the learner scrolls
+      const end = Date.now() + 3000;
+      clearInterval(tick);
+      tick = setInterval(() => {
+        if (goal === null || Date.now() > end) { stop(); return; }
+        if (Math.abs(scrollY - goal) > 2) window.scrollTo({ top: goal, behavior: 'instant' });
+      }, 100);
+    };
+  })();
+
   /* unknown or outdated address: clear page instead of an endless loading placeholder */
   function notFound() {
     page(`<div class="dm-head"><h1>Diese Seite gibt es nicht (mehr)</h1><p class="dm-lead">Vielleicht ist der Link alt oder falsch geschrieben. Hier geht es weiter:</p></div>
@@ -2100,15 +2175,16 @@
     if (built && typeof built.then === 'function') { const h = location.hash; built.then(() => { if (location.hash === h) setTitle(); }).catch(() => {}); }
     $('header')?.classList.remove('menu-open');
     $('#pl-menu')?.setAttribute('aria-expanded', 'false');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    scrollKeep();
     revealCards();
     // Weitermachen merken: nur Lernseiten
     const routeStr = p.filter(Boolean).join('/');
     try { window.DMKurs && DMKurs.visit && DMKurs.visit(routeStr); } catch (e) { console.error(e); }
-    if (['erste-schritte', 'grammatik', 'beruf-b2', 'laute', 'lesen', 'lektion', 'wortschatz', 'ueben', 'hoeren', 'training', 'lernweg', 'orientierungskurs', 'lid', 'lieder', 'challenge', 'bild', 'spiele', 'vorbereitung', 'simulation', 'diktat', 'verben', 'berufe', 'satzpuzzle'].includes(p[0]) && routeStr && p[2] !== 'run' && p[2] !== 'ergebnis') {
+    if (['erste-schritte', 'grammatik', 'beruf-b2', 'laute', 'lesen', 'lektion', 'wortschatz', 'ueben', 'hoeren', 'training', 'lernweg', 'orientierungskurs', 'lid', 'lieder', 'challenge', 'bild', 'spiele', 'vorbereitung', 'simulation', 'diktat', 'verben', 'berufe', 'satzpuzzle', 'dtz-30-tage', 'b1-30-tage', 'b2-30-tage', 'a1-woerter', 'dtz-woerter', 'b1-woerter', 'b2-woerter', 'c1-woerter'].includes(p[0]) && routeStr && p[2] !== 'run' && p[2] !== 'ergebnis') {
       mem.visited[routeStr] = Date.now();
-      mem.last = { route: routeStr, title: ((routeStr === 'verben/ueben' ? 'Verben üben' : '') || $("main h1")?.textContent.trim() || TITLES[p[0]] || '').replace(/\.$/, '').slice(0, 48), ts: Date.now() };
-      save();
+      const at = location.hash, remember = () => { if (location.hash !== at) return; mem.last = { route: routeStr, title: ((routeStr === 'verben/ueben' ? 'Verben üben' : p[0] === 'simulation' && p[1] && DM.simName ? DM.simName(p[1]) : '') || $("main h1")?.textContent.trim() || TITLES[p[0]] || '').replace(/\.$/, '').slice(0, 48), ts: Date.now() }; save(); };
+      // practice exams load first: until then the headline is still the one of the page before
+      if (p[0] !== 'simulation' && built && typeof built.then === 'function') { save(); built.then(remember).catch(() => {}); } else remember();
     }
   };
 

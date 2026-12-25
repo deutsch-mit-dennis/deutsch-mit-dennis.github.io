@@ -50,6 +50,8 @@ let pageHTML='';const levels={};
 Object.assign(c.DM,{esc:s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])),
   store:{},save(){},crumbs:()=>'',note:()=>'',page:h=>{pageHTML=h}});
 c.DM.routes=c.DM.routes||{};
+// reading books for the level pages (same order as BOOKS in lesebuch.js)
+c.DM.lesebuch={books:['','ck-','fb-'].flatMap(p=>['a1a2','b1','b2','c1'].map(l=>`lesebuch/${p}${l}.json`)).filter(f=>fs.existsSync(f)).map(f=>JSON.parse(fs.readFileSync(f,'utf8'))).map(b=>({id:b.id,level:b.level,title:b.title}))};
 run('erste-schritte.js');
 if(c.DM.routes.niveau)for(const L of ['A0','A1','A2','B1','B2']){pageHTML='';c.DM.routes.niveau(['niveau',L]);levels[L]=pageHTML;}
 // guided speaking tasks of the practice page (learner-paths.js: top-level const practiceScenes; the rest needs the app)
@@ -285,6 +287,11 @@ OG_LESSON = "lektion" if os.path.isfile(os.path.join(R, "assets", "og", "lektion
 # search word in the <title> where "<topic> A1: Übungen mit Lösungen" misses how people search (2026-12-21);
 # only the title changes (description and H1 stay generic). Like GAME_KW in make-share-pages.py.
 GRAM_KW = {
+    "a1-plural": "Plural bilden auf Deutsch: Übungen A1 mit Lösungen",
+    "a2-weil-denn": "weil oder denn? Unterschied und Übungen A2",
+    "personalpronomen": "Personalpronomen Akkusativ und Dativ: Übungen A2",
+    "a1-konnektoren": "Sätze verbinden: und, aber, oder, denn – Übungen A1",
+    "a1-lokale-praepositionen": "Wo, wohin, woher? in, nach, aus, bei, zu: Übungen A1",
     "a1-fragen": "Fragen auf Deutsch: W-Fragen und Ja/Nein-Fragen (A1)",
     "artikel-genus": "Artikel der, die, das – ein, eine, kein: Übungen A1",
     "a1-imperativ": "Imperativ: Komm! Kommen Sie! – Übungen A1",
@@ -299,10 +306,50 @@ GRAM_KW = {
     "b1-relativsatz": "Relativsätze und Relativpronomen: Übungen B1",
     "futur": "Futur I mit werden: Übungen B1",
 }
+# matching learning game, one text link in the closing line of a grammar page
+GRAM_GAME = {"artikel-genus": ("/spiele/artikel/", "Artikel-Spiel: Der, die, das – Wisch!")}
+
+
+def _book(bid):
+    return json.load(open(os.path.join(R, "lesebuch", bid + ".json"), encoding="utf-8"))
+
+
+# reading-book chapter whose exercises train exactly this grammar topic (checked in lesebuch/<id>.json): topic -> (book, chapter, what)
+GRAM_STORY = {
+    "a2-komparativ": ("fb-a1a2", 7, "schöner, größer, neuer"),
+    "a2-weil-denn": ("fb-b1", 5, "weil, denn, deshalb"),
+    "b1-obwohl-trotzdem": ("fb-b1", 4, "Sätze mit „obwohl“"),
+    "b1-relativsatz": ("fb-b1", 7, "der, die, das, den im Relativsatz"),
+    "b1-indirekte-fragen": ("fb-b1", 10, "höflich und indirekt fragen"),
+    "b2-indirekte-rede": ("fb-b2", 3, "Konjunktiv I"),
+    "b2-nominalisierung": ("fb-b2", 9, "Nominalstil"),
+}
+
+
+def story_html(tid):
+    if tid not in GRAM_STORY:
+        return ""
+    bid, n, what = GRAM_STORY[tid]
+    b = _book(bid)
+    ch = next(c for c in b["chapters"] if c["n"] == n)
+    return (f'<p>In einer Geschichte üben ({e(b["level"])}): <a href="/#lesen/buch/{bid}/{n}">{e(ch["title"])}</a> – Kapitel {n} im Lesebuch '
+            f'<a href="/lesen/buch/{bid}/">{e(b["title"])}</a>. Dort übst du: {e(what)}.</p>\n')
+
+
+# reading books that fit a set of reading texts (/lesen/<set>/)
+SET_BOOKS = {"a1": "a1a2", "a2": "a1a2", "alltag": "b1", "beruf": "b2"}
+
+
+def books_html(sid):
+    bs = [_book(p + SET_BOOKS[sid]) for p in ("", "ck-", "fb-")] if sid in SET_BOOKS else []
+    if not bs:
+        return ""
+    return (f'<p>Ganze Geschichten zum Lesen ({e(bs[0]["level"])}), mit Übungen, Lösungen und PDF: '
+            + " · ".join(f'<a href="/lesen/buch/{b["id"]}/">{e(b["title"])}</a>' for b in bs) + "</p>\n")
 # hand-written title/description/teaches where the generic pattern misses how people search (2026-12-09)
 G_SEO = {
     "a1-possessiv": (
-        "Mein, dein, sein, ihr A1: Übungen mit Lösungen",
+        "Possessivartikel mein, dein, sein, ihr: Übungen A1",
         "Possessivartikel A1: mein, dein, sein, ihr, unser, euer. Endungen wie bei „kein“, Beispiele, typische Fehler und {n} Übungen mit Lösungen, kostenlos.",
         "Possessivartikel: mein, dein, sein, ihr, unser, euer",
     ),
@@ -362,7 +409,7 @@ G_SEO = {
         "Rechtschreibung: das oder dass, Groß- und Kleinschreibung, ss oder ß",
     ),
     "uhrzeit": (
-        "Uhrzeit auf Deutsch: offiziell und inoffiziell (A1)",
+        "Uhrzeit auf Deutsch: Regel und Übungen (A1)",
         "Uhrzeit auf Deutsch: offiziell (neun Uhr dreißig) und im Alltag (halb zehn). Regel, Tabelle, Bild-Uhr zum Anhören und {n} Übungen mit Lösungen.",
         "Die Uhrzeit offiziell und inoffiziell (im Alltag) sagen und verstehen",
     ),
@@ -432,6 +479,7 @@ for i, t in enumerate(G):
     )
     nxt = G[i + 1] if i + 1 < len(G) else None
     n_items = len(t.get("items", []))
+    game = '<a href="%s">%s</a> · ' % GRAM_GAME[t["id"]] if t["id"] in GRAM_GAME else ""
     body = f"""<h1>{e(name)}</h1>
 <p><span class="tag">Niveau {e(t["level"])}</span><span class="tag">Grammatik</span><span class="tag">{n_items} Übungen</span><span class="tag">Kostenlos</span></p>
 <p class="lead">{mk(t["kurz"])}</p>
@@ -443,8 +491,8 @@ for i, t in enumerate(G):
 <p class="muted">Hier siehst du die ersten Aufgaben. In der Lern-App übst du alle {n_items} Aufgaben, bekommst sofort eine Erklärung und deine Fehler kommen ins Fehlerheft.</p>
 {"".join(items)}
 <p><a class="btn" href="/#grammatik/{e(t["id"])}">▶ Alle {n_items} Aufgaben üben</a>{f' <a class="btn ghost" href="/grammatik/{nxt["id"]}/">Nächstes Thema →</a>' if nxt else ""}</p>
-{answer_html(t["id"])}<h2>Weitere Grammatik {e(t["level"])}</h2><ul class="list">{more}</ul>
-<p><a href="/kurs/{t["level"].lower()}/">Zum Kurs {e(t["level"])}</a> · <a href="/grammatik/">Alle Grammatik-Themen</a></p>"""
+{story_html(t["id"])}{answer_html(t["id"])}<h2>Weitere Grammatik {e(t["level"])}</h2><ul class="list">{more}</ul>
+<p>{game}<a href="/kurs/{t["level"].lower()}/">Zum Kurs {e(t["level"])}</a> · <a href="/grammatik/">Alle Grammatik-Themen</a></p>"""
     lv = t["level"]
     topic = topic[:1].upper() + topic[1:]  # "haben und sein" -> "Haben und sein"
     short_topic = re.split(r"\s+[–-]\s+", topic)[0]  # 'Wo? Wohin? Woher? – in, nach…' -> 'Wo? Wohin? Woher?'
@@ -581,7 +629,7 @@ for i, t in enumerate(BB):
 {items}{src}
 <p><a class="btn" href="/#beruf-b2/{e(t["id"])}">▶ Alle {n_items} Aufgaben üben</a>{f' <a class="btn ghost" href="/beruf-b2/{nxt["id"]}/">Nächstes Thema →</a>' if nxt else ""}</p>
 <h2>Weitere Themen für den Berufssprachkurs B2</h2><ul class="list">{more}</ul>
-<p><a href="/beruf-b2/">Alle Themen</a> · <a href="/simulation/dtb-b2/">DTB B2: Modelltest</a> · <a href="/b2-woerter/">B2-Wörter</a></p>"""
+{answer_html(t["id"])}<p><a href="/beruf-b2/">Alle Themen</a> · <a href="/simulation/dtb-b2/">DTB B2: Modelltest</a> · <a href="/b2-woerter/">B2-Wörter</a></p>"""
     title = fit_title(f"{name}: Deutsch B2 Beruf, Übungen", f"{name}: B2 Beruf Übungen", f"{name} B2: Übungen", f"{name} B2")
     desc = f"{name} auf Deutsch, Niveau B2 Beruf: Wörter, Redemittel, typische Fehler und {n_items} kostenlose Übungen mit Lösungen."
     urls.append(page(path, title, desc, body, [("Deutsch im Beruf B2", "beruf-b2"), (name, path)], "start",
@@ -612,13 +660,24 @@ if BB:
 
 # ---------------- lessons ----------------
 LS = D["lessons"]
+# topic in <title> and H1: the lesson names alone ("Einmal Brot, bitte.") do not say what the page is about
+LESSON_KW = {
+    "ankommen": "Sich vorstellen", "einkaufen": "Einkaufen", "termine": "Uhrzeit und Termine", "wohnen": "Wohnung beschreiben",
+    "familie": "Familie vorstellen", "freizeit": "Hobbys und Freizeit", "alltag": "Tagesablauf im Perfekt", "gesundheit": "Beim Arzt",
+    "unterwegs": "Wege und Verkehr", "schule": "Nachricht an die Schule", "amt": "Auf dem Amt", "feste": "Geburtstag und Einladung",
+    "reklamation": "Reklamation", "meinung": "Meinung sagen", "arbeit": "Stellenanzeigen verstehen", "planen": "Gemeinsam etwas planen",
+    "kleidung": "Kleidung beschreiben", "bewerbung-b2": "Bewerbung", "beschwerde-b2": "Beschwerde beantworten",
+    "loesungen-b2": "Probleme im Beruf lösen", "forum-b2": "Forumsbeitrag schreiben",
+}
 for i, l in enumerate(LS):
     path = f"lektion/{l['id']}"
     name = l["title"].rstrip(".")
     words = "".join(f"<li>{e(w)}</li>" for w in (l.get("words") or []))
     nxt = LS[i + 1] if i + 1 < len(LS) else None
     same = [o for o in LS if o["level"] == l["level"] and o["id"] != l["id"]]
-    body = f"""<h1>{e(l["title"])}</h1>
+    kw = LESSON_KW.get(l["id"], name)
+    h1 = l["title"] if kw in name else f'{kw}: {l["title"]}'  # "Auf dem Amt." already names the topic
+    body = f"""<h1>{e(h1)}</h1>
 <p><span class="tag">Niveau {e(l["level"])}</span><span class="tag">Lektion</span><span class="tag">Kostenlos</span></p>
 <p class="lead">{e(l["goal"])}</p>
 <p><a class="btn" href="/#lektion/{e(l["id"])}">▶ Lektion starten</a></p>
@@ -630,10 +689,10 @@ for i, l in enumerate(LS):
 <p>In der Lern-App hat die Lektion sieben Schritte: Einstieg, Wortschatz mit Bildern und Audio, Grammatik, Dialog, Übungen, eigener Text und Arbeitsblätter als PDF.</p>
 <p><a class="btn" href="/#lektion/{e(l["id"])}">▶ Lektion in der App öffnen</a>{f' <a class="btn ghost" href="/lektion/{nxt["id"]}/">Nächste Lektion →</a>' if nxt else ""}</p>
 <h2>Weitere Lektionen {e(l["level"])}</h2><ul class="list">{"".join(f'<li><a href="/lektion/{o["id"]}/">{e(o["title"])}</a></li>' for o in same)}</ul>
-<p><a href="/kurs/{l["level"].lower()}/">Zum Kurs {e(l["level"])}</a> · <a href="/lektionen/">Alle Lektionen</a></p>"""
-    title = f"{name} – Deutsch {l['level']} Lektion mit Übungen"
+{answer_html(l["id"])}<p><a href="/kurs/{l["level"].lower()}/">Zum Kurs {e(l["level"])}</a> · <a href="/lektionen/">Alle Lektionen</a></p>"""
+    title = f"{kw} – Deutsch {l['level']}: Lektion mit Übungen"
     if len(title) >= 60:
-        title = f"{name} – Deutsch {l['level']} Lektion"
+        title = f"{kw} – Deutsch {l['level']}: Lektion"
     desc = f"Deutsch {l['level']}: {l['goal']} Mit Lesetext, Grammatik, Fragen und Lösungen – kostenlos."
     if len(desc) < 120:  # SEO 2026-12-11: descriptions under 120 characters waste the snippet
         desc += " Ohne Anmeldung, auch auf dem Handy."
@@ -681,7 +740,7 @@ STATIC = {
     "lektion": lambda r: f"/lektion/{r[1]}/" if len(r) > 1 else "/lektionen/",
     "beruf-b2": lambda r: f"/beruf-b2/{r[1]}/" if len(r) > 1 else "/beruf-b2/",
     "grammatik": lambda r: f"/grammatik/{r[1]}/" if len(r) > 1 else "/grammatik/",
-    "lesen": lambda r: f"/lesen/{r[1]}/" if len(r) > 1 else "/lesen/",
+    "lesen": lambda r: f"/lesen/buch/{r[2]}/" if len(r) > 2 and r[1] == "buch" else f"/lesen/{r[1]}/" if len(r) > 1 else "/lesen/",
     "hoeren": lambda r: (
         f"/hoeren/{r[1]}/" if len(r) > 1 and r[1] in D["listening"] else "/hoeren/"
     ),
@@ -826,7 +885,7 @@ if K:
     # short Q&A (same file as the other area pages, see tools/make-share-pages.py): folded at the bottom + FAQPage
     kfaq = json.load(open(os.path.join(R, "tools", "area-faq.json"), encoding="utf-8"))["kurs"]
     body += ('\n<details class="box"><summary><b>Kurz gefragt</b></summary>'
-             + "".join(f"<p><strong>{e(q)}</strong><br>{e(a)}</p>" for q, a in kfaq) + "</details>")
+             + "".join(f"<p><strong>{e(q)}</strong><br>{e(a)}</p>" for q, a in kfaq) + "</details>\n" + answer_html("kurs"))
     urls.append(
         page(
             "kurs",
@@ -855,7 +914,7 @@ for st in D["reading"]:
 <p><a class="btn" href="/#lesen/{e(st["id"])}">▶ In der App üben</a></p>
 {parts}
 <p class="muted">Alle Lesetexte sind eigene Übungstexte, keine offiziellen Prüfungsaufgaben. Namen, Adressen und Zahlen sind erfunden.</p>
-<p>{" · ".join(f'<a href="/lesen/{o["id"]}/">{e(o["title"])}</a>' for o in D["reading"] if o["id"] != st["id"])}</p>"""
+{books_html(st["id"])}<p>{" · ".join(f'<a href="/lesen/{o["id"]}/">{e(o["title"])}</a>' for o in D["reading"] if o["id"] != st["id"])}</p>"""
     lv, th = st["level"], theme_of(st["title"])
     base = f"Lesetexte {lv} {th}" if th.startswith("im ") else f"Lesetexte {lv}: {th}"
     title = fit_title(
@@ -978,13 +1037,13 @@ if FK:
         "dtb-b1": [
             "Der DTB B1 ist die Prüfung am Ende eines Berufssprachkurses B1 und prüft Deutsch am Arbeitsplatz.",
             "Es gibt 240 Punkte: je 60 für Lesen, Hören, Schreiben und Sprechen.",
-            "Bestanden hast du mit mindestens 144 Punkten (60 Prozent).",
+            "Bestanden hast du mit mindestens 144 Punkten (60 Prozent). Dazu brauchst du in drei Teilen je mindestens 36 von 60 Punkten, im schwächsten Teil mindestens 24.",
             "Die Anmeldung läuft über den Träger deines Berufssprachkurses.",
         ],
         "dtb-b2": [
             "Der DTB B2 ist die Prüfung am Ende eines Berufssprachkurses B2 und prüft Deutsch am Arbeitsplatz.",
             "Es gibt 240 Punkte: je 60 für Lesen, Hören, Schreiben und Sprechen; die schriftliche Prüfung dauert 125 Minuten.",
-            "Bestanden hast du mit mindestens 144 Punkten (60 %).",
+            "Bestanden hast du mit mindestens 144 Punkten (60 %). Dazu brauchst du in drei Teilen je mindestens 36 von 60 Punkten, im schwächsten Teil mindestens 24.",
             "Die Anmeldung läuft über den Träger deines Berufssprachkurses.",
         ],
     }
@@ -1013,7 +1072,7 @@ if FK:
             ("Kann man einzelne Teile von telc B1 wiederholen?", "Ja. Hast du nur den schriftlichen oder nur den mündlichen Teil nicht bestanden, kannst du ihn innerhalb von 12 Monaten nach Ausstellung des Ergebnisbogens allein wiederholen."),
             ("Wie oft kann man telc B1 wiederholen?", "Die ganze Prüfung kannst du beliebig oft wiederholen."),
             ("Braucht man für telc B1 einen Kurs?", "Nein, du kannst die Prüfung ohne Kurs machen und meldest dich bei einem telc Prüfungszentrum an."),
-            ("Läuft das telc-Zertifikat ab?", "Nein, auf dem Zertifikat steht kein Ablaufdatum."),
+            ("Läuft das telc-Zertifikat ab?", "Auf dem Zertifikat steht kein Ablaufdatum. Ob ein älteres Zertifikat reicht, entscheidet aber die Stelle, die es verlangt."),
         ],
         "telc-b2": [
             ("Wie ist telc Deutsch B2 aufgebaut?", "Die Prüfung hat Leseverstehen und Sprachbausteine (90 Min.), Hörverstehen (ca. 20 Min.), Schriftlicher Ausdruck (30 Min.) und eine Mündliche Prüfung (ca. 15 Min.)."),
@@ -1022,11 +1081,11 @@ if FK:
             ("Wie oft kann man telc B2 wiederholen?", "Die ganze Prüfung kannst du beliebig oft wiederholen."),
             ("Braucht man für telc B2 einen Kurs?", "Nein, du kannst die Prüfung ohne Kurs machen und meldest dich bei einem telc Prüfungszentrum an."),
             ("Wie wird das Sprechen bei telc B2 bewertet?", "Es gibt vier Kriterien: Ausdrucksfähigkeit, Aufgabenbewältigung, formale Richtigkeit sowie Aussprache und Intonation."),
-            ("Läuft das telc-Zertifikat ab?", "Nein, auf dem Zertifikat steht kein Ablaufdatum."),
+            ("Läuft das telc-Zertifikat ab?", "Auf dem Zertifikat steht kein Ablaufdatum. Ob ein älteres Zertifikat reicht, entscheidet aber die Stelle, die es verlangt."),
         ],
         "dtb-b1": [
             ("Wie ist der DTB B1 aufgebaut?", "Der DTB B1 hat Lesen (40 Min.), Lesen und Schreiben (20 Min.), Hören (20 Min.), Hören und Schreiben (5 Min.), Sprachbausteine und Schreiben (10 Min.) und Sprechen (ca. 16 Min., zu zweit)."),
-            ("Wie viele Punkte braucht man für den DTB B1?", "Es gibt 240 Punkte (je 60 für Lesen, Hören, Schreiben und Sprechen). Bestanden hast du mit mindestens 144 Punkten (60 Prozent)."),
+            ("Wie viele Punkte braucht man für den DTB B1?", "Es gibt 240 Punkte (je 60 für Lesen, Hören, Schreiben und Sprechen). Bestanden hast du mit mindestens 144 Punkten (60 Prozent). Dazu brauchst du in mindestens drei Teilen mindestens 36 von 60 Punkten und im schwächsten Teil mindestens 24."),
             ("Gibt es beim DTB B1 Mindestpunkte pro Teil?", "Ja. Du brauchst in mindestens drei der vier Teile mindestens 36 von 60 Punkten. Im Übungstest von telc und BAMF steht: „ein Ergebnis über 60 Prozent … (36 Punkte)“. Ob genau 36 reichen, ist dort nicht eindeutig. Frag im Zweifel deine Prüfungsstelle. Ein schwächerer Teil ist möglich, wenn er mindestens 24 Punkte (40 %) hat."),
             ("Wer kann den DTB B1 machen?", "Der DTB gehört zu den Berufssprachkursen des BAMF. Die Anmeldung läuft über den Träger deines Berufssprachkurses."),
             ("Kann man einzelne Teile des DTB B1 wiederholen?", "In der Regel nein: Du kannst den Test nur ganz wiederholen, nicht einzelne Teile."),
@@ -1034,7 +1093,7 @@ if FK:
         "dtb-b2": [
             ("Wie ist der DTB B2 aufgebaut?", "Der DTB B2 hat Lesen (45 Min.), Lesen und Schreiben (20 Min.), Hören (20 Min.), Hören und Schreiben (5 Min.), Sprachbausteine und Schreiben (35 Min.) und Sprechen (ca. 16 Min., zu zweit)."),
             ("Wie lange dauert die schriftliche Prüfung beim DTB B2?", "Die schriftliche Prüfung dauert 125 Minuten. Du kannst nicht nur einen Teil machen."),
-            ("Wie viele Punkte braucht man für den DTB B2?", "Es gibt 240 Punkte (je 60 pro Fertigkeit). Bestanden hast du mit mindestens 144 Punkten (60 %)."),
+            ("Wie viele Punkte braucht man für den DTB B2?", "Es gibt 240 Punkte (je 60 pro Fertigkeit). Bestanden hast du mit mindestens 144 Punkten (60 %). Dazu brauchst du in mindestens drei Fertigkeiten mindestens 36 von 60 Punkten und in der schwächsten mindestens 24."),
             ("Gibt es beim DTB B2 Mindestpunkte pro Fertigkeit?", "Ja. In mindestens drei Fertigkeiten brauchst du mindestens 36 von 60 Punkten. Im Übungstest von telc und BAMF steht: „ein Ergebnis über 60 Prozent … (36 Punkte)“. Ob genau 36 reichen, ist dort nicht eindeutig. Frag im Zweifel deine Prüfungsstelle. Eine schwächere Fertigkeit ist erlaubt, wenn sie mindestens 24 Punkte hat."),
             ("Was kostet der DTB B2?", "Im Berufssprachkurs übernimmt das BAMF die Kosten der Prüfung. Das gilt auch für eine Wiederholung."),
             ("Kann man einzelne Teile des DTB B2 wiederholen?", "In der Regel nein: Du kannst den Test nur ganz wiederholen, nicht einzelne Teile."),
@@ -1053,9 +1112,9 @@ if FK:
         "telc-b2": ("telc B2: Aufbau, Punkte zum Bestehen, Anmeldung",
                     "telc Deutsch B2: 300 Punkte, bestanden mit 60 % schriftlich und 60 % mündlich. Teile, Dauer, Anmeldung."),
         "dtb-b1": ("DTB B1: Aufbau, Punkte zum Bestehen, Anmeldung",
-                   "Deutsch-Test für den Beruf B1: 240 Punkte, bestanden ab 144. Teile, Dauer und Anmeldung über den Kursträger."),
+                   "Deutsch-Test für den Beruf B1: 240 Punkte, Regeln zum Bestehen, Teile, Dauer und Anmeldung über den Kursträger."),
         "dtb-b2": ("DTB B2: Aufbau, Punkte zum Bestehen, Anmeldung",
-                   "Deutsch-Test für den Beruf B2: 240 Punkte, bestanden ab 144. Teile, Dauer und Anmeldung über den Kursträger."),
+                   "Deutsch-Test für den Beruf B2: 240 Punkte, Regeln zum Bestehen, Teile, Dauer und Anmeldung über den Kursträger."),
     }
     DIG_PATH = f"pruefungsinfo/{DIG['id']}"
     digital_teaser = (
@@ -1347,6 +1406,11 @@ if MATS:
             mat_ld(MATS, "Arbeitsblätter Deutsch als PDF"),
         )
     )
+    MAT_TOPICS = {  # for the meta description, topics taken from the worksheet titles in site-data.js
+        "A1": "Alphabet, Zahlen, Uhrzeit, Familie, Berufe, Einkaufen und trennbare Verben",
+        "A2": "Dativ und Akkusativ, Präpositionen, Perfekt, Kleidung und DTZ-Übungen",
+        "B1": "DTZ, telc B1 und DTB B1 – Lesen, Hören, Schreiben, Sprechen und Nebensätze",
+    }
     MAT_INTRO = {
         "A1": "Arbeitsblätter für Anfänger: das Alphabet, Zahlen, sich vorstellen, einkaufen und erste Grammatik wie Artikel und Verben. Für ganz neue Lernende gibt es Bildwörterbücher zu den ersten Schritten.",
         "A2": "Arbeitsblätter für den Alltag in Deutschland: Termine, Wohnung, Arzt, Briefe an Behörden und die Grammatik von Perfekt bis Nebensatz – passend zum Integrationskurs und zur DTZ-Vorbereitung.",
@@ -1386,7 +1450,7 @@ if MATS:
         desc = (
             f"{len(its)} kostenlose PDFs für B2: telc B2 Sprachbausteine (Grammatik, Wortschatz), Lesen, Hören, B2-Wortliste und DTB B2 – mit Lösungen."
             if lv == "B2"
-            else f"{len(its)} kostenlose Arbeitsblätter Deutsch {lv} als PDF: " + ", ".join(m["title"].split(":")[0] for m in its[:4]) + " und mehr – mit Lösungen."
+            else f"{len(its)} kostenlose Arbeitsblätter Deutsch {lv} als PDF: {MAT_TOPICS[lv]}. Zum Ausdrucken."
         )
         urls.append(
             page(
@@ -1450,10 +1514,10 @@ def level_li(href, t, sub):
 # pages that no other readable page linked to (25.11.2026)
 EXTRA_LINKS = {
     "A0": [("/a1-woerter/", "A1-Wörter"), ("/lieder/alle/", "Deutsch mit Liedern")],
-    "A1": [("/a1-woerter/", "A1-Wörter"), ("/hoeren/a1/", "Hören A1"), ("/diktat/", "Diktat"), ("/verben/", "Unregelmäßige Verben"), ("/lieder/alle/", "Lieder A1–C1")],
-    "A2": [("/dtz-woerter/", "DTZ-Wörter A2–B1"), ("/hoeren/a2/", "Hören A2"), ("/diktat/", "Diktat"), ("/lieder/alle/", "Lieder A1–C1")],
+    "A1": [("/a1-woerter/", "A1-Wörter"), ("/antworten/deutsche-vokabeln-lernen-karteikarten/", "Vokabeln lernen mit Karteikarten"), ("/hoeren/a1/", "Hören A1"), ("/diktat/", "Diktat"), ("/verben/", "Unregelmäßige Verben"), ("/lieder/alle/", "Lieder A1–C1")],
+    "A2": [("/dtz-woerter/", "DTZ-Wörter A2–B1"), ("/antworten/deutsche-vokabeln-lernen-karteikarten/", "Vokabeln lernen mit Karteikarten"), ("/hoeren/a2/", "Hören A2"), ("/diktat/", "Diktat"), ("/lieder/alle/", "Lieder A1–C1")],
     "B1": [("/b1-woerter/", "B1-Wörter"), ("/dtz-woerter/", "DTZ-Wörter A2–B1"), ("/diktat/", "Diktat"), ("/lieder/alle/", "Lieder A1–C1")],
-    "B2": [("/b2-woerter/", "B2-Wörter"), ("/telc-b2-sprechen/", "Sprechen telc B2"), ("/lieder/alle/", "Lieder A1–C1")],
+    "B2": [("/b2-woerter/", "B2-Wörter"), ("/c1-woerter/", "C1-Wörter"), ("/telc-b2-sprechen/", "Sprechen telc B2"), ("/lieder/alle/", "Lieder A1–C1")],
 }
 for lv, h in LEVELS.items():
     secs = parse_level(h)

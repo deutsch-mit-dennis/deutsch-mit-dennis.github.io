@@ -326,7 +326,7 @@
       wrong = s.list.length - s.right;
     DM.page(
       `${head(s.title, "")}
-      <section class="dm-card lid-result ${wrong ? "" : "is-pass"}"><p class="lid-big">${s.right} / ${s.list.length}</p><h2>${wrong ? "Gut gemacht – jetzt die Fehler wiederholen." : "Super – alles richtig!"}</h2>
+      <section class="dm-card lid-result ${wrong ? "" : "is-pass"}"><p class="lid-big">${s.right} / ${s.list.length}</p><h2>${s.right * 2 < s.list.length ? "Noch nicht. Jetzt die Fehler wiederholen." : wrong ? "Gut gemacht – jetzt die Fehler wiederholen." : "Super – alles richtig!"}</h2>
       <div class="lid-actions">${wrong ? '<a class="dm-btn" href="#lid/fehler">Fehler wiederholen</a>' : ""}<button type="button" class="dm-btn dm-btn-quiet" id="lid-again">Noch einmal (gemischt)</button><a class="dm-btn dm-btn-quiet" href="#lid">Zur Übersicht</a></div></section>${foot()}`,
       "lid-page",
     );

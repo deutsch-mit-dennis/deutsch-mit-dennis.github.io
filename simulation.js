@@ -33,6 +33,8 @@
   /* Which model tests has the learner finished? store().done[<id>] = { written|oral: timestamp } (+ history as fallback) */
   const family = id => Array.from({ length: count(base(id)) }, (_, i) => i ? `${base(id)}-${i + 1}` : base(id));
   const testNo = id => family(id).indexOf(id) + 1;
+  // short name for "Weitermachen" on the start page (site.js)
+  DM.simName = id => !META[id] ? '' : id === 'lid' ? 'Probetest Leben in Deutschland' : `${META[base(id)].short} Modelltest ${testNo(id)}`;
   const TOTAL_TESTS = () => ORDER.filter(id => id !== 'lid').reduce((a, id) => a + count(id), 0);
   function knownTest(id, mode) {
     const d = store().done?.[id] || {}, h = store()[id + '_hist'] || [];
@@ -160,8 +162,10 @@
     const src = DM.ttsSrc?.(fnv(lines.map(l => l.t).join(' ')));
     if (src) {
       job.audio = new Audio(src);
-      job.audio.onended = finish; job.audio.onerror = () => { job.audio = null; viaSynth(); };
-      job.audio.play().catch(() => { job.audio = null; viaSynth(); });
+      // a file that cannot be loaded reports twice (error event + rejected play()): start the device voice only once
+      let fell = false; const fall = () => { if (fell || job.cancelled) return; fell = true; job.audio = null; viaSynth(); };
+      job.audio.onended = finish; job.audio.onerror = fall;
+      job.audio.play().catch(fall);
       return;
     }
     viaSynth();
@@ -190,10 +194,14 @@
   }
   /* Hinweis, solange zu Hörtexten noch keine Aufnahmen (MP3) vorhanden sind */
   const hasMp3 = a => !!DM.ttsSrc?.(fnv(a.lines.map(l => l.t).join(' ')));
+  let voiceNo = 0;
   function voiceNote(s) {
     const clips = s.parts.flatMap(p => p.audio || []);
-    if (!clips.length || clips.every(hasMp3)) return '';
-    return '<p class="dm-small sim-voice">🔈 Einige Hörtexte liest noch die Stimme deines Geräts vor – die Aufnahmen mit natürlichen Stimmen folgen. Am natürlichsten klingt es in Chrome oder Edge.</p>';
+    if (!clips.length) return '';
+    // the list of recordings may still be loading (page opened or reloaded here): decide once it is there
+    const id = `sim-voice-${++voiceNo}`;
+    Promise.resolve(DM.ttsReady).then(() => { const el = document.getElementById(id); if (el && !clips.every(hasMp3)) el.hidden = false; });
+    return `<p class="dm-small sim-voice" id="${id}" hidden>🔈 Einige Hörtexte liest noch die Stimme deines Geräts vor – die Aufnahmen mit natürlichen Stimmen folgen. Am natürlichsten klingt es in Chrome oder Edge.</p>`;
   }
   const SPK = { n: 'Sprecher/in', f: 'Frau', f2: 'Frau 2', m: 'Mann', m2: 'Mann 2' };
   const transcript = a => `<div class="sim-trans">${a.lines.map(l => `<p><b>${SPK[l.s] || ''}:</b> ${e(l.t)}</p>`).join('')}</div>`;
@@ -233,11 +241,12 @@
     const mark = review ? (ok ? '<span class="sim-mark is-ok" aria-label="richtig">✓</span>' : '<span class="sim-mark is-no" aria-label="falsch">✗</span>') : '';
     return `<div class="sim-item${review ? (ok ? ' rv-ok' : ' rv-no') : ''}" data-item="${n}"><p class="sim-q"><span class="sim-n">${mode === 'mini' ? it._lbl : n}</span>${mark}<span>${e(it.q || (/\{\d+\}/.test((p.material || []).map(m => m.t).join('')) ? `Lücke ${mode === 'mini' ? it._lbl : n}` : ''))}</span></p>${img}${ctl}${why}</div>`;
   }
+  const playsLabel = left => left > 0 ? `noch ${left}× hören` : 'schon gehört';
   function clipHTML(p, a, ai, st, mode) {
     const key = `${p._key || 'm'}.${ai}`;
     const used = st.plays[key] || 0, max = mode === 'run' ? (p.plays || 1) : 99;
     const left = max - used;
-    const label = mode === 'run' ? (left > 0 ? `${left === 1 ? 'noch 1×' : `noch ${left}×`} hören` : 'schon gehört') : '';
+    const label = mode === 'run' ? playsLabel(left) : '';
     return `<div class="sim-clip" data-clip="${key}" data-max="${max}"><button type="button" class="sim-play" ${left <= 0 ? 'disabled' : ''}><span aria-hidden="true">▶</span> ${e(a.h || 'Hörtext')}</button>${label ? `<small>${label}</small>` : ''}</div>`;
   }
   function partHTML(p, st, mode) {
@@ -276,7 +285,7 @@
     const card = id => {
       const m = META[id], st = S[id], last = (S[id + '_hist'] || []).slice(-1)[0];
       const status = st && !st.done ? `<span class="sim-badge">⏸ angefangen</span>` : last ? `<span class="sim-badge ${last.pass ? 'ok' : ''}">Letztes Ergebnis: ${last.pct} %</span>` : '';
-      return `<a class="sim-card dm-g-${m.g}" href="#simulation/${id}"><span class="dm-tag">${e(m.who)}</span><b>${e(m.title)}</b><span class="sim-dur">${blockTimes(m)}</span><span class="sim-tests">${id === 'lid' ? 'Fragen jedes Mal neu gemischt' : `${count(id)} Modelltests${family(id).some(v => knownTest(v)) ? ` · ${family(id).filter(v => knownTest(v)).length} schon gemacht` : ''}`}</span><span class="sim-secs">${m.secs.map(([t, min, prep]) => `<i>${e(t)} · ${min} Min.${prep ? ` (+${prep} Vorb.)` : ''}</i>`).join('')}</span>${status}</a>`;
+      return `<a class="sim-card dm-g-${m.g}" href="/simulation/${id}/"><span class="dm-tag">${e(m.who)}</span><b>${e(m.title)}</b><span class="sim-dur">${blockTimes(m)}</span><span class="sim-tests">${id === 'lid' ? 'Fragen jedes Mal neu gemischt' : `${count(id)} Modelltests${family(id).some(v => knownTest(v)) ? ` · ${family(id).filter(v => knownTest(v)).length} schon gemacht` : ''}`}</span><span class="sim-secs">${m.secs.map(([t, min, prep]) => `<i>${e(t)} · ${min} Min.${prep ? ` (+${prep} Vorb.)` : ''}</i>`).join('')}</span>${status}</a>`;
     };
     DM.page(`${DM.crumbs([['Prüfungstraining', '#pruefung'], ['Prüfungssimulationen']])}
       <div class="dm-head"><h1>Prüfungssimulationen</h1><p class="dm-lead"><b>${ORDER.length} Prüfungen · ${TOTAL_TESTS()} Modelltests.</b> Der DTB B2 hat fünf Modelltests, der DTB B1 vier, der DTZ drei, telc B1 und telc B2 je zwei. Beim Test „Leben in Deutschland“ werden die Fragen jedes Mal neu gemischt. Alles mit der echten Zeit für jeden Prüfungsteil. Am Ende siehst du deine Punkte, ob du bestanden hättest und alle Lösungen mit Erklärung.</p></div>
@@ -465,7 +474,7 @@
     const st = store()[id], parked = store()[id + '_park'];
     if (st && !st.done && st.mode === g) return goRun(id, true);
     if (parked && parked.mode === g) return unpark(id, true);
-    intro(id, g);   // calm start: choice first, the clock only runs after it
+    return intro(id, g);   // calm start: choice first, the clock only runs after it
   }
   /* single speaking/writing part (st.only = part index within the one section) */
   const onlyOK = (st, pi) => st.only == null || pi === st.only;
@@ -580,11 +589,6 @@
     if (!cur || cur.st.paused) return;
     const { st } = cur;
     clearInterval(timer); timer = null;
-    const playingBtn = $('.sim-play.is-playing');
-    if (playingBtn) { // interrupted listening text does not count as heard
-      const key = playingBtn.closest('.sim-clip')?.dataset.clip;
-      if (key && st.plays[key]) st.plays[key]--;
-    }
     stopAudio(); stopRec();
     st.paused = true; st.pauses = (st.pauses || 0) + 1; st.pauseAt = Date.now();
     save(); showPause();
@@ -646,6 +650,11 @@
     const { ex, st } = cur; const s = ex.sections[st.secs[st.k]];
     st.phase = 'work'; st.left = workMin(s, st) * 60; save(); draw();
   }
+  // written parts handed in without a single answer or word: no step in the course
+  function handedInEmpty(ex, st) {
+    const ps = st.secs.flatMap(si => ex.sections[si].parts).filter(p => (p.items || []).length || p.kind === 'write');
+    return ps.length > 0 && !ps.some(p => (p.items || []).some(it => st.ans[it._n] != null) || words(st.write[p._key]?.text) > 0);
+  }
   function finishSection() {
     const { id, ex, st } = cur;
     stopAudio(); stopRec();
@@ -658,6 +667,7 @@
       hist.push({ date: Date.now(), mode: st.mode, noClock: !!st.noClock, pauses: st.pauses || 0, pct: r.pct, pass: r.verdict ? (r.verdict.pass ?? null) : null, single: st.mode === 'single', sk: skMap(r.sk) });
       if (hist.length > 20) hist.splice(0, hist.length - 20);
       save(); clearInterval(timer); cur = null;
+      if (st.mode !== 'single' && !handedInEmpty(ex, st)) { try { window.DMKurs?.complete?.('simulation/' + id); } catch { /* the course is optional here */ } }
       location.hash = `#simulation/${id}/ergebnis`;
       return;
     }
@@ -726,18 +736,23 @@
   function findClip(ex, key) { const [si, pi, ai] = key.split('.').map(Number); return ex.sections[si]?.parts[pi]?.audio?.[ai]; }
   function playClip(btn) {
     const box = btn.closest('.sim-clip'), key = box.dataset.clip, max = +box.dataset.max;
-    if (btn.classList.contains('is-playing')) { stopAudio(); btn.classList.remove('is-playing'); btn.firstElementChild.textContent = '▶'; return; }
     const ctx = cur || miniCtx; if (!ctx) return;
+    // button + label of a text that is not running (any more)
+    const rest = b => {
+      const bx = b.closest('.sim-clip'), mx = +bx.dataset.max, left = mx - (ctx.st.plays[bx.dataset.clip] || 0), sm = bx.querySelector('small');
+      b.classList.remove('is-playing'); b.firstElementChild.textContent = '▶';
+      if (mx < 99) { b.disabled = left <= 0; if (sm) sm.textContent = playsLabel(left); }
+    };
+    if (btn.classList.contains('is-playing')) { stopAudio(); rest(btn); return; }
     const a = ctx.clip ? ctx.clip(key) : findClip(ctx.ex, key); if (!a) return;
     const st = ctx.st;
-    st.plays[key] = (st.plays[key] || 0) + 1; if (cur) save();
-    const left = max - st.plays[key];
-    $$('.sim-play.is-playing').forEach(b => { b.classList.remove('is-playing'); b.firstElementChild.textContent = '▶'; });
+    $$('.sim-play.is-playing').forEach(rest);
     btn.classList.add('is-playing'); btn.firstElementChild.textContent = '■';
     const small = box.querySelector('small');
+    // a text counts as heard only when it has run to the end: stop, pause, another page or a reload do not use it up
     playLines(a.lines, () => {
-      btn.classList.remove('is-playing'); btn.firstElementChild.textContent = '▶';
-      if (max < 99) { btn.disabled = left <= 0; if (small) small.textContent = left > 0 ? `noch ${left}× hören` : 'schon gehört'; }
+      st.plays[key] = (st.plays[key] || 0) + 1; if (cur) save();
+      rest(btn);
     });
     if (small && max < 99) small.textContent = 'läuft …';
   }

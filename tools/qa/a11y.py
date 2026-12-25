@@ -16,7 +16,7 @@ except ModuleNotFoundError:
     sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 
 BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://localhost:8765/")
-PAGES = ["#", "#lernen", "#ueben", "#satzpuzzle", "#lieder/a1-01-hallo", "#spiele", "#pruefung", "#lesen", "#laute/umlaute",
+PAGES = ["#", "#lernen", "#ueben", "#satzpuzzle", "#lieder/a1-01-hallo", "#spiele", "#pruefung", "#lesen", "#lesen/buch/fb-b1/4", "#laute/umlaute",
          "#diktat/A1", "#verben", "#lid", "#hoeren/dtz-1", "kurs/", "lieder/a1-01-hallo/"]
 JS = r"""() => {
   const out = {err: [], warn: []}, vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el);

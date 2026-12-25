@@ -122,7 +122,7 @@
     return r;
   }
   DM.telNotizCheck = (n, v) => noteCheck(CALLS[n], v); // for tests
-  DM.telNotizCard = () => `<a class="dm-path dm-g-ink" href="#hoeren/telefonnotiz"><span class="dm-path-icon" aria-hidden="true">📞</span><span class="dm-path-text"><span class="dm-path-meta">B1–B2 Beruf · DTB</span><b>Telefonnotiz-Trainer</b><span>${CALLS.length} Anrufe: hören und eine Notiz für die Kollegin oder den Kollegen schreiben</span>${CALLS.some(c => done()['telnotiz:' + c.id] !== undefined) ? `<span class="dm-mini-progress"><i style="width:${CALLS.filter(c => done()['telnotiz:' + c.id] !== undefined).length / CALLS.length * 100}%"></i></span>` : ''}</span></a>`;
+  DM.telNotizCard = () => `<a class="dm-path dm-g-ink" href="/hoeren/telefonnotiz/"><span class="dm-path-icon" aria-hidden="true">📞</span><span class="dm-path-text"><span class="dm-path-meta">B1–B2 Beruf · DTB</span><b>Telefonnotiz-Trainer</b><span>${CALLS.length} Anrufe: hören und eine Notiz für die Kollegin oder den Kollegen schreiben</span>${CALLS.some(c => done()['telnotiz:' + c.id] !== undefined) ? `<span class="dm-mini-progress"><i style="width:${CALLS.filter(c => done()['telnotiz:' + c.id] !== undefined).length / CALLS.length * 100}%"></i></span>` : ''}</span></a>`;
   // the mock exam a call comes from: "DTB B1 · Modelltest 2" -> dtb-b1-2 (test 1 has no number)
   const sim = c => { const n = +((/Modelltest (\d)/.exec(c.src) || [0, 1])[1]); return 'dtb-' + c.lv.toLowerCase() + (n > 1 ? '-' + n : ''); };
   const SPK = { f: 'Frau', m: 'Mann', f2: 'Frau 2', m2: 'Mann 2', n: 'Ansage' };

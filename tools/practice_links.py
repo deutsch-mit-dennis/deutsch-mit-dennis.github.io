@@ -10,9 +10,11 @@ import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PRACTICE = {
-    'dtz': [('/simulation/dtz-2/', 'DTZ-Modelltest 2'), ('/simulation/dtz-3/', 'DTZ-Modelltest 3'),
+    'dtz': [('/simulation/dtz-2/', 'DTZ-Modelltest 2'),
             ('/dtz-30-tage/', 'DTZ in 30 Tagen: Lernplan'), ('/dtz-woerter/', 'DTZ-Wörter nach Themen'),
-            ('/dtz-schreiben/', 'Brief schreiben: Musterbriefe'), ('/lernpakete/dtz-komplettpaket/', 'DTZ-Komplettpaket (PDF)')],
+            ('/dtz-schreiben/', 'Brief schreiben: Musterbriefe'),
+            ('/bild/', 'Bild beschreiben: Beispiele und Redemittel'), ('/spiele/planen/', 'Sprechen Teil 3: gemeinsam planen'),
+            ('/lernpakete/dtz-komplettpaket/', 'DTZ-Komplettpaket (PDF)')],
     'lid': [('/simulation/lid/', 'Testsimulation: 33 Fragen mit Uhr'), ('/lid/fragen/', 'Alle Fragen mit Antworten'),
             ('/lernpakete/lid-lernheft/', 'Lernheft „Leben in Deutschland“ (PDF)')],
     'telc-b1': [('/simulation/telc-b1/', 'Modelltest telc B1'), ('/simulation/telc-b1-2/', 'Modelltest telc B1 (2)'),

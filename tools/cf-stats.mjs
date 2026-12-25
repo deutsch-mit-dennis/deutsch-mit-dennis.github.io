@@ -27,7 +27,7 @@ const gql = `query { viewer { accounts(filter: {accountTag: "${ACC}"}) {
   ${q('herkunft', 'refererHost', w0, y1, 8)}
   ${q('laender', 'countryName', w0, y1, 8)}
   ${q('geraete', 'deviceType', w0, y1, 5)}
-  ${q('seiten', 'requestPath', w0, y1, 8)}
+  ${q('seiten', 'requestPath', w0, y1, 50)}
 } } }`;
 const res = (await api('/graphql', { query: gql })).data.viewer.accounts[0];
 const tot = a => ({ besuche: a?.[0]?.sum?.visits || 0, seitenaufrufe: a?.[0]?.count || 0 });

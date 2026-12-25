@@ -17,7 +17,7 @@ import urllib.parse
 RUN_DATE = re.compile(r'"dateModified": "\d{4}-\d\d-\d\d"|<(?:span class="small"|p class="small stand")>Stand: \d\d\.\d\d\.\d{4}<')
 
 
-KAFFEE = '<script defer src="/kaffee.js?v=20261221b"></script>'
+KAFFEE = '<script defer src="/kaffee.js?v=20261225a"></script>'
 
 
 TODAY = datetime.date.today().isoformat()
@@ -33,12 +33,12 @@ def _same(old, doc):
     return len(o) == len(n) and all(b == TODAY or a == b for a, b in zip(o, n))
 
 
-FOOTER = re.compile(r'<footer>.*?</footer>', re.S)
+FOOTER = re.compile(r'<footer>.*?</footer>|<script defer src="/kaffee\.js\?v=\w+"></script>', re.S)
 
 
 def _keep_dates(old, doc):
-    """Only the site footer changed (same content): write the new footer, but keep the run dates of the old file –
-    a footer edit is no content check, "Stand" and dateModified must not move on hundreds of pages."""
+    """Only the site footer or the version stamp of kaffee.js changed (same content): write the new footer, but keep the run dates of the old file –
+    that is no content check, "Stand" and dateModified must not move on hundreds of pages."""
     if '<footer>' not in doc or not _same(FOOTER.sub('', old), FOOTER.sub('', doc)):
         return doc
     dates = RUN_DATE.findall(old)

@@ -1,6 +1,7 @@
-# Reading books "Holunderhof 7" and "Café Komma" (ck-*, dialogue lines + phrase box) as PDF: material/lesebuch/<id>.pdf
+# Reading books "Holunderhof 7", "Café Komma" (ck-*, dialogue lines + phrase box) and "Fundbüro Gleis 9" (fb-*, story +
+# dialogue + document boxes + one riddle inside every chapter) as PDF: material/lesebuch/<id>.pdf
 # Cover, introduction + contents, 10 chapters (picture, text with footnotes at the bottom of the page,
-# exercises after each chapter), all solutions at the end. Watermark "created by D.Prudnikau" on every page.
+# exercises after each chapter), all solutions (riddles with their reason) at the end. Watermark "created by D.Prudnikau" on every page.
 # Data: lesebuch/<id>.json, pictures: assets/lesebuch/ (tools/make-lesebuch.py).
 # Run in the repo folder:  py -X utf8 tools/pdf/build_lesebuch.py [id ...]
 import io, json, os, re, sys, tempfile
@@ -12,8 +13,15 @@ from arbeitsblatt_lib import (R, st, fallback, box, lines, _overlay, MARK, SITE,
 from reportlab.platypus import Image, Flowable
 from reportlab.platypus.flowables import HRFlowable
 
-IDS = ['a1a2', 'b1', 'b2', 'c1', 'ck-a1a2', 'ck-b1', 'ck-b2', 'ck-c1']
-SERIES = {'ck': 'Café Komma – Gespräche an der Theke'}   # id prefix -> series line on the cover (default Holunderhof)
+SERIES = {   # id prefix ('' = no prefix) -> series line on the cover, sentence about this kind of book ("Über dieses Buch")
+    '': ('Holunderhof 7 – Geschichten aus unserer Straße', ''),
+    'ck': ('Café Komma – Gespräche an der Theke', 'Die Geschichten bestehen vor allem aus Dialogen: Vor jeder Zeile steht, wer spricht. '
+           'Nach jedem Text finden Sie unter „So sagt man das“ nützliche Sätze für Ihren Alltag. '),
+    'fb': ('Fundbüro Gleis 9 – Jedes Ding hat eine Geschichte', 'In jedem Kapitel wartet ein Rätsel: Lesen Sie bis zum Kasten „Raten Sie mit!“, überlegen Sie '
+           'und lesen Sie erst dann weiter. Alle Hinweise stehen im Text. Nach jedem Text finden Sie unter „So sagt man das“ nützliche Sätze für Ihren Alltag. '),
+}
+prefix = lambda i: i.split('-')[0] if '-' in i else ''
+IDS = [(p + '-' if p else '') + lv for p in SERIES for lv in ('a1a2', 'b1', 'b2', 'c1')]
 SAY = re.compile(r'^([^:()\[\]]{1,40}?)(?: \(([^)]{1,60})\))?: (.+)$')
 OUT = os.path.join(REPO, 'material', 'lesebuch')
 TMP = tempfile.mkdtemp()
@@ -27,6 +35,7 @@ st['note'] = ParagraphStyle('note', parent=st['p'], fontSize=9.3, leading=12, sp
 st['title'] = ParagraphStyle('title', parent=st['h1'], fontSize=30, leading=35, alignment=1)
 st['sub'] = ParagraphStyle('sub', parent=st['lead'], fontSize=14, leading=19, alignment=1)
 st['center'] = ParagraphStyle('center', parent=st['small'], alignment=1)
+st['doc'] = ParagraphStyle('doc', parent=st['p'], fontSize=11, leading=15, spaceAfter=0)
 st['say'] = ParagraphStyle('say', parent=st['text'], spaceAfter=4.5, leftIndent=10, firstLineIndent=-10)
 e = lambda t: fallback(str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;'))
 
@@ -52,25 +61,63 @@ class Fill(Flowable):
     def draw(self): pass
 
 
+def doc_box(title, html_lines):
+    """Document inside the story (note, letter, form): title with a dashed line, then the lines, on paper colour."""
+    t = Table([[Paragraph(f'<font name="Atk-B">{e(title)}</font>', st['doc'])]] + [[Paragraph(h, st['doc'])] for h in html_lines], colWidths=[FW - 24])
+    t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), HexColor('#FFFDF5')), ('BOX', (0, 0), (-1, -1), 0.8, LINE),
+                           ('LINEBELOW', (0, 0), (-1, 0), 0.7, LINE, 0, (3, 2)), ('LEFTPADDING', (0, 0), (-1, -1), 12), ('RIGHTPADDING', (0, 0), (-1, -1), 12),
+                           ('TOPPADDING', (0, 0), (-1, -1), 2.5), ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5), ('TOPPADDING', (0, 0), (-1, 0), 7),
+                           ('BOTTOMPADDING', (0, 0), (-1, 0), 5), ('TOPPADDING', (0, 1), (-1, 1), 6), ('BOTTOMPADDING', (0, -1), (-1, -1), 9)]))
+    return Boxed(t)
+
+
+def riddle_box(r):
+    fl = [R('Raten Sie mit!', 'h3'), R(f'<b>{e(r["q"])}</b>', 'p')] + \
+         [R(f'<font name="Sym">☐</font>&nbsp; {"abcdefg"[j]}) {e(o)}', 'item') for j, o in enumerate(r['options'])] + \
+         [R('Überlegen Sie, bevor Sie weiterlesen. Die Lösung mit Begründung steht am Ende des Buches.', 'small')]
+    t = Table([[fl]], colWidths=[FW])
+    t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), SOFT), ('BOX', (0, 0), (-1, -1), 1.2, TINTE), ('LEFTPADDING', (0, 0), (-1, -1), 12),
+                           ('RIGHTPADDING', (0, 0), (-1, -1), 12), ('TOPPADDING', (0, 0), (-1, -1), 5), ('BOTTOMPADDING', (0, 0), (-1, -1), 7)]))
+    return Boxed(t)
+
+
+class Boxed(Flowable):
+    """Table with space above and below that counts in wrap() (the page layout below measures the flowables itself)."""
+    GAP = 5
+    def __init__(self, t): super().__init__(); self.t = t
+    def wrap(self, w, h):
+        self.width, self.th = self.t.wrap(w, h)
+        return self.width, self.th + 2 * self.GAP
+    def draw(self): self.t.drawOn(self.canv, (FW - self.width) / 2, self.GAP)
+
+
 def chapter_pages(d, c):
     """Text pages of one chapter: paragraphs are not split; the footnotes of a page stand at its bottom."""
     out, notes_all, k = [], [], 0
     paras = []
-    for p in c['paragraphs']:
+    rid = c.get('riddle')
+    for n, p in enumerate(c['paragraphs']):
         notes = []
-        m0 = SAY.match(p) if d.get('cast') else None
+        m0 = None if isinstance(p, dict) else SAY.match(p) if d.get('cast') else None
         who = None
         if m0 and m0.group(1) in d['cast']: who, dr, p = m0.group(1), m0.group(2), m0.group(3)
         def sub(m):
             nonlocal k
             k += 1; notes.append((k, m.group(1), m.group(2)))
             return f'{e(m.group(1))}<super><font color="#2341B5" size="8">{k}</font></super>'
-        html, last = '', 0
-        for m in FN.finditer(p):
-            html += e(p[last:m.start()]) + sub(m); last = m.end()
-        html += e(p[last:])
+        def rich(p):
+            html, last = '', 0
+            for m in FN.finditer(p):
+                html += e(p[last:m.start()]) + sub(m); last = m.end()
+            return html + e(p[last:])
+        if isinstance(p, dict):
+            paras.append((doc_box(p['doc'], [rich(l) for l in p['lines']]), notes))
+            if rid and rid['after'] == n: paras.append((riddle_box(rid), []))
+            continue
+        html = rich(p)
         if who: html = f'<font name="Atk-B" color="#2341B5">{e(who)}</font>' + (f' <i>({e(dr)})</i>' if dr else '') + ': ' + html
         paras.append((Paragraph(html, st['say' if who else 'text']), notes))
+        if rid and rid['after'] == n: paras.append((riddle_box(rid), []))
     head = [R(f'{e(d["title"])} · Niveau {e(d["level"])}', 'kick'), R(f'Kapitel {c["n"]}: {e(c["title"])}', 'h1'), Spacer(1, 3 * mm),
             pic(os.path.join(REPO, 'assets', 'lesebuch', f'{d["id"]}-k{c["n"]:02d}.webp'), FW, 105 * mm),
             R('KI-Bild (Gemini)', 'small'), Spacer(1, 3 * mm)]
@@ -100,9 +147,8 @@ def exercises(c):
     out = [Spacer(1, 5 * mm)]
     if c.get('phrases'):
         out += [KeepTogether([R('So sagt man das', 'h3')] + [R(f'<b>{e(q["phrase"])}</b> – {e(q["use"])}', 'item') for q in c['phrases']]), Spacer(1, 3 * mm)]
-    out += [R(f'Übungen zu Kapitel {c["n"]}', 'h2')]
     for i, ex in enumerate(c['exercises']):
-        blk = [R(f'Übung {i + 1} · {e(ex["task"])}', 'h3')]
+        blk = ([] if i else [R(f'Übungen zu Kapitel {c["n"]}', 'h2')]) + [R(f'Übung {i + 1} · {e(ex["task"])}', 'h3')]   # heading never alone at the end of a page
         for j, it in enumerate(ex['items']):
             if ex['type'] == 'mc':
                 blk.append(R(f'{j + 1}. {e(it["q"])}', 'item'))
@@ -125,6 +171,9 @@ def solutions(d):
     out = [PageBreak(), R('Lösungen', 'h1'), R('Bei Schreibaufgaben ist die Lösung nur ein Beispiel – andere passende Antworten sind auch richtig.', 'small')]
     for c in d['chapters']:
         blk = [R(f'Kapitel {c["n"]}: {e(c["title"])}', 'h2')]
+        if c.get('riddle'):
+            q = c['riddle']
+            blk.append(R(f'<b>Rätsel:</b> {"abcdefg"[q["options"].index(q["answer"])]}) {e(q["answer"])}{"" if q["answer"][-1] in ".!?" else "."} {e(q["why"])}', 'item'))
         for i, ex in enumerate(c['exercises']):
             if ex['type'] == 'mc':
                 a = '; '.join(f'{j + 1}. {"abcdefg"[it["options"].index(it["answer"])] if it["answer"] in it["options"] else ""}) {e(it["answer"])}' for j, it in enumerate(ex['items']))
@@ -137,12 +186,12 @@ def solutions(d):
 
 def cover(d):
     img = pic(os.path.join(REPO, 'assets', 'lesebuch', f'{d["id"]}-cover.webp'), FW, 165 * mm)
-    sname = SERIES.get(d['id'].split('-')[0], 'Holunderhof 7 – Geschichten aus unserer Straße') if '-' in d['id'] else 'Holunderhof 7 – Geschichten aus unserer Straße'
+    sname, about = SERIES[prefix(d['id'])]
     return [R(e(sname), 'center'), Spacer(1, 3 * mm), R(e(d['title']), 'title'),
             R(e(d['subtitle']), 'sub'), Spacer(1, 2 * mm), R(f'Lesebuch Deutsch · Niveau {e(d["level"])}', 'sub'), Spacer(1, 5 * mm),
             img, Spacer(1, 4 * mm), R(f'Dzianis Prudnikau · {SITE}', 'center'), R(AI, 'center'), PageBreak(),
             R('Über dieses Buch', 'h1'), R(e(d['intro']), 'text'),
-            R(('Die Geschichten bestehen vor allem aus Dialogen: Vor jeder Zeile steht, wer spricht. Nach jedem Text finden Sie unter „So sagt man das“ nützliche Sätze für Ihren Alltag. ' if d.get('cast') else '') + 'So lesen Sie dieses Buch: Schwierige Wörter haben eine kleine Zahl. Die Erklärung steht unten auf der Seite. '
+            R(about + 'So lesen Sie dieses Buch: Schwierige Wörter haben eine kleine Zahl. Die Erklärung steht unten auf der Seite. '
               'Nach jedem Kapitel gibt es Übungen. Die Lösungen stehen am Ende des Buches. Online mit Erklärung zum Antippen: '
               f'{SITE}/lesen/buch/{d["id"]}/', 'p'),
             R('Inhalt', 'h2')] + [R(f'Kapitel {c["n"]}: {e(c["title"])}', 'item') for c in d['chapters']] + \

@@ -3,10 +3,12 @@
 
 Sources (all generated or curated elsewhere - never edit them from here):
   a1-woerter-data.js, dtz-woerter-data.js, b1-woerter-data.js, b2-woerter-data.js  (word pages, src a1/dtz/b1/b2)
+  ukrainian.js   (Ukrainian for the lesson words, added to wordTranslations as on the page)
   vocab-data.js  (wordLibrary + lessonWords + wordTranslations: lesson words, src lek-a1 … lek-b2)
   verben-data.js (B1 verbs, src verb-b1) · vocab-b1.js (DM_VB1: more translations) · content.js (lesson level + title)
   c1-woerter-data.js (DM.woerter.c1, src c1; source tools/pdf/arbeitsblaetter/c1-wortliste-themen.py) - with its own
     German explanations (e) and connectors (k K); German only, no translations
+  tools/karten-grundwoerter.json: "<word with article>": {"en": "...", ...} - basic A1 words that have no lesson translation
   tools/karten-overrides.json: "<src>|<id>": {"say": "...", "b": "...", "f": "...", "e": "...", "tr": {"en": "..."}, "noimg": true, "skip": true}
     (hand-made exceptions; e/tr = explanation and translations when the word has another meaning in this card's sentence)
 
@@ -39,7 +41,7 @@ for (const [src, f] of Object.entries(files)) {
   vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: f });
 }
 out.lists = Object.assign({}, ctx.window.DM.woerter || {}); if (ctx.window.DM.b2Woerter) out.lists.b2 = ctx.window.DM.b2Woerter;
-vm.runInContext(fs.readFileSync(path.join(R, 'vocab-data.js'), 'utf8') + ';globalThis.__v={wordLibrary,lessonWords,wordTranslations}', ctx);
+vm.runInContext(fs.readFileSync(path.join(R, 'vocab-data.js'), 'utf8') + '\nvar lidTranslations={};\n' + fs.readFileSync(path.join(R, 'ukrainian.js'), 'utf8') + ';globalThis.__v={wordLibrary,lessonWords,wordTranslations}', ctx);
 Object.assign(out, ctx.__v);
 vm.runInContext(fs.readFileSync(path.join(R, 'verben-data.js'), 'utf8'), ctx); out.verben = ctx.window.DM.verben;
 vm.runInContext(fs.readFileSync(path.join(R, 'vocab-b1.js'), 'utf8'), ctx); out.vb1 = ctx.window.DM_VB1 || {};
@@ -85,6 +87,7 @@ def main():
     lib, lw, wt, vb1 = D['wordLibrary'], D['lessonWords'], D['wordTranslations'], D['vb1']
     ov = json.load(open(os.path.join(R, 'tools', 'karten-overrides.json'), encoding='utf-8'))
     ov = {k: v for k, v in ov.items() if not k.startswith('_')}
+    base = json.load(open(os.path.join(R, 'tools', 'karten-grundwoerter.json'), encoding='utf-8'))
     used_ov, errs, index, imgs = set(), [], {}, set(os.listdir(os.path.join(R, 'assets', 'wort')))
     les = lessons()
     os.makedirs(OUT, exist_ok=True)
@@ -158,6 +161,9 @@ def main():
                     v = (src_t or {}).get(l) or (vb1.get(tk) or {}).get(l)
                     if v:
                         trans[l][c['id']] = v
+            if tk:
+                for l, v in base.get(plain(c['w']), {}).items():
+                    trans[l].setdefault(c['id'], v)
             for l, v in (c.get('_tr') or {}).items():
                 trans[l][c['id']] = v
         if errs:

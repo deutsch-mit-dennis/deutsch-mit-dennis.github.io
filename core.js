@@ -358,7 +358,10 @@ moreWords.forEach(([w,en,it,es])=>Object.assign(dictionary[w],{en,it,es}));
 // Only German recordings exist; for other languages the translation is shown as text and the German audio stays.
 function exampleAudioSrc(id,lang){const t=window.DM&&DM.ttsSrc&&DM.ttsSrc('ex-'+id);return t||`audio/aufnahmen/${id}-de.wav`;}
 function exampleAudioLabel(lang){return lang==='de'?'Aufnahme · Deutsch':'Übersetzung zum Mitlesen · die Aufnahme ist auf Deutsch';}
-function audioPanel(id){const isLow=['A1','A2'].includes(lessons.find(l=>l.id===id)?.level);if(!isLow)language='de';const allowed=isLow?Object.fromEntries(Object.entries(languages).filter(([k])=>['de','ar','fa','ru','uk','tr','zh','en','it','es'].includes(k))):{de:'Deutsch'};return `<div class="listen-box"><h3>Hören & nachsprechen</h3><label for="audio-language" class="muted">Sprache für Beispiel und Erklärung</label><select id="audio-language">${Object.entries(allowed).map(([k,v])=>`<option value="${k}" ${language===k?'selected':''}>${k==='de'?'Deutsch':v}</option>`).join('')}</select><p class="translation-copy" id="spoken-text">${esc(spokenExamples[id][language])}</p><audio id="example-audio" controls controlslist="nodownload" preload="none" src="${exampleAudioSrc(id,language)}">Dein Browser unterstützt die Audiowiedergabe nicht.</audio><div class="listen-row"><label class="muted" for="audio-rate">Tempo</label><select id="audio-rate" style="width:auto"><option value="1">Normal</option><option value="0.8">Langsam</option></select><button class="btn secondary" id="audio-german" type="button">Deutsch hören</button></div><p class="tts-status" id="audio-status" role="status">${exampleAudioLabel(language)}</p></div>`;}
+// the German sentence always stays; "language" = translation shown below it (own choice in this visit, else the help language of the site)
+let audioLangByHand=false;
+const audioTr=(id,k)=>k==='de'?'':(spokenExamples[id]||{})[k]||'';
+function audioPanel(id){const isLow=['A1','A2'].includes(lessons.find(l=>l.id===id)?.level);if(!isLow)language='de';else if(!audioLangByHand){const k=vlangSync();language=audioTr(id,k)?k:'de';}const allowed=isLow?Object.fromEntries(Object.entries(languages).filter(([k])=>['de','ar','fa','ru','uk','tr','zh','en','it','es'].includes(k))):{de:'Deutsch'};return `<div class="listen-box"><h3>Hören & nachsprechen</h3><label for="audio-language" class="muted">Übersetzung</label><select id="audio-language">${Object.entries(allowed).map(([k,v])=>`<option value="${k}" ${language===k?'selected':''}>${k==='de'?'nur Deutsch':v}</option>`).join('')}</select><p class="translation-copy" id="spoken-text" lang="de">${esc(spokenExamples[id].de)}</p><p class="translation-copy" id="spoken-tr" lang="${language}" dir="${['ar','fa'].includes(language)?'rtl':'ltr'}">${esc(audioTr(id,language))}</p><audio id="example-audio" controls controlslist="nodownload" preload="none" src="${exampleAudioSrc(id,language)}">Dein Browser unterstützt die Audiowiedergabe nicht.</audio><div class="listen-row"><label class="muted" for="audio-rate">Tempo</label><select id="audio-rate" style="width:auto"><option value="1">Normal</option><option value="0.8">Langsam</option></select><button class="btn secondary" id="audio-german" type="button">Deutsch hören</button></div><p class="tts-status" id="audio-status" role="status">${exampleAudioLabel(language)}</p></div>`;}
 function enhanceLesson(){const id=location.hash.split('/')[1],l=lessons.find(x=>x.id===id);if(!l||!location.hash.startsWith('#lektion/'))return;const r=currentPractice(id);const text=document.querySelector('.paper .context');if(text&&text.parentElement.querySelector('#book-language'))text.textContent=r.text;
 const paper=[...document.querySelectorAll('.paper')].find(p=>p.querySelector('.rule')||p.querySelector('#book-language'));if(paper&&!paper.querySelector('.listen-box')){let box=document.createElement('div');box.innerHTML=audioPanel(id);paper.append(box);let select=document.querySelector('#audio-language'),audio=document.querySelector('#example-audio');function langChanged(k){language=k;select.value=k;audio.pause();audio.src=exampleAudioSrc(id,k);audio.playbackRate=Number(document.querySelector('#audio-rate').value);document.querySelector('#spoken-text').textContent=spokenExamples[id][k];document.querySelector('#spoken-text').dir=['ar','fa'].includes(k)?'rtl':'ltr';document.querySelector('#spoken-text').lang=k;document.querySelector('#audio-status').textContent=exampleAudioLabel(k);let helper=document.querySelector('#book-language');if(helper){helper.value=k;helper.dispatchEvent(new Event('change'));}else{let help=paper.querySelector('.audio-rule-help');if(!help){help=document.createElement('p');help.className='audio-rule-help muted';paper.querySelector('.rule')?.after(help);}help.textContent=k==='de'?'':ruleHelp[id][k];help.lang=k;help.dir=['ar','fa'].includes(k)?'rtl':'ltr';}}select.onchange=()=>langChanged(select.value);document.querySelector('#audio-rate').onchange=e=>audio.playbackRate=Number(e.target.value);document.querySelector('#audio-german').onclick=()=>{langChanged('de');audio.play().catch(e=>{const ex=(lessons.find(x=>x.id===id)||{}).example;if(!(e&&e.name==='NotAllowedError')&&ex&&window.DM&&DM.speak){document.querySelector('#audio-status').textContent='Vorgelesen mit der Stimme deines Geräts.';DM.speak(ex);}else document.querySelector('#audio-status').textContent='Bitte starte das Audio über die Wiedergabetaste.';});};audio.onerror=()=>{const st=document.querySelector('#audio-status'),ex=(lessons.find(x=>x.id===id)||{}).example;if(ex&&window.DM&&DM.speak){st.textContent='Vorgelesen mit der Stimme deines Geräts.';document.querySelector('#audio-german').onclick=()=>DM.speak(ex);}else st.textContent='Die Audiodatei konnte nicht geladen werden. Bitte versuche es später erneut.';};const helper=document.querySelector('#book-language');if(helper){let handler=helper.onchange;helper.onchange=()=>{handler();if(select.value!==helper.value){select.value=helper.value;audio.pause();audio.src=exampleAudioSrc(id,helper.value);document.querySelector('#audio-status').textContent=exampleAudioLabel(helper.value);audio.playbackRate=Number(document.querySelector('#audio-rate').value);document.querySelector('#spoken-text').textContent=spokenExamples[id][helper.value];document.querySelector('#spoken-text').dir=['ar','fa'].includes(helper.value)?'rtl':'ltr';}};}langChanged(language);}
 }
@@ -448,7 +451,10 @@ const vwords=l=>lessonWords[l.id].map(key=>({...wordLibrary[key],key}));
 const vshuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 // word translation: own choice (dmd.vlang) or the help language of the site (dmd.lang)
 // fallback: language auto-detected by home-i18n, then the browser language
-let vocabLanguage=(()=>{try{let v=localStorage.getItem('dmd.vlang')||localStorage.getItem('dmd.lang');if(!vocabLanguages[v]){const h=window.DM&&DM.hi18n&&DM.hi18n.get&&DM.hi18n.get();v=vocabLanguages[h]?h:String(navigator.language||'').slice(0,2).toLowerCase();}return vocabLanguages[v]?v:'de';}catch{return 'de';}})();
+const vlangAuto=()=>{try{let v=localStorage.getItem('dmd.vlang')||localStorage.getItem('dmd.lang');if(!vocabLanguages[v]){const h=window.DM&&DM.hi18n&&DM.hi18n.get&&DM.hi18n.get();v=vocabLanguages[h]?h:String(navigator.language||'').slice(0,2).toLowerCase();}return vocabLanguages[v]?v:'de';}catch{return 'de';}};
+let vocabLanguage=vlangAuto(),vlangByHand=false;
+// the help language may be chosen after this file has run (first visit): read it again before a page is drawn
+const vlangSync=()=>{if(!vlangByHand)vocabLanguage=vlangAuto();return vocabLanguage;};
 let vb1State=0;function loadVB1(){if(vb1State)return;vb1State=1;const s=document.createElement('script');s.src='vocab-b1.js?v=20261220a';s.onload=()=>{vb1State=2;try{route();}catch{}};s.onerror=()=>{vb1State=0;};document.head.appendChild(s);}
 const vlangSelect=l=>lowLevel(l)?`<label class="v-language">Wortübersetzung <select id="v-language">${Object.entries(vocabLanguages).map(([k,v])=>`<option value="${k}" ${k===vocabLanguage?'selected':''}>${v}</option>`).join('')}</select></label>`:`<label class="v-language">Hilfe-Übersetzung <select id="v-language">${Object.entries(vocabLanguages).filter(([k])=>k!=='zh').map(([k,v])=>`<option value="${k}" ${k===vocabLanguage?'selected':''}>${v}</option>`).join('')}</select></label><p class="muted">Ab B1: zuerst auf Deutsch verstehen – die Übersetzung kannst du bei Bedarf aufklappen.</p>`;
 const vtrHigh=(l,w)=>{if(lowLevel(l)||vocabLanguage==='de')return '';const t=wordTranslations[w.key]?.[vocabLanguage];if(!t){if(vb1State!==2)loadVB1();return '';}return `<details class="v-tr-more"><summary>Übersetzung zeigen</summary><p class="v-translation" lang="${vocabLanguage}" dir="${['ar','fa'].includes(vocabLanguage)?'rtl':'ltr'}">${esc(t)}</p></details>`;};
@@ -464,10 +470,10 @@ function vcard(l,w){const say=`${w.word}. ${w.example||''}`.trim();return `<div 
 function vnav(l,active){return `<nav class="v-tabs" aria-label="Wortschatzseiten">${['Nomen','Verben','Adjektive','Lernkarten','Bild & Wort','Satzbau'].map((x,i)=>`<a ${active===i?'aria-current="page"':''} href="#wortschatz/${l.id}/${i}">${x}</a>`).join('')}<a href="#lektion/${l.id}">Zur Lektion ↗</a></nav>`;}
 const oldVocabularyLesson=lesson;
 lesson=function(id){const l=lessons.find(x=>x.id===id);if(l&&(!lowLevel(l)||!vocabLanguages[language]))language='de';oldVocabularyLesson(id);if(!l||!lessonWords[id])return;const toolbar=document.createElement('div');toolbar.className='v-entry';toolbar.innerHTML=`<div><b>20 Wörter. Viele neue Sätze.</b><span>8 Nomen · 6 Verben · 6 Adjektive · Grammatik zum Aufklappen</span></div><a class="btn" href="#wortschatz/${id}/0">Wortschatz entdecken →</a>`;main.querySelector('.book-top')?.after(toolbar);const tags=main.querySelector('.word-tags');if(tags)tags.innerHTML=vwords(l).map(w=>`<a href="${vlink(l,w)}">${esc(w.word)}</a>`).join('');const table=main.querySelector('.vocab');if(table){table.insertAdjacentHTML('afterend',`<a class="btn secondary" href="#wortschatz/${id}/0">Alle 20 Wortkarten & Lernspiele →</a>`);}const sel=main.querySelector('#book-language');if(sel){if(!lowLevel(l)){sel.closest('label')?.remove();sel.previousElementSibling?.matches('label')&&sel.previousElementSibling.remove();sel.hidden=true;}else [...sel.options].forEach(o=>{if(!vocabLanguages[o.value])o.remove();});}};
-function bindVLanguage(l){const s=document.querySelector('#v-language');if(s)s.onchange=()=>{vocabLanguage=s.value;try{localStorage.setItem('dmd.vlang',s.value);}catch{}route();};}
-function vocabBook(id,raw=0){const l=lessons.find(x=>x.id===id);if(!l)return missing();level=l.level;let step=Math.max(0,Math.min(5,Number(raw)||0));const ws=vwords(l),titles=['Nomen sammeln','Verben in Bewegung','Eigenschaften entdecken','Dreh die Karte um.','Vom Bild zum Wort.','Baue deinen Satz.'];const sections=[()=>`<p>Merke dir immer den Artikel und die Pluralform. Ein Nomen kann im Satz zum Beispiel Subjekt oder Objekt sein.</p><div class="v-grid">${ws.filter(w=>w.pos==='Nomen').map(w=>vcard(l,w)).join('')}</div>`,()=>`<p>Was macht jemand? Öffne eine Karte: Du findest Konjugation, Satzmuster und passende Präpositionen.</p><div class="v-grid">${ws.filter(w=>w.pos==='Verb').map(w=>vcard(l,w)).join('')}</div>`,()=>`<p>Wie ist etwas? Vergleiche Eigenschaften und finde Gegensätze.</p><div class="v-grid">${ws.filter(w=>w.pos==='Adjektiv').map(w=>vcard(l,w)).join('')}</div>`,()=>gameShell('flash',l),()=>gameShell('picture',l),()=>gameShell('sentence',l)];const left=page(`<span class="tape-label">${l.level} · ${l.title}</span><h1>${titles[step]}</h1>${vlangSelect(l)}${sections[step]()}`,step+1,'WORTSCHATZ');const right=page(`<span class="step-label">Dein Wörteratelier</span><h2>Entdecken.<br>Verstehen. Anwenden.</h2>${vnav(l,step)}${teacherTip(step<3?'Lerne Wörter zusammen mit einem Satz. Öffne ein Wort und finde heraus, wie du es selbst verwenden kannst.':'Probiere zuerst ohne Hilfe. Eine neue Runde mischt die Aufgaben neu. Wörter, die du schon kannst, kannst du noch einmal im Satz verwenden.')}<img class="lesson-art" src="assets/${artFor(l)}.webp" alt="${altFor(artFor(l))}"><a class="btn secondary" href="material/wortschatz-${id}.pdf" download>20 Wörter & Grammatik als PDF ↓</a><p class="muted">Die Übungen verwenden die Wörter dieser Lektion. Wähle eine neue Runde oder ändere den Schwierigkeitsgrad.</p>`, '','LERNWEG');bookFrame(left,mq.matches?'':right,{title:`${l.level} / Wortschatz / ${l.title}`,prev:step?`#wortschatz/${id}/${step-1}`:`#lektion/${id}`,next:step<5?`#wortschatz/${id}/${step+1}`:`#lektion/${id}/2`});if(mq.matches){main.querySelector('.book-top').insertAdjacentHTML('afterend',vnav(l,step));main.querySelector('.paper').insertAdjacentHTML('beforeend',`<a class="btn secondary" href="material/wortschatz-${id}.pdf" download>20 Wörter & Grammatik als PDF ↓</a>`);}bindVLanguage(l);bindGame(l,['','','','flash','picture','sentence'][step]);}
+function bindVLanguage(l){const s=document.querySelector('#v-language');if(s)s.onchange=()=>{vocabLanguage=s.value;vlangByHand=true;try{localStorage.setItem('dmd.vlang',s.value);}catch{}route();};}
+function vocabBook(id,raw=0){const l=lessons.find(x=>x.id===id);if(!l)return missing();vlangSync();level=l.level;let step=Math.max(0,Math.min(5,Number(raw)||0));const ws=vwords(l),titles=['Nomen sammeln','Verben in Bewegung','Eigenschaften entdecken','Dreh die Karte um.','Vom Bild zum Wort.','Baue deinen Satz.'];const sections=[()=>`<p>Merke dir immer den Artikel und die Pluralform. Ein Nomen kann im Satz zum Beispiel Subjekt oder Objekt sein.</p><div class="v-grid">${ws.filter(w=>w.pos==='Nomen').map(w=>vcard(l,w)).join('')}</div>`,()=>`<p>Was macht jemand? Öffne eine Karte: Du findest Konjugation, Satzmuster und passende Präpositionen.</p><div class="v-grid">${ws.filter(w=>w.pos==='Verb').map(w=>vcard(l,w)).join('')}</div>`,()=>`<p>Wie ist etwas? Vergleiche Eigenschaften und finde Gegensätze.</p><div class="v-grid">${ws.filter(w=>w.pos==='Adjektiv').map(w=>vcard(l,w)).join('')}</div>`,()=>gameShell('flash',l),()=>gameShell('picture',l),()=>gameShell('sentence',l)];const left=page(`<span class="tape-label">${l.level} · ${l.title}</span><h1>${titles[step]}</h1>${vlangSelect(l)}${sections[step]()}`,step+1,'WORTSCHATZ');const right=page(`<span class="step-label">Dein Wörteratelier</span><h2>Entdecken.<br>Verstehen. Anwenden.</h2>${vnav(l,step)}${teacherTip(step<3?'Lerne Wörter zusammen mit einem Satz. Öffne ein Wort und finde heraus, wie du es selbst verwenden kannst.':'Probiere zuerst ohne Hilfe. Eine neue Runde mischt die Aufgaben neu. Wörter, die du schon kannst, kannst du noch einmal im Satz verwenden.')}<img class="lesson-art" src="assets/${artFor(l)}.webp" alt="${altFor(artFor(l))}"><a class="btn secondary" href="material/wortschatz-${id}.pdf" download>20 Wörter & Grammatik als PDF ↓</a><p class="muted">Die Übungen verwenden die Wörter dieser Lektion. Wähle eine neue Runde oder ändere den Schwierigkeitsgrad.</p>`, '','LERNWEG');bookFrame(left,mq.matches?'':right,{title:`${l.level} / Wortschatz / ${l.title}`,prev:step?`#wortschatz/${id}/${step-1}`:`#lektion/${id}`,next:step<5?`#wortschatz/${id}/${step+1}`:`#lektion/${id}/2`});if(mq.matches){main.querySelector('.book-top').insertAdjacentHTML('afterend',vnav(l,step));main.querySelector('.paper').insertAdjacentHTML('beforeend',`<a class="btn secondary" href="material/wortschatz-${id}.pdf" download>20 Wörter & Grammatik als PDF ↓</a>`);}bindVLanguage(l);bindGame(l,['','','','flash','picture','sentence'][step]);}
 function wordGrammar(l,w){if(w.pos==='Nomen')return `<h3>Artikel & Plural</h3><p class="v-big">${esc(w.word)} → ${esc(w.plural)}</p><p>Der Artikel gehört zum Nomen. Im Satz hängt der Fall von der Funktion und der Präposition ab.</p>${l.level==='B2'&&w.key==='Kunde'?'<p><b>n-Deklination:</b> der Kunde → den Kunden → dem Kunden → des Kunden.</p>':''}`;if(w.pos==='Adjektiv')return `<h3>Eigenschaft & Gegensatz</h3><p class="v-big">${esc(w.word)} ↔ ${esc(w.opposite)}</p><p>Nach „sein“ bleibt das Adjektiv ohne Endung: ${esc(w.example)}</p>${l.level==='A1'?'':`<h3>Vergleichen</h3><p>${esc(w.comparison)}</p><p>Vor einem Nomen kann das Adjektiv eine Endung bekommen. Sie hängt von Artikel, Fall, Genus und Zahl ab.</p>`}`;return `<h3>Präsens · Wer macht etwas?</h3><table class="v-forms"><tbody>${['ich','du','er / sie / es','wir','ihr','sie / Sie'].map((p,i)=>`<tr><th>${p}</th><td>${esc(w.forms[i])}</td></tr>`).join('')}</tbody></table>${l.level!=='A1'?`<h3>Vergangenheit</h3><p><b>Perfekt:</b> er/sie ${esc(w.perf)}</p>${['B1','B2'].includes(l.level)?`<p><b>Präteritum:</b> er/sie ${esc(w.past)}</p>`:''}`:''}<h3>Mit welchen Wörtern?</h3><p class="v-pattern">${esc(w.prep)}</p>`;}
-function wordBook(id,key){const l=lessons.find(x=>x.id===id),w=wordLibrary[key];if(!l||!w||!lessonWords[id]?.includes(key))return missing();level=l.level;const item={...w,key},ws=vwords(l),idx=lessonWords[id].indexOf(key);const explanation=page(`<span class="tape-label">${l.level} · ${w.pos} · Wort ${idx+1}/20</span><h1>${esc(w.word)}</h1>${vlangSelect(l)}${vtranslation(l,item)}<p class="v-definition">${esc(w.meaning)}</p>${wordGrammar(l,w)}`,idx+1,'WORT GENAU');const examples=page(`<span class="step-label">Verstehen & selbst verwenden</span><h2>Ein Wort wird<br>zu deinem Satz.</h2><div class="notebook"><p class="example">${esc(w.example)}</p>${w.example2?`<p class="example">${esc(w.example2)}</p>`:""}</div><h3>Entdecke das Muster</h3><p>${esc(w.pos==='Verb'?w.prep:w.pos==='Nomen'?'Suche das Nomen im Satz. Ist es ein Subjekt, ein Objekt oder Teil einer Orts- oder Zeitangabe?':'Was wird im Beispiel beschrieben? Ersetze das Adjektiv durch sein Gegenteil. Passt der Satz noch?')}</p>${l.level==='B2'?`<p class="v-pattern">Beruflicher Transfer: Verwende „${esc(w.word)}“ in einer Nachricht an dein Team. Begründe deinen Vorschlag und ergänze einen konkreten nächsten Schritt.</p>`:''}<h3>Jetzt du</h3><label for="v-own">Schreibe einen eigenen Satz mit „${esc(w.word)}“.</label><textarea id="v-own" rows="3" placeholder="Mein Beispielsatz …"></textarea><details class="v-help"><summary>So überprüfst du deinen Satz</summary><p>Steht das konjugierte Verb im Aussagesatz an zweiter Position? Stimmen Artikel und Fall? Vergleiche dein Satzmuster mit dem Beispiel. Dein eigener Satz wird hier nicht automatisch bewertet.</p></details>${teacherTip('Verändere eine Information im Beispiel: Person, Ort oder Zeit. Lies deinen neuen Satz laut vor.')}<a class="btn secondary" href="#wortschatz/${id}/${w.pos==='Nomen'?0:w.pos==='Verb'?1:2}">Zurück zu den Wortkarten</a>`, '','ANWENDEN');bookFrame(explanation,mq.matches?'':examples,{title:`${l.title} / ${w.word}`,prev:idx?vlink(l,ws[idx-1]):`#wortschatz/${id}/0`,next:idx<19?vlink(l,ws[idx+1]):`#wortschatz/${id}/3`});if(mq.matches)main.querySelector('.spread').insertAdjacentHTML('beforeend',examples);bindVLanguage(l);const own=document.querySelector('#v-own'),storage=`word-draft:${id}:${key}`;if(own){own.value=sessionStorage.getItem(storage)||'';own.oninput=()=>sessionStorage.setItem(storage,own.value);}}
+function wordBook(id,key){const l=lessons.find(x=>x.id===id),w=wordLibrary[key];if(!l||!w||!lessonWords[id]?.includes(key))return missing();vlangSync();level=l.level;const item={...w,key},ws=vwords(l),idx=lessonWords[id].indexOf(key);const explanation=page(`<span class="tape-label">${l.level} · ${w.pos} · Wort ${idx+1}/20</span><h1>${esc(w.word)}</h1>${vlangSelect(l)}${vtranslation(l,item)}<p class="v-definition">${esc(w.meaning)}</p>${wordGrammar(l,w)}`,idx+1,'WORT GENAU');const examples=page(`<span class="step-label">Verstehen & selbst verwenden</span><h2>Ein Wort wird<br>zu deinem Satz.</h2><div class="notebook"><p class="example">${esc(w.example)}</p>${w.example2?`<p class="example">${esc(w.example2)}</p>`:""}</div><h3>Entdecke das Muster</h3><p>${esc(w.pos==='Verb'?w.prep:w.pos==='Nomen'?'Suche das Nomen im Satz. Ist es ein Subjekt, ein Objekt oder Teil einer Orts- oder Zeitangabe?':'Was wird im Beispiel beschrieben? Ersetze das Adjektiv durch sein Gegenteil. Passt der Satz noch?')}</p>${l.level==='B2'?`<p class="v-pattern">Beruflicher Transfer: Verwende „${esc(w.word)}“ in einer Nachricht an dein Team. Begründe deinen Vorschlag und ergänze einen konkreten nächsten Schritt.</p>`:''}<h3>Jetzt du</h3><label for="v-own">Schreibe einen eigenen Satz mit „${esc(w.word)}“.</label><textarea id="v-own" rows="3" placeholder="Mein Beispielsatz …"></textarea><details class="v-help"><summary>So überprüfst du deinen Satz</summary><p>Steht das konjugierte Verb im Aussagesatz an zweiter Position? Stimmen Artikel und Fall? Vergleiche dein Satzmuster mit dem Beispiel. Dein eigener Satz wird hier nicht automatisch bewertet.</p></details>${teacherTip('Verändere eine Information im Beispiel: Person, Ort oder Zeit. Lies deinen neuen Satz laut vor.')}<a class="btn secondary" href="#wortschatz/${id}/${w.pos==='Nomen'?0:w.pos==='Verb'?1:2}">Zurück zu den Wortkarten</a>`, '','ANWENDEN');bookFrame(explanation,mq.matches?'':examples,{title:`${l.title} / ${w.word}`,prev:idx?vlink(l,ws[idx-1]):`#wortschatz/${id}/0`,next:idx<19?vlink(l,ws[idx+1]):`#wortschatz/${id}/3`});if(mq.matches)main.querySelector('.spread').insertAdjacentHTML('beforeend',examples);bindVLanguage(l);const own=document.querySelector('#v-own'),storage=`word-draft:${id}:${key}`;if(own){own.value=sessionStorage.getItem(storage)||'';own.oninput=()=>sessionStorage.setItem(storage,own.value);}}
 const gameState={};
 function gameShell(type,l){return `<div class="v-game" data-game="${type}"><div class="v-game-controls"><label>Schwierigkeit <select id="v-difficulty"><option value="easy">Leichter</option><option value="same" selected>Gleich schwer</option><option value="hard">Schwieriger</option></select></label><button class="btn secondary" id="v-new">Neue Runde ↻</button></div><div id="v-game-body"></div><p id="v-feedback" role="status" aria-live="polite"></p></div>`;}
 /* Prompts for A1/A2 lessons use A1 wording: short main clauses, question words was / wer / wo. */
@@ -641,17 +647,17 @@ const plIsDone=id=>{try{return platformDone.has(id)||!!(plPeek(id)&&plPeek(id).d
 const platformImage=l=>l.id==='kleidung'?'kleidung':l.level==='B2'?'beruf':({einkaufen:'sprechen/markt',termine:'sprechen/arzt',wohnen:'sprechen/umzug',alltag:'sprechen/kueche',gesundheit:'sprechen/arzt',unterwegs:'sprechen/bus',schule:'sprechen/park',planen:'sprechen/kueche',familie:'sprechen/park',freizeit:'sprechen/fitness',amt:'sprechen/amt',feste:'sprechen/geburtstag'})[l.id]||'alltag';
 function platformCourse(selected='A1'){if(!['A1','A2','B1','B2'].includes(selected))selected='A1';level=selected;const ls=lessons.filter(l=>l.level===selected);main.innerHTML=`<section class="pl-course-head"><span class="pl-kicker">${selected==='B2'?'DEUTSCH IM BERUF':'DEUTSCH IM ALLTAG'}</span><h1>${titles[selected]}</h1><p>Wähle dein Niveau und beginne mit einer Situation aus deinem Alltag.</p></section><nav class="pl-levels" aria-label="Sprachniveau">${['A1','A2','B1','B2'].map(k=>`<a href="#lernen/${k}" ${selected===k?'aria-current="page"':''}>${k==='B2'?'B2 Beruf':k}<small>${{A1:'Erste Schritte',A2:'Alltag meistern',B1:'Sicher ausdrücken',B2:'Beruflich handeln'}[k]}</small></a>`).join('')}</nav><div class="pl-section-line"><h2>Dein Lernweg ${selected}</h2><p>${ls.length} Einheiten · Jede Einheit in 7 Lernschritten</p></div><div class="pl-course-list">${ls.map((l,i)=>`<a href="#lektion/${l.id}" class="pl-course-item"><span class="pl-unit-no">${String(i+1).padStart(2,'0')}</span><img src="assets/${platformImage(l)}-klein.webp" alt="" loading="lazy"><div><span class="pl-kicker">${selected} · ${plIsDone(l.id)?'Bearbeitet ✓':'Lektion '+(i+1)}</span><h2>${esc(l.title)}</h2><p>${esc(l.goal)}</p><small>20 Lernwörter · Grammatik · Dialog · Übungen · PDF</small></div><b>Lektion öffnen</b></a>`).join('')}</div><aside class="pl-note"><b>In deinem Tempo.</b> Bearbeite den Lernweg der Reihe nach oder öffne ein Thema direkt. Die Niveaus sind eine Orientierung, kein Einstufungstest.</aside>`;}
 bookFrame=function(left,right,{title,prev,next}={}){main.innerHTML=`<div class="book-top"><span class="pl-kicker">${title||'Wortschatz'}</span><a href="#themen">Themenübersicht</a></div><div class="pl-workspace spread">${left}${right}</div><nav class="pl-bottom-nav" aria-label="Lernschritte">${prev?`<a class="btn secondary" href="${prev}">← Zurück</a>`:'<span></span>'}${next?`<a class="btn" href="${next}">Weiter →</a>`:''}</nav>`;};
-function platformAudio(id){const a=document.querySelector('#example-audio'),s=document.querySelector('#audio-language');if(!a)return;function change(k){language=k;s.value=k;a.pause();a.src=exampleAudioSrc(id,k);a.playbackRate=Number(document.querySelector('#audio-rate').value);const t=document.querySelector('#spoken-text');t.textContent=spokenExamples[id][k];t.lang=k;t.dir=['ar','fa'].includes(k)?'rtl':'ltr';document.querySelector('#audio-status').textContent=exampleAudioLabel(k);}s.onchange=()=>change(s.value);document.querySelector('#audio-rate').onchange=e=>a.playbackRate=Number(e.target.value);document.querySelector('#audio-german').onclick=()=>{change('de');a.play().catch(e=>{const ex=(lessons.find(x=>x.id===id)||{}).example;if(!(e&&e.name==='NotAllowedError')&&ex&&window.DM&&DM.speak){document.querySelector('#audio-status').textContent='Vorgelesen mit der Stimme deines Geräts.';DM.speak(ex);}else document.querySelector('#audio-status').textContent='Bitte starte das Audio über die Wiedergabetaste.';});};a.onerror=()=>{document.querySelector('#audio-status').textContent=language==='de'?'Tippe auf „Deutsch hören“ – die Stimme deines Geräts liest vor.':'In dieser Sprache gibt es nur den Text. Die Aufnahme gibt es auf Deutsch.';};}
+function platformAudio(id){const a=document.querySelector('#example-audio'),s=document.querySelector('#audio-language');if(!a)return;s.onchange=()=>{const k=s.value,t=document.querySelector('#spoken-tr');language=k;audioLangByHand=true;t.textContent=audioTr(id,k);t.lang=k;t.dir=['ar','fa'].includes(k)?'rtl':'ltr';document.querySelector('#audio-status').textContent=exampleAudioLabel(k);};document.querySelector('#audio-rate').onchange=e=>a.playbackRate=Number(e.target.value);document.querySelector('#audio-german').onclick=()=>{a.playbackRate=Number(document.querySelector('#audio-rate').value);a.play().catch(e=>{const ex=(lessons.find(x=>x.id===id)||{}).example;if(!(e&&e.name==='NotAllowedError')&&ex&&window.DM&&DM.speak){document.querySelector('#audio-status').textContent='Vorgelesen mit der Stimme deines Geräts.';DM.speak(ex);}else document.querySelector('#audio-status').textContent='Bitte starte das Audio über die Wiedergabetaste.';});};a.onerror=()=>{document.querySelector('#audio-status').textContent='Tippe auf „Deutsch hören“ – die Stimme deines Geräts liest vor.';};}
 function platformChecks(u){return `<form id="pl-reading-check">${u.checks.map((q,i)=>`<fieldset><legend>${i+1}. ${esc(q.q)}</legend>${vshuffle(q.options.map((t,j)=>({t,j}))).map(({t,j})=>`<label class="option"><input type="radio" name="read${i}" value="${j}"><span>${esc(t)}</span></label>`).join('')}<p id="pl-read-${i}" class="feedback"></p></fieldset>`).join('')}<button class="btn">Antworten prüfen</button><p id="pl-reading-result" role="status"></p></form>`;}
 function platformBindChecks(u,id){const form=document.querySelector('#pl-reading-check'),les=lessons.find(x=>x.id===id)||{},ctx=u.dialogue.map(([who,t])=>who+': '+t).join('\n');
 /* silent = show saved answers again after a reload (no new notebook entries) */
 const evaluate=silent=>{const f=new FormData(form);let score=0,filled=0;const ans=u.checks.map((q,i)=>f.get('read'+i));u.checks.forEach((q,i)=>{const a=ans[i],ok=a!==null&&Number(a)===q.answer,t=document.querySelector('#pl-read-'+i);if(a!==null)filled++;if(ok)score++;t.className='feedback '+(ok?'good':'bad');t.textContent=a===null?'Wähle eine Antwort.':`${ok?'Richtig.':'Noch nicht richtig.'} ${q.why}`;if(!silent&&a!==null&&!ok&&window.DMFehler)DMFehler.add({q:q.q,a:q.options[q.answer],src:'Lektion: '+(les.title||id),level:les.level,hint:q.why,opts:q.options,ctx});});document.querySelector('#pl-reading-result').textContent=`${score} von ${u.checks.length} richtig. Lies die Erklärungen und versuche es noch einmal.`;return{ans,filled};};
 form.onsubmit=e=>{e.preventDefault();const res=evaluate(false),st=plStore(id);if(st){st.checks={ans:res.ans,checked:true};plSave();if(res.filled===u.checks.length)plStepDone(id,3);}};
 const saved=plPeek(id)&&plPeek(id).checks;if(saved&&Array.isArray(saved.ans)){saved.ans.forEach((v,i)=>{const b=v===null?null:form.querySelector('input[name="read'+i+'"][value="'+Number(v)+'"]');if(b)b.checked=true;});if(saved.checked)evaluate(true);}}
-function platformLesson(id,raw=0){const l=lessons.find(x=>x.id===id),u=platformUnits[id];if(!l||!u)return missing();level=l.level;const step=Math.max(0,Math.min(6,Number(raw)||0));if(step<3)plStepDone(id,step);const stepsDone=(plPeek(id)&&plPeek(id).steps)||{},next=lessons.filter(x=>x.level===l.level)[lessons.filter(x=>x.level===l.level).indexOf(l)+1];const body=[
+function platformLesson(id,raw=0){const l=lessons.find(x=>x.id===id),u=platformUnits[id];if(!l||!u)return missing();level=l.level;vlangSync();const ruleTr=lowLevel(l)&&vocabLanguage!=='de'?(ruleHelp[id]||{})[vocabLanguage]||'':'';const step=Math.max(0,Math.min(6,Number(raw)||0));if(step<3)plStepDone(id,step);const stepsDone=(plPeek(id)&&plPeek(id).steps)||{},next=lessons.filter(x=>x.level===l.level)[lessons.filter(x=>x.level===l.level).indexOf(l)+1];const body=[
 ()=>`<div class="pl-scene"><img src="assets/${platformImage(l)}.webp" alt="Bild zum Thema ${esc(l.title)}"><div><span class="pl-kicker">STELL DIR VOR …</span><h2>Du bist dran.</h2><p>${esc(u.scene)}</p><div class="pl-prompt"><b>Bevor du anfängst</b><p>${esc(u.warm)}</p></div></div></div><section class="pl-panel"><h2>Das kannst du danach</h2><p>${esc(l.goal)}</p><ul><li>20 passende Wörter verstehen und im Satz verwenden.</li><li>Die Grammatik anhand von Beispielen erklären.</li><li>Die Situation mit eigenen Worten bewältigen.</li></ul></section>`,
 ()=>`${vlangSelect(l)}<p>Öffne eine Wortkarte für Beispiele, Formen und Satzmuster. Lerne Nomen immer mit Artikel und Plural.</p>${['Nomen','Verb','Adjektiv'].map(pos=>`<section class="pl-vocab-group"><h2>${{Nomen:'Nomen · Menschen & Dinge',Verb:'Verben · Was passiert?',Adjektiv:'Adjektive · Wie ist etwas?'}[pos]}</h2><div class="v-grid">${vwords(l).filter(w=>w.pos===pos).map(w=>vcard(l,w)).join('')}</div></section>`).join('')}${platformGames(id)}`,
-()=>`<div class="pl-rule-summary"><span class="pl-kicker">DIE KURZREGEL</span><p>${esc(l.rule)}</p>${lowLevel(l)?`<label for="pl-rule-lang">Kurzregel übersetzen <select id="pl-rule-lang">${Object.entries(vocabLanguages).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><p id="pl-rule-translation" aria-live="polite"></p>`:''}</div>${u.grammar.map(([h,t,ex,kurz],i)=>ex?`<section class="pl-grammar pl-grammar-kurz"><span>0${i+1}</span><div><h2>${esc(h)}</h2><p class="pl-g-ex">${ex.split(' · ').map(e=>`<mark>${esc(e)}</mark>`).join('<br>')}</p><p class="pl-g-rule">${esc(kurz)}</p><details class="pl-g-more"><summary>Mehr Erklärung</summary><p>${esc(t)}</p></details></div></section>`:`<section class="pl-grammar"><span>0${i+1}</span><div><h2>${esc(h)}</h2><p>${esc(t)}</p></div></section>`).join('')}<section class="pl-error"><h3>Ein typischer Fehler</h3><p><small>Noch nicht richtig</small><s>${esc(u.mistake[0])}</s></p><p><small>So passt es</small><strong>${esc(u.mistake[1])}</strong></p><p>${esc(u.mistake[2])}</p></section><section class="pl-panel"><h3>Verben genauer ansehen</h3><p>Konjugation, Präpositionen und Beispiele:</p><div class="pl-game-links">${vwords(l).filter(w=>w.pos==='Verb').map(w=>`<a href="${vlink(l,w)}">${esc(w.word)}</a>`).join('')}</div></section>`,
+()=>`<div class="pl-rule-summary"><span class="pl-kicker">DIE KURZREGEL</span><p>${esc(l.rule)}</p>${lowLevel(l)?`<label for="pl-rule-lang">Kurzregel übersetzen <select id="pl-rule-lang">${Object.entries(vocabLanguages).map(([k,v])=>`<option value="${k}"${k===(ruleTr?vocabLanguage:'de')?' selected':''}>${v}</option>`).join('')}</select></label><p id="pl-rule-translation" aria-live="polite"${ruleTr?` lang="${vocabLanguage}" dir="${['ar','fa'].includes(vocabLanguage)?'rtl':'ltr'}"`:''}>${esc(ruleTr)}</p>`:''}</div>${u.grammar.map(([h,t,ex,kurz],i)=>ex?`<section class="pl-grammar pl-grammar-kurz"><span>0${i+1}</span><div><h2>${esc(h)}</h2><p class="pl-g-ex">${ex.split(' · ').map(e=>`<mark>${esc(e)}</mark>`).join('<br>')}</p><p class="pl-g-rule">${esc(kurz)}</p><details class="pl-g-more"><summary>Mehr Erklärung</summary><p>${esc(t)}</p></details></div></section>`:`<section class="pl-grammar"><span>0${i+1}</span><div><h2>${esc(h)}</h2><p>${esc(t)}</p></div></section>`).join('')}<section class="pl-error"><h3>Ein typischer Fehler</h3><p><small>Noch nicht richtig</small><s>${esc(u.mistake[0])}</s></p><p><small>So passt es</small><strong>${esc(u.mistake[1])}</strong></p><p>${esc(u.mistake[2])}</p></section><section class="pl-panel"><h3>Verben genauer ansehen</h3><p>Konjugation, Präpositionen und Beispiele:</p><div class="pl-game-links">${vwords(l).filter(w=>w.pos==='Verb').map(w=>`<a href="${vlink(l,w)}">${esc(w.word)}</a>`).join('')}</div></section>`,
 ()=>`<section class="pl-panel"><span class="pl-kicker">LESEN MIT VERTEILTEN ROLLEN</span><h2>Ein Gespräch aus dem Alltag</h2><p class="pl-dlg-bar"><button type="button" class="dm-btn pl-dlg-all" data-dlg-all aria-pressed="false"><span aria-hidden="true">▶</span> Ganzes Gespräch anhören</button> <small class="dm-small">🎙 Gesprochen mit KI-Stimmen.</small></p><div class="pl-dialogue" data-dlg="${esc(id)}">${u.dialogue.map(([who,t],i)=>`<div class="pl-line ${i%2?'pl-reply':''}"><b>${esc(who)}</b><p>${esc(t)}</p><button type="button" class="pl-say" data-dlg-i="${i}" data-say="${esc(t)}" aria-label="Anhören: ${esc(who)}"><span aria-hidden="true">🔊</span></button></div>`).join('')}</div><p>Lies beide Rollen laut. Verändere danach eine Information.</p></section><section class="pl-panel"><h2>Hast du alles verstanden?</h2>${platformChecks(u)}</section><section class="pl-panel"><h2>Beispiele hören</h2><p>Höre die Beispielsätze dieser Lektion und sprich sie nach.</p>${audioPanel(id)}</section>`,
 ()=>`<section class="pl-panel"><h2>Aus Verstehen wird Können.</h2><p>Wähle eine Schwierigkeit. „Andere Übung“ stellt eine neue Runde zusammen.</p><div class="pl-reading-context"><b>Deine aktuelle Situation</b><p>${esc(currentPractice(id).text)}</p></div>${quiz(l.questions,id)}</section>${platformGames(id)}`,
 ()=>`<section class="pl-panel"><h2>Jetzt ist es deine Geschichte.</h2><p>Nutze Wörter und Grammatik aus dieser Lektion. Du kannst zuerst sprechen und danach schreiben.</p><div class="practice-switch"><label for="pl-task-level">Schwierigkeit <select id="pl-task-level"><option value="easy">Leichter</option><option value="same" selected>Gleich schwer</option><option value="hard">Schwieriger</option></select></label><button class="btn secondary" id="pl-new-task">Andere Aufgabe</button></div><div class="pl-prompt" id="pl-task"></div><label for="draft">Deine Notizen oder dein Text</label><textarea id="draft" rows="8" placeholder="Meine Sätze …">${esc(platformDrafts.get(id)??(plPeek(id)&&plPeek(id).draft)??'')}</textarea><p class="muted">Dein Text bleibt auf diesem Gerät gespeichert. Du kannst ihn auch als PDF herunterladen.</p><button class="btn secondary" id="save-text">Meinen Text als PDF speichern</button><h3>Überprüfe dich selbst</h3>${['Ich habe die Aufgabe beantwortet.','Meine Verben passen zur Person.','Ich habe Wörter aus der Lektion verwendet.','Ich kann meine Sätze verständlich vorlesen.'].map(t=>`<label class="check"><input type="checkbox">${t}</label>`).join('')}<p class="muted">Vergleiche deinen Text mit Beispielen und überarbeite ihn mit der Checkliste. Freie Texte und Aussprache werden hier nicht automatisch bewertet.</p></section>`,
@@ -663,7 +669,7 @@ if(step===1)bindVLanguage(l);
 if(step===2&&lowLevel(l))document.querySelector('#pl-rule-lang').onchange=e=>{const t=document.querySelector('#pl-rule-translation'),k=e.target.value;t.textContent=k==='de'?'':ruleHelp[id][k];t.lang=k;t.dir=['ar','fa'].includes(k)?'rtl':'ltr';};
 if(step===3){platformBindChecks(u,id);platformAudio(id);}if(step===4)bindQuiz(l.questions,id);
 if(step===5){let n=0;const set=()=>{const d=document.querySelector('#pl-task-level').value;document.querySelector('#pl-task').innerHTML=`<b>Deine Aufgabe</b><p>${esc(u.missions[n])}</p><p>${d==='easy'?'Formuliere 2–3 kurze Sätze. Du darfst Wörter und Beispiele nachschlagen.':d==='hard'?'Formuliere 6–8 zusammenhängende Sätze. Begründe deine Aussage und ergänze eine Rückfrage.':'Formuliere 4–5 Sätze mit einem eigenen Detail.'}</p>`;};set();document.querySelector('#pl-task-level').onchange=set;document.querySelector('#pl-new-task').onclick=()=>{n=(n+1)%u.missions.length;set();};document.querySelector('#draft').oninput=e=>{platformDrafts.set(id,e.target.value);const st=plStore(id);if(st){st.draft=e.target.value.slice(0,6000);if(e.target.value.trim()){st.steps=st.steps||{};st.steps[5]=st.steps[5]||Date.now();}plSaveSoon();}};document.querySelector('#save-text').onclick=()=>textPDF(document.querySelector('#draft').value,l.title);}
-if(step===6)document.querySelector('#pl-complete').onclick=e=>{platformDone.add(id);const st=plStore(id);if(st){st.done=st.done||Date.now();st.steps=st.steps||{};st.steps[6]=st.steps[6]||Date.now();plSave();}e.target.textContent='Als bearbeitet markiert ✓';document.querySelector('#pl-done-status').textContent='Geschafft! Dein Fortschritt bleibt auf diesem Gerät gespeichert.';};}
+if(step===6)document.querySelector('#pl-complete').onclick=e=>{platformDone.add(id);const st=plStore(id);if(st){st.done=st.done||Date.now();st.steps=st.steps||{};st.steps[6]=st.steps[6]||Date.now();plSave();}try{window.DMKurs&&DMKurs.complete('lektion/'+id);}catch{/* the course is optional here */}e.target.textContent='Als bearbeitet markiert ✓';document.querySelector('#pl-done-status').textContent='Geschafft! Dein Fortschritt bleibt auf diesem Gerät gespeichert.';};}
 function platformGames(id){return `<div class="pl-game-links"><a href="#wortschatz/${id}/3">Lernkarten</a><a href="#wortschatz/${id}/4">Bild & Wort</a><a href="#wortschatz/${id}/5">Satzbausteine</a></div>`;}
 const platformOldLid=lidHome;lidHome=function(){platformOldLid();const v=main.querySelector('.lid-course-video');if(v){const wrap=document.createElement('details');wrap.className='pl-panel';wrap.innerHTML='<summary>Videos zum Orientierungskurs ansehen</summary>';v.replaceWith(wrap);wrap.append(v);main.querySelector('.lid-games')?.after(wrap);}const h=main.querySelector('h1');if(h)h.textContent='Deutschland verstehen.';main.querySelector('.lid-games').insertAdjacentHTML('beforebegin',lidMaterialsSection());lidBindMaterials();};
 // routes: only the dispatch in site.js (LEGACY)
@@ -1937,17 +1943,17 @@ try {
     { id: 'lid', icon: '🇩🇪', t: 'Test „Leben in Deutschland“', d: 'Prüfungsfragen, Geschichte und Staat – spielerisch wiederholen.' }
   ];
   const catOf = g => g.cat || 'basis';
-  const card = (g, s) => `<a class="sp-card" href="#spiele/${g.id}"><span class="sp-ic" aria-hidden="true">${g.icon}</span><span class="sp-t"><b>${esc(g.title)}</b><span>${esc(g.desc)}</span><small>${esc(g.level || '')}${s[g.id]?.best != null ? ` · Rekord: ${s[g.id].best}` : ''}</small></span></a>`;
-  const BILD = '<a class="sp-card" href="#bild"><span class="sp-ic" aria-hidden="true">🖼</span><span class="sp-t"><b>Bild beschreiben</b><span>Endungen und Relativsätze an Bildern – wie im DTZ.</span><small>A2–B1</small></span></a>';
+  const card = (g, s) => `<a class="sp-card" href="/spiele/${g.id}/"><span class="sp-ic" aria-hidden="true">${g.icon}</span><span class="sp-t"><b>${esc(g.title)}</b><span>${esc(g.desc)}</span><small>${esc(g.level || '')}${s[g.id]?.best != null ? ` · Rekord: ${Number(s[g.id].best) || 0}` : ''}</small></span></a>`;
+  const BILD = '<a class="sp-card" href="/bild/"><span class="sp-ic" aria-hidden="true">🖼</span><span class="sp-t"><b>Bild beschreiben</b><span>Endungen und Relativsätze an Bildern – wie im DTZ.</span><small>A2–B1</small></span></a>';
 
   /* level filter of the game list: starts with the learner's own level (A0 = A1) */
   const LV = ['A1', 'A2', 'B1', 'B2'];
   let levelPick = null, allOpen = false;
   /* #spiele first screen: three big choices; the full list (all categories, level filter) folds into "Alle Spiele" */
   const BIG = [
-    ['lino', '#spiele/lino', '🏃', 'Lino läuft', 'Laufen, springen, Deutsch lernen'],
-    ['mikula', '#spiele/mikula', '🧔', 'Mikula sucht den Weg', 'Abenteuer in deutschen Städten'],
-    ['karteikarten', '#spiele/karteikarten', '🃏', 'Wörter wischen', 'Karteikarten A1–C1 mit Wiederholung'],   // 'Der, die, das' moved to "Alle Spiele" (2026-12-18)
+    ['lino', '/spiele/lino/', '🏃', 'Lino läuft', 'Laufen, springen, Deutsch lernen'],
+    ['mikula', '/spiele/mikula/', '🧔', 'Mikula sucht den Weg', 'Abenteuer in deutschen Städten'],
+    ['karteikarten', '/spiele/karteikarten/', '🃏', 'Wörter wischen', 'Karteikarten A1–C1 mit Wiederholung'],   // 'Der, die, das' moved to "Alle Spiele" (2026-12-18)
     ['challenge', '#challenge/start', '⚡', 'Tages-Challenge', '10 Aufgaben, 3 Minuten – jeden Tag neu'],
     ['kahoot', '#kahoot', '🎲', 'Gemeinsam spielen', 'Für den Kurs oder zu Hause – mit Freunden spielen']   // Kahoot quizzes (not a registered game)
   ];
@@ -2985,7 +2991,7 @@ try {
     },
     learned() {
       try {
-        return (state() || {}).learned || 0;
+        return Number((state() || {}).learned) || 0;
       } catch {
         return 0;
       }
@@ -3272,7 +3278,7 @@ try {
         ${Object.entries(groups)
           .map(
             ([src, list]) =>
-              `<section class="fh-group"><h3>${esc(src)} <small>(${list.length})</small></h3><ul>${list.map((o) => `<li data-id="${o.id}"><div><p class="fh-q">${esc(o.q || (o.listen ? "🔊 " + o.listen : "Was ist das?"))}</p><p class="fh-a">✓ ${esc(o.a)}</p><p class="dm-small">Fach ${o.box || 1} · ${whenText(o)}</p></div><button type="button" class="fh-del" data-del="${o.id}" aria-label="Löschen: ${esc(o.a)}"><span aria-hidden="true">🗑</span><span class="fh-del-t">Löschen</span></button></li>`).join("")}</ul></section>`,
+              `<section class="fh-group"><h3>${esc(src)} <small>(${list.length})</small></h3><ul>${list.map((o) => `<li data-id="${esc(o.id)}"><div><p class="fh-q">${esc(o.q || (o.listen ? "🔊 " + o.listen : "Was ist das?"))}</p><p class="fh-a">✓ ${esc(o.a)}</p><p class="dm-small">Fach ${Number(o.box) || 1} · ${whenText(o)}</p></div><button type="button" class="fh-del" data-del="${esc(o.id)}" aria-label="Löschen: ${esc(o.a)}"><span aria-hidden="true">🗑</span><span class="fh-del-t">Löschen</span></button></li>`).join("")}</ul></section>`,
           )
           .join("")}
       </details>
@@ -3307,7 +3313,7 @@ try {
       `${crumbs()}<div class="fh-top"><span>${i + 1} / ${cards.length}</span><div class="fh-bar"><i style="width:${(i / cards.length) * 100}%"></i></div><a href="#fehler" class="fh-quit" id="fh-quit">Beenden</a></div>`;
     const prompt = (
       it,
-    ) => `<p class="fh-src"><span class="dm-tag">${esc(it.src)}</span> <span class="dm-small">Fach ${it.box || 1}</span></p>
+    ) => `<p class="fh-src"><span class="dm-tag">${esc(it.src)}</span> <span class="dm-small">Fach ${Number(it.box) || 1}</span></p>
       ${it.ctx ? `<details class="fh-ctx"><summary>Text lesen</summary><p>${esc(it.ctx)}</p></details>` : ""}
       ${it.img ? `<img class="fh-img" src="${esc(it.img)}" alt="" onerror="this.remove()">` : ""}
       ${it.listen ? `<p><button type="button" class="dm-btn dm-btn-quiet fh-listen"><span aria-hidden="true">🔊</span> Anhören${tr("listen")}</button></p>` : ""}
@@ -4275,6 +4281,8 @@ try {
      levels           – ['A0','A1','A2','B1','B2']
      t(key, vars)     – UI string in the learner's language (fallback German)
    A step counts as done when its route was open for 45 s (visible tab) or the learner went one level deeper inside it.
+   Exception (EXPLICIT): lessons (7 steps) and practice exams only count when their own page calls complete() –
+   "Fertig ✓" in the last lesson step (platform.js) or a handed-in exam (simulation.js).
    The review step (#fehler) appears once per unit: it is ticked off for the first unit whose other steps are all done. */
 (function () {
   "use strict";
@@ -4282,6 +4290,7 @@ try {
   const LEVELS = ["A0", "A1", "A2", "B1", "B2"];
   const DWELL = 45000,
     DWELL_REVIEW = 15000;
+  const EXPLICIT = /^(lektion|simulation)\//;
   const EXAMS = {
     A2: [["Probeprüfung DTZ", "#simulation/dtz"]],
     B1: [
@@ -4812,8 +4821,10 @@ try {
       d[s.key] = now;
     });
     save();
-    // short confirmation so learners see that the step was saved ("✓ gespeichert – Schritt 3 von 19")
-    const s0 = c[0],
+    // short confirmation so learners see that the step was saved ("✓ gespeichert – Schritt 3 von 19");
+    // a step that belongs to several courses is confirmed for the learner's own course
+    const mine = (DM.store && DM.store.level) || "",
+      s0 = c.find((s) => s.key.split(":")[0] === mine) || c[c.length - 1], // no level chosen: the highest course (lesson 1 = A1, not the A0 preview)
       lv = s0.key.split(":")[0];
     const info = { lv, no: s0.no, total: flat(lv).length };
     if (!quiet) savedToast(info);
@@ -4857,7 +4868,7 @@ try {
     if (cur.visible) cur.acc += Math.min(now - cur.last, 5000); // cap: sleeping tabs must not count
     cur.last = now;
     cur.visible = document.visibilityState !== "hidden";
-    if (cur.credited) return;
+    if (cur.credited || EXPLICIT.test(cur.route)) return;
     const c = candidates(cur.route);
     if (!c.length) {
       stopTick();
@@ -4877,7 +4888,7 @@ try {
     if (cur && cur.route === route) return;
     if (cur) {
       flush();
-      if (!cur.credited && route.indexOf(cur.route + "/") === 0)
+      if (!cur.credited && !EXPLICIT.test(cur.route) && route.indexOf(cur.route + "/") === 0)
         credit(cur.route); // went one level deeper inside the step
     }
     stopTick();
@@ -4888,7 +4899,7 @@ try {
       visible: document.visibilityState !== "hidden",
       credited: false,
     };
-    if (route && candidates(route).length) tick = setInterval(flush, 1000);
+    if (route && !EXPLICIT.test(route) && candidates(route).length) tick = setInterval(flush, 1000);
   }
   document.addEventListener("visibilitychange", flush);
   window.addEventListener("pagehide", flush);
@@ -4955,16 +4966,17 @@ try {
   };
 
   function overview() {
-    const mine = (DM.store && DM.store.level) || "",
-      test = state().test;
+    const test = state().test,
+      own = (DM.store && DM.store.level) || "",
+      mine = own || (test && LEVELS.includes(test.level) ? test.level : ""); // no course opened yet: use the test result
     const has = (lv) => DM.kurs && DM.kurs[lv];
     const big = (href, ico, b, sub, cls) =>
       `<li><a class="ku-pick${cls ? " " + cls : ""}" href="${href}"><span class="ku-pick-ic" aria-hidden="true">${ico}</span><span><b>${b}</b><small>${sub}</small></span><span class="ku-level-go" aria-hidden="true">▶</span></a></li>`;
     const picks = [
       mine && has(mine)
-        ? big(`#kurs/${mine}`, "▶", `Mein Kurs ${mine}`, esc(DM.kurs[mine].title), "is-mine")
+        ? big(`#kurs/${mine}`, "▶", `Mein Kurs ${mine}`, own ? esc(DM.kurs[mine].title) : "Dein Testergebnis", "is-mine")
         : has("A0") ? big("#kurs/A0", "🌱", "Ich fange ganz neu an", "Kurs A0 – Alphabet, Zahlen, erste Wörter", "is-mine") : big("#kurs/A1", "🌱", "Ich fange neu an", "Kurs A1 – Schritt für Schritt", "is-mine"),
-      has("A0") && has("A1") && mine !== "A1" ? big("#kurs/A1", "📗", "Ich kann schon ein bisschen", "Kurs A1 – Schritt für Schritt") : "",
+      has("A0") && has("A1") && (!mine || mine === "A0") ? big("#kurs/A1", "📗", "Ich kann schon ein bisschen", "Kurs A1 – Schritt für Schritt") : "",
       big("#einstufung", "🎯", "Niveau testen", "Einstufungstest – 5 Minuten"),
     ].join("");
     page(`${lvBar(mine)}${crumbs([["Kurs"]])}
@@ -5206,6 +5218,25 @@ try {
     stopped: false,
   });
   let T = fresh();
+  /* a running test survives a reload (phones drop background tabs, e.g. after a call) – this browser tab only */
+  const TKEY = "dm-einstufung";
+  const keepTest = () => {
+    try {
+      if (T.phase === "q") sessionStorage.setItem(TKEY, JSON.stringify(T));
+      else sessionStorage.removeItem(TKEY);
+    } catch {
+      /* private mode */
+    }
+  };
+  const resumeTest = () => {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(TKEY) || "null");
+      if (s && s.phase === "q" && Array.isArray(s.ans) && s.i === s.ans.length && s.i < ITEMS.length)
+        T = Object.assign(fresh(), { phase: "q", i: s.i, ans: s.ans.map(Boolean) });
+    } catch {
+      /* start again */
+    }
+  };
 
   /* scores: { A1: 3, A2: 1 } (only levels that were asked). A level is passed with 3 of 4;
      2 of 4 still counts if the next level is passed with 3 of 4 (one slip should not send somebody back to the start). */
@@ -5274,6 +5305,7 @@ try {
   }
   const testHead = () => `${crumbs([["Kurs", "#kurs"], ["Einstufungstest"]])}`;
   function drawTest() {
+    keepTest();
     if (T.phase === "start") {
       const last = state().test;
       page(
@@ -5406,6 +5438,7 @@ try {
   };
   DM.routes.einstufung = () => {
     if (T.phase === "result") T = fresh();
+    if (T.phase === "start") resumeTest();
     drawTest();
   };
 
@@ -5484,16 +5517,16 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261223a"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261216a",
-    "hoeren-extra.js?v=20261217hu"
+    "hoeren-data.js?v=20261225a",
+    "hoeren-extra.js?v=20261225s"
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
-    "lesebuch.js?v=20261219e"
+    "lesebuch.js?v=20261225f"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261222c",
-    "erste-schritte.js?v=20261222c"
+    "erste-schritte.js?v=20261225b"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -5516,16 +5549,16 @@ window.DMLazy = (() => {
     "lid-warum.js?v=20261111m"
   ],
   "muster": [
-    "muster-data.js?v=20261215mt5"
+    "muster-data.js?v=20261225a"
   ],
   "fakten": [
-    "pruefung-fakten.js?v=20261217sd"
+    "pruefung-fakten.js?v=20261225s"
   ],
   "b230": [
     "b2-30.js?v=20261113g2"
   ],
   "b2t": [
-    "sprachbausteine-data.js?v=20261117y",
+    "sprachbausteine-data.js?v=20261225a",
     "telc-b2-sprechen-data.js?v=20261217a",
     "b2-training.js?v=20261117z"
   ],
@@ -5552,17 +5585,17 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261222k"
+    "simulation.js?v=20261225s"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
-    "lid-trainer.js?v=20261222a"
+    "lid-trainer.js?v=20261225a"
   ],
   "witz": [
     "witz.js?v=20261211kz1"
   ],
   "mikula": [
-    "mikula.js?v=20261211kz1"
+    "mikula.js?v=20261225a"
   ],
   "mikulab": [
     "mikula-buch.js?v=20261107d"
@@ -5571,7 +5604,7 @@ window.DMLazy = (() => {
     "dtz30.js?v=20261112a"
   ],
   "lieder": [
-    "lieder-data.js?v=20261222i"
+    "lieder-data.js?v=20261225a"
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",
@@ -5586,10 +5619,10 @@ window.DMLazy = (() => {
     "verbliste.js?v=20261222k"
   ],
   "suche": [
-    "suche.js?v=20261222k"
+    "suche.js?v=20261225a"
   ],
   "vdata": [
-    "vocab-data.js?v=20261222q",
+    "vocab-data.js?v=20261225a",
     "lid-data.js?v=20261218p",
     "ukrainian.js?v=20261218p"
   ],
@@ -5606,12 +5639,12 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261222c",
-    "ui-i18n-rows.js?v=20261222c"
+    "home-i18n-more.js?v=20261225f",
+    "ui-i18n-rows.js?v=20261225f"
   ],
   "mini": [
-    "mini-data.js?v=20261222k",
-    "mini.js?v=20261222k"
+    "mini-data.js?v=20261225c",
+    "mini.js?v=20261225a"
   ],
   "berufe": [
     "berufe-data.js?v=20261126b",
@@ -5978,7 +6011,7 @@ try {
       tile_exam: "Prüfung",
       tile_exam_s: "DTZ · telc · Beruf · Einbürgerung",
       tile_read: "Lesen",
-      tile_read_s: "8 Bücher mit Geschichten",
+      tile_read_s: "12 Bücher mit Geschichten",
       change_lv: "Niveau ändern",
       errors_l: "Meine Fehler wiederholen",
       errors_n: "{n} Fehler wiederholen",
@@ -7016,6 +7049,8 @@ try {
     el.removeAttribute('data-i18n');
     el.textContent = tr('course_of', 'Kurs {lv}: Schritt {n} von {total}').replace('{lv}', lv).replace('{n}', Math.min((c.done || 0) + 1, c.total || 1)).replace('{total}', c.total || '');
   }
+  // link to the 30-day DTZ plan: shows the next day once the learner has ticked one off
+  const planText = s => { const d = (s && s.done) || {}; if (!Object.keys(d).length) return 'Neu hier? 30-Tage-Plan'; let n = 1; while (n <= 30 && d[n]) n++; return n > 30 ? '30-Tage-Plan ✓' : `30-Tage-Plan: weiter mit Tag ${n}`; };
   /* ONE "today" block under the tiles (one button + at most one small link). Priority: due mistakes > 3 daily questions > continue. × hides it until tomorrow. */
   const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   function homeToday() {
@@ -7064,7 +7099,7 @@ try {
     ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
     ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
     ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Beruf · Einbürgerung'],
-    ['read', '/lesen/', 'buecher', 'Lesen', '8 Bücher mit Geschichten']
+    ['read', '/lesen/', 'buecher', 'Lesen', '12 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
   function homeStand() {
@@ -7083,7 +7118,7 @@ try {
     <nav class="dm-tiles" aria-labelledby="dm-tiles-h" data-i18n-dir><h2 id="dm-tiles-h" class="dm-vh" data-i18n="tiles_h">Was möchtest du machen?</h2><ul>${tiles}</ul></nav>
     <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="/lieder/">Alle Lieder</a></p>
     ${homeToday()}
-    <p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>
+    ${mem.kurs && mem.kurs.test && mem.kurs.test.level ? '' : `<p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>`}
     ${langRow()}
     <a class="dm-htrust" href="#ueber-mich"><img src="assets/dennis-112.webp" alt="Dennis Prudnikau" width="56" height="56" loading="lazy"><span>Dennis – Deutschlehrer, DTZ- und telc-Prüfer · <b>Über mich →</b></span></a>
     <p class="small dm-byline">Von <a href="#ueber-mich">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer${homeStand()}</p>
@@ -7209,7 +7244,7 @@ try {
   }
 
   /* ---------- Lernstand sichern (alles lokal, nichts wird gesendet) ---------- */
-  const SAVE_KEYS = ['dmd.v1', 'dmd.lang', 'dm-challenge', 'dm-spiele', 'dm-nid', 'dm-mikula', 'dm-lino', 'dmd.vlang', 'dmd.eslang'];
+  const SAVE_KEYS = ['dmd.v1', 'dmd.lang', 'dm-challenge', 'dm-spiele', 'dm-tagesmix', 'dm-nid', 'dm-mikula', 'dm-lino', 'dmd.vlang', 'dmd.eslang'];
   const b64enc = t => btoa(unescape(encodeURIComponent(t)));
   const b64dec = t => decodeURIComponent(escape(atob(t)));
   function stateBundle() {
@@ -7223,6 +7258,24 @@ try {
     if (!('download' in a)) a.target = '_blank'; // old iOS: opens the file in a new tab instead
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 60000);
   }
+  const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  // "only what is missing": fills empty values ('', null, undefined) of a from b, at every depth; existing entries win
+  const fillIn = (a, b) => { Object.keys(b).forEach(k => { if (a[k] === undefined || a[k] === null || a[k] === '') a[k] = b[k]; else if (isObj(a[k]) && isObj(b[k])) fillIn(a[k], b[k]); }); return a; };
+  // game records: like fillIn, but of two numbers the higher one stays (best, plays, points …)
+  const bestOf = (a, b) => { Object.keys(b).forEach(k => { if (a[k] === undefined || a[k] === null) a[k] = b[k]; else if (isObj(a[k]) && isObj(b[k])) bestOf(a[k], b[k]); else if (typeof a[k] === 'number' && typeof b[k] === 'number') a[k] = Math.max(a[k], b[k]); }); return a; };
+  // daily series (Tages-Challenge, B2-Tagesmix): the running series belongs to the device with the later day
+  const seriesOf = (a, b) => {
+    const newer = String(b.last || '') > String(a.last || ''), last = newer ? b.last : a.last, day = newer ? b.day : a.day;
+    const streak = b.last === a.last ? Math.max(a.streak || 0, b.streak || 0) : newer ? b.streak : a.streak;
+    const dates = [...new Set([...(a.doneDates || []), ...(b.doneDates || [])])].sort().slice(-30);
+    bestOf(a, b);
+    if (last) { a.last = last; a.streak = streak; }
+    if (day) a.day = day;
+    if (dates.length) a.doneDates = dates;
+    return a;
+  };
+  // a code from somebody else must not bring HTML into the page: "<" is replaced in every text
+  const clean = v => typeof v === 'string' ? v.replace(/</g, '‹') : Array.isArray(v) ? v.map(clean) : isObj(v) ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== '__proto__').map(([k, w]) => [clean(k), clean(w)])) : v;
   function restoreState(raw) {
     let obj; const t = String(raw || '').trim().replace(/^DMD1:/, '');
     if (!t) throw new Error('Bitte Datei auswählen oder Code einfügen.');
@@ -7232,9 +7285,15 @@ try {
     Object.entries(obj.data).forEach(([k, v]) => {
       if (!SAVE_KEYS.includes(k) || typeof v !== 'string' || v.length > 2e6) return;
       if (k === 'dmd.v1') {
-        let imp; try { imp = JSON.parse(v) || {}; } catch { return; }
+        let imp; try { imp = clean(JSON.parse(v)); } catch { return; } if (!isObj(imp)) return;
+        // mistakes notebook: only well-formed entries (ids and boxes are written into the page)
+        if (imp.fehler) {
+          if (!isObj(imp.fehler) || !Array.isArray(imp.fehler.items)) imp.fehler = undefined;
+          else { imp.fehler.learned = Number(imp.fehler.learned) || 0; imp.fehler.items = imp.fehler.items.filter(i => isObj(i) && /^[\w-]+$/.test(String(i.id))).map(i => ({ ...i, box: Math.min(5, Math.max(1, Math.round(Number(i.box)) || 1)) })); }
+        }
         ['visited', 'done', 'drafts'].forEach(g => { mem[g] = Object.assign({}, imp[g] || {}, mem[g] || {}); });
-        // course, mistakes notebook, grammar, lessons …: merge one level deep, existing entries win
+        // course, 30-day plans, grammar, lessons, word pages …: everything that is missing here, existing entries win
+        Object.keys(imp).forEach(g => { if (!['visited', 'done', 'drafts', 'mw', 'fehler', 'last', 'daily'].includes(g) && isObj(imp[g]) && isObj(mem[g])) fillIn(mem[g], imp[g]); });
         ['kurs', 'fehler', 'grammatik', 'beruf-b2', 'lektion', 'laute', 'lid', 'sim', 'diktat', 'schreibtraining'].forEach(g => { if (imp[g] && typeof imp[g] === 'object' && mem[g] && typeof mem[g] === 'object' && !Array.isArray(mem[g])) Object.keys(imp[g]).forEach(k2 => { if (mem[g][k2] === undefined) mem[g][k2] = imp[g][k2]; else if (imp[g][k2] && typeof imp[g][k2] === 'object' && !Array.isArray(imp[g][k2]) && typeof mem[g][k2] === 'object' && !Array.isArray(mem[g][k2])) mem[g][k2] = Object.assign({}, imp[g][k2], mem[g][k2]); }); });
         // word notebook and mistakes: lists are joined, entries that exist on this device win
         if (Array.isArray(imp.mw) && window.DMWoerter) DMWoerter.merge(imp.mw);
@@ -7243,7 +7302,19 @@ try {
         if (imp.fehler && mem.fehler && Array.isArray(a)) mem.fehler.learned = Math.max(Number(mem.fehler.learned) || 0, Number(imp.fehler.learned) || 0);
         Object.keys(imp).forEach(g => { if (!['visited', 'done', 'drafts', 'mw'].includes(g) && mem[g] === undefined) mem[g] = imp[g]; });
         save(); n++;
-      } else { try { if (localStorage.getItem(k) === null) { localStorage.setItem(k, v); n++; } } catch { /* privater Modus */ } }
+      } else {
+        try {
+          const here = localStorage.getItem(k); let val = clean(v), game = null;
+          if (/^dm-(spiele|tagesmix|challenge|mikula|lino)$/.test(k)) { try { game = clean(JSON.parse(v)); } catch { return; } if (!isObj(game)) return; val = JSON.stringify(game); }
+          if (here === null) { localStorage.setItem(k, val); n++; return; }
+          if (!game) return;
+          // Lino merges its own backup copy when the game starts (coins need its bookkeeping, see spiele/lino.js)
+          if (k === 'dm-lino') { localStorage.setItem('dm-lino-sicherung', val); n++; return; }
+          let cur = {}; try { cur = JSON.parse(here); } catch { /* unreadable: replaced */ }
+          const next = JSON.stringify((k === 'dm-spiele' || k === 'dm-mikula' ? bestOf : seriesOf)(isObj(cur) ? cur : {}, game));
+          if (next !== here) { localStorage.setItem(k, next); n++; }
+        } catch { /* privater Modus */ }
+      }
     });
     if (!n) throw new Error('Es gab nichts Neues zu übernehmen.');
     return n;
@@ -7538,7 +7609,7 @@ try {
   /* ---------- Hören ---------- */
   const listenSet = id => (DM.listening || {})[id] || (DM.listeningExam || {})[id];
   const setCard = (id, set, color) => { const done = set.items.filter((_, i) => mem.done[`hoeren:${id}:${i}`] !== undefined).length;
-    return `<a class="dm-path dm-g-${color}" href="#hoeren/${id}"><span class="dm-path-icon" aria-hidden="true">🎧</span><span class="dm-path-text"><span class="dm-path-meta">${set.level} · ${set.exam}</span><b>${x(set.title)}</b><span>${set.items.length} Hörtexte: ${x([...new Set(set.items.map(i => i.type))].slice(0, 3).join(', '))} …</span>${done ? `<span class="dm-mini-progress"><i style="width:${Math.round(done / set.items.length * 100)}%"></i></span><small>${done} von ${set.items.length} bearbeitet</small>` : ''}</span></a>`; };
+    return `<a class="dm-path dm-g-${color}" href="${(DM.listening || {})[id] ? `/hoeren/${id}/` : `#hoeren/${id}`}"><span class="dm-path-icon" aria-hidden="true">🎧</span><span class="dm-path-text"><span class="dm-path-meta">${set.level} · ${set.exam}</span><b>${x(set.title)}</b><span>${set.items.length} Hörtexte: ${x([...new Set(set.items.map(i => i.type))].slice(0, 3).join(', '))} …</span>${done ? `<span class="dm-mini-progress"><i style="width:${Math.round(done / set.items.length * 100)}%"></i></span><small>${done} von ${set.items.length} bearbeitet</small>` : ''}</span></a>`; };
   function listeningHub() {
     const ex = DM.listeningExam || {};
     const group = g => Object.entries(ex).filter(([, s]) => s.group === g);
@@ -7560,12 +7631,19 @@ try {
     const set = listenSet(setId); if (!set) return listeningHub();
     const n = Math.max(0, Math.min(set.items.length - 1, Number(raw) || 0)), item = set.items[n];
     const plays = { count: 0 };
+    // DTZ sets: in the exam every text is played only once – say so right at the player
+    const howTo = /^dtz/.test(setId) ? 'Lies zuerst die Fragen. Zum Üben kannst du den Text zweimal hören. Im DTZ hörst du ihn nur einmal.' : 'Lies zuerst die Fragen. Dann hör den Text – du kannst ihn zweimal hören.';
+    const got = i => mem.done[`hoeren:${setId}:${i}`], max = i => set.items[i].questions.length;
+    const tab = i => got(i) === undefined ? '' : got(i) >= max(i) ? 'is-done' : 'is-part';
+    const tabText = i => `${i + 1}. ${x(set.items[i].type)}${tab(i) === 'is-part' ? ` <small>${Number(got(i)) || 0}/${max(i)}</small>` : ''}`;
+    // all texts answered: result of the whole set (points are saved per text)
+    const total = () => set.items.length > 1 && set.items.every((it, i) => got(i) !== undefined) ? `${set.title}: ${set.items.reduce((s, it, i) => s + (Number(got(i)) || 0), 0)} von ${set.items.reduce((s, it, i) => s + max(i), 0)} richtig` : '';
     const rec = hasRecording(item.text, item.id);
     const canPlay = rec || !!synth;
     const transcript = item.segments ? item.segments.map(g => `<p class="dm-line dm-v-${g.voice[0]}"><b>${g.voice[0] === 'f' ? '♀' : '♂'}</b> ${x(g.text)}</p>`).join('') : `<p class="dm-model">${x(item.text)}</p>`;
     page(`${crumbs([['Üben', '#ueben'], ['Hören', '#hoeren'], [set.title]])}
       <div class="dm-head"><h1>${x(set.title)}</h1><p class="dm-lead">${x(set.intro)}</p></div>
-      <nav class="dm-scenes" aria-label="Hörtext wählen">${set.items.map((it, i) => `<a href="#hoeren/${setId}/${i}" ${i === n ? 'aria-current="page"' : ''} class="${mem.done[`hoeren:${setId}:${i}`] !== undefined ? 'is-done' : ''}">${i + 1}. ${x(it.type)}</a>`).join('')}</nav>
+      <nav class="dm-scenes" aria-label="Hörtext wählen">${set.items.map((it, i) => `<a href="#hoeren/${setId}/${i}" ${i === n ? 'aria-current="page"' : ''} class="${tab(i)}">${tabText(i)}</a>`).join('')}</nav>
       <div class="dm-practice">
         <section class="dm-card dm-listen">
           <p class="dm-path-meta">${item.teil ? x(item.teil) + ' · ' : ''}Hörtext ${n + 1} von ${set.items.length}</p>
@@ -7575,7 +7653,7 @@ try {
             <button type="button" class="dm-play" id="dm-play" aria-describedby="dm-plays"><span aria-hidden="true">▶</span> Abspielen</button>
             <label class="dm-tempo">Tempo <select id="dm-rate"><option value="0.92">normal</option><option value="0.75">langsamer</option></select></label>
             <span class="dm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          </div><p class="dm-small" id="dm-plays">Lies zuerst die Fragen. Dann hör den Text – du kannst ihn zweimal hören.</p>` : '<p class="dm-warn">Dein Browser kann keine Texte vorlesen. Du kannst den Text unten lesen.</p>'}
+          </div><p class="dm-small" id="dm-plays">${howTo}</p>` : '<p class="dm-warn">Dein Browser kann keine Texte vorlesen. Du kannst den Text unten lesen.</p>'}
           <details id="dm-transcript" ${canPlay ? '' : 'open'}><summary>Text zum Mitlesen</summary><div class="dm-transcript">${transcript}</div></details>
           <p class="dm-small">${rec ? '🎙 Gesprochen mit KI-Stimmen.' : 'Computerstimme deines Geräts. Eine natürliche Aufnahme folgt in Kürze.'}</p>
         </section>
@@ -7583,7 +7661,7 @@ try {
           <h2>Fragen</h2>
           <form id="dm-lq">${item.questions.map((q, i) => `<fieldset><legend>${i + 1}. ${x(q.q)}</legend>${q.options.map((o, j) => `<label class="dm-option"><input type="radio" name="q${i}" value="${j}"><span>${x(o)}</span></label>`).join('')}<p class="dm-feedback" id="dm-f${i}"></p></fieldset>`).join('')}
             <div class="dm-row"><button class="dm-btn">Antworten prüfen</button><button type="button" class="dm-btn dm-btn-quiet" id="dm-lq-reset">Neu versuchen</button></div>
-            <p id="dm-lq-score" role="status" aria-live="polite"></p></form>
+            <p id="dm-lq-score" role="status" aria-live="polite"></p><p id="dm-lq-total" class="dm-lq-total" role="status"></p></form>
         </section>
       </div>
       <div class="dm-row dm-next">${n < set.items.length - 1 ? `<a class="dm-btn" href="#hoeren/${setId}/${n + 1}">Nächster Hörtext</a>` : `<a class="dm-btn" href="#hoeren">Fertig – zur Übersicht</a>`}${n ? `<a class="dm-btn dm-btn-quiet" href="#hoeren/${setId}/${n - 1}">Vorheriger Hörtext</a>` : ''}</div>`);
@@ -7592,7 +7670,7 @@ try {
     if (btn) btn.onclick = () => {
       const card = btn.closest('.dm-listen');
       if (btn.classList.contains('is-playing')) { run++; plays.count--; stopSpeaking(); btn.classList.remove('is-playing'); card.classList.remove('is-playing'); btn.innerHTML = '<span aria-hidden="true">▶</span> Abspielen'; return; }
-      plays.count++; const my = ++run; if (failed) { failed = false; $('#dm-plays').textContent = 'Lies zuerst die Fragen. Dann hör den Text – du kannst ihn zweimal hören.'; }
+      plays.count++; const my = ++run; if (failed) { failed = false; $('#dm-plays').textContent = howTo; }
       btn.classList.add('is-playing'); card.classList.add('is-playing'); btn.innerHTML = '<span aria-hidden="true">■</span> Stopp';
       const isDialogue = /\s–\s/.test(item.text);
       speak(item.text, { key: item.id, rate: Number($('#dm-rate').value), dialogue: isDialogue, onend: (ok, why) => {
@@ -7608,7 +7686,7 @@ try {
       e.preventDefault(); const f = new FormData(e.target); let ok = 0, filled = 0;
       item.questions.forEach((q, i) => { const v = f.get('q' + i), el = $('#dm-f' + i), good = v !== null && Number(v) === q.answer; if (v !== null) filled++; if (good) ok++; el.className = 'dm-feedback ' + (v === null ? '' : good ? 'good' : 'bad'); el.textContent = v === null ? 'Wähle bitte eine Antwort.' : `${good ? 'Richtig.' : 'Noch nicht richtig.'} ${q.why}`; });
       $('#dm-lq-score').textContent = filled === item.questions.length ? `${ok} von ${item.questions.length} richtig.${ok < item.questions.length ? ' Lies den Text mit und hör noch einmal.' : ' 🎉'}` : 'Bitte beantworte alle Fragen.';
-      if (filled === item.questions.length) { noteWrong(item.questions, f, noted, { src: `Hören: ${set.title}`, listen: item.text, lkey: item.id, speak: false }); mem.done[`hoeren:${setId}:${n}`] = ok; save(); if (ok === item.questions.length) celebrate(e.target); DM.hoerenNachCheck?.(item, e.target); }
+      if (filled === item.questions.length) { noteWrong(item.questions, f, noted, { src: `Hören: ${set.title}`, listen: item.text, lkey: item.id, speak: false }); mem.done[`hoeren:${setId}:${n}`] = ok; save(); const a = $$('.dm-scenes a')[n]; if (a) { a.className = tab(n); a.innerHTML = tabText(n); } $('#dm-lq-total').textContent = total(); if (ok === item.questions.length) celebrate(e.target); DM.hoerenNachCheck?.(item, e.target); }
     };
     $('#dm-lq-reset').onclick = () => { $('#dm-lq').reset(); $$('.dm-feedback').forEach(el => { el.textContent = ''; el.className = 'dm-feedback'; }); $('#dm-lq-score').textContent = ''; };
   }
@@ -7701,7 +7779,7 @@ try {
   const songIsNew = sg => sg.added && Date.now() - new Date(sg.added) < 21 * 864e5;
   function songCard(sg) {
     const done = mem.done['lied:' + sg.id];
-    return `<a class="dm-song dm-lv-${sg.level.toLowerCase()}" href="#lieder/${sg.id}"><span class="dm-song-disc" aria-hidden="true"><i></i></span>
+    return `<a class="dm-song dm-lv-${sg.level.toLowerCase()}" href="/lieder/${sg.id}/"><span class="dm-song-disc" aria-hidden="true"><i></i></span>
       <span class="dm-song-text"><span class="dm-path-meta">${sg.level}${songIsNew(sg) && !done ? ' · <em class="dm-song-new">Neu</em>' : ''}${done ? ' · ✓ geübt' : ''}</span><b>${x(sg.title)}</b><span>${x(sg.theme)}</span></span></a>`;
   }
   function songsHub(sel) {
@@ -8106,7 +8184,7 @@ try {
     const pickG = pickMode === 'schriftlich' ? 'written' : 'oral', pickRun = pickG === 'written' ? ps.runWritten : ps.runOral;
     const pickSub = pickRun ? `⏸ Angefangen – weiter, noch ${S.mmss(pickRun.left)} Min.` : `${pickG === 'written' ? t.w : t.m}${minsOf(pickG) ? ' · ' + minsOf(pickG) : ''}`;
     const mainBtn = `<a class="dm-mt-btn dm-mt-solo" href="#simulation/${fam[pick]}/${pickMode}"><span aria-hidden="true">⏱</span><b>Modelltest ${pick + 1} starten</b><small>${x(pickSub)}</small></a>
-      <p class="dm-small dm-mt-note"><a href="#simulation/${fam[pick]}/${pickMode === 'schriftlich' ? 'muendlich' : 'schriftlich'}">${pickMode === 'schriftlich' ? '🗣 Mündlich' : '📝 Schriftlich'}</a>${tab === 'dtz' ? ' · <a href="#dtz-30-tage">Neu hier? 30-Tage-Plan</a>' : ''}</p>`;
+      <p class="dm-small dm-mt-note"><a href="#simulation/${fam[pick]}/${pickMode === 'schriftlich' ? 'muendlich' : 'schriftlich'}">${pickMode === 'schriftlich' ? '🗣 Mündlich' : '📝 Schriftlich'}</a>${tab === 'dtz' ? ` · <a href="#dtz-30-tage">${planText(mem.dtz30)}</a>` : ''}</p>`;
     const tests = `<div class="dm-mt-list">${fam.map((id, i) => {
       const s = st(id), state = s.runWritten || s.runOral ? '⏸ angefangen' : s.written && s.oral ? '✓ schriftlich und mündlich gemacht' : s.written ? '✓ schriftlich gemacht' : s.oral ? '✓ mündlich gemacht' : 'noch nicht gemacht';
       return `<details class="dm-mt-item" name="dm-mt"${i === pick ? ' open' : ''}>
@@ -8691,7 +8769,7 @@ try {
   /* The navigation and footer of index.html use real addresses (/pruefung/, /lieder/ …) so that Google can follow them.
      Inside the app a click is caught and routed as before (#pruefung …) – no page reload. Ctrl/Cmd/middle click and
      "open in new tab" still use the real address. Pages that are not part of the app (dtz-schreiben, impressum …) load normally. */
-  const SECTION_LINK = /^\/(pruefung|simulation|lid|lieder|ueben|hoeren|lesen|spiele|bild|challenge|diktat|verben|berufe|lernpakete|ueber-mich|vorbereitung|kurs|grammatik|beruf-b2|pruefungsinfo|laute|material|b2-30-tage|b2-woerter|sprachbausteine|telc-b2-sprechen|b1-30-tage|b1-woerter|a1-woerter|c1-woerter|dtz-woerter|dtz-30-tage|kahoot|videos|witz|mikula|lernpakete\/[\w-]+|vorbereitung\/[\w-]+|niveau\/a[0-2]|niveau\/b[12]|material\/[ab][12]|ueben\/sprechen\/b2)\/$/;
+  const SECTION_LINK = /^\/(pruefung|simulation|lid|lieder|ueben|hoeren|lesen|spiele|bild|challenge|diktat|verben|berufe|lernpakete|ueber-mich|vorbereitung|kurs|grammatik|beruf-b2|pruefungsinfo|laute|material|b2-30-tage|b2-woerter|sprachbausteine|telc-b2-sprechen|b1-30-tage|b1-woerter|a1-woerter|c1-woerter|dtz-woerter|dtz-30-tage|kahoot|videos|witz|mikula|lernpakete\/[\w-]+|vorbereitung\/[\w-]+|niveau\/a[0-2]|niveau\/b[12]|material\/[ab][12]|ueben\/sprechen\/b2|spiele\/[\w-]+|lesen\/buch\/[\w-]+|lieder\/[a-c][12]-\d\d-[\w-]+|simulation\/[\w-]+|hoeren\/(?:a1|a2|alltag|beruf|telefonnotiz))\/$/;
   /* readable pages use lower-case levels (/niveau/b2/), the app routes use upper case (#niveau/B2, #material/alle/B2) */
   const appRoute = r => r.replace(/^(niveau|ueben\/sprechen)\/(\w\d)$/, (_, a, l) => a + '/' + l.toUpperCase()).replace(/^material\/(\w\d)$/, (_, l) => 'material/alle/' + l.toUpperCase());
   document.addEventListener('click', e => {
@@ -8767,6 +8845,36 @@ try {
     backBar.querySelector('.dm-back').onclick = e => { if (navDepth > 0) { e.preventDefault(); navDepth -= 2; history.back(); } };
   }
 
+  /* Back/forward returns to the place in the list where the learner was (songs, worksheets, listening …); every new page starts at the top.
+     Each history entry gets an id in history.state; its scroll position is kept for this browser tab. */
+  const scrollKeep = (() => {
+    const S = 'dm-scroll'; let pos = {}, key = '', frozen = 0, goal = null, tick = 0;
+    try { history.scrollRestoration = 'manual'; pos = JSON.parse(sessionStorage.getItem(S) || '{}') || {}; } catch { /* old browser or private mode */ }
+    const idOf = () => { try { return (history.state && history.state.dmScroll) || ''; } catch { return ''; } };
+    window.addEventListener('scroll', () => { if (key && !goal && Date.now() > frozen) pos[key] = Math.round(scrollY); }, { passive: true });
+    // a tap on a link may move the page before the new one is drawn ("#"): keep the position from before the tap
+    document.addEventListener('click', e => { if (key && !goal && e.target.closest && e.target.closest('a[href]')) { pos[key] = Math.round(scrollY); frozen = Date.now() + 600; } }, true);
+    window.addEventListener('pagehide', () => { try { const k = Object.keys(pos).slice(-60); sessionStorage.setItem(S, JSON.stringify(Object.fromEntries(k.map(i => [i, pos[i]])))); } catch { /* private mode */ } });
+    const stop = () => { goal = null; clearInterval(tick); };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, stop, { passive: true, capture: true }));
+    return () => {
+      const id = idOf(), same = id && id === key;
+      frozen = 0;
+      if (!same) stop();
+      if (!id) { key = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); try { history.replaceState({ ...(history.state || {}), dmScroll: key }, ''); } catch { /* keep the entry as it is */ } }
+      else if (!same) { key = id; if (pos[id] > 0) goal = pos[id]; }
+      window.scrollTo({ top: goal || 0, behavior: 'instant' });
+      if (!goal || same) return;
+      // lists that load their data later grow step by step: try again for a moment, unless the learner scrolls
+      const end = Date.now() + 3000;
+      clearInterval(tick);
+      tick = setInterval(() => {
+        if (goal === null || Date.now() > end) { stop(); return; }
+        if (Math.abs(scrollY - goal) > 2) window.scrollTo({ top: goal, behavior: 'instant' });
+      }, 100);
+    };
+  })();
+
   /* unknown or outdated address: clear page instead of an endless loading placeholder */
   function notFound() {
     page(`<div class="dm-head"><h1>Diese Seite gibt es nicht (mehr)</h1><p class="dm-lead">Vielleicht ist der Link alt oder falsch geschrieben. Hier geht es weiter:</p></div>
@@ -8823,15 +8931,16 @@ try {
     if (built && typeof built.then === 'function') { const h = location.hash; built.then(() => { if (location.hash === h) setTitle(); }).catch(() => {}); }
     $('header')?.classList.remove('menu-open');
     $('#pl-menu')?.setAttribute('aria-expanded', 'false');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    scrollKeep();
     revealCards();
     // Weitermachen merken: nur Lernseiten
     const routeStr = p.filter(Boolean).join('/');
     try { window.DMKurs && DMKurs.visit && DMKurs.visit(routeStr); } catch (e) { console.error(e); }
-    if (['erste-schritte', 'grammatik', 'beruf-b2', 'laute', 'lesen', 'lektion', 'wortschatz', 'ueben', 'hoeren', 'training', 'lernweg', 'orientierungskurs', 'lid', 'lieder', 'challenge', 'bild', 'spiele', 'vorbereitung', 'simulation', 'diktat', 'verben', 'berufe', 'satzpuzzle'].includes(p[0]) && routeStr && p[2] !== 'run' && p[2] !== 'ergebnis') {
+    if (['erste-schritte', 'grammatik', 'beruf-b2', 'laute', 'lesen', 'lektion', 'wortschatz', 'ueben', 'hoeren', 'training', 'lernweg', 'orientierungskurs', 'lid', 'lieder', 'challenge', 'bild', 'spiele', 'vorbereitung', 'simulation', 'diktat', 'verben', 'berufe', 'satzpuzzle', 'dtz-30-tage', 'b1-30-tage', 'b2-30-tage', 'a1-woerter', 'dtz-woerter', 'b1-woerter', 'b2-woerter', 'c1-woerter'].includes(p[0]) && routeStr && p[2] !== 'run' && p[2] !== 'ergebnis') {
       mem.visited[routeStr] = Date.now();
-      mem.last = { route: routeStr, title: ((routeStr === 'verben/ueben' ? 'Verben üben' : '') || $("main h1")?.textContent.trim() || TITLES[p[0]] || '').replace(/\.$/, '').slice(0, 48), ts: Date.now() };
-      save();
+      const at = location.hash, remember = () => { if (location.hash !== at) return; mem.last = { route: routeStr, title: ((routeStr === 'verben/ueben' ? 'Verben üben' : p[0] === 'simulation' && p[1] && DM.simName ? DM.simName(p[1]) : '') || $("main h1")?.textContent.trim() || TITLES[p[0]] || '').replace(/\.$/, '').slice(0, 48), ts: Date.now() }; save(); };
+      // practice exams load first: until then the headline is still the one of the page before
+      if (p[0] !== 'simulation' && built && typeof built.then === 'function') { save(); built.then(remember).catch(() => {}); } else remember();
     }
   };
 
