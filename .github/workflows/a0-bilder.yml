@@ -32,7 +32,8 @@ jobs:
           git add assets/a0
           git diff --cached --quiet && exit 0
           git commit -m "Erste Schritte: Bilder"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 8; done
+          exit 1
       - name: Arbeitsblätter bauen und speichern
         run: |
           python tools/pdf/build_erste_schritte.py
@@ -41,4 +42,5 @@ jobs:
           git add material/arbeitsblaetter/es-*.pdf site-data.js core.js index.html
           git diff --cached --quiet && exit 0
           git commit -m "Erste Schritte: Arbeitsblätter"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 8; done
+          exit 1

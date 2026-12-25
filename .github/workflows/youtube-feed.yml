@@ -44,4 +44,5 @@ jobs:
           git add youtube-feed.json music-feed.json kahoot-feed.json feed.xml assets/yt assets/kahoot
           git diff --cached --quiet && exit 0
           git commit -m "Neue Videos und Kahoots synchronisiert"
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep 8; done
+          exit 1
