@@ -6,7 +6,7 @@
    Wrong answers go to the mistakes notebook (DMFehler.add). */
 (() => {
   const DM = (window.DM = window.DM || {});
-  const LEVELS = ["A1", "A2", "B1", "B2"];
+  const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
   /* Practice area "Üben": topics grouped by grammar theme, never by level.
      Level is only used to sort easy -> hard inside a theme. Ids that are missing
      in the data are skipped; topics without a theme land in the last group. */
@@ -19,7 +19,7 @@
     { key: "saetze", name: "Sätze bauen und verbinden", ids: ["wortstellung", "a1-konnektoren", "a2-dass-wenn", "a2-weil-denn", "b1-als-wenn", "b1-relativsatz", "b1-um-zu-damit", "infinitiv-zu", "b1-obwohl-trotzdem", "b2-zweiteilige-konnektoren"] },
     { key: "adj", name: "Adjektive und Vergleiche", ids: ["a2-komparativ", "a2-adjektivendungen", "b2-partizipialattribute"] },
     { key: "schreiben", name: "Richtig schreiben", ids: ["rechtschreibung"] },
-    { key: "profi", name: "Für Fortgeschrittene", ids: ["b2-indirekte-rede", "b2-nominalisierung", "b2-passiv-modalverb"] },
+    { key: "profi", name: "Für Fortgeschrittene", ids: ["b2-indirekte-rede", "b2-nominalisierung", "b2-passiv-modalverb", "c1-subjektive-modalverben", "c1-bedingung-ohne-wenn", "c1-partizipialsaetze"] },
   ];
   const themeOf = (id) =>
     K.own ? { key: "beruf", name: K.name, ids: [] } :

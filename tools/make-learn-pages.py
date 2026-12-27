@@ -348,6 +348,21 @@ def books_html(sid):
             + " · ".join(f'<a href="/lesen/buch/{b["id"]}/">{e(b["title"])}</a>' for b in bs) + "</p>\n")
 # hand-written title/description/teaches where the generic pattern misses how people search (2026-12-09)
 G_SEO = {
+    "c1-subjektive-modalverben": (
+        "Subjektive Modalverben C1: Übungen mit Lösungen",
+        "Sie soll es gewusst haben: Modalverben in subjektiver Bedeutung (sollen, wollen, müssen, dürfte, können). Regel und {n} Übungen mit Lösungen, C1.",
+        "Modalverben in subjektiver Bedeutung",
+    ),
+    "c1-bedingung-ohne-wenn": (
+        "Konditionalsätze ohne wenn (C1): Übungen mit Lösungen",
+        "Sollte es regnen, … Hätte ich Zeit, … Bedingungssätze ohne „wenn“ einfach erklärt, dazu es sei denn und vorausgesetzt. {n} Übungen mit Lösungen, C1.",
+        "Uneingeleitete Konditionalsätze, es sei denn, vorausgesetzt",
+    ),
+    "c1-partizipialsaetze": (
+        "Partizipialsätze C1: Übungen mit Lösungen",
+        "Am Fenster sitzend, … In Köln angekommen, … Partizipialsätze verstehen und in Nebensätze umformen. Regel, typische Fehler und {n} Übungen, C1.",
+        "Partizipialsätze bilden und in Nebensätze umformen",
+    ),
     "a1-possessiv": (
         "Possessivartikel mein, dein, sein, ihr: Übungen A1",
         "Possessivartikel A1: mein, dein, sein, ihr, unser, euer. Endungen wie bei „kein“, Beispiele, typische Fehler und {n} Übungen mit Lösungen, kostenlos.",
@@ -446,6 +461,16 @@ G_SEO = {
     ),
 }
 
+# C1 topics belong to a song, there is no course C1
+C1_SONG = {"c1-subjektive-modalverben": "c1-07-sie-soll-es-gewusst-haben", "c1-bedingung-ohne-wenn": "c1-10-sollte-das-display-leuchten", "c1-partizipialsaetze": "c1-11-am-fenster-sitzend"}
+
+
+def c1_or_course(t):
+    if t["id"] in C1_SONG:
+        return f'<a href="/lieder/{C1_SONG[t["id"]]}/">Lied zum Thema (C1)</a> · <a href="/c1-woerter/">C1-Wörter</a>'
+    return f'<a href="/kurs/{t["level"].lower()}/">Zum Kurs {e(t["level"])}</a>'
+
+
 for i, t in enumerate(G):
     path = f"grammatik/{t['id']}"
     name = plain(t["title"])
@@ -497,7 +522,7 @@ for i, t in enumerate(G):
 {"".join(items)}
 <p><a class="btn" href="/#grammatik/{e(t["id"])}">▶ Alle {n_items} Aufgaben üben</a>{f' <a class="btn ghost" href="/grammatik/{nxt["id"]}/">Nächstes Thema →</a>' if nxt else ""}</p>
 {story_html(t["id"])}{answer_html(t["id"])}<h2>Weitere Grammatik {e(t["level"])}</h2><ul class="list">{more}</ul>
-<p>{game}<a href="/kurs/{t["level"].lower()}/">Zum Kurs {e(t["level"])}</a> · <a href="/grammatik/">Alle Grammatik-Themen</a></p>"""
+<p>{game}{c1_or_course(t)} · <a href="/grammatik/">Alle Grammatik-Themen</a></p>"""
     lv = t["level"]
     topic = topic[:1].upper() + topic[1:]  # "haben und sein" -> "Haben und sein"
     short_topic = re.split(r"\s+[–-]\s+", topic)[0]  # 'Wo? Wohin? Woher? – in, nach…' -> 'Wo? Wohin? Woher?'
@@ -552,7 +577,7 @@ if G:
     _gjs = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "grammatik.js"), encoding="utf-8").read()
     THEMES = [(m.group(1), _re.findall(r'"([^"]+)"', m.group(2)))
               for m in _re.finditer(r'\{ key: "[^"]+", name: "([^"]+)", ids: \[([^\]]*)\] \}', _gjs)]
-    _rank = {lv: i for i, lv in enumerate(G_ORDER)}
+    _rank = {lv: i for i, lv in enumerate(G_ORDER + ["C1"])}
     _known = {i for _, ids in THEMES for i in ids}
     secs = ""
     for k, (name, ids) in enumerate(THEMES):
@@ -578,7 +603,7 @@ if G:
         page(
             "grammatik",
             "Deutsche Grammatik üben nach Thema: Regeln und Übungen",
-            f"{len(G)} Grammatik-Themen von A1 bis B2 mit einfacher Regel, Beispielen und typischen Fehlern. Dazu {total} kostenlose Übungen mit Lösungen, ohne Anmeldung.",
+            f"{len(G)} Grammatik-Themen von A1 bis C1 mit einfacher Regel, Beispielen und typischen Fehlern. Dazu {total} kostenlose Übungen mit Lösungen, ohne Anmeldung.",
             body,
             [("Üben", "grammatik")],
         )

@@ -100,6 +100,9 @@ PAGE = {  # other existing pages: (href, icon, kind, label)
 }
 # PIN: force a song id / worksheet file, or None to show no song / worksheet for that topic
 PIN_SONG = {
+    "c1-subjektive-modalverben": "c1-07-sie-soll-es-gewusst-haben",
+    "c1-bedingung-ohne-wenn": "c1-10-sollte-das-display-leuchten",
+    "c1-partizipialsaetze": "c1-11-am-fenster-sitzend",
     "a2-kasus": "a2-04-wir-feiern",
     "a2-weil-denn": "a2-02-beim-arzt",
     "artikel-genus": None,
@@ -107,6 +110,9 @@ PIN_SONG = {
     "a2-praepositionen-dativ-akkusativ": "a2-05-gleis-sieben",
 }
 PIN_SHEET = {
+    "c1-subjektive-modalverben": None,
+    "c1-bedingung-ohne-wenn": None,
+    "c1-partizipialsaetze": None,
     "uhrzeit": "material/arbeitsblaetter/uhrzeiten-auf-einen-blick.pdf",  # main PDF already in the rule card
     "a2-kasus": "material/arbeitsblaetter/dativ-und-akkusativ-person-oder-sache-ersetzen.pdf",
     "a2-weil-denn": "material/arbeitsblaetter/nebensaetze-mit-weil-dass-wenn-obwohl.pdf",

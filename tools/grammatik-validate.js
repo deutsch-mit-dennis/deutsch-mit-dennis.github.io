@@ -1,7 +1,7 @@
 // node validate.js  – checks grammatik-data.js
 global.window = {};
 const T = require(require('path').join(__dirname, '..', 'grammatik-data.js'));
-const IDS = ['a1-praesens', 'a1-haben-sein', 'a1-fragen', 'artikel-genus', 'a1-plural', 'a1-negation', 'a1-possessiv', 'a1-trennbare-verben', 'a1-modalverben', 'a1-imperativ', 'a1-lokale-praepositionen', 'wortstellung', 'a1-konnektoren', 'a1-perfekt', 'a2-trennbare-verben', 'a2-praeteritum-war-hatte', 'a2-dass-wenn', 'a2-weil-denn', 'a2-komparativ', 'a2-reflexive-verben', 'a2-kasus', 'personalpronomen', 'a2-praepositionen-dativ-akkusativ', 'a2-wechselpraepositionen', 'zeitangaben', 'a2-adjektivendungen', 'b1-relativsatz', 'b1-konjunktiv2', 'b1-passiv', 'b1-verben-praepositionen', 'b1-praeteritum', 'plusquamperfekt', 'b1-als-wenn', 'futur', 'b1-genitiv', 'infinitiv-zu', 'b1-um-zu-damit', 'b2-indirekte-rede', 'b2-nominalisierung', 'b2-passiv-modalverb', 'b2-partizipialattribute', 'uhrzeit', 'b1-indirekte-fragen', 'b1-obwohl-trotzdem', 'a2-komposita', 'rechtschreibung', 'b2-zweiteilige-konnektoren'];
+const IDS = ['a1-praesens', 'a1-haben-sein', 'a1-fragen', 'artikel-genus', 'a1-plural', 'a1-negation', 'a1-possessiv', 'a1-trennbare-verben', 'a1-modalverben', 'a1-imperativ', 'a1-lokale-praepositionen', 'wortstellung', 'a1-konnektoren', 'a1-perfekt', 'a2-trennbare-verben', 'a2-praeteritum-war-hatte', 'a2-dass-wenn', 'a2-weil-denn', 'a2-komparativ', 'a2-reflexive-verben', 'a2-kasus', 'personalpronomen', 'a2-praepositionen-dativ-akkusativ', 'a2-wechselpraepositionen', 'zeitangaben', 'a2-adjektivendungen', 'b1-relativsatz', 'b1-konjunktiv2', 'b1-passiv', 'b1-verben-praepositionen', 'b1-praeteritum', 'plusquamperfekt', 'b1-als-wenn', 'futur', 'b1-genitiv', 'infinitiv-zu', 'b1-um-zu-damit', 'b2-indirekte-rede', 'b2-nominalisierung', 'b2-passiv-modalverb', 'b2-partizipialattribute', 'uhrzeit', 'b1-indirekte-fragen', 'b1-obwohl-trotzdem', 'a2-komposita', 'rechtschreibung', 'b2-zweiteilige-konnektoren', 'c1-subjektive-modalverben', 'c1-bedingung-ohne-wenn', 'c1-partizipialsaetze'];
 const BIG = { 'a1-trennbare-verben': 50, 'b2-zweiteilige-konnektoren': 20 }; // topics with more than 20 items: every item needs a step (easy -> hard)
 const LANGS = ['en','uk','ru','ar','fa','tr','es','it'];
 const err = []; const E = (id, m) => err.push(id + ': ' + m);
@@ -10,7 +10,7 @@ if (JSON.stringify(ids) !== JSON.stringify(IDS)) E('ids', 'mismatch: ' + ids.fil
 const seenQ = new Map();
 for (const t of T) {
   const id = t.id;
-  if (/^[ab]d-/.test(id) ? t.level !== id.slice(0, 2).toUpperCase() : !['A1', 'A2', 'B1', 'B2'].includes(t.level)) E(id, 'level'); // theme ids (e.g. futur) carry no level prefix
+  if (/^[abc]\d-/.test(id) ? t.level !== id.slice(0, 2).toUpperCase() : !['A1', 'A2', 'B1', 'B2', 'C1'].includes(t.level)) E(id, 'level'); // theme ids (e.g. futur) carry no level prefix
   for (const k of ['title', 'kurz']) if (!t[k] || typeof t[k] !== 'string') E(id, 'missing ' + k);
   for (const l of LANGS) if (!t.kurz_i18n || !t.kurz_i18n[l] || t.kurz_i18n[l].length < 20) E(id, 'kurz_i18n.' + l);
   if (Object.keys(t.kurz_i18n || {}).length !== 8) E(id, 'kurz_i18n keys');
