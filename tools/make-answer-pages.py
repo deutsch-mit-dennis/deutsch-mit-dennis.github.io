@@ -328,7 +328,7 @@ def build(p):
     ld = [{"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url, "url": url, "name": h1, "description": desc,
          "inLanguage": "de", "isPartOf": {"@id": SITE + "/#website"}, "publisher": ORG, "author": PERSON,
-         "dateModified": stand_iso, "lastReviewed": stand_iso, "reviewedBy": PERSON, "isAccessibleForFree": True,
+         "dateModified": stand_iso, **({"lastReviewed": stand_iso, "reviewedBy": PERSON} if p.get("reviewed", True) else {}), "isAccessibleForFree": True,
          "mainEntity": {"@id": url + "#faq"}, **({"citation": cites} if cites else {})},
         {"@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": "de",
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs],

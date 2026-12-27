@@ -1854,7 +1854,7 @@ if SPD:
     faq_vis, faq_ld = bb_faq([
         ("Wie übe ich, Fehler im eigenen Brief zu finden?", f"Bei „Korrigier den Brief“ liest du einen B1-Brief mit {len(br['err'])} typischen Fehlern und tippst die falschen Wörter an. Zu jedem Fehler siehst du die Lösung und die Regel. Die Übung ist kostenlos und ohne Anmeldung."),
         ("Welche Fehler soll ich im Brief zuerst prüfen?", "Prüfe zuerst alle Verben: Im Hauptsatz steht das Verb auf Platz 2, nach weil, dass, ob und wenn am Ende. Prüfe danach die Endungen nach mit und seit und die Präposition beim Verb, zum Beispiel warten auf."),
-        ("Bewertet die Seite meine Antwort automatisch?", "Nein. Bei „Antworte auf eine Nachricht“ vergleichst du deinen Text selbst mit einem Muster und einer Checkliste."),
+        ("Bewertet die Seite meine Nachricht automatisch?", "Nein. Bei „Antworte auf eine Nachricht“ vergleichst du deinen Text selbst mit einem Muster und einer Checkliste."),
     ])
     body = f"""<h1>Schreiben üben A2 und B1: Brief korrigieren, Sätze verbessern, Nachrichten beantworten</h1>
 <p><span class="tag">Niveau A2–B1</span><span class="tag">{n_vb} Sätze</span><span class="tag">{n_an} Nachrichten</span><span class="tag">{n_br} Briefe mit Fehlern</span><span class="tag">Kostenlos</span></p>
