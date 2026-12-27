@@ -1802,7 +1802,7 @@ add(
       "dessert|weihnachtsfeier|kostenlos",
     ],
     [
-      "persönlicher Anruf von Frau Engel mit Durchwahl",
+      "persönlicher Anruf von Frau Engel mit Telefonnummer",
       "engel|persönlich|durchwahl|0251",
     ],
   ],
@@ -1839,7 +1839,7 @@ add(
         ],
         [
           "Frau Engel kann Sie auch anrufen: …",
-          "Wenn Sie es wünschen, ruft Frau Engel Sie gern persönlich an. Ihre Durchwahl ist 0171 39200 12.",
+          "Wenn Sie es wünschen, ruft Frau Engel Sie gern persönlich an. Ihre Handynummer ist 0171 39200 12.",
         ],
       ],
     ],
@@ -1939,7 +1939,7 @@ add(
       `Liebe Kolleginnen und Kollegen,\n\nich möchte meine Meinung zur Vier-Tage-Woche schreiben. Ich finde die Idee interessant, aber ich habe auch Zweifel.\nEin Vorteil ist, dass man einen Tag mehr frei hat. Man kann Termine beim Arzt oder beim Amt machen und muss keinen Urlaub nehmen. Auch man spart einmal pro Woche den Weg zur Arbeit.\nEin Nachteil ist, dass die Tage sehr lang sind. In meiner Abteilung wir haben schon jetzt viel Stress am Nachmittag. Wenn wir zehn Stunden arbeiten, wir machen bestimmt mehr Fehler. Für Eltern ist es auch schwierig, weil die Kita um 16:30 Uhr schließt.\nMein Vorschlag ist, dass jeder kann selbst entscheiden, ob er vier oder fünf Tage arbeitet.\n\nViele Grüße\nAhmed Saleh, Versand`,
       [
         "Aufgabenbewältigung: Meinung, Vor- und Nachteile, ein Beispiel aus der Abteilung und ein Vorschlag – alle Punkte sind da.",
-        "Sprache (Kriterien II–IV): gut gegliedert, passender Ton fürs Forum. Zu kurz (etwa 120 statt mindestens 150 Wörter) und mit wiederholten Fehlern bei der Verbposition („Auch man spart“, „Wenn …, wir machen“, „dass jeder kann“).",
+        "Sprache (Kriterien II–IV): gut gegliedert, passender Ton fürs Forum. Zu kurz (etwa 120 statt ca. 150 Wörter, Richtwert) und mit wiederholten Fehlern bei der Verbposition („Auch man spart“, „Wenn …, wir machen“, „dass jeder kann“).",
       ],
       [
         [
@@ -1995,7 +1995,7 @@ add(
       `Liebe Kolleginnen und Kollegen,\n\nmeiner Meinung nach sollen wir nach Feierabend nicht immer erreichbar sein. Jeder braucht Zeit für Familie und Erholung.\nSeit ich ein Diensthandy habe, ich bekomme oft am Abend Nachrichten. Letzte Woche hat mich ein Kunde am Samstag angerufen wegen einer Rechnung. Das war nicht dringend, aber ich habe trotzdem eine Stunde gearbeitet.\nNatürlich es gibt Notfälle. Wenn zum Beispiel eine Maschine steht, muss jemand erreichbar sein. Das verstehe ich.\nIch schlage vor, dass es gibt einen Bereitschaftsdienst. Eine Person ist am Wochenende erreichbar und die anderen haben frei. Diese Person bekommt dafür einen freien Tag.\n\nViele Grüße\nIrina Volkova, Buchhaltung`,
       [
         "Aufgabenbewältigung: Meinung, Gegenargument, ein gutes Beispiel und ein konkreter Vorschlag sind vorhanden.",
-        "Sprache (Kriterien II–IV): klarer Aufbau und passender Ton. Zu kurz (etwa 105 statt mindestens 150 Wörter); mehrere Verbfehler („Seit …, ich bekomme“, „Natürlich es gibt“, „dass es gibt“).",
+        "Sprache (Kriterien II–IV): klarer Aufbau und passender Ton. Zu kurz (etwa 105 statt ca. 150 Wörter, Richtwert); mehrere Verbfehler („Seit …, ich bekomme“, „Natürlich es gibt“, „dass es gibt“).",
       ],
       [
         [
@@ -2183,7 +2183,7 @@ add(
       `Liebe Kolleginnen und Kollegen,\n\nich habe über den Plan gelesen und ich bin nicht ganz dafür.\nNatürlich hat ein Großraumbüro Vorteile. Man kann schneller mit den Kollegen sprechen und die Firma spart Platz und Geld.\nAber ich sehe auch Nachteile. In meiner alten Firma wir haben in einem Großraumbüro gearbeitet. Es war immer laut und ich konnte mich schlecht konzentrieren, besonders wenn ich habe mit Kunden telefoniert. Auch ohne festen Arbeitsplatz man muss jeden Morgen einen Platz suchen, das kostet Zeit.\nIch schlage vor, dass es genug Ruhezonen gibt und dass jede Abteilung hat einen eigenen Bereich.\n\nViele Grüße\nKemal Aydın, Einkauf`,
       [
         "Aufgabenbewältigung: Meinung, Vorteile, Nachteile, eigenes Beispiel und Vorschlag sind vorhanden.",
-        "Sprache (Kriterien II–IV): sinnvoller Aufbau. Zu kurz (etwa 100 statt mindestens 150 Wörter) und mit typischen Verbfehlern („In meiner alten Firma wir haben“, „wenn ich habe … telefoniert“, „dass jede Abteilung hat“).",
+        "Sprache (Kriterien II–IV): sinnvoller Aufbau. Zu kurz (etwa 100 statt ca. 150 Wörter, Richtwert) und mit typischen Verbfehlern („In meiner alten Firma wir haben“, „wenn ich habe … telefoniert“, „dass jede Abteilung hat“).",
       ],
       [
         [
@@ -2236,7 +2236,7 @@ add(
       `Liebe Kolleginnen und Kollegen,\n\nich finde den Vorschlag von der Kantine gut. Zwei vegetarische Tage sind gesund und gut für das Klima.\nIch esse selbst gern Fleisch, aber nicht jeden Tag. Bei uns in der Kantine das vegetarische Essen ist oft langweilig, zum Beispiel nur Nudeln mit Tomatensoße. Deshalb viele Kollegen nehmen immer das Fleischgericht.\nEin Grund dagegen ist, dass jeder Mensch soll selbst entscheiden, was er isst. Manche Kollegen werden vielleicht dann draußen essen.\nMein Vorschlag: Die Kantine macht an diesen Tagen zwei oder drei verschiedene vegetarische Gerichte. Und wir können nach einem Monat abstimmen.\n\nViele Grüße\nDana Kowalski, Personalabteilung`,
       [
         "Aufgabenbewältigung: alle vier Punkte bearbeitet, mit einem treffenden Beispiel aus der eigenen Kantine.",
-        "Sprache (Kriterien II–IV): verständlich und freundlich, aber zu kurz (etwa 100 statt mindestens 150 Wörter). Verbposition mehrmals falsch („in der Kantine das … Essen ist“, „Deshalb viele Kollegen nehmen“, „dass jeder Mensch soll“).",
+        "Sprache (Kriterien II–IV): verständlich und freundlich, aber zu kurz (etwa 100 statt ca. 150 Wörter, Richtwert). Verbposition mehrmals falsch („in der Kantine das … Essen ist“, „Deshalb viele Kollegen nehmen“, „dass jeder Mensch soll“).",
       ],
       [
         [
@@ -2418,7 +2418,7 @@ add(
       `Liebe Kolleginnen und Kollegen,\n\nich möchte etwas zum Desk-Sharing sagen. Ich verstehe die Idee, aber ich bin skeptisch.\nEin Vorteil ist, dass die Firma weniger Platz braucht, weil viele Kollegen sind im Homeoffice. Man lernt auch andere Kollegen kennen, wenn man neben ihnen sitzt.\nEin Nachteil ist, dass man hat keinen persönlichen Platz mehr. Ich brauche zwei Bildschirme und meine Unterlagen. Wenn ich jeden Tag alles aufbauen muss, ich verliere viel Zeit. In der Firma von meiner Frau gibt es Desk-Sharing und oft sitzt ihr Team nicht zusammen.\nIch schlage vor, dass jedes Team hat eine feste Zone. In der Zone kann man dann den Platz buchen.\n\nViele Grüße\nLuca Moretti, Controlling`,
       [
         "Aufgabenbewältigung: Meinung, Vor- und Nachteile, zwei Beispiele und ein sinnvoller Vorschlag – alles vorhanden.",
-        "Sprache (Kriterien II–IV): gute Gliederung, aber zu kurz (etwa 110 statt mindestens 150 Wörter). Wiederholter Fehler: Verb im Nebensatz („weil viele Kollegen sind“, „dass man hat“, „dass jedes Team hat“).",
+        "Sprache (Kriterien II–IV): gute Gliederung, aber zu kurz (etwa 110 statt ca. 150 Wörter, Richtwert). Wiederholter Fehler: Verb im Nebensatz („weil viele Kollegen sind“, „dass man hat“, „dass jedes Team hat“).",
       ],
       [
         [
@@ -2474,7 +2474,7 @@ add(
       `Liebe Kolleginnen und Kollegen,\n\nich finde es gut, dass die Firma kostenlose Online-Kurse anbietet. Aber ich finde es nicht ganz fair, dass wir sie nur in der Freizeit machen sollen.\nDie Kurse sind gut für uns, weil wir können etwas Neues lernen und vielleicht eine bessere Stelle bekommen. Aber die Firma hat auch einen Vorteil, wenn die Mitarbeiter mehr können.\nIch arbeite Vollzeit und ich habe zwei Kinder. Am Abend ich bin müde und ich kann mich nicht mehr konzentrieren. Letztes Jahr ich habe einen Excel-Kurs am Abend gemacht und nach drei Wochen aufgehört.\nMein Vorschlag ist: Die Hälfte von der Zeit ist Arbeitszeit und die Hälfte ist Freizeit.\n\nViele Grüße\nAmina Diallo, Kundenservice`,
       [
         "Aufgabenbewältigung: klare Meinung, Gründe für beide Seiten, gutes persönliches Beispiel, konkreter Vorschlag.",
-        "Sprache (Kriterien II–IV): verständlich und gut aufgebaut, aber zu kurz (etwa 115 statt mindestens 150 Wörter). Verbposition häufig falsch („weil wir können“, „Am Abend ich bin“, „Letztes Jahr ich habe“); „aber“ wiederholt sich.",
+        "Sprache (Kriterien II–IV): verständlich und gut aufgebaut, aber zu kurz (etwa 115 statt ca. 150 Wörter, Richtwert). Verbposition häufig falsch („weil wir können“, „Am Abend ich bin“, „Letztes Jahr ich habe“); „aber“ wiederholt sich.",
       ],
       [
         [
@@ -2656,7 +2656,7 @@ add(
       `Liebe Kolleginnen und Kollegen,\n\nich möchte meine Meinung zur Vier-Tage-Woche sagen. Ich finde die Idee gut, aber ich habe auch Zweifel.\nDer Vorteil ist, dass man hat einen freien Tag mehr. Man kann Arzttermine machen und mehr Zeit mit der Familie verbringen. Außerdem man fährt einen Tag weniger zur Arbeit.\nDer Nachteil ist, dass zehn Stunden sehr lang sind. Ich arbeite im Kundenservice und nach acht Stunden am Telefon ich bin schon müde. Meine Kollegin hat zwei Kinder und die Kita schließt um 16 Uhr. Wie soll sie das machen?\nIch schlage vor, dass wir es zuerst in einer Abteilung testen.\n\nViele Grüße\nOlga Schneider, Kundenservice`,
       [
         "Aufgabenbewältigung: Meinung, Vor- und Nachteile, zwei Beispiele und ein Vorschlag – alles vorhanden. Der Vorschlag ist aber sehr knapp.",
-        "Sprache (Kriterien II–IV): gute Gliederung, aber zu kurz (etwa 120 statt mindestens 150 Wörter). Wiederholter Fehler bei der Verbposition („dass man hat“, „Außerdem man fährt“, „nach acht Stunden … ich bin“).",
+        "Sprache (Kriterien II–IV): gute Gliederung, aber zu kurz (etwa 120 statt ca. 150 Wörter, Richtwert). Wiederholter Fehler bei der Verbposition („dass man hat“, „Außerdem man fährt“, „nach acht Stunden … ich bin“).",
       ],
       [
         [
@@ -2712,7 +2712,7 @@ add(
       `Hallo zusammen,\n\nich bin für die Prämie. Ich weiß, dass der Ausflug für das Team wichtig ist, aber für mich die Prämie ist besser.\nEin Vorteil von der Prämie ist, dass jeder kann selbst entscheiden, was er mit dem Geld macht. Viele Kollegen haben Kinder und können am Samstag nicht mitfahren. Letztes Jahr nur die Hälfte von meinem Team war beim Ausflug dabei.\nAber der Ausflug hat auch Vorteile. Man lernt Kollegen aus anderen Abteilungen kennen und das ist gut für die Arbeit.\nMein Vorschlag ist: Wir machen den Ausflug nur alle zwei Jahre und in den anderen Jahren gibt es die Prämie.\n\nViele Grüße\nKemal Aydın, Versand`,
       [
         "Aufgabenbewältigung: klare Meinung, Gründe für beide Seiten, ein konkretes Beispiel und ein eigener Vorschlag.",
-        "Sprache (Kriterien II–IV): verständlich und gut aufgebaut, aber zu kurz (etwa 110 statt mindestens 150 Wörter). Verbposition häufig falsch („für mich die Prämie ist“, „dass jeder kann“, „Letztes Jahr nur die Hälfte … war“).",
+        "Sprache (Kriterien II–IV): verständlich und gut aufgebaut, aber zu kurz (etwa 110 statt ca. 150 Wörter, Richtwert). Verbposition häufig falsch („für mich die Prämie ist“, „dass jeder kann“, „Letztes Jahr nur die Hälfte … war“).",
       ],
       [
         [
@@ -2937,7 +2937,7 @@ add(
       "Liebe Kolleginnen und Kollegen,\n\nich möchte auch etwas zur gemeinsamen Mittagspause schreiben. Ich finde die Idee nicht schlecht, aber eine feste Zeit für alle ist für mich ein Problem.\nEin Vorteil ist, dass man lernt die Kollegen aus anderen Abteilungen kennen. Am Telefon kennt man oft nur die Stimme. Außerdem man isst nicht allein am Schreibtisch.\nEin Nachteil ist die Uhrzeit. Ich arbeite in der Auftragsbearbeitung und um 12:30 Uhr viele Kunden rufen an. Wenn alle Pause machen, geht niemand ans Telefon. Und in der Teeküche gibt es nicht genug Platz für alle.\nMein Vorschlag ist, dass wir zwei Gruppen machen. Eine Gruppe macht um 12 Uhr Pause und die andere um 13 Uhr.\n\nViele Grüße\nIrena Lasota, Auftragsbearbeitung",
       [
         "Aufgabenbewältigung: Meinung, Vor- und Nachteile, ein Beispiel aus der eigenen Abteilung und ein Vorschlag – alles vorhanden. Der Vorschlag wird aber nicht begründet.",
-        "Sprache (Kriterien II–IV): klar gegliedert, aber zu kurz (etwa 120 statt mindestens 150 Wörter). Wiederholter Fehler bei der Verbposition („dass man lernt die Kollegen … kennen“, „Außerdem man isst“, „um 12:30 Uhr viele Kunden rufen an“)."
+        "Sprache (Kriterien II–IV): klar gegliedert, aber zu kurz (etwa 120 statt ca. 150 Wörter, Richtwert). Wiederholter Fehler bei der Verbposition („dass man lernt die Kollegen … kennen“, „Außerdem man isst“, „um 12:30 Uhr viele Kunden rufen an“)."
       ],
       [
         [
@@ -3008,7 +3008,7 @@ add(
       "Hallo zusammen,\n\nich bin für das eigene Handy, aber ich verstehe auch die anderen Meinungen.\nMein Handy ist neu und ich kenne es gut. Wenn ich habe zwei Handys, vergesse ich bestimmt eins zu Hause. Letztes Jahr ich hatte in einer anderen Firma ein Diensthandy und der Akku war oft leer. 15 Euro im Monat finde ich auch fair, weil ich bezahle für meinen Vertrag nur 12 Euro.\nEin Nachteil ist, dass Kunden meine private Nummer haben. Manchmal ruft jemand am Abend an und das stört meine Familie.\nIch schlage vor, dass jeder kann wählen. Und die Firma soll den Kunden sagen, dass sie nur bis 17 Uhr anrufen dürfen.\n\nViele Grüße\nSamuel Tesfaye, Lager",
       [
         "Aufgabenbewältigung: klare Meinung, Gründe für beide Seiten, ein Beispiel aus einer anderen Firma und ein eigener Vorschlag. Die Gedanken sind aber nur kurz ausgeführt.",
-        "Sprache (Kriterien II–IV): verständlich und persönlich, aber zu kurz (etwa 120 statt mindestens 150 Wörter). Verbposition im Nebensatz und nach Zeitangaben oft falsch („Wenn ich habe“, „Letztes Jahr ich hatte“, „weil ich bezahle“, „dass jeder kann wählen“)."
+        "Sprache (Kriterien II–IV): verständlich und persönlich, aber zu kurz (etwa 120 statt ca. 150 Wörter, Richtwert). Verbposition im Nebensatz und nach Zeitangaben oft falsch („Wenn ich habe“, „Letztes Jahr ich hatte“, „weil ich bezahle“, „dass jeder kann wählen“)."
       ],
       [
         [

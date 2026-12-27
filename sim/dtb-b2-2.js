@@ -260,7 +260,7 @@ const MAILBOX = [{ s: 'f', t: 'Guten Tag, hier spricht Claudia Reinhardt von der
             "q": "Das Fest zur Wiedereröffnung …",
             "opts": [
               "findet am ersten Verkaufstag nach dem Umbau statt.",
-              "wird später gefeiert, weil es anfangs technische Probleme geben könnte.",
+              "findet später statt, weil anfangs Probleme möglich sind.",
               "wird verschoben, weil die Werbung nicht rechtzeitig fertig ist."
             ],
             "a": 1,

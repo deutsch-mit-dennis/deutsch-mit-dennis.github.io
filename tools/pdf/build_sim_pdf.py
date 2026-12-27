@@ -294,7 +294,8 @@ def write_flow(p):
         if len(opts) > 1
         else ""
     )
-    fl += [R(head + (f" · mindestens {mw} Wörter" if mw else ""), "h3"), write_lines(n)]
+    goal = "mindestens" if p.get("minStrict") else "Richtwert ca."
+    fl += [R(head + (f" · {goal} {mw} Wörter" if mw else ""), "h3"), write_lines(n)]
     return fl
 
 

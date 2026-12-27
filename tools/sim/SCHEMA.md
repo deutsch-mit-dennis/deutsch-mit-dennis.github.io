@@ -101,3 +101,5 @@ prep:{
 
 ## Prüfen
 `node tools/sim/validate.mjs sim/<id>.js` – muss ohne Fehler laufen.
+
+- `also` (optional, any part): extra line under this part in the exam overview table, e.g. a sub-part of the real exam that is not included here.

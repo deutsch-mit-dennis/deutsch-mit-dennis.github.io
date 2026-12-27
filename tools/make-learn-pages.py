@@ -62,7 +62,7 @@ let practice={};
 for(const f of ['telc-b1','telc-b2','dtb-b1','dtb-b2'])run('sim/'+f+'.js');
 const prep={};for(const [id,s] of Object.entries(c.SIM||{}))if(s.prep){const p=pick(s.prep);(p.parts||[]).forEach(q=>delete q.mini);
   prep[id]={id,title:s.title,short:s.short,level:s.level,sections:(s.sections||[]).map(x=>({title:x.title,minutes:x.minutes||0,prepMinutes:x.prepMinutes||0,
-  parts:(x.parts||[]).map(q=>({kind:q.kind||'',title:q.title,minWords:q.minWords||0,minutes:q.minutes||0,items:(q.items||[]).length}))})),prep:p};}
+  parts:(x.parts||[]).map(q=>({kind:q.kind||'',title:q.title,minWords:q.minWords||0,minStrict:!!q.minStrict,also:q.also||'',minutes:q.minutes||0,items:(q.items||[]).length}))})),prep:p};}
 process.stdout.write(JSON.stringify({lessons:c.__lessons||[],grammar:pick(G),beruf:pick(c.DMBerufB2)||[],kurs:pick(c.DM.kurs)||{},
   reading:pick(Array.isArray(c.DM.reading)?c.DM.reading:Object.values(c.DM.reading||{})),listening:pick(c.DM.listening)||{},
   fakten:c.DMFakten&&c.DMFakten.data?pick({stand:c.DMFakten.STAND,ids:c.DMFakten.ids,data:c.DMFakten.data,sources:c.DMFakten.sources,digital:c.DMFakten.digital}):null,
@@ -1580,10 +1580,10 @@ PREP_TITLE = {
 
 def part_line(p):
     if p["kind"] == "write":
-        return f'{p["title"]}: Text schreiben' + (f' (ab {p["minWords"]} Wörtern)' if p["minWords"] else "")
+        return f'{p["title"]}: Text schreiben' + (f' ({"mindestens" if p["minStrict"] else "Richtwert ca."} {p["minWords"]} Wörter)' if p["minWords"] else "")
     if p["kind"] == "speak":
         return f'{p["title"]} (ca. {p["minutes"]} Min.)'
-    return f'{p["title"]}: {p["items"]} Aufgaben'
+    return f'{p["title"]}: {p["items"]} Aufgabe{"" if p["items"] == 1 else "n"}'
 
 
 for pid, x in PREP.items():
@@ -1593,7 +1593,7 @@ for pid, x in PREP.items():
     facts = "".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{e(v)}</td></tr>" for k, v in P.get("facts", []))
     aufbau = "".join(
         f'''<tr><th scope="row">{e(s["title"])}</th><td>{s["minutes"]} Min.{f' + {s["prepMinutes"]} Min. Vorbereitung' if s["prepMinutes"] else ""}</td>'''
-        f'<td>{"<br>".join(e(part_line(p)) for p in s["parts"])}</td></tr>'
+        f'<td>{"<br>".join(e(t) for p in s["parts"] for t in (part_line(p), p["also"]) if t)}</td></tr>'
         for s in x["sections"]
     )
     parts, skill = "", None

@@ -1208,7 +1208,7 @@
     const st = { ans: {}, plays: {} };
     miniCtx = { st, clip: key => { const [pi, ai] = key.split('.').map(Number); return P.parts[pi]?.mini?.audio?.[ai]; } };
     const plan = (store().plan ||= {})[id] ||= {};
-    const aufbau = ex.sections.map(s => `<tr><th scope="row">${e(s.title)}</th><td>${s.minutes} Min.${s.prepMinutes ? ` + ${s.prepMinutes} Vorb.` : ''}</td><td>${s.parts.map(p => e(p.kind === 'write' ? `${p.title}: Text schreiben${p.minWords ? ` (${p.minStrict ? 'mindestens' : 'Richtwert ca.'} ${p.minWords} Wörter)` : ''}` : p.kind === 'speak' ? `${p.title} (ca. ${p.minutes} Min.)` : `${p.title}: ${(p.items || []).length} Aufgaben`)).join('<br>')}</td></tr>`).join('');
+    const aufbau = ex.sections.map(s => `<tr><th scope="row">${e(s.title)}</th><td>${s.minutes} Min.${s.prepMinutes ? ` + ${s.prepMinutes} Vorb.` : ''}</td><td>${s.parts.flatMap(p => [p.kind === 'write' ? `${p.title}: Text schreiben${p.minWords ? ` (${p.minStrict ? 'mindestens' : 'Richtwert ca.'} ${p.minWords} Wörter)` : ''}` : p.kind === 'speak' ? `${p.title} (ca. ${p.minutes} Min.)` : `${p.title}: ${(p.items || []).length} Aufgabe${(p.items || []).length === 1 ? '' : 'n'}`, p.also]).filter(Boolean).map(e).join('<br>')}</td></tr>`).join('');
     let mini = 0;
     const parts = P.parts.map((q, qi) => {
       let miniHTML = '';
