@@ -292,7 +292,7 @@
             },
             {
               h: "Interne Nachricht Ihrer Chefin",
-              t: "Von: Sabine Engel (Inhaberin)\nAn: Kundenservice\n\nHallo,\nbitte antworten Sie Frau Hoffmann heute noch in meinem Namen. Ruhrtal Energie ist ein wichtiger Kunde – wir machen im Dezember auch ihre Weihnachtsfeier!\n– Bitte für beide Probleme entschuldigen.\n– Verspätung erklären: Unser Lieferwagen hatte auf der A 40 eine Panne, der Ersatzwagen musste erst aus dem Betrieb kommen. Dass der Fahrer nicht angerufen hat, war nicht in Ordnung – wir haben mit ihm gesprochen. (Bitte nichts über Konsequenzen für den Fahrer schreiben!)\n– Vegetarische Portionen: Fehler bei uns in der Küche, die Bestellung wurde falsch übertragen. Ab sofort kontrolliert die Küchenleitung jede Bestellung vor der Auslieferung noch einmal.\n– Angebot: 25 % Nachlass auf die Rechnung. Neue Rechnung kommt nächste Woche, die alte bitte NICHT bezahlen.\n– Bei der Weihnachtsfeier bekommen sie das Dessertbuffet kostenlos.\n– Zum Schluss: Ich rufe sie gern persönlich an, wenn sie möchte – meine Durchwahl: 0251/48 39 27-12.\nDanke!\nS. Engel",
+              t: "Von: Sabine Engel (Inhaberin)\nAn: Kundenservice\n\nHallo,\nbitte antworten Sie Frau Hoffmann heute noch in meinem Namen. Ruhrtal Energie ist ein wichtiger Kunde – wir machen im Dezember auch ihre Weihnachtsfeier!\n– Bitte für beide Probleme entschuldigen.\n– Verspätung erklären: Unser Lieferwagen hatte auf der A 40 eine Panne, der Ersatzwagen musste erst aus dem Betrieb kommen. Dass der Fahrer nicht angerufen hat, war nicht in Ordnung – wir haben mit ihm gesprochen. (Bitte nichts über Konsequenzen für den Fahrer schreiben!)\n– Vegetarische Portionen: Fehler bei uns in der Küche, die Bestellung wurde falsch übertragen. Ab sofort kontrolliert die Küchenleitung jede Bestellung vor der Auslieferung noch einmal.\n– Angebot: 25 % Nachlass auf die Rechnung. Neue Rechnung kommt nächste Woche, die alte bitte NICHT bezahlen.\n– Bei der Weihnachtsfeier bekommen sie das Dessertbuffet kostenlos.\n– Zum Schluss: Ich rufe sie gern persönlich an, wenn sie möchte – meine Durchwahl: 0171 39200 12.\nDanke!\nS. Engel",
             },
           ],
           items: [
@@ -340,7 +340,7 @@
                 "Angebot eines persönlichen Anrufs von Frau Engel mit Durchwahl",
               ],
               muster:
-                "Betreff: Ihre Beschwerde zum Jubiläumsbuffet am 9. Oktober (Auftrag 2026-1187)\n\nSehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre offene Rückmeldung. Im Namen von Frau Engel möchte ich mich bei Ihnen und Ihren Gästen ausdrücklich für die verspätete Lieferung und die fehlenden vegetarischen Portionen entschuldigen.\n\nUnser Lieferwagen hatte auf der A 40 leider eine Panne, und der Ersatzwagen musste erst aus unserem Betrieb kommen. Dass unser Fahrer Sie nicht angerufen hat, hätte nicht passieren dürfen; wir haben bereits mit ihm darüber gesprochen. Die vegetarischen Gerichte fehlten, weil Ihre Bestellung in unserer Küche falsch übertragen wurde. Ab sofort prüft unsere Küchenleitung jede Bestellung vor der Auslieferung noch einmal.\n\nAls Entschuldigung erhalten Sie 25 % Nachlass auf die Rechnung. Die neue Rechnung senden wir Ihnen nächste Woche zu – die bisherige bezahlen Sie bitte nicht. Außerdem ist das Dessertbuffet bei Ihrer Weihnachtsfeier für Sie kostenlos.\n\nFrau Engel ruft Sie auch gern persönlich an. Sie erreichen sie direkt unter 0251/48 39 27-12.\n\nMit freundlichen Grüßen\ni. A. [Ihr Name]\nTafelwerk Catering, Münster",
+                "Betreff: Ihre Beschwerde zum Jubiläumsbuffet am 9. Oktober (Auftrag 2026-1187)\n\nSehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre offene Rückmeldung. Im Namen von Frau Engel möchte ich mich bei Ihnen und Ihren Gästen ausdrücklich für die verspätete Lieferung und die fehlenden vegetarischen Portionen entschuldigen.\n\nUnser Lieferwagen hatte auf der A 40 leider eine Panne, und der Ersatzwagen musste erst aus unserem Betrieb kommen. Dass unser Fahrer Sie nicht angerufen hat, hätte nicht passieren dürfen; wir haben bereits mit ihm darüber gesprochen. Die vegetarischen Gerichte fehlten, weil Ihre Bestellung in unserer Küche falsch übertragen wurde. Ab sofort prüft unsere Küchenleitung jede Bestellung vor der Auslieferung noch einmal.\n\nAls Entschuldigung erhalten Sie 25 % Nachlass auf die Rechnung. Die neue Rechnung senden wir Ihnen nächste Woche zu – die bisherige bezahlen Sie bitte nicht. Außerdem ist das Dessertbuffet bei Ihrer Weihnachtsfeier für Sie kostenlos.\n\nFrau Engel ruft Sie auch gern persönlich an. Sie erreichen sie direkt unter 0171 39200 12.\n\nMit freundlichen Grüßen\ni. A. [Ihr Name]\nTafelwerk Catering, Münster",
             },
           ],
           minWords: 100,
@@ -1183,12 +1183,12 @@
         },
         {
           kind: "speak",
-          title: "Teil 1B und 1C: Prüferfragen und Erläuterung eines Aspekts",
+          title: "Teil 1B: Prüferfragen beantworten",
           skill: "sprechen",
           pts: 14,
           minutes: 2,
           instr:
-            "Die Prüfenden stellen Ihnen Fragen zu Ihrem Thema. Antworten Sie ausführlich (2–4 Sätze) und begründen Sie Ihre Antworten. (Hier: Fragen zum Thema „Weiterbildung im Beruf“; zum Thema Homeoffice wären die Fragen ähnlich.)",
+            "Die Prüfenden stellen Ihnen Fragen zu Ihrem Thema. (Teil 1C, die Erläuterung eines Aspekts, ist hier nicht dabei.) Antworten Sie ausführlich (2–4 Sätze) und begründen Sie Ihre Antworten. (Hier: Fragen zum Thema „Weiterbildung im Beruf“; zum Thema Homeoffice wären die Fragen ähnlich.)",
           task: "Beantworten Sie die Nachfragen der Prüfenden zu Ihrem Thema.",
           prompts: [
             "Sie haben gesagt, Weiterbildung ist mit Familie und Schichtarbeit anstrengend. Wer sollte Ihrer Meinung nach die Kosten tragen, der Betrieb oder die Beschäftigten?",

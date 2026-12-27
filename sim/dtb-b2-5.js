@@ -358,7 +358,7 @@
                 "Entschuldigungsangebot: drei kostenlose Leihräder bei der nächsten Inspektion",
                 "neue Ansprechpartnerin mit Telefonnummer"
               ],
-              "muster": "Sehr geehrter Herr Reuter,\n\nvielen Dank für Ihre E-Mail. Ihre Kritik ist berechtigt, und ich möchte mich bei Ihnen und Ihrem Team herzlich entschuldigen.\n\nDie Inspektion hat länger gedauert, weil zwei Kollegen in der Werkstatt krank waren. Wir hätten Sie darüber natürlich sofort informieren müssen.\n\nDie Bremse stellen wir kostenlos bei Ihnen in der Firma ein. Das ist am Donnerstag oder Freitag möglich. Welcher Tag passt Ihnen besser? Bitte benutzen Sie das Rad bis dahin nicht. Das fehlende Ladegerät lag noch bei uns in der Werkstatt, ein Kurier bringt es Ihnen morgen früh.\n\nDie Rechnung über 180 Euro war unser Fehler, denn die Inspektion ist in Ihrem Leasingvertrag enthalten. Wir haben die Rechnung storniert, die Bestätigung erhalten Sie per E-Mail.\n\nAls Entschuldigung stellen wir Ihnen bei der nächsten Inspektion drei Leihräder kostenlos zur Verfügung. Ihre neue Ansprechpartnerin ist Frau Bartels, Tel. 0221 4710 236.\n\nMit freundlichen Grüßen\nNele Sommerfeld\nRadwerk Südstadt"
+              "muster": "Betreff: Ihre Beschwerde zur Inspektion der Leasing-Räder\n\nSehr geehrter Herr Reuter,\n\nvielen Dank für Ihre E-Mail. Ihre Kritik ist berechtigt, und ich möchte mich bei Ihnen und Ihrem Team herzlich entschuldigen.\n\nDie Inspektion hat länger gedauert, weil zwei Kollegen in der Werkstatt krank waren. Wir hätten Sie darüber natürlich sofort informieren müssen.\n\nDie Bremse stellen wir kostenlos bei Ihnen in der Firma ein. Das ist am Donnerstag oder Freitag möglich. Welcher Tag passt Ihnen besser? Bitte benutzen Sie das Rad bis dahin nicht. Das fehlende Ladegerät lag noch bei uns in der Werkstatt, ein Kurier bringt es Ihnen morgen früh.\n\nDie Rechnung über 180 Euro war unser Fehler, denn die Inspektion ist in Ihrem Leasingvertrag enthalten. Wir haben die Rechnung storniert, die Bestätigung erhalten Sie per E-Mail.\n\nAls Entschuldigung stellen wir Ihnen bei der nächsten Inspektion drei Leihräder kostenlos zur Verfügung. Ihre neue Ansprechpartnerin ist Frau Bartels, Tel. 0221 4710 236.\n\nMit freundlichen Grüßen\nNele Sommerfeld\nRadwerk Südstadt"
             }
           ],
           "minWords": 100,
@@ -1153,7 +1153,7 @@
             "Mindestens ein konkretes Beispiel aus der Erfahrung",
             "Eigener Vorschlag",
             "Klare Gliederung mit Absätzen und Konnektoren (allerdings, außerdem, deshalb …)",
-            "Mindestens 150 Wörter"
+            "ca. 150 Wörter (Richtwert)"
           ]
         }
       ]
@@ -1195,11 +1195,11 @@
         },
         {
           "kind": "speak",
-          "title": "Teil 1B und 1C: Prüferfragen und Erläuterung eines Aspekts",
+          "title": "Teil 1B: Prüferfragen beantworten",
           "skill": "sprechen",
           "pts": 14,
           "minutes": 2,
-          "instr": "Die Prüfenden stellen Ihnen Fragen zu Ihrem Thema. Antworten Sie ausführlich (2–4 Sätze) und begründen Sie Ihre Antworten. (Hier: Fragen zum Thema „Sich bewerben“; zum Thema Einarbeitung wären die Fragen ähnlich.)",
+          "instr": "Die Prüfenden stellen Ihnen Fragen zu Ihrem Thema. (Teil 1C, die Erläuterung eines Aspekts, ist hier nicht dabei.) Antworten Sie ausführlich (2–4 Sätze) und begründen Sie Ihre Antworten. (Hier: Fragen zum Thema „Sich bewerben“; zum Thema Einarbeitung wären die Fragen ähnlich.)",
           "task": "Beantworten Sie die Nachfragen der Prüfenden zu Ihrem Thema.",
           "prompts": [
             "Sollte zu jeder Bewerbung ein Foto gehören, oder sollte man darauf verzichten?",
