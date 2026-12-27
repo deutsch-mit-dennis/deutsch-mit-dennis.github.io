@@ -4,6 +4,7 @@
    #ueben/schreiben/<lv>/antworten   "Antworte auf diese Nachricht" (DTZ): message bubble -> tap what the person wants
                                      to know -> write the answer -> compare with a model and tick the points.
    #ueben/schreiben/B1/korrigieren   "Korrigier den Brief" (own examples): find 6 typical mistakes in a whole letter -> rule and solution.
+   #ueben/schreiben/B2/amtsdeutsch   "Amtsdeutsch und Klartext": own file amtsdeutsch.js.
    Lazy-loaded with diktat.js for the route "ueben" (lazy.js, group "schreibplus"); site.js calls DM.schreibPlus.
    Progress: DM.store.schreibtraining = { vb: { <id>: 1 }, an: { <id>: 1 }, br: { <id>: 1 } } – ids, never indexes. Only append tasks. */
 (function () {
@@ -310,6 +311,14 @@
   DM.schreibPlusData = { VB, AN, BR }; // for tests and tools
   // called by site.js for #ueben/schreiben/<lv>/<name>[/<n>]
   // unknown level in a deep link (e.g. A1, B2): show the nearest level and correct the address to match
+  // own file (lazy.js, group "amt"), only level B2; the page is built when the file is there and the learner is still on this address
+  const amtsdeutsch = (lv, p) => {
+    if (lv !== 'B2') history.replaceState(null, '', `#ueben/schreiben/B2/amtsdeutsch${p ? '/' + p : ''}`);
+    if (DM.amtsdeutschPage) return DM.amtsdeutschPage(p);
+    const at = location.hash;
+    DM.page(`<div class="dm-head"><h1>Amtsdeutsch und Klartext</h1><p class="dm-lead" role="status">Einen Moment …</p></div>`, 'lh-page');
+    DMLazy.group('amt').then(() => { if (location.hash === at) DM.amtsdeutschPage(p); }, () => { if (location.hash === at) $('main .dm-lead').textContent = 'Die Übung konnte nicht geladen werden. Bitte lade die Seite neu.'; });
+  };
   const fixLv = (lv, data, name, p) => {
     if (data[lv]) return lv;
     const to = /^B|^C/.test(lv) || !data.A2 ? 'B1' : 'A2';
@@ -317,6 +326,7 @@
     return to;
   };
   DM.schreibPlus = {
+    amtsdeutsch,
     verbessern: lv => verbessern(fixLv(lv, VB, 'verbessern')),
     antworten: (lv, p) => antworten(fixLv(lv, AN, 'antworten', p), p),
     korrigieren: (lv, p) => korrigieren(fixLv(lv, BR, 'korrigieren', p), p),

@@ -1685,6 +1685,13 @@ margin-top: 18px;
 margin-bottom: 64px; /* clear of the floating help button */
 }
 }
+/* "Eine Minute sprechen" (beruf-b2-sprechen.js) */
+.gr-speak { margin-top: 22px; scroll-margin-top: 90px; }
+.gr-sp-pts { padding-left: 22px; }
+.gr-sp-rec { align-items: center; margin-top: 14px; }
+.gr-sp-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.gr-speak audio { width: 100%; max-width: 420px; }
+.gr-speak audio[hidden] { display: none; }
 /* ==== pruefung-extra.css ==== */
 /* pruefung-extra.css – exam fact pages (pf-*), graded sample answers (mu-*),
 task hints of the Schreib-Check (sc-task) and small additions to the simulations. */

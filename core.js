@@ -5735,11 +5735,12 @@ window.DMLazy = (() => {
   "grammatik": [
     "grammatik-data.js?v=20261227r",
     "grammatik-links.js?v=20261227r",
-    "grammatik.js?v=20261227r"
+    "grammatik.js?v=20261227u"
   ],
   "beruf2": [
     "beruf-b2-data.js?v=20261216a",
-    "grammatik.js?v=20261227r"
+    "beruf-b2-sprechen.js?v=20261227a",
+    "grammatik.js?v=20261227u"
   ],
   "laute": [
     "laute.js?v=20261218r"
@@ -5812,7 +5813,10 @@ window.DMLazy = (() => {
   ],
   "schreibplus": [
     "diktat.js?v=20261218m",
-    "schreibtraining.js?v=20261227t"
+    "schreibtraining.js?v=20261227u"
+  ],
+  "amt": [
+    "amtsdeutsch.js?v=20261227a"
   ],
   "verben": [
     "verben-data.js?v=20261218m",
@@ -7715,6 +7719,7 @@ try {
       <nav class="dm-tabs dm-tabs-small" aria-label="Niveau">${LEVELS.map(k => `<a href="#ueben/${mode}/${k}" ${k === sel ? 'aria-current="page"' : ''}><b>${k}</b></a>`).join('')}</nav>
       <nav class="dm-scenes" aria-label="Situation wählen">${vis.map((i, k) => { const sc = scenes[i], g = examGroup(sc.title), head = g && g !== examGroup(k ? scenes[vis[k - 1]].title : '') ? `<span class="dm-scenes-group" style="flex:none;align-self:center;font-size:14px;font-weight:700;padding:0 2px 0 8px;white-space:nowrap">${EXAM_GROUP[g]}:</span>` : ''; return `${head}<a href="#ueben/${mode}/${sel}/${i}" ${i === n ? 'aria-current="page"' : ''}>${x(sc.title)}</a>`; }).join('')}</nav>
       ${writing && ['A2', 'B1'].includes(sel) && DM.schreibPlus ? `<p class="dm-row st-quick"><a class="dm-btn dm-btn-quiet" href="#ueben/schreiben/${sel}/verbessern">✏️ Verbessere den Satz</a><a class="dm-btn dm-btn-quiet" href="#ueben/schreiben/${sel}/antworten">💬 Antworte auf eine Nachricht</a>${sel === 'B1' ? '<a class="dm-btn dm-btn-quiet" href="#ueben/schreiben/B1/korrigieren">🔎 Korrigier den Brief</a>' : ''}</p>` : ''}
+      ${writing && sel === 'B2' && DM.schreibPlus ? '<p class="dm-row st-quick"><a class="dm-btn dm-btn-quiet" href="#ueben/schreiben/B2/amtsdeutsch">📄 Amtsdeutsch und Klartext</a></p>' : ''}
       <div class="dm-practice">
         <section class="dm-card">
           <p class="dm-path-meta">Situation ${pos + 1} von ${vis.length}</p>

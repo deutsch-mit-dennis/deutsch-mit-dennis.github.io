@@ -60,11 +60,12 @@ window.DMLazy = (() => {
   "grammatik": [
     "grammatik-data.js?v=20261227r",
     "grammatik-links.js?v=20261227r",
-    "grammatik.js?v=20261227r"
+    "grammatik.js?v=20261227u"
   ],
   "beruf2": [
     "beruf-b2-data.js?v=20261216a",
-    "grammatik.js?v=20261227r"
+    "beruf-b2-sprechen.js?v=20261227a",
+    "grammatik.js?v=20261227u"
   ],
   "laute": [
     "laute.js?v=20261218r"
@@ -137,7 +138,10 @@ window.DMLazy = (() => {
   ],
   "schreibplus": [
     "diktat.js?v=20261218m",
-    "schreibtraining.js?v=20261227t"
+    "schreibtraining.js?v=20261227u"
+  ],
+  "amt": [
+    "amtsdeutsch.js?v=20261227a"
   ],
   "verben": [
     "verben-data.js?v=20261218m",
