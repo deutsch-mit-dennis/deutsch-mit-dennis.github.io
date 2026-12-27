@@ -20,7 +20,7 @@
     const st = document.createElement("style");
     st.id = "sg-css";
     st.textContent = `
-.sg-card{max-width:560px;margin:0 auto}
+.sg-card{max-width:560px;margin:0 auto;scroll-margin-top:84px}
 .sg-n{margin:0;font-weight:700;color:var(--dm-muted,#5b6478)}
 .sg-plate{box-sizing:border-box;width:max-content;max-width:100%;margin:12px auto 14px;padding:14px 22px;border-radius:12px;font-weight:800;font-size:clamp(24px,8vw,36px);line-height:1.2;text-align:center;overflow-wrap:break-word}
 .sg-info{background:#2341B5;color:#fff}.sg-exit{background:#1D7A45;color:#fff}
@@ -31,7 +31,7 @@
 .sg-opt svg,.sg-list svg{display:block;width:100%;height:auto}
 .sg-opt:hover:not(:disabled){border-color:var(--dm-tinte,#2341B5)}
 .sg-opt:focus-visible{outline:3px solid var(--dm-tinte,#2341B5);outline-offset:2px}
-.sg-opt:disabled{cursor:default}
+.sg-opt:disabled{cursor:default;opacity:1}
 .sg-opt.is-right{border-color:var(--dm-gruen,#1D7A45);background:#E5F4EB}.sg-opt.is-wrong{border-color:var(--dm-rot,#C2362B);background:#FBE9E7}
 .sg-mark{position:absolute;left:6px;top:6px;width:28px;height:28px;border-radius:50%;color:#fff;font:700 17px/28px sans-serif;text-align:center}
 .is-right .sg-mark{background:#1D7A45}.is-wrong .sg-mark{background:#C2362B}
