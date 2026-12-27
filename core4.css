@@ -2192,6 +2192,22 @@ main h1.dk-h{font-size:21px;margin:0 0 8px}
 .st-chip.is-off{opacity:.6;color:var(--dm-muted)}
 #st-a{width:100%;box-sizing:border-box;min-height:160px;padding:10px 14px;border:2px solid var(--dm-line);border-radius:12px;font:inherit;font-size:17px;line-height:1.5}
 .st-card .dm-model{white-space:pre-line}
+/* "Korrigier den Brief": every word is a tap target */
+.st-letter{font-size:18px;line-height:2.1;border:1px solid var(--dm-line);border-radius:12px;padding:8px 14px;background:var(--dm-paper);overflow-wrap:anywhere}
+.st-letter p{margin:4px 0 8px}
+.st-w{display:inline;margin:0;padding:6px 1px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;line-height:1.2;cursor:pointer}
+.st-w:hover:not(:disabled){background:var(--dm-tinte-soft)}
+.st-w:focus-visible{outline:3px solid var(--dm-tinte);outline-offset:1px}
+.st-w:disabled{cursor:default;opacity:1;color:inherit}
+.st-w.is-fine{text-decoration:underline dotted;text-underline-offset:4px}
+.st-letter del{color:#8f1d17;text-decoration-thickness:2px}
+.st-letter ins{padding:2px 5px;border-radius:6px;background:#DDF3EA;color:#14573f;font-weight:700;text-decoration:none}
+.st-letter .is-miss ins{background:#FFF4E5;color:#6b4300}
+.st-fb{position:sticky;bottom:0;z-index:2;margin:12px 0;padding:10px 14px;border:2px solid var(--dm-tinte);border-radius:12px;background:var(--dm-surface)}
+.st-fb[hidden]{display:none}
+.st-fb p{margin:4px 0 0}
+.st-rules{padding-left:1.4em}
+.st-rules li{margin:0 0 10px}
 /* Diktat: Nachsprechen (diktat.js) */
 .dk-say{margin:14px 0;padding:10px 14px;border:2px solid var(--dm-line);border-radius:14px;background:var(--dm-surface)}
 .dk-say summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}

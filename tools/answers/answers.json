@@ -2,6 +2,7 @@
   "_info": "Answer-first pages /antworten/<slug>/ (AEO/GEO). Build: python3 -X utf8 tools/make-answer-pages.py. RULE: every number in a text must appear in a referenced fact (ref) – the generator stops otherwise. Refs: '<exam>.parts.<i>', '<exam>.blocks.<i>' or '<exam>.blocks.<i>.<j>' from pruefung-fakten.js, 'stat:<exam>' from tools/pruefung-statistik.json, 'site:<key>' from site_facts below (numbers must appear in that local page). Placeholders: {sims:<id>} = number of simulations, {n:grammar}, {n:lessons}, {n:sims}. 'stand' = day the texts were checked; the page shows the newest of this date and the fact dates.",
   "stand": "2026-11-24",
   "site_facts": {
+    "brief-fehler": {"text": "Korrigier den Brief (B1): 2 Übungsbriefe mit je 6 typischen Fehlern, mit Regel und Lösung. Themen: Verb auf Platz 2, Verb am Ende im Nebensatz, Dativ nach mit und seit, Artikel, Verben mit Präposition, Perfekt mit sein, Infinitiv ohne zu nach Modalverben, als nach dem Komparativ.", "page": "/ueben/schreiben/", "name": "Deutsch mit Dennis – Schreiben üben", "stand": "2026-12-27"},
     "verben": {"text": "{n:verbs} unregelmäßige Verben von A1 bis B2 mit Präsens, Präteritum, Perfekt und Beispielsatz, dazu ein Quiz mit 10 Aufgaben. Das Perfekt mit sein bilden vor allem Verben der Bewegung und der Veränderung sowie sein, bleiben und werden.", "page": "/verben/", "name": "Deutsch mit Dennis – Unregelmäßige Verben"}, "diktat": {"text": "{n:diktat} Sätze von A1 bis B2, 5 Sätze pro Runde, zwei Arten: Lücken oder ganzer Satz. Falsche Sätze kommen ins Fehlerheft.", "page": "/diktat/", "name": "Deutsch mit Dennis – Diktat"}, "datenschutz": {"text": "Du brauchst kein Konto. Dein Lernstand wird nur im Speicher deines Browsers gespeichert (localStorage).", "page": "/datenschutz/", "name": "Deutsch mit Dennis – Datenschutzerklärung"},
     "kurs": {"text": "Kurse für die Niveaus A0, A1, A2, B1 und B2.", "page": "/kurs/", "name": "Deutsch mit Dennis – Kurse A0–B2"},
     "grammatik": {"text": "{n:grammar} Grammatik-Themen mit Erklärung und Übungen.", "page": "/grammatik/", "name": "Deutsch mit Dennis – Grammatik", "stand": "2026-12-22"},
@@ -384,6 +385,7 @@
       "steps": {"h": "So baust du den Brief auf", "ref": "site:dtz-geruest", "list": ["Anrede: „Sehr geehrte Frau …,“ (Sie) oder „Liebe …, / Lieber …,“ (du)", "Einleitung in einem Satz: „ich schreibe Ihnen, weil …“", "Jeder Leitpunkt aus der Aufgabe: 1–3 kurze Sätze, in der Reihenfolge der Aufgabe", "Bitte oder Frage: „Können Sie mir bitte …?“", "Schluss: „Vielen Dank für Ihre Hilfe.“", "Gruß und Name: „Mit freundlichen Grüßen“ (Sie) oder „Viele Grüße“ (du)"]},
       "letters": true,
       "practice": [
+        {"href": "/antworten/typische-fehler-brief-b1/", "t": "Typische Fehler im B1-Brief", "d": "Mit Regel, Beispiel und Übung zum Korrigieren."},
         {"href": "/dtz-schreiben/", "t": "DTZ Schreiben: Vorbereitungspaket", "d": "Neue Regel, Briefgerüst, Redemittel, Übungen und Checkliste."},
         {"href": "/material/dtz-schreiben-vorbereitung.pdf", "t": "Vorbereitung als PDF", "d": "Übungen zum Briefgerüst mit Lösungen."},
         {"href": "/#training/dtz-schreiben", "t": "Schreibtraining in der App", "d": "Aufgaben schreiben und mit der Checkliste prüfen."},
@@ -2864,6 +2866,7 @@
         }
       ],
       "practice": [
+        {"href": "/antworten/typische-fehler-brief-b1/", "t": "Typische Fehler im B1-Brief", "d": "Mit Regel, Beispiel und Übung zum Korrigieren."},
         {
           "href": "/dtz-schreiben/",
           "t": "DTZ Schreiben",
@@ -2908,6 +2911,20 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "typische-fehler-brief-b1",
+      "og": "dtz-30-tage",
+      "crumb": "Typische Fehler im B1-Brief",
+      "h1": "Welche Fehler sind im B1-Brief typisch – und wie finde ich sie?",
+      "title": "Typische Fehler im B1-Brief finden und korrigieren",
+      "desc": "Verb an der falschen Stelle, Dativ nach mit und seit, falsche Präposition: typische Fehler im B1-Brief mit Regel, Beispiel und Übung – kostenlos.",
+      "answer": "Typisch sind im B1-Brief vor allem Fehler beim Verb: Es steht nicht auf Platz 2 („Gestern ich habe …“) oder nach „weil“ nicht am Ende. Dazu kommen falsche Endungen nach „mit“ und „seit“ und falsche Präpositionen. Lies deinen Text am Ende noch einmal und prüfe zuerst alle Verben, dann die Endungen.",
+      "refs": ["site:brief-fehler", "site:satz-verb", "site:satz-weil"],
+      "facts": [{"k": "Verb auf Platz 2", "v": "Falsch: Gestern ich habe die Stufen nicht gesehen. → Richtig: Gestern habe ich die Stufen nicht gesehen.", "ref": ["site:satz-verb", "site:brief-fehler"]}, {"k": "Verb am Ende", "v": "Falsch: weil das Licht ist kaputt → Richtig: weil das Licht kaputt ist", "ref": ["site:satz-weil", "site:brief-fehler"]}, {"k": "Dativ nach „mit“ und „seit“", "v": "Falsch: mit unser Hausmeister, seit drei Jahre → Richtig: mit unserem Hausmeister, seit drei Jahren", "ref": ["site:brief-fehler"]}, {"k": "Verb mit Präposition", "v": "Falsch: Ich warte für Ihre Antwort. → Richtig: Ich warte auf Ihre Antwort.", "ref": ["site:brief-fehler"]}, {"k": "Perfekt mit „sein“", "v": "Falsch: Sie hat auf der Treppe gestürzt. → Richtig: Sie ist auf der Treppe gestürzt.", "ref": ["site:brief-fehler"]}, {"k": "Modalverb ohne „zu“", "v": "Falsch: Ich muss bis zum Abend zu arbeiten. → Richtig: Ich muss bis zum Abend arbeiten.", "ref": ["site:brief-fehler"]}, {"k": "„als“ nach dem Komparativ", "v": "Falsch: besser Deutsch wie ich → Richtig: besser Deutsch als ich", "ref": ["site:brief-fehler"]}],
+      "steps": {"h": "So kontrollierst du deinen Brief", "ref": "site:brief-fehler", "list": ["Such in jedem Satz das Verb. Steht es im Hauptsatz auf Platz 2?", "Such weil, dass, ob und wenn. Steht das Verb dort am Ende?", "Prüfe die Wörter nach mit und seit: Steht dort der Dativ?", "Prüfe Verben mit fester Präposition, zum Beispiel warten auf.", "Prüfe zum Schluss Anrede, Gruß und ob du alle Punkte der Aufgabe beantwortet hast."]},
+      "practice": [{"href": "/#ueben/schreiben/B1/korrigieren", "t": "Korrigier den Brief", "d": "Tippe die falschen Wörter an und sieh Regel und Lösung (B1)."}, {"href": "/ueben/schreiben/", "t": "Schreiben üben", "d": "Sätze verbessern und Nachrichten beantworten."}, {"href": "/dtz-schreiben/", "t": "DTZ Schreiben", "d": "Briefgerüst, Musterbriefe und Checkliste."}, {"href": "/grammatik/wortstellung/", "t": "Wortstellung: Verb auf Platz 2", "d": "Regel und Übungen mit Lösungen."}, {"href": "/grammatik/a2-weil-denn/", "t": "weil und denn", "d": "Das Verb richtig stellen."}],
+      "faq": [{"q": "Heißt es „seit drei Jahre“ oder „seit drei Jahren“?", "a": "Richtig ist „seit drei Jahren“. Nach „seit“ steht der Dativ. Im Dativ Plural hat das Nomen meistens ein -n.", "ref": ["site:brief-fehler"]}, {"q": "Heißt es „warten auf“ oder „warten für“?", "a": "Richtig ist „warten auf“ mit Akkusativ: „Ich warte auf Ihre Antwort.“", "ref": ["site:brief-fehler"]}, {"q": "Heißt es „besser als“ oder „besser wie“?", "a": "In der Standardsprache heißt es „besser als“. „wie“ steht bei Gleichheit: „so gut wie“.", "ref": ["site:brief-fehler"]}, {"q": "Kann ich meinen Brief online prüfen lassen?", "a": "Ja, auf Deutsch mit Dennis findet „Text prüfen“ viele typische Fehler. Die Prüfung findet aber nicht jeden Fehler. In der DTZ- oder telc-Prüfung hast du diese Hilfe nicht, deshalb übe auch die eigene Kontrolle.", "ref": ["site:brief-fehler"]}]
     },
     {
       "slug": "telc-b1-brief-schreiben",
@@ -2963,6 +2980,7 @@
         ]
       },
       "practice": [
+        {"href": "/antworten/typische-fehler-brief-b1/", "t": "Typische Fehler im B1-Brief", "d": "Mit Regel, Beispiel und Übung zum Korrigieren."},
         {
           "href": "/simulation/telc-b1/",
           "t": "Probeprüfung telc B1",

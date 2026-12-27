@@ -3,8 +3,9 @@
                                      the learner rewrites it -> word comparison with the model (DM.diktatDiff, diktat.js).
    #ueben/schreiben/<lv>/antworten   "Antworte auf diese Nachricht" (DTZ): message bubble -> tap what the person wants
                                      to know -> write the answer -> compare with a model and tick the points.
+   #ueben/schreiben/B1/korrigieren   "Korrigier den Brief" (own examples): find 6 typical mistakes in a whole letter -> rule and solution.
    Lazy-loaded with diktat.js for the route "ueben" (lazy.js, group "schreibplus"); site.js calls DM.schreibPlus.
-   Progress: DM.store.schreibtraining = { vb: { <id>: 1 }, an: { <id>: 1 } } – ids, never indexes. Only append tasks. */
+   Progress: DM.store.schreibtraining = { vb: { <id>: 1 }, an: { <id>: 1 }, br: { <id>: 1 } } – ids, never indexes. Only append tasks. */
 (function () {
   'use strict';
   const x = DM.esc, $ = s => document.querySelector(s);
@@ -207,17 +208,110 @@
     };
   }
 
-  DM.schreibPlusData = { VB, AN }; // for tests and tools
+  /* ---------- Korrigier den Brief (B1, own examples, invented names) ----------
+     text: paragraphs split by \n; {n} = mistake n. bad: the words that are wrong stand between *…*, the rest of the phrase
+     only gives the hint "nah dran". Every word outside {n} must be correct German. */
+  const BR = {
+    B1: [
+      { id: 'b1-licht', title: 'Brief an die Hausverwaltung',
+        text: 'Sehr geehrte Frau Winter,\nich wohne {1} in der Gartenstraße 12. Ich schreibe Ihnen, {2}.\nAm Abend ist es dort sehr dunkel. {3} die Stufen nicht gesehen. Letzte Woche {4}. Das ist gefährlich, besonders für Kinder und ältere Menschen.\nIch habe schon {5} gesprochen, aber das Licht funktioniert immer noch nicht. Können Sie es bitte bis Freitag reparieren lassen?\nIch {6}.\nMit freundlichen Grüßen\nSamir Haddad',
+        err: [
+          { bad: 'seit drei *Jahre*', good: 'seit drei Jahren', rule: 'Nach „seit“ steht der Dativ. Im Dativ Plural hat das Nomen meistens ein -n: seit drei Jahren.' },
+          { bad: 'weil das Licht im Treppenhaus *ist* kaputt', good: 'weil das Licht im Treppenhaus kaputt ist', rule: 'Im Nebensatz mit „weil“ steht das Verb am Ende.' },
+          { bad: 'Gestern *ich* *habe*', good: 'Gestern habe ich', rule: 'Das Verb steht im Hauptsatz auf Platz 2. „Gestern“ ist Platz 1, dann kommt sofort das Verb.' },
+          { bad: '*hat* meine Nachbarin auf der Treppe gestürzt', good: 'ist meine Nachbarin auf der Treppe gestürzt', rule: '„stürzen“ bildet das Perfekt hier mit „sein“, genau wie „fallen“: Sie ist gestürzt.' },
+          { bad: 'mit *unser* Hausmeister', good: 'mit unserem Hausmeister', rule: 'Nach „mit“ steht immer der Dativ: der Hausmeister → mit unserem Hausmeister.' },
+          { bad: 'warte *für* Ihre Antwort', good: 'warte auf Ihre Antwort', rule: 'Verb und Präposition gehören zusammen: warten auf + Akkusativ.' },
+        ] },
+      { id: 'b1-elternabend', title: 'E-Mail an die Lehrerin',
+        text: 'Liebe Frau Albrecht,\nvielen Dank {1} zum Elternabend am Dienstag. {2} nicht kommen. Ich {3}.\n{4} Ihr Unterricht sehr gut. Er spricht schon {5}!\nIch würde gern mit Ihnen über seine Noten sprechen. Deshalb möchte ich fragen, {6}. Am Donnerstag und am Freitag habe ich ab 15 Uhr Zeit. Sie können mich auch gern anrufen.\nViele Grüße\nOksana Melnyk',
+        err: [
+          { bad: 'für *Ihren* Einladung', good: 'für Ihre Einladung', rule: '„Einladung“ ist feminin (die Einladung). Nach „für“ steht der Akkusativ: für Ihre Einladung.' },
+          { bad: 'Leider *ich* *kann*', good: 'Leider kann ich', rule: 'Das Verb steht im Hauptsatz auf Platz 2. „Leider“ ist Platz 1, dann kommt sofort das Verb.' },
+          { bad: 'muss an diesem Tag bis 20 Uhr *zu* arbeiten', good: 'muss an diesem Tag bis 20 Uhr arbeiten', rule: 'Nach Modalverben (müssen, können, wollen …) steht der Infinitiv ohne „zu“.' },
+          { bad: '*Mein* Sohn Daniel gefällt', good: 'Meinem Sohn Daniel gefällt', rule: '„gefallen“ hat den Dativ: Wem gefällt der Unterricht? Meinem Sohn.' },
+          { bad: 'besser Deutsch *wie* ich', good: 'besser Deutsch als ich', rule: 'Nach dem Komparativ (besser, größer, mehr) steht „als“. „wie“ steht bei „so … wie“.' },
+          { bad: 'ob *gibt* es einen anderen Termin', good: 'ob es einen anderen Termin gibt', rule: 'Im Nebensatz mit „ob“ steht das Verb am Ende.' },
+        ] },
+    ],
+  };
+
+  function korrigieren(lv, num) {
+    const list = BR[lv], i = Math.min(Math.max((Number(num) || 1) - 1, 0), list.length - 1), t = list[i], N = t.err.length;
+    const base = `#ueben/schreiben/${lv}/korrigieren`, done = st('br'), found = new Set();
+    let wrong = 0, over = false;
+    // every word is a button, punctuation stays outside; data-e = mistake number, data-h = this word is wrong
+    const words = (s, e) => s.split(/(\s+)/).map(p => {
+      if (!p.trim()) return p;
+      const hit = /^\*.*\*$/.test(p), m = p.replace(/\*/g, '').match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u);
+      return m[2] ? `${x(m[1])}<button type="button" class="st-w"${e ? ` data-e="${e}"${hit ? ' data-h' : ''}` : ''}>${x(m[2])}</button>${x(m[3])}` : x(p);
+    }).join('');
+    const para = p => p.split(/(\{\d\})/).map(s => { const m = s.match(/^\{(\d)\}$/); return m ? `<span class="st-e" data-n="${m[1]}">${words(t.err[m[1] - 1].bad, m[1])}</span>` : words(s); }).join('');
+    DM.page(`${crumbs(lv, 'Korrigier den Brief')}
+      <div class="dm-head"><h1>Korrigier den Brief</h1><p class="dm-lead">In diesem Text sind ${N} Fehler. Tippe die falschen Wörter an.</p></div>
+      <nav class="dm-tabs dm-tabs-small" aria-label="Brief wählen">${list.map((q, j) => `<a href="${base}/${j + 1}"${j === i ? ' aria-current="page"' : ''}><b>${done[q.id] ? '✓ ' : ''}${j + 1}</b></a>`).join('')}</nav>
+      <section class="dm-card st-card"><h2 class="st-h">${x(t.title)}</h2>
+        <div class="st-letter" lang="de">${t.text.split('\n').map(p => `<p>${para(p)}</p>`).join('')}</div>
+        <div class="st-fb" id="st-fb"><b id="st-n">0 von ${N} gefunden</b><div id="st-msg" role="status" aria-live="polite"></div></div>
+        <p class="dm-actions" id="st-act"><button type="button" class="dm-btn dm-btn-quiet" id="st-show">Alle Fehler zeigen</button></p>
+        <div id="st-end"></div></section>`, 'lh-page');
+    const letter = $('.st-letter');
+    const fix = (n, own) => { // replace the wrong phrase by wrong -> right
+      const el = letter.querySelector(`.st-e[data-n="${n}"]`), e = t.err[n - 1];
+      el.classList.add(own ? 'is-ok' : 'is-miss');
+      el.innerHTML = `<del><span class="dm-sr">falsch: </span>${x(e.bad.replace(/\*/g, ''))}</del> <ins><span class="dm-sr">richtig: </span>${x(e.good)}</ins>`;
+    };
+    const finish = () => {
+      over = true;
+      t.err.forEach((e, k) => {
+        if (found.has(k + 1)) return;
+        fix(k + 1, false);
+        if (window.DMFehler) DMFehler.add({ q: `Korrigiere: ${e.bad.replace(/\*/g, '')}`, a: e.good, src: 'Schreiben: Korrigier den Brief', level: lv, hint: e.rule });
+      });
+      letter.querySelectorAll('.st-w').forEach(b => { b.disabled = true; });
+      const all = found.size === N;
+      if (all) st('br', true)[t.id] = 1;
+      DM.save();
+      $('#st-fb').hidden = $('#st-act').hidden = true;
+      $('#st-end').innerHTML = `<h2 class="st-h" id="st-eh" tabindex="-1">${all ? 'Super! Alle' : `${found.size} von`} ${N} Fehler${all ? '' : 'n'} gefunden</h2>
+        ${wrong ? `<p class="dm-small">${wrong === 1 ? 'Ein Wort war richtig, du hast es aber angetippt.' : `${wrong} Wörter waren richtig, du hast sie aber angetippt.`}</p>` : ''}
+        <ol class="st-rules">${t.err.map((e, k) => `<li class="${found.has(k + 1) ? 'is-ok' : 'is-miss'}"><b lang="de">${x(e.good)}</b>${found.has(k + 1) ? '' : ' <span class="dm-small">(nicht gefunden)</span>'}<br>${x(e.rule)}</li>`).join('')}</ol>
+        <p class="dm-small">Tipp für die Prüfung: Lies deinen Text am Ende noch einmal. Prüfe zuerst alle Verben, dann die Wörter nach „mit“, „seit“ und „für“.</p>
+        <p class="dm-actions"><a class="dm-btn" href="${base}/${(i + 1) % list.length + 1}">Nächster Brief</a> <a class="dm-btn dm-btn-quiet" href="#ueben/schreiben/${lv}">Zurück zum Schreiben</a></p>`;
+      $('#st-eh').focus({ preventScroll: true });
+      $('#st-eh').scrollIntoView({ block: 'start' });
+    };
+    letter.onclick = ev => {
+      const b = ev.target.closest('.st-w');
+      if (!b || over || b.disabled) return;
+      const n = Number(b.dataset.e), msg = $('#st-msg');
+      if (n && b.dataset.h !== undefined) {
+        found.add(n); fix(n, true);
+        $('#st-n').textContent = `${found.size} von ${N} gefunden`;
+        msg.innerHTML = `<p class="dk-ok"><b>✓ ${x(t.err[n - 1].good)}</b></p><p>${x(t.err[n - 1].rule)}</p>`;
+        if (found.size === N) { over = true; $('#st-show').textContent = 'Ergebnis ansehen'; $('#st-show').classList.remove('dm-btn-quiet'); $('#st-show').focus({ preventScroll: true }); }
+      } else if (n) {
+        msg.innerHTML = `<p><b>Nah dran!</b> In diesem Satzteil ist ein Fehler, aber „${x(b.textContent)}“ ist nicht das falsche Wort.</p>`;
+      } else {
+        wrong++; b.disabled = true; b.classList.add('is-fine');
+        msg.innerHTML = `<p>„${x(b.textContent)}“ ist hier richtig. Such weiter.</p>`;
+      }
+    };
+    $('#st-show').onclick = finish;
+  }
+
+  DM.schreibPlusData = { VB, AN, BR }; // for tests and tools
   // called by site.js for #ueben/schreiben/<lv>/<name>[/<n>]
   // unknown level in a deep link (e.g. A1, B2): show the nearest level and correct the address to match
   const fixLv = (lv, data, name, p) => {
     if (data[lv]) return lv;
-    const to = /^B|^C/.test(lv) ? 'B1' : 'A2';
+    const to = /^B|^C/.test(lv) || !data.A2 ? 'B1' : 'A2';
     history.replaceState(null, '', `#ueben/schreiben/${to}/${name}${p ? '/' + p : ''}`);
     return to;
   };
   DM.schreibPlus = {
     verbessern: lv => verbessern(fixLv(lv, VB, 'verbessern')),
     antworten: (lv, p) => antworten(fixLv(lv, AN, 'antworten', p), p),
+    korrigieren: (lv, p) => korrigieren(fixLv(lv, BR, 'korrigieren', p), p),
   };
 })();

@@ -820,7 +820,7 @@ EXTRA['vorbereitung'] = '\n<h2>Deine Prüfung</h2>\n' + link_list([('/vorbereitu
 EXTRA['ueben'] = ('\n<h2>Grammatik</h2>\n' + link_list([('/grammatik/', 'Grammatik nach Thema'), ('/grammatik/rechtschreibung/', 'Rechtschreibung: das/dass, ss/ß')])
                   + '<h2>Wörter und Verben</h2>\n' + link_list([('/verben/', 'Unregelmäßige Verben'), ('/spiele/karteikarten/', 'Wörter wischen: Karteikarten A1–C1')] + WORDS)
                   + '<h2>Sprechen</h2>\n' + link_list([('/ueben/sprechen/b2/', 'Sprechaufgaben B2'), ('/laute/', 'Aussprache mit Hör-Diktat')])
-                  + '<h2>Schreiben</h2>\n' + link_list([('/ueben/schreiben/', 'Schreiben A2 und B1: Satz verbessern, Nachricht beantworten')])
+                  + '<h2>Schreiben</h2>\n' + link_list([('/ueben/schreiben/', 'Schreiben A2 und B1: Brief korrigieren, Satz verbessern, Nachricht beantworten')])
                   + '<h2>Hören und Diktat</h2>\n' + link_list([('/diktat/', 'Diktat'), ('/diktat/tippfehler/', 'Tippfehler finden (B1–B2)'), ('/hoeren/', 'Hören'), ('/hoeren/telefonnotiz/', 'Telefonnotiz (DTB)')])
                   + '<p>Aufgaben im Stil der Prüfung: <a href="/pruefung/">Prüfung</a> · Lesebücher und Lesetexte: <a href="/lesen/">Lesen</a></p>\n')
 # /pruefung/ block 2 "Üben ohne Uhr" (site.js exam page): one short crawlable list, no extra text – first, before

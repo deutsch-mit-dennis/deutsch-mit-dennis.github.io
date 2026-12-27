@@ -41,6 +41,7 @@ ANSWERS = {  # slug -> short link text
     'lid-test-mitbringen-und-ergebnis': 'LiD-Test: Was mitbringen, wann kommt das Ergebnis?',
     'dtz-anmeldung-und-termine': 'DTZ: Anmeldung und Termine',
     'dtz-brief-wie-viele-woerter': 'DTZ-Brief: Wie viele Wörter?',
+    'typische-fehler-brief-b1': 'Typische Fehler im B1-Brief finden',
     'telc-b1-brief-schreiben': 'telc B1: E-Mail schreiben und Bewertung',
     'telc-b1-muendliche-pruefung-ablauf': 'telc B1: Ablauf der mündlichen Prüfung',
     'telc-b2-ergebnis-und-wiederholung': 'telc B2: Ergebnis und Wiederholung',
@@ -50,9 +51,9 @@ ANSWERS = {  # slug -> short link text
 # exam / section id -> matching answer pages
 TOPIC = {
     'dtz': ['dtz-pruefung-online-ueben', 'dtz-punkte-b1-bestehen', 'wie-lange-dauert-der-dtz', 'dtz-muendliche-pruefung-ablauf', 'dtz-ergebnis-und-wiederholung',
-            'dtz-schreiben-brief-muster', 'dtz-brief-wie-viele-woerter', 'dtz-anmeldung-und-termine', 'dtz-oder-telc-b1-unterschied'],
+            'dtz-schreiben-brief-muster', 'dtz-brief-wie-viele-woerter', 'typische-fehler-brief-b1', 'dtz-anmeldung-und-termine', 'dtz-oder-telc-b1-unterschied'],
     'lid': ['leben-in-deutschland-test-kostenlos-ueben', 'lid-fragen-anzahl-und-bestehen', 'einbuergerungstest-kosten', 'einbuergerung-deutschkenntnisse-test', 'wer-braucht-keinen-einbuergerungstest', 'lid-test-mitbringen-und-ergebnis'],
-    'telc-b1': ['telc-b1-modelltest-kostenlos', 'telc-b1-punkte-bestehen', 'telc-b1-kosten-und-wiederholung', 'telc-b1-brief-schreiben', 'telc-b1-muendliche-pruefung-ablauf', 'dtz-oder-telc-b1-unterschied', 'hoerverstehen-b1-ueben'],
+    'telc-b1': ['telc-b1-modelltest-kostenlos', 'telc-b1-punkte-bestehen', 'telc-b1-kosten-und-wiederholung', 'telc-b1-brief-schreiben', 'typische-fehler-brief-b1', 'telc-b1-muendliche-pruefung-ablauf', 'dtz-oder-telc-b1-unterschied', 'hoerverstehen-b1-ueben'],
     'telc-b2': ['telc-b2-pruefung-ueben', 'telc-b2-ergebnis-und-wiederholung'],
     'dtb-b1': ['dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf'],
     'dtb-b2': ['dtb-deutsch-test-fuer-den-beruf-ueben', 'dtb-b1-b2-ablauf'],

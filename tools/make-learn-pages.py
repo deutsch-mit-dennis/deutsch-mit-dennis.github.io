@@ -1847,10 +1847,19 @@ if SPD:
     an = SPD["AN"]["A2"][0]
     n_vb = sum(len(v) for v in SPD["VB"].values())
     n_an = sum(len(v) for v in SPD["AN"].values())
-    body = f"""<h1>Schreiben üben A2 und B1: „Verbessere den Satz“ und „Antworte auf eine Nachricht“</h1>
-<p><span class="tag">Niveau A2–B1</span><span class="tag">{n_vb} Sätze</span><span class="tag">{n_an} Nachrichten</span><span class="tag">Kostenlos</span></p>
-<p class="lead"><b>Kurz gesagt:</b> Zwei kurze Übungen für die Briefe im DTZ und im telc B1: Bei „Verbessere den Satz“ schreibst du einen Satz mit typischem Fehler richtig. Bei „Antworte auf diese Nachricht“ findest du erst die Fragen der Person und schreibst dann die Antwort. Beides vergleichst du mit einem Muster.</p>
-<p><a class="btn" href="/#ueben/schreiben/A2/verbessern">▶ Verbessere den Satz A2</a> <a class="btn" href="/#ueben/schreiben/B1/verbessern">▶ B1</a> <a class="btn ghost" href="/#ueben/schreiben/A2/antworten">Antworte auf eine Nachricht</a></p>
+    br = SPD["BR"]["B1"][0]
+    n_br = len(SPD["BR"]["B1"])
+    br_txt = re.sub(r"\{(\d)\}", lambda m: br["err"][int(m.group(1)) - 1]["bad"].replace("*", ""), br["text"])
+    br_rows = "".join(f'<tr><td class="bad">✗ {e(v["bad"].replace("*", ""))}</td><td class="good">✓ {e(v["good"])}</td><td>{e(v["rule"])}</td></tr>' for v in br["err"])
+    faq_vis, faq_ld = bb_faq([
+        ("Wie übe ich, Fehler im eigenen Brief zu finden?", f"Bei „Korrigier den Brief“ liest du einen B1-Brief mit {len(br['err'])} typischen Fehlern und tippst die falschen Wörter an. Zu jedem Fehler siehst du die Lösung und die Regel. Die Übung ist kostenlos und ohne Anmeldung."),
+        ("Welche Fehler soll ich im Brief zuerst prüfen?", "Prüfe zuerst alle Verben: Im Hauptsatz steht das Verb auf Platz 2, nach weil, dass, ob und wenn am Ende. Prüfe danach die Endungen nach mit und seit und die Präposition beim Verb, zum Beispiel warten auf."),
+        ("Bewertet die Seite meine Antwort automatisch?", "Nein. Bei „Antworte auf eine Nachricht“ vergleichst du deinen Text selbst mit einem Muster und einer Checkliste."),
+    ])
+    body = f"""<h1>Schreiben üben A2 und B1: Brief korrigieren, Sätze verbessern, Nachrichten beantworten</h1>
+<p><span class="tag">Niveau A2–B1</span><span class="tag">{n_vb} Sätze</span><span class="tag">{n_an} Nachrichten</span><span class="tag">{n_br} Briefe mit Fehlern</span><span class="tag">Kostenlos</span></p>
+<p class="lead"><b>Kurz gesagt:</b> Drei kurze Übungen für die Briefe im DTZ und im telc B1: Bei „Korrigier den Brief“ findest du typische Fehler in einem ganzen Brief. Bei „Verbessere den Satz“ schreibst du einen Satz mit typischem Fehler richtig. Bei „Antworte auf diese Nachricht“ findest du erst die Fragen der Person und schreibst dann die Antwort.</p>
+<p><a class="btn" href="/#ueben/schreiben/A2/verbessern">▶ Verbessere den Satz A2</a> <a class="btn" href="/#ueben/schreiben/B1/verbessern">▶ B1</a> <a class="btn ghost" href="/#ueben/schreiben/A2/antworten">Antworte auf eine Nachricht</a> <a class="btn ghost" href="/#ueben/schreiben/B1/korrigieren">Korrigier den Brief (B1)</a></p>
 <h2>Verbessere den Satz</h2>
 <p>Du siehst einen falschen Satz und schreibst ihn neu. Meistens geht es um die Wortstellung: Das Verb steht im Hauptsatz auf Platz 2 und im Nebensatz (weil, wenn, dass) am Ende. Die Seite markiert die Wörter, die vom Muster abweichen. Ist dein Satz trotz anderer Wortstellung richtig, tippst du auf „Mein Satz ist auch richtig“. Satzzeichen zählen nicht.</p>
 <table><tr><th>Falsch</th><th>Richtig</th><th>Tipp</th></tr>{vb_rows}</table>
@@ -1859,17 +1868,23 @@ if SPD:
 <p>Du liest eine Nachricht wie in der Prüfung und tippst zuerst an, was die Person wissen will. Rot markiert die App, wonach die Person nicht fragt. Dann schreibst du die Antwort auf alle Punkte und vergleichst mit einem Muster. Deine Antwort wird nicht automatisch bewertet. Du prüfst selbst, ob jeder Punkt drinsteht.</p>
 <div class="box"><p><b>Nachricht von {e(an["from"])}</b></p><p>{e(an["msg"])}</p><p><b>Das will die Person wissen:</b></p><ul class="list">{"".join(f"<li>{e(a)}</li>" for a in an["ask"])}</ul><p><b>Eine mögliche Antwort:</b></p><p>{e(an["model"]).replace(chr(10), "<br>")}</p></div>
 <p class="muted">Andere Antworten sind auch richtig. Wichtig ist: Du gehst auf alle Punkte ein und schreibst Anrede und Gruß.</p>
+<h2>Korrigier den Brief (B1)</h2>
+<p>Am Ende der Prüfung liest du deinen Text noch einmal und suchst Fehler. Genau das übst du hier: Tippe in der App die falschen Wörter an. Findest du alle {len(br["err"])} Fehler?</p>
+<div class="box"><p><b>{e(br["title"])} (mit {len(br["err"])} Fehlern)</b></p><p>{e(br_txt).replace(chr(10), "<br>")}</p></div>
+<details><summary>Lösung mit Regeln zeigen</summary><table><tr><th>Falsch</th><th>Richtig</th><th>Regel</th></tr>{br_rows}</table></details>
+<p><a class="btn" href="/#ueben/schreiben/B1/korrigieren">▶ Korrigier den Brief</a> <a class="btn ghost" href="/antworten/typische-fehler-brief-b1/">Typische Fehler im B1-Brief</a></p>
+{faq_vis}
 <p>Mehr dazu: <a href="/dtz-schreiben/">DTZ-Briefe schreiben (Muster)</a> · <a href="/antworten/dtz-schreiben-brief-muster/">Den Brief im DTZ schreiben</a> · <a href="/ueben/">Sprechen und Schreiben</a> · <a href="/diktat/">Diktat</a></p>
 {OWN_NOTE}"""
     urls.append(
         page(
             "ueben/schreiben",
-            "Schreiben A2 und B1: Satz verbessern, Nachricht beantworten",
-            f"Schreiben für DTZ und telc B1 üben: {n_vb} Sätze verbessern, {n_an} Nachrichten beantworten, mit Muster zum Vergleichen. Kostenlos.",
+            "Schreiben üben A2 und B1: Brief korrigieren, mit Lösung",
+            f"Schreiben für DTZ und telc B1 üben: Fehler im Brief finden, {n_vb} Sätze verbessern, {n_an} Nachrichten beantworten. Mit Lösungen und Regeln, kostenlos.",
             body,
             [("Üben", "ueben"), ("Schreiben A2 und B1", "ueben/schreiben")],
             "ueben",
-            learning_resource("ueben/schreiben", "Schreiben A2–B1: Satz verbessern und Nachricht beantworten", f"{n_vb} Sätze verbessern und {n_an} Nachrichten beantworten, mit Muster.", "A2-B1", "Exercise", "Wortstellung im Satz und eine Antwort auf eine Nachricht schreiben"),
+            [learning_resource("ueben/schreiben", "Schreiben A2–B1: Brief korrigieren, Satz verbessern und Nachricht beantworten", f"{n_br} Briefe korrigieren, {n_vb} Sätze verbessern und {n_an} Nachrichten beantworten, mit Lösung oder Muster.", "A2-B1", "Exercise", "Typische Fehler im Brief finden, Wortstellung im Satz und eine Antwort auf eine Nachricht schreiben"), faq_ld],
         )
     )
 
