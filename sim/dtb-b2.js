@@ -25,249 +25,264 @@
       note: "Vier Teile. Du markierst deine Lösungen direkt. Teil dir die Zeit ein: ca. 10–12 Minuten pro Teil.",
       parts: [
         {
-          title: "Lesen Teil 1: Informationen zum Arbeitsmarkt",
-          skill: "lesen",
-          pts: 3,
-          instr:
-            "Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.",
-          material: [
+          "title": "Lesen Teil 1: Informationen zum Arbeitsmarkt",
+          "skill": "lesen",
+          "pts": 3,
+          "instr": "Sie lesen eine Online-Zeitung mit Wirtschaftsthemen und möchten Ihren Bekannten passende Artikel schicken. Lesen Sie die Aussagen zu den Personen 1–5 und die Artikelanfänge a–h. Welcher Artikel passt zu welcher Person? Jeden Artikel können Sie nur einmal verwenden. Drei Artikel bleiben übrig.",
+          "material": [
             {
-              h: "a) Seniorenresidenz Haus Ahorn, Dortmund-Hörde",
-              t: "Pflegefachkraft (m/w/d) in Voll- oder Teilzeit\nSie arbeiten im Drei-Schicht-System (Früh-, Spät- und Nachtdienst) in einem herzlichen Team mit 60 Bewohnerinnen und Bewohnern. Wir bieten: Bezahlung nach Tarif, Zuschuss zur Kinderbetreuung, Jobrad, betriebliche Altersvorsorge.\nVoraussetzung: abgeschlossene Ausbildung als Pflegefachkraft. Bewerbung bitte über unser Online-Portal.",
+              "h": "a) Zweites Leben für alte Module",
+              "t": "Die ersten großen Solaranlagen haben ausgedient, und auf den Höfen der Entsorger stapeln sich die Platten. Dabei stecken darin Glas, Aluminium und sogar Silber. Eine Anlage in Sachsen-Anhalt holt fast alles wieder heraus. Ob sich das rechnet, hängt vor allem …"
             },
             {
-              h: "b) Betriebsrestaurant der Ruhrland Versicherung AG, Essen",
-              t: "Koch/Köchin (m/w/d) in Vollzeit\nWir kochen täglich frisch für rund 600 Mitarbeitende. Arbeitszeit: Montag bis Freitag von 6:00 bis 14:30 Uhr. Kein Abenddienst, keine Wochenenden – und zwischen Weihnachten und Neujahr Betriebsferien.\nVoraussetzung: abgeschlossene Ausbildung als Koch/Köchin, Erfahrung in der Gemeinschaftsverpflegung von Vorteil.",
+              "h": "b) Mit vierundvierzig wieder Lehrling",
+              "t": "Jahrelang verglich Jens Kolbe Tabellen und saß in Videokonferenzen. Dann kündigte er und lernte Zimmerer, zwischen lauter Achtzehnjährigen. Den ersten Muskelkater hat er nicht vergessen, bereut hat er nichts. Wie der Neuanfang gelingt und was er finanziell bedeutet, …"
             },
             {
-              h: "c) Tagesklinik für Psychiatrie am St.-Anna-Hospital, Dortmund",
-              t: "Pflegefachkraft (m/w/d), 30 bis 38,5 Stunden pro Woche\nUnsere Patientinnen und Patienten sind nur tagsüber bei uns. Ihre Arbeitszeit liegt deshalb montags bis freitags zwischen 7:00 und 16:00 Uhr – keine Nacht-, Wochenend- oder Feiertagsdienste.\nVoraussetzung: abgeschlossene, in Deutschland anerkannte Ausbildung in der Pflege.",
+              "h": "c) Der Preis von gestern",
+              "t": "Kupfer, Holz, Dämmstoffe: Was im Frühjahr sorgfältig kalkuliert wurde, stimmt im Herbst oft nicht mehr. Viele Betriebe bleiben auf den Mehrkosten sitzen, weil sie der Kundschaft einen festen Betrag zugesagt haben. Welche Sätze im Angebot davor schützen und wann man …"
             },
             {
-              h: "d) Bildungszentrum Pflege Ruhr, Bochum",
-              t: "Anpassungsqualifizierung für Pflegekräfte mit ausländischem Berufsabschluss\nIhr Abschluss ist noch nicht oder nur teilweise anerkannt? In 6 bis 9 Monaten bereiten wir Sie gezielt auf die Kenntnisprüfung vor. Theorie montags bis donnerstags, Praxis in unseren Partnerkliniken. Förderung über Bildungsgutschein möglich.",
+              "h": "d) Freitags bleibt die Werkstatt zu",
+              "t": "Montag bis Donnerstag wird bei einem Lüneburger Betrieb länger gearbeitet, dafür beginnt danach das Wochenende. Der Lohn ist gleich geblieben. Anfangs fürchtete die Chefin Beschwerden der Kundschaft. Nach einem Jahr zieht sie eine überraschende Bilanz: Auf ihre letzte Anzeige …"
             },
             {
-              h: "e) Steuerberatungskanzlei Hellwig & Partner, Bochum",
-              t: "Bürokraft / Sachbearbeitung (m/w/d) in Teilzeit, 20–25 Stunden pro Woche\nIhre Aufgaben: Terminplanung, Korrespondenz mit Mandanten, digitale Ablage. Nach der Einarbeitung können Sie zwei Tage pro Woche mobil von zu Hause arbeiten. Ideal für den Wiedereinstieg nach der Familienzeit – in unsere Software arbeiten wir Sie in Ruhe ein.",
+              "h": "e) Das Wissen bleibt, die Last geht",
+              "t": "Achtzehn Jahre lang schleppte Dachdeckerin Rita Vollmer Ziegel, bis ihr Körper streikte. Heute berechnet sie im Büro Angebote und berät Bauherren. Auf der Baustelle ist sie nur noch zur Abnahme. Betriebe entdecken gerade, wie wertvoll solche Erfahrung am Schreibtisch …"
             },
             {
-              h: "f) Logistik-Akademie Hamm",
-              t: "IHK-Abschluss für Berufserfahrene: Fachkraft für Lagerlogistik\nSie arbeiten schon lange im Lager, haben aber keinen Berufsabschluss? Mit mindestens 4,5 Jahren Berufserfahrung können Sie zur Externenprüfung zugelassen werden. Unser Vorbereitungskurs läuft berufsbegleitend: dienstags und donnerstags von 18 bis 21 Uhr sowie jeden zweiten Samstag.",
+              "h": "f) Lehrstellen mit Rückenwind",
+              "t": "Sie bauen Wärmepumpen ein, schließen Ladesäulen an oder warten Windräder: Wer heute eine Ausbildung in diesen Berufen beginnt, arbeitet an der Energiewende mit. Drei Jugendliche erzählen, wie sie ihren Platz gefunden haben, was sie verdienen und warum ein Praktikum …"
             },
             {
-              h: "g) Solar-Kompetenzzentrum Gelsenkirchen",
-              t: "Lehrgang „Fachkraft Photovoltaik“ für Elektrikerinnen und Elektriker\n8 Wochen Vollzeit (Mo–Fr, 8–16 Uhr) mit viel Praxis auf unserem Montagedach. Der Lehrgang ist AZAV-zertifiziert: Die Kosten können mit einem Bildungsgutschein der Agentur für Arbeit oder des Jobcenters übernommen werden. Nächster Start: 3. November.",
+              "h": "g) Der Kollege mit den vier Propellern",
+              "t": "Früher kletterte jemand mit dem Maßband aufs Dach, heute steigt eine Drohne auf. In zehn Minuten liefert sie Bilder, aus denen ein Programm die Flächen berechnet. Auf Großbaustellen gehört das längst zum Alltag. Für kleine Betriebe stellt sich die Frage, …"
             },
             {
-              h: "h) Bildungswerk Westfalen, Dortmund",
-              t: "Umschulung zur Fachkraft für Lagerlogistik (IHK)\nIn 24 Monaten zum anerkannten Berufsabschluss. Unterricht und Betriebspraktikum in Vollzeit, Montag bis Freitag. Für Arbeitsuchende mit Bildungsgutschein. Infoabend jeden ersten Mittwoch im Monat.",
-            },
+              "h": "h) Bevor der erste Euro hereinkommt",
+              "t": "Transporter, Maschinen, Miete für die Halle: Ein neuer Handwerksbetrieb kostet lange, bevor er etwas einbringt. Neben der Hausbank helfen Förderprogramme der Länder, doch viele kennen sie nicht. Welche Unterlagen man vorlegen muss und wo Gründerinnen und Gründer oft …"
+            }
           ],
-          opts: [
-            "a) Seniorenresidenz Haus Ahorn",
-            "b) Betriebsrestaurant Ruhrland Versicherung",
-            "c) Tagesklinik St.-Anna-Hospital",
-            "d) Bildungszentrum Pflege Ruhr",
-            "e) Kanzlei Hellwig & Partner",
-            "f) Logistik-Akademie Hamm",
-            "g) Solar-Kompetenzzentrum",
-            "h) Bildungswerk Westfalen",
+          "opts": [
+            "a) Zweites Leben für alte Module",
+            "b) Mit vierundvierzig wieder Lehrling",
+            "c) Der Preis von gestern",
+            "d) Freitags bleibt die Werkstatt zu",
+            "e) Das Wissen bleibt, die Last geht",
+            "f) Lehrstellen mit Rückenwind",
+            "g) Der Kollege mit den vier Propellern",
+            "h) Bevor der erste Euro hereinkommt"
           ],
-          items: [
+          "items": [
             {
-              q: "Olga P. ist ausgebildete Krankenschwester; ihr Abschluss aus der Ukraine ist in Deutschland bereits anerkannt. Sie hat eine dreijährige Tochter und sucht eine Stelle ohne Nacht- und Wochenenddienste.",
-              a: 2,
-              why: "Die Tagesklinik (c) verlangt eine anerkannte Ausbildung und hat „keine Nacht-, Wochenend- oder Feiertagsdienste“. Haus Ahorn (a) hat Nachtdienst, d) ist für noch nicht anerkannte Abschlüsse.",
+              "q": "Fliesenleger Goran hat Probleme mit den Knien, möchte seinem Fach aber treu bleiben.",
+              "a": 4,
+              "why": "Artikel e zeigt eine Handwerkerin, die nach körperlichen Problemen im Beruf geblieben ist: „Heute berechnet sie im Büro Angebote und berät Bauherren“. Artikel b beschreibt den umgekehrten Weg vom Büro ins Handwerk."
             },
             {
-              q: "Kemal A. arbeitet seit sechs Jahren als Lagerhelfer in Vollzeit. Er möchte einen Berufsabschluss als Fachkraft für Lagerlogistik machen, ohne seine Stelle aufzugeben.",
-              a: 5,
-              why: "f) bietet die Externenprüfung für Berufserfahrene „berufsbegleitend“ abends und samstags. Die Umschulung h) ist Vollzeit und für Arbeitsuchende.",
+              "q": "Malerin Carolina plant eine eigene Firma und überlegt, woher sie das Geld dafür bekommt.",
+              "a": 7,
+              "why": "Artikel h erklärt, wie man den Start bezahlt: „Neben der Hausbank helfen Förderprogramme der Länder“. In Artikel c geht es auch um Geld, aber um steigende Materialpreise bei Betrieben, die es schon gibt."
             },
             {
-              q: "Mariana C. ist Kauffrau für Büromanagement und war drei Jahre in Elternzeit. Sie möchte wieder einsteigen, aber höchstens 25 Stunden pro Woche arbeiten und teilweise von zu Hause aus.",
-              a: 4,
-              why: "Die Kanzlei (e) bietet 20–25 Stunden, „zwei Tage pro Woche mobil“ und nennt ausdrücklich den Wiedereinstieg nach der Familienzeit.",
+              "q": "Elektriker Kofi hätte gern jede Woche drei freie Tage, kann aber auf kein Geld verzichten.",
+              "a": 3,
+              "why": "In Artikel d ist freitags frei, und trotzdem gilt: „Der Lohn ist gleich geblieben“. Kein anderer Artikel handelt von der Verteilung der Arbeitszeit."
             },
             {
-              q: "Tomasz N. ist Elektroniker und zurzeit arbeitslos. Er möchte sich auf Photovoltaik spezialisieren und kann sofort eine Vollzeit-Weiterbildung beginnen; die Kosten soll die Agentur für Arbeit übernehmen.",
-              a: 6,
-              why: "g) ist ein Vollzeit-Lehrgang Photovoltaik für Elektriker, förderfähig mit Bildungsgutschein der Agentur für Arbeit.",
+              "q": "Aleksandras Sohn ist bald mit der Schule fertig und will beruflich etwas fürs Klima tun.",
+              "a": 5,
+              "why": "Artikel f richtet sich an junge Leute, die eine Ausbildung suchen: „Drei Jugendliche erzählen, wie sie ihren Platz gefunden haben“. Artikel a hat auch mit Solarenergie zu tun, behandelt aber das Recycling und nicht die Berufswahl."
             },
             {
-              q: "Ahmad R. ist Koch. Nach vielen Jahren mit Spätdiensten sucht er eine Stelle mit festen Arbeitszeiten tagsüber und freien Wochenenden.",
-              a: 1,
-              why: "Das Betriebsrestaurant (b) arbeitet Mo–Fr von 6:00 bis 14:30 Uhr, „kein Abenddienst, keine Wochenenden“.",
-            },
-          ],
+              "q": "Bankkaufmann Thilo hat genug vom Bildschirm und würde lieber mit den Händen arbeiten.",
+              "a": 1,
+              "why": "Artikel b erzählt von einem Mann, der seine Büroarbeit aufgegeben hat: „Dann kündigte er und lernte Zimmerer“. Artikel f passt weniger, weil es dort um Jugendliche und ihre erste Ausbildung geht."
+            }
+          ]
         },
         {
-          title: "Lesen Teil 2: Anweisungen verstehen",
-          skill: "lesen",
-          pts: 3,
-          instr:
-            "Lesen Sie die Hausmitteilung und die Aufgaben 1–4. Sind die Aussagen 1 und 2 richtig oder falsch? Welche Lösung (a, b oder c) ist bei den Aufgaben 3 und 4 richtig?",
-          material: [
+          "title": "Lesen Teil 2: Anweisungen verstehen",
+          "skill": "lesen",
+          "pts": 3,
+          "instr": "Sie sind neu bei der Firma Haustechnik Ostermoor und lesen zwei Texte aus der Willkommensmappe. Zu jedem Text gibt es zwei Aufgaben. Entscheiden Sie, ob die Aussage richtig oder falsch ist und welche Antwort (a, b oder c) am besten passt. Die Aufgaben 1 und 2 gehören zum ersten Text, die Aufgaben 3 und 4 zum zweiten.",
+          "material": [
             {
-              h: "Hausmitteilung Nr. 14/2026 – Spedition Kröger & Sohn GmbH, Standort Hamm",
-              t: "Neue Regeln zum Arbeitsschutz im Lager – gültig ab 1. November\n\nLiebe Kolleginnen und Kollegen,\nnach zwei Unfällen mit Gabelstaplern im letzten Quartal hat die Geschäftsführung gemeinsam mit dem Betriebsrat und unserer Fachkraft für Arbeitssicherheit die Regeln für das Lager überarbeitet. Bitte lesen Sie diese Mitteilung sorgfältig und bestätigen Sie bis zum 31. Oktober mit Ihrer Unterschrift auf der Liste bei Ihrer Schichtleitung, dass Sie sie zur Kenntnis genommen haben.\n\n1. Flurförderzeuge\nGabelstapler und Hubwagen mit Fahrersitz dürfen nur Beschäftigte fahren, die einen gültigen Fahrausweis („Staplerschein“) besitzen und zusätzlich vom Betrieb einen schriftlichen Fahrauftrag erhalten haben. Wer bereits einen Staplerschein, aber noch keinen Fahrauftrag hat, meldet sich bitte bei Herrn Demir (Lagerleitung). Vor der Erteilung des Fahrauftrags erfolgt eine kurze Einweisung auf dem jeweiligen Fahrzeugtyp. Elektrische Mitgänger-Hubwagen dürfen weiterhin nach einer Unterweisung durch die Schichtleitung genutzt werden.\n\n2. Persönliche Schutzausrüstung\nIn allen Lagerhallen sind Sicherheitsschuhe und Warnweste Pflicht – auch auf kurzen Wegen, z. B. wenn Sie von der Kantine durch Halle 3 ins Büro gehen. Die Firma stellt jedes Jahr ein Paar Sicherheitsschuhe kostenlos zur Verfügung. Wer ein zweites Paar möchte oder ein Modell wählt, das teurer ist als in unserem Rahmenvertrag vorgesehen, zahlt die Differenz selbst. Gutscheine erhalten Sie im Personalbüro.\n\n3. Unfälle und Beinahe-Unfälle\nJeder Unfall – auch ohne Verletzung – muss sofort der Schichtleitung gemeldet und im Verbandbuch eingetragen werden. Neu ist: Auch Situationen, in denen beinahe etwas passiert wäre, melden Sie bitte über das Formular „Beinahe-Unfall“ im Intranet. Diese Meldungen sind auch anonym möglich und haben für Sie keinerlei Folgen. Sie helfen uns, Gefahren früh zu erkennen.\n\n4. Besucher und Fremdfirmen\nBesucherinnen und Besucher dürfen die Hallen nur in Begleitung betreten; sie erhalten am Empfang eine Besucherweste. Beschäftigte von Fremdfirmen (z. B. Reinigung, Wartung) müssen vor ihrem ersten Einsatz an einer Sicherheitsunterweisung teilnehmen, die unser Empfang organisiert.\n\nVielen Dank für Ihre Mithilfe!\nJana Kröger, Geschäftsführung",
+              "h": "Text 1: Nutzung der Dienstfahrzeuge",
+              "t": "Unsere Dienstfahrzeuge stehen allen Beschäftigten zur Verfügung, die eine gültige Fahrerlaubnis besitzen und in das Fahrzeug eingewiesen wurden. Den Führerschein legen Sie zweimal im Jahr im Original bei der Fuhrparkleitung vor. Ohne diese Kontrolle dürfen Sie nicht fahren.\nPrivate Fahrten sind nicht gestattet. Nach Feierabend werden die Fahrzeuge auf dem Betriebshof abgestellt. Ausgenommen sind Beschäftigte im Bereitschaftsdienst. Auch wer am nächsten Morgen direkt zu einer weiter entfernten Baustelle fährt, kann das Fahrzeug mit nach Hause nehmen, sofern die Einsatzleitung vorher zugestimmt hat.\nPrüfen Sie vor jeder Fahrt Beleuchtung, Reifen und Ladung. Entdecken Sie dabei einen Schaden, der noch nicht im Fahrzeugheft eingetragen ist, informieren Sie vor der Abfahrt die Fuhrparkleitung. Dabei spielt es keine Rolle, wer ihn verursacht hat. Reparaturen gibt ausschließlich die Fuhrparkleitung in Auftrag.\nBei einem Verkehrsunfall mit anderen Beteiligten rufen Sie immer die Polizei, auch wenn der Schaden gering erscheint. Geben Sie am Unfallort keine Erklärung zur Schuldfrage ab. Den Unfallbericht reichen Sie spätestens am folgenden Arbeitstag ein.\nBußgelder, zum Beispiel wegen zu hoher Geschwindigkeit, bezahlt die Person, die gefahren ist."
             },
+            {
+              "h": "Text 2: Erste Hilfe und Unfallmeldung",
+              "t": "In jedem Stockwerk und in jedem Dienstfahrzeug befindet sich ein Verbandkasten. Wer etwas daraus entnimmt, teilt dies dem Lager mit, damit das Material ersetzt werden kann. Die Namen der Ersthelferinnen und Ersthelfer hängen neben den Verbandkästen aus.\nJede Verletzung, auch ein kleiner Schnitt, wird noch am selben Tag auf einem Meldeblatt festgehalten. Das ausgefüllte Blatt geben Sie in der Personalabteilung ab. Dort wird es vertraulich behandelt und fünf Jahre lang aufbewahrt. So lässt sich auch nach Jahren noch nachweisen, was bei der Arbeit passiert ist.\nKönnen Sie über den Unfalltag hinaus nicht arbeiten oder dauert die Behandlung voraussichtlich länger als eine Woche, müssen Sie eine Durchgangsärztin oder einen Durchgangsarzt aufsuchen. Diese Praxen sind auf Arbeitsunfälle spezialisiert; eine Liste finden Sie im Intranet. Sind ausschließlich die Augen betroffen, gehen Sie direkt in eine Augenarztpraxis. Sagen Sie in der Praxis immer, dass es sich um einen Arbeitsunfall handelt.\nDauert die Arbeitsunfähigkeit länger als drei Tage, ist eine Unfallanzeige an die Berufsgenossenschaft vorgeschrieben. Diese übernimmt die Personalabteilung. Sie bittet Sie dafür um eine kurze Beschreibung des Unfalls.\nAlle genannten Regeln gelten auch für Unfälle auf dem Weg zur Arbeit und auf dem Heimweg. In lebensbedrohlichen Situationen wählen Sie selbstverständlich zuerst den Notruf 112."
+            }
           ],
-          items: [
+          "items": [
             {
-              q: "Wer einen Staplerschein besitzt, darf ab November jeden Gabelstapler im Betrieb fahren.",
-              opts: ["Richtig", "Falsch"],
-              a: 1,
-              why: "Zusätzlich zum Staplerschein braucht man einen „schriftlichen Fahrauftrag“ und eine Einweisung auf dem Fahrzeugtyp.",
-            },
-            {
-              q: "Auch Situationen, in denen fast ein Unfall passiert wäre, sollen gemeldet werden.",
-              opts: ["Richtig", "Falsch"],
-              a: 0,
-              why: "„Auch Situationen, in denen beinahe etwas passiert wäre, melden Sie bitte über das Formular „Beinahe-Unfall“.“",
-            },
-            {
-              q: "Was gilt für Sicherheitsschuhe?",
-              opts: [
-                "Die Firma bezahlt jedes Jahr beliebig viele Paare.",
-                "Ein Paar pro Jahr ist kostenlos, Extras zahlt man selbst.",
-                "Man muss sie nur bei längeren Arbeiten in der Halle tragen.",
+              "q": "Text 1: Auch Beschäftigte ohne Bereitschaftsdienst dürfen ein Dienstfahrzeug unter bestimmten Bedingungen über Nacht mit nach Hause nehmen.",
+              "opts": [
+                "Richtig",
+                "Falsch"
               ],
-              a: 1,
-              why: "„Die Firma stellt jedes Jahr ein Paar … kostenlos zur Verfügung“; für ein zweites Paar oder ein teureres Modell zahlt man die Differenz selbst. Pflicht gilt „auch auf kurzen Wegen“.",
+              "a": 0,
+              "why": "Das ist bei einer frühen Fahrt zu einer weiter entfernten Baustelle möglich, „sofern die Einsatzleitung vorher zugestimmt hat“. Der Bereitschaftsdienst ist also nicht die einzige Ausnahme."
             },
             {
-              q: "Was müssen Beschäftigte von Fremdfirmen tun?",
-              opts: [
-                "Sie holen sich vor jedem Einsatz eine Besucherweste im Personalbüro.",
-                "Sie dürfen die Halle nur zusammen mit Herrn Demir betreten.",
-                "Sie nehmen vor dem ersten Einsatz an einer Sicherheitsunterweisung teil.",
+              "q": "Text 1: Wenn man vor der Fahrt einen neuen Kratzer am Fahrzeug bemerkt, …",
+              "opts": [
+                "bringt man das Fahrzeug selbst in eine Werkstatt.",
+                "ruft man die Polizei, auch wenn der Schaden gering ist.",
+                "meldet man ihn, auch wenn man nicht dafür verantwortlich ist."
               ],
-              a: 2,
-              why: "„Beschäftigte von Fremdfirmen … müssen vor ihrem ersten Einsatz an einer Sicherheitsunterweisung teilnehmen.“ Westen gibt es am Empfang, nicht im Personalbüro.",
+              "a": 2,
+              "why": "Neue Schäden meldet man vor der Abfahrt, und zwar unabhängig von der Ursache: „Dabei spielt es keine Rolle, wer ihn verursacht hat“. Die Polizei (b) ruft man nur bei einem Unfall mit anderen Beteiligten."
             },
-          ],
+            {
+              "q": "Text 2: Wer nach einem Arbeitsunfall eine Woche lang ausfällt, muss die Unfallanzeige selbst an die Berufsgenossenschaft schicken.",
+              "opts": [
+                "Richtig",
+                "Falsch"
+              ],
+              "a": 1,
+              "why": "Bei mehr als drei Tagen ist die Anzeige zwar Pflicht, aber: „Diese übernimmt die Personalabteilung“. Die verletzte Person beschreibt nur kurz den Unfall."
+            },
+            {
+              "q": "Text 2: Zu einer Durchgangsärztin oder einem Durchgangsarzt muss man gehen, wenn …",
+              "opts": [
+                "man sich bei der Arbeit nur am Auge verletzt hat.",
+                "man am Tag nach dem Unfall noch arbeitsunfähig ist.",
+                "man eine kleine Wunde mit Material aus dem Verbandkasten versorgt hat."
+              ],
+              "a": 1,
+              "why": "Entscheidend ist, dass man „über den Unfalltag hinaus nicht arbeiten“ kann. Bei einer reinen Augenverletzung (a) geht man direkt in eine Augenarztpraxis, und für einen kleinen Schnitt (c) reicht das Meldeblatt."
+            }
+          ]
         },
         {
-          title: "Lesen Teil 3: Arbeitsbedingungen",
-          skill: "lesen",
-          pts: 3,
-          instr:
-            "Lesen Sie die Fragen 1–4 aus einem Ratgeberforum für Beschäftigte und die Texte a–e. Welcher Text beantwortet welche Frage? Jeden Text können Sie nur einmal verwenden. Zu einer Frage gibt es keinen passenden Text. Wählen Sie dann x. Zwei Texte bleiben übrig.",
-          material: [
+          "title": "Lesen Teil 3: Arbeitsbedingungen",
+          "skill": "lesen",
+          "pts": 3,
+          "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Lesen Sie die Fragen 1–4 und die Antworten a–f. Welche Antwort passt zu welcher Frage? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Wählen Sie dann x.",
+          "material": [
             {
-              h: "a) Krank – was nun?",
-              t: "Wer krank ist, muss den Arbeitgeber sofort informieren, am besten noch vor Arbeitsbeginn – per Telefon oder so, wie es im Betrieb üblich ist. Eine ärztliche Arbeitsunfähigkeitsbescheinigung ist meist ab dem vierten Kalendertag nötig; der Arbeitgeber darf das Attest aber auch schon ab dem ersten Tag verlangen. Seit 2023 ruft der Betrieb die Daten elektronisch bei der Krankenkasse ab. Die Pflicht, sich selbst krankzumelden, bleibt trotzdem bestehen.",
+              "h": "a) Antwort von Schraubenkönigin",
+              "t": "Ob du dafür Geld oder freie Zeit bekommst, richtet sich danach, was bei euch vereinbart ist. Viele Verträge enthalten den Satz, dass mit dem Gehalt schon alles abgegolten sei. So pauschal ist das meistens unwirksam. Es muss klar sein, um wie viele Stunden es geht. Lass den Vertrag prüfen."
             },
             {
-              h: "b) Lernen mit Lohn",
-              t: "In fast allen Bundesländern haben Beschäftigte einen gesetzlichen Anspruch auf Bildungsurlaub – meist fünf Arbeitstage pro Jahr bei voller Bezahlung. Voraussetzung ist, dass die Veranstaltung offiziell als Bildungsurlaub anerkannt ist und Sie den Antrag rechtzeitig stellen, in vielen Ländern spätestens sechs Wochen vorher. Ob ein Kurs anerkannt ist, erfahren Sie beim Kursanbieter.",
+              "h": "b) Antwort von Nordlicht77",
+              "t": "Ja, der kleine Schlenker ist kein Problem. Wer mit anderen Berufstätigen gemeinsam fährt, ist über die gesetzliche Unfallversicherung geschützt, auch wenn die Strecke dadurch länger wird. Anders sieht es aus, wenn ihr unterwegs noch schnell zum Bäcker oder zum Einkaufen abbiegt. Das gilt als privat."
             },
             {
-              h: "c) Das Zeugnis zum Abschied",
-              t: "Am Ende eines Arbeitsverhältnisses haben Sie Anspruch auf ein schriftliches Arbeitszeugnis. Ein qualifiziertes Zeugnis beschreibt nicht nur Ihre Aufgaben, sondern auch Leistung und Verhalten. Achten Sie darauf, dass auch besuchte Weiterbildungen erwähnt werden. Wechselt Ihre Vorgesetzte oder Ihr Vorgesetzter, können Sie ein Zwischenzeugnis verlangen.",
+              "h": "c) Antwort von Moosröschen",
+              "t": "Lass dich nicht drängen, du musst gar nichts unterschreiben. Wer einen Betrieb kauft, übernimmt die Leute zu den Bedingungen, die im alten Vertrag stehen. Auch deine bisherigen Jahre zählen weiter. Nur wegen des Verkaufs darf dir übrigens niemand kündigen. Hol dir am besten Rat beim Betriebsrat oder bei der Gewerkschaft."
             },
             {
-              h: "d) Teilzeit und Urlaub",
-              t: "Der Urlaubsanspruch richtet sich nach der Zahl der Arbeitstage pro Woche, nicht nach den Stunden. Wer wie die Vollzeitkräfte an fünf Tagen arbeitet, bekommt genauso viele Urlaubstage – auch wenn die einzelnen Arbeitstage kürzer sind. Nur wer an weniger Tagen arbeitet, hat entsprechend weniger Urlaubstage: Bei drei Arbeitstagen sind es drei Fünftel des Vollzeit-Urlaubs.",
+              "h": "d) Antwort von Kaktusblüte",
+              "t": "Nicht jeder Kurs zählt: Er muss nach den Regeln deines Bundeslandes anerkannt sein. Es geht aber viel mehr, als die meisten denken, zum Beispiel Sprachen, Computer oder Politik. Frag direkt beim Anbieter nach. Die Gebühr zahlst du normalerweise selbst, dein Lohn läuft in diesen Tagen weiter."
             },
             {
-              h: "e) Länger bleiben?",
-              t: "Überstunden müssen Sie grundsätzlich nur leisten, wenn Ihr Arbeitsvertrag, ein Tarifvertrag oder eine Betriebsvereinbarung das vorsieht. Eine Ausnahme sind echte Notfälle, zum Beispiel ein Wasserschaden oder ein Brand. Ob Überstunden bezahlt oder mit Freizeit ausgeglichen werden, steht ebenfalls meist im Vertrag. Notieren Sie Ihre Überstunden in jedem Fall schriftlich.",
+              "h": "e) Antwort von Tintenklecks",
+              "t": "Du musst selbst aktiv werden: Verlange ausdrücklich, dass auch deine Leistung und dein Verhalten beurteilt werden. Sonst stehen am Ende vielleicht nur deine Aufgaben und die Dauer der Beschäftigung darin. Eine Liste deiner Projekte hilft der Personalabteilung beim Schreiben. Ich habe meine damals gleich mitgeschickt."
             },
+            {
+              "h": "f) Antwort von Balkongärtner",
+              "t": "Keine Sorge, was du vor dem Wechsel angesammelt hast, darf man dir deswegen nicht kürzen. Für die Zeit danach zählt, an wie vielen Tagen in der Woche du arbeitest, und nicht, wie viele Stunden es sind. Es werden also weniger Tage, aber du brauchst für eine freie Woche auch weniger."
+            }
           ],
-          opts: [
-            "a) Krank – was nun?",
-            "b) Lernen mit Lohn",
-            "c) Das Zeugnis zum Abschied",
-            "d) Teilzeit und Urlaub",
-            "e) Länger bleiben?",
-            "x) kein passender Text",
+          "opts": [
+            "a) Antwort von Schraubenkönigin",
+            "b) Antwort von Nordlicht77",
+            "c) Antwort von Moosröschen",
+            "d) Antwort von Kaktusblüte",
+            "e) Antwort von Tintenklecks",
+            "f) Antwort von Balkongärtner",
+            "x) keine passende Antwort"
           ],
-          items: [
+          "items": [
             {
-              q: "Svetlana, Verkäuferin: „Ich arbeite 20 Stunden pro Woche, verteilt auf fünf Vormittage. Die Kolleginnen in Vollzeit haben 28 Urlaubstage, ich soll nur 14 bekommen. Ist das korrekt?“",
-              a: 3,
-              why: "Text d: Wer „an fünf Tagen arbeitet, bekommt genauso viele Urlaubstage – auch wenn die einzelnen Arbeitstage kürzer sind“.",
+              "q": "Zeynep: Ich arbeite seit neun Jahren in einer kleinen Tischlerei. Im März übernimmt uns eine große Firma aus Bremen. Gestern hat mir deren Personalchefin einen neuen Vertrag gegeben, mit weniger Weihnachtsgeld und einer neuen Probezeit. Ich soll ihn bis Freitag zurückschicken. Bin ich meine Stelle los, wenn ich das nicht mache?",
+              "a": 2,
+              "why": "Moosröschen beantwortet genau das: „Wer einen Betrieb kauft, übernimmt die Leute zu den Bedingungen, die im alten Vertrag stehen“. Antwort a erwähnt auch den Vertrag, aber dort geht es um die Bezahlung zusätzlicher Stunden."
             },
             {
-              q: "Jörg, Montagehelfer: „Mein Chef sagt fast jeden Tag kurz vor Feierabend, dass ich noch zwei Stunden bleiben muss. In meinem Vertrag steht dazu nichts. Muss ich das machen?“",
-              a: 4,
-              why: "Text e: Überstunden nur, wenn Vertrag, Tarifvertrag oder Betriebsvereinbarung es vorsehen – außer in echten Notfällen.",
+              "q": "Silvio: Bis jetzt bin ich von Montag bis Freitag im Betrieb, ab Mai nur noch von Dienstag bis Donnerstag. Im Frühjahr war so viel los, dass ich noch gar nicht wegfahren konnte. Meine Chefin meint nun, meine freien Tage aus den ersten vier Monaten würden im Mai neu berechnet und dabei weniger. Stimmt das?",
+              "a": 5,
+              "why": "Balkongärtner widerspricht der Chefin: „was du vor dem Wechsel angesammelt hast, darf man dir deswegen nicht kürzen“. Auch Antwort d handelt von freien Tagen, aber nur von solchen für einen Kurs."
             },
             {
-              q: "Amira, Zahnmedizinische Fachangestellte: „Ich war eine Woche im Urlaub und davon vier Tage mit Fieber im Bett – mit Attest vom Arzt. Bekomme ich diese Urlaubstage zurück?“",
-              a: 5,
-              why: "Kein Text behandelt Krankheit während des Urlaubs. Text a erwähnt zwar Attest und Krankmeldung, beantwortet die Frage nach den Urlaubstagen aber nicht → x.",
+              "q": "Linh: Im Juni möchte ich fünf Tage lang einen Spanischkurs machen. Er ist in unserem Bundesland als Bildungsurlaub anerkannt, das habe ich geprüft, und den Antrag habe ich schon im Januar abgegeben. Jetzt sagt mein Chef Nein, weil im Sommer zu viele Aufträge da sind. Kann er mir das deshalb einfach verbieten?",
+              "a": 6,
+              "why": "Linh will wissen, ob der Chef wegen vieler Aufträge ablehnen darf; dazu schreibt niemand etwas. Antwort d hat dasselbe Thema, erklärt aber nur, welche Kurse möglich sind und wer sie bezahlt: „Die Gebühr zahlst du normalerweise selbst“. Dass ihr Kurs anerkannt ist, weiß Linh schon."
             },
             {
-              q: "Bogdan, Lagerarbeiter: „Ich möchte an der Volkshochschule einen einwöchigen Computerkurs machen, der tagsüber stattfindet. Muss mich mein Arbeitgeber dafür bezahlt freistellen?“",
-              a: 1,
-              why: "Text b: Anspruch auf Bildungsurlaub, „meist fünf Arbeitstage pro Jahr bei voller Bezahlung“, wenn der Kurs anerkannt ist. Text c erwähnt Weiterbildungen nur im Zeugnis.",
-            },
-          ],
+              "q": "Samuel: Seit Kurzem nehme ich morgens eine Kollegin im Auto mit. Sie wohnt nicht direkt an meiner Strecke, ich fahre für sie ungefähr vier Kilometer mehr. Letzte Woche sind wir bei Glatteis fast in den Graben gerutscht. Wenn dort wirklich etwas passiert, gilt das dann überhaupt noch als Arbeitsweg?",
+              "a": 1,
+              "why": "Nordlicht77 bestätigt den Schutz bei gemeinsamen Fahrten, „auch wenn die Strecke dadurch länger wird“. Kein anderer Beitrag handelt von Unfällen oder vom Weg zur Arbeit."
+            }
+          ]
         },
         {
-          title: "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
-          skill: "lesen",
-          pts: 3,
-          instr:
-            "Lesen Sie das Protokoll einer Teambesprechung und die Aufgaben 1–5. Welche Lösung (a, b oder c) ist richtig?",
-          material: [
+          "title": "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
+          "skill": "lesen",
+          "pts": 3,
+          "instr": "Lesen Sie das Protokoll einer Besprechung. Welche Ergänzung (a, b oder c) passt am besten zu den Satzanfängen 1–5?",
+          "material": [
             {
-              h: "Protokoll der Teambesprechung – Haustechnik Brandt GmbH, Bochum",
-              t: "Datum: 13.10.2026, 7:30–8:45 Uhr\nAnwesend: Herr Brandt (Geschäftsführer), Frau Lindemann (Büro/Disposition), Herr Kaya (Obermonteur), Herr Wiese (Monteur), Frau Petrović (Auszubildende, 2. Lehrjahr)\nEntschuldigt: Herr Jansen (Urlaub)\nProtokoll: Frau Lindemann\n\nTOP 1: Digitale Auftragsmappe\nAb 1. Dezember werden alle Aufträge über die App „ServiceMappe“ auf den Tablets verwaltet; die Auftragszettel aus Papier entfallen. Herr Kaya hat die App vier Wochen getestet und ist insgesamt zufrieden. Er kritisiert aber, dass Fotos von der Baustelle bisher nur über WLAN hochgeladen werden können. Herr Brandt klärt bis Ende Oktober mit dem Anbieter, ob das Hochladen auch über mobile Daten möglich ist.\nSchulung: 18.11., 14–17 Uhr in der Werkstatt. Frau Lindemann verschickt die Einladung. Herr Jansen erhält nach seinem Urlaub eine Einzelschulung durch Herrn Kaya.\n\nTOP 2: Notdienst im Winter\nVom 1.12. bis 28.2. gibt es wieder einen Wochenend-Notdienst. Bisher haben sich nur Herr Wiese und Herr Kaya in die Liste eingetragen. Beschluss: Jeder Monteur übernimmt mindestens zwei Wochenenden. Frau Lindemann erstellt bis 31.10. den Plan. Tauschwünsche klären die Kollegen direkt untereinander und informieren danach Frau Lindemann. Der Notdienstzuschlag steigt auf 150 € pro Wochenende.\n\nTOP 3: Ausbildung\nFrau Petrović bereitet sich auf ihre Zwischenprüfung im März vor. Sie wünscht sich mehr Praxis bei der Installation von Wärmepumpen. Herr Kaya nimmt sie ab November zu allen Wärmepumpen-Baustellen mit. Für die Theorie bietet Herr Wiese ihr einmal pro Woche eine Stunde Prüfungsvorbereitung an (freitags, 13–14 Uhr, Werkstatt).\n\nTOP 4: Verschiedenes\nDer Transporter BO-HB 214 muss am 22.10. zum TÜV. Herr Wiese bringt ihn morgens hin und fährt an diesem Tag bei Herrn Kaya mit. Weihnachtsfeier am 12.12.: Frau Petrović und Frau Lindemann sammeln Ideen; Vorschläge bitte bis 15.11.\n\nNächste Besprechung: 10.11., 7:30 Uhr",
-            },
+              "h": "Haustechnik Ostermoor GmbH – Protokoll der Besprechung der Abteilungsleitungen",
+              "t": "Datum: Donnerstag, 4. Februar 2027, 8:30–10:00 Uhr\nLeitung: Katja Rensing (KR), Geschäftsführerin\nTeilnehmende: Bülent Aksoy (BA), Leitung Kundendienst; Inga Hofstetter (IH), Leitung Büro; Tomislav Jurić (TJ), Leitung Lager; Mareike Friese (MF), Leitung Personal; Dorothea Wank (DW), Betriebsratsvorsitzende\nProtokoll: Inga Hofstetter\n\nTOP 1: Stand beim neuen Terminsystem\nBA berichtet, dass vier Beschäftigte des Kundendienstes seit dem 11. Januar mit dem neuen System arbeiten. Rund ein Drittel der Kundschaft buche die Termine bereits selbst im Internet. Das Programm laufe stabil. Allerdings plane es für jede Wartung 45 Minuten ein, obwohl ältere Heizungen deutlich mehr Zeit brauchten. IH erklärt, das liege nicht am Programm: In vielen Kundenakten fehle das Baujahr der Anlage. Beschluss: Das Büro ergänzt die Angaben bis Ende März. Das System startet daher erst am 1. April im ganzen Betrieb und nicht wie geplant am 1. März.\n\nTOP 2: Kundschaft ohne Internet\nIH weist darauf hin, dass vor allem ältere Menschen lieber telefonieren. BA schlägt vor, dass seine Leute diese Personen abends zurückrufen. KR lehnt das ab, weil der Kundendienst schon jetzt ausgelastet sei. Das Büro nimmt solche Anrufe weiterhin entgegen und trägt den Termin sofort in das System ein. So wird nichts doppelt vergeben. Alle, die eine Handynummer hinterlegt haben, erhalten am Vortag eine Erinnerung. MF sagt zu, dass die Aushilfe vom Empfang das Büro im April und Mai unterstützt.\n\nTOP 3: Material in den Fahrzeugen\nTJ beklagt, dass immer öfter Ersatzteile in den Fahrzeugen fehlen. Bisher können Termine noch bis Mitternacht für den nächsten Tag gebucht werden. Das Lager erfahre dann zu spät, was gebraucht werde. Mehr Teile auf Vorrat zu kaufen, hält KR für zu teuer. TJ schlägt stattdessen vor, die Buchung für den Folgetag um 12 Uhr zu schließen. Alle sind einverstanden. Ausgenommen sind Notfälle wie ein Rohrbruch; sie werden wie bisher telefonisch angenommen.\n\nTOP 4: Umgang mit Standortdaten\nDas System speichert, wo sich die Fahrzeuge befinden und wie lange ein Auftrag dauert. DW berichtet, dass viele im Kundendienst Angst vor Kontrolle hätten. KR versichert, die Daten dienten nur der Planung der Strecken. DW hat nichts gegen die Ortung an sich, verlangt aber eine schriftliche Vereinbarung, bevor alle mit dem System arbeiten. Darin müsse stehen, wer die Daten sehen dürfe und wann sie gelöscht würden. MF und DW legen bis zum 26. Februar einen Entwurf vor.\n\nTOP 5: Einweisung der Beschäftigten\nDer Hersteller bietet eine Schulung für 1.800 Euro an. IH findet das Angebot gut, weil im Büro niemand Zeit dafür habe. BA hält es für überflüssig: Die vier Leute, die seit Januar mit dem Programm arbeiten, kennten die Probleme im Alltag besser als jeder Fremde. Außerdem wüssten sie, welche Fragen am Anfang auftauchen. KR schließt sich dieser Meinung an. Die Einweisung findet in kleinen Gruppen statt und dauert jeweils 90 Minuten. MF verschickt die Einladungen bis zum 12. März.\n\nTOP 6: Verschiedenes\nAb Montag, dem 15. März, werden auf dem Hof Ladesäulen gebaut. Der Parkplatz ist in dieser Woche gesperrt. Die Dienstfahrzeuge stehen so lange vor dem Lager, für die privaten Autos fragt TJ bei der Nachbarfirma nach Stellplätzen.\nDie nächste Besprechung findet am 4. März um 8:30 Uhr statt."
+            }
           ],
-          items: [
+          "items": [
             {
-              q: "Was soll bis Ende Oktober geklärt werden?",
-              opts: [
-                "ob man Fotos auch über mobile Daten hochladen kann",
-                "wann die Schulung zur App stattfindet",
-                "ob die App schon ab 1. Dezember eingesetzt wird",
+              "q": "Der Start des Terminsystems im ganzen Betrieb wird verschoben, weil …",
+              "opts": [
+                "das Programm im Test häufig ausgefallen ist.",
+                "Informationen über die Anlagen der Kundschaft fehlen.",
+                "zu wenige Kunden ihre Termine online buchen."
               ],
-              a: 0,
-              why: "TOP 1: Herr Brandt klärt „bis Ende Oktober …, ob das Hochladen auch über mobile Daten möglich ist“. Termin und Start sind schon beschlossen.",
+              "a": 1,
+              "why": "TOP 1: „In vielen Kundenakten fehle das Baujahr der Anlage“, und das Büro muss diese Angaben erst ergänzen. Ein technischer Fehler (a) ist es nicht, denn das Programm „laufe stabil“."
             },
             {
-              q: "Wie lernt Herr Jansen die neue App kennen?",
-              opts: [
-                "Er nimmt am 18. November an der Schulung teil.",
-                "Frau Lindemann erklärt sie ihm nach dem Urlaub.",
-                "Herr Kaya schult ihn einzeln nach seinem Urlaub.",
+              "q": "Kundinnen und Kunden, die nicht online buchen möchten, …",
+              "opts": [
+                "machen ihren Termin weiter mit dem Büro aus.",
+                "werden abends vom Kundendienst zurückgerufen.",
+                "können nur noch im April und Mai anrufen."
               ],
-              a: 2,
-              why: "„Herr Jansen erhält nach seinem Urlaub eine Einzelschulung durch Herrn Kaya.“",
+              "a": 0,
+              "why": "TOP 2: „Das Büro nimmt solche Anrufe weiterhin entgegen“. Den abendlichen Rückruf (b) hat Herr Aksoy zwar vorgeschlagen, Frau Rensing hat ihn aber abgelehnt."
             },
             {
-              q: "Was wurde zum Notdienst beschlossen?",
-              opts: [
-                "Alle Monteure übernehmen mindestens zwei Wochenenden.",
-                "Nur Herr Wiese und Herr Kaya machen Notdienst.",
-                "Frau Lindemann muss jeden Tausch vorher genehmigen.",
+              "q": "Damit die richtigen Ersatzteile in den Fahrzeugen sind, …",
+              "opts": [
+                "kauft das Lager mehr Teile auf Vorrat.",
+                "werden Notfälle nicht mehr am selben Tag angenommen.",
+                "müssen Termine für den nächsten Tag früher gebucht werden."
               ],
-              a: 0,
-              why: "„Beschluss: Jeder Monteur übernimmt mindestens zwei Wochenenden.“ Tausch klären die Kollegen selbst und informieren danach.",
+              "a": 2,
+              "why": "TOP 3: Das Lager erfährt bisher zu spät, was gebraucht wird; deshalb soll man „die Buchung für den Folgetag um 12 Uhr“ schließen. Einen größeren Vorrat (a) findet Frau Rensing zu teuer."
             },
             {
-              q: "Wer unterstützt Frau Petrović bei der Theorie?",
-              opts: ["Herr Kaya", "Herr Brandt", "Herr Wiese"],
-              a: 2,
-              why: "„Für die Theorie bietet Herr Wiese ihr einmal pro Woche eine Stunde Prüfungsvorbereitung an.“ Herr Kaya ist für die Praxis zuständig.",
-            },
-            {
-              q: "Was passiert am 22. Oktober?",
-              opts: [
-                "Herr Kaya bringt den Transporter zum TÜV.",
-                "Herr Wiese fährt bei Herrn Kaya mit.",
-                "Die Ideen für die Weihnachtsfeier werden vorgestellt.",
+              "q": "Frau Wank fordert, dass …",
+              "opts": [
+                "die Fahrzeuge nicht mehr geortet werden.",
+                "die Nutzung der Daten vor dem 1. April schriftlich geregelt wird.",
+                "nur der Betriebsrat die gespeicherten Daten sehen darf."
               ],
-              a: 1,
-              why: "TOP 4: Herr Wiese bringt den Transporter zum TÜV „und fährt an diesem Tag bei Herrn Kaya mit“.",
+              "a": 1,
+              "why": "TOP 4: Sie „verlangt aber eine schriftliche Vereinbarung, bevor alle mit dem System arbeiten“. Gegen die Ortung an sich (a) hat sie nichts."
             },
-          ],
+            {
+              "q": "Die Einweisung in das neue System übernehmen …",
+              "opts": [
+                "Fachleute des Herstellers.",
+                "Mitarbeitende aus dem Büro.",
+                "Beschäftigte aus dem Kundendienst."
+              ],
+              "a": 2,
+              "why": "TOP 5: Herr Aksoy schlägt die Leute vor, „die seit Januar mit dem Programm arbeiten“, und Frau Rensing ist derselben Meinung. Laut TOP 1 sind das Beschäftigte des Kundendienstes. Das Angebot des Herstellers (a) wird nicht angenommen."
+            }
+          ]
         },
       ],
     },
@@ -1313,185 +1328,196 @@
     ],
     parts: [
       {
-        name: "Lesen Teil 1: Informationen zum Arbeitsmarkt",
-        skill: "Lesen",
-        time: "ca. 12 Min.",
-        what: "Du liest fünf kurze Situationen von Personen, die eine Stelle oder Weiterbildung suchen, und ordnest ihnen Anzeigen zu. Drei Anzeigen bleiben übrig.",
-        steps: [
-          "Unterstreiche bei jeder Person 2–3 harte Bedingungen (z. B. keine Nachtdienste, berufsbegleitend, Teilzeit).",
-          "Prüfe jede Anzeige gegen ALLE Bedingungen – eine passende reicht nicht.",
-          "Beginne mit der Person, die am eindeutigsten ist.",
-          "Streiche verwendete Anzeigen durch.",
+        "name": "Lesen Teil 1: Informationen zum Arbeitsmarkt",
+        "skill": "Lesen",
+        "time": "ca. 12 Min.",
+        "what": "Du liest die Anfänge von acht Artikeln aus einer Online-Zeitung (Wirtschaft und Arbeit) und fünf Sätze über Personen. Welcher Artikel interessiert welche Person? Drei Artikel bleiben übrig.",
+        "steps": [
+          "Lies zuerst die fünf Personen. Formuliere für jede in einem Satz: Was genau will sie wissen?",
+          "Lies dann die acht Artikelanfänge ganz. Die Überschrift allein reicht nicht, sie ist oft ein Wortspiel.",
+          "Beginne mit der Person, bei der du sicher bist.",
+          "Prüfe am Ende: Beantwortet der Artikel wirklich diese Frage, oder ist nur das Thema gleich?"
         ],
-        traps: [
-          "Anzeige passt zum Beruf, aber nicht zur Arbeitszeit (z. B. Pflegeheim mit Nachtdienst).",
-          "Vollzeit-Umschulung für jemanden, der seine Stelle behalten will.",
-          "Anpassungsqualifizierung, obwohl der Abschluss schon anerkannt ist.",
+        "traps": [
+          "Das Thema stimmt, aber der Artikel behandelt einen anderen Aspekt (Kosten statt Ausbildung).",
+          "Gleiche Wörter bei Person und Artikel: Das ist oft die falsche Spur.",
+          "Bildhafte Überschriften, die man wörtlich versteht."
         ],
-        tip: "Die Anzeigen mit den meisten gleichen Wörtern wie die Situation sind oft die Falle. Achte auf Bedingungen, nicht auf Stichwörter.",
-        mini: {
-          instr: "Welche Anzeige passt? Eine Anzeige bleibt übrig.",
-          material: [
+        "tip": "Die richtige Lösung sagt meist dasselbe mit anderen Wörtern. Such nach dem Sinn, nicht nach dem gleichen Wort.",
+        "mini": {
+          "instr": "Welcher Artikel passt zu welcher Person? Ein Artikel bleibt übrig.",
+          "material": [
             {
-              h: "a) Café Mohnblume, Hagen",
-              t: "Aushilfe im Service gesucht, samstags und sonntags 9–15 Uhr, auf Minijob-Basis. Erfahrung nicht nötig.",
+              "h": "a) Der Meister geht, wer kommt?",
+              "t": "Dreißig Jahre lang hat er Dächer gedeckt, jetzt will er aufhören. Doch für seinen gut laufenden Betrieb findet sich niemand. Wie die Übergabe trotzdem gelingen kann und wo beide Seiten Beratung bekommen …"
             },
             {
-              h: "b) Restaurant Zum Anker, Hagen",
-              t: "Servicekraft in Vollzeit, Dienstag bis Samstag 16–24 Uhr. Erfahrung in der Gastronomie erforderlich.",
+              "h": "b) Wenn der Chef mitliest",
+              "t": "Viele Betriebe speichern, wer wann am Computer arbeitet. Was erlaubt ist, wo die Grenzen liegen und warum offene Regeln allen helfen …"
             },
             {
-              h: "c) Fahrschule Lenz – Staplerschein",
-              t: "Gabelstapler-Führerschein in zwei Tagen (Theorie + Praxis), Kurse jeden Monat. Auch am Wochenende.",
-            },
+              "h": "c) Ziegel vom Roboter",
+              "t": "Auf einer Baustelle setzt eine Maschine die Steine, zwei Menschen schauen zu. Ob sich die teure Technik auch für kleine Firmen rechnet …"
+            }
           ],
-          opts: [
-            "a) Café Mohnblume",
-            "b) Restaurant Zum Anker",
-            "c) Fahrschule Lenz",
+          "opts": [
+            "a) Der Meister geht, wer kommt?",
+            "b) Wenn der Chef mitliest",
+            "c) Ziegel vom Roboter"
           ],
-          items: [
+          "items": [
             {
-              q: "Lena studiert und sucht einen Nebenjob nur am Wochenende, am liebsten in einem Café.",
-              a: 0,
-              why: "a) Minijob samstags und sonntags; b) ist Vollzeit unter der Woche.",
+              "q": "Milena hat ihre Prüfung im Handwerk bestanden und würde gern eine bestehende Firma übernehmen.",
+              "a": 0,
+              "why": "Text a: Für einen „gut laufenden Betrieb“ wird jemand gesucht, der ihn weiterführt. In c geht es nur um Technik."
             },
             {
-              q: "Yusuf arbeitet im Lager und möchte schnell lernen, wie man einen Gabelstapler fährt.",
-              a: 2,
-              why: "c) Staplerschein in zwei Tagen.",
-            },
-          ],
-        },
+              "q": "Tarek fragt sich, ob seine Firma seine Arbeit am Bildschirm kontrollieren darf.",
+              "a": 1,
+              "why": "Text b erklärt, „was erlaubt ist“ und „wo die Grenzen liegen“."
+            }
+          ]
+        }
       },
       {
-        name: "Lesen Teil 2: Anweisungen verstehen",
-        skill: "Lesen",
-        time: "ca. 10 Min.",
-        what: "Du liest einen Regeltext aus dem Betrieb, z. B. eine Hausmitteilung zum Arbeitsschutz oder zur Hygiene. Dazu gibt es Richtig/Falsch-Aussagen und Aufgaben mit a, b, c.",
-        steps: [
-          "Lies zuerst die Aufgaben und markiere das Thema jeder Aufgabe.",
-          "Such den passenden Absatz – die Reihenfolge entspricht meist dem Text.",
-          "Achte auf Wörter wie „nur“, „auch“, „zusätzlich“, „neu“, „weiterhin“.",
-          "Bei Richtig/Falsch: Ein einziges falsches Detail macht die Aussage falsch.",
+        "name": "Lesen Teil 2: Anweisungen verstehen",
+        "skill": "Lesen",
+        "time": "ca. 10 Min.",
+        "what": "Du liest zwei Texte aus einer Willkommensmappe für neue Beschäftigte, z. B. zu Sicherheit, Datenschutz oder Dienstreisen. Zu jedem Text gibt es eine Aussage (richtig oder falsch) und eine Aufgabe mit a, b, c.",
+        "steps": [
+          "Lies zuerst die zwei Aufgaben zu einem Text.",
+          "Such den passenden Absatz und lies ihn ganz.",
+          "Achte auf Wörter wie „nur“, „außer“, „sofern“, „spätestens“, „in der Regel“.",
+          "Bei Richtig/Falsch: Ein einziges falsches Detail macht die Aussage falsch."
         ],
-        traps: [
-          "„jeder/alle/immer“ in der Aussage, aber Einschränkungen im Text.",
-          "Vertauschte Zuständigkeiten (Empfang statt Personalbüro).",
-          "Alte und neue Regel werden verwechselt.",
+        "traps": [
+          "In der Aussage steht „jeder“, „alle“ oder „immer“, im Text gibt es aber eine Ausnahme.",
+          "Vertauschte Zuständigkeiten (Empfang statt Personalabteilung).",
+          "Eine Bedingung aus dem Nebensatz wird übersehen."
         ],
-        tip: "Regeltexte haben oft Ausnahmen in einem Nebensatz. Lies den ganzen Satz bis zum Punkt.",
-        mini: {
-          instr: "Lesen Sie die Regel. Richtig oder falsch?",
-          material: [
+        "tip": "Solche Texte haben oft Ausnahmen in einem Nebensatz. Lies jeden Satz bis zum Punkt.",
+        "mini": {
+          "instr": "Lesen Sie den Text. Richtig oder falsch?",
+          "material": [
             {
-              h: "Hygieneregel Küche",
-              t: "Schmuck und Uhren sind in der Küche nicht erlaubt. Ausgenommen sind schlichte Eheringe, wenn Sie bei der Arbeit Einmalhandschuhe tragen. Haare müssen vollständig unter der Haube sein.",
-            },
+              "h": "Hygieneregel Küche",
+              "t": "Schmuck und Uhren sind in der Küche nicht erlaubt. Ausgenommen sind schlichte Eheringe, sofern Sie bei der Arbeit Einmalhandschuhe tragen. Die Haare müssen vollständig unter der Haube sein."
+            }
           ],
-          opts: ["Richtig", "Falsch"],
-          items: [
-            {
-              q: "In der Küche darf man keinerlei Ringe tragen.",
-              a: 1,
-              why: "Schlichte Eheringe sind mit Handschuhen erlaubt.",
-            },
-            {
-              q: "Die Haare müssen ganz bedeckt sein.",
-              a: 0,
-              why: "„Haare müssen vollständig unter der Haube sein.“",
-            },
+          "opts": [
+            "Richtig",
+            "Falsch"
           ],
-        },
+          "items": [
+            {
+              "q": "In der Küche darf man keinerlei Ringe tragen.",
+              "a": 1,
+              "why": "„Ausgenommen sind schlichte Eheringe“, wenn man Handschuhe trägt."
+            },
+            {
+              "q": "Die Haare müssen ganz bedeckt sein.",
+              "a": 0,
+              "why": "„Die Haare müssen vollständig unter der Haube sein.“"
+            }
+          ]
+        }
       },
       {
-        name: "Lesen Teil 3: Arbeitsbedingungen",
-        skill: "Lesen",
-        time: "ca. 10 Min.",
-        what: "Beschäftigte stellen Fragen in einem Forum oder Ratgeber (z. B. Urlaub, Überstunden, Krankheit). Du ordnest kurze Antworttexte zu. Zu einer Frage passt kein Text (x).",
-        steps: [
+        "name": "Lesen Teil 3: Arbeitsbedingungen",
+        "skill": "Lesen",
+        "time": "ca. 10 Min.",
+        "what": "In einem Online-Forum stellen vier Personen Fragen zur Arbeit, z. B. zu Urlaub, Elternzeit oder Kündigung. Du ordnest sechs Antworten zu. Für eine Frage gibt es keine passende Antwort (x).",
+        "steps": [
           "Formuliere für jede Frage in einem Satz: Was genau will die Person wissen?",
-          "Lies die Texte und notiere das Kernthema am Rand.",
-          "Prüfe: Beantwortet der Text genau DIESE Frage?",
-          "Rechne fest damit, dass eine Frage ohne Text bleibt.",
+          "Lies alle sechs Antworten und merk dir das Kernthema.",
+          "Prüfe: Löst die Antwort genau DIESES Problem?",
+          "Eine Frage bleibt sicher ohne Antwort. Dort wählst du x."
         ],
-        traps: [
-          "Ein Text nennt dasselbe Stichwort (z. B. „Attest“), beantwortet aber eine andere Frage.",
-          "Zwei Texte zum ähnlichen Thema – nur einer passt genau.",
-          "Man vergisst die Option x und erzwingt eine Zuordnung.",
+        "traps": [
+          "Eine Antwort hat dasselbe Thema, beantwortet aber eine andere Frage.",
+          "Zwei Antworten klingen ähnlich, nur eine passt zur Situation.",
+          "Man vergisst x und erzwingt eine Zuordnung."
         ],
-        tip: "Wenn du bei einer Frage zwischen zwei Texten schwankst, frag dich: Könnte die Person nach dem Lesen ihr Problem lösen?",
-        mini: {
-          instr: "Welcher Text passt? Wenn keiner passt: x.",
-          material: [
+        "tip": "Wenn du schwankst, frag dich: Weiß die Person nach dem Lesen, was sie tun kann?",
+        "mini": {
+          "instr": "Welche Antwort passt? Wenn keine passt: x.",
+          "material": [
             {
-              h: "a) Probezeit",
-              t: "In der Probezeit (meist bis 6 Monate) kann mit einer Frist von zwei Wochen gekündigt werden – von beiden Seiten.",
+              "h": "a) Antwort von Birk",
+              "t": "Kommt mir bekannt vor! In der Probezeit können beide Seiten mit zwei Wochen Frist kündigen, wenn im Vertrag nichts anderes steht. Einen Grund musst du nicht nennen."
             },
             {
-              h: "b) Pausen",
-              t: "Wer mehr als sechs Stunden arbeitet, hat Anspruch auf mindestens 30 Minuten Pause; bei mehr als neun Stunden sind es 45 Minuten.",
-            },
+              "h": "b) Antwort von Samira77",
+              "t": "Bei mehr als sechs Stunden sind mindestens 30 Minuten vorgeschrieben, bei mehr als neun Stunden 45. Du darfst sie auch in Blöcke von 15 Minuten teilen."
+            }
           ],
-          opts: ["a) Probezeit", "b) Pausen", "x) kein passender Text"],
-          items: [
-            {
-              q: "„Ich arbeite acht Stunden am Stück in der Küche. Wie lang muss meine Pause sein?“",
-              a: 1,
-              why: "Text b: bei mehr als sechs Stunden 30 Minuten.",
-            },
-            {
-              q: "„Muss ich meinem Arbeitgeber sagen, dass ich schwanger bin?“",
-              a: 2,
-              why: "Kein Text behandelt Schwangerschaft → x.",
-            },
+          "opts": [
+            "a) Antwort von Birk",
+            "b) Antwort von Samira77",
+            "x) keine passende Antwort"
           ],
-        },
+          "items": [
+            {
+              "q": "Leo: Ich arbeite acht Stunden am Stück in der Küche und esse meistens nebenbei im Stehen. Steht mir nicht eigentlich eine richtige Unterbrechung zu?",
+              "a": 1,
+              "why": "Antwort b: Bei mehr als sechs Stunden sind „mindestens 30 Minuten vorgeschrieben“."
+            },
+            {
+              "q": "Ines: Meine Probezeit endet nächsten Monat. Kann mein Chef sie einfach verlängern?",
+              "a": 2,
+              "why": "Antwort a hat dasselbe Thema, sagt aber nur etwas zur Kündigung, nicht zur Verlängerung → x."
+            }
+          ]
+        }
       },
       {
-        name: "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
-        skill: "Lesen",
-        time: "ca. 12 Min.",
-        what: "Du liest ein Besprechungsprotokoll und beantwortest fünf Fragen: Wer macht was, bis wann, was wurde beschlossen?",
-        steps: [
-          "Lies zuerst die Teilnehmerliste und merk dir die Rollen.",
-          "Markiere bei jedem TOP: Beschluss – Wer? – Bis wann?",
-          "Lies die Fragen und such den passenden TOP.",
-          "Achte auf „entschuldigt“, „klärt“, „bereits“, „ab“.",
+        "name": "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
+        "skill": "Lesen",
+        "time": "ca. 13 Min.",
+        "what": "Du liest das Protokoll einer Besprechung mit mehreren Abteilungen (rund 550 Wörter, sechs Tagesordnungspunkte) und löst fünf Aufgaben mit a, b, c.",
+        "steps": [
+          "Lies zuerst den Kopf: Wer nimmt teil, wer hat welche Funktion, welches Kürzel?",
+          "Lies dann die fünf Satzanfänge. Sie folgen meist der Reihenfolge im Text.",
+          "Such den passenden TOP und kläre: Wer macht was, bis wann?",
+          "Vergleiche alle drei Lösungen mit dem Text, nicht nur die erste passende."
         ],
-        traps: [
-          "Personen werden vertauscht (wer testet – wer klärt – wer schult).",
-          "Etwas ist schon beschlossen, die Option tut so, als wäre es offen.",
-          "Daten und Uhrzeiten aus verschiedenen TOPs werden gemischt.",
+        "traps": [
+          "Personen werden vertauscht (wer schlägt vor, wer entscheidet, wer erledigt es).",
+          "Etwas wurde nur vorgeschlagen, die Lösung tut so, als wäre es beschlossen.",
+          "Daten aus verschiedenen TOPs werden gemischt."
         ],
-        tip: "Schreib dir beim Lesen Kürzel an den Rand (K = Kaya, W = Wiese). Das spart viel Zeit beim Zuordnen.",
-        mini: {
-          instr: "Lesen Sie den Protokollauszug. Welche Lösung ist richtig?",
-          material: [
+        "tip": "Achte auf die indirekte Rede: „Herr Kaya schlägt vor, man könne …“ ist noch kein Beschluss.",
+        "mini": {
+          "instr": "Lesen Sie den Protokollauszug. Welche Lösung ist richtig?",
+          "material": [
             {
-              h: "Protokoll Wohnbereich 2",
-              t: "TOP 1: Ab 1.11. neue Dokumentationssoftware. Frau Ilić schult das Team am 25.10.; Herr Brenner organisiert die Tablets. TOP 2: Sommerfest: Frau Ilić sammelt Ideen bis 30.10.",
-            },
+              "h": "Protokoll Wohnbereich 2 (Auszug)",
+              "t": "TOP 1: Die neue Software wird am 1. November eingeführt. Herr Brenner schlägt vor, vorher zwei Schulungen anzubieten. Frau Ilić hält eine für ausreichend, da das Programm einfach sei. Man einigt sich auf einen Termin am 25. Oktober, den Frau Ilić übernimmt. Herr Brenner kümmert sich um die Tablets."
+            }
           ],
-          items: [
+          "items": [
             {
-              q: "Wer kümmert sich um die Tablets?",
-              opts: ["Frau Ilić", "Herr Brenner", "das ganze Team"],
-              a: 1,
-              why: "„Herr Brenner organisiert die Tablets.“",
-            },
-            {
-              q: "Was passiert am 25.10.?",
-              opts: [
-                "Die Software wird eingeführt.",
-                "Die Ideen für das Sommerfest werden gesammelt.",
-                "Das Team wird geschult.",
+              "q": "Vor der Einführung der Software …",
+              "opts": [
+                "findet eine Schulung statt.",
+                "finden zwei Schulungen statt.",
+                "testet Frau Ilić die Tablets."
               ],
-              a: 2,
-              why: "„Frau Ilić schult das Team am 25.10.“",
+              "a": 0,
+              "why": "„Man einigt sich auf einen Termin am 25. Oktober“. Zwei Schulungen waren nur ein Vorschlag."
             },
-          ],
-        },
+            {
+              "q": "Herr Brenner …",
+              "opts": [
+                "leitet die Schulung.",
+                "ist für die Geräte zuständig.",
+                "findet das Programm einfach."
+              ],
+              "a": 1,
+              "why": "„Herr Brenner kümmert sich um die Tablets.“ Einfach findet es Frau Ilić, und sie leitet auch die Schulung."
+            }
+          ]
+        }
       },
       {
         name: "Lesen und Schreiben Teil 1: Beschwerde und Anweisung lesen",
@@ -2135,7 +2161,7 @@
         w: "Woche 1",
         tasks: [
           "Prüfungsaufbau kennenlernen: diese Simulation einmal ohne Zeitdruck durchsehen",
-          "Lesen Teil 1 und 2: zwei Übungen, Bedingungen unterstreichen",
+          "Lesen Teil 1 und 2: zwei Übungen, die Kernaussage jedes Textes in einem Satz sagen",
           "Redemittel „Kundenbeschwerde“ lernen und eine Antwort schreiben",
           "Sprechen Teil 1A: zu zwei Themen je 2 Minuten sprechen und aufnehmen",
           "Konnektoren-Liste anlegen (weil, obwohl, damit, falls, sowie …)",

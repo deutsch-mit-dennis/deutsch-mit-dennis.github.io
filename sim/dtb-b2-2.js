@@ -8,61 +8,266 @@ const MAILBOX = [{ s: 'f', t: 'Guten Tag, hier spricht Claudia Reinhardt von der
   skills: { lesen: { label: 'Lesen', max: 60 }, hoeren: { label: 'Hören', max: 60 }, schreiben: { label: 'Schreiben', max: 60 }, sprechen: { label: 'Sprechen', max: 60 } },
   sections: [
     { id: 'lesen', title: 'Lesen', minutes: 45, note: 'Vier Teile. Du markierst deine Lösungen direkt. Teil dir die Zeit ein: ca. 10–12 Minuten pro Teil.', parts: [
-      { title: 'Lesen Teil 1: Informationen zum Arbeitsmarkt', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.',
-        material: [
-          { h: 'a) Stadtwerke Bielefeld', t: 'Ausbildung zum/zur Elektroniker/in für Betriebstechnik – auch in Teilzeit möglich (30 Std./Woche) für Eltern und Pflegende. Ausbildungsbeginn 1. September. Voraussetzung: mittlerer Schulabschluss oder vergleichbarer ausländischer Abschluss.' },
-          { h: 'b) Kanzlei Becker & Yilmaz', t: 'Rechtsanwaltsfachangestellte (m/w/d) gesucht. Sie arbeiten selbstständig, führen Akten und haben Kontakt zu Mandanten. Abgeschlossene Ausbildung und sehr gute Deutschkenntnisse (mind. C1) erforderlich. Homeoffice an zwei Tagen pro Woche.' },
-          { h: 'c) Anerkennungsberatung IQ Netzwerk', t: 'Sie haben im Ausland einen Beruf gelernt oder studiert? Wir beraten Sie kostenlos zur Anerkennung Ihres Abschlusses und zu Anpassungsqualifizierungen. Beratung auch auf Arabisch, Russisch und Englisch.' },
-          { h: 'd) Medizinisches Versorgungszentrum Mitte', t: 'Medizinische Fachangestellte (m/w/d) in Teilzeit, nur vormittags, Mo–Fr 7:30–12:30 Uhr. Erfahrung in der Praxisorganisation, Abrechnungskenntnisse von Vorteil. Unbefristeter Vertrag.' },
-          { h: 'e) Jobcenter – Programm „Neustart 50+“', t: 'Für Arbeitsuchende über 50 Jahre: Coaching, Bewerbungstraining und Lohnzuschuss für Arbeitgeber in den ersten zwölf Monaten. Sprechen Sie Ihre Vermittlungsfachkraft an.' },
-          { h: 'f) Hotel Kaiserhof, Köln', t: 'Wir suchen Quereinsteiger/innen für die Rezeption! Keine Ausbildung nötig – wir schulen Sie drei Monate lang. Englisch auf B1-Niveau, Bereitschaft zu Schichtarbeit. Kostenlose Unterkunft in den ersten sechs Monaten möglich.' },
-          { h: 'g) IT-Systemhaus Weber', t: 'Umschulung zum/zur Fachinformatiker/in – 24 Monate, gefördert durch Bildungsgutschein der Agentur für Arbeit. Inklusive Praktikum in unserem Betrieb. Gute Mathematik- und Englischkenntnisse.' },
-          { h: 'h) Spedition Nordlicht', t: 'Disponent/in im Nahverkehr. Sie planen Touren und sind Ansprechpartner/in für unsere Fahrer. Berufserfahrung in der Logistik erforderlich, Arbeitszeit Mo–Fr 5–13 Uhr.' }
+      {
+        "title": "Lesen Teil 1: Informationen zum Arbeitsmarkt",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Sie lesen eine Online-Zeitung mit Wirtschaftsthemen und möchten Ihren Bekannten passende Artikel schicken. Welcher Artikel (a–h) passt zu welcher Person (1–5)? Jeden Artikel können Sie nur einmal verwenden. Drei Artikel bleiben übrig.",
+        "material": [
+          {
+            "h": "a) Der Vertreter klingelt nicht mehr",
+            "t": "Früher kam er zum Kaffee und ging mit einer Unterschrift. Heute schließen gerade Jüngere ihre Verträge in wenigen Minuten auf dem Handy ab. Für viele Agenturen wird das zum Problem. Drei Versicherungsvermittler berichten, womit sie ihre Stammkundschaft trotzdem …"
+          },
+          {
+            "h": "b) Nur mal schauen kostet",
+            "t": "Zwanzig Minuten Beratung, vier Modelle ausprobiert, und bestellt wird abends vom Sofa aus. Ein Sporthändler verlangt deshalb seit dem Frühjahr eine Gebühr, die er beim Einkauf verrechnet. Ob das die Leute abschreckt und welche anderen Wege es gibt, …"
+          },
+          {
+            "h": "c) Treue hat ihren Preis",
+            "t": "Hier zehn Cent gespart, dort ein Kaffee gratis: Mit Karten und Apps wollen Supermärkte und Drogerien ihre Kundschaft an sich binden. Im Gegenzug erfahren sie genau, was im Einkaufswagen liegt. Ein Verbraucherschützer hat nachgerechnet, für wen sich das Punktesammeln lohnt und …"
+          },
+          {
+            "h": "d) Was im Ernstfall wirklich zählt",
+            "t": "Ein Rohrbruch über Nacht, ein Sturz vor der Ladentür: Schon ein einziger Vorfall kann einen jungen Betrieb ruinieren. Doch nicht jeder Vertrag, den man Gründern anbietet, ist sinnvoll. Unsere Übersicht zeigt, worauf man nicht verzichten sollte und was …"
+          },
+          {
+            "h": "e) Nach dem Auflegen tief durchatmen",
+            "t": "Vorwürfe, Beschimpfungen, sogar Drohungen: Im Kundendienst ist der Ton rauer geworden. Eine Arbeitspsychologin zeigt einfache Übungen, mit denen man Abstand gewinnt, und sagt, wann man ein Gespräch beenden darf. Auch die Arbeitgeber sieht sie in der Pflicht, denn …"
+          },
+          {
+            "h": "f) Zurück an den Absender",
+            "t": "Drei Größen bestellt, zwei wieder eingepackt: Rücksendungen kosten Onlinehändler viel Geld, und nicht alles lässt sich noch einmal verkaufen. Mit genaueren Maßtabellen und kurzen Videos wollen einige Anbieter nun gegensteuern. Erste Erfahrungen zeigen allerdings, dass …"
+          },
+          {
+            "h": "g) Die Akte, die sich selbst bearbeitet",
+            "t": "Ein Foto vom kaputten Fahrrad, drei Minuten Wartezeit, Geld überwiesen: Kleine Fälle regelt bei manchen Versicherern inzwischen ein Programm. Menschen prüfen nur noch, was kompliziert oder verdächtig ist. Was das für die Belegschaft bedeutet und welche Aufgaben neu …"
+          },
+          {
+            "h": "h) Vom Kleiderständer an den Verhandlungstisch",
+            "t": "Welche Jacken hängen nächsten Herbst in den Läden? Das entscheiden Fachleute in der Zentrale, die selten selbst jemanden bedienen. Einige haben aber genau so angefangen. Zwei Frauen erzählen, wie ihnen der Aufstieg gelang und welche Fortbildung …"
+          }
         ],
-        opts: ['a) Stadtwerke Bielefeld', 'b) Kanzlei Becker & Yilmaz', 'c) Anerkennungsberatung IQ', 'd) MVZ Mitte', 'e) Programm „Neustart 50+“', 'f) Hotel Kaiserhof', 'g) IT-Systemhaus Weber', 'h) Spedition Nordlicht'],
-        items: [
-          { q: '1. Ahmad hat in Syrien Bauingenieurwesen studiert und möchte wissen, ob sein Studium in Deutschland gilt.', a: 2, why: 'c: Kostenlose Beratung zur Anerkennung ausländischer Abschlüsse, auch auf Arabisch.' },
-          { q: '2. Natalia ist alleinerziehend mit einem Kind im Kindergarten. Sie möchte eine technische Ausbildung machen, kann aber nicht Vollzeit arbeiten.', a: 0, why: 'a: Ausbildung „auch in Teilzeit möglich … für Eltern“.' },
-          { q: '3. Herr Krause ist 54, seit einem Jahr arbeitslos und findet wegen seines Alters keine Stelle.', a: 4, why: 'e: Programm für Arbeitsuchende über 50 mit Coaching und Lohnzuschuss.' },
-          { q: '4. Tuan hat sieben Jahre als Lagerarbeiter gearbeitet und interessiert sich für Computer. Die Agentur für Arbeit würde eine Umschulung bezahlen.', a: 6, why: 'g: Umschulung Fachinformatiker, „gefördert durch Bildungsgutschein der Agentur für Arbeit“.' },
-          { q: '5. Elena hat in Deutschland eine Ausbildung als Arzthelferin gemacht. Ihre Kinder gehen zur Schule, deshalb will sie nur bis mittags arbeiten.', a: 3, why: 'd: MFA in Teilzeit, „nur vormittags“.' }
-        ] },
-      { title: 'Lesen Teil 2: Anweisungen verstehen', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Hausmitteilung und die Aufgaben 1–4. Sind die Aussagen 1 und 2 richtig oder falsch? Welche Lösung (a, b oder c) ist bei den Aufgaben 3 und 4 richtig?',
-        material: [{ h: 'Hausmitteilung Nr. 22/2026 – Versicherungsbüro Albrecht & Söhne, Düsseldorf', t: 'Neue Regeln zur IT-Sicherheit – gültig ab 15. November\n\nLiebe Kolleginnen und Kollegen,\nin den letzten Wochen haben wir mehrere gefälschte E-Mails erhalten, die wie Nachrichten unserer Bank aussahen. Eine Kollegin hat auf einen Link geklickt; zum Glück konnte die IT-Abteilung den Schaden schnell begrenzen. Damit so etwas nicht wieder passiert, gelten ab sofort folgende Regeln:\n\n1. Passwörter: Alle Passwörter müssen mindestens zwölf Zeichen haben und Zahlen sowie Sonderzeichen enthalten. Die IT fordert Sie alle sechs Monate automatisch auf, Ihr Passwort zu ändern. Schreiben Sie Passwörter bitte nicht auf Zettel am Bildschirm.\n\n2. Verdächtige E-Mails: Öffnen Sie keine Anhänge von unbekannten Absendern. Leiten Sie verdächtige Nachrichten bitte nicht an Kolleginnen und Kollegen weiter, sondern nur an sicherheit@albrecht-versicherung.de. Löschen Sie die E-Mail danach.\n\n3. Arbeitsplatz verlassen: Sperren Sie Ihren Computer jedes Mal, wenn Sie Ihren Platz verlassen – auch für eine kurze Kaffeepause (Tastenkombination Windows + L).\n\n4. Private Geräte: USB-Sticks und private Festplatten dürfen nicht mehr an Firmencomputer angeschlossen werden. Wer Daten austauschen muss, nutzt bitte die Firmen-Cloud. Für Kundentermine außer Haus erhalten Sie in der IT einen verschlüsselten Firmen-USB-Stick.\n\n5. Homeoffice: Im Homeoffice arbeiten Sie nur über die VPN-Verbindung. Öffentliche WLAN-Netze, zum Beispiel im Café oder im Zug, dürfen Sie für Firmendaten nicht nutzen.\n\nAm 20. November findet eine Pflichtschulung statt (online, 45 Minuten, während der Arbeitszeit). Wer an diesem Tag nicht kann, meldet sich bitte bis zum 10. November bei Frau Kessler (Personal) für einen Ersatztermin.\n\nMit freundlichen Grüßen\nMarkus Albrecht, Geschäftsführung' }],
-        items: [
-          { q: '1. Wer eine verdächtige E-Mail bekommt, soll sie an die Kollegen weiterleiten, damit alle gewarnt sind.', opts: ['Richtig', 'Falsch'], a: 1, why: '„Leiten Sie verdächtige Nachrichten bitte nicht an Kolleginnen und Kollegen weiter, sondern nur an sicherheit@…“' },
-          { q: '2. Man muss den Computer auch bei kurzen Pausen sperren.', opts: ['Richtig', 'Falsch'], a: 0, why: '„jedes Mal … auch für eine kurze Kaffeepause“.' },
-          { q: '3. Was gilt für USB-Sticks?', opts: ['Private USB-Sticks sind nur im Homeoffice erlaubt.', 'Für Termine bei Kunden bekommt man einen speziellen Stick von der IT.', 'Man darf USB-Sticks benutzen, wenn sie verschlüsselt sind.'], a: 1, why: '„Für Kundentermine außer Haus erhalten Sie in der IT einen verschlüsselten Firmen-USB-Stick.“ Private Sticks sind ganz verboten.' },
-          { q: '4. Was müssen Mitarbeitende tun, die am 20. November keine Zeit haben?', opts: ['Sich bis zum 10. November bei der Personalabteilung melden.', 'Die Schulung in ihrer Freizeit nachholen.', 'Eine E-Mail an die IT-Abteilung schreiben.'], a: 0, why: '„meldet sich bitte bis zum 10. November bei Frau Kessler (Personal) für einen Ersatztermin.“' }
-        ] },
-      { title: 'Lesen Teil 3: Arbeitsbedingungen', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Fragen 1–4 aus einem Ratgeberforum für Beschäftigte und die Texte a–e. Welcher Text beantwortet welche Frage? Jeden Text können Sie nur einmal verwenden. Zu einer Frage gibt es keinen passenden Text. Wählen Sie dann x. Zwei Texte bleiben übrig.',
-        material: [
-          { h: 'a) Probezeit', t: 'Die Probezeit dauert höchstens sechs Monate. In dieser Zeit können beide Seiten den Vertrag mit einer Frist von zwei Wochen kündigen – ohne Angabe von Gründen. Auch in der Probezeit haben Beschäftigte Anspruch auf Urlaub, allerdings anteilig: Für jeden vollen Monat gibt es ein Zwölftel des Jahresurlaubs.' },
-          { h: 'b) Minijob und Hauptjob', t: 'Wer eine sozialversicherungspflichtige Hauptbeschäftigung hat, darf zusätzlich einen Minijob ausüben, ohne dass dafür Steuern oder Sozialabgaben vom Arbeitnehmer fällig werden. Der Arbeitgeber des Hauptjobs muss informiert werden; er darf den Nebenjob aber nur verbieten, wenn er der Firma schadet, zum Beispiel bei einem direkten Konkurrenten.' },
-          { h: 'c) Mutterschutz', t: 'Schwangere sollten ihren Arbeitgeber so früh wie möglich informieren, damit die Schutzregeln gelten. Ab diesem Zeitpunkt darf ihnen grundsätzlich nicht gekündigt werden. Sechs Wochen vor und acht Wochen nach der Geburt dürfen sie nicht arbeiten; das Gehalt wird in dieser Zeit weitergezahlt.' },
-          { h: 'd) Arbeitszeugnis', t: 'Beim Ende eines Arbeitsverhältnisses haben alle Beschäftigten Anspruch auf ein schriftliches Zeugnis. Ein qualifiziertes Zeugnis beschreibt nicht nur die Aufgaben, sondern bewertet auch Leistung und Verhalten. Es muss wohlwollend formuliert sein. Wer mit dem Inhalt nicht einverstanden ist, kann eine Korrektur verlangen.' },
-          { h: 'e) Pausen', t: 'Wer mehr als sechs Stunden arbeitet, hat Anspruch auf mindestens 30 Minuten Pause, bei mehr als neun Stunden auf 45 Minuten. Die Pause kann in Abschnitte von je 15 Minuten aufgeteilt werden. Pausen werden in der Regel nicht bezahlt und zählen nicht zur Arbeitszeit.' }
+        "opts": [
+          "a) Der Vertreter klingelt nicht mehr",
+          "b) Nur mal schauen kostet",
+          "c) Treue hat ihren Preis",
+          "d) Was im Ernstfall wirklich zählt",
+          "e) Nach dem Auflegen tief durchatmen",
+          "f) Zurück an den Absender",
+          "g) Die Akte, die sich selbst bearbeitet",
+          "h) Vom Kleiderständer an den Verhandlungstisch"
         ],
-        opts: ['a) Probezeit', 'b) Minijob und Hauptjob', 'c) Mutterschutz', 'd) Arbeitszeugnis', 'e) Pausen', 'x) kein passender Text'],
-        items: [
-          { q: 'Rania, Pflegehelferin: „Ich arbeite 30 Stunden in einem Pflegeheim und möchte am Wochenende zusätzlich in einem Café jobben. Muss ich meinem Chef Bescheid sagen?“', a: 1, why: 'Text b: „Der Arbeitgeber des Hauptjobs muss informiert werden“.' },
-          { q: 'Piotr, Lagerist: „Ich habe gekündigt, und mein Chef hat mir ein Zeugnis gegeben, in dem nur steht, was ich gemacht habe. Kein Wort dazu, wie gut ich gearbeitet habe. Darf er das?“', a: 3, why: 'Text d: Ein qualifiziertes Zeugnis „bewertet auch Leistung und Verhalten“; man kann eine Korrektur verlangen.' },
-          { q: 'Jana, Verkäuferin: „Ich arbeite seit zwei Monaten bei einer neuen Firma. Darf ich im Sommer schon ein paar Tage Urlaub nehmen?“', a: 0, why: 'Text a: Auch in der Probezeit gibt es Urlaub, „anteilig“.' },
-          { q: 'Kofi, Busfahrer: „Mein Arbeitgeber bezahlt die Fahrt zur Arbeit nicht. Ist das erlaubt?“', a: 5, why: 'Keiner der Texte behandelt die Fahrtkosten – also x.' }
-        ] },
-      { title: 'Lesen Teil 4: Aufgaben und Aufgabenverteilung', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie das Protokoll einer Teambesprechung und die Aufgaben 1–5. Welche Lösung (a, b oder c) ist richtig?',
-        material: [{ h: 'Protokoll der Teambesprechung – Bio-Supermarkt Grünkorb, Filiale Münster-Mitte', t: 'Datum: 22.10.2026, 8:00–8:50 Uhr\nAnwesend: Frau Hartung (Filialleitung), Herr Okonkwo (stellv. Filialleitung), Frau Baran (Obst & Gemüse), Herr Lenz (Kasse), Frau Wójcik (Auszubildende, 1. Lehrjahr)\nEntschuldigt: Frau Schulte (krank)\nProtokoll: Herr Okonkwo\n\nTOP 1: Neue Selbstbedienungskassen\nAb 1. Dezember werden zwei Selbstbedienungskassen aufgestellt. Die normalen Kassen bleiben alle in Betrieb. Herr Lenz nimmt am 18. November an der Schulung des Herstellers teil und erklärt das System danach dem Team. Kunden, die Hilfe brauchen, sollen immer freundlich unterstützt werden.\n\nTOP 2: Lebensmittel retten\nAb November arbeitet die Filiale mit der Initiative „Foodsharing Münster“ zusammen. Obst und Gemüse, das nicht mehr verkauft werden kann, aber noch genießbar ist, wird täglich um 19:30 Uhr abgeholt. Frau Baran stellt die Kisten bereit. Fleisch und Milchprodukte dürfen aus Hygienegründen nicht weitergegeben werden.\n\nTOP 3: Weihnachtsgeschäft\nIm Dezember öffnet die Filiale samstags eine Stunde länger (bis 21 Uhr). Frau Hartung erstellt bis 15. November den Dienstplan. Wünsche für freie Tage bitte bis 5. November ins Wunschbuch eintragen. Für die Samstage werden zwei Aushilfen eingestellt.\n\nTOP 4: Ausbildung\nFrau Wójcik wechselt ab November für drei Monate in die Abteilung Obst & Gemüse. Ihr Berufsschultag ändert sich von Montag auf Mittwoch. Herr Okonkwo spricht mit der Berufsschule wegen der Zwischenprüfung im März.\n\nNächste Besprechung: 19.11.2026, 8:00 Uhr' }],
-        items: [
-          { q: '1. Was gilt für die Selbstbedienungskassen?', opts: ['Sie ersetzen zwei normale Kassen.', 'Ein Kollege lernt das System und zeigt es dann den anderen.', 'Alle Mitarbeitenden gehen zur Schulung des Herstellers.'], a: 1, why: '„Herr Lenz nimmt … an der Schulung … teil und erklärt das System danach dem Team.“ Die normalen Kassen bleiben.' },
-          { q: '2. Welche Lebensmittel bekommt „Foodsharing Münster“?', opts: ['Obst und Gemüse, das man noch essen kann.', 'Alle Lebensmittel, die nicht verkauft wurden.', 'Vor allem Milchprodukte und Fleisch.'], a: 0, why: 'Obst und Gemüse, „noch genießbar“; Fleisch und Milchprodukte dürfen nicht weitergegeben werden.' },
-          { q: '3. Was müssen die Mitarbeitenden bis zum 5. November tun?', opts: ['Den Dienstplan für Dezember erstellen.', 'Zwei Aushilfen für die Samstage suchen.', 'Ihre Wünsche für freie Tage aufschreiben.'], a: 2, why: '„Wünsche für freie Tage bitte bis 5. November ins Wunschbuch eintragen.“' },
-          { q: '4. Was ändert sich für Frau Wójcik?', opts: ['Sie hat an einem anderen Tag Berufsschule.', 'Sie macht ihre Zwischenprüfung schon im November.', 'Sie arbeitet ab Dezember an der Kasse.'], a: 0, why: '„Ihr Berufsschultag ändert sich von Montag auf Mittwoch.“' },
-          { q: '5. Wer kümmert sich um die Kisten für die Abholung?', opts: ['Herr Okonkwo.', 'Frau Hartung.', 'Frau Baran.'], a: 2, why: '„Frau Baran stellt die Kisten bereit.“' }
-        ] }
+        "items": [
+          {
+            "q": "Milena verkauft in einem Modehaus und würde künftig lieber über das Sortiment mitentscheiden.",
+            "a": 7,
+            "why": "Im Artikel geht es um Menschen, die früher selbst bedient haben und heute festlegen, was verkauft wird: „Einige haben aber genau so angefangen.“ In f geht es zwar auch um Kleidung, aber um Rücksendungen, nicht um den beruflichen Aufstieg."
+          },
+          {
+            "q": "Duc eröffnet im Sommer eine Fahrradwerkstatt und möchte sich gegen finanzielle Risiken absichern.",
+            "a": 3,
+            "why": "Der Artikel nennt Gefahren für neue Betriebe und hilft bei der Auswahl von Versicherungen: „Unsere Übersicht zeigt, worauf man nicht verzichten sollte“. In g kommt nur ein kaputtes Fahrrad vor; dort geht es um die Arbeit bei Versicherern."
+          },
+          {
+            "q": "Radmila hat ein Schuhgeschäft, in dem sich viele ausführlich informieren und dann nichts kaufen.",
+            "a": 1,
+            "why": "Genau dieses Verhalten beschreibt der Artikel: „Zwanzig Minuten Beratung, vier Modelle ausprobiert, und bestellt wird abends vom Sofa aus.“ In f geht es um Onlinehändler, die zu viel Ware zurückbekommen."
+          },
+          {
+            "q": "Enrico prüft bei einer Versicherung Schadensmeldungen und fürchtet, dass Technik ihn bald ersetzt.",
+            "a": 6,
+            "why": "Der Artikel zeigt, dass solche Fälle schon automatisch bearbeitet werden: „Kleine Fälle regelt bei manchen Versicherern inzwischen ein Programm.“ In a geht es um den Verkauf von Versicherungen, nicht um die Bearbeitung von Schäden."
+          },
+          {
+            "q": "Karim arbeitet an einer Hotline und kann nach Feierabend oft schlecht abschalten.",
+            "a": 4,
+            "why": "Der Artikel nennt „einfache Übungen, mit denen man Abstand gewinnt“, wenn Gespräche am Telefon belasten. In g geht es auch um Beschäftigte, aber um neue Technik bei Versicherern und nicht um Erholung nach der Arbeit."
+          }
+        ]
+      },
+      {
+        "title": "Lesen Teil 2: Anweisungen verstehen",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Sie sind neu bei der Handelskette „Tischlein & Truhe“ und lesen zwei Texte aus der Willkommensmappe. Zu jedem Text gibt es zwei Aufgaben. Entscheiden Sie, ob die Aussage richtig oder falsch ist und welche Ergänzung (a, b oder c) am besten passt.",
+        "material": [
+          {
+            "h": "Text 1: Umgang mit Kundendaten",
+            "t": "In unseren Filialen erhalten Sie täglich Namen, Adressen und Telefonnummern von Kundinnen und Kunden, etwa bei Bestellungen, Lieferungen oder Reklamationen. Erfragen Sie nur die Angaben, die für den jeweiligen Vorgang nötig sind, und tragen Sie diese direkt in das Kassensystem ein. Notizen auf Papier sind nur zulässig, wenn das System ausgefallen ist. Übertragen Sie die Angaben in diesem Fall noch am selben Tag und werfen Sie den Zettel anschließend in den verschlossenen Datenschutzbehälter, nicht in den Papierkorb.\nAm Telefon geben wir grundsätzlich keine Auskünfte. Eine Ausnahme gilt, wenn die anrufende Person die Bestellnummer und die angegebene Postleitzahl nennen kann. Dann dürfen Sie den Stand der Bestellung mitteilen, jedoch keine weiteren Daten. Anfragen von Behörden, zum Beispiel von der Polizei, beantwortet ausschließlich die Filialleitung.\nMöchte jemand wissen, welche Daten wir über ihn gespeichert haben, nehmen Sie den Wunsch schriftlich auf und schicken ihn noch am selben Tag an unsere Datenschutzbeauftragte, Frau Tavares (datenschutz@tischlein-truhe.example). Nur sie bearbeitet solche Anfragen. Haben Sie versehentlich Daten an die falsche Person weitergegeben, melden Sie dies sofort Frau Tavares und Ihrer Filialleitung, auch wenn vermutlich kein Schaden entstanden ist."
+          },
+          {
+            "h": "Text 2: Personalkauf und Geschenke",
+            "t": "Nach Ablauf der Probezeit erhalten alle Beschäftigten, auch Teilzeitkräfte und Auszubildende, 15 Prozent Rabatt auf unser Sortiment. Ausgenommen sind Geschenkgutscheine und bereits reduzierte Ware. Der Rabatt gilt für Ihren eigenen Bedarf und für Personen, die mit Ihnen in einem Haushalt leben. Für andere Verwandte oder für Freunde dürfen Sie nicht vergünstigt einkaufen; auch der Weiterverkauf ist untersagt. Ihre eigenen Einkäufe kassieren Sie nie selbst, sondern bitten eine Kollegin oder einen Kollegen darum. Einkaufen können Sie vor oder nach der Arbeit sowie in der Pause.\nKleine Aufmerksamkeiten von Kundinnen und Kunden, etwa eine Packung Pralinen, dürfen Sie bis zu einem Wert von 15 Euro annehmen. Wertvollere Geschenke lehnen Sie freundlich ab. Ist das nicht möglich, weil etwas zum Beispiel mit der Post gekommen ist, geben Sie es bei der Filialleitung ab. Die Personalabteilung entscheidet dann, welcher sozialen Einrichtung es gespendet wird. Bargeld dürfen Sie unabhängig von der Höhe nicht annehmen. Bei Lieferanten gelten strengere Regeln: Von ihnen nehmen Sie weder Geschenke noch Einladungen an, auch keine Kleinigkeiten."
+          }
+        ],
+        "items": [
+          {
+            "q": "Text 1: Unter bestimmten Umständen darf man Kundendaten zunächst auf Papier notieren.",
+            "opts": [
+              "Richtig",
+              "Falsch"
+            ],
+            "a": 0,
+            "why": "Es gibt eine Ausnahme: „Notizen auf Papier sind nur zulässig, wenn das System ausgefallen ist.“ Im Normalfall trägt man die Daten direkt in das Kassensystem ein."
+          },
+          {
+            "q": "Text 1: Fragt ein Kunde, welche Daten über ihn gespeichert sind, …",
+            "opts": [
+              "beantwortet die Filialleitung seine Frage schriftlich.",
+              "leitet man sein Anliegen an die zuständige Stelle weiter.",
+              "braucht man für die Auskunft seine Bestellnummer."
+            ],
+            "a": 1,
+            "why": "Man schickt den Wunsch „noch am selben Tag an unsere Datenschutzbeauftragte“. Die Filialleitung ist für Anfragen von Behörden zuständig, die Bestellnummer braucht man nur bei Fragen zum Stand einer Bestellung."
+          },
+          {
+            "q": "Text 2: Für ihre Eltern, die eine eigene Wohnung haben, können Beschäftigte mit Rabatt einkaufen.",
+            "opts": [
+              "Richtig",
+              "Falsch"
+            ],
+            "a": 1,
+            "why": "Der Rabatt gilt nur für den eigenen Bedarf und für Personen, „die mit Ihnen in einem Haushalt leben“. Eltern mit eigener Wohnung gehören zu den anderen Verwandten, für die er nicht gilt."
+          },
+          {
+            "q": "Text 2: Schickt eine Kundin ein teures Geschenk per Post in die Filiale, …",
+            "opts": [
+              "übergibt man es der Filialleitung.",
+              "sendet man es freundlich zurück.",
+              "darf man es mit Erlaubnis der Personalabteilung behalten."
+            ],
+            "a": 0,
+            "why": "Kommt etwas Wertvolles mit der Post, gilt: „geben Sie es bei der Filialleitung ab“. Die Personalabteilung entscheidet nur, wohin das Geschenk gespendet wird; behalten darf man es nicht."
+          }
+        ]
+      },
+      {
+        "title": "Lesen Teil 3: Arbeitsbedingungen",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Welche Antwort (a–f) passt zu welcher Frage (1–4)? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Markieren Sie dort x.",
+        "material": [
+          {
+            "h": "a) Antwort von Kieselstein",
+            "t": "Für jeden Sonntag, an dem du im Laden stehst, bekommst du einen freien Tag als Ersatz, und zwar innerhalb von zwei Wochen. Außerdem müssen mindestens 15 Sonntage im Jahr für dich frei bleiben. Ob es zusätzlich Geld gibt, steht im Arbeits- oder Tarifvertrag. Schau dort mal nach."
+          },
+          {
+            "h": "b) Antwort von Paulchen",
+            "t": "Nein, so einfach geht das nicht. Normalerweise sollst du die Tage vor deinem Ausscheiden nehmen. Wenn das nicht mehr klappt, weil zu viel los ist, muss die Firma sie dir auszahlen. Schreib ihr am besten kurz, wie viele Tage noch offen sind, und prüf dann deine letzte Abrechnung."
+          },
+          {
+            "h": "c) Antwort von Frau_Holle",
+            "t": "In den ersten Monaten kann es schnell gehen: Bis zum letzten Tag der Probezeit können beide Seiten kündigen, meistens mit einer Frist von zwei Wochen. Einen Grund muss dein Chef dir dabei nicht nennen. Eine Mail reicht aber nicht, die Kündigung muss auf Papier kommen und unterschrieben sein."
+          },
+          {
+            "h": "d) Antwort von Schreibtischlampe",
+            "t": "Da kannst du beruhigt sein. Ein unbefristeter Vertrag gilt auch ohne Unterschrift auf Papier. Die wichtigsten Bedingungen darf dir die Firma in deiner Branche als Datei schicken, wenn du sie speichern und ausdrucken kannst. Willst du sie trotzdem unterschrieben auf Papier haben, dann verlang das einfach. Das steht dir zu."
+          },
+          {
+            "h": "e) Antwort von Mira_K",
+            "t": "Sag in der Firma möglichst früh Bescheid. Erst dann kann deine Chefin Rücksicht nehmen, zum Beispiel beim Heben von schweren Kartons. In den letzten sechs Wochen vor dem Termin musst du nicht mehr arbeiten, in den acht Wochen nach der Geburt darfst du es gar nicht. Geld bekommst du in dieser Zeit trotzdem."
+          },
+          {
+            "h": "f) Antwort von Himbeereis",
+            "t": "Bei einem wäre das so, bei zweien leider nicht. Neben einer Hauptstelle bleibt nur der erste Minijob weitgehend abgabenfrei. Der nächste wird mit deiner Hauptstelle zusammengerechnet, also gehen davon Beiträge ab. Rechne vorher aus, ob sich das für dich noch lohnt. Und frag, ob du ihn melden musst."
+          }
+        ],
+        "opts": [
+          "a) Antwort von Kieselstein",
+          "b) Antwort von Paulchen",
+          "c) Antwort von Frau_Holle",
+          "d) Antwort von Schreibtischlampe",
+          "e) Antwort von Mira_K",
+          "f) Antwort von Himbeereis",
+          "x) keine passende Antwort"
+        ],
+        "items": [
+          {
+            "q": "Danuta: Ich arbeite 25 Stunden pro Woche bei einem Optiker und helfe seit einem Jahr samstags für wenig Geld in einer Bäckerei aus. Davon wird mir kaum etwas abgezogen. Jetzt könnte ich sonntags noch in einem Museumscafé anfangen, auch auf Minijob-Basis. Bleibt von diesem Lohn dann genauso viel übrig?",
+            "a": 5,
+            "why": "Danuta hätte neben der Hauptstelle zwei Minijobs. Dazu steht in f: „Der nächste wird mit deiner Hauptstelle zusammengerechnet, also gehen davon Beiträge ab.“ Antwort a spricht zwar über Sonntage, sagt aber nichts zu den Abzügen."
+          },
+          {
+            "q": "Theo: Hallo, ich bin seit fünf Monaten in einem Möbelhaus, im Vertrag stehen sechs Monate Probezeit. Im Herbst war ich nach einem Unfall vier Wochen krank. Mein Chef meint nun, dass sich meine Probezeit dadurch automatisch um diese vier Wochen verlängert. Hat er recht?",
+            "a": 6,
+            "why": "Theo möchte wissen, ob die Probezeit durch seine Krankheit länger wird. Antwort c hat zwar das gleiche Thema, erklärt aber nur, wie man „Bis zum letzten Tag der Probezeit“ kündigen kann. Zur Verlängerung sagt niemand etwas."
+          },
+          {
+            "q": "Defne: Vor zwei Wochen habe ich in einem Versicherungsbüro angefangen, zum Glück unbefristet. Meinen Vertrag habe ich nur als PDF per Mail bekommen, niemand hat etwas unterschrieben. Meine Mutter findet das unseriös und sagt, ohne Papier hätte ich nichts in der Hand. Muss ich mir Sorgen machen?",
+            "a": 3,
+            "why": "Antwort d beruhigt Defne: „Ein unbefristeter Vertrag gilt auch ohne Unterschrift auf Papier.“ In c geht es ebenfalls um Mail und Papier, aber dort ist die Kündigung gemeint, nicht der Vertrag."
+          },
+          {
+            "q": "Gregor: Ende März höre ich in meiner Firma auf, ich habe selbst gekündigt. Acht Urlaubstage habe ich noch. Weil gerade zwei Leute fehlen, lässt mich meine Chefin vorher aber nicht mehr weg. Sie sagt, die Tage seien dann eben verloren. Stimmt das?",
+            "a": 1,
+            "why": "Antwort b widerspricht der Chefin: Wenn der Urlaub vor dem letzten Arbeitstag nicht mehr möglich ist, „muss die Firma sie dir auszahlen“. In c geht es zwar um Kündigungen, aber nicht um offene Urlaubstage."
+          }
+        ]
+      },
+      {
+        "title": "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Lesen Sie das Protokoll und die Aufgaben 1–5. Welche Ergänzung (a, b oder c) passt am besten?",
+        "material": [
+          {
+            "h": "Protokoll: Umbau der Filiale Hafenstraße – Hellkamp Märkte GmbH",
+            "t": "Datum: Donnerstag, 14. Januar 2027, 10:00–11:45 Uhr, Zentrale, Raum 2\nTeilnehmende: Ferhat Doğan (FD), Leitung Vertrieb (Sitzungsleitung); Annika Thorwald (AT), Leitung Bau und Einrichtung; Chukwudi Nwosu (CN), Leitung IT; Beata Lisowska (BL), Leitung Personal; Jonte Maibaum (JM), Leitung der Filiale Hafenstraße\nProtokoll: Silke Renner (SR), Leitung Marketing\n\nTOP 1: Zeitplan für den Umbau\nAT berichtet, dass der Umbau der Filiale Hafenstraße nicht wie geplant am 1. März, sondern erst am 5. April beginne. Die Genehmigung liege zwar vor, der Hersteller könne die neuen Kühlregale aber nicht früher liefern. In den ersten vier Wochen werde nur eine Hälfte der Verkaufsfläche gesperrt, der Verkauf laufe in der anderen weiter. Ab dem 3. Mai müsse die Filiale ganz schließen. Die Wiedereröffnung sei für Donnerstag, den 20. Mai, vorgesehen.\n\nTOP 2: Selbstbedienungskassen\nCN erklärt, dass vier Selbstbedienungskassen zwei der fünf bisherigen Kassen ersetzen sollen. An zwei der neuen Geräte könne man auch bar bezahlen. In der Testfiliale habe die Waage anfangs oft Fehler gemeldet, der Hersteller habe die Software inzwischen verbessert. JM gibt zu bedenken, dass viele ältere Kunden Wert auf persönliche Bedienung legten. Alle sind sich einig, dass während der gesamten Öffnungszeit mindestens eine Kasse mit Personal besetzt sein muss. Den Vorschlag von CN, für das Selbstscannen einen kleinen Rabatt zu geben, lehnt FD ab, weil dies Stammkunden verärgern könne.\n\nTOP 3: Personaleinsatz\nBL betont, dass wegen des Umbaus niemand seine Stelle verliere. Der Betriebsrat sei informiert. Solange die Filiale geschlossen sei, würden die 23 Beschäftigten grundsätzlich in den Nachbarfilialen eingesetzt. Wer in dieser Zeit lieber Urlaub nehmen oder Überstunden abbauen wolle, könne dies freiwillig tun. Entstehen durch den Einsatz höhere Fahrtkosten, werden diese auf Antrag vom Unternehmen übernommen. JM fragt die Wünsche in Einzelgesprächen ab und schickt BL bis zum 26. Februar eine Übersicht. Auf dieser Grundlage erstellt BL den Einsatzplan.\n\nTOP 4: Schulungen\nCN weist darauf hin, dass der Hersteller zunächst nur eine Online-Schulung angeboten habe. Diese sei in der Testfiliale als zu theoretisch kritisiert worden. Nun komme am 18. und 19. Mai eine Trainerin des Herstellers in die Filiale und schule das gesamte Team direkt an den neuen Geräten. Da höchstens acht Personen gleichzeitig teilnehmen können, bildet JM drei Gruppen. BL ergänzt, dass es dabei nicht nur um die Technik gehen dürfe. Das Personal müsse auch wissen, wie man mit ungeduldigen Kunden umgehe. Dazu bereitet sie eine kurze Übung vor, die jede Gruppe am Ende der Schulung macht.\n\nTOP 5: Information der Kundschaft\nSR stellt Plakate und einen Flyer vor. Beides soll ab Mitte März in der Filiale zu sehen sein. AT prüft vor dem Druck, ob alle Termine stimmen. JM wünscht sich zusätzlich eine Liste mit Antworten auf häufige Fragen, damit alle dasselbe sagen. SR liefert sie bis zum 12. März. Außerdem schlägt SR vor, die Wiedereröffnung gleich am 20. Mai groß zu feiern. CN rät davon ab: Bei neuer Technik müsse man in den ersten Tagen mit Störungen rechnen. FD entscheidet, dass die Filiale am 20. Mai ohne Programm öffnet und das Fest am Samstag, dem 5. Juni, stattfindet.\n\nTOP 6: Verschiedenes\nJM teilt mit, dass die Bäckerei im Eingangsbereich während der Schließung gern einen Verkaufswagen auf dem Parkplatz aufstellen würde. AT klärt bis zur nächsten Sitzung, ob dafür eine Erlaubnis nötig ist. Die nächste Besprechung findet am Donnerstag, dem 11. Februar, um 10:00 Uhr statt."
+          }
+        ],
+        "items": [
+          {
+            "q": "Der Umbau beginnt später als geplant, weil …",
+            "opts": [
+              "die Genehmigung noch fehlt.",
+              "Teile der Einrichtung nicht rechtzeitig kommen.",
+              "die Filiale im März nicht schließen kann."
+            ],
+            "a": 1,
+            "why": "Der Grund steht in TOP 1: „der Hersteller könne die neuen Kühlregale aber nicht früher liefern“. Die Genehmigung ist dagegen schon da, und von einer Schließung im März ist keine Rede."
+          },
+          {
+            "q": "Nach dem Umbau können Kunden in der Filiale …",
+            "opts": [
+              "jederzeit auch bei einem Menschen bezahlen.",
+              "mit Bargeld nur noch an den besetzten Kassen bezahlen.",
+              "etwas sparen, wenn sie ihre Waren selbst scannen."
+            ],
+            "a": 0,
+            "why": "Alle sind sich einig, „dass während der gesamten Öffnungszeit mindestens eine Kasse mit Personal besetzt sein muss“. Bar bezahlen kann man auch an zwei der neuen Geräte, und den Rabatt hat Herr Doğan abgelehnt."
+          },
+          {
+            "q": "Während die Filiale geschlossen ist, …",
+            "opts": [
+              "müssen die Beschäftigten ihre Überstunden abbauen.",
+              "bezahlen die Beschäftigten längere Arbeitswege selbst.",
+              "arbeitet das Personal in der Regel an anderen Standorten."
+            ],
+            "a": 2,
+            "why": "In TOP 3 steht, dass die Beschäftigten „grundsätzlich in den Nachbarfilialen eingesetzt“ werden. Überstunden kann man abbauen, das ist aber freiwillig; höhere Fahrtkosten übernimmt das Unternehmen."
+          },
+          {
+            "q": "Frau Lisowska sorgt dafür, dass die Beschäftigten …",
+            "opts": [
+              "in drei Gruppen eingeteilt werden.",
+              "die neuen Kassen zuerst online kennenlernen.",
+              "auch den Umgang mit schwierigen Kunden trainieren."
+            ],
+            "a": 2,
+            "why": "Ihr ist wichtig, dass das Personal weiß, „wie man mit ungeduldigen Kunden umgehe“, und dazu bereitet sie eine Übung vor. Die Gruppen (a) bildet Herr Maibaum, und die Online-Schulung (b) galt schon in der Testfiliale als zu theoretisch."
+          },
+          {
+            "q": "Das Fest zur Wiedereröffnung …",
+            "opts": [
+              "findet am ersten Verkaufstag nach dem Umbau statt.",
+              "wird später gefeiert, weil es anfangs technische Probleme geben könnte.",
+              "wird verschoben, weil die Werbung nicht rechtzeitig fertig ist."
+            ],
+            "a": 1,
+            "why": "Herr Nwosu warnt: „Bei neuer Technik müsse man in den ersten Tagen mit Störungen rechnen.“ Deshalb wird erst am 5. Juni gefeiert. Die Feier am 20. Mai war nur ein Vorschlag, und die Werbung ist schon ab Mitte März zu sehen."
+          }
+        ]
+      }
     ] },
     { id: 'lesen-schreiben', title: 'Lesen und Schreiben', minutes: 20, note: 'Erst die beiden Texte lesen und die Aufgaben 1–2 lösen, dann die Antwort-E-Mail schreiben. Plane ca. 5 Minuten zum Lesen und 15 Minuten zum Schreiben ein.', parts: [
       { title: 'Lesen und Schreiben Teil 1: Kundenbeschwerde verstehen', skill: 'lesen', pts: 3,

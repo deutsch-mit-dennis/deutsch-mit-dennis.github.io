@@ -10,61 +10,266 @@ const MAILBOX = [
   skills: { lesen: { label: 'Lesen', max: 60 }, hoeren: { label: 'Hören', max: 60 }, schreiben: { label: 'Schreiben', max: 60 }, sprechen: { label: 'Sprechen', max: 60 } },
   sections: [
     { id: 'lesen', title: 'Lesen', minutes: 45, note: 'Vier Teile. Du markierst deine Lösungen direkt. Teil dir die Zeit ein: ca. 10–12 Minuten pro Teil.', parts: [
-      { title: 'Lesen Teil 1: Informationen zum Arbeitsmarkt', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.',
-        material: [
-          { h: 'a) Volkshochschule Essen – Fachkurs Buchhaltung', t: 'Abendkurs (Di und Do, 18–21 Uhr) für Beschäftigte, die sich im Rechnungswesen weiterbilden möchten. Abschluss mit IHK-Zertifikat. Förderung über den Bildungsscheck NRW möglich.' },
-          { h: 'b) Spedition Kaltenbach', t: 'Disponent/in (m/w/d) für den internationalen Verkehr. Sie planen Touren nach Polen und Tschechien. Polnisch- oder Tschechischkenntnisse sind ein großer Vorteil. Erfahrung in der Logistik erforderlich.' },
-          { h: 'c) Welcome Center Ruhr', t: 'Sie sind neu in der Region und suchen Arbeit in Ihrem akademischen Beruf? Wir bieten kostenlose Beratung zu Anerkennung, Bewerbung und Netzwerken – auch auf Englisch und Arabisch.' },
-          { h: 'd) Stadtwerke Gelsenkirchen', t: 'Kundenberater/in im Servicecenter (Teilzeit 30 Std.). Sie beraten zu Strom- und Gastarifen. Kaufmännische Ausbildung oder Erfahrung im Kundenservice. Gleitzeit zwischen 7 und 19 Uhr.' },
-          { h: 'e) Klinikum Westfalen – Pflegeschule', t: 'Anpassungslehrgang für Pflegekräfte mit ausländischem Abschluss. Ziel: volle Anerkennung als Pflegefachfrau/-mann. Dauer: 6–12 Monate, bezahlt, mit Praxiseinsätzen auf unseren Stationen.' },
-          { h: 'f) Sparkasse Mittelrhein', t: 'Ausbildung zur Bankkauffrau/zum Bankkaufmann ab August. Abitur oder Fachhochschulreife erwünscht. Auch für Bewerber/innen bis 30, die schon eine andere Ausbildung haben.' },
-          { h: 'g) Hotelgruppe Rheinblick', t: 'Revenue-Manager/in für unsere vier Häuser. Sie analysieren Preise und Buchungen. Studium im Bereich Tourismus oder BWL, sehr gute Excel-Kenntnisse. Remote-Arbeit an drei Tagen möglich.' },
-          { h: 'h) Jobcenter – Programm „Selbstständig starten“', t: 'Sie möchten sich selbstständig machen? Gründungsberatung, Hilfe beim Businessplan und bis zu sechs Monate finanzielle Unterstützung für Arbeitsuchende.' }
+      {
+        "title": "Lesen Teil 1: Informationen zum Arbeitsmarkt",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Sie lesen eine Online-Zeitung mit Wirtschaftsthemen und möchten Ihren Bekannten passende Artikel schicken. Lesen Sie die Sätze zu den Personen 1–5 und die Artikelanfänge a–h. Welcher Artikel passt zu welcher Person? Jeden Artikel können Sie nur einmal verwenden. Drei Artikel bleiben übrig.",
+        "material": [
+          {
+            "h": "a) Vom Hörsaal in die Fahrerkabine",
+            "t": "Montags Statistik, samstags Linie 4: Weil Fahrpersonal fehlt, bilden mehrere Städte Studierende für die Straßenbahn aus. Nach drei Monaten sitzen sie allein am Steuer. Was die Aushilfen können müssen und warum manche nach dem Examen einfach bleiben …"
+          },
+          {
+            "h": "b) Wischen, während die anderen telefonieren",
+            "t": "Früher kamen die Putzkräfte, wenn die Büros leer waren. Eine Firma aus Kiel schickt ihre Teams jetzt tagsüber los. Seitdem kündigt kaum noch jemand, und die Personalsuche ist deutlich einfacher geworden. Auch die Auftraggeber mussten sich erst umgewöhnen …"
+          },
+          {
+            "h": "c) Wenn der Roboter zum Singen einlädt",
+            "t": "Er ist einen Meter groß, kennt hundert Volkslieder und wird nie ungeduldig: In einem Seniorenheim bei Ulm unterhält eine Maschine die Bewohner am Nachmittag. Die Familien waren zunächst skeptisch. Was sagen sie nach einem Jahr …"
+          },
+          {
+            "h": "d) Der leere Stuhl um elf",
+            "t": "Der Termin ist gebucht, die Farbe angerührt, doch niemand erscheint. Für kleine Salons bedeutet das schnell einige Hundert Euro Verlust im Monat. Manche verlangen inzwischen eine Anzahlung, andere verschicken Erinnerungen aufs Handy. Was wirklich hilft und was Stammkunden vertreibt …"
+          },
+          {
+            "h": "e) Auf zwei Rädern zum Hausbesuch",
+            "t": "Blutdruck messen, Verband wechseln, weiter zur nächsten Adresse: In der Innenstadt verlieren ambulante Dienste viel Zeit, bis das Auto endlich irgendwo steht. Ein Team aus Freiburg hat seine Kleinwagen gegen E-Bikes getauscht. Die Bilanz nach dem ersten Winter …"
+          },
+          {
+            "h": "f) Waschen, schneiden, staunen",
+            "t": "Vierzig Euro für einen einfachen Haarschnitt? Viele Kundinnen und Kunden gehen seltener zum Friseur, seit die Preise kräftig gestiegen sind. Eine Inhaberin legt ihre Rechnung offen und zeigt, wie wenig nach Miete, Löhnen und Strom übrig bleibt …"
+          },
+          {
+            "h": "g) Ruhig bleiben, wenn es laut wird",
+            "t": "Ein verspäteter Anschluss, ein defekter Automat, und schon richtet sich die ganze Wut gegen die Person am Steuer. In Rollenspielen übt das Personal eines Verkehrsbetriebs, wie man aufgebrachte Menschen beruhigt und wann man besser Hilfe ruft …"
+          },
+          {
+            "h": "h) Fünfzig Kilo, sanft bewegt",
+            "t": "Aus dem Bett in den Rollstuhl und wieder zurück: Diese Handgriffe gehen auf Dauer auf Muskeln und Gelenke. Hebehilfen und Gleitmatten könnten die Beschäftigten entlasten, stehen aber oft ungenutzt im Abstellraum. Ein Heim in Rostock hat das geändert …"
+          }
         ],
-        opts: ['a) VHS – Buchhaltung', 'b) Spedition Kaltenbach', 'c) Welcome Center Ruhr', 'd) Stadtwerke Gelsenkirchen', 'e) Klinikum Westfalen', 'f) Sparkasse Mittelrhein', 'g) Hotelgruppe Rheinblick', 'h) Jobcenter – Gründung'],
-        items: [
-          { q: '1. Joanna kommt aus Polen und hat zehn Jahre in einer Spedition gearbeitet. Sie sucht eine Stelle, in der sie ihre Sprachkenntnisse nutzen kann.', a: 1, why: 'Die Spedition plant Touren nach Polen, Polnischkenntnisse sind „ein großer Vorteil“.' },
-          { q: '2. Rami ist Krankenpfleger aus Jordanien. Sein Abschluss ist nur teilweise anerkannt. Er möchte in Deutschland als Pflegefachmann arbeiten.', a: 4, why: 'Anpassungslehrgang „für Pflegekräfte mit ausländischem Abschluss“, Ziel volle Anerkennung.' },
-          { q: '3. Svetlana arbeitet tagsüber als Bürokauffrau. Sie möchte sich abends im Bereich Finanzen weiterbilden.', a: 0, why: 'VHS-Abendkurs Buchhaltung für Beschäftigte im Rechnungswesen.' },
-          { q: '4. Ahmed hat in Ägypten Architektur studiert und weiß nicht, wie er hier eine passende Stelle finden kann.', a: 2, why: 'Welcome Center: Beratung für akademische Berufe, Anerkennung und Bewerbung, auch auf Arabisch.' },
-          { q: '5. Lucía ist arbeitslos und möchte ein eigenes kleines Café eröffnen.', a: 7, why: 'Jobcenter-Programm für Arbeitsuchende, die sich selbstständig machen wollen.' }
-        ] },
-      { title: 'Lesen Teil 2: Anweisungen verstehen', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Hausmitteilung und die Aufgaben 1–4. Sind die Aussagen 1 und 2 richtig oder falsch? Welche Lösung (a, b oder c) ist bei den Aufgaben 3 und 4 richtig?',
-        material: [{ h: 'Hausmitteilung 14/2026 – Spedition Kaltenbach, Standort Bochum', t: 'Neue Regelung für Dienstreisen und Spesen – gültig ab 1. Dezember\n\nLiebe Kolleginnen und Kollegen,\n\nab Dezember rechnen wir Dienstreisen nur noch digital über die App „TravelDesk“ ab. Papierformulare nimmt die Buchhaltung ab diesem Datum nicht mehr an. Wer noch keinen Zugang hat, meldet sich bitte bis zum 25. November bei der IT.\n\nBelege fotografieren Sie direkt mit der App. Die Originale müssen Sie trotzdem sechs Monate aufbewahren, weil das Finanzamt sie verlangen kann. Danach dürfen Sie sie vernichten.\n\nDienstreisen mit dem eigenen Auto sind nur noch erlaubt, wenn kein Firmenwagen frei ist und die Reise mit der Bahn länger als zwei Stunden dauern würde. Bitte lassen Sie sich die Fahrt vorher von Ihrer Abteilungsleitung genehmigen. Wir erstatten 30 Cent pro Kilometer.\n\nHotels buchen Sie ab sofort nicht mehr selbst, sondern über das Sekretariat. So können wir die Rahmenverträge mit unseren Partnerhotels nutzen. Ausnahme: Wenn eine Reise kurzfristig verlängert wird, dürfen Sie selbst buchen – bis maximal 110 Euro pro Nacht.\n\nDie Abrechnung muss spätestens vier Wochen nach der Reise vollständig in der App sein. Später eingereichte Abrechnungen können wir leider nicht mehr berücksichtigen.\n\nIhre Personalabteilung' }],
-        items: [
-          { q: '1. Nach dem Fotografieren mit der App kann man die Originalbelege wegwerfen.', opts: ['Richtig', 'Falsch'], a: 1, why: '„Die Originale müssen Sie trotzdem sechs Monate aufbewahren“.' },
-          { q: '2. Für Fahrten mit dem eigenen Auto braucht man vorher eine Genehmigung.', opts: ['Richtig', 'Falsch'], a: 0, why: '„Bitte lassen Sie sich die Fahrt vorher von Ihrer Abteilungsleitung genehmigen.“' },
-          { q: '3. Hotels …', opts: ['a) bucht man immer selbst, aber nur Partnerhotels.', 'b) bucht normalerweise das Sekretariat.', 'c) bezahlt die Firma bis 110 Euro, egal wer bucht.'], a: 1, why: '„Hotels buchen Sie ab sofort nicht mehr selbst, sondern über das Sekretariat.“ Selbst buchen nur bei kurzfristiger Verlängerung.' },
-          { q: '4. Was passiert, wenn man die Abrechnung nach sechs Wochen einreicht?', opts: ['a) Man bekommt das Geld nicht mehr erstattet.', 'b) Man muss ein Papierformular nehmen.', 'c) Die Abteilungsleitung muss zustimmen.'], a: 0, why: '„Später eingereichte Abrechnungen können wir leider nicht mehr berücksichtigen.“' }
-        ] },
-      { title: 'Lesen Teil 3: Arbeitsbedingungen', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Fragen 1–4 aus einem Ratgeberforum für Beschäftigte und die Texte a–e. Welcher Text beantwortet welche Frage? Jeden Text können Sie nur einmal verwenden. Zu einer Frage gibt es keinen passenden Text. Wählen Sie dann x. Zwei Texte bleiben übrig.',
-        material: [
-          { h: 'a) Urlaub in der Probezeit', t: 'Auch in der Probezeit entsteht Urlaubsanspruch – pro voll gearbeitetem Monat ein Zwölftel des Jahresurlaubs. Den vollen Anspruch hat man nach sechs Monaten. Der Arbeitgeber darf Urlaub in der Probezeit nicht grundsätzlich verbieten, muss ihn aber nicht zu jedem Wunschtermin genehmigen.' },
-          { h: 'b) Überstunden', t: 'Überstunden müssen nur geleistet werden, wenn das im Arbeits- oder Tarifvertrag steht oder es einen echten Notfall gibt. Ob sie bezahlt oder mit Freizeit ausgeglichen werden, regelt ebenfalls der Vertrag. Notieren Sie Ihre Überstunden am besten selbst mit Datum und Uhrzeit.' },
-          { h: 'c) Krank im Urlaub', t: 'Wer im Urlaub krank wird, verliert diese Urlaubstage nicht – vorausgesetzt, man lässt sich von einer Ärztin oder einem Arzt krankschreiben und informiert den Arbeitgeber sofort. Die Tage werden dann nachgewährt. Ein Recht darauf, den Urlaub einfach zu verlängern, gibt es aber nicht.' },
-          { h: 'd) Homeoffice', t: 'Einen gesetzlichen Anspruch auf Homeoffice gibt es in Deutschland nicht. Viele Firmen haben aber Betriebsvereinbarungen. Fragen Sie den Betriebsrat, welche Regeln bei Ihnen gelten, und vereinbaren Sie Homeoffice-Tage am besten schriftlich.' },
-          { h: 'e) Weiterbildung', t: 'In den meisten Bundesländern haben Beschäftigte Anspruch auf Bildungsurlaub, in der Regel fünf Tage pro Jahr. Der Antrag muss meist sechs Wochen vorher gestellt werden, und der Kurs muss offiziell anerkannt sein.' }
+        "opts": [
+          "a) Vom Hörsaal in die Fahrerkabine",
+          "b) Wischen, während die anderen telefonieren",
+          "c) Wenn der Roboter zum Singen einlädt",
+          "d) Der leere Stuhl um elf",
+          "e) Auf zwei Rädern zum Hausbesuch",
+          "f) Waschen, schneiden, staunen",
+          "g) Ruhig bleiben, wenn es laut wird",
+          "h) Fünfzig Kilo, sanft bewegt"
         ],
-        opts: ['a) Urlaub in der Probezeit', 'b) Überstunden', 'c) Krank im Urlaub', 'd) Homeoffice', 'e) Weiterbildung', 'x) kein passender Text'],
-        items: [
-          { q: '1. „Ich habe im Juli angefangen und möchte im Oktober eine Woche wegfahren. Mein Chef sagt, in der Probezeit gibt es überhaupt keinen Urlaub. Stimmt das?“', a: 0, why: 'Text a: Urlaub in der Probezeit darf nicht grundsätzlich verboten werden.' },
-          { q: '2. „Ich hatte im Urlaub eine Grippe und lag fünf Tage im Bett. Sind diese Tage jetzt einfach weg?“', a: 2, why: 'Text c: Mit Krankschreibung verliert man die Urlaubstage nicht.' },
-          { q: '3. „Mein Arbeitgeber möchte, dass ich nach der Elternzeit nur noch nachts arbeite. Darf er das?“', a: 5, why: 'Kein Text behandelt Elternzeit oder Nachtarbeit → x.' },
-          { q: '4. „Ich möchte einen einwöchigen Sprachkurs machen. Muss ich dafür meinen normalen Urlaub nehmen?“', a: 4, why: 'Text e: Anspruch auf Bildungsurlaub, in der Regel fünf Tage pro Jahr.' }
-        ] },
-      { title: 'Lesen Teil 4: Aufgaben und Aufgabenverteilung', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie das Protokoll einer Teambesprechung und die Aufgaben 1–5. Welche Lösung (a, b oder c) ist richtig?',
-        material: [{ h: 'Protokoll der Teambesprechung – Stadtwerke Gelsenkirchen, Servicecenter', t: 'Datum: 04.11.2026, 9:00–9:45 Uhr\nAnwesend: Frau Kowalski (Teamleitung), Herr Aydın, Frau Berger, Herr Lindner, Frau Osei\nProtokoll: Herr Lindner\n\nTOP 1: Neue Strompreise ab Januar\nAb 1. Januar steigen die Preise um 4 %. Die Kunden bekommen bis 30. November einen Brief. Frau Kowalski rechnet mit vielen Anrufen und bittet darum, im Dezember keinen Urlaub zu nehmen. Bereits genehmigter Urlaub bleibt bestehen. Herr Aydın erstellt bis Freitag eine Liste mit häufigen Fragen und Antworten für alle.\n\nTOP 2: Chatfunktion auf der Website\nSeit Oktober gibt es einen Chat. Die Anfragen beantwortet zuerst ein Chatbot. Wenn er nicht weiterweiß, übernimmt ein Mensch. Frau Berger betreut den Chat vormittags, Frau Osei nachmittags. Bei Beschwerden über Rechnungen soll der Chat die Kunden an die Telefon-Hotline weiterleiten, weil man dort die Kundendaten besser prüfen kann.\n\nTOP 3: Fortbildung „Schwierige Gespräche“\nDie Fortbildung findet am 20. November statt. Teilnehmen können vier Personen. Frau Osei und Herr Lindner haben sich schon angemeldet. Wer noch Interesse hat, meldet sich bis Montag bei Frau Kowalski. Die Fortbildung zählt als Arbeitszeit.\n\nTOP 4: Verschiedenes\nDie Kaffeemaschine in der Küche wird nächste Woche ersetzt. Bis dahin steht im Konferenzraum ein Wasserkocher.' }],
-        items: [
-          { q: '1. Was gilt für den Urlaub im Dezember?', opts: ['Niemand darf im Dezember Urlaub nehmen.', 'Schon genehmigter Urlaub kann genommen werden.', 'Nur Herr Aydın muss im Dezember arbeiten.'], a: 1, why: '„Bereits genehmigter Urlaub bleibt bestehen.“ Neuer Urlaub soll vermieden werden.' },
-          { q: '2. Wer beantwortet Anfragen im Chat zuerst?', opts: ['Frau Berger.', 'Frau Osei.', 'Ein Chatbot.'], a: 2, why: '„Die Anfragen beantwortet zuerst ein Chatbot.“' },
-          { q: '3. Was passiert bei Beschwerden über Rechnungen im Chat?', opts: ['Die Kunden werden an die Telefon-Hotline weitergeleitet.', 'Der Chatbot prüft die Kundendaten.', 'Frau Kowalski schreibt den Kunden einen Brief.'], a: 0, why: '„… soll der Chat die Kunden an die Telefon-Hotline weiterleiten“.' },
-          { q: '4. Für die Fortbildung …', opts: ['muss man sich bis Freitag anmelden.', 'gibt es noch zwei freie Plätze.', 'muss man einen Urlaubstag nehmen.'], a: 1, why: 'Vier Plätze, zwei schon belegt (Frau Osei, Herr Lindner); sie zählt als Arbeitszeit, Anmeldung bis Montag.' },
-          { q: '5. Wer erstellt die Liste mit Fragen und Antworten zu den neuen Preisen?', opts: ['Herr Lindner.', 'Frau Kowalski.', 'Herr Aydın.'], a: 2, why: '„Herr Aydın erstellt bis Freitag eine Liste mit häufigen Fragen und Antworten“.' }
-        ] }
+        "items": [
+          {
+            "q": "Emilia fährt Straßenbahn und wird immer wieder von verärgerten Fahrgästen beschimpft.",
+            "a": 6,
+            "why": "Artikel g zeigt, „wie man aufgebrachte Menschen beruhigt“. Artikel a handelt auch von der Straßenbahn, aber von Studierenden, die dort aushelfen."
+          },
+          {
+            "q": "Bogumił leitet eine Reinigungsfirma und muss ständig neue Mitarbeitende suchen.",
+            "a": 1,
+            "why": "Seit die Firma in Artikel b tagsüber putzt, „kündigt kaum noch jemand“. Auch in Artikel a fehlt Personal, dort geht es aber um Aushilfen im Nahverkehr, nicht um Reinigung."
+          },
+          {
+            "q": "Altenpflegerin Nuria fürchtet, dass ihr Körper die Arbeit nicht bis zur Rente mitmacht.",
+            "a": 7,
+            "why": "Artikel h beschreibt Handgriffe, die „auf Dauer auf Muskeln und Gelenke“ gehen, und Hilfsmittel dagegen. Der Roboter in Artikel c unterhält nur die Bewohner."
+          },
+          {
+            "q": "Jannis ist Friseur und ärgert sich über Kunden, die einfach nicht kommen.",
+            "a": 3,
+            "why": "In Artikel d ist der Termin gebucht, „doch niemand erscheint“, und es werden Lösungen genannt. Artikel f behandelt die gestiegenen Preise."
+          },
+          {
+            "q": "Thandi plant die Touren eines Pflegedienstes, dessen Fahrzeuge in der Stadt kaum Parkplätze finden.",
+            "a": 4,
+            "why": "In Artikel e verlieren Pflegedienste Zeit, „bis das Auto endlich irgendwo steht“; ein Team fährt deshalb Rad. Artikel c und h spielen im Heim, nicht unterwegs."
+          }
+        ]
+      },
+      {
+        "title": "Lesen Teil 2: Anweisungen verstehen",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Sie sind neu bei den Elmtaler Verkehrsbetrieben und lesen zwei Texte aus der Willkommensmappe. Zu jedem Text gibt es zwei Aufgaben. Ist die Aussage richtig oder falsch? Und welche Lösung (a, b oder c) passt am besten?",
+        "material": [
+          {
+            "h": "Text 1: Dienstreisen",
+            "t": "Als Dienstreise gilt jede berufliche Fahrt zu einem Ziel außerhalb unseres Liniennetzes. Wege zwischen unseren Betriebshöfen gehören nicht dazu; sie müssen weder beantragt noch abgerechnet werden.\nDienstreisen beantragen Sie spätestens zehn Arbeitstage vor der Abfahrt im Personalportal. Über den Antrag entscheidet Ihre Abteilungsleitung, bei Reisen ins Ausland zusätzlich die Geschäftsführung. Buchen Sie Fahrkarten und Unterkunft erst, wenn die Genehmigung vorliegt. Kosten für Buchungen, die Sie vorher vorgenommen haben und wieder stornieren müssen, werden nicht übernommen.\nGrundsätzlich reisen Sie mit der Bahn in der zweiten Klasse. Ein Fahrzeug aus unserem Fuhrpark erhalten Sie nur, wenn Sie schweres Material transportieren oder wenn der Zielort mit öffentlichen Verkehrsmitteln nicht in angemessener Zeit zu erreichen ist.\nMöchten Sie nach dem letzten beruflichen Termin privat am Zielort bleiben, geben Sie dies bereits im Antrag an. Die zusätzlichen Übernachtungen zahlen Sie selbst. Die Rückfahrt trägt weiterhin der Betrieb, jedoch höchstens bis zu dem Betrag, der ohne die Verlängerung angefallen wäre.\nReichen Sie Ihre Abrechnung mit allen Belegen innerhalb von drei Wochen nach der Rückkehr bei der Reisestelle ein. Ist ein Beleg verloren gegangen, genügt bei Beträgen bis 15 Euro eine kurze schriftliche Erklärung."
+          },
+          {
+            "h": "Text 2: Betriebsärztlicher Dienst",
+            "t": "Der Betriebsärztliche Dienst berät alle Beschäftigten zur Gesundheit am Arbeitsplatz. Er ersetzt nicht Ihre Hausarztpraxis: Behandelt wird nur in Notfällen.\nFür einige Tätigkeiten, zum Beispiel in der Werkstatt, ist eine arbeitsmedizinische Vorsorge vorgeschrieben. Solange Sie daran nicht teilgenommen haben, dürfen Sie diese Arbeiten nicht ausführen. In anderen Bereichen, etwa bei Bildschirmarbeit, lädt der Betrieb Sie regelmäßig zur Vorsorge ein; hier ist die Teilnahme freiwillig. Unabhängig davon können Sie selbst einen Termin vereinbaren, wenn Sie vermuten, dass Beschwerden mit Ihrer Arbeit zusammenhängen. Ihren Vorgesetzten müssen Sie den Grund nicht nennen.\nVorsorgetermine finden in der Regel während der Arbeitszeit statt. Beschäftigte im Fahrdienst stimmen den Zeitpunkt vorher mit der Leitstelle ab, damit eine Vertretung eingeplant werden kann.\nDie Ärztinnen und Ärzte unterliegen der Schweigepflicht. Nach einer Vorsorge erhält der Betrieb nur eine Bescheinigung. Darin stehen Datum und Anlass des Termins sowie der Zeitpunkt, zu dem die nächste Vorsorge empfohlen wird. Über das Ergebnis werden ausschließlich Sie informiert.\nKeine Vorsorge ist die Untersuchung, die Busfahrerinnen und Busfahrer für die Verlängerung ihres Führerscheins benötigen. Den Nachweis darüber legen Sie selbst bei der Führerscheinstelle vor. Auch für diese Untersuchung können Sie bei uns einen Termin bekommen."
+          }
+        ],
+        "items": [
+          {
+            "q": "Text 1: Wer beruflich zu einem anderen Betriebshof fährt, muss diese Fahrt vorher genehmigen lassen.",
+            "opts": [
+              "Richtig",
+              "Falsch"
+            ],
+            "a": 1,
+            "why": "Wege zwischen den Betriebshöfen sind keine Dienstreisen: „sie müssen weder beantragt noch abgerechnet werden“. Die Genehmigung ist nur für Ziele außerhalb des Liniennetzes nötig."
+          },
+          {
+            "q": "Text 1: Wer nach einem beruflichen Termin noch privat am Zielort bleiben möchte, …",
+            "opts": [
+              "bezahlt die gesamte Rückfahrt selbst.",
+              "teilt das schon beim Beantragen der Reise mit.",
+              "braucht dafür die Zustimmung der Geschäftsführung."
+            ],
+            "a": 1,
+            "why": "„geben Sie dies bereits im Antrag an“. Die Rückfahrt (a) „trägt weiterhin der Betrieb“ bis zu einer Höchstgrenze; die Geschäftsführung (c) entscheidet nur bei Auslandsreisen mit."
+          },
+          {
+            "q": "Text 2: Man kann sich auch ohne Einladung des Betriebs an den Betriebsärztlichen Dienst wenden.",
+            "opts": [
+              "Richtig",
+              "Falsch"
+            ],
+            "a": 0,
+            "why": "Bei Beschwerden, die mit der Arbeit zusammenhängen könnten, „können Sie selbst einen Termin vereinbaren“. Die Einladung betrifft nur die regelmäßige Vorsorge in bestimmten Bereichen."
+          },
+          {
+            "q": "Text 2: Nach einem Vorsorgetermin …",
+            "opts": [
+              "erfährt die Personalabteilung, ob jemand gesund ist.",
+              "müssen Beschäftigte eine Bescheinigung zur Führerscheinstelle bringen.",
+              "weiß der Betrieb, wann der nächste Termin sinnvoll ist."
+            ],
+            "a": 2,
+            "why": "In der Bescheinigung für den Betrieb steht auch „der Zeitpunkt, zu dem die nächste Vorsorge empfohlen wird“. Das Ergebnis (a) bekommt der Betrieb nicht, und die Führerscheinstelle (b) betrifft eine andere Untersuchung."
+          }
+        ]
+      },
+      {
+        "title": "Lesen Teil 3: Arbeitsbedingungen",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Lesen Sie die Fragen 1–4 und die Antworten a–f. Welche Antwort passt zu welcher Frage? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Wählen Sie dann x.",
+        "material": [
+          {
+            "h": "a) Antwort von Apfelbaum",
+            "t": "Ein allgemeines Recht darauf gibt es in Deutschland leider nicht. Schau aber in deinen Vertrag und frag, ob es im Betrieb eine Vereinbarung dazu gibt. Wenn dein Chef einverstanden ist, haltet schriftlich fest, an welchen Tagen du zu Hause arbeitest und wer Laptop und Bildschirm stellt."
+          },
+          {
+            "h": "b) Antwort von Sonnenhut",
+            "t": "Verloren sind die Tage nicht, wenn eine Ärztin oder ein Arzt bestätigt, dass du arbeitsunfähig warst. Aber bleib auf keinen Fall einfach länger weg! Zum geplanten Termin musst du zurück sein, falls du dann wieder gesund bist. Die übrigen Tage beantragst du später ganz normal neu."
+          },
+          {
+            "h": "c) Antwort von Teekanne",
+            "t": "Du kannst deine Stunden dauerhaft verringern, wenn du länger als sechs Monate dabei bist und die Firma mehr als 15 Leute beschäftigt. Melde das spätestens drei Monate vorher in Textform an und schreib dazu, wie du die Arbeitszeit verteilen möchtest. Ablehnen darf dein Chef das nur, wenn betriebliche Gründe dagegensprechen."
+          },
+          {
+            "h": "d) Antwort von Leuchtturm",
+            "t": "Das hängt davon ab, was du unterschrieben hast. Solche Vereinbarungen sind erlaubt, aber sie dürfen dich nicht zu lange festhalten. Als Richtwert gilt: bei höchstens einem Monat Unterricht ein halbes Jahr, bei bis zu zwei Monaten ein Jahr. Lass den Text prüfen, zum Beispiel bei der Gewerkschaft."
+          },
+          {
+            "h": "e) Antwort von Tante_Inge",
+            "t": "Wer Angehörige zu Hause versorgt, kann sich bis zu sechs Monate ganz oder teilweise freistellen lassen. Das gilt in Betrieben mit mehr als 15 Beschäftigten. Kündige es mindestens zehn Arbeitstage vorher in Textform an und gib Zeitraum und Umfang an. Außerdem brauchst du einen Nachweis der Pflegekasse."
+          },
+          {
+            "h": "f) Antwort von Bergziege",
+            "t": "Ja, dafür gibt es ein eigenes Modell. Du legst vorher fest, wie lange du weniger arbeitest, mindestens ein Jahr und höchstens fünf. Danach gelten automatisch wieder die alten Stunden. Voraussetzung ist, dass du über ein halbes Jahr dort bist und die Firma mehr als 45 Beschäftigte hat."
+          }
+        ],
+        "opts": [
+          "a) Antwort von Apfelbaum",
+          "b) Antwort von Sonnenhut",
+          "c) Antwort von Teekanne",
+          "d) Antwort von Leuchtturm",
+          "e) Antwort von Tante_Inge",
+          "f) Antwort von Bergziege",
+          "x) keine passende Antwort"
+        ],
+        "items": [
+          {
+            "q": "Wiebke: Ich möchte neben dem Job meinen Techniker machen, das dauert noch zwei Jahre. So lange würden mir 25 Stunden pro Woche reichen. Unsere Firma hat rund 300 Leute, und ich bin schon seit 2019 dabei. Meine Sorge ist nur: Komme ich danach sicher wieder auf meine volle Stelle, oder muss ich dann für immer in Teilzeit bleiben?",
+            "a": 5,
+            "why": "Antwort f beschreibt die Teilzeit auf Zeit: „Danach gelten automatisch wieder die alten Stunden.“ In Antwort c geht es um eine Verringerung auf Dauer; zu einer Rückkehr auf die volle Stelle steht dort nichts."
+          },
+          {
+            "q": "Zoran: Ich bin seit zwei Monaten komplett freigestellt, weil ich meinen Vater zu Hause pflege. Abgesprochen waren fünf Monate. Jetzt hat er überraschend einen Platz im Pflegeheim bekommen und zieht nächste Woche um. Muss ich die restliche Zeit trotzdem zu Hause bleiben, oder kann ich früher wieder anfangen?",
+            "a": 6,
+            "why": "Antwort e hat dasselbe Thema, erklärt aber nur, wer die Freistellung bekommt und wie man sie ankündigt („mindestens zehn Arbeitstage vorher in Textform“). Ob Zoran früher zurückkehren kann, sagt niemand."
+          },
+          {
+            "q": "Leandro: So ein Pech! Zwei Wochen Ostsee waren geplant, und am dritten Tag lag ich mit einer Lungenentzündung im Bett statt am Strand. Am Montag müsste ich wieder im Betrieb sein. Zum Glück geht es mir inzwischen besser. Kann ich die verpassten Tage gleich hinten dranhängen?",
+            "a": 1,
+            "why": "Antwort b passt: „Verloren sind die Tage nicht“, aber Leandro darf nicht „einfach länger“ wegbleiben, sondern muss sie neu beantragen."
+          },
+          {
+            "q": "Yasemin: Im Frühjahr hat mir mein Arbeitgeber einen sechswöchigen Lehrgang zur Schweißfachkraft bezahlt. Nun habe ich ein tolles Angebot von einer anderen Firma. Mein Chef meint, wenn ich jetzt kündige, will er die Kosten von mir wiederhaben. Darf er das überhaupt?",
+            "a": 3,
+            "why": "Antwort d erklärt, dass solche Vereinbarungen erlaubt sind, „aber sie dürfen dich nicht zu lange festhalten“, und nennt Richtwerte je nach Dauer des Unterrichts. Die anderen Antworten sagen nichts über Lehrgangskosten."
+          }
+        ]
+      },
+      {
+        "title": "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Lesen Sie das Protokoll einer Besprechung und die Aufgaben 1–5. Welche Lösung (a, b oder c) passt am besten?",
+        "material": [
+          {
+            "h": "Protokoll: Besprechung der Abteilungsleitungen, Wendtal Energie",
+            "t": "Datum: Dienstag, 19. Januar 2027, 10:00–11:25 Uhr\nTeilnehmende: Ifeoma Buchner (IB), Leitung Servicecenter; Carsten Wieland (CW), Leitung Abrechnung; Sevgi Akkaya (SA), Leitung IT; Matteo Santoro (MS), Leitung Außendienst; Ute Hellwig (UH), Personalleitung\nEntschuldigt: Rashid Noori (RN), Leitung Marketing\nProtokoll: Carsten Wieland\n\nTOP 1: Wartezeiten am Telefon\nIB berichtet, dass Anrufende im Dezember durchschnittlich neun Minuten gewartet hätten. Ziel seien höchstens drei. Das Team sei vollständig besetzt gewesen, es habe jedoch ungewöhnlich viele Rückfragen zur Jahresabrechnung gegeben. Die Beträge hätten zwar gestimmt, viele hätten aber nicht verstanden, wie sie zustande kommen. CW räumt ein, dass das neue Layout unübersichtlich sei. Er lässt bis zum 12. Februar eine einfachere erste Seite entwerfen. Bevor sie verwendet wird, prüft das Servicecenter, ob alles verständlich ist.\n\nTOP 2: Rückrufservice\nSA stellt eine neue Funktion vor: Wer nicht warten möchte, hinterlässt seine Nummer und wird zurückgerufen. Technisch sei der Start am 1. März möglich. IB begrüßt die Idee, befürchtet aber, dass Rückrufe liegen bleiben, wenn niemand fest dafür zuständig ist. UH schlägt vor, Aushilfen einzusetzen. IB hält das für ungeeignet, da bei den Gesprächen oft Vertragsdaten geändert werden müssten und dafür Erfahrung nötig sei. Man einigt sich auf einen sechswöchigen Test, der sich auf Umzugsmeldungen beschränkt. Pro Schicht übernehmen zwei langjährige Teammitglieder die Rückrufe. Danach wird über eine Ausweitung entschieden.\n\nTOP 3: Fehlende Zählerstände\nMS teilt mit, dass etwa jeder fünfte Haushalt seinen Zählerstand nicht gemeldet habe. Der Verbrauch werde dann geschätzt, was häufig zu Beschwerden führe. Bisher fahre in solchen Fällen sein Team hin; das sei auf Dauer zu teuer. CW regt an, von diesen Haushalten eine Gebühr zu verlangen. IB lehnt das ab, weil es nur neuen Ärger verursache. SA schlägt eine Erinnerung per SMS vor, weist aber darauf hin, dass nur von der Hälfte der Haushalte eine Mobilnummer vorliege. Beschluss: Wer eine Nummer hinterlegt hat, bekommt eine SMS, alle anderen erhalten eine Postkarte. Hausbesuche gibt es nur noch, wenn trotz Erinnerung zwei Jahre lang kein Stand gemeldet wurde.\n\nTOP 4: Einarbeitung neuer Mitarbeitender\nAm 1. April beginnen vier neue Kräfte im Servicecenter. UH möchte sie nicht mehr zwei Wochen am Stück schulen, sondern vormittags Theorie anbieten und sie nachmittags bei Gesprächen mithören lassen. IB befürwortet das, sofern jede neue Kraft eine feste Ansprechperson hat. Diese nimmt in der ersten Zeit weniger Anrufe an. IB nennt UH bis zum 19. Februar vier geeignete Personen. Auf dieser Grundlage erstellt UH bis zum 5. März den Einarbeitungsplan. CW bietet an, dass die Neuen zwei Tage in der Abrechnung verbringen.\n\nTOP 5: Beratungsbus\nRN hat schriftlich vorgeschlagen, ab Mai mit einem Beratungsbus auf Wochenmärkten zu stehen. MS könnte donnerstags ein Fahrzeug zur Verfügung stellen. IB hält das Angebot besonders für ältere Menschen für sinnvoll. UH bemängelt, dass im Vorschlag nicht stehe, was Umbau und Personal kosten würden. Ohne diese Zahlen könne man nicht entscheiden. Der Punkt wird deshalb vertagt; CW wird RN bitten, die Angaben bis zur nächsten Sitzung nachzureichen.\n\nTOP 6: Verschiedenes\nSA kündigt an, dass die Headsets im Servicecenter Ende Januar ausgetauscht werden. Die alten Geräte sammelt IB ein. MS bittet darum, Termine für den Außendienst nur noch in den gemeinsamen Kalender einzutragen, weil zuletzt zwei Anfragen per E-Mail übersehen worden seien. Nächste Besprechung: Dienstag, 2. März 2027, 10:00 Uhr."
+          }
+        ],
+        "items": [
+          {
+            "q": "Im Dezember mussten Anrufende so lange warten, weil …",
+            "opts": [
+              "im Servicecenter zu wenig Personal da war.",
+              "viele Fragen zu ihrer Rechnung hatten.",
+              "in den Abrechnungen falsche Beträge standen."
+            ],
+            "a": 1,
+            "why": "Es gab „ungewöhnlich viele Rückfragen zur Jahresabrechnung“. Das Team war „vollständig besetzt“ (nicht a), und die Beträge haben gestimmt (nicht c)."
+          },
+          {
+            "q": "In der Testphase des Rückrufservice …",
+            "opts": [
+              "kümmern sich erfahrene Mitarbeitende um die Rückrufe.",
+              "können Anrufende zu jedem Thema einen Rückruf bestellen.",
+              "bekommt das Servicecenter Unterstützung durch Aushilfen."
+            ],
+            "a": 0,
+            "why": "„Pro Schicht übernehmen zwei langjährige Teammitglieder die Rückrufe.“ Der Test „beschränkt“ sich auf Umzugsmeldungen (nicht b), und Aushilfen (c) hält Frau Buchner für ungeeignet."
+          },
+          {
+            "q": "Haushalte, die ihren Zählerstand nicht melden, …",
+            "opts": [
+              "müssen künftig eine Gebühr bezahlen.",
+              "bekommen als Erstes Besuch vom Außendienst.",
+              "werden künftig per SMS oder Post erinnert."
+            ],
+            "a": 2,
+            "why": "Wer eine Nummer hinterlegt hat, „bekommt eine SMS, alle anderen erhalten eine Postkarte“. Die Gebühr (a) wird abgelehnt, und Hausbesuche (b) gibt es erst nach zwei Jahren ohne Meldung."
+          },
+          {
+            "q": "Für die Einarbeitung der neuen Kräfte soll Frau Buchner …",
+            "opts": [
+              "Mitarbeitende auswählen, die die Neuen begleiten.",
+              "bis Anfang März einen Einarbeitungsplan schreiben.",
+              "zwei Tage in der Abrechnung organisieren."
+            ],
+            "a": 0,
+            "why": "Jede neue Kraft soll „eine feste Ansprechperson“ haben; Frau Buchner nennt dafür „vier geeignete Personen“. Den Plan (b) erstellt Frau Hellwig, die Tage in der Abrechnung (c) bietet Herr Wieland an."
+          },
+          {
+            "q": "Über den Beratungsbus wurde noch nicht entschieden, weil …",
+            "opts": [
+              "kein passendes Fahrzeug frei ist.",
+              "Informationen zu den Kosten fehlen.",
+              "das Servicecenter den Nutzen bezweifelt."
+            ],
+            "a": 1,
+            "why": "Frau Hellwig bemängelt: „Ohne diese Zahlen könne man nicht entscheiden.“ Ein Fahrzeug (a) gibt es donnerstags, und Frau Buchner vom Servicecenter findet das Angebot sinnvoll (nicht c)."
+          }
+        ]
+      }
     ] },
     { id: 'lesen-schreiben', title: 'Lesen und Schreiben', minutes: 20, note: 'Erst die beiden Texte lesen und die Aufgaben 1–2 lösen, dann die Antwort-E-Mail schreiben. Plane ca. 5 Minuten zum Lesen und 15 Minuten zum Schreiben ein.', parts: [
       { title: 'Lesen und Schreiben Teil 1: Kundenbeschwerde verstehen', skill: 'lesen', pts: 3,

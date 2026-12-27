@@ -10,61 +10,266 @@ const MAILBOX = [
   skills: { lesen: { label: 'Lesen', max: 60 }, hoeren: { label: 'Hören', max: 60 }, schreiben: { label: 'Schreiben', max: 60 }, sprechen: { label: 'Sprechen', max: 60 } },
   sections: [
     { id: 'lesen', title: 'Lesen', minutes: 45, note: 'Vier Teile. Du markierst deine Lösungen direkt. Teil dir die Zeit ein: ca. 10–12 Minuten pro Teil.', parts: [
-      { title: 'Lesen Teil 1: Informationen zum Arbeitsmarkt', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.',
-        material: [
-          { h: 'a) IHK Niederrhein – Teilqualifizierung Lagerlogistik', t: 'Für Beschäftigte ohne Berufsabschluss: In fünf Modulen berufsbegleitend zur Fachkraft für Lagerlogistik. Unterricht samstags und an zwei Abenden pro Woche. Die Kosten übernimmt in vielen Fällen die Agentur für Arbeit.' },
-          { h: 'b) Maschinenbau Krone GmbH', t: 'Industriemechaniker/in (m/w/d) im Dreischichtbetrieb. Abgeschlossene Ausbildung erforderlich. Wir bieten Schichtzulagen, Betriebsrente und einen Deutschkurs B2 im Betrieb.' },
-          { h: 'c) IQ-Beratungsstelle Anerkennung', t: 'Sie haben Ihren Berufsabschluss im Ausland gemacht? Wir prüfen mit Ihnen, ob und wie er in Deutschland anerkannt werden kann – für akademische Berufe und für Ausbildungsberufe wie Elektroniker/in oder Friseur/in. Kostenlos, vor Ort oder per Video.' },
-          { h: 'd) Steuerbüro Hansen & Kollegen', t: 'Steuerfachangestellte/r (m/w/d) in Teilzeit, 20 bis 30 Stunden. Flexible Arbeitszeiten, zwei Tage Homeoffice. Für Wiedereinsteigerinnen und Wiedereinsteiger nach der Elternzeit bieten wir ein eigenes Einarbeitungsprogramm.' },
-          { h: 'e) Messebau Rhein GmbH', t: 'Projektassistenz (m/w/d) für internationale Messen. Sie begleiten Aufbauten in ganz Europa und sind viel unterwegs. Fließendes Englisch ist Voraussetzung.' },
-          { h: 'f) Stadt Krefeld – Ausbildung', t: 'Ausbildung zur/zum Verwaltungsfachangestellten ab 1. August. Voraussetzung: mittlerer Schulabschluss oder ein gleichwertiger ausländischer Abschluss. Deutsch mindestens B2.' },
-          { h: 'g) Handwerkskammer – Mentoring „Frauen führen“', t: 'Sie möchten in den nächsten Jahren einen Handwerksbetrieb übernehmen oder leiten? Erfahrene Unternehmerinnen begleiten Sie ein Jahr lang als Mentorinnen. Dazu monatliche Treffen zum Erfahrungsaustausch.' },
-          { h: 'h) Online-Akademie DigiFit', t: 'Office-Kurse online: Excel, Word, PowerPoint. Lernen Sie, wann Sie wollen. Mit Zertifikat. 49 Euro im Monat, jederzeit kündbar.' }
+      {
+        "title": "Lesen Teil 1: Informationen zum Arbeitsmarkt",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Sie lesen eine Online-Zeitung mit Wirtschaftsthemen und möchten Ihren Bekannten passende Artikel schicken. Lesen Sie die Sätze 1–5 und die Artikelanfänge a–h. Welcher Artikel passt zu welcher Person? Jeden Artikel können Sie nur einmal verwenden. Drei Artikel bleiben übrig.",
+        "material": [
+          {
+            "h": "a) Zurück aus Fernost",
+            "t": "Getriebe in Asien bauen, in Europa verkaufen: Für manche Hersteller geht diese Rechnung nicht mehr auf. Lange Transportwege und teure Container fressen die Ersparnis auf. Nun holen erste Betriebe ihre Montage nach Deutschland zurück. Ob sich das auf Dauer lohnt, …"
+          },
+          {
+            "h": "b) Mein Chef, mein Kollege, ich",
+            "t": "Niemand schaut kurz über den Entwurf, niemand kommt mit in die Mittagspause: So hatten sich viele die Freiheit nicht vorgestellt. In Erfurt teilen sich zwölf Selbstständige deshalb eine alte Druckerei. Was das kostet, wer die Küche putzt und wie aus Nachbarn …"
+          },
+          {
+            "h": "c) Akten, die niemand mehr trägt",
+            "t": "Kilometerlange Regale, Wagen voller Papier: In den Kellern vieler Rathäuser sieht es aus wie vor fünfzig Jahren. Eine Kreisstadt in Hessen hat ihr Archiv nun komplett eingescannt. Was dabei alles schiefging und warum die Regale trotzdem noch stehen, …"
+          },
+          {
+            "h": "d) Eine Halle wird leise",
+            "t": "Wer hier früher etwas sagen wollte, musste schreien. Nun stehen die Pressen in dicken Kabinen, und Platten an der Decke schlucken den Schall. Ein Zulieferer aus dem Saarland hat dafür viel Geld ausgegeben. Was die Belegschaft davon hat und ob sich …"
+          },
+          {
+            "h": "e) Vom Bauzaun ins Bauamt",
+            "t": "Weniger Gehalt, dafür planbare Tage und ein sicherer Arbeitsplatz: Städte und Kreise werben gezielt um Fachleute aus Unternehmen. Drei von ihnen haben den Schritt gewagt. Sie erzählen, woran sie sich erst gewöhnen mussten und warum sie heute …"
+          },
+          {
+            "h": "f) Vormittags angestellt, abends Chefin",
+            "t": "Nadja Tillner sortiert Post in einer Kanzlei, nach Dienstschluss verkauft sie selbst gemachte Seifen. Wer so startet, geht ein geringeres Risiko ein, braucht aber viel Ausdauer. Was man dem Arbeitgeber sagen muss und wann der richtige Moment ist, ganz …"
+          },
+          {
+            "h": "g) Was ist meine Stunde wert?",
+            "t": "Wer zum ersten Mal ein Angebot für eigene Kunden schreibt, verlangt meist zu wenig. Vergessen werden Krankheitstage, Versicherungen und die Zeit am Schreibtisch. Eine Gründungsberaterin zeigt an drei Beispielen, wie man einen fairen Preis berechnet, ohne …"
+          },
+          {
+            "h": "h) Plötzlich auf der anderen Seite des Schreibtischs",
+            "t": "Gestern haben sie noch zusammen über die Leitung geschimpft, heute verteilt eine von ihnen die Aufgaben. In Behörden wird häufig aus den eigenen Reihen befördert. Wie man sich Respekt verschafft, ohne Freundschaften zu verlieren, erklärt …"
+          }
         ],
-        opts: ['a) IHK – Lagerlogistik', 'b) Maschinenbau Krone', 'c) IQ-Beratung Anerkennung', 'd) Steuerbüro Hansen', 'e) Messebau Rhein', 'f) Stadt Krefeld – Ausbildung', 'g) Mentoring „Frauen führen“', 'h) Online-Akademie DigiFit'],
-        items: [
-          { q: '1. Bogdan arbeitet seit drei Jahren ohne Berufsabschluss als Lagerhelfer. Er möchte einen anerkannten Abschluss machen, kann aber nicht aufhören zu arbeiten.', a: 0, why: 'IHK: Teilqualifizierung „für Beschäftigte ohne Berufsabschluss“, berufsbegleitend.' },
-          { q: '2. Nadia war in Marokko Elektronikerin. Sie weiß nicht, ob ihr Abschluss in Deutschland gilt.', a: 2, why: 'IQ-Beratung: prüft die Anerkennung ausländischer Abschlüsse, auch für Elektroniker/innen.' },
-          { q: '3. Paula war drei Jahre in Elternzeit. Jetzt möchte sie wieder als Steuerfachangestellte arbeiten, aber nicht in Vollzeit.', a: 3, why: 'Steuerbüro Hansen: Teilzeit und ein Einarbeitungsprogramm für Wiedereinsteigerinnen nach der Elternzeit.' },
-          { q: '4. Ivana ist Friseurmeisterin. In drei Jahren möchte sie den Salon ihrer Chefin übernehmen und sucht dafür Unterstützung.', a: 6, why: 'Mentoring der Handwerkskammer für Frauen, die einen Handwerksbetrieb übernehmen oder leiten möchten.' },
-          { q: '5. Tarek hat in Tunesien das Abitur gemacht und spricht gut Deutsch (B2). Er möchte eine Ausbildung in einer Behörde beginnen.', a: 5, why: 'Stadt Krefeld: Ausbildung in der Verwaltung, ausländischer Abschluss und Deutsch B2 sind möglich.' }
-        ] },
-      { title: 'Lesen Teil 2: Anweisungen verstehen', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Hausmitteilung und die Aufgaben 1–4. Sind die Aussagen 1 und 2 richtig oder falsch? Welche Lösung (a, b oder c) ist bei den Aufgaben 3 und 4 richtig?',
-        material: [{ h: 'Hausmitteilung 22/2026 – Maschinenbau Krone GmbH, Werk Krefeld', t: 'Neue Regeln für Besucher und Fremdfirmen – gültig ab 1. Februar\n\nLiebe Kolleginnen und Kollegen,\n\nab Februar melden sich alle Besucherinnen und Besucher sowie die Beschäftigten von Fremdfirmen am Empfang an und erhalten dort einen Besucherausweis. Wer Besuch erwartet, trägt ihn bitte spätestens am Vortag im Besucherportal ein. Kurzfristige Besuche sind nur mit Zustimmung der Werkssicherheit möglich.\n\nIn der Produktion dürfen sich Besucher nur in Begleitung bewegen. Die begleitende Person ist dafür verantwortlich, dass Schutzbrille und Sicherheitsschuhe getragen werden. Leihschuhe gibt es am Empfang in den Größen 36 bis 47.\n\nFremdfirmen, die bei uns Reparaturen oder Wartungen durchführen, nehmen vor ihrem ersten Einsatz an einer 30-minütigen Sicherheitsunterweisung teil. Die Unterweisung gilt zwölf Monate; danach muss sie wiederholt werden.\n\nFotografieren ist auf dem gesamten Werksgelände verboten. Ausnahmen genehmigt ausschließlich die Abteilung Kommunikation – nicht die jeweilige Abteilungsleitung.\n\nBei Fragen wenden Sie sich bitte an Herrn Görgen, Werkssicherheit, Durchwahl 214.\n\nIhre Geschäftsleitung' }],
-        items: [
-          { q: '1. Einen Besuch muss man normalerweise spätestens einen Tag vorher eintragen.', opts: ['Richtig', 'Falsch'], a: 0, why: '„Wer Besuch erwartet, trägt ihn bitte spätestens am Vortag im Besucherportal ein.“' },
-          { q: '2. Besucher dürfen allein durch die Produktion gehen, wenn sie Sicherheitsschuhe tragen.', opts: ['Richtig', 'Falsch'], a: 1, why: '„In der Produktion dürfen sich Besucher nur in Begleitung bewegen.“' },
-          { q: '3. Die Sicherheitsunterweisung für Fremdfirmen …', opts: ['a) findet nach dem ersten Einsatz statt.', 'b) führt die Abteilung Kommunikation durch.', 'c) muss nach einem Jahr wiederholt werden.'], a: 2, why: '„Die Unterweisung gilt zwölf Monate; danach muss sie wiederholt werden.“ Sie findet vor dem ersten Einsatz statt.' },
-          { q: '4. Wer darf Fotos auf dem Werksgelände erlauben?', opts: ['a) Die Abteilungsleitung.', 'b) Die Abteilung Kommunikation.', 'c) Herr Görgen von der Werkssicherheit.'], a: 1, why: '„Ausnahmen genehmigt ausschließlich die Abteilung Kommunikation – nicht die jeweilige Abteilungsleitung.“' }
-        ] },
-      { title: 'Lesen Teil 3: Arbeitsbedingungen', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Fragen 1–4 aus einem Ratgeberforum für Beschäftigte und die Texte a–e. Welcher Text beantwortet welche Frage? Jeden Text können Sie nur einmal verwenden. Zu einer Frage gibt es keinen passenden Text. Wählen Sie dann x. Zwei Texte bleiben übrig.',
-        material: [
-          { h: 'a) Arbeitszeugnis', t: 'Wer ein Arbeitsverhältnis beendet, hat Anspruch auf ein schriftliches Zeugnis. Ein Zwischenzeugnis kann man schon während der Beschäftigung verlangen, wenn es einen guten Grund gibt – zum Beispiel, wenn die oder der Vorgesetzte wechselt. Das Zeugnis muss wahr und wohlwollend formuliert sein.' },
-          { h: 'b) Kündigungsfristen', t: 'Ohne andere Regelung im Vertrag beträgt die Kündigungsfrist für Beschäftigte vier Wochen zum 15. oder zum Ende eines Monats, in der Probezeit zwei Wochen. Die Kündigung muss schriftlich und mit Unterschrift erfolgen; eine E-Mail oder eine Nachricht per Messenger reicht nicht.' },
-          { h: 'c) Nebenjob', t: 'Ein Nebenjob ist grundsätzlich erlaubt. Viele Arbeitsverträge verlangen aber, dass man ihn vorher meldet. Der Arbeitgeber darf ihn verbieten, wenn man für die Konkurrenz arbeitet oder wenn man insgesamt zu viele Stunden arbeitet und dadurch die gesetzlichen Höchstarbeitszeiten überschreitet.' },
-          { h: 'd) Elternzeit', t: 'Mütter und Väter können bis zu drei Jahre Elternzeit pro Kind nehmen. Die Elternzeit muss man meist sieben Wochen vor Beginn schriftlich anmelden. Ab der Anmeldung gilt ein besonderer Kündigungsschutz.' },
-          { h: 'e) Pausen', t: 'Wer mehr als sechs Stunden arbeitet, hat Anspruch auf mindestens 30 Minuten Pause, bei mehr als neun Stunden auf 45 Minuten. Die Pause darf nicht ganz am Anfang oder Ende der Arbeitszeit liegen und wird in der Regel nicht bezahlt.' }
+        "opts": [
+          "a) Zurück aus Fernost",
+          "b) Mein Chef, mein Kollege, ich",
+          "c) Akten, die niemand mehr trägt",
+          "d) Eine Halle wird leise",
+          "e) Vom Bauzaun ins Bauamt",
+          "f) Vormittags angestellt, abends Chefin",
+          "g) Was ist meine Stunde wert?",
+          "h) Plötzlich auf der anderen Seite des Schreibtischs"
         ],
-        opts: ['a) Arbeitszeugnis', 'b) Kündigungsfristen', 'c) Nebenjob', 'd) Elternzeit', 'e) Pausen', 'x) kein passender Text'],
-        items: [
-          { q: '1. „Ich habe eine neue Stelle gefunden und möchte meinem Chef heute Abend kündigen. Kann ich ihm einfach eine E-Mail schreiben?“', a: 1, why: 'Text b: Die Kündigung muss schriftlich mit Unterschrift sein, eine E-Mail reicht nicht.' },
-          { q: '2. „Meine Chefin wechselt nächsten Monat in eine andere Filiale. Darf ich sie um ein Zeugnis bitten, obwohl ich gar nicht kündige?“', a: 0, why: 'Text a: Ein Zwischenzeugnis kann man verlangen, z. B. wenn die Vorgesetzte wechselt.' },
-          { q: '3. „Mein Arbeitgeber hat das Weihnachtsgeld dieses Jahr gestrichen. Muss ich das akzeptieren?“', a: 5, why: 'Kein Text behandelt Weihnachtsgeld oder Sonderzahlungen → x.' },
-          { q: '4. „Ich arbeite Vollzeit im Lager und möchte am Wochenende zusätzlich in einer Bar jobben. Muss ich meinem Arbeitgeber das sagen?“', a: 2, why: 'Text c: Nebenjob grundsätzlich erlaubt, viele Verträge verlangen aber eine Meldung vorher.' }
-        ] },
-      { title: 'Lesen Teil 4: Aufgaben und Aufgabenverteilung', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie das Protokoll einer Teambesprechung und die Aufgaben 1–5. Welche Lösung (a, b oder c) ist richtig?',
-        material: [{ h: 'Protokoll der Teambesprechung – Steuerbüro Hansen & Kollegen', t: 'Datum: 12.01.2027, 8:30–9:15 Uhr\nAnwesend: Herr Hansen (Inhaber), Frau Szymańska, Herr Okoro, Frau Lehmann, Frau Wendt\nProtokoll: Frau Wendt\n\nTOP 1: Umstellung auf die neue Kanzleisoftware\nDie neue Software wird am Wochenende 6./7. Februar installiert. Am Freitag, 5. Februar, kann ab 12 Uhr niemand mehr im alten System arbeiten. Herr Okoro hat bereits eine Schulung besucht und beantwortet in den ersten zwei Wochen alle Fragen im Team. Die Mandantinnen und Mandanten werden mit einem Rundschreiben informiert; den Entwurf schreibt Frau Lehmann, Herr Hansen unterschreibt.\n\nTOP 2: Hauptsaison März bis Mai\nÜberstunden werden in dieser Zeit nicht ausgezahlt, sondern im Sommer als freie Tage ausgeglichen. Urlaub ist in der Hauptsaison nur in Ausnahmefällen möglich und muss mit Herrn Hansen abgesprochen werden.\n\nTOP 3: Neue Auszubildende\nAm 1. März beginnt Frau Rahimi ihre Ausbildung. Frau Szymańska übernimmt die Betreuung. Den Arbeitsplatz richtet die IT-Firma bis Ende Februar ein.\n\nTOP 4: Verschiedenes\nDie Parkplätze vor dem Büro sind ab sofort nur noch für Mandanten. Für das Team gibt es fünf Plätze im Parkhaus am Markt.' }],
-        items: [
-          { q: '1. Was gilt am 5. Februar?', opts: ['a) Das Büro bleibt den ganzen Tag geschlossen.', 'b) Ab Mittag kann man das alte System nicht mehr benutzen.', 'c) Das Team macht eine Schulung zur neuen Software.'], a: 1, why: '„Am Freitag, 5. Februar, kann ab 12 Uhr niemand mehr im alten System arbeiten.“' },
-          { q: '2. Wer hilft dem Team bei Fragen zur neuen Software?', opts: ['a) Frau Lehmann.', 'b) Die IT-Firma.', 'c) Herr Okoro.'], a: 2, why: '„Herr Okoro … beantwortet in den ersten zwei Wochen alle Fragen im Team.“' },
-          { q: '3. Wer schreibt den Entwurf für das Rundschreiben?', opts: ['a) Frau Lehmann.', 'b) Herr Hansen.', 'c) Frau Wendt.'], a: 0, why: '„… den Entwurf schreibt Frau Lehmann, Herr Hansen unterschreibt.“' },
-          { q: '4. Überstunden in der Hauptsaison …', opts: ['a) werden mit dem nächsten Gehalt bezahlt.', 'b) werden im Sommer mit freien Tagen ausgeglichen.', 'c) muss Herr Hansen vorher genehmigen.'], a: 1, why: '„Überstunden werden … nicht ausgezahlt, sondern im Sommer als freie Tage ausgeglichen.“' },
-          { q: '5. Wo parken die Mitarbeitenden ab sofort?', opts: ['a) Vor dem Büro.', 'b) Auf den Mandantenparkplätzen.', 'c) Im Parkhaus am Markt.'], a: 2, why: '„Für das Team gibt es fünf Plätze im Parkhaus am Markt.“' }
-        ] }
+        "items": [
+          {
+            "q": "Ludmila montiert seit Jahren Getriebe und hat nach der Schicht oft ein Pfeifen in den Ohren.",
+            "a": 3,
+            "why": "In Artikel d geht es um Schutz vor Lärm: „Platten an der Decke schlucken den Schall“. Artikel a nennt zwar Getriebe und Montage, behandelt aber den Standort der Produktion und nicht die Belastung bei der Arbeit."
+          },
+          {
+            "q": "Anselm hat sich als Grafiker selbstständig gemacht und vermisst den Austausch mit anderen.",
+            "a": 1,
+            "why": "Artikel b beschreibt genau dieses Gefühl („niemand kommt mit in die Mittagspause“) und zeigt eine Lösung. Artikel g richtet sich auch an Selbstständige, dort geht es aber um den richtigen Preis."
+          },
+          {
+            "q": "Selma ist im Landratsamt aufgestiegen und leitet jetzt die Gruppe, zu der sie vorher selbst gehört hat.",
+            "a": 7,
+            "why": "Artikel h handelt von Menschen, die in einer Behörde Vorgesetzte ihrer früheren Kollegen werden: „In Behörden wird häufig aus den eigenen Reihen befördert.“ Artikel e spielt auch in der Verwaltung, richtet sich aber an Leute, die von außen kommen."
+          },
+          {
+            "q": "Farhad arbeitet als Bauleiter in einer Privatfirma und denkt über eine Stelle bei der Stadt nach.",
+            "a": 4,
+            "why": "Artikel e stellt Menschen vor, die diesen Wechsel hinter sich haben: „Städte und Kreise werben gezielt um Fachleute aus Unternehmen“. Artikel c spielt zwar im Rathaus, dort geht es aber um das Einscannen alter Akten."
+          },
+          {
+            "q": "Mai-Lan möchte einen kleinen Onlineshop eröffnen, ihre feste Stelle aber vorerst behalten.",
+            "a": 5,
+            "why": "Artikel f erzählt von einer Angestellten, die nebenbei ein Geschäft aufbaut: „Wer so startet, geht ein geringeres Risiko ein“. Artikel g richtet sich auch an Selbstständige, erklärt aber nur, wie man Preise berechnet."
+          }
+        ]
+      },
+      {
+        "title": "Lesen Teil 2: Anweisungen verstehen",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Sie sind neu bei der Kelmroth Maschinenbau GmbH und lesen zwei Texte aus der Willkommensmappe. Zu jedem Text gibt es zwei Aufgaben. Entscheiden Sie, ob die Aussage richtig oder falsch ist und welche Ergänzung (a, b oder c) am besten passt.",
+        "material": [
+          {
+            "h": "Text 1: Werksausweis und Besuch",
+            "t": "Ihr Werksausweis öffnet das Tor und alle Bereiche, für die Sie freigeschaltet sind. Tragen Sie ihn auf dem Gelände stets sichtbar. Der Ausweis ist persönlich und darf auch innerhalb der Abteilung nicht verliehen werden. Haben Sie ihn zu Hause vergessen, stellt Ihnen die Pforte eine Tageskarte aus.\n\nEinen Verlust melden Sie bitte unverzüglich dem Werkschutz, auch außerhalb Ihrer Arbeitszeit. Der Ausweis wird dann sofort und endgültig gesperrt, und Sie erhalten kostenlos einen neuen. Taucht der alte Ausweis später wieder auf, geben Sie ihn an der Pforte ab.\n\nBesucherinnen und Besucher holen Sie persönlich an der Pforte ab und begleiten sie nach dem Termin dorthin zurück. In den Bürogebäuden genügt es, wenn Ihr Besuch sich in die Liste an der Pforte einträgt. Für einen Rundgang durch die Produktionshallen benötigen Sie zusätzlich die Zustimmung der Produktionsleitung; diese ist vor dem Termin einzuholen, und zwar auch bei langjährigen Geschäftspartnern. Pro Rundgang sind höchstens acht Gäste zugelassen.\n\nPrivater Besuch ist ausschließlich in der Kantine und während Ihrer Pause gestattet. Kinder dürfen die Hallen nicht betreten. Eine Ausnahme gilt nur am jährlichen Familientag."
+          },
+          {
+            "h": "Text 2: Arbeitskleidung und Schließfächer",
+            "t": "In der Produktion und im Lager tragen Sie die Arbeitskleidung, die Ihnen das Unternehmen kostenlos zur Verfügung stellt. Sie erhalten fünf Garnituren, die mit Ihrem Namen gekennzeichnet sind. Getragene Kleidung werfen Sie in die blauen Container vor den Umkleiden. Sie wird dort jeden Dienstag abgeholt und eine Woche später sauber zurückgebracht. Bitte waschen Sie die Kleidung nicht zu Hause, da Öl und Metallspäne nicht in den privaten Haushalt gelangen sollen.\n\nIst etwas zerrissen oder fehlt ein Knopf, befestigen Sie einen roten Anhänger daran und geben das Kleidungsstück ebenfalls in den blauen Container. Die Reparatur übernimmt die Wäscherei. Beschäftigte aus der Verwaltung erhalten keine eigene Arbeitskleidung. Betreten sie eine Halle, müssen sie jedoch Sicherheitsschuhe tragen, die sie an der Materialausgabe ausleihen können.\n\nIn den Umkleiden steht Ihnen ein Schließfach zu. Das Vorhängeschloss bringen Sie selbst mit. Bewahren Sie Straßen- und Arbeitskleidung bitte in getrennten Fachhälften auf. Zuständig für die Vergabe ist die Materialausgabe, nicht Ihre Teamleitung. Bei einem Wechsel der Abteilung behalten Sie Ihr Fach, bis in der Nähe Ihres neuen Arbeitsplatzes eines frei wird. Verlassen Sie das Unternehmen, räumen Sie es spätestens an Ihrem letzten Arbeitstag."
+          }
+        ],
+        "items": [
+          {
+            "q": "Text 1: Wer einen verlorenen Werksausweis nach der Meldung wiederfindet, kann ihn weiter benutzen.",
+            "opts": [
+              "Richtig",
+              "Falsch"
+            ],
+            "a": 1,
+            "why": "Nach der Meldung wird der Ausweis „sofort und endgültig gesperrt“. Man bekommt einen neuen und gibt den alten an der Pforte ab."
+          },
+          {
+            "q": "Text 1: Wer Geschäftspartnern die Produktion zeigen möchte, …",
+            "opts": [
+              "kann darauf verzichten, sie an der Pforte abzuholen, wenn sie das Werk schon kennen.",
+              "muss sich das vorher von der Produktionsleitung genehmigen lassen.",
+              "kann das nur am jährlichen Familientag tun."
+            ],
+            "a": 1,
+            "why": "Für die Hallen braucht man „zusätzlich die Zustimmung der Produktionsleitung“, und zwar vor dem Termin. Für Gäste, die das Werk kennen (a), gibt es keine Ausnahme, und der Familientag (c) betrifft nur Kinder."
+          },
+          {
+            "q": "Text 2: Beschädigte Arbeitskleidung kommt in denselben Container wie schmutzige.",
+            "opts": [
+              "Richtig",
+              "Falsch"
+            ],
+            "a": 0,
+            "why": "Man markiert sie mit einem roten Anhänger und gibt sie „ebenfalls in den blauen Container“, in den auch die getragene Kleidung kommt."
+          },
+          {
+            "q": "Text 2: Wer innerhalb des Unternehmens die Abteilung wechselt, …",
+            "opts": [
+              "bekommt von der neuen Teamleitung ein Schließfach zugeteilt.",
+              "räumt sein Schließfach am letzten Tag in der alten Abteilung.",
+              "nutzt sein bisheriges Schließfach unter Umständen noch eine Weile."
+            ],
+            "a": 2,
+            "why": "Man behält das Fach, „bis in der Nähe Ihres neuen Arbeitsplatzes eines frei wird“. Räumen (b) muss man es erst, wenn man das Unternehmen verlässt, und zuständig ist die Materialausgabe, nicht die Teamleitung (a)."
+          }
+        ]
+      },
+      {
+        "title": "Lesen Teil 3: Arbeitsbedingungen",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Lesen Sie die Fragen 1–4 und die Antworten a–f. Welche Antwort passt zu welcher Frage? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Wählen Sie dann x.",
+        "material": [
+          {
+            "h": "a) Antwort von Werkbank88",
+            "t": "Verlang das Zwischenzeugnis am besten schriftlich und nenn einen guten Grund. Den hast du zum Beispiel, wenn du versetzt wirst und deine bisherige Leitung dich danach nicht mehr beurteilen kann. Drinstehen sollte alles, was du bisher gemacht hast und wie gut. Einfach so, aus Neugier, muss der Betrieb dir keins ausstellen."
+          },
+          {
+            "h": "b) Antwort von Seestern",
+            "t": "Nein, so geht das normalerweise nicht. Bei deiner Schichtlänge steht dir mindestens eine halbe Stunde zu. Aufteilen darf man sie zwar, aber jedes Stück muss wenigstens eine Viertelstunde dauern. Kürzere Unterbrechungen sind nur erlaubt, wenn ein Tarifvertrag das für Schichtbetriebe zulässt. Frag also beim Betriebsrat nach."
+          },
+          {
+            "h": "c) Antwort von Bert_aus_Ulm",
+            "t": "Sag in der Firma rechtzeitig Bescheid: In den ersten drei Lebensjahren des Kindes sind es spätestens sieben Wochen vorher. Ist es nach April 2025 geboren, genügt eine E-Mail. Du musst dich dabei gleich für die nächsten zwei Jahre festlegen. Du kannst die Elternzeit auch in bis zu drei Abschnitte teilen, die Partnerin oder der Partner ebenso."
+          },
+          {
+            "h": "d) Antwort von Morgenmuffel",
+            "t": "Da hat sie leider oft recht. Wer selbst zustimmt, dass Schluss ist, gilt meist als mitverantwortlich. Dann zahlt die Agentur bis zu zwölf Wochen nichts, es sei denn, du hattest einen wichtigen Grund. Lass dich also nicht drängen und hol dir Rat, bevor du etwas unterschreibst."
+          },
+          {
+            "h": "e) Antwort von Wolkenkuckuck",
+            "t": "Warte damit nicht, bis dein letzter Tag da ist! Spätestens drei Monate vorher muss die Agentur für Arbeit Bescheid wissen. Erfährst du es erst später, hast du nur drei Tage Zeit. Das geht online und dauert ein paar Minuten."
+          },
+          {
+            "h": "f) Antwort von Regenschirm",
+            "t": "Nein, das ist zu kurz. Je länger man dabei ist, desto mehr Zeit muss die Firma einem lassen. Nach fünf Jahren sind es zwei Monate, gerechnet bis zum Monatsende. Kürzer geht es nur in Ausnahmefällen, zum Beispiel mit einem Tarifvertrag. Willst du dich wehren, hast du ab Erhalt des Briefs drei Wochen Zeit für eine Klage."
+          }
+        ],
+        "opts": [
+          "a) Antwort von Werkbank88",
+          "b) Antwort von Seestern",
+          "c) Antwort von Bert_aus_Ulm",
+          "d) Antwort von Morgenmuffel",
+          "e) Antwort von Wolkenkuckuck",
+          "f) Antwort von Regenschirm",
+          "x) keine passende Antwort"
+        ],
+        "items": [
+          {
+            "q": "Valentina: Ich arbeite seit sechs Jahren bei einem Hersteller von Kartons. Am 2. März lag plötzlich ein Brief von der Geschäftsleitung in meinem Fach: Wegen der schlechten Auftragslage sei am 31. März für mich Schluss. Ich bin immer noch geschockt. Können die mich wirklich innerhalb von vier Wochen vor die Tür setzen?",
+            "a": 5,
+            "why": "Antwort f nennt die Frist, die für Valentina gilt: „Nach fünf Jahren sind es zwei Monate, gerechnet bis zum Monatsende.“ Antwort e ist für sie auch nützlich, sagt aber nichts dazu, ob der Termin im Brief stimmt."
+          },
+          {
+            "q": "Kwabena: Wir arbeiten an der Drehmaschine jeweils acht Stunden. Weil gerade so viel los ist, will unser Schichtleiter, dass wir nicht mehr alle zusammen essen gehen. Stattdessen soll jeder dreimal zehn Minuten Pause machen, wenn es gerade passt. Zusammen kommt zwar dasselbe heraus, aber richtig erholen kann ich mich so nicht. Ist das okay?",
+            "a": 1,
+            "why": "Antwort b erklärt, wie man die Pause teilen darf: „jedes Stück muss wenigstens eine Viertelstunde dauern“. Zehn Minuten sind also normalerweise zu kurz."
+          },
+          {
+            "q": "Tuan: Ab Mai bleibe ich acht Monate bei unserer kleinen Tochter zu Hause, die Firma hat mir das schon bestätigt. Nun hat mich ein Freund gefragt, ob ich in dieser Zeit in seinem Fahrradladen aushelfen möchte, ungefähr zwölf Stunden pro Woche und gegen Bezahlung. Darf ich das überhaupt, obwohl mein alter Vertrag weiterläuft?",
+            "a": 6,
+            "why": "Tuan möchte wissen, ob er in der Elternzeit bei jemand anderem arbeiten darf. Antwort c hat dasselbe Thema, erklärt aber nur die Anmeldung („Sag in der Firma rechtzeitig Bescheid“) und die Aufteilung. Zum Job im Fahrradladen steht nirgends etwas, deshalb x."
+          },
+          {
+            "q": "Vesna: Unsere Abteilung wird verkleinert. Die Personalchefin hat mir 9.000 Euro angeboten, wenn ich freiwillig gehe und ein Papier unterschreibe, dass wir uns einvernehmlich trennen. Eine neue Stelle habe ich noch nicht. Eine Kollegin meint, dass ich danach erst einmal kein Arbeitslosengeld bekomme. Stimmt das?",
+            "a": 3,
+            "why": "Antwort d bestätigt die Warnung der Kollegin: „Dann zahlt die Agentur bis zu zwölf Wochen nichts“. Antwort e nennt ebenfalls die Agentur für Arbeit, dort geht es aber nur darum, wann man sich melden muss."
+          }
+        ]
+      },
+      {
+        "title": "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
+        "skill": "lesen",
+        "pts": 3,
+        "instr": "Lesen Sie das Protokoll einer Besprechung der Abteilungsleitungen. Welche Ergänzung (a, b oder c) passt am besten?",
+        "material": [
+          {
+            "h": "Protokoll der Abteilungsleitungsrunde – Kelmroth Maschinenbau GmbH",
+            "t": "Datum: Montag, 18. Januar 2027, 9:00–10:30 Uhr\nLeitung: Dr. Karin Ostermeyer (KO), Geschäftsführung\nTeilnehmende: Cem Arıkan (CA), Leitung Einkauf; Judit Farkas (JF), Leitung Vertrieb; Malte Brodersen (MB), Leitung Produktion; Adaeze Nnamdi (AN), Leitung Personal\nEntschuldigt: Piotr Zieliński (PZ), Leitung IT\nProtokoll: Lennart Voss (LV), Leitung Logistik\n\nTOP 1: Lieferengpass bei Steuerungen\nCA berichtet, dass der Stammlieferant die Steuerungen für die Abfüllanlagen erst Mitte April liefern könne. Der Lagerbestand reiche noch für vier Anlagen. Ein Anbieter aus Österreich könne ab Anfang März einspringen, verlange aber rund 20 Prozent mehr. MB gibt zu bedenken, dass dessen Geräte vor dem Einbau geprüft werden müssten. Einzelne Geräte seien sofort lieferbar. KO entscheidet, dass CA dort zunächst zwei Testgeräte bestellt. Über eine größere Menge werde erst gesprochen, wenn das Ergebnis vorliege. MB schließt den Test bis zum 12. Februar ab.\n\nTOP 2: Reihenfolge der Aufträge\nBis Ende März sind sieben Anlagen zugesagt, mit dem Lagerbestand lassen sich jedoch nur vier fertigstellen. MB schlägt vor, streng nach dem Bestelldatum vorzugehen. JF widerspricht: Zwei Kunden hätten sich für den Fall einer Verspätung eine Vertragsstrafe zusichern lassen, obwohl sie erst spät bestellt hätten. Man einigt sich darauf, diese beiden Anlagen zuerst zu bauen; danach gilt das Bestelldatum. JF ruft die Kunden, die länger warten müssen, bis Freitag, 22. Januar, persönlich an. Die neuen Liefertermine bestätigt LV anschließend schriftlich.\n\nTOP 3: Messestand in Kassel\nAuf der Fachmesse vom 13. bis 16. April sollte eigentlich die neue Abfüllanlage vorgeführt werden. MB hält das für nicht vertretbar, da auch dafür eine der knappen Steuerungen nötig wäre. JF befürchtet, dass ein Stand ohne Maschine kaum Publikum anziehe. KO beschließt daher einen Kompromiss: Gezeigt wird das Vorgängermodell aus dem Schulungsraum, die neue Anlage wird auf einem großen Bildschirm in einem kurzen Film vorgestellt. MB lässt das Vorgängermodell bis zum 19. März überholen. JF beauftragt eine Agentur mit dem Film.\n\nTOP 4: Personal für die Messe\nAN teilt mit, dass sich bisher sechs Personen gemeldet hätten, alle aus dem Vertrieb. JF wünscht sich zusätzlich Fachleute aus der Montage, weil Kunden häufig technische Fragen stellten. MB kann wegen der Auftragslage nur zwei Personen entbehren, und auch diese nur für die ersten beiden Messetage. JF ist damit einverstanden. MB nennt AN die Namen bis zum 5. Februar. Die Hotelzimmer bucht AN für alle gemeinsam. Den Aufbau am 12. April übernimmt die Logistik.\n\nTOP 5: Samstagsarbeit im Mai\nSobald der Stammlieferant wieder liefert, müssen die verspäteten Anlagen zügig gebaut werden. MB schlägt deshalb zusätzliche Schichten an drei Samstagen im Mai vor. KO unterstützt den Vorschlag. AN weist darauf hin, dass der Betriebsrat zustimmen müsse; sie werde das Thema am 2. Februar in der gemeinsamen Sitzung ansprechen. KO bittet darum, die Belegschaft bis dahin nicht zu informieren. MB ergänzt, viele in seiner Abteilung hätten lieber freie Tage als mehr Geld. AN nimmt diesen Punkt in das Gespräch mit.\n\nTOP 6: Verschiedenes\nPZ lässt ausrichten, dass das Bestellsystem am Samstag, 30. Januar, wegen Wartungsarbeiten nicht erreichbar sei. LV erinnert daran, dass Lieferungen seit Jahresbeginn nur noch über Tor 3 angenommen werden. Einige Lieferanten hielten sich noch nicht daran; CA schreibt sie an. Nächste Besprechung: Montag, 15. Februar 2027, 9:00 Uhr."
+          }
+        ],
+        "items": [
+          {
+            "q": "Bei dem Anbieter aus Österreich …",
+            "opts": [
+              "sind die Steuerungen billiger als beim Stammlieferanten.",
+              "bestellt die Firma vorerst nur Geräte zum Ausprobieren.",
+              "wird gekauft, sobald der eigene Lagerbestand verbraucht ist."
+            ],
+            "a": 1,
+            "why": "KO entscheidet, dass CA „dort zunächst zwei Testgeräte bestellt“. Billiger (a) ist der Anbieter nicht, er verlangt mehr. Ob man weitere Geräte kauft (c), hängt vom Testergebnis ab und nicht vom Lagerbestand."
+          },
+          {
+            "q": "Zuerst gebaut werden die Anlagen für die Kunden, …",
+            "opts": [
+              "die am frühesten bestellt haben.",
+              "denen Frau Farkas am Telefon neue Termine nennt.",
+              "bei denen eine Verspätung die Firma Geld kosten würde."
+            ],
+            "a": 2,
+            "why": "Zwei Kunden haben sich „für den Fall einer Verspätung eine Vertragsstrafe zusichern lassen“, ihre Anlagen kommen zuerst. Das Bestelldatum (a) zählt erst danach, und Frau Farkas ruft diejenigen an, „die länger warten müssen“ (b)."
+          },
+          {
+            "q": "Auf der Messe in Kassel …",
+            "opts": [
+              "ist die neue Abfüllanlage nur im Film zu sehen.",
+              "führt die Firma die neue Abfüllanlage ohne Steuerung vor.",
+              "kommt der Stand ganz ohne Maschine aus."
+            ],
+            "a": 0,
+            "why": "Die neue Anlage wird „in einem kurzen Film vorgestellt“. Eine Maschine steht trotzdem auf dem Stand (c), nämlich „das Vorgängermodell aus dem Schulungsraum“."
+          },
+          {
+            "q": "Die Fachleute aus der Montage …",
+            "opts": [
+              "sind nur in der ersten Hälfte der Messe dabei.",
+              "bauen den Messestand vor der Eröffnung auf.",
+              "melden sich selbst bei Frau Nnamdi an."
+            ],
+            "a": 0,
+            "why": "Sie kommen „nur für die ersten beiden Messetage“, und die Messe dauert vier Tage. Den Aufbau (b) übernimmt die Logistik, und die Namen gibt Herr Brodersen weiter (c)."
+          },
+          {
+            "q": "Die Samstagsschichten im Mai …",
+            "opts": [
+              "werden der Belegschaft noch im Januar angekündigt.",
+              "werden auf Wunsch der Produktion mit freien Tagen ausgeglichen.",
+              "stehen noch nicht fest, weil eine Zustimmung fehlt."
+            ],
+            "a": 2,
+            "why": "Frau Nnamdi weist darauf hin, „dass der Betriebsrat zustimmen müsse“, und spricht erst am 2. Februar mit ihm. Bis dahin soll die Belegschaft nichts erfahren (a). Freie Tage (b) sind bisher nur ein Wunsch, der besprochen wird."
+          }
+        ]
+      }
     ] },
     { id: 'lesen-schreiben', title: 'Lesen und Schreiben', minutes: 20, note: 'Erst die beiden Texte lesen und die Aufgaben 1–2 lösen, dann die Antwort-E-Mail schreiben. Plane ca. 5 Minuten zum Lesen und 15 Minuten zum Schreiben ein.', parts: [
       { title: 'Lesen und Schreiben Teil 1: Kundenbeschwerde verstehen', skill: 'lesen', pts: 3,

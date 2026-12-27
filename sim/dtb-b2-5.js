@@ -46,76 +46,76 @@
           "title": "Lesen Teil 1: Informationen zum Arbeitsmarkt",
           "skill": "lesen",
           "pts": 3,
-          "instr": "Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.",
+          "instr": "Sie lesen eine Online-Zeitung mit Wirtschaftsthemen und möchten Bekannten passende Artikel schicken. Welcher Artikel (a–h) passt zu welcher Person (1–5)? Jeden Artikel können Sie nur einmal verwenden. Drei Artikel bleiben übrig.",
           "material": [
             {
-              "h": "a) Akademie Tafelkunst, Bremen",
-              "t": "Sie sind ausgebildete Köchin oder ausgebildeter Koch und möchten die Meisterprüfung ablegen? Unser Vorbereitungslehrgang findet montags statt, wenn viele Küchen geschlossen sind. Dauer: zehn Monate. Themen: Küchenführung, Kalkulation, Ausbildung von Nachwuchs."
+              "h": "a) Grüne Pisten im Januar",
+              "t": "Der Schnee bleibt aus, die Lifte stehen still, und trotzdem ist im Tal kaum ein Bett frei. Eine kleine Gemeinde im Allgäu lockt ihre Gäste inzwischen mit Konzerten, Kochabenden und Wanderungen bei Laternenlicht. Was das die Steuerzahler kostet …"
             },
             {
-              "h": "b) Wesertal Logistik KG",
-              "t": "Disponent/in (m/w/d) in Vollzeit gesucht. Sie planen Touren für 40 Fahrzeuge und arbeiten im Wechsel in der Früh- und Spätschicht. Berufserfahrung in der Tourenplanung ist Voraussetzung."
+              "h": "b) Wer spricht denn da?",
+              "t": "Der Roman dauert elf Stunden, gelesen hat ihn niemand. Verlage lassen immer mehr Titel von künstlicher Intelligenz vertonen, denn das spart Studio und Honorar. Drei Profis am Mikrofon erzählen, welche Aufträge schon weggefallen sind und wo Menschen unersetzlich bleiben …"
             },
             {
-              "h": "c) Gebäudetechnik Deichmann & Co.",
-              "t": "Wir suchen Anlagenmechaniker/innen (m/w/d) für die Wartung von Heizungs- und Lüftungsanlagen in Bürogebäuden. Abgeschlossene Ausbildung – auch aus dem Ausland – erforderlich. Arbeitszeit: Montag bis Freitag, kein Notdienst am Wochenende. Firmenwagen wird gestellt."
+              "h": "c) Drei Abende bleibt die Küche kalt",
+              "t": "Früher war nur montags zu, heute öffnen viele Gasthäuser erst ab Donnerstag. Dahinter steckt selten Faulheit, sondern eine nüchterne Rechnung: Energie, Löhne und halb leere Säle. Warum manche Wirte mit weniger Öffnungstagen am Ende mehr verdienen …"
             },
             {
-              "h": "d) Pflegedienst Lindenallee – Verwaltung",
-              "t": "Für unser Büro suchen wir Unterstützung bei Abrechnung und Dienstplanung (m/w/d), 20 Stunden pro Woche, ausschließlich vormittags. Sie haben eine kaufmännische Ausbildung. Kenntnisse aus der Pflege sind nicht nötig, wir arbeiten Sie gründlich ein."
+              "h": "d) Im Sommer ans Meer, im Winter in die Berge",
+              "t": "Kaum hat sich das Team eingespielt, ist die Saison vorbei und alle gehen auseinander. Zwei Hotels, das eine auf Usedom, das andere im Harz, wollten sich damit nicht abfinden. Sie teilen sich ihr Personal nun das ganze Jahr. Wie der Tausch funktioniert …"
             },
             {
-              "h": "e) Bistro-Kette Löffelweise",
-              "t": "Schichtleitung (m/w/d) für unsere Filiale am Hauptbahnhof. Sie haben Erfahrung im Service und führen gern ein Team. Einsätze überwiegend abends und am Wochenende, übertarifliche Bezahlung."
+              "h": "e) Die Waage neben dem Abfalleimer",
+              "t": "Rührei, Lachs, Obstsalat: Nach dem Brunch wandert vieles in die Tonne. Ein Hamburger Tagungshaus wiegt seit einem Jahr alles, was zurückkommt, und plant seine Mengen neu. Der Einkauf wurde deutlich günstiger. Mit welchen einfachen Tricks das gelang …"
             },
             {
-              "h": "f) Schulungszentrum Hebewerk",
-              "t": "Gabelstapler fahren lernen: Theorie und Praxis an zwei Samstagen, Prüfung direkt im Anschluss. Vorkenntnisse sind nicht erforderlich. Den Fahrausweis für Flurförderzeuge erhalten Sie noch am Prüfungstag."
+              "h": "f) Von der Redaktion in die Firmenzentrale",
+              "t": "Die Lokalzeitung schrumpft, doch gute Texte bleiben gefragt. Banken, Krankenkassen und Maschinenbauer produzieren eigene Magazine und Podcasts und holen sich dafür Leute, die recherchieren und erzählen können. Was Umsteiger an Freiheit verlieren und an Sicherheit gewinnen …"
             },
             {
-              "h": "g) Fernakademie Curaplan",
-              "t": "Aufstieg im Gesundheitswesen: Der Online-Lehrgang „Organisation und Leitung in der Pflege“ richtet sich an Pflegefachkräfte mit mindestens zwei Jahren Berufserfahrung. Sie lernen komplett von zu Hause aus und bereiten sich auf Aufgaben in Planung und Verwaltung vor."
+              "h": "g) Bestellt wird auf dem Handy",
+              "t": "Code scannen, Gericht antippen, bezahlen: In vielen Lokalen kommt die Bedienung erst mit dem vollen Teller. Der Umsatz steigt, das Trinkgeld sinkt. Zwei Wirtinnen berichten, warum die eine begeistert ist und die andere wieder Speisekarten drucken lässt …"
             },
             {
-              "h": "h) Gründungsberatung Gastro-Start",
-              "t": "Ein eigenes Café, ein Imbiss oder ein Foodtruck? Wir prüfen mit Ihnen Ihre Geschäftsidee, erklären, welche Genehmigungen Sie brauchen, und helfen beim Finanzierungsplan. Die ersten drei Gespräche sind kostenlos."
+              "h": "h) Rollkoffer unerwünscht",
+              "t": "In der Altstadt steht jede fünfte Wohnung nur noch Urlaubern offen, und viele Nachbarn haben genug davon. Nach langem Streit hat der Rat nun eine Obergrenze beschlossen. Wer schon Gäste hat, darf vorerst weitermachen. Für alle anderen wird es …"
             }
           ],
           "opts": [
-            "a) Akademie Tafelkunst",
-            "b) Wesertal Logistik",
-            "c) Gebäudetechnik Deichmann",
-            "d) Pflegedienst Lindenallee",
-            "e) Bistro-Kette Löffelweise",
-            "f) Schulungszentrum Hebewerk",
-            "g) Fernakademie Curaplan",
-            "h) Gründungsberatung Gastro-Start"
+            "a) Grüne Pisten im Januar",
+            "b) Wer spricht denn da?",
+            "c) Drei Abende bleibt die Küche kalt",
+            "d) Im Sommer ans Meer, im Winter in die Berge",
+            "e) Die Waage neben dem Abfalleimer",
+            "f) Von der Redaktion in die Firmenzentrale",
+            "g) Bestellt wird auf dem Handy",
+            "h) Rollkoffer unerwünscht"
           ],
           "items": [
             {
-              "q": "1. Carlotta arbeitet seit sechs Jahren als Pflegefachkraft. Sie möchte künftig weniger am Bett und mehr in der Organisation arbeiten. Für eine Weiterbildung kann sie nicht wegfahren.",
-              "a": 6,
-              "why": "Fernakademie Curaplan: Lehrgang für Pflegefachkräfte mit Berufserfahrung, „komplett von zu Hause aus“, Vorbereitung auf Planung und Verwaltung."
-            },
-            {
-              "q": "2. Pavel ist Koch in einem Hotel. Er möchte sich mit einem Foodtruck selbstständig machen, weiß aber nicht, wie er das finanzieren soll.",
-              "a": 7,
-              "why": "Gastro-Start berät zu Café, Imbiss oder Foodtruck und hilft „beim Finanzierungsplan“."
-            },
-            {
-              "q": "3. Malte ist gelernter Bürokaufmann. Er sucht eine Stelle, bei der er jeden Tag mittags Feierabend hat, weil er dann seine Tochter abholt.",
+              "q": "Merle kellnert jedes Jahr von Mai bis Oktober an der Ostsee und muss danach immer eine neue Stelle suchen.",
               "a": 3,
-              "why": "Pflegedienst Lindenallee: kaufmännische Ausbildung gefragt, Arbeitszeit „ausschließlich vormittags“, Pflegekenntnisse nicht nötig."
+              "why": "Zwei Hotels „teilen sich ihr Personal nun das ganze Jahr“, dort gäbe es also auch nach dem Sommer Arbeit. Artikel a handelt zwar vom Winter, aber von Angeboten für Gäste, nicht von Beschäftigten."
             },
             {
-              "q": "4. Ornella kann im nächsten Monat in einem Lager anfangen, wenn sie bis dahin Gabelstapler fahren darf. Von Montag bis Freitag hat sie keine Zeit für einen Kurs.",
+              "q": "Samir schreibt für ein regionales Blatt, das Stellen streicht, und fragt sich, wo er sein Können sonst einsetzen könnte.",
               "a": 5,
-              "why": "Schulungszentrum Hebewerk: Kurs „an zwei Samstagen“, den Fahrausweis gibt es am Prüfungstag."
+              "why": "Unternehmen suchen „Leute, die recherchieren und erzählen können“. Artikel b handelt auch von wegfallender Arbeit in den Medien, aber von Sprecherinnen und Sprechern."
             },
             {
-              "q": "5. Rui hat in Portugal eine Ausbildung zum Anlagenmechaniker abgeschlossen. Er sucht eine Stelle in seinem Beruf, möchte aber am Wochenende nicht arbeiten.",
-              "a": 2,
-              "why": "Gebäudetechnik Deichmann: Ausbildung „auch aus dem Ausland“, Arbeitszeit Montag bis Freitag, kein Notdienst am Wochenende."
+              "q": "Wenke leitet die Küche eines Seminarhotels und ärgert sich, wie viel vom Buffet jeden Tag im Müll landet.",
+              "a": 4,
+              "why": "Das Tagungshaus „wiegt seit einem Jahr alles, was zurückkommt, und plant seine Mengen neu“. In Artikel c geht es auch um Kosten in der Gastronomie, aber um kürzere Öffnungszeiten."
+            },
+            {
+              "q": "Herr Tessema möchte seine zweite Wohnung künftig an Feriengäste vermieten und fragt sich, ob die Stadt das zulässt.",
+              "a": 7,
+              "why": "In Artikel h geht es um neue Regeln für Ferienwohnungen: „hat der Rat nun eine Obergrenze beschlossen“. Artikel a handelt auch von Urlaubsgästen, aber davon, wie ein Ort sie ohne Schnee anlockt."
+            },
+            {
+              "q": "Birte liest seit Jahren Hörbücher ein und bekommt in letzter Zeit immer weniger Anfragen.",
+              "a": 1,
+              "why": "Verlage „lassen immer mehr Titel von künstlicher Intelligenz vertonen“, und Profis berichten über die Folgen. Artikel f nennt zwar Podcasts, richtet sich aber an Leute aus Redaktionen."
             }
           ]
         },
@@ -123,51 +123,55 @@
           "title": "Lesen Teil 2: Anweisungen verstehen",
           "skill": "lesen",
           "pts": 3,
-          "instr": "Lesen Sie die Hausmitteilung und die Aufgaben 1–4. Sind die Aussagen 1 und 2 richtig oder falsch? Welche Lösung (a, b oder c) ist bei den Aufgaben 3 und 4 richtig?",
+          "instr": "Sie sind neu im Druckhaus Quellmoor und lesen zwei Texte aus der Willkommensmappe. Entscheiden Sie bei jedem Text, ob die Aussage richtig oder falsch ist und welche Lösung (a, b oder c) am besten passt.",
           "material": [
             {
-              "h": "Hausmitteilung 3/2027 – Druckhaus Elbufer GmbH, Hamburg",
-              "t": "Elektronische Zeiterfassung – gültig ab Montag, 1. Februar\n\nLiebe Kolleginnen und Kollegen,\n\nab Februar erfassen wir die Arbeitszeit in allen Abteilungen elektronisch. Sie melden sich zu Beginn und am Ende Ihrer Arbeit entweder am Terminal neben dem Haupteingang oder in der App „ElbZeit“ an und ab. Wer mobil arbeitet, benutzt dafür immer die App; eine Meldung per Telefon oder E-Mail genügt nicht mehr. Die alten Stundenzettel für Januar geben Sie bitte bis Freitag, 5. Februar, in der Personalabteilung ab.\n\nAuch Pausen werden erfasst. Wenn Sie das einmal vergessen, zieht das System bei einer Arbeitszeit von mehr als sechs Stunden automatisch 30 Minuten ab.\n\nFalsche oder fehlende Zeiten können Sie innerhalb von drei Arbeitstagen selbst in der App korrigieren. Ihre Teamleitung prüft die Änderung und gibt sie frei. Nach Ablauf dieser Frist sind Korrekturen nur noch über die Personalabteilung möglich.\n\nAuf dem Arbeitszeitkonto dürfen höchstens 40 Plusstunden stehen. Sprechen Sie bitte rechtzeitig mit Ihrer Teamleitung, wenn Sie sich dieser Grenze nähern, damit Sie Stunden abbauen können.\n\nTechnische Fragen zur App beantwortet Frau Tiedemann aus der IT, Durchwahl 318.\n\nIhre Geschäftsleitung"
+              "h": "Text 1: Brandschutz und Räumung",
+              "t": "Im Druckhaus lagern große Mengen Papier und leicht entzündliche Reinigungsmittel. Rauchen ist deshalb auf dem gesamten Gelände untersagt; ausgenommen ist nur der überdachte Platz hinter der Kantine. Flure und Notausgänge sind jederzeit frei zu halten, auch wenn Paletten nur kurz abgestellt werden sollen.\nBemerken Sie einen Brand, drücken Sie den nächsten Handfeuermelder und warnen Sie Personen in Ihrer Nähe. Einen Löschversuch dürfen Sie nur unternehmen, solange das Feuer klein ist und Sie sich selbst nicht gefährden.\nErtönt der Alarm, verlassen Sie unverzüglich das Gebäude. Aufzüge dürfen nicht benutzt werden, persönliche Gegenstände lassen Sie zurück. Wer Besuch oder eine Fremdfirma empfangen hat, begleitet diese Personen ins Freie.\nDer Sammelplatz liegt auf dem Parkplatz Nord. Melden Sie sich dort bei der Räumungshelferin oder dem Räumungshelfer Ihrer Abteilung. Nur sie teilen der Feuerwehr mit, ob jemand fehlt. Das Gebäude dürfen Sie erst wieder betreten, wenn die Feuerwehr es freigegeben hat. Dass der Alarmton verstummt, gilt nicht als Freigabe.\nEinmal im Jahr findet eine Räumungsübung statt. Der Termin wird vorher nicht bekannt gegeben. Fragen beantwortet der Brandschutzbeauftragte, Herr Addo."
+            },
+            {
+              "h": "Text 2: Ideenmanagement",
+              "t": "Vorschläge, die Abläufe einfacher, sicherer oder günstiger machen, sind in allen Bereichen willkommen. Teilnehmen können alle Beschäftigten einschließlich der Auszubildenden. Bloße Hinweise auf Mängel, etwa auf eine defekte Lampe, gelten nicht als Vorschlag und gehen direkt an die Haustechnik.\nReichen Sie Ihre Idee über das Formular im Intranet oder schriftlich beim Ideenbüro ein. Dieses bestätigt den Eingang innerhalb einer Woche und bittet die betroffene Abteilung um eine Stellungnahme. Über die Annahme entscheidet der Bewertungsausschuss, dem auch zwei Mitglieder des Betriebsrats angehören, in der Regel innerhalb von acht Wochen.\nSpart das Druckhaus durch Ihre Idee Geld, erhalten Sie 15 Prozent der Einsparung des ersten Jahres, höchstens jedoch 5.000 Euro. Lässt sich der Nutzen nicht in Zahlen ausdrücken, zum Beispiel bei mehr Sicherheit, wird eine Anerkennung von 150 Euro gezahlt. In beiden Fällen wird das Geld erst überwiesen, wenn der Vorschlag umgesetzt ist. Keine Prämie gibt es für Verbesserungen, die ohnehin zu Ihren Arbeitsaufgaben gehören. Bei gemeinsamen Vorschlägen wird der Betrag gleichmäßig aufgeteilt.\nWird Ihre Idee abgelehnt, können Sie innerhalb von vier Wochen einmalig eine erneute Prüfung beantragen."
             }
           ],
           "items": [
             {
-              "q": "1. Im Betrieb kann man seine Arbeitszeit nur am Terminal neben dem Haupteingang erfassen.",
+              "q": "Text 1: Sobald kein Alarm mehr zu hören ist, darf man an den Arbeitsplatz zurückkehren.",
               "opts": [
                 "Richtig",
                 "Falsch"
               ],
               "a": 1,
-              "why": "Man meldet sich „entweder am Terminal … oder in der App“ an und ab."
+              "why": "Falsch: „Dass der Alarmton verstummt, gilt nicht als Freigabe.“ Zurück darf man erst, wenn die Feuerwehr es erlaubt."
             },
             {
-              "q": "2. Auch wenn man seine Pause nicht erfasst, kann das System Pausenzeit abziehen.",
+              "q": "Text 1: Wer gerade Besuch von einem Kunden hat, wenn der Alarm ertönt, …",
+              "opts": [
+                "wartet mit ihm auf die Räumungshelferin der Abteilung.",
+                "bringt ihn selbst aus dem Gebäude.",
+                "meldet ihn zuerst bei der Feuerwehr."
+              ],
+              "a": 1,
+              "why": "„Wer Besuch oder eine Fremdfirma empfangen hat, begleitet diese Personen ins Freie.“ Den Räumungshelfer trifft man erst am Sammelplatz."
+            },
+            {
+              "q": "Text 2: Auch für eine Idee, deren Nutzen man nicht berechnen kann, ist Geld vorgesehen.",
               "opts": [
                 "Richtig",
                 "Falsch"
               ],
               "a": 0,
-              "why": "„Wenn Sie das einmal vergessen, zieht das System bei einer Arbeitszeit von mehr als sechs Stunden automatisch 30 Minuten ab.“"
+              "why": "Richtig: Dann „wird eine Anerkennung von 150 Euro gezahlt“. Die 15 Prozent gelten nur, wenn das Druckhaus Geld spart."
             },
             {
-              "q": "3. Wer erst nach zwei Wochen einen Fehler in seinen Arbeitszeiten entdeckt, …",
+              "q": "Text 2: Ob ein Vorschlag angenommen wird, …",
               "opts": [
-                "a) kann ihn selbst in der App korrigieren.",
-                "b) muss sich an die Personalabteilung wenden.",
-                "c) bittet Frau Tiedemann um eine Korrektur."
-              ],
-              "a": 1,
-              "why": "Nach drei Arbeitstagen „sind Korrekturen nur noch über die Personalabteilung möglich“."
-            },
-            {
-              "q": "4. Was sollen Beschäftigte tun, die fast 40 Plusstunden haben?",
-              "opts": [
-                "a) Sich die Stunden auszahlen lassen.",
-                "b) Die Geschäftsleitung schriftlich informieren.",
-                "c) Mit ihrer Teamleitung sprechen."
+                "legt die betroffene Abteilung fest.",
+                "entscheidet das Ideenbüro innerhalb einer Woche.",
+                "beschließt ein Ausschuss mit Beteiligung des Betriebsrats."
               ],
               "a": 2,
-              "why": "„Sprechen Sie bitte rechtzeitig mit Ihrer Teamleitung, wenn Sie sich dieser Grenze nähern …“"
+              "why": "„Über die Annahme entscheidet der Bewertungsausschuss, dem auch zwei Mitglieder des Betriebsrats angehören“. Die Abteilung gibt nur eine Stellungnahme ab, das Ideenbüro bestätigt nur den Eingang."
             }
           ]
         },
@@ -175,57 +179,62 @@
           "title": "Lesen Teil 3: Arbeitsbedingungen",
           "skill": "lesen",
           "pts": 3,
-          "instr": "Lesen Sie die Fragen 1–4 aus einem Ratgeberforum für Beschäftigte und die Texte a–e. Welcher Text beantwortet welche Frage? Jeden Text können Sie nur einmal verwenden. Zu einer Frage gibt es keinen passenden Text. Wählen Sie dann x. Zwei Texte bleiben übrig.",
+          "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Welche Antwort (a–f) passt zu welcher Frage (1–4)? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Wählen Sie dann x.",
           "material": [
             {
-              "h": "a) Befristeter Arbeitsvertrag",
-              "t": "Ein befristeter Vertrag endet automatisch zum vereinbarten Termin, eine Kündigung ist dafür nicht nötig. Wer keine Verlängerung bekommt, sollte rechtzeitig handeln: Spätestens drei Monate vor dem Ende muss man sich bei der Agentur für Arbeit arbeitsuchend melden. Sonst kann es Nachteile beim Arbeitslosengeld geben."
+              "h": "a) Antwort von Papiertiger",
+              "t": "Die Kosten darf die Firma nicht auf dich abwälzen. Handschuhe, Gehörschutz oder Schutzbrille muss sie stellen, wenn die Arbeit das erfordert, und die Sachen müssen dir auch passen. Wenn etwas drückt, sag Bescheid. Weglassen darfst du die Ausrüstung trotzdem nicht, auch nicht für fünf Minuten."
             },
             {
-              "h": "b) Betriebsrat",
-              "t": "In Betrieben mit mindestens fünf ständigen wahlberechtigten Beschäftigten kann ein Betriebsrat gewählt werden. Er vertritt die Interessen der Belegschaft und redet zum Beispiel bei der Verteilung der Arbeitszeit mit. Vor jeder Kündigung muss der Arbeitgeber ihn anhören."
+              "h": "b) Antwort von MamaHoch3",
+              "t": "Rechne in dieser Zeit nicht mit deinem vollen Gehalt. Meist zahlt nicht die Firma, sondern die Krankenkasse, und zwar in der Regel 90 Prozent vom Netto, das dir entgeht. Das gilt für gesetzlich versicherte Eltern, wenn das Kind noch keine zwölf ist und sonst niemand im Haushalt es betreuen kann."
             },
             {
-              "h": "c) Schutzausrüstung",
-              "t": "Schreibt der Arbeitsschutz für eine Tätigkeit Sicherheitsschuhe, Helm oder Gehörschutz vor, muss der Arbeitgeber diese Ausrüstung zur Verfügung stellen und bezahlen. Die Beschäftigten sind verpflichtet, sie bei der Arbeit zu tragen und Schäden sofort zu melden."
+              "h": "c) Antwort von Nachteule_HB",
+              "t": "Entscheidend ist, wie frei du bist. Kannst du dich aufhalten, wo du willst, und musst nur erreichbar sein, zählen normalerweise nur die echten Einsätze. Ein Ausflug in die Nähe ist dann kein Problem. Anders kann es sein, wenn du in wenigen Minuten vor Ort sein musst."
             },
             {
-              "h": "d) Unfall auf dem Arbeitsweg",
-              "t": "Die gesetzliche Unfallversicherung schützt Beschäftigte in der Regel auch auf dem direkten Weg zur Arbeit und nach Hause. Nach einem solchen Unfall sollte man den Arbeitgeber schnell informieren und in der Arztpraxis sagen, dass es ein Wegeunfall war. Private Umwege sind meist nicht versichert."
+              "h": "d) Antwort von Flurfunk",
+              "t": "Im Gegenteil, das kann für dich richtig gut ausgehen! Wenn dein Arbeitgeber weiß, dass du nach dem letzten Tag weitermachst, und nicht sofort widerspricht, läuft das Arbeitsverhältnis auf unbestimmte Zeit weiter. Eine neue Unterschrift brauchst du dafür nicht. Heb aber Dienstpläne und Abrechnungen gut auf."
             },
             {
-              "h": "e) Krankes Kind",
-              "t": "Wenn ein Kind krank ist und niemand sonst es betreuen kann, dürfen Eltern zu Hause bleiben. Sie müssen den Arbeitgeber sofort informieren. Gesetzlich Versicherte können bei ihrer Krankenkasse Kinderkrankengeld beantragen; dafür gelten eine Altersgrenze und eine Höchstzahl an Tagen pro Jahr."
+              "h": "e) Antwort von Ringelsocke",
+              "t": "Um Erlaubnis fragen müsst ihr nicht. Es reicht, wenn dauerhaft mindestens fünf Leute bei euch arbeiten, die wählen dürfen, und drei davon gewählt werden können. Drei von euch können zu einer Versammlung einladen, die dann alles Weitere vorbereitet. Was die Wahl kostet, bezahlt die Firma."
+            },
+            {
+              "h": "f) Antwort von Inselkind",
+              "t": "Fünf sind es nur für Leute, die auch an fünf Tagen arbeiten. Bei dir wird das umgerechnet, also bekommst du vier. Im ersten Jahr ist es meist weniger, denn da zählen nur die vollen Monate seit der Anerkennung. Gekürzt wird dein normaler Urlaub deswegen natürlich nicht."
             }
           ],
           "opts": [
-            "a) Befristeter Arbeitsvertrag",
-            "b) Betriebsrat",
-            "c) Schutzausrüstung",
-            "d) Unfall auf dem Arbeitsweg",
-            "e) Krankes Kind",
-            "x) kein passender Text"
+            "a) Antwort von Papiertiger",
+            "b) Antwort von MamaHoch3",
+            "c) Antwort von Nachteule_HB",
+            "d) Antwort von Flurfunk",
+            "e) Antwort von Ringelsocke",
+            "f) Antwort von Inselkind",
+            "x) keine passende Antwort"
           ],
           "items": [
             {
-              "q": "1. „Ich fange nächste Woche auf einer Baustelle an. Mein Chef sagt, ich soll mir die vorgeschriebenen Sicherheitsschuhe selbst kaufen. Ist das in Ordnung?“",
-              "a": 2,
-              "why": "Text c: Vorgeschriebene Sicherheitsschuhe „muss der Arbeitgeber … zur Verfügung stellen und bezahlen“."
-            },
-            {
-              "q": "2. „Ich ziehe im Mai in eine andere Stadt um. Muss mir mein Arbeitgeber für den Umzug einen freien Tag geben?“",
-              "a": 5,
-              "why": "Kein Text behandelt freie Tage für einen Umzug; Text e nennt nur die Betreuung kranker Kinder → x."
-            },
-            {
-              "q": "3. „Mein Vertrag läuft Ende August aus, und die Firma will mich nicht weiter beschäftigen. Wann muss ich mich bei der Agentur für Arbeit melden?“",
-              "a": 0,
-              "why": "Text a: „Spätestens drei Monate vor dem Ende“ muss man sich arbeitsuchend melden."
-            },
-            {
-              "q": "4. „Heute Morgen bin ich mit dem Rad auf dem Weg ins Büro gestürzt und habe mir die Hand verletzt. Wem muss ich das jetzt sagen?“",
+              "q": "Jelka: Hallo zusammen, ich bin etwas nervös. Ich arbeite im Lager einer Druckerei, und mein Vertrag ging eigentlich nur bis Ende Oktober. Seitdem ist nichts passiert: Mein Chef gibt mir jede Woche neue Schichten, der Lohn kommt pünktlich, aber über den Vertrag redet keiner. Arbeite ich jetzt etwa ohne gültigen Vertrag und kann jederzeit nach Hause geschickt werden?",
               "a": 3,
-              "why": "Text d: Man soll den Arbeitgeber schnell informieren und in der Arztpraxis sagen, dass es ein Wegeunfall war."
+              "why": "Wer nach dem Vertragsende mit Wissen des Arbeitgebers weiterarbeitet, dessen Arbeitsverhältnis „läuft … auf unbestimmte Zeit weiter“."
+            },
+            {
+              "q": "Matthis: Unsere Tochter ist fünf und hat dieses Jahr wirklich jede Erkältung mitgenommen. Ich war so oft mit ihr zu Hause, dass meine freien Tage dafür aufgebraucht sind. Meine Frau hat ihre noch fast alle, kann in ihrer neuen Stelle aber gerade schlecht fehlen. Können wir ihre Tage einfach auf mich übertragen?",
+              "a": 6,
+              "why": "Antwort b behandelt dasselbe Thema, erklärt aber nur, wer zahlt: „Meist zahlt nicht die Firma, sondern die Krankenkasse“. Ob Eltern ihre Tage übertragen können, sagt keine Antwort."
+            },
+            {
+              "q": "Ayodele: Seit dem Sommer habe ich einen Schwerbehindertenausweis. Eine Kollegin meinte, dass mir deshalb fünf Tage mehr Urlaub im Jahr zustehen. In der Personalabteilung hieß es aber, bei mir seien es weniger, weil ich nur von Montag bis Donnerstag im Reisebüro bin. Wer hat denn nun recht?",
+              "a": 5,
+              "why": "Fünf Tage „sind es nur für Leute, die auch an fünf Tagen arbeiten“. Bei vier Arbeitstagen pro Woche sind es vier."
+            },
+            {
+              "q": "Rubén: Ich bin Haustechniker in einem Hotel. Ab Januar soll ich jedes dritte Wochenende das Diensthandy mitnehmen und losfahren, wenn etwas kaputt ist. Muss ich dann die ganze Zeit zu Hause sitzen, oder darf ich zum Beispiel meine Eltern im Nachbarort besuchen? Und gilt das ganze Wochenende als Arbeitszeit?",
+              "a": 2,
+              "why": "Wer nur erreichbar sein muss, ist frei: „Ein Ausflug in die Nähe ist dann kein Problem.“ Als Arbeitszeit „zählen normalerweise nur die echten Einsätze“."
             }
           ]
         },
@@ -233,63 +242,63 @@
           "title": "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
           "skill": "lesen",
           "pts": 3,
-          "instr": "Lesen Sie das Protokoll einer Teambesprechung und die Aufgaben 1–5. Welche Lösung (a, b oder c) ist richtig?",
+          "instr": "Sie arbeiten bei einem Reiseveranstalter und lesen das Protokoll einer Besprechung der Abteilungsleitungen. Welche Lösung (a, b oder c) passt am besten?",
           "material": [
             {
-              "h": "Protokoll der Teambesprechung – Reiseveranstalter Kompass & Küste, Bremen",
-              "t": "Datum: Dienstag, 16.03.2027, 9:00–9:50 Uhr\nAnwesend: Frau Thalberg (Geschäftsführerin), Herr Adeyemi, Frau Ruiz, Herr Vossberg, Frau Nowotny\nProtokoll: Herr Vossberg\n\nTOP 1: Hotel auf Kreta fällt aus\nDas Hotel „Marina Blu“ wird nach einem Wasserschaden erst im Juli wieder öffnen. Betroffen sind 34 Buchungen im Mai und Juni. Frau Ruiz hat zwei vergleichbare Hotels gefunden und reserviert dort bis Donnerstag Zimmer. Herr Adeyemi ruft danach alle betroffenen Kundinnen und Kunden persönlich an. Wer nicht umbuchen möchte, bekommt sein Geld zurück.\n\nTOP 2: Reisemesse in Leipzig, 17./18. April\nUnser Stand ist gebucht. Frau Nowotny organisiert den Transport der Möbel und der Prospekte. Am Stand arbeiten Frau Thalberg und Herr Vossberg. Beide nehmen dafür am Montag und Dienstag nach der Messe frei.\n\nTOP 3: Anfragen per E-Mail\nZurzeit warten Kunden bis zu vier Tage auf eine Antwort. Ziel ist es, alle Anfragen innerhalb eines Arbeitstages zu beantworten. Dafür erstellt Frau Ruiz bis Ende März Textbausteine für häufige Fragen. Eine neue Stelle wird vorerst nicht geschaffen; darüber entscheidet Frau Thalberg erst nach der Sommersaison.\n\nTOP 4: Verschiedenes\nDer Drucker im Erdgeschoss wird nicht mehr repariert. Bis das neue Gerät am 31. März kommt, benutzen alle den Drucker im Besprechungsraum."
+              "h": "Protokoll der Abteilungsleitungsrunde – Lotsenstern Reisen: Neue Buchungssoftware",
+              "t": "Datum: Mittwoch, 20. Januar 2027, 10:00–11:30 Uhr\nTeilnehmende: Ilka Brennecke (IB, Geschäftsführung), Yusuf Altay (YA, Leitung IT), Marisol Quintero (MQ, Leitung Kundenberatung), Tobias Rehberg (TR, Leitung Einkauf und Reiseplanung), Agnieszka Wolny (AW, Leitung Buchhaltung), Obinna Eze (OE, Leitung Marketing)\nProtokoll: Nele Jakobi (Assistenz der Geschäftsführung)\n\nTOP 1: Stand der Einführung\nYA berichtet, die neue Buchungssoftware laufe im Test stabil. Seit Dezember habe man rund 300 Probebuchungen durchgeführt. Nur bei Gruppen ab zehn Personen berechne sie falsche Preise. Der Hersteller habe zugesagt, den Fehler bis zum 5. Februar zu beheben. TR schlägt vor, den Start um einen Monat zu verschieben. IB hält das für zu spät, weil im Februar besonders viele Kunden buchten. Man einigt sich darauf, am 1. Februar wie geplant zu beginnen. Gruppen werden so lange im alten System gebucht, bis YA die Korrektur geprüft hat.\n\nTOP 2: Schulungen\nMQ erklärt, die Lernvideos des Herstellers reichten nicht aus, ihr Team brauche eine richtige Schulung. TR möchte alle Beschäftigten an einem einzigen Tag schulen. MQ ist dagegen, weil dann niemand Anrufe annehmen könne. Beschlossen wird, dass YA dieselbe Schulung zweimal anbietet: am 26. und am 28. Januar, jeweils von 9 bis 13 Uhr. Jede Abteilung teilt sich so auf, dass immer jemand erreichbar ist. Die Abteilungsleitungen schicken YA bis Freitag die Listen. Nur die Buchhaltung kommt geschlossen am 28. Januar, weil sie am 26. den Monatsabschluss vorbereitet. Wer an beiden Tagen fehlt, wird im Februar einzeln eingewiesen.\n\nTOP 3: Kundendaten\nYA weist darauf hin, dass viele Kunden doppelt gespeichert seien. Übernommen werden daher nur Personen, die in den letzten drei Jahren mit Lotsenstern verreist sind. OE fragt, ob man die übrigen Daten löschen könne. AW widerspricht, da Rechnungen mehrere Jahre aufbewahrt werden müssten. Die älteren Daten bleiben deshalb im Archiv, auf das künftig nur noch die Buchhaltung zugreifen kann. OE möchte alle übernommenen Kunden per E-Mail über das neue Kundenkonto informieren. MQ bittet darum, den Text vorher lesen zu dürfen, weil Rückfragen bei ihrem Team landen. OE sagt das zu.\n\nTOP 4: Telefonische Beratung\nMQ rechnet nach dem Start mit längeren Gesprächen und möchte die Hotline am 1. und 2. Februar schließen. IB lehnt das ab, denn dann gingen Buchungen verloren. Stattdessen beginnt die telefonische Beratung in den ersten beiden Februarwochen erst um 10 statt um 9 Uhr. Die gewonnene Stunde nutzt das Team, um mit der Software zu üben und offene Fragen zu klären. TR bietet an, dass zwei Personen aus seiner Abteilung in dieser Zeit die E-Mails der Hotels beantworten. OE veröffentlicht die geänderten Zeiten auf der Website.\n\nTOP 5: Herbstreisen nach Portugal\nTR teilt mit, dass drei Hotels ihre Preise erst Mitte Februar nennen würden. OE würde die Reisen gern sofort mit geschätzten Preisen verkaufen. AW warnt davor, weil spätere Korrekturen viel Arbeit und Ärger verursachten. Ergebnis: Die Reisen werden ab Februar auf der Website vorgestellt. Interessierte können dort ihre E-Mail-Adresse hinterlassen und werden benachrichtigt, sobald eine Buchung möglich ist.\n\nTOP 6: Verschiedenes\nIB bittet darum, in IT und Kundenberatung bis Ende Februar keinen weiteren Urlaub zu genehmigen. Bereits bewilligte Tage seien davon nicht betroffen. YA erinnert daran, dass alle vor dem Start ein neues Passwort anlegen müssen. Die nächste Besprechung findet am 9. Februar statt. Dann berichtet YA, ob die Preise für Gruppen richtig berechnet werden, und MQ fasst zusammen, welche Fragen am Telefon am häufigsten gestellt wurden."
             }
           ],
           "items": [
             {
-              "q": "1. Was ist die Aufgabe von Herrn Adeyemi?",
+              "q": "Reisen für Gruppen ab zehn Personen …",
               "opts": [
-                "a) Er sucht andere Hotels auf Kreta.",
-                "b) Er reserviert bis Donnerstag Zimmer.",
-                "c) Er telefoniert mit den betroffenen Kunden."
-              ],
-              "a": 2,
-              "why": "„Herr Adeyemi ruft danach alle betroffenen Kundinnen und Kunden persönlich an.“"
-            },
-            {
-              "q": "2. Wer arbeitet am Messestand in Leipzig?",
-              "opts": [
-                "a) Frau Thalberg und Herr Vossberg.",
-                "b) Frau Nowotny und Herr Vossberg.",
-                "c) Frau Thalberg und Frau Ruiz."
-              ],
-              "a": 0,
-              "why": "„Am Stand arbeiten Frau Thalberg und Herr Vossberg.“"
-            },
-            {
-              "q": "3. Wie sollen Kundenanfragen schneller beantwortet werden?",
-              "opts": [
-                "a) Das Team bekommt sofort eine neue Kollegin.",
-                "b) Für häufige Fragen gibt es bald fertige Texte.",
-                "c) Die Kunden sollen lieber anrufen."
+                "können bis zum 5. Februar nicht gebucht werden.",
+                "werden vorerst nicht mit der neuen Software gebucht.",
+                "werden ab dem 1. Februar neu berechnet."
               ],
               "a": 1,
-              "why": "„Dafür erstellt Frau Ruiz bis Ende März Textbausteine für häufige Fragen.“"
+              "why": "„Gruppen werden so lange im alten System gebucht, bis YA die Korrektur geprüft hat.“ Der 5. Februar ist nur der Termin, bis zu dem der Hersteller den Fehler beheben will."
             },
             {
-              "q": "4. Über eine neue Stelle …",
+              "q": "Die Schulung wird an zwei Tagen angeboten, damit …",
               "opts": [
-                "a) wird Ende März entschieden.",
-                "b) stimmt das ganze Team ab.",
-                "c) wird nach dem Sommer entschieden."
+                "alle den Stoff noch einmal wiederholen können.",
+                "niemand die Videos des Herstellers ansehen muss.",
+                "das Telefon in dieser Zeit besetzt bleibt."
               ],
               "a": 2,
-              "why": "„… darüber entscheidet Frau Thalberg erst nach der Sommersaison.“"
+              "why": "Eine Schulung für alle an einem Tag lehnt MQ ab, „weil dann niemand Anrufe annehmen könne“. Es ist zweimal „dieselbe Schulung“, aber jede Person nimmt nur einmal teil, denn die Abteilungen teilen sich auf (a)."
             },
             {
-              "q": "5. Was gilt bis zum 31. März?",
+              "q": "Die Daten von Personen, die zuletzt vor fünf Jahren mit der Firma verreist sind, …",
               "opts": [
-                "a) Alle drucken im Besprechungsraum.",
-                "b) Der Drucker im Erdgeschoss wird repariert.",
-                "c) Im Büro kann niemand drucken."
+                "kann nur noch die Buchhaltung einsehen.",
+                "werden nach dem Start der Software gelöscht.",
+                "überträgt die IT erst später in das neue Programm."
               ],
               "a": 0,
-              "why": "„Bis das neue Gerät am 31. März kommt, benutzen alle den Drucker im Besprechungsraum.“"
+              "why": "„Die älteren Daten bleiben deshalb im Archiv“, denn übernommen wird nur, wer in den letzten drei Jahren verreist ist. Gelöscht werden sie nicht, weil Rechnungen aufbewahrt werden müssen."
+            },
+            {
+              "q": "In den ersten beiden Februarwochen …",
+              "opts": [
+                "bleibt die Hotline an zwei Tagen geschlossen.",
+                "hat das Beratungsteam morgens Zeit zum Üben.",
+                "helfen zwei Personen aus dem Einkauf am Telefon."
+              ],
+              "a": 1,
+              "why": "Die Beratung beginnt eine Stunde später: „Die gewonnene Stunde nutzt das Team, um mit der Software zu üben“. Die Schließung für zwei Tage hat IB abgelehnt, und die Kollegen von TR beantworten nur E-Mails der Hotels."
+            },
+            {
+              "q": "Wer sich für die Herbstreisen nach Portugal interessiert, …",
+              "opts": [
+                "kann sie ab Februar auf der Website buchen.",
+                "findet auf der Website zunächst geschätzte Preise.",
+                "erfährt per E-Mail, ab wann man sie buchen kann."
+              ],
+              "a": 2,
+              "why": "Interessierte „werden benachrichtigt, sobald eine Buchung möglich ist“. Geschätzte Preise wollte OE nennen, doch AW warnte davor."
             }
           ]
         }
