@@ -72,7 +72,7 @@ window.DMLazy = (() => {
     "lid-warum.js?v=20261111m"
   ],
   "muster": [
-    "muster-data.js?v=20261225a"
+    "muster-data.js?v=20261227a"
   ],
   "fakten": [
     "pruefung-fakten.js?v=20261225s"
@@ -108,7 +108,7 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261225t"
+    "simulation.js?v=20261227a"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
