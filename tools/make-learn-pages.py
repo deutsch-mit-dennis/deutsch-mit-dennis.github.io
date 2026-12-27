@@ -40,7 +40,7 @@ c.localStorage={getItem(){return null},setItem(){}};c.location={hash:''};c.addEv
 vm.createContext(c);
 const run=(f,extra)=>{try{vm.runInContext(fs.readFileSync(f,'utf8')+(extra||''),c,{filename:f})}catch(err){process.stderr.write(f+': '+err.message+'\n')}};
 run('content.js',';window.__lessons=lessons;');
-for(const f of ['site-data.js','hoeren-data.js','lesen-data.js','schilder-data.js','grammatik-data.js','beruf-b2-data.js','kurs-data.js','pruefung-fakten.js'])if(fs.existsSync(f))run(f);
+for(const f of ['site-data.js','hoeren-data.js','lesen-data.js','schilder-data.js','grammatik-data.js','beruf-b2-data.js','beruf-b2-sprechen.js','amtsdeutsch.js','kurs-data.js','pruefung-fakten.js'])if(fs.existsSync(f))run(f);
 const G=c.DMGrammatik?Array.from({length:Object.keys(c.DMGrammatik).filter(k=>/^\d+$/.test(k)).length},(_,i)=>c.DMGrammatik[i]):[];
 const pick=o=>o?JSON.parse(JSON.stringify(o)):null;
 // level pages: run the app's own levelPage (erste-schritte.js) and keep the HTML it renders (DM.page)
@@ -63,7 +63,7 @@ for(const f of ['telc-b1','telc-b2','dtb-b1','dtb-b2'])run('sim/'+f+'.js');
 const prep={};for(const [id,s] of Object.entries(c.SIM||{}))if(s.prep){const p=pick(s.prep);(p.parts||[]).forEach(q=>delete q.mini);
   prep[id]={id,title:s.title,short:s.short,level:s.level,sections:(s.sections||[]).map(x=>({title:x.title,minutes:x.minutes||0,prepMinutes:x.prepMinutes||0,
   parts:(x.parts||[]).map(q=>({kind:q.kind||'',title:q.title,minWords:q.minWords||0,minStrict:!!q.minStrict,also:q.also||'',minutes:q.minutes||0,items:(q.items||[]).length}))})),prep:p};}
-process.stdout.write(JSON.stringify({lessons:c.__lessons||[],grammar:pick(G),beruf:pick(c.DMBerufB2)||[],kurs:pick(c.DM.kurs)||{},
+process.stdout.write(JSON.stringify({lessons:c.__lessons||[],grammar:pick(G),beruf:pick(c.DMBerufB2)||[],speakJob:pick((c.DM.berufSprechen||{}).data)||{},amt:pick(c.DM.amtsdeutsch)||[],kurs:pick(c.DM.kurs)||{},
   signs:pick(c.DM.signs),reading:pick(Array.isArray(c.DM.reading)?c.DM.reading:Object.values(c.DM.reading||{})),listening:pick(c.DM.listening)||{},
   fakten:c.DMFakten&&c.DMFakten.data?pick({stand:c.DMFakten.STAND,ids:c.DMFakten.ids,data:c.DMFakten.data,sources:c.DMFakten.sources,digital:c.DMFakten.digital}):null,
   levels,materials:pick(c.DM.materials)||[],materialCats:pick(c.DM.materialCats)||{},
@@ -645,6 +645,12 @@ for i, t in enumerate(BB):
     src = f'<p class="muted">Quellen: {src}{" · Stand: " + e(t["stand"]) if t.get("stand") else ""}</p>' if src else ""
     nxt = BB[i + 1] if i + 1 < len(BB) else None
     faq_vis, faq_ld = bb_faq(t["faq"])
+    sp = D["speakJob"].get(t["id"])
+    speak = (f'<h2>Eine Minute sprechen: {e(name)}</h2><p><b>Deine Rolle:</b> {e(sp["role"])}. {e(sp["situation"])}</p>'
+             f'<ol class="list">{"".join(f"<li>{e(q)}</li>" for q in sp["points"])}</ol>'
+             f'<p><b>Diese Sätze helfen dir:</b></p><ul class="list">{"".join(f"<li>{e(q)}</li>" for q in sp["phrases"])}</ul>'
+             f'<details><summary>Beispielantwort zeigen</summary><p>{e(sp["answer"])}</p></details>'
+             f'<p><a class="btn ghost" href="/#beruf-b2/{e(t["id"])}/sprechen">🎤 Aufnehmen und vergleichen</a></p>') if sp else ""
     more = "".join(f'<li><a href="/beruf-b2/{o["id"]}/">{e(o["title"])}</a></li>' for o in BB if o["id"] != t["id"])
     body = f"""<h1>{e(name)}: Deutsch im Beruf B2</h1>
 <p><span class="tag">Niveau B2</span><span class="tag">Beruf</span><span class="tag">{n_items} Übungen</span><span class="tag">Kostenlos</span></p>
@@ -654,6 +660,7 @@ for i, t in enumerate(BB):
 <h2>Nützliche Sätze</h2><ul class="list">{ex}</ul>
 {faq_vis}
 <h2>Typische Fehler</h2>{fe}
+{speak}
 <h2>Übungen mit Lösungen</h2>
 <p class="muted">Hier siehst du die ersten Aufgaben. In der Lern-App übst du alle {n_items} Aufgaben und bekommst sofort eine Erklärung.</p>
 {items}{src}
@@ -678,7 +685,7 @@ if BB:
 <p class="lead">{len(BB)} Themen aus der Arbeitswelt, {total} Aufgaben mit Lösungen und Erklärung. Kostenlos und ohne Anmeldung.</p>
 <p><a class="btn" href="/#beruf-b2">▶ Jetzt üben</a></p>
 <h2>Themen</h2><ul class="grid">{lis}</ul>
-<h2>So übst du</h2><p>Jedes Thema hat wichtige Wörter, nützliche Sätze, typische Fehler und Aufgaben: kurze Texte aus dem Arbeitsalltag verstehen, passend reagieren, Lücken füllen und Sätze bauen. Danach kannst du mit einem <a href="/simulation/dtb-b2/">Modelltest für den DTB B2</a> die Prüfung üben.</p>
+<h2>So übst du</h2><p>Jedes Thema hat wichtige Wörter, nützliche Sätze, typische Fehler und Aufgaben: kurze Texte aus dem Arbeitsalltag verstehen, passend reagieren, Lücken füllen und Sätze bauen. Dazu gibt es je Thema eine Sprechaufgabe: Du sprichst eine Minute, nimmst dich auf und vergleichst mit einer Beispielantwort. Die Aufnahme bleibt auf deinem Gerät. Danach kannst du mit einem <a href="/simulation/dtb-b2/">Modelltest für den DTB B2</a> die Prüfung üben.</p>
 {faq_vis}
 <p>Mehr für den Beruf: <a href="/b2-woerter/">B2-Wörter</a> · <a href="/lesen/beruf/">Lesen im Beruf</a> · <a href="/hoeren/beruf/">Hören im Beruf</a> · <a href="/vorbereitung/dtb-b2/">Vorbereitung DTB B2</a></p>
 <p class="muted">Privates, unabhängiges Angebot. Keine offizielle Seite des BAMF.</p>"""
@@ -1940,7 +1947,7 @@ if SPD:
 <details><summary>Lösung mit Regeln zeigen</summary><table><tr><th>Falsch</th><th>Richtig</th><th>Regel</th></tr>{br_rows}</table></details>
 <p><a class="btn" href="/#ueben/schreiben/B1/korrigieren">▶ Korrigier den Brief</a> <a class="btn ghost" href="/antworten/typische-fehler-brief-b1/">Typische Fehler im B1-Brief</a></p>
 {faq_vis}
-<p>Mehr dazu: <a href="/dtz-schreiben/">DTZ-Briefe schreiben (Muster)</a> · <a href="/antworten/dtz-schreiben-brief-muster/">Den Brief im DTZ schreiben</a> · <a href="/ueben/">Sprechen und Schreiben</a> · <a href="/diktat/">Diktat</a></p>
+<p>Mehr dazu: <a href="/ueben/schreiben/amtsdeutsch/">Amtsdeutsch und Klartext (B2–C1)</a> · <a href="/dtz-schreiben/">DTZ-Briefe schreiben (Muster)</a> · <a href="/antworten/dtz-schreiben-brief-muster/">Den Brief im DTZ schreiben</a> · <a href="/ueben/">Sprechen und Schreiben</a> · <a href="/diktat/">Diktat</a></p>
 {OWN_NOTE}"""
     urls.append(
         page(
@@ -1953,6 +1960,41 @@ if SPD:
             [learning_resource("ueben/schreiben", "Schreiben A2–B1: Brief korrigieren, Satz verbessern und Nachricht beantworten", f"{n_br} Briefe korrigieren, {n_vb} Sätze verbessern und {n_an} Nachrichten beantworten, mit Lösung oder Muster.", "A2-B1", "Exercise", "Typische Fehler im Brief finden, Wortstellung im Satz und eine Antwort auf eine Nachricht schreiben"), faq_ld],
         )
     )
+
+# --- /ueben/schreiben/amtsdeutsch/ (amtsdeutsch.js) ---
+AM = D["amt"]
+if AM:
+    n_am = len(AM)
+    am_rows = "".join(f'<tr><td>{e(q["topic"])}</td><td>{e(q["amt"])}</td><td class="good">{e(q["klar"])}</td></tr>' for q in AM)
+    seen_w = {}
+    for q in AM:
+        for w, m in q["words"]:
+            seen_w.setdefault(w, m)
+    am_words = "".join(f"<tr><td><b>{e(w)}</b></td><td>{e(m)}</td></tr>" for w, m in seen_w.items())
+    am_why = "".join(f'<li><b>{e(q["topic"])}:</b> {e(q["why"])}</li>' for q in AM[:5])
+    faq_vis, faq_ld = bb_faq([
+        ("Was ist Amtsdeutsch?", "Amtsdeutsch oder Behördendeutsch ist die Sprache in vielen Briefen von Ämtern. Typisch sind lange Sätze, viele Nomen auf -ung, das Passiv und Fachwörter. Dieselbe Information kann man fast immer auch in klaren Sätzen sagen."),
+        ("Wie verstehe ich einen Brief vom Amt besser?", "Suche zuerst drei Dinge: Was soll ich tun? Bis wann? Was passiert sonst? Mach dann aus den Nomen wieder Verben, zum Beispiel „bei verspätetem Erscheinen“ = „wenn Sie zu spät kommen“. Verstehst du den Brief trotzdem nicht, frag beim Amt oder in einer Beratungsstelle nach."),
+        ("Muss ich selbst Amtsdeutsch schreiben?", "Nein. Für deine eigenen Briefe reichen klare und höfliche Sätze. Den formellen Stil mit Nomen und Passiv brauchst du aber oft auf B2 und C1, zum Beispiel für Berichte und Stellungnahmen."),
+    ])
+    body = f"""<h1>Amtsdeutsch in Klartext übersetzen: Übung mit {n_am} Beispielen</h1>
+<p><span class="tag">Niveau B2–C1</span><span class="tag">{n_am} Beispiele</span><span class="tag">Mit Lösung</span><span class="tag">Kostenlos</span></p>
+<p class="lead"><b>Kurz gesagt:</b> Briefe vom Amt sind oft schwer, weil sie viele Nomen, Passiv und Fachwörter haben. Hier siehst du {n_am} typische Sätze in Amtsdeutsch und daneben denselben Inhalt in klaren Sätzen. In der App schreibst du selbst: vom Amtsdeutsch in Klartext oder umgekehrt.</p>
+<p><a class="btn" href="/#ueben/schreiben/B2/amtsdeutsch">▶ Selbst schreiben und vergleichen</a></p>
+<h2>{n_am} Sätze: Amtsdeutsch und Klartext</h2>
+<table><tr><th>Thema</th><th>Amtsdeutsch</th><th>Klartext</th></tr>{am_rows}</table>
+<h2>Schwere Wörter aus Briefen vom Amt</h2>
+<table><tr><th>Wort</th><th>Bedeutung</th></tr>{am_words}</table>
+<h2>Was macht den Satz einfacher?</h2>
+<ul class="list">{am_why}</ul>
+<p>Die Grammatik dahinter: <a href="/spiele/b2-nominal/">Nominalstil üben</a> · <a href="/grammatik/">Grammatik nach Thema</a> · <a href="/c1-woerter/">C1-Wörter: Recht und Verwaltung</a></p>
+{faq_vis}
+<p>Mehr dazu: <a href="/ueben/schreiben/">Schreiben üben A2 und B1</a> · <a href="/beruf-b2/">Deutsch im Beruf B2</a> · <a href="/lesen/buch/c1/">Lesebuch C1</a></p>
+<p class="muted">Alle Sätze sind erfunden. Sie sind eine Sprachübung und keine Rechtsauskunft. Andere Formulierungen können auch richtig sein. Privates, unabhängiges Angebot, keine Seite einer Behörde.</p>"""
+    urls.append(page("ueben/schreiben/amtsdeutsch", "Amtsdeutsch in Klartext übersetzen: Übung B2–C1",
+                     f"Behördendeutsch verstehen: {n_am} typische Sätze vom Amt in klaren Sätzen, schwere Wörter erklärt. Mit Schreibübung und Lösung, kostenlos.",
+                     body, [("Üben", "ueben"), ("Schreiben", "ueben/schreiben"), ("Amtsdeutsch und Klartext", "ueben/schreiben/amtsdeutsch")], "ueben",
+                     [learning_resource("ueben/schreiben/amtsdeutsch", "Amtsdeutsch und Klartext", f"{n_am} Sätze in Amtsdeutsch in klare Sätze umschreiben und umgekehrt, mit Beispiel und Prüffragen.", "B2-C1", "Exercise", "Behördensprache verstehen, Nominalstil und Verbalstil umformen"), faq_ld]))
 
 if missing_pdf:
     print("WARNUNG – PDF fehlt, nicht verlinkt:", ", ".join(sorted(set(missing_pdf))))

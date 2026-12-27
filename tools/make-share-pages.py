@@ -353,7 +353,7 @@ plain = lambda t: re.sub(r'<[^>]+>', '', t)
 def words_html(W, more):
     # C1 has no PDF yet; its entries carry a short German explanation e (shown before the example sentence)
     return ((f'\n<p>Alle Wörter auch als <a href="/{esc(W["pdf"])}">Wortliste zum Ausdrucken (PDF)</a>. {more}</p>\n' if W.get('pdf') else f'\n<p>{more}</p>\n')
-            + ''.join(f'<h2>{esc(t["name"])} ({len(t["words"])} Wörter)</h2>\n<ul>'
+            + ''.join(f'<h2>{esc(t["name"])} ({len(t["words"])} {"Redemittel" if t["words"][0]["k"] == "R" else "Wörter"})</h2>\n<ul>'
                       + ''.join(f'<li><b>{esc(plain(w["w"]))}</b>{" (" + esc(plain(w["f"])) + ")" if w.get("f") else ""}: {esc(w["e"]) + " – " if w.get("e") else ""}{esc(w.get("b", ""))}</li>' for w in t['words'])
                       + '</ul>\n' for t in W['themes']))
 
@@ -373,7 +373,7 @@ if _C1:
     _c1n = sum(len(t['words']) for t in _C1['themes'])
     SECTIONS.append(('c1-woerter', 'C1-Wörter nach Themen: Karteikarten',
                      f'{_c1n} C1-Karteikarten in {len(_C1["themes"])} Themen: Arbeit, Wissenschaft, Politik, Umwelt, Medien, Recht, '
-                     'Nomen-Verb-Verbindungen, Konnektoren – mit Erklärung, kostenlos.'))
+                     'Konnektoren, Redemittel – mit Erklärung, kostenlos.'))
 # --- learning games: one readable page per game (/spiele/<id>/) ---
 # search phrase in front of the game name: what learners type into Google
 GAME_KW = {
@@ -820,7 +820,7 @@ EXTRA['vorbereitung'] = '\n<h2>Deine Prüfung</h2>\n' + link_list([('/vorbereitu
 EXTRA['ueben'] = ('\n<h2>Grammatik</h2>\n' + link_list([('/grammatik/', 'Grammatik nach Thema'), ('/grammatik/rechtschreibung/', 'Rechtschreibung: das/dass, ss/ß')])
                   + '<h2>Wörter und Verben</h2>\n' + link_list([('/verben/', 'Unregelmäßige Verben'), ('/spiele/karteikarten/', 'Wörter wischen: Karteikarten A1–C1')] + WORDS)
                   + '<h2>Sprechen</h2>\n' + link_list([('/ueben/sprechen/b2/', 'Sprechaufgaben B2'), ('/laute/', 'Aussprache mit Hör-Diktat')])
-                  + '<h2>Schreiben</h2>\n' + link_list([('/ueben/schreiben/', 'Schreiben A2 und B1: Brief korrigieren, Satz verbessern, Nachricht beantworten')])
+                  + '<h2>Schreiben</h2>\n' + link_list([('/ueben/schreiben/', 'Schreiben A2 und B1: Brief korrigieren, Satz verbessern, Nachricht beantworten'), ('/ueben/schreiben/amtsdeutsch/', 'Amtsdeutsch in Klartext übersetzen (B2–C1)')])
                   + '<h2>Hören und Diktat</h2>\n' + link_list([('/diktat/', 'Diktat'), ('/diktat/tippfehler/', 'Tippfehler finden (B1–B2)'), ('/hoeren/', 'Hören'), ('/hoeren/telefonnotiz/', 'Telefonnotiz (DTB)')])
                   + '<p>Aufgaben im Stil der Prüfung: <a href="/pruefung/">Prüfung</a> · Lesebücher und Lesetexte: <a href="/lesen/">Lesen</a></p>\n')
 # /pruefung/ block 2 "Üben ohne Uhr" (site.js exam page): one short crawlable list, no extra text – first, before

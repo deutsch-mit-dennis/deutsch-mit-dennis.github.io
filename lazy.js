@@ -51,7 +51,7 @@ window.DMLazy = (() => {
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
-    "erste-schritte.js?v=20261227u"
+    "erste-schritte.js?v=20261227v"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -92,7 +92,7 @@ window.DMLazy = (() => {
     "b1-30.js?v=20261117w"
   ],
   "wcore": [
-    "b2-woerter.js?v=20261218c1"
+    "b2-woerter.js?v=20261227u"
   ],
   "wb2": [
     "b2-woerter-data.js?v=20261117w"
@@ -107,7 +107,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "wc1": [
-    "c1-woerter-data.js?v=20261227k"
+    "c1-woerter-data.js?v=20261227u"
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",

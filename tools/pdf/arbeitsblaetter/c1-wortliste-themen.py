@@ -251,6 +251,36 @@ THEMEN = [
     ], []),
 ]
 
+# Redemittel aus dem Lesebuch C1 „Lebenswege am Holunderhof“ – nur online (Thema 9 auf /c1-woerter/), nicht im PDF:
+# (Redemittel, Absicht = Vorderseite der Karte, Beispiel, Erklärung, Kapitel)
+REDEMITTEL = [
+    ("Man darf vor allem nicht so tun, als wäre …", "vor zu einfachen Antworten warnen", "Man darf vor allem nicht so tun, als wäre das Problem mit einer E-Mail gelöst.", "Das sagt man, wenn andere ein schwieriges Thema zu leicht nehmen. Direkt nach „als“ steht das Verb im Konjunktiv II.", 1),
+    ("… schaffe ich es beim besten Willen nicht.", "bestimmt, aber höflich absagen", "Bis Freitag schaffe ich es beim besten Willen nicht, aber am Montag haben Sie den Bericht.", "Das sagt man, wenn etwas wirklich nicht möglich ist, auch wenn man es gern tun würde.", 1),
+    ("Davon bin ich ausgegangen.", "etwas Erwartetes bestätigen", "„Die Getränke bringen wir natürlich mit.“ – „Davon bin ich ausgegangen.“", "Das sagt man, wenn man etwas schon vorher angenommen hat. Je nach Ton klingt es sachlich oder etwas kühl.", 1),
+    ("Mit Verlaub, …", "sehr förmlich widersprechen", "Mit Verlaub, Frau Seidel, diese Rechnung geht nicht auf.", "Damit leitet man einen Widerspruch ein. Es klingt höflich und etwas altmodisch, manchmal auch ironisch.", 2),
+    ("Das allein beweist wenig.", "einen voreiligen Schluss bremsen", "Er war gestern nicht im Büro, aber das allein beweist wenig. Vielleicht hatte er einen Termin.", "Das sagt man, wenn ein einzelner Hinweis noch nicht reicht, um sicher zu sein.", 2),
+    ("Zu meiner Verteidigung: …", "sich augenzwinkernd rechtfertigen", "Ja, der Kuchen ist verbrannt. Zu meiner Verteidigung: Das Telefon hat dreimal geklingelt.", "Damit erklärt man einen kleinen Fehler. Oft klingt es humorvoll und nicht ganz ernst.", 3),
+    ("Unter einer Bedingung: …", "zustimmen, aber etwas verlangen", "Du kannst mein Fahrrad haben. Unter einer Bedingung: Du bringst es heute Abend zurück.", "Das sagt man, wenn man Ja sagt, dafür aber etwas Bestimmtes verlangt.", 3),
+    ("Damit es kein Missverständnis gibt: …", "etwas vorab klarstellen", "Damit es kein Missverständnis gibt: Ich finde Ihre Idee gut, nur der Zeitplan macht mir Sorgen.", "Das sagt man vor einer heiklen Aussage, damit niemand sie falsch versteht.", 4),
+    ("Das können wir Ihnen nicht abnehmen.", "auf Eigenverantwortung hinweisen", "Wir beraten Sie gern, aber entscheiden müssen Sie selbst. Das können wir Ihnen nicht abnehmen.", "Das sagt man, wenn jemand etwas selbst tun oder entscheiden muss. „Jemandem etwas abnehmen“ heißt hier: es für ihn erledigen.", 4),
+    ("Das wäre mir recht.", "einen Vorschlag höflich annehmen", "„Sollen wir das Gespräch auf den Nachmittag verschieben?“ – „Ja, das wäre mir recht.“", "Das sagt man, wenn man mit einem Vorschlag einverstanden ist. Es klingt höflich und zurückhaltend.", 4),
+    ("Dürfen wir wissen, …?", "höflich nach Persönlichem fragen", "Dürfen wir wissen, warum Sie sich für diesen Beruf entschieden haben?", "Damit fragt man vorsichtig nach etwas Persönlichem. Im Nebensatz steht das Verb am Ende.", 5),
+    ("Alle Achtung!", "Anerkennung ausdrücken", "Sie haben die Prüfung neben der Arbeit geschafft? Alle Achtung!", "Das sagt man, wenn eine Leistung einen wirklich beeindruckt.", 5),
+    ("nichts von … halten, aber viel von …", "Vorlieben gegenüberstellen", "Unsere Chefin hält nichts von langen Sitzungen, aber viel von klaren Absprachen.", "Damit sagt man, was jemand nicht gut findet und was er dagegen schätzt. Nach „von“ steht der Dativ.", 5),
+    ("Ich danke für den Hinweis.", "förmlich auf eine Korrektur reagieren", "Ich danke für den Hinweis. Wir korrigieren die Adresse noch heute.", "Das sagt oder schreibt man, wenn jemand auf etwas aufmerksam macht, zum Beispiel auf einen Fehler. Es klingt förmlich, manchmal auch etwas kühl.", 6),
+    ("Ich hätte es sofort … müssen.", "ein Versäumnis eingestehen", "Der Termin war falsch eingetragen. Ich hätte es sofort melden müssen.", "Das sagt man, wenn man etwas zu spät oder gar nicht getan hat und es bedauert. In die Lücke kommt ein Infinitiv.", 6),
+    ("Mir ging es nie um …", "das eigene Motiv klarstellen", "Mir ging es nie um Geld. Ich wollte, dass meine Arbeit ernst genommen wird.", "Das sagt man, wenn andere einen falschen Grund vermuten. Nach „um“ steht der Akkusativ.", 6),
+    ("Möchten Sie uns sagen, …?", "ohne Druck zum Erzählen einladen", "Möchten Sie uns sagen, was Ihnen an der neuen Stelle wichtig ist?", "Damit lädt man jemanden zum Sprechen ein. Die Person darf auch Nein sagen. Im Nebensatz steht das Verb am Ende.", 7),
+    ("…, als gehörte sich das so", "scheinbar Selbstverständliches beschreiben", "Der neue Kollege räumte nach der Feier die ganze Küche auf, als gehörte sich das so.", "Das sagt man, wenn jemand etwas ganz selbstverständlich tut, obwohl es andere vielleicht überrascht. „Es gehört sich“ heißt: Es ist gutes Benehmen.", 7),
+    ("Fairerweise muss man sagen, dass …", "der Gegenseite etwas zugestehen", "Fairerweise muss man sagen, dass die Firma schnell auf unsere Beschwerde reagiert hat.", "Das sagt man, wenn man etwas kritisch sieht, aber auch einen guten Punkt nennen will.", 8),
+    ("Können wir uns darauf einigen, dass …?", "einen Kompromiss vorschlagen", "Können wir uns darauf einigen, dass wir uns mit dem Küchendienst jede Woche abwechseln?", "Damit sucht man in einer Diskussion einen Punkt, den alle akzeptieren können.", 8),
+    ("mit bestem Gewissen", "ehrliche Überzeugung ausdrücken", "Diese Werkstatt kann ich Ihnen mit bestem Gewissen empfehlen.", "Das sagt man, wenn man sicher ist, richtig und ehrlich zu handeln. Noch häufiger hört man „mit gutem Gewissen“.", 8),
+    ("Du hast vollkommen recht.", "ohne Einschränkung zustimmen", "Du hast vollkommen recht. Wir hätten zuerst die Nachbarn fragen sollen.", "Das sagt man, wenn man genau derselben Meinung ist oder einen Einwand ganz annimmt.", 9),
+    ("Offenbar wollte damals jemand …", "vorsichtig vermuten, was früher geschah", "Offenbar wollte damals jemand die Wand streichen und hat nach der Hälfte aufgehört.", "Damit beschreibt man, was wahrscheinlich passiert ist. „Offenbar“ zeigt: Man sieht Spuren davon, war aber nicht dabei.", 9),
+    ("Bevor ich …, muss ich Ihnen etwas sagen.", "eine wichtige Nachricht ankündigen", "Bevor ich mit der Tagesordnung beginne, muss ich Ihnen etwas sagen: Herr Lindner verlässt unser Team.", "Damit bereitet man andere auf eine wichtige oder unangenehme Nachricht vor.", 10),
+    ("schwarz auf weiß", "auf einen eindeutigen Beleg verweisen", "Hier steht es schwarz auf weiß: Die Lieferung ist am Dienstag angekommen.", "Das sagt man, wenn etwas geschrieben oder gedruckt ist und man es deshalb klar beweisen kann.", 10),
+]
+
 # 24 schwierige Wörter für die gedruckten Karteikarten: (Thema-Index, Wort genau wie in der Liste)
 KARTEN = [
     (0, "die Fluktuation"), (0, "priorisieren"), (0, "unabdingbar"),

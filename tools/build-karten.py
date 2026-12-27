@@ -99,6 +99,8 @@ def main():
         if L:
             for ti, th in enumerate(L['themes']):
                 for w in th['words']:
+                    if w.get('k') == 'R':
+                        continue  # phrases from the C1 reader need the intention on the front: only on /c1-woerter/
                     c = {'src': lst, 'ti': ti, 'k': w.get('k'), 'w': w['w'], 'q': w.get('q') or plain(w['w']), 'f': w.get('f', ''), 'b': w.get('b', ''), 't': th['name']}
                     # German explanation only where wordLibrary has one for exactly this word (never invented)
                     q = c['q'] if c['k'] in ('N', 'V', 'A') else None
