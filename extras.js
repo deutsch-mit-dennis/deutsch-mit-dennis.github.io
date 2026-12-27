@@ -492,7 +492,7 @@ try {
   const PRESENT = /^(lerne|lernst|lernt|lernen|wohne|wohnst|wohnt|wohnen|arbeite|arbeitest|arbeitet|arbeiten|lebe|lebst|lebt|leben|bin|bist|ist|sind|seid|studiere|studierst|studiert|studieren|spreche|sprichst|spricht|sprechen|mache|machst|macht|machen|besuche|besuchst|besucht|besuchen|kenne|kennst|kennt|kennen|habe|hast|hat|haben|habt)$/i;
   const PAST = /^(war|warst|waren|wart|hatte|hattest|hatten|kam|kamen|zog|zogen|wurde|wurden|ging|gingen|fing|fingen|begann|begannen)$/i;
   // fixed phrases without an article
-  const FIXED = /^(mit (Termin|Karte|Garten|Balkon|Aufzug)|in (Betrieb|Rechnung|Kraft|Teilzeit|Vollzeit|Rente|Behandlung)|auf (Anfrage|Rechnung))$/;
+  const FIXED = /^(mit (Termin|Karte|Garten|Balkon|Aufzug|Küche|Kind)|in (Ausbildung|Betrieb|Rechnung|Kraft|Teilzeit|Vollzeit|Rente|Behandlung)|auf (Anfrage|Rechnung))$/;
   const HABEN = /^(habe|hast|hat|haben|habt)$/i, SEIN = /^(bin|bist|ist|sind|seid|war|warst|waren|wart)$/i, CONJ = /^(und|oder)$/i, UPPER = /^\p{Lu}/u;
   const FRONT = /^(was|wann|wo|wie|warum|wieso|wohin|woher|heute|morgen|gestern|jetzt|dann|danach|hier|dort|oft|manchmal|vielleicht|leider|deshalb|trotzdem|zuerst|später|immer)$/i;
   const CONTR = /^(im|am|zum|zur|vom|beim|ins|ans)$/i, OBJ = /^(mich|dich|sich|ihn|sie|es|uns|euch|das|den|die|einen|eine|ein|mein|meine|meinen|dein|deine|deinen|sein|seine|seinen|ihre|ihren|unser|unsere|unseren|keine|keinen|kein|viele|alles)$/i;
@@ -511,6 +511,8 @@ try {
     const agree = (pTok, k, vTok) => {
       const cand = L.forms.get(vTok.t.toLowerCase()); if (!cand) return;
       const ps = persons(pTok, k);
+      // "sowohl mein Mann als auch ich", "weder er noch ich": joined subject, the verb may be plural
+      if (/^(als|auch|noch)$/i.test(toks[k - 1]?.t || '') && toks.slice(clauseStart(k), k).some(x => /^(sowohl|weder)$/i.test(x.t))) return;
       if (cand.some(([lemma, p]) => ps.includes(p))) return;
       const lemma = cand[0][0], right = L.verbs[lemma][ps[0]];
       add(vTok, `Das Verb passt nicht zu „${pTok.t}“. Mit „${PNAME[ps[0]]}“ heißt es „${right}“ (${lemma}).`, keepCase(vTok.t, right));
@@ -645,7 +647,8 @@ try {
         const det = toks[d];
         const n2 = toks[k + 2], before = toks.slice(Math.max(0, d - 4), d);
         const subjPos = speech || sentStart(d) || (toks[d - 1] && /^(und|aber|oder|denn|weil|dass|wenn|ob|obwohl|damit|bevor|nachdem)$/i.test(toks[d - 1].t));
-        if (subjPos && !joinedBefore(d) && pl !== null && cand && det && det.w && (pl ? DETPL : DETSG).test(det.t)
+        // "Wenn ihr Zeit habt": ihr is the pronoun, not a possessive
+        if (subjPos && !joinedBefore(d) && pl !== null && cand && det && det.w && !(/^ihr$/i.test(det.t) && cand.some(([, p]) => p === 4)) && (pl ? DETPL : DETSG).test(det.t)
           && !(toks[d - 1] && toks[d - 1].w && (PREP.test(toks[d - 1].t) || L.forms.has(toks[d - 1].t.toLowerCase())))
           && !before.some(x => MODAL.test(x.t)) && !(before.some(x => PERC.test(x.t)) && cand.some(([, p]) => p === 3))
           && !(n2 && n2.w && (PRON[n2.t.toLowerCase()] || MODAL.test(n2.t) || /^(hat|haben|ist|sind|wird|werden)$/i.test(n2.t)))) {
