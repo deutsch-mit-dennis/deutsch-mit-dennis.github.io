@@ -262,16 +262,17 @@
       el.innerHTML = `<del><span class="dm-sr">falsch: </span>${x(e.bad.replace(/\*/g, ''))}</del> <ins><span class="dm-sr">richtig: </span>${x(e.good)}</ins>`;
     };
     // whole sentence for the mistakes notebook: only mistake n is still wrong, the others are corrected
-    const sentence = n => {
+    const sentence = (n, right) => {
       const s = t.text.split('\n').flatMap(l => l.split(/(?<=[.!?])\s+(?=\p{Lu}|\{)/u)).find(l => l.includes(`{${n}}`));
-      return s.replace(/\{(\d)\}/g, (_, k) => +k === n ? t.err[k - 1].bad.replace(/\*/g, '') : t.err[k - 1].good);
+      const r = s.replace(/\{(\d)\}/g, (_, k) => +k === n && !right ? t.err[k - 1].bad.replace(/\*/g, '') : t.err[k - 1].good);
+      return r[0].toLocaleUpperCase('de') + r.slice(1); // the first sentence after the greeting starts small in the letter
     };
     const finish = () => {
       over = true;
       t.err.forEach((e, k) => {
         if (found.has(k + 1)) return;
         fix(k + 1, false);
-        if (window.DMFehler) DMFehler.add({ q: `Korrigiere: ${sentence(k + 1)}`, a: e.good, src: 'Schreiben: Korrigier den Brief', level: lv, hint: e.rule });
+        if (window.DMFehler) DMFehler.add({ q: `Korrigiere: ${sentence(k + 1)}`, a: sentence(k + 1, true), src: 'Schreiben: Korrigier den Brief', level: lv, hint: e.rule });
       });
       letter.querySelectorAll('.st-w').forEach(b => { b.disabled = true; });
       const all = found.size === N;
