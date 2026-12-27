@@ -2,6 +2,12 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
+   "date": "2026-12-27",
+   "type": "neu",
+   "title": "Neu als Taschenbuch: DTZ Sprechen A2–B1 mit Erklärungen auf Arabisch und auf Persisch",
+   "link": "#lernpakete/buecher"
+  },
+  {
    "date": "2026-12-25",
    "type": "besser",
    "title": "Modelltests: Dein Ergebnis mit allen Fehlern kannst du wieder öffnen. Vor der Abgabe siehst du, was noch fehlt",
