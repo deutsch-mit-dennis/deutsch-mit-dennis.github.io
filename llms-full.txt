@@ -65,9 +65,10 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [DTZ in 30 Tagen](https://deutsch-mit-dennis.de/dtz-30-tage/), [B1 in 30 Tagen](https://deutsch-mit-dennis.de/b1-30-tage/), [B2 in 30 Tagen](https://deutsch-mit-dennis.de/b2-30-tage/): Tagespläne
 
 ## Grammatik, Hören, Lesen, Sprechen
+- [Schilder auf Deutsch verstehen](https://deutsch-mit-dennis.de/lesen/schilder/): 10 Schilder aus dem Alltag mit Bildern, einfacher Erklärung und Übersetzungen in 8 Sprachen (A0–A1)
 - [Üben – Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/): Grammatik gezielt üben, nach Thema sortiert (Verben, Zeiten, Artikel und Fälle, Präpositionen, Sätze …), mit kurzer Regel und Übungen
 - [Berufe A1](https://deutsch-mit-dennis.de/berufe/): 30 Berufe mit der/die, Plural, Arbeitsort und Beispielsatz
-- [Deutsch im Beruf B2](https://deutsch-mit-dennis.de/beruf-b2/): 8 Themen für den Berufssprachkurs B2 (Bewerbung, Arbeitsvertrag, Krankmeldung, Arbeitssicherheit, Besprechung, Beschwerde, Team, Abläufe) mit Wörtern, Redemitteln und 128 Übungen mit Lösungen
+- [Deutsch im Beruf B2](https://deutsch-mit-dennis.de/beruf-b2/): 8 Themen für den Berufssprachkurs B2 (Bewerbung, Arbeitsvertrag, Krankmeldung, Arbeitssicherheit, Besprechung, Beschwerde, Team, Abläufe) mit Wörtern, Redemitteln, 128 Übungen mit Lösungen und je einer Sprechaufgabe (eine Minute sprechen, Beispielantwort)
 - [Zweiteilige Konnektoren](https://deutsch-mit-dennis.de/grammatik/b2-zweiteilige-konnektoren/): je … desto, sowohl … als auch, weder … noch – Regel, Tabelle, Übungen (B2)
 - C1-Grammatik mit je 20 Übungen und Lösungen: [Subjektive Modalverben („Sie soll es gewusst haben“)](https://deutsch-mit-dennis.de/grammatik/c1-subjektive-modalverben/), [Bedingung ohne „wenn“ („Sollte es regnen, …“)](https://deutsch-mit-dennis.de/grammatik/c1-bedingung-ohne-wenn/), [Partizipialsätze („Am Fenster sitzend, …“)](https://deutsch-mit-dennis.de/grammatik/c1-partizipialsaetze/)
 - [Uhrzeit offiziell und im Alltag](https://deutsch-mit-dennis.de/grammatik/uhrzeit/): 9:30 = neun Uhr dreißig = halb zehn (A1)
@@ -76,6 +77,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Tippfehler finden](https://deutsch-mit-dennis.de/diktat/tippfehler/): 5 Arbeits-E-Mails ohne Rechtschreibhilfe verbessern (B1–B2, digitaler DTB)
 - [Telefonnotiz-Trainer](https://deutsch-mit-dennis.de/hoeren/telefonnotiz/): Anruf hören und Notiz mit vier Feldern schreiben (DTB B1–B2), mit Musternotiz
 - [Schreiben A2 und B1](https://deutsch-mit-dennis.de/ueben/schreiben/): Fehler in einem B1-Brief finden (mit Regel und Lösung), Sätze verbessern und Nachrichten beantworten
+- [Amtsdeutsch in Klartext (B2–C1)](https://deutsch-mit-dennis.de/ueben/schreiben/amtsdeutsch/): 10 erfundene Sätze in Behördensprache mit einfacher Fassung, schwere Wörter erklärt, Schreibübung in beide Richtungen
 - [Rechtschreibung: das oder dass, groß oder klein, ss oder ß](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): Regel mit Probe und Übungen (B1)
 - [Indirekte Fragen: höflich fragen](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/), [obwohl, trotzdem, deshalb](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/), [Lange Wörter (Komposita)](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): neue Grammatik-Themen B1 und A2 mit je 18 Übungen
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
@@ -106,7 +108,7 @@ Geschichten aus einem erfundenen Fundbüro am Bahnhof: Erzählung, Dialoge und k
 
 ## Wortschatz und Spiele
 - [A1-Wortschatz](https://deutsch-mit-dennis.de/a1-woerter/), [B1-Wortschatz](https://deutsch-mit-dennis.de/b1-woerter/), [B2-Wortschatz](https://deutsch-mit-dennis.de/b2-woerter/), [DTZ-Wortschatz](https://deutsch-mit-dennis.de/dtz-woerter/): Wortlisten
-- [C1-Wortschatz](https://deutsch-mit-dennis.de/c1-woerter/): 200 Karteikarten in 8 Themen (Arbeit und Führung, Wissenschaft, Politik, Umwelt, Medien, Recht, Nomen-Verb-Verbindungen, gehobene Konnektoren), jede mit Erklärung auf Deutsch und Beispielsatz; Lernstand gemeinsam mit „Wörter wischen“ (Stand 22.12.2026)
+- [C1-Wortschatz](https://deutsch-mit-dennis.de/c1-woerter/): 225 Karteikarten in 9 Themen (Arbeit und Führung, Wissenschaft, Politik, Umwelt, Medien, Recht, Nomen-Verb-Verbindungen, gehobene Konnektoren, Redemittel aus dem Lesebuch „Was niemand abholt“), jede mit Erklärung auf Deutsch und Beispielsatz; 200 davon auch in „Wörter wischen“ (Stand 27.12.2026)
 - [Lernspiele](https://deutsch-mit-dennis.de/spiele/): Spiele zu Artikeln, Verben, Zahlen und mehr; viele Spiele mit Uhr gehen auch in Ruhe ohne Uhr, nach der Runde kann man in den meisten Spielen nur die eigenen Fehler wiederholen
 - [Satz-Baumeister](https://deutsch-mit-dennis.de/spiele/satzbau/): Satzbau A1–B1 mit Wortkarten; Grün = richtig und üblich, Gelb = grammatisch möglich, aber ungewöhnlich (mit Grund und üblichem Satz)
 - [Wörter wischen – Vokabeln mit Karteikarten A1–C1](https://deutsch-mit-dennis.de/spiele/karteikarten/): 1315 Karteikarten (232 A1, 307 A2, 298 B1, 278 B2, 200 C1) mit Artikel, Plural oder Formen und Beispielsatz; nach rechts wischen = kann ich, nach links = noch mal, Wiederholung an den nächsten Tagen (Stand 22.12.2026)
@@ -559,7 +561,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (740 Seiten, dazu 180 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (742 Seiten, dazu 180 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ### Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2, ohne Anmeldung: mit Musik, Kurs, Übungen, Spielen und Lesebüchern. Dazu Prüfungstraining für DTZ, telc und DTB.
@@ -635,7 +637,7 @@ Automatisch aus der Sitemap erzeugt (740 Seiten, dazu 180 Arbeitsblätter als PD
 - [Bildbeschreibung DTZ: Beispiele, Redemittel](https://deutsch-mit-dennis.de/bild/): Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.
 
 ### c1-woerter
-- [C1-Wörter nach Themen: Karteikarten – Deutsch mit Dennis](https://deutsch-mit-dennis.de/c1-woerter/): 200 C1-Karteikarten in 8 Themen: Arbeit, Wissenschaft, Politik, Umwelt, Medien, Recht, Nomen-Verb-Verbindungen, Konnektoren – mit Erklärung, kostenlos.
+- [C1-Wörter nach Themen: Karteikarten – Deutsch mit Dennis](https://deutsch-mit-dennis.de/c1-woerter/): 225 C1-Karteikarten in 9 Themen: Arbeit, Wissenschaft, Politik, Umwelt, Medien, Recht, Konnektoren, Redemittel – mit Erklärung, kostenlos.
 
 ### Tages-Challenge
 - [Tages-Challenge: 10 Aufgaben, jeden Tag neu](https://deutsch-mit-dennis.de/challenge/): Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?
@@ -817,6 +819,7 @@ Automatisch aus der Sitemap erzeugt (740 Seiten, dazu 180 Arbeitsblätter als PD
 - [Rätselgeschichten Deutsch B2: Das Handy, das nicht schweigt](https://deutsch-mit-dennis.de/lesen/buch/fb-b2/): Kostenloses Lesebuch Deutsch B2: Datenschutz, Konflikte und Verantwortung. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
 - [Rätselgeschichten Deutsch C1 (PDF): Was niemand abholt](https://deutsch-mit-dennis.de/lesen/buch/fb-c1/): Kostenloses Lesebuch Deutsch C1: Erinnerung, Herkunft und ein Fundbüro vor dem Ende. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
 - [Deutsch lesen: 12 Lesebücher A1–C1 und Lesetraining](https://deutsch-mit-dennis.de/lesen/): 12 kostenlose Lesebücher in 3 Reihen, A1–C1: Geschichten, Dialoge und Rätsel, mit Worterklärungen, Übungen und PDF. Dazu Lesetraining wie DTZ/DTB.
+- [Schilder auf Deutsch verstehen: 10 Schilder mit Bildern](https://deutsch-mit-dennis.de/lesen/schilder/): Ziehen, Außer Betrieb, Nur Barzahlung: 10 wichtige Schilder auf Deutsch mit Bildern, einfacher Erklärung und 8 Übersetzungen. Kostenlos üben (A1).
 
 ### Leben in Deutschland (Einbürgerungstest)
 - [In Deutschland dürfen Menschen offen etwas gegen die Regierung… | LiD](https://deutsch-mit-dennis.de/lid/frage-001/): Leben in Deutschland, Frage 1: Richtige Antwort ist „hier Meinungsfreiheit gilt“. Artikel 5 Grundgesetz: Meinungsfreiheit.
@@ -1361,6 +1364,7 @@ Automatisch aus der Sitemap erzeugt (740 Seiten, dazu 180 Arbeitsblätter als PD
 
 ### Üben
 - [Deutsch üben: Grammatik, Wörter, Sprechen, Schreiben, Hören](https://deutsch-mit-dennis.de/ueben/): Fünf Bereiche zum Üben: Grammatik, Wörter und Verben, Sprechen, Schreiben, Hören und Diktat – mit sofortiger Rückmeldung, kostenlos, ohne Anmeldung.
+- [Amtsdeutsch in Klartext übersetzen: Übung B2–C1](https://deutsch-mit-dennis.de/ueben/schreiben/amtsdeutsch/): Behördendeutsch verstehen: 10 typische Sätze vom Amt in klaren Sätzen, schwere Wörter erklärt. Mit Schreibübung und Lösung, kostenlos.
 - [Schreiben üben A2 und B1: Brief korrigieren, mit Lösung](https://deutsch-mit-dennis.de/ueben/schreiben/): Schreiben für DTZ und telc B1 üben: Fehler im Brief finden, 20 Sätze verbessern, 8 Nachrichten beantworten. Mit Lösungen und Regeln, kostenlos.
 - [telc B2 mündliche Prüfung und DTB B2 Sprechen: Beispiele](https://deutsch-mit-dennis.de/ueben/sprechen/b2/): 24 Sprechaufgaben B2 mit Musterantwort: Beispiele für die mündliche Prüfung telc Deutsch B2 (Teil 1–3) und DTB B2 Sprechen – kostenlos.
 
