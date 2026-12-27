@@ -3,7 +3,7 @@
    LiD-Simulation: Fragen aus window.LID_KATALOG (BAMF-Gesamtfragenkatalog).
    Fortschritt und Antworten bleiben nur im Browser (DM.store.sim). */
 (() => {
-  const V = '20261227a';
+  const V = '20261227m';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const e = s => DM.esc(s);
@@ -369,7 +369,7 @@
       ${testTabs(id)}
       ${id === 'lid' ? '' : `<p class="sim-testno">Du bist bei <b>Test ${testNo(id)} von ${count(base(id))}</b>.${knownTest(id) ? ' Diesen Test hast du schon gemacht.' : ''}</p>`}
       ${infoLink(id)}
-      ${combo ? `<aside class="dm-card sim-combo ${combo.verdict.pass ? 'ok' : 'no'}"><b>Gesamtergebnis (schriftlich + mündlich): ${e(combo.verdict.head)}</b>${combo.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}<small>Aus deiner letzten schriftlichen (${combo.wDate}) und mündlichen Prüfung (${combo.oDate}).</small></aside>` : ''}
+      ${combo ? `<aside class="dm-card sim-combo ${combo.verdict.pass ? 'ok' : combo.verdict.open ? '' : 'no'}"><b>Gesamtergebnis (schriftlich + mündlich): ${e(combo.verdict.head)}</b>${combo.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}<small>Aus deiner letzten schriftlichen (${combo.wDate}) und mündlichen Prüfung (${combo.oDate}).</small></aside>` : ''}
       ${hasPaper(id) ? paperCard(id, ex) : ''}
       ${ruleBox(ex)}
       ${id === 'lid' ? (window.DM && DM.lidLandPicker ? DM.lidLandPicker() : '') : ''}
@@ -378,7 +378,7 @@
         <button type="button" class="dm-btn dm-btn-quiet" id="sim-go">▶ Ganze Prüfung Teil für Teil (${e(m.total)})</button>
         <ol class="sim-steps">${rows}</ol></details>` : ''}
       ${PREP.includes(base(id)) ? `<div class="dm-row sim-start"><a class="dm-btn dm-btn-quiet" href="#vorbereitung/${base(id)}">Gezielte Vorbereitung</a></div>` : ''}
-      ${hist.length ? `<section class="dm-card"><h2>Deine Ergebnisse</h2><ul class="sim-hist">${hist.slice(-6).reverse().map(h => `<li><span>${new Date(h.date).toLocaleDateString('de-DE')}</span><span class="sim-hmode">${e(modeLabel(h.mode || (h.single ? 'single' : 'full')))}${h.noClock ? ' · ohne Uhr' : ''}</span><b>${h.pct} %</b><span>${h.pass === true ? '✓ bestanden' : h.pass === false && (h.mode === 'full' || !h.mode) && !h.single ? '✗ noch nicht bestanden' : ''}</span>${resultHref(id, h) ? `<a class="sim-reslink" href="${resultHref(id, h)}" aria-label="Ergebnis vom ${new Date(h.date).toLocaleDateString('de-DE')} ansehen (${e(modeLabel(h.mode || (h.single ? 'single' : 'full')))})">Ansehen</a>` : ''}</li>`).join('')}</ul></section>` : ''}
+      ${hist.length ? `<section class="dm-card"><h2>Deine Ergebnisse</h2><ul class="sim-hist">${hist.slice(-6).reverse().map(h => `<li><span>${new Date(h.date).toLocaleDateString('de-DE')}</span><span class="sim-hmode">${e(modeLabel(h.mode || (h.single ? 'single' : 'full')))}${h.noClock ? ' · ohne Uhr' : ''}</span><b>${h.pct} %</b><span>${h.pass === true ? '✓ bestanden' : h.pass === false && (h.mode === 'full' || !h.mode) && !h.single ? '✗ noch nicht bestanden' : h.open ? `${h.open.some(k => k === 's' || k === 'schreiben') ? 'Schreiben' : 'Sprechen'} noch nicht bewertet` : ''}</span>${resultHref(id, h) ? `<a class="sim-reslink" href="${resultHref(id, h)}" aria-label="Ergebnis vom ${new Date(h.date).toLocaleDateString('de-DE')} ansehen (${e(modeLabel(h.mode || (h.single ? 'single' : 'full')))})">Ansehen</a>` : ''}</li>`).join('')}</ul></section>` : ''}
       ${id === 'lid' ? (window.LID_QUELLE_HTML || '') + (window.LID_WARUM ? '<p class="dm-small">Erklärungen: Deutsch mit Dennis – nicht vom BAMF.</p>' : '') : '<p class="dm-small">Eigene Übungsaufgaben im Stil der Prüfung – keine offiziellen Aufgaben.</p>'}`, 'sim-page');
     /* Already finished this model test? Offer the next new one first – repeating is still possible. */
     const startOrAsk = (mode, noClock) => {
@@ -680,7 +680,7 @@
       markDone(id, st.mode);
       const r = score(ex, st);
       const hist = store()[id + '_hist'] ||= [];
-      hist.push({ date: st.finished, mode: st.mode, noClock: !!st.noClock, pauses: st.pauses || 0, pct: r.pct, pass: r.verdict ? (r.verdict.pass ?? null) : null, single: st.mode === 'single', sk: skMap(r.sk) });
+      hist.push({ date: st.finished, mode: st.mode, noClock: !!st.noClock, pauses: st.pauses || 0, pct: r.pct, pass: r.verdict ? (r.verdict.pass ?? null) : null, single: st.mode === 'single', sk: skMap(r.sk), ...openMap(r) });
       if (hist.length > 20) hist.splice(0, hist.length - 20);
       save(); clearInterval(timer); cur = null;
       if (st.mode !== 'single' && !handedInEmpty(ex, st)) { try { window.DMKurs?.complete?.('simulation/' + id); } catch { /* the course is optional here */ } }
@@ -937,12 +937,13 @@
     return { got: ok * p.pts, max: its.length * p.pts, rated: true, ok, n: its.length };
   }
   function score(ex, st) {
-    const sk = {}, raw = {};
+    const sk = {}, raw = {}, open = {};   // open: skills with a handed-in text or a speaking part that is not rated yet (DTZ, telc)
     let unrated = 0;
     st.secs.forEach(si => ex.sections[si].parts.forEach((p, pi) => {
       if (!onlyOK(st, pi)) return;
       const r = partScore(p, st);
       if (!r.rated) unrated++;
+      if (!r.rated && /^(dtz|telc)$/.test(ex.rule) && (p.kind === 'speak' || st.paper || words(st.write[p._key]?.text) > 0)) open[p.skill] = true;
       raw[p.skill] ||= { got: 0, max: 0 };
       raw[p.skill].got += r.got; raw[p.skill].max += r.max;
     }));
@@ -956,17 +957,23 @@
     const sum = Object.values(sk).reduce((a, b) => a + b.got, 0), mx = Object.values(sk).reduce((a, b) => a + b.max, 0);
     const pct = mx ? Math.round(sum / mx * 100) : 0;
     const all = Object.keys(ex.skills).every(k => sk[k]);
-    const verdict = st.mode === 'full' || (isBlock(st) && all) ? judge(ex.rule, sk) : isBlock(st) ? judgePart(ex.rule, sk, st.mode) : null;
-    return { sk, pct, verdict, unrated, sum, mx };
+    const verdict = st.mode === 'full' || (isBlock(st) && all) ? judge(ex.rule, sk, open) : isBlock(st) ? judgePart(ex.rule, sk, st.mode, open) : null;
+    return { sk, pct, verdict, unrated, open, sum, mx };
   }
-  function judge(rule, sk) {
-    const g = k => sk[k]?.got || 0;
+  /* A text or a speaking part without a self-rating is "noch nicht bewertet", not failed */
+  const NOTYET = 'noch nicht bewertet', RATE_IT = 'hake unten die Checkliste ab.';
+  const waiting = open => open.schreiben || open.s ? 'deinen Text' : 'dein Sprechen';
+  function judge(rule, sk, open = {}) {
+    const g = k => sk[k]?.got || 0, isOpen = Object.keys(open).length > 0;
     if (rule === 'lid') {
       const n = g('lid');
       return { pass: n >= 15, head: n >= 17 ? 'Bestanden – auch für die Einbürgerung' : n >= 15 ? 'Bestanden (Orientierungskurs)' : 'Noch nicht bestanden', lines: [`${n} von 33 richtig. Bestanden ab 15 richtigen Antworten, für die Einbürgerung ab 17.`] };
     }
     if (rule === 'telc') {
       const w = g('lesen') + g('sb') + g('hoeren') + g('schreiben'), m = g('muendlich');
+      if (isOpen) return { pass: null, open: true, head: `Noch kein Ergebnis: Bewerte zuerst ${waiting(open)}`, lines: [
+        open.schreiben ? `Schriftliche Prüfung: Schreiben ${NOTYET}` : `Schriftliche Prüfung: ${fmt(w)} von 225 Punkten (nötig: 135) ${w >= 135 ? '✓' : '✗'}`,
+        open.muendlich ? `Mündliche Prüfung: ${NOTYET}` : `Mündliche Prüfung: ${fmt(m)} von 75 Punkten (nötig: 45) ${m >= 45 ? '✓' : '✗'}`] };
       const pass = w >= 135 && m >= 45;
       return { pass, head: pass ? 'Bestanden' : 'Noch nicht bestanden', lines: [`Schriftliche Prüfung: ${fmt(w)} von 225 Punkten (nötig: 135) ${w >= 135 ? '✓' : '✗'}`, `Mündliche Prüfung: ${fmt(m)} von 75 Punkten (nötig: 45) ${m >= 45 ? '✓' : '✗'}`] };
     }
@@ -979,6 +986,8 @@
     if (rule === 'dtz') {
       const lv = (v, b1, a2) => v >= b1 ? 'B1' : v >= a2 ? 'A2' : 'unter A2';
       const hl = lv(g('hl'), 33, 20), s = lv(g('s'), 15, 7), m = lv(g('m'), 75, 35);
+      if (isOpen) return { pass: null, open: true, head: `Noch kein Ergebnis: Bewerte zuerst ${waiting(open)}`, lines: [`Hören und Lesen: ${fmt(g('hl'))} von 45 → ${hl}`,
+        `Schreiben: ${open.s ? NOTYET : `${fmt(g('s'))} von 20 → ${s}`}`, `Sprechen: ${open.m ? NOTYET : `${fmt(g('m'))} von 100 → ${m}`}`] };
       const rank = { B1: 2, A2: 1, 'unter A2': 0 };
       // rule since 1 Nov 2026: B1 = speaking B1 + one more part B1 + the third part at least A2
       const b1 = rank[m] === 2 && ((rank[hl] === 2 && rank[s] >= 1) || (rank[s] === 2 && rank[hl] >= 1));
@@ -990,11 +999,12 @@
   }
   const fmt = n => String(Math.round(n * 2) / 2).replace('.', ',');
   /* Ergebnis nur der schriftlichen bzw. mündlichen Prüfung */
-  function judgePart(rule, sk, mode) {
+  function judgePart(rule, sk, mode, open = {}) {
     const g = k => sk[k]?.got || 0, mark = ok => ok ? '✓' : '✗';
     const other = mode === 'written' ? 'mündliche' : 'schriftliche';
     const tail = `Für das Gesamtergebnis mach auch die ${other} Prüfung.`;
     if (rule === 'telc') {
+      if (open.schreiben || open.muendlich) return { pass: null, open: true, head: `Noch kein Ergebnis: Bewerte zuerst ${waiting(open)}`, lines: [`${mode === 'written' ? 'Schreiben' : 'Sprechen'}: ${NOTYET} – ${RATE_IT}`, tail] };
       if (mode === 'written') { const w = g('lesen') + g('sb') + g('hoeren') + g('schreiben'); return { pass: w >= 135, head: w >= 135 ? 'Schriftliche Prüfung bestanden' : 'Schriftliche Prüfung noch nicht bestanden', lines: [`${fmt(w)} von 225 Punkten (nötig: 135) ${mark(w >= 135)}`, tail] }; }
       const m = g('muendlich'); return { pass: m >= 45, head: m >= 45 ? 'Mündliche Prüfung bestanden' : 'Mündliche Prüfung noch nicht bestanden', lines: [`${fmt(m)} von 75 Punkten (nötig: 45) ${mark(m >= 45)}`, tail] };
     }
@@ -1006,11 +1016,14 @@
     }
     if (rule === 'dtz') {
       const lv = (v, b1, a2) => v >= b1 ? 'B1' : v >= a2 ? 'A2' : 'unter A2';
+      if (open.s) { const hl = lv(g('hl'), 33, 20); return { pass: null, open: true, head: `Hören/Lesen: ${hl}. Schreiben: ${NOTYET}`, lines: [`Hören und Lesen: ${fmt(g('hl'))} von 45 → ${hl}`, `Schreiben: ${NOTYET} – ${RATE_IT}`, tail] }; }
+      if (open.m) return { pass: null, open: true, head: `Sprechen: ${NOTYET}`, lines: [`Sprechen: ${NOTYET} – ${RATE_IT}`, tail] };
       if (mode === 'written') { const hl = lv(g('hl'), 33, 20), s = lv(g('s'), 15, 7); return { pass: null, head: `Schriftlich: Hören/Lesen ${hl}, Schreiben ${s}`, lines: [`Hören und Lesen: ${fmt(g('hl'))} von 45 → ${hl}`, `Schreiben: ${fmt(g('s'))} von 20 → ${s}`, 'Für B1 brauchst du Sprechen B1, einen weiteren Teil B1 und im dritten Teil mindestens A2 (seit 1.11.2026). ' + tail] }; }
       const m = lv(g('m'), 75, 35); return { pass: null, head: `Sprechen: ${m}`, lines: [`Sprechen: ${fmt(g('m'))} von 100 → ${m}`, tail] };
     }
     return null;
   }
+  const openMap = r => (Object.keys(r.open).length ? { open: Object.keys(r.open) } : {});
   const skMap = sk => Object.fromEntries(Object.entries(sk).map(([k, v]) => [k, v.got]));
   /* Gesamtergebnis aus der letzten schriftlichen und der letzten mündlichen Prüfung */
   function combined(id, ex) {
@@ -1020,7 +1033,7 @@
     const sk = {};
     for (const [k, v] of Object.entries(ex.skills)) sk[k] = { label: v.label, max: v.max, got: (w.sk[k] ?? 0) + (o.sk[k] ?? 0) };
     const d = h => new Date(h.date).toLocaleDateString('de-DE');
-    return { verdict: judge(ex.rule, sk), wDate: d(w), oDate: d(o) };
+    return { verdict: judge(ex.rule, sk, Object.fromEntries([...(w.open || []), ...(o.open || [])].map(k => [k, true]))), wDate: d(w), oDate: d(o) };
   }
 
   /* Free practice for the weakest rated part (under 60 %): one link, matched to exam and level. Not for LiD. */
@@ -1098,14 +1111,16 @@
     const other = st.mode === 'written' ? 'oral' : 'written';
     const paint = () => {
       const r = score(ex, st);
-      const bars = Object.entries(r.sk).map(([k, v]) => { const pc = v.max ? Math.round(v.got / v.max * 100) : 0; return `<li><span>${e(v.label)}</span><span class="sim-barbg"><i style="width:${pc}%" class="${pc >= 60 ? 'ok' : pc >= 40 ? 'mid' : 'low'}"></i></span><b>${fmt(v.got)} / ${v.max}</b></li>`; }).join('');
-      $('#sim-sum').innerHTML = `${r.verdict ? `<div class="sim-verdict ${r.verdict.pass === true ? 'ok' : r.verdict.pass === false ? 'no' : ''}"><b>${e(r.verdict.head)}</b>${r.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}</div>` : `<div class="sim-verdict"><b>${r.pct} % richtig</b><span>Einzelner Prüfungsteil – für ein Gesamtergebnis mach die schriftliche und die mündliche Prüfung.</span></div>`}
+      const bars = Object.entries(r.sk).map(([k, v]) => { const pc = v.max ? Math.round(v.got / v.max * 100) : 0; return `<li><span>${e(v.label)}</span><span class="sim-barbg"><i style="width:${pc}%" class="${pc >= 60 ? 'ok' : pc >= 40 ? 'mid' : 'low'}"></i></span><b>${r.open[k] ? '–' : fmt(v.got)} / ${v.max}</b></li>`; }).join('');
+      $('#sim-sum').innerHTML = `${r.verdict ? `<div class="sim-verdict ${r.verdict.pass === true ? 'ok' : r.verdict.pass === false ? 'no' : ''}"><b>${e(r.verdict.head)}</b>${r.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}${r.verdict.open ? '<span><button type="button" class="dm-btn" id="sim-ratenow">Jetzt bewerten ↓</button></span>' : ''}</div>` : `<div class="sim-verdict"><b>${r.pct} % richtig</b><span>Einzelner Prüfungsteil – für ein Gesamtergebnis mach die schriftliche und die mündliche Prüfung.</span></div>`}
         <ul class="sim-bars">${bars}</ul>
-        ${r.unrated ? `<p class="sim-hint">✍️ Noch ${r.unrated} Schreib- bzw. Sprechaufgabe${r.unrated === 1 ? '' : 'n'} ohne Bewertung (zählt bis dahin mit 0 Punkten). Bewerte dich unten mit der Checkliste.</p>` : id === 'lid' ? (lidWrong ? `<p class="dm-row"><a class="dm-btn" href="#lid/fehler">🔁 Diese ${lidWrong} Fehler jetzt üben</a></p>` : `<p class="dm-small">${lidOpen ? `${lidOpen === 1 ? 'Eine Frage hast' : `${lidOpen} Fragen hast`} du nicht beantwortet. Ohne Antwort gibt es keinen Punkt.` : 'Keine Fehler – stark!'} Übe weiter im <a href="#lid">LiD-Trainer</a>.</p>`) : '<p class="dm-small">Schreiben und Sprechen hast du selbst bewertet – das ist eine Schätzung. Sei ehrlich streng, dann ist das Ergebnis realistisch.</p>'}`;
-      const hist = store()[id + '_hist']; const h = [...(hist || [])].reverse().find(x => (paper ? /^paper/.test(x.mode || '') : (x.mode || st.mode) === st.mode) && sameRun(x, st)); if (h) { h.pct = r.pct; h.pass = r.verdict ? (r.verdict.pass ?? null) : null; h.sk = skMap(r.sk); h.mode ||= st.mode; }
+        ${r.verdict && r.verdict.open ? '' : r.unrated ? `<p class="sim-hint">✍️ Noch ${r.unrated} Schreib- bzw. Sprechaufgabe${r.unrated === 1 ? '' : 'n'} ohne Bewertung (zählt bis dahin mit 0 Punkten). Bewerte dich unten mit der Checkliste.</p>` : id === 'lid' ? (lidWrong ? `<p class="dm-row"><a class="dm-btn" href="#lid/fehler">🔁 Diese ${lidWrong} Fehler jetzt üben</a></p>` : `<p class="dm-small">${lidOpen ? `${lidOpen === 1 ? 'Eine Frage hast' : `${lidOpen} Fragen hast`} du nicht beantwortet. Ohne Antwort gibt es keinen Punkt.` : 'Keine Fehler – stark!'} Übe weiter im <a href="#lid">LiD-Trainer</a>.</p>`) : '<p class="dm-small">Schreiben und Sprechen hast du selbst bewertet – das ist eine Schätzung. Sei ehrlich streng, dann ist das Ergebnis realistisch.</p>'}`;
+      const now = $('#sim-ratenow');
+      if (now) now.onclick = () => { const box = [...document.querySelectorAll('.sim-review .sim-check')].find(f => !st.rate[f.querySelector('[data-rate]')?.dataset.rate.split('|')[0]]); if (!box) return; const d = box.closest('details'); if (d) d.open = true; box.scrollIntoView({ behavior: 'instant', block: 'center' }); box.querySelector('input').focus({ preventScroll: true }); };
+      const hist = store()[id + '_hist']; const h = [...(hist || [])].reverse().find(x => (paper ? /^paper/.test(x.mode || '') : (x.mode || st.mode) === st.mode) && sameRun(x, st)); if (h) { h.pct = r.pct; h.pass = r.verdict ? (r.verdict.pass ?? null) : null; h.sk = skMap(r.sk); delete h.open; Object.assign(h, openMap(r)); h.mode ||= st.mode; }
       const combo = !paper && isBlock(st) && ex.rule !== 'lid' ? combined(id, ex) : null;
       const other = st.mode === 'written' ? 'oral' : 'written';
-      $('#sim-combo').innerHTML = combo ? `<div class="sim-verdict ${combo.verdict.pass ? 'ok' : 'no'}"><b>Gesamtergebnis: ${e(combo.verdict.head)}</b>${combo.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}<span class="dm-small">Aus deiner letzten schriftlichen (${combo.wDate}) und mündlichen Prüfung (${combo.oDate}).</span></div>` : '';
+      $('#sim-combo').innerHTML = combo ? `<div class="sim-verdict ${combo.verdict.pass ? 'ok' : combo.verdict.open ? '' : 'no'}"><b>Gesamtergebnis: ${e(combo.verdict.head)}</b>${combo.verdict.lines.map(l => `<span>${e(l)}</span>`).join('')}<span class="dm-small">Aus deiner letzten schriftlichen (${combo.wDate}) und mündlichen Prüfung (${combo.oDate}).</span></div>` : '';
       // paid package for the weakest part (table PKG_FOR_WEAK in site.js); not while self-ratings are missing
       $('#sim-pkg').innerHTML = !r.unrated && DM.weakPkgHTML ? DM.weakPkgHTML(base(id), r.sk) : '';
       $('#sim-practice').innerHTML = practiceLink(ex, st, id);
@@ -1357,7 +1372,7 @@
       if (id === 'lid') { st.lidQs = lidSets[draft.lidSet]; st.lidSet = draft.lidSet; }
       const r = score(ex, st);
       const hist = store()[id + '_hist'] ||= [];
-      hist.push({ date: Date.now(), mode: hoer ? 'paper-hoeren' : 'paper', pct: r.pct, pass: r.verdict ? (r.verdict.pass ?? null) : null, sk: skMap(r.sk) });
+      hist.push({ date: Date.now(), mode: hoer ? 'paper-hoeren' : 'paper', pct: r.pct, pass: r.verdict ? (r.verdict.pass ?? null) : null, sk: skMap(r.sk), ...openMap(r) });
       if (hist.length > 20) hist.splice(0, hist.length - 20);
       store()[id + '_paper'] = st; save();
       location.hash = `#simulation/${id}/ergebnis-papier`;

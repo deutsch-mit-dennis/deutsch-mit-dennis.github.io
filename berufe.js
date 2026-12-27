@@ -16,7 +16,9 @@
   const isImg = s => /^[\w-]+\/[\w-]+$/.test(s);
 
   let lang = '';
-  try { const v = localStorage.getItem('dmd.eslang'); if (v && LANG_NAMES[v]) lang = v; } catch {}
+  // looked at again for every page: a site language chosen in the meantime wins, otherwise the choice made here stays
+  let esSeen = '';
+  const readLang = () => { try { const v = localStorage.getItem('dmd.eslang') || ''; if (v === esSeen) return; esSeen = v; if (LANG_NAMES[v]) lang = v; } catch {} };
   let group = 'alle';
   let dlgRun = 0; // id of the current dialogue playback
 
@@ -178,6 +180,7 @@
 
   function render() {
     addCss();
+    readLang();
     const B = DM.berufe;
     DM.page(`${DM.crumbs([['A1', '#niveau/A1'], ['Berufe']])}
       <div class="dm-head"><p class="dm-kicker">A1 · Wortschatz</p><h1>Berufe auf Deutsch – A1</h1><p class="dm-lead bf-lead">${B.list.length} Berufe mit Artikel (der/die) und Plural, Arbeitsort und Beispielsatz. Und die Frage: „Was sind Sie von Beruf?“</p></div>

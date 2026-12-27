@@ -285,6 +285,8 @@
     const a = e.target.closest && e.target.closest('[data-lv-set]');
     if (a && mem.level !== a.dataset.lvSet) { mem.level = a.dataset.lvSet; save(); }
   });
+  // at least one step of the chosen course is done: the level is clear, no hint to the placement test
+  const courseBegun = () => { try { const c = mem.level && DM.kurs && DM.kurs[mem.level] ? levelStart(mem.level).course : null; return !!c && c.done > 0; } catch (e) { return false; } };
   // course progress replaces the tile's second line ("Kurs A1: Schritt 4 von 20"); redrawn after a language change
   function drawLearnTile() {
     const el = $('.dm-tile-learn small'), lv = mem.level; if (!el || !lv || !(DM.kurs && DM.kurs[lv])) return;
@@ -295,24 +297,44 @@
   }
   // link to the 30-day DTZ plan: shows the next day once the learner has ticked one off
   const planText = s => { const d = (s && s.done) || {}; if (!Object.keys(d).length) return 'Neu hier? 30-Tage-Plan'; let n = 1; while (n <= 30 && d[n]) n++; return n > 30 ? '30-Tage-Plan ✓' : `30-Tage-Plan: weiter mit Tag ${n}`; };
-  /* ONE "today" block under the tiles (one button + at most one small link). Priority: due mistakes > 3 daily questions > continue. × hides it until tomorrow. */
+  /* ONE "today" block under the tiles (one button + at most one small link). Priority: started daily questions > due mistakes >
+     due words > 3 daily questions > continue. × hides it until tomorrow. */
   const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  // A0/A1 chosen by the learner: the daily questions are song, article and present tense (mini.js) instead of Leben in Deutschland and Perfekt
+  const firstLevel = () => mem.level === 'A0' || mem.level === 'A1';
+  /* "Weitermachen": the page opened last. A finished lesson leads on to the next open course step of the chosen level,
+     without a level to the next lesson; nothing left = no link. */
+  function continueAt() {
+    const last = mem.last && mem.last.route && mem.last.title ? mem.last : null;
+    const m = last && /^lektion\/([^/]+)/.exec(last.route), st = m && mem.lektion && mem.lektion[m[1]];
+    if (!st || !st.done) return last;
+    if (mem.level) {
+      let c = null; try { c = levelStart(mem.level).course; } catch (e) { c = null; }
+      return c && c.href && !c.allDone && c.title ? { route: c.href.replace(/^#/, ''), title: c.title } : null;
+    }
+    const all = typeof lessons !== 'undefined' ? lessons : [], cur = all.find(l => l.id === m[1]), same = cur ? all.filter(l => l.level === cur.level) : [], nx = same[same.indexOf(cur) + 1];
+    return nx ? { route: 'lektion/' + nx.id, title: nx.title.replace(/\.$/, '') } : null;
+  }
   function homeToday() {
     const t = mem.daily || {}, d = dayKey();
     if (t.hide === d) return '';
     const n = t.d === d ? t.n || 0 : 0;
-    const last = mem.last && mem.last.route && mem.last.title ? mem.last : null;
-    let due = 0; try { const v = window.DMFehler && DMFehler.due ? DMFehler.due() : 0; due = Array.isArray(v) ? v.length : Number(v) || 0; } catch { due = 0; }
+    const last = continueAt();
+    const count = f => { try { const v = f(); return Array.isArray(v) ? v.length : Number(v) || 0; } catch { return 0; } };
+    const due = count(() => window.DMFehler && DMFehler.due ? DMFehler.due() : 0);
+    const words = due ? 0 : count(() => window.DMWoerter && DMWoerter.due ? DMWoerter.due() : 0);
     const contLink = last ? `<a href="#${x(last.route)}"><span aria-hidden="true">↩</span>&nbsp;<span data-i18n="go_cont">Weitermachen</span>:&nbsp;<span lang="de">${x(last.title)}</span></a>` : '';
     const x_ = `<button type="button" class="dm-daily-x" id="dm-daily-x" aria-label="Für heute ausblenden" title="Für heute ausblenden">×</button>`;
-    if (due > 0) {
+    const started = n > 0 && n < 3;
+    if (!started && (due > 0 || words > 0)) {
+      const [href, key, k, de] = due > 0 ? ['#fehler', 'errors_n', due, 'Fehler'] : ['#meine-woerter', words === 1 ? 'words_1' : 'words_n', words, words === 1 ? 'Wort' : 'Wörter'];
       return `<section class="dm-daily" id="dm-daily" aria-label="Heute" data-i18n-dir><div class="dm-daily-top">
-      <a class="dm-daily-go" href="#fehler"><span class="dm-daily-ic" aria-hidden="true">🔁</span><span class="dm-daily-t"><b><span data-i18n="errors_n" data-n="${due}">${due} Fehler wiederholen</span></b></span></a>${x_}</div></section>`
+      <a class="dm-daily-go" href="${href}"><span class="dm-daily-ic" aria-hidden="true">🔁</span><span class="dm-daily-t"><b><span data-i18n="${key}" data-n="${k}">${k} ${de} wiederholen</span></b></span></a>${x_}</div></section>`
         + (contLink ? `<p class="dm-hcont" data-i18n-dir>${contLink}</p>` : '');
     }
     if (n < 3) {
       return `<section class="dm-daily" id="dm-daily" aria-label="3 Fragen für heute" data-i18n-dir><div class="dm-daily-top">
-      <button type="button" class="dm-daily-go" id="dm-daily-go" aria-expanded="false" aria-controls="dm-daily-body"><span class="dm-daily-ic" aria-hidden="true">☀️</span><span class="dm-daily-t"><b data-i18n="daily_h">3 Fragen für heute</b><small data-i18n="daily_s">1 Minute: Lied, Leben in Deutschland, Verben</small></span><span class="dm-daily-n" id="dm-daily-n">${n}/3</span></button>
+      <button type="button" class="dm-daily-go" id="dm-daily-go" aria-expanded="false" aria-controls="dm-daily-body"><span class="dm-daily-ic" aria-hidden="true">☀️</span><span class="dm-daily-t"><b data-i18n="daily_h">3 Fragen für heute</b>${firstLevel() ? '<small data-i18n="daily_s1">1 Minute: Lied, Artikel, Verben</small>' : '<small data-i18n="daily_s">1 Minute: Lied, Leben in Deutschland, Verben</small>'}</span><span class="dm-daily-n" id="dm-daily-n">${n}/3</span></button>
       ${x_}</div>
       <div class="dm-daily-body dd-body" id="dm-daily-body" hidden></div></section>`
         + (contLink ? `<p class="dm-hcont" data-i18n-dir>${contLink}</p>` : '');
@@ -331,7 +353,7 @@
       go.setAttribute('aria-expanded', String(open)); body.hidden = !open;
       if (!open || body.dataset.ready) return;
       body.innerHTML = '<p class="dm-small">Einen Moment …</p>';
-      Promise.all(['mini', 'verben', 'lidk'].map(g => DMLazy.group(g))).then(() => { body.dataset.ready = '1'; DM.daily3(body, num); },
+      Promise.all(['mini', 'verben', firstLevel() ? 'wa1' : 'lidk'].map(g => DMLazy.group(g))).then(() => { body.dataset.ready = '1'; DM.daily3(body, num); },
         () => { body.innerHTML = '<p class="dm-small">Die Fragen konnten nicht geladen werden. Prüfe dein Internet.</p>'; });
     };
   }
@@ -362,7 +384,7 @@
     <nav class="dm-tiles" aria-labelledby="dm-tiles-h" data-i18n-dir><h2 id="dm-tiles-h" class="dm-vh" data-i18n="tiles_h">Was möchtest du machen?</h2><ul>${tiles}</ul></nav>
     <p class="dm-tiles-note" data-i18n-dir><span data-i18n="music_note">„Musik hören“ lädt den Player von Suno. Dabei geht deine IP-Adresse an Suno.</span> 🤖 KI-Musik · <a href="/datenschutz/">Datenschutz</a> · <a href="/lieder/">Alle Lieder</a></p>
     ${homeToday()}
-    ${mem.kurs && mem.kurs.test && mem.kurs.test.level ? '' : `<p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>`}
+    ${(mem.kurs && mem.kurs.test && mem.kurs.test.level) || courseBegun() ? '' : `<p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>`}
     ${langRow()}
     <a class="dm-htrust" href="#ueber-mich"><img src="assets/dennis-112.webp" alt="Dennis Prudnikau" width="56" height="56" loading="lazy"><span>Dennis – Deutschlehrer, DTZ- und telc-Prüfer · <b>Über mich →</b></span></a>
     <p class="small dm-byline">Von <a href="#ueber-mich">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer${homeStand()}</p>
@@ -488,7 +510,7 @@
   }
 
   /* ---------- Lernstand sichern (alles lokal, nichts wird gesendet) ---------- */
-  const SAVE_KEYS = ['dmd.v1', 'dmd.lang', 'dm-challenge', 'dm-spiele', 'dm-tagesmix', 'dm-nid', 'dm-mikula', 'dm-lino', 'dmd.vlang', 'dmd.eslang'];
+  const SAVE_KEYS = ['dmd.v1', 'dmd.lang', 'dm-challenge', 'dm-spiele', 'dm-tagesmix', 'dm-nid', 'dm-mikula', 'dm-lino', 'dmd.vlang', 'dmd.eslang', 'dmd.b1fmt', 'dmd.b2fmt'];
   const b64enc = t => btoa(unescape(encodeURIComponent(t)));
   const b64dec = t => decodeURIComponent(escape(atob(t)));
   function stateBundle() {
@@ -1068,7 +1090,7 @@
             <div class="dm-row"><button class="dm-btn">Prüfen</button><button type="button" class="dm-btn dm-btn-quiet" id="dm-gap-show">Lösungen zeigen</button></div><p id="dm-gap-res" role="status"></p></form>` : ''}
           ${tf ? `<h2>Richtig oder falsch?</h2><p>Lies die Aussagen zum Lied. Sind sie richtig oder falsch?</p><ol class="dm-song-tf">${tf.map((t, k) => `<li data-k="${k}"><p>${x(t[0])}</p><div class="dm-row"><button type="button" class="dm-btn dm-btn-quiet" data-tf="1">richtig</button><button type="button" class="dm-btn dm-btn-quiet" data-tf="0">falsch</button></div><p class="dm-small dm-tf-res" role="status"></p></li>`).join('')}</ol>` : ''}
           ${gram ? `<h2>${x(gram.title)}</h2><p>${x(gram.instruction)}</p><form id="dm-gram" class="dm-gap">${gramItems.map((g, k) => g.task
-            ? `<p>${k + 1}. ${g.ctx ? `${x(g.ctx)} → ` : ''}${g.task.split('___').map((t, j) => x(t) + (j < g.ans.length ? `<input type="text" data-k="${k}" data-j="${j}" aria-label="Aufgabe ${k + 1}, Lücke ${j + 1}" autocomplete="off" spellcheck="false" data-nocheck>` : '')).join('')}${g.hint ? ` <span class="dm-small">(${x(g.hint)})</span>` : ''}</p>`
+            ? `<p>${k + 1}. ${g.ctx ? `${x(g.ctx)} → ` : ''}${g.task.split('___').map((t, j) => x(t) + (j < g.ans.length ? `<input type="text"${(g.ans[j] || '').length > 14 ? ' class="dm-gap-lang"' : ''} data-k="${k}" data-j="${j}" aria-label="Aufgabe ${k + 1}, Lücke ${j + 1}" autocomplete="off" spellcheck="false" data-nocheck>` : '')).join('')}${g.hint ? ` <span class="dm-small">(${x(g.hint)})</span>` : ''}</p>`
             : `<p>${k + 1}. ${x(g.item)}<br><input type="text" class="dm-gram-free" data-k="${k}" aria-label="Aufgabe ${k + 1}: dein Satz" autocomplete="off" spellcheck="false" data-nocheck></p>`).join('')}
             <div class="dm-row"><button class="dm-btn">Prüfen</button><button type="button" class="dm-btn dm-btn-quiet" id="dm-gram-show">Lösungen zeigen</button></div><p id="dm-gram-res" role="status"></p><ol id="dm-gram-sol" class="dm-small" hidden>${gram.solutions.map(t => `<li>${x(t)}</li>`).join('')}</ol></form>` : ''}
         </section>
@@ -1607,7 +1629,7 @@
   function materials(cat, lvl) {
     const C = DM.materialCats, all = DM.materials || [];
     if (!C[cat]) cat = 'alle';
-    if (!LEVELS.includes(lvl)) lvl = 'alle';
+    if (!LEVELS.includes(lvl) && lvl !== 'C1') lvl = 'alle';
     const size = kb => kb >= 1024 ? (kb / 1024).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB' : kb + ' KB';
     page(`${crumbs([['Materialien']])}
       <div class="dm-head"><h1>Materialien</h1><p class="dm-lead">Arbeitsblätter, Wortlisten und ganze Unterrichtsstunden von Dennis als PDF – jede Stunde mit Regeln, Beispielen, Übungen und Lösungen. Zum Ausdrucken und Üben – kostenlos.</p></div>
@@ -1615,7 +1637,7 @@
         <nav class="dm-tabs dm-tabs-small" aria-label="Thema">${[['alle', 'Alle']].concat(Object.entries(C)).map(([k, t]) => `<a href="#material/${k}/${lvl}" ${k === cat ? 'aria-current="page"' : ''}><b>${t}</b><small>${k === 'alle' ? all.length : all.filter(m => m.cat === k).length}</small></a>`).join('')}</nav>
       </div>
       <div class="dm-filter">
-        <nav class="dm-tabs dm-tabs-small" aria-label="Niveau">${['alle', 'A1', 'A2', 'B1', 'B2'].map(k => `<a href="#material/${cat}/${k}" ${k === lvl ? 'aria-current="page"' : ''}><b>${k === 'alle' ? 'Alle Niveaus' : k}</b></a>`).join('')}</nav>
+        <nav class="dm-tabs dm-tabs-small" aria-label="Niveau">${['alle', 'A1', 'A2', 'B1', 'B2', ...(lvl === 'C1' ? ['C1'] : [])].map(k => `<a href="#material/${cat}/${k}" ${k === lvl ? 'aria-current="page"' : ''}><b>${k === 'alle' ? 'Alle Niveaus' : k}</b></a>`).join('')}</nav>
         <label class="dm-search"><span class="dm-sr">Material suchen</span><input type="search" id="dm-mq" placeholder="Suchen, z. B. Dativ, Uhrzeit, Brief …"></label>
       </div>
       <p id="dm-mcount" class="dm-small" role="status"></p>

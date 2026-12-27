@@ -739,6 +739,28 @@
     });
   }
 
+  /* help language chosen: the picture-card steps get their translated title as a small second line (topic.i18n in
+     erste-schritte-data.js, lazy.js group "erste"). Steps without a translation stay German. */
+  function stepTitles() {
+    const l = lang(),
+      els = [...document.querySelectorAll("[data-ku-es]")];
+    if (l === "de" || !els.length || !window.DMLazy) return;
+    window.DMLazy.group("erste").then(
+      () => {
+        const topics = (DM.ersteSchritte && DM.ersteSchritte.topics) || [];
+        els.forEach((el) => {
+          const tp = topics.find((x) => x.id === el.dataset.kuEs),
+            txt = tp && tp.i18n && tp.i18n[l] && tp.i18n[l].title;
+          if (!txt || lang() !== l) return;
+          el.outerHTML = `<small class="ku-tr" lang="${l}" dir="auto">${esc(txt)}</small>`;
+        });
+      },
+      () => {
+        /* offline: the German titles are enough */
+      },
+    );
+  }
+
   function course(lv) {
     const c = DM.kurs[lv],
       f = flat(lv),
@@ -770,9 +792,10 @@
             .map((s) => {
               const d = isDone(s),
                 isNext = nx === s;
+              const es = /^#erste-schritte\/([\w-]+)/.exec(s.href);
               return `<li class="${d ? "is-done" : ""}${isNext ? " is-next" : ""}">
               <a class="ku-step" href="${esc(s.href)}"${isNext ? ' aria-current="step"' : ""}><span class="ku-no">${d ? '<span aria-hidden="true">✓</span><span class="dm-sr">erledigt: </span>' : s.no}</span>
-                <span class="ku-step-body"><b>${shy(esc(s.t))}</b><span class="ku-meta"><span class="dm-tag">${esc(s.kind)}</span> ${dur(s.min)}</span></span></a>
+                <span class="ku-step-body"><b>${shy(esc(s.t))}</b>${es ? `<span data-ku-es="${esc(es[1])}" hidden></span>` : ""}<span class="ku-meta"><span class="dm-tag">${esc(s.kind)}</span> ${dur(s.min)}</span></span></a>
               <button type="button" class="ku-tog" data-ku-key="${esc(s.key)}" aria-pressed="${d}" aria-label="${esc(s.t)}: ${d ? "erledigt" : "nicht erledigt"} – tippen zum Ändern">${d ? "✓ " + esc(t("done", null, "de")) : esc(t("notdone", null, "de"))}</button></li>`;
             })
             .join("")}</ol></details>`;
@@ -783,6 +806,7 @@
       <p class="ku-allmat"><a class="dm-btn dm-btn-quiet" href="#niveau/${lv}"><span aria-hidden="true">📚</span> ${esc(allMat(lv))}</a></p>
       <p class="ku-foot"><a class="dm-btn dm-btn-quiet ku-bi" href="#kurs"><span>${bi("other")}</span></a>${exams.length && nx ? exams.map(([lab, href]) => `<a class="dm-btn dm-btn-quiet" href="${href}">${esc(lab)}</a>`).join("") : ""}</p>`);
     tsWire(lv);
+    stepTitles();
     document.querySelectorAll("[data-ku-key]").forEach((b) => {
       b.onclick = () => {
         const k = b.dataset.kuKey,
@@ -1006,19 +1030,7 @@
     const it = ITEMS[T.i],
       ok = pick === it.a;
     T.ans.push(ok);
-    if (!ok) {
-      try {
-        window.DMFehler &&
-          DMFehler.add({
-            q: (it.text ? it.text + " – " : "") + it.q,
-            a: it.o[it.a],
-            src: "Einstufungstest",
-            level: it.lv,
-          });
-      } catch {
-        /* notebook is optional */
-      }
-    }
+    // wrong answers do not go into the mistakes notebook: the test only finds the level
     const missed = T.ans.filter((v, i) => !v && ITEMS[i].lv === it.lv).length;
     T.i++;
     T.pick = null;

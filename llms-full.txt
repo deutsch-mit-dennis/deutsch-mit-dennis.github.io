@@ -682,7 +682,7 @@ Automatisch aus der Sitemap erzeugt (736 Seiten, dazu 180 Arbeitsblätter als PD
 - [Relativsätze und Relativpronomen: Übungen B1](https://deutsch-mit-dennis.de/grammatik/b1-relativsatz/): Relativsätze B1: Ein Relativsatz erklärt ein Nomen genauer. 18 Übungen mit Lösungen, kostenlos.
 - [Um … zu oder damit? Ziele ausdrücken B1: Übungen](https://deutsch-mit-dennis.de/grammatik/b1-um-zu-damit/): Um … zu oder damit? Ziele ausdrücken B1: Wozu? Mit um … zu und damit nennst du ein Ziel. 18 Übungen mit Lösungen, kostenlos.
 - [Verben mit Präposition B1: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/b1-verben-praepositionen/): Verben mit Präposition B1: kostenlos erklärt, mit 18 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen.
-- [Indirekte Rede B2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/b2-indirekte-rede/): Indirekte Rede B2: Du gibst wieder, was eine andere Person gesagt hat – neutral, ohne eigene Meinung. 20 Übungen mit Lösungen, kostenlos.
+- [Indirekte Rede mit Konjunktiv I (B2): Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/b2-indirekte-rede/): Konjunktiv I in der indirekten Rede: Er sagt, er habe keine Zeit. Formen, Beispiele und typische Fehler. 20 Übungen mit Lösungen, kostenlos.
 - [Nominalisierung B2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/b2-nominalisierung/): Nominalisierung: weil es regnet → wegen des Regens. Tabelle mit Präpositionen, typische Fehler und 20 Übungen mit Lösungen. B2, kostenlos.
 - [Partizipialattribute B2: Übungen mit Lösungen](https://deutsch-mit-dennis.de/grammatik/b2-partizipialattribute/): Partizipialattribute B2: Ein Partizip kann wie ein Adjektiv vor dem Nomen stehen und einen Relativsatz ersetzen. 20 Übungen mit Lösungen, kostenlos.
 - [Passiv mit Modalverb und Passiversatz B2: Übungen](https://deutsch-mit-dennis.de/grammatik/b2-passiv-modalverb/): Passiv mit Modalverb und Passiversatz B2: kostenlos erklärt, mit 20 Übungen (Auswahl, Lücken, Sätze bilden) und Lösungen.
@@ -713,8 +713,8 @@ Automatisch aus der Sitemap erzeugt (736 Seiten, dazu 180 Arbeitsblätter als PD
 
 ### Kurse A0–B2
 - [Deutschkurs A0 online kostenlos – 19 Schritte](https://deutsch-mit-dennis.de/kurs/a0/): Kostenloser Online-Deutschkurs A0 (Der Anfang): 19 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
-- [Deutschkurs A1 online kostenlos – 38 Schritte](https://deutsch-mit-dennis.de/kurs/a1/): Kostenloser Online-Deutschkurs A1 (Erste Sätze): 38 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
-- [Deutschkurs A2 online kostenlos – 36 Schritte](https://deutsch-mit-dennis.de/kurs/a2/): Kostenloser Online-Deutschkurs A2 (Alltag): 36 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
+- [Deutschkurs A1 online kostenlos – 39 Schritte](https://deutsch-mit-dennis.de/kurs/a1/): Kostenloser Online-Deutschkurs A1 (Erste Sätze): 39 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
+- [Deutschkurs A2 online kostenlos – 37 Schritte](https://deutsch-mit-dennis.de/kurs/a2/): Kostenloser Online-Deutschkurs A2 (Alltag): 37 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
 - [Deutschkurs B1 online kostenlos – 35 Schritte](https://deutsch-mit-dennis.de/kurs/b1/): Kostenloser Online-Deutschkurs B1 (Gespräche): 35 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
 - [Deutschkurs B2 online kostenlos – 29 Schritte](https://deutsch-mit-dennis.de/kurs/b2/): Kostenloser Online-Deutschkurs B2 (Beruf): 29 Schritte mit Lektionen, Grammatik, Hören, Lesen und Wiederholung.
 - [Deutschkurs online kostenlos: A0, A1, A2, B1, B2](https://deutsch-mit-dennis.de/kurs/): Kostenlose Online-Deutschkurse von A0 bis B2 mit fester Reihenfolge: Lektionen, Grammatik, Hören, Lesen, Sprechen und Prüfungstraining. Ohne Anmeldung.
@@ -1305,7 +1305,7 @@ Automatisch aus der Sitemap erzeugt (736 Seiten, dazu 180 Arbeitsblätter als PD
 ### Lernspiele
 - [Formulare ausfüllen üben: Formular-Profi](https://deutsch-mit-dennis.de/spiele/alltag-formular/): Sortierspiel: Angaben und Abkürzungen in den richtigen Korb steuern – PLZ, Familienstand, z. Hd. … Lernspiel A2–B1: kostenlos, ohne Anmeldung.
 - [Wortschatz Alltag üben: Wort-Sprint Alltag](https://deutsch-mit-dennis.de/spiele/alltag-sprint/): Hau den Maulwurf: Das passende Wort taucht auf – schnell antippen! Fünf Alltagsthemen. Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
-- [Orte auf Deutsch üben: Wo bin ich? – Deutsch mit Dennis](https://deutsch-mit-dennis.de/spiele/alltag-wo/): Fangspiel: Du hörst oder liest einen Satz – fang den richtigen Ort mit dem Korb! Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy.
+- [Orte auf Deutsch üben: Wo bin ich? – Deutsch mit Dennis](https://deutsch-mit-dennis.de/spiele/alltag-wo/): Fangspiel: Du hörst oder liest einen Satz – fang den richtigen Ort! Lernspiel A2–B1: kostenlos, ohne Anmeldung, auch auf dem Handy und am Computer.
 - [Der, die, das üben: Artikel-Spiel A1–B1](https://deutsch-mit-dennis.de/spiele/artikel/): 60 Sekunden: Wisch die Karte zum richtigen Artikel. Mit Combo-Punkten! Lernspiel A1–B1: kostenlos, ohne Anmeldung, auch auf dem Handy und am Computer.
 - [Wortschatz Beruf üben: Wort-Sortierer Beruf](https://deutsch-mit-dennis.de/spiele/b1-bereiche/): Sortierspiel: Gabelstapler, Übergabe, Wiedervorlage … – ab in den richtigen Arbeitsbereich! Lernspiel A2–B1 Beruf: kostenlos, ohne Anmeldung.
 - [Formelle E-Mail schreiben üben: Formell oder locker?](https://deutsch-mit-dennis.de/spiele/b1-stil/): Sortierspiel: Gehört der Satz in die E-Mail an den Kunden oder in den Team-Chat? Lernspiel B1–B2 Beruf: kostenlos, ohne Anmeldung, auch auf dem Handy.

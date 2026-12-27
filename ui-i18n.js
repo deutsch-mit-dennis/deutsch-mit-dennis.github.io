@@ -547,6 +547,8 @@
         try {
           localStorage.setItem("dmd.eslang", H.get());
         } catch (_) {}
+        // word translations in the lessons follow the site language, too (vocab.js); a later choice there stays valid
+        if (typeof vlangFollow === "function") vlangFollow(H.get());
       }
       refresh();
     };

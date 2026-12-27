@@ -9,6 +9,8 @@ const vlangAuto=()=>{try{let v=localStorage.getItem('dmd.vlang')||localStorage.g
 let vocabLanguage=vlangAuto(),vlangByHand=false;
 // the help language may be chosen after this file has run (first visit): read it again before a page is drawn
 const vlangSync=()=>{if(!vlangByHand)vocabLanguage=vlangAuto();return vocabLanguage;};
+// the learner has just chosen this language for the whole site: use it for the words, too
+const vlangFollow=l=>{if(!vocabLanguages[l])return;try{localStorage.setItem('dmd.vlang',l);}catch{}vocabLanguage=l;vlangByHand=false;};
 let vb1State=0;function loadVB1(){if(vb1State)return;vb1State=1;const s=document.createElement('script');s.src='vocab-b1.js?v=20261220a';s.onload=()=>{vb1State=2;try{route();}catch{}};s.onerror=()=>{vb1State=0;};document.head.appendChild(s);}
 const vlangSelect=l=>lowLevel(l)?`<label class="v-language">Wortübersetzung <select id="v-language">${Object.entries(vocabLanguages).map(([k,v])=>`<option value="${k}" ${k===vocabLanguage?'selected':''}>${v}</option>`).join('')}</select></label>`:`<label class="v-language">Hilfe-Übersetzung <select id="v-language">${Object.entries(vocabLanguages).filter(([k])=>k!=='zh').map(([k,v])=>`<option value="${k}" ${k===vocabLanguage?'selected':''}>${v}</option>`).join('')}</select></label><p class="muted">Ab B1: zuerst auf Deutsch verstehen – die Übersetzung kannst du bei Bedarf aufklappen.</p>`;
 const vtrHigh=(l,w)=>{if(lowLevel(l)||vocabLanguage==='de')return '';const t=wordTranslations[w.key]?.[vocabLanguage];if(!t){if(vb1State!==2)loadVB1();return '';}return `<details class="v-tr-more"><summary>Übersetzung zeigen</summary><p class="v-translation" lang="${vocabLanguage}" dir="${['ar','fa'].includes(vocabLanguage)?'rtl':'ltr'}">${esc(t)}</p></details>`;};

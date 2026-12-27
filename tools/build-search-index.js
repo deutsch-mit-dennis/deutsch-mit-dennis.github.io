@@ -8,7 +8,7 @@ const cut = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') +
 
 const c = { console: { log() {} } };
 c.window = c; c.DM = {}; vm.createContext(c);
-for (const f of ['site-data.js', 'b2-woerter-data.js', 'b1-woerter-data.js', 'dtz-woerter-data.js', 'a1-woerter-data.js', 'c1-woerter-data.js', 'verben-data.js']) vm.runInContext(read(f), c, { filename: f });
+for (const f of ['site-data.js', 'b2-woerter-data.js', 'b1-woerter-data.js', 'dtz-woerter-data.js', 'a1-woerter-data.js', 'c1-woerter-data.js', 'verben-data.js', 'lieder-data.js']) vm.runInContext(read(f), c, { filename: f });
 const DM = c.DM;
 
 // readable pages that have a richer twin inside the app: link straight to the app route
@@ -21,6 +21,8 @@ const url = p => { for (const [re, to] of APP) if (re.test(p)) return p.replace(
 const KIND = { niveau: 'kurs', 'dtz-schreiben': 'brief', pruefungsinfo: 'pruefung', vorbereitung: 'pruefung', lernpakete: 'pruefung', diktat: 'ueben', verben: 'ueben', berufe: 'ueben', 'beruf-b2': 'ueben', laute: 'ueben', bild: 'ueben', fehlerheft: 'ueben', einstufungstest: 'kurs', lektionen: 'lektion' };
 const kind = p => { const k = p.split('/')[0]; return /woerter$/.test(k) ? 'wort' : /30-tage$/.test(k) ? 'pruefung' : KIND[k] || k; };
 
+// songs: the grammar topic is what people search for (lieder-data.js), so it stands first in the description
+const songs = new Map((DM.songs || []).map(s => [s.id, s]));
 const pages = [], seen = new Set();
 for (const loc of read('sitemap.xml').match(/<loc>[^<]+/g)) {
   const p = decodeURIComponent(loc.slice(5).replace(/^https?:\/\/[^/]+\//, '')).replace(/\/$/, '');
@@ -30,7 +32,8 @@ for (const loc of read('sitemap.xml').match(/<loc>[^<]+/g)) {
   const u = url(p);
   if (!t || seen.has(u)) continue;
   seen.add(u);
-  pages.push([t, cut(d, 120), u, kind(p)]);
+  const sg = songs.get(p.replace(/^lieder\//, ''));
+  pages.push([t, cut(sg && sg.grammar ? `Grammatik: ${sg.grammar.replace(/\.$/, '')}. ${d}` : d, 120), u, kind(p)]);
 }
 for (const m of DM.materials || []) if (fs.existsSync(path.join(ROOT, m.file))) pages.push([m.title, cut(`${m.level} · ${m.desc}${m.topics ? ' ' + m.topics.join(', ') : ''}`, 150), m.file, 'material']);
 for (const e of [['Diktat üben A1–B2', 'Satz hören und schreiben, mit sofortiger Kontrolle.', '#diktat', 'ueben'], ['Unregelmäßige Verben: Liste und Quiz', 'Präsens, Präteritum, Perfekt und Beispielsatz.', '#verben', 'ueben'], ['Einstufungstest', 'In 5 Minuten dein Niveau finden.', '#einstufung', 'kurs'], ['Mein Kurs A0–B2', 'Schritt für Schritt Deutsch lernen.', '#kurs', 'kurs']]) if (!seen.has(e[2])) pages.push(e);

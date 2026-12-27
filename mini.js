@@ -2,7 +2,7 @@
    - DM.routes.satzpuzzle  (#satzpuzzle, #satzpuzzle/<A1|A2|B1|B2>): a sentence from a song, a listening text or the
      course diary, cut into 3–4 blocks – tap them in the right order. 5 sentences per round.
    - DM.daily3(box): "3 Fragen für heute" on the start page – one song gap, one Leben-in-Deutschland question, one
-     verb form. The same 3 questions for everybody on one day (seeded by the date). Needs the groups verben + lidk too.
+     verb form (A0/A1 chosen: article and present tense, needs the group wa1 instead of lidk). The same 3 questions for everybody on one day (seeded by the date). Needs the groups verben + lidk too.
    Progress: DM.store.daily = { d: 'YYYY-MM-DD', n: answered, ok: right, hide: 'YYYY-MM-DD' }, DM.store.puzzle = { ok: n }.
    The CSS is injected from here (no change to the core CSS bundles). */
 (function () {
@@ -123,11 +123,35 @@
   const seed = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
   const pick = (arr, s) => (arr.length ? arr[s % arr.length] : null);
   const bare = (s) => String(s || "").replace(/ \(.*?\)/g, "");
+  /* A0/A1 chosen by the learner: article of an A1 noun (DM.woerter.a1) and present tense (er/sie) instead of
+     Leben in Deutschland and Perfekt */
+  const first = () => store().level === "A0" || store().level === "A1";
+  function firstQuestions(d) {
+    const out = [], nouns = [], arts = {};
+    ((DM.woerter && DM.woerter.a1 && DM.woerter.a1.themes) || []).forEach((t) => t.words.forEach((w) => {
+      const m = w.k === "N" && !/nur Plural/i.test(w.f || "") && /^(der|die|das) ([^\s,/()]+)$/.exec(w.w);
+      if (!m) return;
+      (arts[m[2]] = arts[m[2]] || new Set()).add(m[1]);
+      nouns.push({ art: m[1], w: m[2], ex: w.b || "" });
+    }));
+    const n = pick(nouns.filter((o) => arts[o.w].size === 1), seed("art" + d));
+    if (n) out.push({ kind: "article", n, sol: n.art, opts: ["der", "die", "das"] });
+    // stem as in "wohnen" -> wohne; separable, reflexive and modal verbs are left out
+    const RARE = /^(dürfen|können|müssen|sollen|wollen|mögen|heißen|werden|sein|haben|wissen)$/;
+    const vs = (DM.verben || []).filter((v) => v.level === "A1" && /^[a-zäöüß]+en$/.test(v.inf) && !RARE.test(v.inf) && /^[a-zäöüß]+t$/.test(bare(v.pr)));
+    const v = pick(vs, seed("verb" + d));
+    if (v) {
+      const sol = bare(v.pr), opts = [...new Set([sol, v.inf, v.inf.replace(/n$/, "")])];
+      out.push({ kind: "praes", v, sol, opts: opts.sort((a, b) => seed(d + a) - seed(d + b)) });
+    }
+    return out;
+  }
   function questions() {
     const d = today(), lv = myLevel(), s = seed(d + lv), out = [];
     const gaps = ((DM.mini && DM.mini.gaps) || []).filter((g) => (lv === "B2" ? ["B2", "C1"] : [lv]).includes(g[0]));
     const g = pick(gaps.length ? gaps : (DM.mini && DM.mini.gaps) || [], s);
     if (g) out.push({ kind: "song", g });
+    if (first()) return out.concat(firstQuestions(d));
     const lid = (window.LID_KATALOG || []).filter((q) => !(q.img && q.img.length) && q.q.length < 140);
     const q = pick(lid, seed("lid" + d));
     if (q) out.push({ kind: "lid", q });
@@ -192,17 +216,21 @@
           if (answered) return;
           const i = Number(b.dataset.i), ok = i === q.s;
           box.querySelectorAll(".dd-opt").forEach((o, j) => { o.disabled = true; if (j === q.s) o.classList.add("is-right"); else if (j === i) o.classList.add("is-wrong"); });
-          finish(ok, `<p class="szp-res ${ok ? "good" : "bad"}">${ok ? "✓ Richtig!" : "Leider falsch. Die richtige Antwort ist grün."}</p><p class="dm-small"><a href="#lid">Alle Fragen üben →</a></p>`, { q: q.q, a: q.a[q.s], opts: q.a });
+          finish(ok, `<p class="szp-res ${ok ? "good" : "bad"}">${ok ? "✓ Richtig!" : "Leider falsch. Die richtige Antwort ist grün."}</p><p class="dm-small"><a href="#lid">Alle Fragen üben →</a></p>`, { q: q.q, a: q.a[q.s], opts: q.a, level: "LiD" });
         }));
       } else {
-        const v = it.v;
-        box.innerHTML = `${top}<p class="dd-kind">🔤 Verbform</p><p class="dd-q" lang="de">Perfekt von <b>${x(v.inf)}</b>: er/sie …</p>
+        const v = it.v, art = it.kind === "article", praes = it.kind === "praes";
+        const ask = art ? `… ${x(it.n.w)}` : `${praes ? "Präsens" : "Perfekt"} von <b>${x(v.inf)}</b>: er/sie …`;
+        const right = art ? `${it.sol} ${it.n.w}` : it.sol;
+        const rec = art ? { q: "Der, die oder das? ___ " + it.n.w, a: right, opts: it.opts.map((o) => o + " " + it.n.w), level: "A1" }
+          : { q: (praes ? "Präsens von " : "Perfekt von ") + v.inf + ": er/sie …", a: it.sol, opts: it.opts, ...(praes ? { level: "A1" } : {}) };
+        box.innerHTML = `${top}<p class="dd-kind">${art ? "🏷️ der, die oder das?" : "🔤 Verbform"}</p><p class="dd-q" lang="de">${ask}</p>
           <div class="dd-opts" lang="de">${it.opts.map((o) => `<button type="button" class="dd-opt" data-o="${x(o)}">${x(o)}</button>`).join("")}</div><div class="dd-fb" role="status"></div>`;
         box.querySelectorAll(".dd-opt").forEach((b) => (b.onclick = () => {
           if (answered) return;
           const ok = b.dataset.o === it.sol;
           box.querySelectorAll(".dd-opt").forEach((o) => { o.disabled = true; if (o.dataset.o === it.sol) o.classList.add("is-right"); else if (o === b) o.classList.add("is-wrong"); });
-          finish(ok, `<p class="szp-res ${ok ? "good" : "bad"}">${ok ? "✓ Richtig!" : `Richtig ist: „${x(it.sol)}“`}</p><p class="dm-small" lang="de">${x(v.ex)}</p><p class="dm-small"><a href="#verben">Alle Verben →</a></p>`, { q: "Perfekt von " + v.inf + ": er/sie …", a: it.sol, opts: it.opts });
+          finish(ok, `<p class="szp-res ${ok ? "good" : "bad"}">${ok ? "✓ Richtig!" : `Richtig ist: „${x(right)}“`}</p><p class="dm-small" lang="de">${x(art ? it.n.ex : v.ex)}</p><p class="dm-small">${art ? '<a href="#a1-woerter">Alle A1-Wörter →</a>' : '<a href="#verben">Alle Verben →</a>'}</p>`, rec);
         }));
       }
     };
@@ -210,4 +238,5 @@
   }
   DM.daily3 = daily3;
   DM.daily3Count = () => questions().length;
+  DM.daily3Questions = questions; // for tools/qa/features.py
 })();

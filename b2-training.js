@@ -109,7 +109,27 @@
       };
       gaps.forEach((g) => g.addEventListener("change", sync));
     }
+    /* wrongly answered gaps for "Meine Fehler" (only after a tap); empty gaps stay out */
+    const given = (i) => { const g = gaps.find((e) => +e.dataset.n === i + 1); return !g || g.value === "" ? null : +g.value; };
+    // words of the bank without their letter: "k) Studie" -> "Studie"
+    const bare = (o) => (bank ? String(o).replace(/^[a-z]\)\s*/, "") : o);
+    const solOf = (it) => bare((bank ? part.opts : it.opts)[it.a]);
+    let answers = [];   // as they were when "Prüfen" was tapped
+    const wrongNow = () => part.items.map((it, i) => i).filter((i) => answers[i] !== null && answers[i] !== part.items[i].a);
+    const noteFor = (i) => {
+      const it = part.items[i], sol = solOf(it), src = part.material.find((m) => m.t.includes(`{${i + 1}}`));
+      // the sentence with this gap; the other gaps in it are filled with their solutions
+      const full = (src ? src.t : `{${i + 1}}`).replace(/\{(\d+)\}/g, (m, n, at, all) => {
+        if (+n === i + 1) return "\u0001";
+        const w = part.items[n - 1] ? solOf(part.items[n - 1]) : m;
+        return /(^|[.!?]\s+)$/.test(all.slice(0, at)) ? w.charAt(0).toUpperCase() + w.slice(1) : w;   // first word of a sentence
+      });
+      const sent = full.split(/(?<=[^\s.\d][^\s.][.!?])\s+(?=[\p{Lu}„\u0001])|\n+/u).find((s) => s.includes("\u0001")) || full;
+      const more = bank ? [part.opts[answers[i]], ...part.opts.filter((o, k) => k !== it.a && k !== answers[i])].slice(0, 2).map(bare) : [];
+      return { q: sent.replace("\u0001", "…").trim(), a: sol, opts: bank ? [sol, ...more].sort((a, b) => a.localeCompare(b, "de")) : it.opts, hint: it.why || "", src: "Sprachbausteine: " + set.title, level: "B2" };
+    };
     $("#b2t-check").onclick = () => {
+      answers = part.items.map((it, i) => given(i));
       let ok = 0;
       const rows = part.items.map((it, i) => {
         const g = gaps.find((e) => +e.dataset.n === i + 1),
@@ -128,7 +148,14 @@
         save();
       }
       $("#b2t-result").innerHTML =
-        `<section class="b2t-res-box"><h2>${ok} von ${part.items.length} richtig (${pct} %)</h2><p>${pct >= 80 ? "Sehr gut – das ist Prüfungsniveau." : pct >= 60 ? "Gut. Lies die Erklärungen zu den Fehlern und mach den Teil morgen noch einmal." : "Lies zuerst die Erklärungen. Wiederhole dann den Teil – in der Prüfung brauchst du ca. 60 %."}</p><ol class="b2t-sol">${rows.join("")}</ol></section>`;
+        `<section class="b2t-res-box"><h2>${ok} von ${part.items.length} richtig (${pct} %)</h2><p>${pct >= 80 ? "Sehr gut – das ist Prüfungsniveau." : pct >= 60 ? "Gut. Lies die Erklärungen zu den Fehlern und mach den Teil morgen noch einmal." : "Lies zuerst die Erklärungen. Wiederhole dann den Teil – in der Prüfung brauchst du ca. 60 %."}</p><ol class="b2t-sol">${rows.join("")}</ol>${wrongNow().length && window.DMFehler ? '<p><button type="button" class="dm-btn dm-btn-quiet" id="b2t-heft">Fehler ins Fehlerheft</button></p>' : ""}</section>`;
+      const heft = $("#b2t-heft");
+      if (heft)
+        heft.onclick = () => {
+          wrongNow().forEach((i) => DMFehler.add(noteFor(i)));
+          heft.disabled = true;
+          heft.textContent = "Im Fehlerheft ✓";
+        };
       if (pct >= 80 && DM.celebrate)
         try {
           DM.celebrate();

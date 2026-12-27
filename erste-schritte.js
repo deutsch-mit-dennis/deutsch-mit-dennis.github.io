@@ -574,7 +574,21 @@
     wrap.addEventListener("click", mark);
     wrap.addEventListener("auxclick", mark);
   }
+  /* C1: no course and no practice exam, only a short page with the material there is. All numbers are counted from the data.
+     The chosen level of the learner (mem.level) stays as it is. */
+  function c1Page() {
+    const wait = Promise.all(["lieder", "wc1"].map((g) => window.DMLazy.group(g)));
+    return wait.then(() => {
+      const songs = (DM.songs || []).filter((s) => s.level === "C1").length;
+      const books = ((DM.lesebuch || {}).books || []).filter((b) => b.level === "C1").length;
+      const words = (((DM.woerter || {}).c1 || {}).themes || []).reduce((n, t) => n + t.words.length, 0);
+      DM.page(`${DM.crumbs([["Niveau C1"]])}
+      <div class="dm-head"><h1>C1: Lesen, Lieder, Wörter</h1><p class="dm-lead">Für C1 gibt es hier keinen Kurs und keine Probeprüfung, aber Material zum Weiterlernen.</p></div>
+      <ul class="es-links">${tile("/lesen/", "📚", `${books} Lesebücher mit Übungen`, "Holunderhof 7 · Café Komma · Fundbüro Gleis 9")}${tile("#lieder/C1", "🎵", `${songs} Lieder mit Text und Aufgaben`, "Mit Lösungen und PDF")}${tile("#c1-woerter", "🗂️", `${words} Wörter und Wendungen`, "Karteikarten · Erklärung auf Deutsch")}${tile("#grammatik", "🧩", "Grammatik zum Auffrischen (B2)", "Regeln, Beispiele, Übungen")}</ul>`);
+    });
+  }
   function levelPage(lv) {
+    if (lv === "C1") return c1Page();
     if (!LV_NAME[lv]) lv = "A1";
     mem.level = lv;
     if (FMTS[lv]) fmtLv = lv;
@@ -670,7 +684,7 @@
           "Wortschatz",
           [
             ...(["A1", "A2", "B1", "B2"].includes(lv) ? [tile("#spiele/karteikarten/" + lv.toLowerCase(), "🃏", `▶ Wörter wischen ${lv} – als Wischspiel üben`, "Karteikarten mit Wiederholung · gleicher Stand wie die Wörter-Seiten")] : []),
-            ...(lv === "B2" ? [tile("#b2-woerter", "🗂️", "B2-Wörter nach Prüfungsthemen – Karteikarten", "8 Themen · Wort, Artikel, Plural, Beispielsatz"), tile("#c1-woerter", "🗂️", "Weiter mit C1: C1-Wörter nach Themen – Karteikarten", "8 Themen · Erklärung auf Deutsch, Beispielsatz")] : []),
+            ...(lv === "B2" ? [tile("#b2-woerter", "🗂️", "B2-Wörter nach Prüfungsthemen – Karteikarten", "8 Themen · Wort, Artikel, Plural, Beispielsatz"), tile("#niveau/C1", "🚀", "Weiter mit C1: Lesen, Lieder, Wörter", "Material zum Weiterlernen")] : []),
             ...(lv === "B1" ? [tile("#b1-woerter", "🗂️", "B1-Wörter nach Prüfungsthemen – Karteikarten", "telc B1 und DTB B1 · 8 Themen mit Beispielsatz")] : []),
             ...(lv === "A2" || lv === "B1" ? [fmtLi(tile("#dtz-woerter", "🗂️", "DTZ-Wörter nach Prüfungsthemen – Karteikarten", "Wohnen, Arbeit, Ämter, Gesundheit … · mit Beispielsatz"), lv === "B1" ? "dtz" : "")] : []),
             ...(lv === "A1" ? [tile("#a1-woerter", "🗂️", "A1-Wörter nach Alltagsthemen – Karteikarten", "8 Themen · Wort, Artikel, Plural, Beispielsatz"), tile("#berufe", "👩‍🔧", "Berufe A1 – 30 Berufe mit Ton, Dialog und Quiz", "der/die, Plural, Arbeitsort, Beispielsatz")] : []),

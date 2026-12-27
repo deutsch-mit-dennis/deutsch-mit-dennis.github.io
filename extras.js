@@ -428,10 +428,12 @@ try {
     const out = [], words = (text.match(/[\p{L}\p{N}]+/gu) || []).length;
     const lines = text.trim().split(/\n+/).map(s => s.trim()).filter(Boolean);
     if (letterContext(ta) && words >= 25) {
-      if (!/^(liebe|lieber|liebes|hallo|hi|sehr geehrte|sehr geehrter|guten tag|moin|servus)\b/i.test(lines[0] || '')) out.push(['Anrede fehlt', 'Beginne mit einer Anrede, z. B. „Sehr geehrte Frau Müller,“ oder „Liebe Anna,“.']);
-      else if (!/,\s*$/.test(lines[0]) && !/,/.test((lines[0] || '').slice(0, 60))) out.push(['Komma nach der Anrede', 'Nach der Anrede steht ein Komma. Danach schreibst du klein weiter (außer Nomen).']);
+      // address, date and subject may stand above the greeting: look at the first 10 lines ("Liebe Grüße" is no greeting)
+      const greet = lines.slice(0, 10).find(l => /^(liebe|lieber|liebes|hallo|hi|sehr geehrte|sehr geehrter|guten tag|moin|servus)\b/i.test(l) && !/^liebe\s+(grüße|grüsse|gruesse)/i.test(l));
+      if (!greet) out.push(['Anrede fehlt', 'Beginne mit einer Anrede, z. B. „Sehr geehrte Frau Müller,“ oder „Liebe Anna,“.']);
+      else if (!/,\s*$/.test(greet) && !/,/.test(greet.slice(0, 60))) out.push(['Komma nach der Anrede', 'Nach der Anrede steht ein Komma. Danach schreibst du klein weiter (außer Nomen).']);
       if (!/(grüße|grüßen|gruß|grüssen|grüsse|bis bald|bis dann|hochachtungsvoll|liebe grüße)/i.test(lines.slice(-3).join(' '))) out.push(['Gruß fehlt', 'Beende den Brief mit einem Gruß, z. B. „Mit freundlichen Grüßen“ oder „Viele Grüße“ – und deinem Namen.']);
-      if (/^(sehr geehrte)/i.test(lines[0] || '') && /\b(du|dich|dir|dein)\b/i.test(text)) out.push(['du oder Sie?', 'Formeller Brief: Benutze „Sie“, „Ihnen“, „Ihr“ – nicht „du“.']);
+      if (/^(sehr geehrte)/i.test(greet || '') && /\b(du|dich|dir|dein)\b/i.test(text)) out.push(['du oder Sie?', 'Formeller Brief: Benutze „Sie“, „Ihnen“, „Ihr“ – nicht „du“.']);
     }
     const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(s => s.split(/\s+/).length > 3);
     const long = sentences.filter(s => s.split(/\s+/).length > 28).length;
@@ -489,6 +491,12 @@ try {
   const NOART = /^(Geld|Milch|Wasser|Kaffee|Tee|Brot|Fleisch|Fisch|Käse|Gemüse|Saft|Bier|Arbeit|Zeit|Hilfe|Musik|Sport|Urlaub|Regen|Sonne|Schnee|Morgen|Abend|Leben|Essen|Platz|Erfahrung|Verantwortung|Qualität|Ersatz|Zustimmung|Heimat|Tag|Woche|Monat|Jahr|Minute|Stunde|Uhr|Nacht|Wochenende|Haus|Familie|Frühstück|Entschuldigung|Beispiel|Grund|Kuchen|Suppe|Obst|Glück|Weg|Ende|Name)$/;
   const PRESENT = /^(lerne|lernst|lernt|lernen|wohne|wohnst|wohnt|wohnen|arbeite|arbeitest|arbeitet|arbeiten|lebe|lebst|lebt|leben|bin|bist|ist|sind|seid|studiere|studierst|studiert|studieren|spreche|sprichst|spricht|sprechen|mache|machst|macht|machen|besuche|besuchst|besucht|besuchen|kenne|kennst|kennt|kennen|habe|hast|hat|haben|habt)$/i;
   const PAST = /^(war|warst|waren|wart|hatte|hattest|hatten|kam|kamen|zog|zogen|wurde|wurden|ging|gingen|fing|fingen|begann|begannen)$/i;
+  // fixed phrases without an article
+  const FIXED = /^(mit (Termin|Karte|Garten|Balkon|Aufzug)|in (Betrieb|Rechnung|Kraft|Teilzeit|Vollzeit|Rente|Behandlung)|auf (Anfrage|Rechnung))$/;
+  const HABEN = /^(habe|hast|hat|haben|habt)$/i, SEIN = /^(bin|bist|ist|sind|seid|war|warst|waren|wart)$/i, CONJ = /^(und|oder)$/i, UPPER = /^\p{Lu}/u;
+  const FRONT = /^(was|wann|wo|wie|warum|wieso|wohin|woher|heute|morgen|gestern|jetzt|dann|danach|hier|dort|oft|manchmal|vielleicht|leider|deshalb|trotzdem|zuerst|später|immer)$/i;
+  const CONTR = /^(im|am|zum|zur|vom|beim|ins|ans)$/i, OBJ = /^(mich|dich|sich|ihn|sie|es|uns|euch|das|den|die|einen|eine|ein|mein|meine|meinen|dein|deine|deinen|sein|seine|seinen|ihre|ihren|unser|unsere|unseren|keine|keinen|kein|viele|alles)$/i;
+  const TIMEWORD = /^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Morgen|Vormittag|Mittag|Nachmittag|Abend|Nacht)$/;
   const keepCase = (src, w) => src[0] === src[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w;
   function learnerChecks(text, L, speech) {
     const out = [], toks = [];
@@ -507,12 +515,35 @@ try {
       const lemma = cand[0][0], right = L.verbs[lemma][ps[0]];
       add(vTok, `Das Verb passt nicht zu „${pTok.t}“. Mit „${PNAME[ps[0]]}“ heißt es „${right}“ (${lemma}).`, keepCase(vTok.t, right));
     };
+    const clauseEnd = k => { let j = k; while (j < toks.length && toks[j].w) j++; return j; };
+    const nounish = x => !!x && x.w && (UPPER.test(x.t) || !!PRON[x.t.toLowerCase()]);
+    // "mein Mann und ich", "der Kurs und die Prüfung": the noun phrase that begins at k is the second part of a joined subject
+    const joinedBefore = k => !!toks[k - 1] && CONJ.test(toks[k - 1].t) && nounish(toks[k - 2]);
+    // "du und Anna": the pronoun at k is the first part of a joined subject
+    const joinedAfter = k => !!toks[k + 1] && CONJ.test(toks[k + 1].t) && !!toks[k + 2] && toks[k + 2].w && (nounish(toks[k + 2]) || DETS.test(toks[k + 2].t) || POSS.test(toks[k + 2].t));
+    /* "ihr" is the subject only in clear cases; it is also a possessive (Ihr Angebot, ihr Mann) and a dative (Ich habe ihr geschrieben) */
+    const ihrSubject = k => {
+      const nx = toks[k + 1], pv = toks[k - 1], ps = x => (L.forms.get(x.t.toLowerCase()) || []).map(c => c[1]);
+      if (sentStart(k)) return !!nx && nx.w && /^\p{Ll}/u.test(nx.t) && ps(nx).some(p => p !== 2);
+      if (toks[k].t !== 'ihr') return false;
+      if (nx && nx.w && (UPPER.test(nx.t) || toks[k + 2] && UPPER.test(toks[k + 2].t) && !L.forms.has(nx.t.toLowerCase()))) return false;
+      const a = clauseStart(k), b = clauseEnd(k), cl = toks.slice(a, b);
+      if (cl.some((x, n) => a + n !== k && (/^(ich|du|er|wir|man|sie|es|jemand|niemand|alle|alles)$/i.test(x.t) || /^(der|die|das|ein|eine|kein|keine|mein|meine|dein|deine|sein|seine|unser|unsere)$/i.test(x.t) && toks[a + n + 1] && UPPER.test(toks[a + n + 1].t)))) return false;
+      if (pv && pv.w && L.forms.has(pv.t.toLowerCase())) {
+        if (ps(pv).every(p => p === 2)) return false;   // "Was hat ihr gefallen?"
+        const front = toks.slice(a, k - 1);
+        return !front.length || front.length === 1 && FRONT.test(front[0].t) || PREP.test(front[0].t) || CONTR.test(front[0].t);
+      }
+      return !!pv && (!pv.w || /^(und|aber|oder|denn)$/i.test(pv.t)) && !!nx && nx.w && ps(nx).some(p => p !== 2);
+    };
     let lastSubj = null;
     toks.forEach((tok, k) => {
       if (!tok.w) { if (/[.!?\n,;:]/.test(tok.t)) lastSubj = null; return; }
       const low = tok.t.toLowerCase(), nx = toks[k + 1], pv = toks[k - 1];
       // A) Subjekt + Verb
-      if (PRON[low]) {
+      if (PRON[low] && (joinedBefore(k) || joinedAfter(k))) lastSubj = null;   // joined subject = plural: not checked
+      else if (low === 'es' && nx && nx.w && (L.forms.get(nx.t.toLowerCase()) || []).some(([, p]) => p === 5)) lastSubj = null;   // „Es kommen viele Leute.“
+      else if (PRON[low] && (low !== 'ihr' || ihrSubject(k))) {
         const isSubj = low !== 'sie' && low !== 'es' || sentStart(k) || (pv && /^(und|aber|oder|denn)$/i.test(pv.t));
         const inverted = pv && pv.w && L.forms.has(pv.t.toLowerCase()) && !sentStart(k);
         if (nx && nx.w && isSubj && !isSub(k) && !inverted && (/^\p{Ll}/u.test(nx.t))) { agree(tok, k, nx); }
@@ -546,7 +577,7 @@ try {
         }
       }
       // C) Artikel und Genus
-      const nTok = nx && nx.w ? nx : null, info = nTok && L.nouns[nTok.t];
+      const nTok = nx && nx.w ? nx : null, info = nTok && text[nTok.i + nTok.t.length] !== '-' && L.nouns[nTok.t];   // not „unsere Haus-Gruppe“
       if (info && nTok.t !== info[1]) {   // Singularform eines bekannten Nomens
         const [g] = info, art = { m: 'der', f: 'die', n: 'das' }[g];
         const prevDat = pv && DAT.test(pv.t);
@@ -588,7 +619,11 @@ try {
         if (z && (z === toks[k + 1] || toks[k + 1].w && !/^\p{Lu}/u.test(toks[k + 1].t))) {
           let a = clauseStart(k), b = k; while (b < toks.length && !/[.!?\n]/.test(toks[b].t)) b++;
           const cl = toks.slice(a, b);
-          if (cl.some(x => PRESENT.test(x.t)) && !cl.some(x => PAST.test(x.t) || /^ge\p{L}{3,}(t|en)$/iu.test(x.t)))
+          // Perfekt: haben/sein + participle at the end of the clause (before "und"), or participle + haben/sein in a subordinate clause
+          const ca = clauseStart(k), cc = toks.slice(ca, clauseEnd(k)), last = cc.length - 1, part = x => !!x && /^\p{Ll}\p{L}*(t|en|n)$/u.test(x.t) && !/^(und|dann|denn|in|an|von|nicht|jetzt|oft|seit|mit|schon|gern|wenn|nun)$/.test(x.t);
+          const aux = x => HABEN.test(x.t) || SEIN.test(x.t);
+          const perfect = cc.some(aux) && cc.some((x, n) => ca + n > k && part(x) && !aux(x) && (n === last || /^(und|aber|oder|denn)$/i.test(cc[n + 1].t) || aux(cc[n + 1])));
+          if (!perfect && cl.some(x => PRESENT.test(x.t)) && !cl.some(x => PAST.test(x.t) || /^ge\p{L}{3,}(t|en)$/iu.test(x.t)))
             { const ph = text.slice(tok.i + tok.t.length, z.i + z.t.length).trim();
             add(tok, `Die Handlung dauert noch an (Gegenwart). Dann heißt es „seit ${ph}“. „Vor ${ph}“ benutzt man für die Vergangenheit: „Ich bin vor zwei Jahren gekommen.“`, keepCase(tok.t, 'seit')); }
         }
@@ -610,7 +645,7 @@ try {
         const det = toks[d];
         const n2 = toks[k + 2], before = toks.slice(Math.max(0, d - 4), d);
         const subjPos = speech || sentStart(d) || (toks[d - 1] && /^(und|aber|oder|denn|weil|dass|wenn|ob|obwohl|damit|bevor|nachdem)$/i.test(toks[d - 1].t));
-        if (subjPos && pl !== null && cand && det && det.w && (pl ? DETPL : DETSG).test(det.t)
+        if (subjPos && !joinedBefore(d) && pl !== null && cand && det && det.w && (pl ? DETPL : DETSG).test(det.t)
           && !(toks[d - 1] && toks[d - 1].w && (PREP.test(toks[d - 1].t) || L.forms.has(toks[d - 1].t.toLowerCase())))
           && !before.some(x => MODAL.test(x.t)) && !(before.some(x => PERC.test(x.t)) && cand.some(([, p]) => p === 3))
           && !(n2 && n2.w && (PRON[n2.t.toLowerCase()] || MODAL.test(n2.t) || /^(hat|haben|ist|sind|wird|werden)$/i.test(n2.t)))) {
@@ -625,18 +660,65 @@ try {
       const artPrep = /^(in|an|um|bei|von|mit|auf)$/i.test(tok.t) && !(/^(mit|von)$/i.test(tok.t) && pv && pv.w && /^\p{Lu}/u.test(pv.t) && !sentStart(k - 1));
       if (artPrep && nx && nx.w && L.nouns[nx.t] && L.nouns[nx.t][1] !== nx.t && !NOART.test(nx.t) && !/^(Vorteil|Nachteil)$/.test(nx.t) || (PREP.test(tok.t) && /^(nach|zu)$/i.test(tok.t) && nx && L.nouns[nx.t] && /^(Bahnhof|Hauptbahnhof|Arzt|Ärztin|Supermarkt|Schule|Apotheke|Post|Bank|Kita|Kindergarten|Haltestelle|Bushaltestelle|Polizei|Krankenhaus|Flughafen|Markt|Amt|Kurs|Chef|Chefin|Firma|Büro|Restaurant|Kino|Park)$/.test(nx.t))) {
         const g = L.nouns[nx.t][0], nn = toks[k + 2];
-        if (!(nn && nn.w && /^\p{Lu}/u.test(nn.t))) {
+        const pair = nn && CONJ.test(nn.t) && toks[k + 3] && UPPER.test(toks[k + 3].t);   // „mit Zug und Bus“
+        if (!(nn && nn.w && /^\p{Lu}/u.test(nn.t)) && !pair && !FIXED.test(low + ' ' + nx.t)) {
           const lw = tok.t.toLowerCase(), f = g === 'f';
           const fix = { in: f ? 'in der' : 'im', an: f ? 'an der' : 'am', um: f ? 'an der' : 'am', zu: f ? 'zur' : 'zum', nach: f ? 'zur' : 'zum', bei: f ? 'bei der' : 'beim', von: f ? 'von der' : 'vom', mit: f ? 'mit der' : 'mit dem' }[lw];
           const msg = lw === 'um' ? `„um“ passt hier nicht. Wo? → „${fix} ${nx.t}“.` : /^(nach)$/.test(lw) ? `Zu Personen und Orten wie „${nx.t}“ sagt man „${fix} ${nx.t}“.` : `Hier fehlt wahrscheinlich ein Artikel${fix ? `: „${fix} ${nx.t}“` : ` (der/die/das, ein/eine)`}.`;
           add(tok, msg, fix ? keepCase(tok.t, fix) : null);
         }
       }
+      // M) „Deshalb ich möchte …“ → „Deshalb möchte ich …“
+      const n2 = toks[k + 2], verb = x => !!x && x.w && /^\p{Ll}/u.test(x.t) && x.t !== 'zu' && (MODAL.test(x.t) || L.forms.has(x.t.toLowerCase()));
+      if (/^(deshalb|trotzdem|leider|dann|danach|außerdem)$/.test(low) && sentStart(k) && nx && /^(ich|du|er|wir)$/.test(nx.t) && verb(n2)) {
+        const right = `${tok.t} ${n2.t} ${nx.t}`;
+        add(tok, `Nach „${low}“ kommt sofort das Verb: „${right} …“.`, right, 'GRAMMAR', n2.i + n2.t.length - tok.i);
+      }
+      // N) „wenn ich habe Zeit“ → „wenn ich Zeit habe“
+      if (/^(wenn|dass|ob|weil)$/.test(low) && nx && nx.w && PRON[nx.t.toLowerCase()] && n2 && /^(habe|hast|hat|haben|habt|bin|bist|ist|sind|seid|kann|kannst|können|könnt|muss|musst|müssen|müsst|möchte|möchtest|möchten|möchtet)$/.test(n2.t)) {
+        const rest = toks.slice(k + 3, clauseEnd(k)), inf = x => !!x && /^\p{Ll}\p{L}*en$/u.test(x.t);
+        // „weil ich habe arbeiten müssen“; „ob ich kann oder nicht“; missing comma: „wenn ich kann komme ich“
+        const fine = rest.length >= 2 && inf(rest[rest.length - 1]) && inf(rest[rest.length - 2]) || rest[0] && (/^(und|oder|aber)$/i.test(rest[0].t) || verb(rest[0]) && rest[1] && PRON[rest[1].t.toLowerCase()]);
+        if (rest.length && !fine && /^[\p{L}\s]+$/u.test(text.slice(nx.i, rest[0].i))) add(n2, 'Im Nebensatz steht das Verb am Ende: „wenn ich Zeit habe“.');
+      }
+      // O) Perfekt mit „sein“: „Ich habe nach Köln gefahren“
+      if (/^(gegangen|gekommen|geblieben|umgezogen|gefahren|geflogen)$/.test(tok.t)) {
+        const a = clauseStart(k), cl = toks.slice(a, clauseEnd(k)), h = cl.findIndex(x => HABEN.test(x.t));
+        if (h > -1 && !cl.some(x => SEIN.test(x.t)) && !/[–—„“"()]/.test(text.slice(Math.min(cl[h].i, tok.i), Math.max(cl[h].i, tok.i)))) {
+          let obj = false, pp = false;   // accusative object or pronoun: „Ich habe das Auto gefahren“, „Ich habe mich umgezogen“
+          toks.slice(a + h < k ? a + h + 1 : a, k).forEach(x => {
+            if (PREP.test(x.t) || CONTR.test(x.t)) pp = true;
+            else if (UPPER.test(x.t) && x.t !== 'Sie' && x.i !== toks[a].i) { if (!pp && !TIMEWORD.test(x.t)) obj = true; pp = false; }
+            else if (!pp && OBJ.test(x.t) && x.t !== 'Sie') obj = true;
+          });
+          if (!obj || /^(gegangen|gekommen|geblieben)$/.test(tok.t)) add(cl[h], 'Diese Verben bilden das Perfekt mit „sein“: „Ich bin nach Köln gefahren.“', keepCase(cl[h].t, L.verbs.sein ? L.verbs.sein[{ habe: 0, hast: 1, hat: 2, haben: 5, habt: 4 }[cl[h].t.toLowerCase()]] : 'bin'));
+        }
+      }
+      // P) „Ich danke Sie“ → „Ich danke Ihnen“ (not the imperative „Helfen Sie mir“)
+      const dv = /^(danke|helfe|antworte)n?$/.exec(low);
+      if (dv) {
+        const wer = x => !!x && /^(ich|wir)$/i.test(x.t), o = wer(pv) ? nx : wer(nx) ? n2 : null;
+        if (o && /^(Sie|dich)$/.test(o.t)) { const right = o.t === 'Sie' ? 'Ihnen' : 'dir'; add(o, `„${dv[1]}n“ braucht den Dativ: „Ich ${dv[1]} ${right}.“`, right); }
+      }
+      // Q) „Ich interessiere mich in Musik“ → „für Musik“; „Ich warte auf dir“ → „auf dich“
+      if (/^interessier(e|st|t|en)$/.test(low)) {
+        const cl = toks.slice(clauseStart(k), clauseEnd(k)), at = cl.findIndex((x, n) => /^(mich|dich|sich|uns|euch)$/.test(x.t) && cl[n + 1] && /^(in|an)$/.test(cl[n + 1].t));
+        if (at > -1 && !cl.some(x => /^(für|dafür|wofür)$/i.test(x.t))) add(cl[at + 1], 'Es heißt „sich interessieren für“: „Ich interessiere mich für Musik.“', 'für');
+      }
+      if (low === 'auf' && nx && /^(dir|ihm|ihr)$/.test(nx.t) && !(nx.t === 'ihr' && n2 && n2.w) && toks.slice(clauseStart(k), clauseEnd(k)).some(x => /^wart(e|est|et|en|ete|eten)$/i.test(x.t))) {
+        const right = { dir: 'dich', ihm: 'ihn', ihr: 'sie' }[nx.t];
+        add(nx, `„warten auf“ + Akkusativ: „auf ${right}“.`, right);
+      }
       // L) Gesprochener Text: Wort doppelt („die die Menschen“)
       if (speech && nx && nx.w && nx.t.toLowerCase() === low && low.length > 1 && nx.i === tok.i + tok.t.length + 1) {
         add(tok, 'Dieses Wort steht zweimal hintereinander. Beim Sprechen passiert das schnell – sag es nur einmal.', tok.t, 'STYLE', nx.i + nx.t.length - tok.i);
       }
     });
+    // R) „seit 5 Jahre“ → „seit 5 Jahren“ (numbers are no tokens, so this rule reads the text itself). sure: wins against LanguageTool
+    for (const m of text.matchAll(/(?<!\p{L})(seit|vor|nach|in)\s+((?:[2-9]|[1-9]\d+)|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn|\p{Ll}*(?:zig|ßig))\s+(Jahre|Monate|Tage)(?!\p{L})(?!\s+(?:alt|alte|alten|alter|altes|lang|lange)(?!\p{L}))/giu)) {
+      if (!/^\p{Lu}/u.test(m[3])) continue;
+      out.push({ offset: m.index + m[0].length - m[3].length, length: m[3].length, message: `Nach „${m[1].toLowerCase()}“ steht hier der Dativ. Im Plural bekommt das Nomen ein -n: „seit 5 Jahren“, „seit 3 Monaten“, „seit 2 Tagen“.`, replacements: [{ value: m[3] + 'n' }], rule: { id: 'DMD_LERNER', category: { id: 'GRAMMAR' } }, own: true, sure: true });
+    }
     return out;
   }
 
@@ -721,8 +803,11 @@ try {
     } catch (e) { ltFailed = e.message || 'http'; }
     btn.disabled = false; btn.classList.remove('is-busy');
     const lt = remap((data.matches || []).filter(m => !speech || (!['PUNCTUATION', 'TYPOGRAPHY'].includes(m.rule?.category?.id) && !/UPPERCASE_SENTENCE_START|KOMMA|COMMA|PUNCT|SATZZEICHEN|LEERZEICHEN|WHITESPACE|PUNKT|SENTENCE_FRAGMENT|SATZ_OHNE|WORD_REPEAT_BEGINNING/i.test(m.rule?.id || ''))));
-    const own = remap(learnerChecks(P.text, L, speech)).filter(o => !lt.some(m => o.offset < m.offset + m.length && m.offset < o.offset + o.length));
-    const matches = [...lt, ...own].sort((a, b) => a.offset - b.offset);
+    const hits = (o, m) => o.offset < m.offset + m.length && m.offset < o.offset + o.length;
+    const mine = remap(learnerChecks(P.text, L, speech)), sure = mine.filter(o => o.sure);
+    const ltKept = lt.filter(m => !sure.some(o => hits(o, m)));
+    const own = mine.filter(o => o.sure || !ltKept.some(m => hits(o, m)));
+    const matches = [...ltKept, ...own].sort((a, b) => a.offset - b.offset);
     const ex = extraChecks(text, ta), words = ex.words, out = speech ? [] : ex.out;
     const counts = {};
     matches.forEach(m => { const c = CAT[m.rule?.category?.id] || 'Sonstiges'; counts[c] = (counts[c] || 0) + 1; });
@@ -763,7 +848,9 @@ try {
     if (ta.dataset.speech === '1') { bar.querySelector('.sc-btn').innerHTML = '<span aria-hidden="true">✓</span> Fehler prüfen'; bar.querySelector('.sc-note').innerHTML = 'Zeigt Fehler in Grammatik und Wortformen. Beim Klick wird der Text an LanguageTool gesendet (<a href="/datenschutz/">Datenschutz</a>).'; }
     bar.querySelector('button').onclick = e => check(ta, panel, e.currentTarget);
   }
-  window.DMSchreibcheck = { attach: ta => enhance(ta, true), taskHints, countWords };
+  window.DMSchreibcheck = { attach: ta => enhance(ta, true), taskHints, countWords,
+    // for tools/qa/schreibcheck.py: only the own rules, nothing is sent
+    learner: text => lexReady().then(L => learnerChecks(text, L, false)), letter: extraChecks };
   const scan = () => document.querySelectorAll('main textarea:not([data-no-check])').forEach(ta => enhance(ta));   // not forEach(enhance): the index would be read as "force"
   new MutationObserver(scan).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
   window.addEventListener('hashchange', () => setTimeout(scan, 50));

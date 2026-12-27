@@ -20,6 +20,8 @@
   };
   const save = () => { try { DM.save && DM.save(); } catch { /* private mode */ } };
   const find = w => { const k = w.toLocaleLowerCase('de'); return list().find(i => i.w === w) || list().find(i => i.w.toLocaleLowerCase('de') === k && !/^(sie|ihr)$/.test(k)); };
+  // a word is due from midnight on, not at the hour of the last practice (same rule as fehlerheft.js)
+  const dayStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
   const due = () => list().filter(i => !i.known && (i.due || 0) <= Date.now());
   function put(e) {
     const w = clean(e.w, 80);
@@ -145,7 +147,7 @@
       const mark = yes => {
         if (!yes) { i.box = 0; i.known = 0; i.due = Date.now(); return; }
         good++;
-        if (!i.known && i.due <= Date.now()) { if (i.box >= IV.length - 1) i.known = 1; else i.box++; i.due = Date.now() + IV[i.box] * DAY; }
+        if (!i.known && i.due <= Date.now()) { if (i.box >= IV.length - 1) i.known = 1; else i.box++; i.due = dayStart() + IV[i.box] * DAY; }
       };
       const flip = () => {
         $('#lh-side').hidden = false;

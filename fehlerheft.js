@@ -265,7 +265,7 @@
       help: "Your mistakes are collected here. You repeat them after 1, 3, 7 and 21 days – this way you remember them.",
       start: "Review now",
       empty:
-        "Your notebook is empty. Do an exercise – your mistakes are saved here automatically.",
+        "Your notebook is empty. Do an exercise – your mistakes are saved here automatically. After a practice exam or the “Sprachbausteine”, tap “Fehler ins Fehlerheft”.",
       nodue: "Nothing to review today. Come back tomorrow!",
       show: "Show answer",
       known: "I knew it",
@@ -282,7 +282,7 @@
       help: "Тут зібрано твої помилки. Ти повторюєш їх через 1, 3, 7 і 21 день – так вони краще запам’ятовуються.",
       start: "Повторити зараз",
       empty:
-        "Твій зошит помилок порожній. Зроби вправу – помилки зберігаються тут автоматично.",
+        "Твій зошит помилок порожній. Зроби вправу – помилки зберігаються тут автоматично. Після пробного іспиту або «Sprachbausteine» натисни «Fehler ins Fehlerheft».",
       nodue: "Сьогодні немає чого повторювати. Приходь завтра!",
       show: "Показати відповідь",
       known: "Знаю",
@@ -299,7 +299,7 @@
       help: "Здесь собраны твои ошибки. Ты повторяешь их через 1, 3, 7 и 21 день – так они лучше запоминаются.",
       start: "Повторить сейчас",
       empty:
-        "Твоя тетрадь ошибок пуста. Сделай упражнение – ошибки сохраняются здесь автоматически.",
+        "Твоя тетрадь ошибок пуста. Сделай упражнение – ошибки сохраняются здесь автоматически. После пробного экзамена или «Sprachbausteine» нажми «Fehler ins Fehlerheft».",
       nodue: "Сегодня повторять нечего. Приходи завтра!",
       show: "Показать ответ",
       known: "Знаю",
@@ -315,7 +315,7 @@
     ar: {
       help: "هنا تُجمع أخطاؤك. تراجعها بعد 1 و3 و7 و21 يومًا – هكذا تبقى في الذاكرة.",
       start: "راجع الآن",
-      empty: "دفتر أخطائك فارغ. حلّ تمرينًا – تُحفظ أخطاؤك هنا تلقائيًا.",
+      empty: "دفتر أخطائك فارغ. حلّ تمرينًا – تُحفظ أخطاؤك هنا تلقائيًا. بعد امتحان تجريبي أو «Sprachbausteine» اضغط على «Fehler ins Fehlerheft».",
       nodue: "لا شيء للمراجعة اليوم. عُد غدًا!",
       show: "أظهر الإجابة",
       known: "عرفتُها",
@@ -332,7 +332,7 @@
       help: "اشتباه‌های تو اینجا جمع می‌شوند. آن‌ها را بعد از 1، 3، 7 و 21 روز تکرار می‌کنی – این‌طور در ذهنت می‌مانند.",
       start: "همین حالا مرور کن",
       empty:
-        "دفتر اشتباه‌های تو خالی است. یک تمرین انجام بده – اشتباه‌هایت خودکار اینجا ذخیره می‌شوند.",
+        "دفتر اشتباه‌های تو خالی است. یک تمرین انجام بده – اشتباه‌هایت خودکار اینجا ذخیره می‌شوند. بعد از آزمون آزمایشی یا «Sprachbausteine» روی «Fehler ins Fehlerheft» بزن.",
       nodue: "امروز چیزی برای مرور نیست. فردا دوباره بیا!",
       show: "نمایش جواب",
       known: "بلد بودم",
@@ -349,7 +349,7 @@
       help: "Hataların burada toplanır. Onları 1, 3, 7 ve 21 gün sonra tekrar edersin – böylece aklında kalır.",
       start: "Şimdi tekrar et",
       empty:
-        "Hata defterin boş. Bir alıştırma yap – hataların otomatik olarak buraya kaydedilir.",
+        "Hata defterin boş. Bir alıştırma yap – hataların otomatik olarak buraya kaydedilir. Deneme sınavından veya “Sprachbausteine” alıştırmasından sonra “Fehler ins Fehlerheft”e dokun.",
       nodue: "Bugün tekrar edilecek bir şey yok. Yarın yine gel!",
       show: "Cevabı göster",
       known: "Biliyordum",
@@ -366,7 +366,7 @@
       help: "Aquí están tus errores. Los repites después de 1, 3, 7 y 21 días: así se quedan en la memoria.",
       start: "Repasar ahora",
       empty:
-        "Tu cuaderno de errores está vacío. Haz un ejercicio: tus errores se guardan aquí automáticamente.",
+        "Tu cuaderno de errores está vacío. Haz un ejercicio: tus errores se guardan aquí automáticamente. Después de un examen de práctica o de «Sprachbausteine», toca «Fehler ins Fehlerheft».",
       nodue: "Hoy no hay nada que repasar. ¡Vuelve mañana!",
       show: "Mostrar respuesta",
       known: "Lo sabía",
@@ -383,7 +383,7 @@
       help: "Qui trovi i tuoi errori. Li ripeti dopo 1, 3, 7 e 21 giorni: così restano in mente.",
       start: "Ripassa ora",
       empty:
-        "Il tuo quaderno degli errori è vuoto. Fai un esercizio: i tuoi errori vengono salvati qui automaticamente.",
+        "Il tuo quaderno degli errori è vuoto. Fai un esercizio: i tuoi errori vengono salvati qui automaticamente. Dopo un esame di prova o «Sprachbausteine» tocca «Fehler ins Fehlerheft».",
       nodue: "Oggi non c’è niente da ripassare. Torna domani!",
       show: "Mostra la risposta",
       known: "Lo sapevo",
@@ -467,7 +467,7 @@
       DM.page(
         `${head}<p class="dm-lead">Dein Fehlerheft ist leer.</p></div>
         <section class="dm-card fh-empty"><p class="fh-big" aria-hidden="true">📓</p>
-          <p><b>Mach eine Übung.</b> Deine Fehler kommen automatisch hierher. Dann kannst du sie wiederholen.</p>${tr("empty", "p")}
+          <p><b>Mach eine Übung.</b> Deine Fehler kommen automatisch hierher. Nach einem Modelltest oder den Sprachbausteinen tippst du auf „Fehler ins Fehlerheft“.</p>${tr("empty", "p")}
           ${learned ? `<p class="fh-learned">✓ Gelernt: <b>${learned}</b></p>` : ""}
           <p class="dm-row"><a class="dm-btn" href="#kurs">Zum Kurs →</a><a class="dm-btn dm-btn-quiet" href="#challenge">Tages-Challenge →</a><a class="dm-btn dm-btn-quiet" href="#diktat">Diktat →</a><a class="dm-btn dm-btn-quiet" href="#verben/ueben">Verben üben →</a></p></section>
         ${help()}`,

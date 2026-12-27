@@ -79,11 +79,19 @@
     }).join('')}</ol>`;
   }
 
+  /* ---------- Angefangene Runde (nur dieser Tab, nur heute) ---------- */
+  const RUN = 'dm-challenge-run';
+  const dropRun = () => { try { sessionStorage.removeItem(RUN); } catch {} };
+  const putRun = r => { try { sessionStorage.setItem(RUN, JSON.stringify(r)); } catch {} };
+  const getRun = () => { try { const r = JSON.parse(sessionStorage.getItem(RUN) || 'null'); return r && r.d === today() && LEVELS[r.lvl] && r.i > 0 && Array.isArray(r.wrong) ? r : null; } catch { return null; } };
+  // level of the last round, otherwise from the course level: B1–C1 = B, everything else = A
+  const startLevel = s => s.lvl || (/^[BC]/.test((DM.store && DM.store.level) || '') ? 'B' : 'A');
+
   /* ---------- Seiten ---------- */
   const head = () => `${DM.crumbs([['Üben', '#ueben'], ['Tages-Challenge']])}`;
 
   function intro() {
-    const s = get(), st = streakInfo(s), lvl = s.lvl || 'A';
+    const s = get(), st = streakInfo(s), lvl = startLevel(s), run = getRun();
     const res = st.doneToday && s.days?.[today()];
     DM.page(`${head()}
       <section class="ch-card ch-intro">
@@ -96,7 +104,7 @@
           ${Object.entries(LEVELS).map(([k, v]) => `<label><input type="radio" name="ch-lvl" value="${k}"${k === lvl ? ' checked' : ''}><span>${v}</span></label>`).join('')}
         </fieldset>
         <div class="ch-actions">
-          ${res ? `<button type="button" class="dm-btn" id="ch-start" data-practice="1">Nochmal üben (ohne Wertung)</button>` : `<button type="button" class="dm-btn ch-go" id="ch-start">Challenge starten</button>`}
+          ${run ? `<button type="button" class="dm-btn ch-go" id="ch-start" data-run="1">Weiter mit Aufgabe ${run.i + 1}</button>` : res ? `<button type="button" class="dm-btn" id="ch-start" data-practice="1">Nochmal üben (ohne Wertung)</button>` : `<button type="button" class="dm-btn ch-go" id="ch-start">Challenge starten</button>`}
         </div>
         <ul class="ch-what"><li>Artikel</li><li>Verben</li><li>Satzbau</li><li>Grammatik</li><li>Wortschatz</li><li>Leben in Deutschland</li></ul>
         ${badges(s)}
@@ -105,19 +113,24 @@
     $('#ch-start').onclick = e => {
       const lvl = document.querySelector('input[name=ch-lvl]:checked')?.value || 'A';
       const s2 = get(); s2.lvl = lvl; put(s2);
-      play(lvl, !!e.currentTarget.dataset.practice);
+      const again = e.currentTarget.dataset.run && getRun();
+      play(lvl, again ? again.practice : !!e.currentTarget.dataset.practice, again);
     };
+    // another level = another set of tasks: the started round ends
+    if (run) document.querySelectorAll('input[name=ch-lvl]').forEach(o => o.onchange = () => { if (o.value === run.lvl) return; dropRun(); const s2 = get(); s2.lvl = o.value; put(s2); intro(); document.querySelector('input[name=ch-lvl]:checked')?.focus({ preventScroll: true }); });
   }
   function badges(s) {
     const best = s.best || 0;
     return `<div class="ch-badges" aria-label="Abzeichen">${BADGES.map(([n, ic, t]) => `<span class="${best >= n ? 'is-on' : ''}" title="${t} in Folge"><i aria-hidden="true">${ic}</i>${t}</span>`).join('')}</div>`;
   }
 
-  function play(lvl, practice) {
-    const seed = practice ? 'p' + Date.now() : today();
+  function play(lvl, practice, run) {
+    const day = today(), seed = run ? run.seed : practice ? 'p' + Date.now() : day;
     const tasks = build(lvl, seed);
-    let i = 0, score = 0;
-    const wrong = [];
+    if (run && run.i >= tasks.length) run = null;
+    let i = run ? run.i : 0, score = run ? run.score : 0;
+    // task numbers and right answers of the wrong tasks: enough to show them again after a reload
+    const wrong = run ? run.wrong.filter(w => tasks[w[0]]).map(([k, correctText]) => ({ k, t: tasks[k], correctText })) : [];
     const render = () => {
       const t = tasks[i];
       DM.page(`${head()}
@@ -135,7 +148,8 @@
       $('#ch-next').onclick = () => { i++; i < tasks.length ? render() : result(); };
     };
     const feedback = (ok, t, correctText) => {
-      if (ok) score++; else wrong.push({ t, correctText });
+      if (ok) score++; else wrong.push({ k: i, t, correctText });
+      if (i + 1 < tasks.length) putRun({ d: day, lvl, practice: !!practice, seed, i: i + 1, score, wrong: wrong.map(w => [w.k, w.correctText]) });
       if (!ok && window.DMFehler) { // wrong answer -> mistakes notebook (fehlerheft.js)
         const base = { src: 'Tages-Challenge', level: t.type === 'lid' ? 'LiD' : LEVELS[lvl], hint: t.tip || '' };
         if (t.type === 'artikel') DMFehler.add({ ...base, q: `Der, die oder das? ___ ${t.q}`, a: correctText, opts: t.o.map(o => `${o} ${t.q}`) });
@@ -188,6 +202,7 @@
       };
     }
     const result = () => {
+      dropRun();
       const s = practice ? get() : finish(lvl, score), st = streakInfo(s);
       const newBadge = !practice && BADGES.find(([n]) => st.streak === n);
       const msg = score >= 9 ? 'Ausgezeichnet!' : score >= 7 ? 'Sehr gut gemacht!' : score >= 5 ? 'Gut – weiter so!' : 'Dranbleiben lohnt sich!';
@@ -241,7 +256,7 @@
   DM.routes ||= {};
   // '#challenge/start' (big tile on #spiele): skip the start screen with the saved level; done today = practice round
   DM.routes.challenge = p => {
-    if (p && p[1] === 'start') { const s = get(); return play(s.lvl || (/^[BC]/.test((DM.store && DM.store.level) || '') ? 'B' : 'A'), !!streakInfo(s).doneToday); }
+    if (p && p[1] === 'start') { const s = get(), run = getRun(); return run ? play(run.lvl, run.practice, run) : play(startLevel(s), !!streakInfo(s).doneToday); }
     intro();
   };
 })();

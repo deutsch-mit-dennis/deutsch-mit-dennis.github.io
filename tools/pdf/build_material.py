@@ -10,7 +10,7 @@ IN, REPO = sys.argv[1], sys.argv[2]
 SRC = os.path.join(IN, 'files', '199 Gevelsberg')
 MAT = os.path.join(REPO, 'material')
 MARK = 'created by D.Prudnikau'
-SITE = 'deutsch-mit-dennis.github.io'
+SITE = 'deutsch-mit-dennis.de'
 
 def u(name):  # Dateinamen im ZIP sind mit #Uxxxx kodiert
     name = re.sub(r'#L([0-9a-fA-F]{6})', lambda m: chr(int(m.group(1), 16)), name)
