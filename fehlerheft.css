@@ -457,3 +457,31 @@ p.fh-tr {
   line-height: 1.5;
   font-weight: 400;
 }
+/* typed answer from box 4 on */
+.fh-write label {
+  display: block;
+  margin: 0 0 8px;
+}
+.fh-write input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid var(--dm-line);
+  border-radius: 12px;
+  background: var(--dm-surface);
+  color: var(--dm-ink);
+  font: inherit;
+  font-size: 1.15rem;
+}
+.fh-write input.is-right {
+  border-color: var(--dm-gruen);
+}
+.fh-write input.is-wrong {
+  border-color: var(--dm-rot, #b3261e);
+}
+.fh-tip {
+  min-height: 1.5em;
+  margin: 8px 0;
+  font-weight: 700;
+}

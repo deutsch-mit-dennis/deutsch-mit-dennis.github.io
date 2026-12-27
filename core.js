@@ -2821,7 +2821,8 @@ try {
      img    optional picture (path) that belongs to the prompt
      listen optional text that is read aloud as the prompt (listening item), lkey = recording key
    Leitner system: 5 boxes, intervals 0 / 1 / 3 / 7 / 21 days. Correct -> next box, wrong -> box 1,
-   correct in box 5 -> learned. State: DM.store.fehler (saved with DM.save, part of the backup).
+   correct in box 5 -> learned. From box 4 on (7 days) short gap answers are typed, not chosen (see writable());
+   with the help of the choices a card stays in its box once. State: DM.store.fehler (saved with DM.save, part of the backup).
    Safe to call before site.js has run (items wait in a queue) and never throws. */
 (function () {
   "use strict";
@@ -3042,7 +3043,7 @@ try {
   window.DMFehler = api;
 
   /* grade one answer: returns { from, to, learned, days } */
-  function grade(id, ok) {
+  function grade(id, ok, helped) {
     const s = flush(),
       it = s && s.items.find((o) => o.id === id);
     if (!it) return null;
@@ -3053,6 +3054,11 @@ try {
       it.due = Date.now();
       it.n = (it.n || 1) + 1;
       res = { from, to: 1, days: 0 };
+    } else if (helped && !it.hlp) {
+      // right, but only with the choices: same box, to be written next time (only once, so nobody gets stuck)
+      it.hlp = 1;
+      it.due = dayStart() + IV[from - 1] * DAY;
+      res = { from, to: from, days: IV[from - 1], stay: true };
     } else if (from >= 5) {
       it.done = Date.now();
       it.box = 5;
@@ -3063,6 +3069,7 @@ try {
       it.due = dayStart() + IV[it.box - 1] * DAY;
       res = { from, to: it.box, days: IV[it.box - 1] };
     }
+    if (!res.stay) delete it.hlp;
     it.last = Date.now();
     save();
     return res;
@@ -3087,6 +3094,9 @@ try {
       learned: "Learned",
       result: "Done for today!",
       listen: "Listen",
+      write: "Write the missing word.",
+      pick: "Show the choices",
+      check: "Check",
     },
     uk: {
       help: "Тут зібрано твої помилки. Ти повторюєш їх через 1, 3, 7 і 21 день – так вони краще запам’ятовуються.",
@@ -3104,6 +3114,9 @@ try {
       learned: "Вивчено",
       result: "На сьогодні все!",
       listen: "Слухати",
+      write: "Напиши пропущене слово.",
+      pick: "Показати варіанти",
+      check: "Перевірити",
     },
     ru: {
       help: "Здесь собраны твои ошибки. Ты повторяешь их через 1, 3, 7 и 21 день – так они лучше запоминаются.",
@@ -3121,6 +3134,9 @@ try {
       learned: "Выучено",
       result: "На сегодня всё!",
       listen: "Слушать",
+      write: "Напиши пропущенное слово.",
+      pick: "Показать варианты",
+      check: "Проверить",
     },
     ar: {
       help: "هنا تُجمع أخطاؤك. تراجعها بعد 1 و3 و7 و21 يومًا – هكذا تبقى في الذاكرة.",
@@ -3137,6 +3153,9 @@ try {
       learned: "تمّ تعلّمه",
       result: "انتهيت لليوم!",
       listen: "استمع",
+      write: "اكتب الكلمة الناقصة.",
+      pick: "أظهر الخيارات",
+      check: "تحقّق",
     },
     fa: {
       help: "اشتباه‌های تو اینجا جمع می‌شوند. آن‌ها را بعد از 1، 3، 7 و 21 روز تکرار می‌کنی – این‌طور در ذهنت می‌مانند.",
@@ -3154,6 +3173,9 @@ try {
       learned: "یاد گرفته شد",
       result: "برای امروز تمام شد!",
       listen: "گوش کن",
+      write: "کلمهٔ جاافتاده را بنویس.",
+      pick: "نمایش گزینه‌ها",
+      check: "بررسی کن",
     },
     tr: {
       help: "Hataların burada toplanır. Onları 1, 3, 7 ve 21 gün sonra tekrar edersin – böylece aklında kalır.",
@@ -3171,6 +3193,9 @@ try {
       learned: "Öğrenildi",
       result: "Bugünlük bitti!",
       listen: "Dinle",
+      write: "Eksik kelimeyi yaz.",
+      pick: "Seçenekleri göster",
+      check: "Kontrol et",
     },
     es: {
       help: "Aquí están tus errores. Los repites después de 1, 3, 7 y 21 días: así se quedan en la memoria.",
@@ -3188,6 +3213,9 @@ try {
       learned: "Aprendido",
       result: "¡Listo por hoy!",
       listen: "Escuchar",
+      write: "Escribe la palabra que falta.",
+      pick: "Mostrar las opciones",
+      check: "Comprobar",
     },
     it: {
       help: "Qui trovi i tuoi errori. Li ripeti dopo 1, 3, 7 e 21 giorni: così restano in mente.",
@@ -3205,6 +3233,9 @@ try {
       learned: "Imparato",
       result: "Per oggi hai finito!",
       listen: "Ascolta",
+      write: "Scrivi la parola che manca.",
+      pick: "Mostra le opzioni",
+      check: "Controlla",
     },
   };
   const uiLang = () => {
@@ -3330,7 +3361,7 @@ try {
     );
   }
   const help = () =>
-    `<aside class="dm-note fh-help"><p><b>So geht es:</b> Hier stehen deine Fehler. Du wiederholst sie nach 1, 3, 7 und 21 Tagen – so bleiben sie im Kopf.</p>${tr("help", "p")}</aside>`;
+    `<aside class="dm-note fh-help"><p><b>So geht es:</b> Hier stehen deine Fehler. Du wiederholst sie nach 1, 3, 7 und 21 Tagen – so bleiben sie im Kopf. Kurze Antworten schreibst du ab Fach 4 selbst.</p>${tr("help", "p")}</aside>`;
 
   // short round after a learning break (#fehler/pause, link on the start page): the best-known mistakes first
   // (highest box, multiple choice before reveal cards), at most 5
@@ -3346,6 +3377,44 @@ try {
     } catch {}
     return null;
   }
+
+  /* typed answers: only one single word for exactly one gap, from box 4 on; not for beginners (A0/A1) */
+  const writable = (it) =>
+    !!it.opts &&
+    (it.box || 1) >= 4 &&
+    !/^(A0|A1|LiD)/i.test(it.level || "") &&
+    /^[\p{L}-]{2,24}$/u.test(it.a) &&
+    (String(it.q).match(/_{2,}/g) || []).length === 1;
+  const plain = (s) =>
+    String(s)
+      .normalize("NFC")
+      .trim()
+      .replace(/[.,!?;:]+$/, "")
+      .toLowerCase();
+  // keyboards without German letters: ae/oe/ue/ss are accepted
+  const ascii = (s) =>
+    plain(s).replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+  // exactly one letter wrong, missing, too many or two neighbours swapped
+  const near = (a, b) => {
+    if (Math.abs(a.length - b.length) > 1 || b.length < 4) return false;
+    let i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    const x = a.slice(i),
+      y = b.slice(i);
+    return (
+      x.slice(1) === y.slice(1) ||
+      x.slice(1) === y ||
+      x === y.slice(1) ||
+      (x.length > 1 && x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2))
+    );
+  };
+  /* ok | spell (right word, German spelling differs) | wrong (one of the other choices) | near | other (maybe also possible: not graded) */
+  const judge = (v, it) => {
+    if (v.trim().replace(/[.,!?;:]+$/, "") === it.a) return "ok";
+    if (plain(v) === plain(it.a) || ascii(v) === ascii(it.a)) return "spell";
+    if (it.opts.some((o) => plain(o) === plain(v))) return "wrong";
+    return near(plain(v), plain(it.a)) ? "near" : "other";
+  };
 
   function session(pause) {
     const cards = pause ? warmUp() : dueList().slice(0, SESSION);
@@ -3363,15 +3432,17 @@ try {
       ${it.img ? `<img class="fh-img" src="${esc(it.img)}" alt="" onerror="this.remove()">` : ""}
       ${it.listen ? `<p><button type="button" class="dm-btn dm-btn-quiet fh-listen"><span aria-hidden="true">🔊</span> Anhören${tr("listen")}</button></p>` : ""}
       ${it.q ? `<h1 class="fh-question">${esc(it.q)}</h1>` : `<h1 class="fh-question">${it.listen ? "Hör zu. Was passt?" : "Was ist das?"}</h1>`}`;
-    function feedback(it, ok) {
-      const res = grade(it.id, ok) || { from: 1, to: 1 };
+    function feedback(it, ok, { helped, note } = {}) {
+      const res = grade(it.id, ok, helped) || { from: 1, to: 1 };
       if (ok) right++;
       if (res.learned) done++;
-      else if (ok) moved++;
+      else if (ok && !res.stay) moved++;
       const sp = speakText(it);
       const move = res.learned
         ? "Gelernt! Diese Aufgabe ist jetzt fertig. 🎉"
-        : ok
+        : res.stay
+          ? `Die Aufgabe bleibt in Fach ${res.to}. In ${res.days} Tagen schreibst du das Wort selbst.`
+          : ok
           ? `Fach ${res.from} → Fach ${res.to}. Du siehst die Aufgabe in ${res.days} ${res.days === 1 ? "Tag" : "Tagen"} wieder.`
           : "Zurück in Fach 1. Du übst die Aufgabe bald noch einmal.";
       const fb = $("#fh-fb");
@@ -3379,7 +3450,7 @@ try {
       fb.className = "fh-fb " + (ok ? "is-ok" : "is-bad");
       fb.innerHTML = `<p class="fh-verdict"><b>${ok ? "✓ Richtig!" : "✗ Noch nicht richtig."}</b></p>
         <p class="fh-answer"><span>Richtig ist:${tr("correct")}</span> <b lang="de">${esc(it.a)}</b>${sp ? ` <button type="button" class="fh-say" aria-label="Anhören: ${esc(sp)}">🔊</button>` : ""}</p>
-        ${it.hint ? `<p class="fh-hint">💡 ${esc(it.hint)}</p>` : ""}
+        ${note ? `<p class="fh-hint">✏️ ${esc(note)}</p>` : ""}${it.hint ? `<p class="fh-hint">💡 ${esc(it.hint)}</p>` : ""}
         <p class="dm-small fh-move">${move}</p>
         <p><button type="button" class="dm-btn" id="fh-next">${i + 1 < cards.length ? "Weiter →" : "Ergebnis ansehen"}${tr("next")}</button></p>`;
       const sb = $(".fh-say", fb);
@@ -3395,11 +3466,19 @@ try {
     function render() {
       const it = cards[i];
       const opts = it.opts ? shuffle(it.opts) : null;
+      const write = !pause && writable(it);
       DM.page(
         `${top()}<section class="dm-card fh-card" aria-live="polite">${prompt(it)}
         ${
+          write
+            ? `<form id="fh-write" class="fh-write" novalidate><label for="fh-in"><b>Schreib das fehlende Wort.</b>${tr("write")}</label>
+              <input id="fh-in" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" aria-describedby="fh-tip">
+              <p id="fh-tip" class="fh-tip" role="status"></p>
+              <div class="fh-two"><button class="dm-btn">Prüfen${tr("check")}</button><button type="button" class="dm-btn dm-btn-quiet" id="fh-pick">Auswahl zeigen${tr("pick")}</button></div></form>`
+            : ""
+        }${
           opts
-            ? `<div class="fh-opts">${opts.map((o, k) => `<button type="button" class="fh-opt" data-k="${k}" lang="de">${esc(o)}</button>`).join("")}</div>`
+            ? `<div class="fh-opts"${write ? " hidden" : ""}>${opts.map((o, k) => `<button type="button" class="fh-opt" data-k="${k}" lang="de">${esc(o)}</button>`).join("")}</div>`
             : `<p id="fh-reveal-box"><button type="button" class="dm-btn" id="fh-reveal">Antwort zeigen${tr("show")}</button></p>
              <div id="fh-self" hidden><p class="fh-answer"><span>Richtig ist:${tr("correct")}</span> <b lang="de">${esc(it.a)}</b>${speakText(it) ? ` <button type="button" class="fh-say" aria-label="Anhören">🔊</button>` : ""}</p>${it.hint ? `<p class="fh-hint">💡 ${esc(it.hint)}</p>` : ""}
              <p class="fh-ask">Hast du es gewusst?</p><div class="fh-two"><button type="button" class="dm-btn fh-yes" id="fh-yes">✓ Gewusst${tr("known")}</button><button type="button" class="dm-btn dm-btn-quiet fh-no" id="fh-no">✗ Nicht gewusst${tr("unknown")}</button></div></div>`
@@ -3425,9 +3504,49 @@ try {
                   x.classList.add("is-right");
               });
               if (!ok) b.classList.add("is-wrong");
-              feedback(it, ok);
+              feedback(it, ok, { helped: write });
             }),
         );
+        if (write) {
+          const form = $("#fh-write"),
+            inp = $("#fh-in"),
+            tip = $("#fh-tip");
+          let tried = false;
+          const pick = (msg) => {
+            form.hidden = true;
+            const box = $(".fh-opts");
+            box.hidden = false;
+            box.insertAdjacentHTML("beforebegin", `<p class="fh-tip">${esc(msg)}</p>`);
+            btns[0].focus({ preventScroll: true });
+          };
+          $("#fh-pick").onclick = () => pick("Wähle das passende Wort.");
+          form.onsubmit = (e) => {
+            e.preventDefault();
+            const v = inp.value;
+            if (!v.trim()) {
+              tip.textContent = "Schreib zuerst ein Wort.";
+              inp.focus();
+              return;
+            }
+            const r = judge(v, it);
+            if (r === "near" && !tried) {
+              tried = true;
+              tip.textContent = "Fast richtig! Schau dir die Buchstaben noch einmal genau an.";
+              inp.focus();
+              return;
+            }
+            if (r === "near" || r === "other") {
+              pick(`„${v.trim()}“ ist hier nicht gemeint. Wähle das passende Wort.`);
+              return;
+            }
+            form.querySelectorAll("input,button").forEach((x) => (x.disabled = true));
+            inp.classList.add(r === "wrong" ? "is-wrong" : "is-right");
+            tip.textContent = "";
+            feedback(it, r !== "wrong", {
+              note: r === "spell" ? `Achte auf die Schreibung: ${it.a}` : "",
+            });
+          };
+        }
       } else {
         $("#fh-reveal").onclick = () => {
           $("#fh-reveal-box").hidden = true;
