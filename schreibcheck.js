@@ -180,7 +180,8 @@
         else if (/^(ein|kein|mein|dein|sein)$/.test(low) && g === 'm' && !prevDat) {
           const back = toks.slice(Math.max(clauseStart(k), k - 3), k);
           const hasSubj = toks.slice(clauseStart(k), k).some(x => /^(ich|du|er|sie|wir|ihr|man)$/i.test(x.t));
-          if (hasSubj && back.some(x => AKKVERB.test(x.t)) && !back.some(x => DAT.test(x.t) || AKK.test(x.t))) add(tok, `Akkusativ: „${nTok.t}“ ist maskulin – nach diesem Verb heißt es „${low}en ${nTok.t}“.`, keepCase(tok.t, low + 'en'));
+          const newPart = back.slice(back.map(x => AKKVERB.test(x.t)).lastIndexOf(true) + 1).some(x => /^(und|aber|oder|denn|sondern)$/i.test(x.t));   // „Ich habe Fieber und mein Sohn …“: a new subject
+          if (hasSubj && !newPart && back.some(x => AKKVERB.test(x.t)) && !back.some(x => DAT.test(x.t) || AKK.test(x.t))) add(tok, `Akkusativ: „${nTok.t}“ ist maskulin – nach diesem Verb heißt es „${low}en ${nTok.t}“.`, keepCase(tok.t, low + 'en'));
         }
         else if (!safeArt) {}
         else if (low === 'das' && g !== 'n') add(tok, `Falscher Artikel: Es heißt „${art} ${nTok.t}“.`, keepCase(tok.t, art));
