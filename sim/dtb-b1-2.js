@@ -22,24 +22,24 @@ const CALL = [
   sections: [
     { id: 'lesen', title: 'Lesen', minutes: 40, note: 'Vier Teile. Arbeite zügig – pro Teil ca. 10 Minuten.', parts: [
       { title: 'Lesen Teil 1: Stellenanzeigen', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Für eine Person gibt es keine passende Anzeige. Markieren Sie dann x.',
+        instr: 'Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.',
         material: [
-          { h: 'a) Restaurant Seeblick, Bochum', t: 'Wir suchen Küchenhilfe (m/w/d) in Vollzeit. Arbeitszeit: Di–Sa ab 15 Uhr, Sonntag und Montag frei. Erfahrung in der Gastronomie erwünscht. Kostenloses Personalessen.' },
+          { h: 'a) Tagungshotel Waldkamp, Bochum', t: 'Mitarbeiter/in für den Empfang (m/w/d) in Vollzeit, Schichtdienst. Unsere Gäste kommen aus der ganzen Welt, deshalb sind sehr gute Englischkenntnisse Voraussetzung. Weitere Sprachen sind ein Plus.' },
           { h: 'b) Ambulanter Pflegedienst Herzenssache', t: 'Pflegehelfer/innen in Teilzeit (20 Std.) für die Frühtour, 6:30–11:00 Uhr. Führerschein Klasse B ist Pflicht, Dienstwagen wird gestellt. Pflegebasiskurs kann bei uns gemacht werden.' },
           { h: 'c) Malerbetrieb Farbenfroh', t: 'Wir bilden aus! Ausbildung Maler/in und Lackierer/in ab 1. August. Hauptschulabschluss reicht. Auch für Quereinsteiger über 25 Jahre.' },
           { h: 'd) Stadtbäckerei Möller', t: 'Verkäufer/in für unsere Filiale am Bahnhof, Minijob, nur am Wochenende, Sa und So 6–12 Uhr. Freundliches Auftreten, gute Deutschkenntnisse.' },
           { h: 'e) Kita Regenbogen', t: 'Hauswirtschaftskraft (m/w/d) für unsere Kita-Küche, 30 Std./Woche, Mo–Fr 8–14 Uhr. Sie kochen frisch für 60 Kinder. Gesundheitszeugnis erforderlich.' },
           { h: 'f) Elektro Kaya GmbH', t: 'Elektroniker/in für Energie- und Gebäudetechnik mit abgeschlossener Ausbildung. Ausländische Abschlüsse willkommen – wir helfen bei der Anerkennung.' },
-          { h: 'g) Hotel Rheinterrasse', t: 'Rezeptionist/in in Vollzeit, Schichtdienst. Sehr gute Englischkenntnisse sind Voraussetzung, weitere Sprachen ein Plus. Erfahrung mit Buchungssoftware.' },
+          { h: 'g) Hotel Rheinterrasse', t: 'Rezeptionist/in (m/w/d) in Vollzeit mit Erfahrung im Hotel. Viele Gäste kommen aus Frankreich und Belgien. Sie sprechen gut Deutsch und Französisch, Englisch brauchen Sie bei uns nicht.' },
           { h: 'h) Paketdienst Flink', t: 'Fahrer/in für Paketzustellung, Vollzeit oder Teilzeit, Führerschein Klasse B. Arbeitsbeginn 7 Uhr. Sie fahren unsere E-Transporter.' }
         ],
-        opts: ['a) Restaurant Seeblick', 'b) Pflegedienst Herzenssache', 'c) Malerbetrieb Farbenfroh', 'd) Stadtbäckerei Möller', 'e) Kita Regenbogen', 'f) Elektro Kaya', 'g) Hotel Rheinterrasse', 'h) Paketdienst Flink', 'x) keine passende Anzeige'],
+        opts: ['a) Tagungshotel Waldkamp', 'b) Pflegedienst Herzenssache', 'c) Malerbetrieb Farbenfroh', 'd) Stadtbäckerei Möller', 'e) Kita Regenbogen', 'f) Elektro Kaya', 'g) Hotel Rheinterrasse', 'h) Paketdienst Flink'],
         items: [
           { q: '1. Mariam war in Syrien Elektrikerin und hat dort ihre Ausbildung abgeschlossen. Sie möchte in ihrem Beruf arbeiten.', a: 5, why: 'Elektro Kaya sucht Elektroniker/innen mit Ausbildung, „Ausländische Abschlüsse willkommen“.' },
           { q: '2. Juan studiert unter der Woche und sucht einen Nebenjob nur für Samstag und Sonntag.', a: 3, why: 'Stadtbäckerei Möller: Minijob „nur am Wochenende“.' },
           { q: '3. Fatma hat zwei Kinder in der Schule und möchte nur vormittags arbeiten. Sie hat einen Führerschein und möchte gern mit älteren Menschen arbeiten.', a: 1, why: 'Pflegedienst: Teilzeit 6:30–11 Uhr, Führerschein nötig, Arbeit mit Pflegebedürftigen.' },
-          { q: '4. Dmitri ist 31 Jahre alt, hat bisher im Lager gearbeitet und möchte jetzt eine Ausbildung im Handwerk machen.', a: 2, why: 'Malerbetrieb: Ausbildung, „auch für Quereinsteiger über 25 Jahre“.' },
-          { q: '5. Amira hat in einem Hotel in Tunesien an der Rezeption gearbeitet. Sie spricht Arabisch, Französisch und Deutsch, aber kaum Englisch.', a: 8, why: 'Das Hotel verlangt „sehr gute Englischkenntnisse“ – das passt nicht. Keine andere Anzeige passt → x.' }
+          { q: '4. Dmitri ist 31 Jahre alt, hat bisher im Lager gearbeitet und möchte jetzt eine Ausbildung im Handwerk machen.', a: 2, why: 'Malerbetrieb: Ausbildung, „Auch für Quereinsteiger über 25 Jahre“.' },
+          { q: '5. Amira hat in einem Hotel in Tunesien an der Rezeption gearbeitet. Sie spricht Arabisch, Französisch und Deutsch, aber kaum Englisch.', a: 6, why: 'Hotel Rheinterrasse: Rezeption, Französisch ist wichtig, „Englisch brauchen Sie bei uns nicht“. Das Tagungshotel (a) verlangt sehr gutes Englisch.' }
         ] },
       { title: 'Lesen Teil 2: Informationen zu Weiterbildungen', skill: 'lesen', pts: 3,
         instr: 'Lesen Sie den Text und die Aufgaben 6–9. Welche Antwort (a, b oder c) passt am besten?',

@@ -52,7 +52,7 @@ Alle Inhalte sind **eigene, neu geschriebene Übungsaufgaben im Stil der Prüfun
 ```
 - `a` = Index (0-basiert) der richtigen Antwort in `item.opts` – oder, wenn das Item keine eigenen `opts` hat, in `part.opts`.
 - Richtig/Falsch: `opts:['Richtig','Falsch']` am Teil.
-- „Keine Lösung passt“ (z. B. telc Lesen Teil 3, DTB „x“): als letzte Option in `part.opts` z. B. `'x) keine passende Anzeige'`.
+- „Keine Lösung passt“ (z. B. telc Lesen Teil 3, DTB B2 „x“; DTB B1 Lesen 1 hat kein x): als letzte Option in `part.opts` z. B. `'x) keine passende Anzeige'`.
 - Lückentexte: im `material`-Text Lücken als `{1}`, `{2}` … (Nummer = Position des Items in diesem Teil, 1-basiert). Die Seite ersetzt sie durch die echte Aufgabennummer.
 - `pts` = Punkte pro richtiger Antwort.
 - `why` immer ausfüllen (ein Satz, bezieht sich auf die Textstelle).
