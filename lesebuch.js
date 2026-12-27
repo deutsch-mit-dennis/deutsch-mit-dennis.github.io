@@ -38,7 +38,7 @@
   const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma', fb: 'eine Szene aus dem Fundbüro auf Gleis 9' };
   const meta = id => BOOKS.find(b => b.id === id);
   const cache = {};
-  const load = id => cache[id] || (cache[id] = fetch(`lesebuch/${id}.json?v=20261227k`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[id]; throw e; }));
+  const load = id => cache[id] || (cache[id] = fetch(`lesebuch/${id}.json?v=20261227u`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[id]; throw e; }));
   const mem = () => { const m = DM.store || {}; if (!m.lesebuch || typeof m.lesebuch !== 'object') m.lesebuch = {}; return m; };
   const pdf = id => `material/lesebuch/${id}.pdf`;
   const norm = t => String(t || '').toLocaleLowerCase('de').replace(/[.,!?;:„“"'»«…]/g, '').replace(/\s+/g, ' ').trim();
@@ -220,7 +220,7 @@
       return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<ul class="lb-order">${it.q.split(/\s+(?:–\s+)?(?=[A-H][:)]\s)/).map(s => `<li>${x(s)}</li>`).join('')}</ul><label class="dm-vh" for="${id}-${j}">Deine Reihenfolge</label><input class="lb-in" id="${id}-${j}" placeholder="Deine Reihenfolge, z. B. B – A – C – D" autocomplete="off"><p class="lb-ans" hidden>Lösung: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
     }
     // gap / open
-    return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<p class="lb-q"><label for="${id}-${j}"><b>${j + 1}.</b> ${x(it.q)}</label></p>${e.type === 'open' ? `<textarea class="lb-in" id="${id}-${j}" rows="2"></textarea>` : `<input class="lb-in" id="${id}-${j}" data-answer="${x(it.answer)}" autocomplete="off" autocapitalize="off" spellcheck="false">`}<p class="lb-ans" hidden>${e.type === 'open' ? 'Mögliche Antwort' : 'Lösung'}: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
+    return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<p class="lb-q"><label for="${id}-${j}"><b>${j + 1}.</b> ${x(it.q)}</label></p>${e.type === 'open' ? `<textarea class="lb-in" id="${id}-${j}" rows="5"></textarea>` : `<input class="lb-in" id="${id}-${j}" data-answer="${x(it.answer)}" autocomplete="off" autocapitalize="off" spellcheck="false">`}<p class="lb-ans" hidden>${e.type === 'open' ? 'Mögliche Antwort' : 'Lösung'}: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
   }
 
   /* riddle inside the story: option buttons (try again as often as you like) + "Weiterlesen" without an answer */

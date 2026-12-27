@@ -47,7 +47,7 @@ window.DMLazy = (() => {
     "lesen-data.js?v=20261216a",
     "schilder-data.js?v=20261227a",
     "schilder.js?v=20261227a",
-    "lesebuch.js?v=20261227k"
+    "lesebuch.js?v=20261227u"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
