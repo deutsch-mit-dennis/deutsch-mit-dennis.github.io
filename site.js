@@ -1100,7 +1100,7 @@
     if (f && gap) {
       f.onsubmit = e => { e.preventDefault(); let ok = 0, cs = 0; $$('input', f).forEach(inp => { const r = mark(inp, gap.solutions[inp.dataset.k] || ''); if (r === 'good') ok++; if (r === 'case') cs++; });
         $('#dm-gap-res').textContent = `${ok} von ${gap.items.length} richtig.${ok === gap.items.length ? ' Super!' : caseTip(cs) + (ok + cs < gap.items.length ? ' Hör noch einmal genau hin.' : '')}`; if (ok === gap.items.length) { mem.done['lied:' + sg.id] = Date.now(); save(); celebrate(f); } };
-      $('#dm-gap-show').onclick = () => $$('input', f).forEach(inp => { inp.value = gap.solutions[inp.dataset.k] || ''; inp.classList.add('is-shown'); });
+      $('#dm-gap-show').onclick = () => $$('input', f).forEach(inp => { inp.value = gap.solutions[inp.dataset.k] || ''; inp.classList.remove('is-bad', 'is-case'); inp.classList.add('is-shown'); });
     }
     $$('.dm-song-tf li').forEach(li => $$('[data-tf]', li).forEach(btn => btn.onclick = () => {
       const t = tf[li.dataset.k], said = btn.dataset.tf === '1', right = said === !!t[1];
@@ -1117,7 +1117,7 @@
           n++; const j = inp.dataset.j, r = mark(inp, it.ans[j], ...(it.alt ? [it.alt[j]] : [])); if (r === 'good') ok++; if (r === 'case') cs++; });
         $('#dm-gram-res').textContent = ((n ? `${ok} von ${n} Lücken richtig.${ok === n ? ' Super!' : caseTip(cs)}` : '') + (free || !n ? ' Vergleiche deine Sätze mit der Lösung.' : '')).trim();
         if (free || !n) $('#dm-gram-sol').hidden = false; };
-      $('#dm-gram-show').onclick = () => { $$('input', g).forEach(inp => { const it = gramItems[inp.dataset.k]; if (it.task) { inp.value = it.ans[inp.dataset.j] || ''; inp.classList.add('is-shown'); } }); $('#dm-gram-sol').hidden = false; };
+      $('#dm-gram-show').onclick = () => { $$('input', g).forEach(inp => { const it = gramItems[inp.dataset.k]; if (it.task) { inp.value = it.ans[inp.dataset.j] || ''; inp.classList.remove('is-bad', 'is-case'); inp.classList.add('is-shown'); } }); $('#dm-gram-sol').hidden = false; };
     }
   }
   const songTag = t => `<p class="dm-lyr-tag">${x(t.replace('Verse', 'Strophe').replace('Pre-Chorus', 'Vor-Refrain').replace('Chorus', 'Refrain').replace('Outro', 'Schluss').replace('Intro', 'Anfang'))}</p>`;
