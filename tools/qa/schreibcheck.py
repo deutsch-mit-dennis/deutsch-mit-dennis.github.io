@@ -16,7 +16,12 @@ except ModuleNotFoundError:
     sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 
 BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://localhost:8765/")
-GOOD = """Wenn ihr Zeit habt, besucht uns.
+GOOD = """Ich habe Fieber und mein Sohn ist auch krank.
+Ich habe gearbeitet und mein Chef war zufrieden.
+Ich kaufe Brot und mein Mann kocht Suppe.
+Ich habe Zeit, aber mein Bruder muss arbeiten.
+Ich brauche Hilfe, denn mein Computer ist kaputt.
+Wenn ihr Zeit habt, besucht uns.
 Ich hoffe, dass ihr Zeit habt.
 Wenn ihr Urlaub habt, fahrt ans Meer.
 Sowohl mein Mann als auch ich arbeiten hier.
