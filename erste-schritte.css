@@ -621,3 +621,59 @@
   .es-cclock .es-vis { min-height: 0; }
   .es-cclock .es-clock { width: 72px; height: 72px; }
 }
+/* "Mein Zettel": own data as sentences */
+.es-zettel {
+  scroll-margin-top: 90px;
+}
+.es-zettel form p {
+  margin: 0 0 0.8rem;
+}
+.es-zettel label {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.es-zettel .es-ztr {
+  display: block;
+  font-weight: 400;
+  color: var(--dm-muted, #55586a);
+}
+.es-zettel input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid var(--dm-line);
+  border-radius: 12px;
+  background: var(--dm-surface);
+  color: var(--dm-ink);
+  font: inherit;
+}
+.es-zettel .es-z-msg {
+  font-weight: 700;
+}
+.es-zettel .es-z-msg:empty {
+  display: none;
+}
+.es-z-card {
+  margin-top: 1rem;
+  scroll-margin-top: 90px;
+}
+.es-z-card .es-sbtn {
+  overflow-wrap: anywhere;
+}
+.es-z-card .es-sbtn small {
+  display: block;
+}
+.es-z-plain {
+  box-sizing: border-box;
+}
+@media (min-width: 700px) {
+  .es-zettel form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.2rem;
+  }
+  .es-zettel form p:nth-of-type(n + 5) {
+    grid-column: 1 / -1;
+  }
+}

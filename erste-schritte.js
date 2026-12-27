@@ -98,6 +98,157 @@
       <p class="dm-center"><a class="dm-btn dm-btn-quiet" href="#niveau/A1">Alle Materialien für A1 →</a></p>`);
   }
 
+  /* ---------- "Mein Zettel" (topic "ich"): own name, town and phone number as sentences to say aloud ----------
+     Personal data: stored only in this browser (own key, not part of the progress backup) and read only by voices that
+     work ON the device (localService) – network voices would send the name to a server. */
+  const Z_KEY = "dmd.zettel";
+  const Z_NAMES = { a: "A", b: "Be", c: "Ze", d: "De", e: "E", f: "Eff", g: "Ge", h: "Ha", i: "I", j: "Jott", k: "Ka", l: "Ell", m: "Emm", n: "Enn", o: "O", p: "Pe", q: "Ku", r: "Err", s: "Ess", t: "Te", u: "U", v: "Vau", w: "We", x: "Iks", y: "Ypsilon", z: "Zett", "ä": "Ä", "ö": "Ö", "ü": "Ü", "ß": "Eszett", "-": "Bindestrich" };
+  const Z_DIG = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"];
+  // en|uk|ru|ar|tr|fa|es|it (order of ES.langs)
+  const Z_TR = {
+    intro: "Write your details. Then say the sentences aloud – at the counter or on the phone.|Напиши свої дані. Потім скажи речення вголос – для установи або телефону.|Напиши свои данные. Потом скажи предложения вслух – для учреждения или телефона.|اكتب بياناتك. ثم قل الجمل بصوت عالٍ – للدائرة أو للهاتف.|Bilgilerini yaz. Sonra cümleleri sesli söyle – daire veya telefon için.|اطلاعاتت را بنویس. بعد جمله‌ها را بلند بگو – برای اداره یا تلفن.|Escribe tus datos. Luego di las frases en voz alta: en la oficina o por teléfono.|Scrivi i tuoi dati. Poi di’ le frasi ad alta voce: allo sportello o al telefono.",
+    vor: "First name|Ім’я|Имя|الاسم الأول|Ad|نام|Nombre|Nome",
+    nach: "Last name|Прізвище|Фамилия|اسم العائلة|Soyadı|نام خانوادگی|Apellido|Cognome",
+    ort: "Town|Місто|Город|المدينة|Şehir|شهر|Ciudad|Città",
+    tel: "Phone number|Номер телефону|Номер телефона|رقم الهاتف|Telefon numarası|شمارهٔ تلفن|Número de teléfono|Numero di telefono",
+    priv: "Your details stay only on this device.|Твої дані залишаються лише на цьому пристрої.|Твои данные остаются только на этом устройстве.|تبقى بياناتك على هذا الجهاز فقط.|Bilgilerin sadece bu cihazda kalır.|اطلاعات تو فقط روی همین دستگاه می‌ماند.|Tus datos se quedan solo en este dispositivo.|I tuoi dati restano solo su questo dispositivo.",
+  };
+  const zTr = (k, tag = "small") => {
+    const s = trOf({ tr: Z_TR[k] });
+    return s ? `<${tag} class="es-ztr" lang="${lang}" dir="${RTL[lang] ? "rtl" : "ltr"}">${x(s)}</${tag}>` : "";
+  };
+  const zLoad = () => {
+    try {
+      const o = JSON.parse(localStorage.getItem(Z_KEY) || "{}");
+      return o && typeof o === "object" ? o : {};
+    } catch {
+      return {};
+    }
+  };
+  const zVoice = () => {
+    try {
+      return speechSynthesis.getVoices().find((v) => v.localService && /^de([-_]|$)/i.test(v.lang)) || null;
+    } catch {
+      return null;
+    }
+  };
+  const zSpell = (s) =>
+    [...s.normalize("NFC").toLowerCase()]
+      .filter((c) => /[\p{L}-]/u.test(c))
+      .map((c) => [c === "ß" ? "ß" : c === "-" ? "Bindestrich" : c.toUpperCase(), Z_NAMES[c] || Z_NAMES[c.normalize("NFD")[0]] || c]);
+  function zettel() {
+    const d = zLoad();
+    const f = (k, l, ph, more) =>
+      `<p><label for="es-z-${k}"><b>${l}</b>${zTr(k)}</label><input id="es-z-${k}" name="${k}" type="${k === "tel" ? "tel" : "text"}" maxlength="${k === "tel" ? 24 : 40}" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${ph}" value="${x(d[k] || "")}"${more || ""}></p>`;
+    return `<section class="dm-section es-zettel" id="es-zettel" aria-labelledby="es-z-h"><h2 id="es-z-h">Mein Zettel: Das sage ich über mich</h2>
+      <p>Schreib deine Daten auf. Dann sag die Sätze laut – für das Amt oder am Telefon.${zTr("intro", "span")}</p>
+      <form id="es-z-form" class="dm-card" novalidate>${f("vor", "Vorname", "z. B. Anna")}${f("nach", "Nachname", "z. B. Nowak")}${f("ort", "Stadt", "z. B. Essen")}${f("tel", "Telefonnummer", "z. B. 0123 456789", ' inputmode="tel"')}
+        <p id="es-z-msg" class="es-z-msg" role="status"></p>
+        <p><button class="dm-btn">Meinen Zettel zeigen</button></p>
+        <p class="dm-small">🔒 Deine Daten bleiben nur auf diesem Gerät.${zTr("priv", "span")}</p></form>
+      <div id="es-z-out" aria-live="polite"></div></section>`;
+  }
+  function bindZettel() {
+    const form = $("#es-z-form"),
+      out = $("#es-z-out"),
+      msg = $("#es-z-msg");
+    if (!form) return;
+    let run = 0;
+    const hush = () => {
+      run++;
+      try {
+        speechSynthesis.cancel();
+      } catch {}
+      $$(".is-playing", out).forEach((b) => b.classList.remove("is-playing"));
+    };
+    const say = (parts, btn, then) => {
+      hush();
+      const v = zVoice(),
+        my = run;
+      if (!v) return;
+      if (DM.stopSpeaking) DM.stopSpeaking();
+      btn.classList.add("is-playing");
+      parts.forEach((p, i) => {
+        const u = new SpeechSynthesisUtterance(p);
+        u.voice = v;
+        u.lang = "de-DE";
+        u.rate = 0.8;
+        if (i === parts.length - 1)
+          u.onend = u.onerror = () => {
+            if (my !== run) return;
+            btn.classList.remove("is-playing");
+            if (then) then();
+          };
+        speechSynthesis.speak(u);
+      });
+    };
+    const show = (d) => {
+      const L = [];
+      const full = [d.vor, d.nach].filter(Boolean).join(" ");
+      if (full) L.push([`Guten Tag, mein Name ist ${full}.`]);
+      const sp = zSpell(d.nach || d.vor || "");
+      if (sp.length) L.push([`Ich buchstabiere: ${sp.map((s) => s[0]).join(" – ")}.`, ["Ich buchstabiere:", ...sp.map((s) => s[1])]]);
+      if (d.ort) L.push([`Ich wohne in ${d.ort}.`]);
+      if (d.tel) {
+        const dig = [...d.tel].filter((c) => /[+\d]/.test(c)).map((c) => (c === "+" ? "plus" : Z_DIG[+c]));
+        L.push([`Meine Telefonnummer ist ${d.tel}.`, ["Meine Telefonnummer ist:", ...dig], dig.join(" – ")]);
+      }
+      const v = !!zVoice();
+      const inner = ([s, , sub]) => `<span>${x(s)}${sub ? `<small>${x(sub)}</small>` : ""}</span>`;
+      out.innerHTML = `<div class="es-sent es-z-card"><ol>${L.map((l, i) => `<li>${v ? `<button type="button" class="es-sbtn" data-z="${i}"><span aria-hidden="true">🔊</span>${inner(l)}</button>` : `<div class="es-sbtn es-z-plain">${inner(l)}</div>`}</li>`).join("")}</ol>
+        ${v ? "" : '<p class="dm-small">Dein Browser hat keine deutsche Stimme auf dem Gerät. Lies die Sätze selbst laut vor.</p>'}
+        <p class="dm-row">${v ? '<button type="button" class="dm-btn" id="es-z-all"><span aria-hidden="true">▶</span> Alles anhören</button>' : ""}<button type="button" class="dm-btn dm-btn-quiet" id="es-z-del">Meine Daten löschen</button></p></div>`;
+      const btns = $$("[data-z]", out),
+        parts = (i) => L[i][1] || [L[i][0]];
+      btns.forEach((b, i) => (b.onclick = () => (b.classList.contains("is-playing") ? hush() : say(parts(i), b))));
+      const all = $("#es-z-all");
+      if (all)
+        all.onclick = () => {
+          const step = (i) => i < btns.length && document.body.contains(btns[i]) && say(parts(i), btns[i], () => step(i + 1));
+          step(0);
+        };
+      $("#es-z-del").onclick = () => {
+        hush();
+        try {
+          localStorage.removeItem(Z_KEY);
+        } catch {}
+        $$("input", form).forEach((i) => (i.value = ""));
+        out.innerHTML = "";
+        msg.textContent = "Deine Daten sind gelöscht.";
+        $("#es-z-vor").focus({ preventScroll: true });
+      };
+    };
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const d = {};
+      $$("input", form).forEach((i) => (d[i.name] = i.value.replace(/\s+/g, " ").trim()));
+      const fail = (k, s) => {
+        msg.textContent = s;
+        out.innerHTML = "";
+        $("#es-z-" + k).focus();
+      };
+      const foreign = ["vor", "nach", "ort"].find((k) => /[^\p{Script=Latin}\p{M}\s.,'’()\/-]/u.test(d[k]));
+      if (!d.vor && !d.nach) return fail("vor", "Schreib zuerst deinen Namen.");
+      if (foreign) return fail(foreign, "Schreib bitte mit lateinischen Buchstaben (A, B, C), so wie in deinem Pass.");
+      if (d.tel && (/[^\d\s+/()-]/.test(d.tel) || !/\d/.test(d.tel))) return fail("tel", "Schreib bei der Telefonnummer bitte nur Zahlen.");
+      msg.textContent = "";
+      try {
+        localStorage.setItem(Z_KEY, JSON.stringify(d));
+      } catch {}
+      show(d);
+      out.scrollIntoView({ block: "nearest" });
+    };
+    const d = zLoad();
+    if (d.vor || d.nach) {
+      show(d);
+      // the voice list often arrives a moment later
+      try {
+        if (!zVoice()) speechSynthesis.addEventListener("voiceschanged", () => document.body.contains(out) && out.innerHTML && show(zLoad()), { once: true });
+      } catch {}
+    }
+    window.addEventListener("hashchange", hush, { once: true });
+  }
+
   /* ---------- topic page ---------- */
   /* clock card: the time once, then two lines to tap – offiziell and im Alltag (full hours: one line) */
   function clockCard(t, it, i) {
@@ -117,7 +268,7 @@
       ${tr ? `<span class="es-tr" lang="${lang}" dir="${RTL[lang] ? "rtl" : "ltr"}">${xt(tr)}</span>` : ""}
       <span class="es-play" aria-hidden="true">🔊</span></button></li>`;
   }
-  function topicPage(id) {
+  function topicPage(id, part) {
     const t = topic(id);
     if (!t) return hub();
     const i = ES.topics.indexOf(t),
@@ -139,6 +290,7 @@
       <ul class="es-grid${t.kind === "phrase" ? " es-grid-phrase" : ""}${t.kind === "clock" ? " es-grid-clock" : ""}${t.kind === "tile" ? " es-grid-tile" : ""}">${t.items.map((it, k) => card(t, it, k)).join("")}</ul>
       <section class="dm-section es-sent" aria-labelledby="es-sent-h"><h2 id="es-sent-h">Sätze zum Nachsprechen</h2><ol>${t.sentences.map(([s, say], k) => `<li><button type="button" class="es-sbtn" data-say="${x(say || s)}" data-key="${sentKey(t, k)}"><span aria-hidden="true">🔊</span><span>${x(s)}</span></button></li>`).join("")}</ol>
         <aside class="dm-note"><p>${x(t.tip)}</p><span>– Dennis</span></aside></section>
+      ${t.id === "ich" ? zettel() : ""}
       <section class="dm-section es-quiz" aria-labelledby="es-quiz-h"><h2 id="es-quiz-h">Üben</h2>
         <div class="dm-tabs dm-tabs-small es-modes" role="group" aria-label="Übung wählen">${modes.map(([m, n], k) => `<button type="button" data-mode="${m}" aria-pressed="${k === 0}"><b>${n}</b></button>`).join("")}</div>
         <div id="es-quiz" aria-live="polite"></div></section>
@@ -147,6 +299,10 @@
     $$("[data-say]", main).forEach(
       (b) => (b.onclick = () => play(b.dataset.say, b.dataset.key, b)),
     );
+    if (t.id === "ich") {
+      bindZettel();
+      if (part === "zettel") [80, 500].forEach((ms) => setTimeout(() => $("#es-zettel")?.scrollIntoView(), ms));
+    }
     const sel = $("#es-lang");
     if (sel)
       sel.onchange = () => {
@@ -850,6 +1006,6 @@
     $(".es-fmt")?.addEventListener("click", (e) => { if (e.target.closest("[data-fmt-set], .es-fmt-jump")) { const d = document.getElementById("lv-exam")?.closest("details.es-lv-fold"); if (d) d.open = true; } }, true);
   }
 
-  DM.routes["erste-schritte"] = (p) => (p[1] ? topicPage(p[1]) : hub());
+  DM.routes["erste-schritte"] = (p) => (p[1] ? topicPage(p[1], p[2]) : hub());
   DM.routes.niveau = (p) => levelPage((p[1] || "").toUpperCase());
 })();

@@ -3,6 +3,12 @@
  "items": [
   {
    "date": "2026-12-27",
+   "type": "neu",
+   "title": "Mein Zettel (A0–A1): Name, Stadt und Telefon laut sagen und buchstabieren",
+   "link": "#erste-schritte/ich/zettel"
+  },
+  {
+   "date": "2026-12-27",
    "type": "besser",
    "title": "Fehlerheft: Kurze Antworten schreibst du ab Fach 4 selbst (ab A2)",
    "link": "#fehler"

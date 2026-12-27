@@ -5726,7 +5726,7 @@ window.DMLazy = (() => {
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
-    "erste-schritte.js?v=20261227n"
+    "erste-schritte.js?v=20261227u"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
