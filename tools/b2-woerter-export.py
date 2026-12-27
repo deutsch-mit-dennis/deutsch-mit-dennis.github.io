@@ -54,7 +54,7 @@ def export(sid):
     if sid == 'c1':  # phrases from the C1 reader: front = what you want to do, back = the phrase (web only)
         exec(literal('REDEMITTEL'), ns)
         themes.append({'name': 'Redemittel aus dem Lesebuch', 'short': 'Redemittel', 'words': [
-            {'k': 'R', 'w': w, 'q': q, 'f': f'Lebenswege am Holunderhof, Kapitel {ch}', 'b': b, 'e': e} for w, q, b, e, ch in ns['REDEMITTEL']]})
+            {'k': 'R', 'w': w, 'q': q, 'f': f'Was niemand abholt, Kapitel {ch}', 'b': b, 'e': e} for w, q, b, e, ch in ns['REDEMITTEL']]})
     n_words = sum(len(t['words']) for t in themes)
     n_hard = sum(1 for t in themes for w in t['words'] if w.get('h'))
     assert n_hard == len(hard), f'{sid}: KARTEN entry not found in THEMEN'

@@ -109,7 +109,7 @@ main h1.dk-h{font-size:21px;margin:0 0 8px}
 .tf-sol del{color:var(--dm-rot)}
 .tf-legend span{display:inline-block}
 .tf-teaser{margin-top:16px}
-.st-quick{margin:4px 0 14px}
+.st-quick,.st-dir{margin:4px 0 14px}
 .st-bad{padding:10px 14px;border-radius:12px;background:#FBE0DE;color:#5a1410;font-size:19px;margin:4px 0 10px}
 .st-hint{margin:0 0 12px}
 .st-h{font-size:19px;margin:18px 0 6px}

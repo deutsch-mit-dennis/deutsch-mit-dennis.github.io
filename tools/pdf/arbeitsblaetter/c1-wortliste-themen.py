@@ -251,7 +251,7 @@ THEMEN = [
     ], []),
 ]
 
-# Redemittel aus dem Lesebuch C1 „Lebenswege am Holunderhof“ – nur online (Thema 9 auf /c1-woerter/), nicht im PDF:
+# Redemittel aus dem Lesebuch C1 „Was niemand abholt“ (lesebuch/fb-c1.json) – nur online (Thema 9 auf /c1-woerter/), nicht im PDF:
 # (Redemittel, Absicht = Vorderseite der Karte, Beispiel, Erklärung, Kapitel)
 REDEMITTEL = [
     ("Man darf vor allem nicht so tun, als wäre …", "vor zu einfachen Antworten warnen", "Man darf vor allem nicht so tun, als wäre das Problem mit einer E-Mail gelöst.", "Das sagt man, wenn andere ein schwieriges Thema zu leicht nehmen. Direkt nach „als“ steht das Verb im Konjunktiv II.", 1),

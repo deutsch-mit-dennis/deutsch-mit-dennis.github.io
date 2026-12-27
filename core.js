@@ -3411,6 +3411,8 @@ try {
   /* ok | spell (right word, German spelling differs) | wrong (one of the other choices) | near | other (maybe also possible: not graded) */
   const judge = (v, it) => {
     if (v.trim().replace(/[.,!?;:]+$/, "") === it.a) return "ok";
+    // the task itself asks for this spelling (heiß / heiss): the wrong choice typed letter by letter is wrong
+    if (it.opts.some((o) => o !== it.a && o === v.trim().replace(/[.,!?;:]+$/, ""))) return "wrong";
     if (plain(v) === plain(it.a) || ascii(v) === ascii(it.a)) return "spell";
     if (it.opts.some((o) => plain(o) === plain(v))) return "wrong";
     return near(plain(v), plain(it.a)) ? "near" : "other";
@@ -5720,9 +5722,9 @@ window.DMLazy = (() => {
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
-    "schilder-data.js?v=20261227a",
+    "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
-    "lesebuch.js?v=20261227u"
+    "lesebuch.js?v=20261227v"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
@@ -5782,7 +5784,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "wc1": [
-    "c1-woerter-data.js?v=20261227u"
+    "c1-woerter-data.js?v=20261227v"
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",

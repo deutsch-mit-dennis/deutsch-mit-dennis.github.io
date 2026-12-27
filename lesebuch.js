@@ -108,7 +108,7 @@
 .lb-ex .dm-option.is-bad{border-color:var(--dm-rot);background:#fbeeed}
 .lb-in{width:100%;box-sizing:border-box;min-height:46px;padding:8px 12px;border:2px solid var(--dm-line);border-radius:10px;font:inherit;font-size:1rem;background:var(--dm-surface);color:var(--dm-ink)}
 .lb-in.is-good{border-color:var(--dm-gruen)}
-.lb-ans{margin:4px 0 0;color:var(--dm-gruen);font-weight:700}
+.lb-ans{margin:4px 0 0;color:var(--dm-gruen);font-weight:700}.lb-ans-open{font-weight:400;color:inherit}.lb-ans-open p{margin:4px 0 0}
 .lb-ans[hidden]{display:none}
 .lb-order{margin:4px 0 8px;padding-left:0;list-style:none}
 .lb-order li{margin:4px 0;padding:8px 12px;border:1px solid var(--dm-line);border-radius:10px;background:var(--dm-surface)}
@@ -220,7 +220,7 @@
       return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<ul class="lb-order">${it.q.split(/\s+(?:–\s+)?(?=[A-H][:)]\s)/).map(s => `<li>${x(s)}</li>`).join('')}</ul><label class="dm-vh" for="${id}-${j}">Deine Reihenfolge</label><input class="lb-in" id="${id}-${j}" placeholder="Deine Reihenfolge, z. B. B – A – C – D" autocomplete="off"><p class="lb-ans" hidden>Lösung: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
     }
     // gap / open
-    return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<p class="lb-q"><label for="${id}-${j}"><b>${j + 1}.</b> ${x(it.q)}</label></p>${e.type === 'open' ? `<textarea class="lb-in" id="${id}-${j}" rows="5"></textarea>` : `<input class="lb-in" id="${id}-${j}" data-answer="${x(it.answer)}" autocomplete="off" autocapitalize="off" spellcheck="false">`}<p class="lb-ans" hidden>${e.type === 'open' ? 'Mögliche Antwort' : 'Lösung'}: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
+    return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<p class="lb-q"><label for="${id}-${j}"><b>${j + 1}.</b> ${x(it.q)}</label></p>${e.type === 'open' ? `<textarea class="lb-in" id="${id}-${j}" rows="5" data-draft="${x(`${draftAt}/${id}-${j}`)}">${x((DM.store.drafts || {})[`${draftAt}/${id}-${j}`] || '')}</textarea>` : `<input class="lb-in" id="${id}-${j}" data-answer="${x(it.answer)}" autocomplete="off" autocapitalize="off" spellcheck="false">`}${e.type === 'open' ? `<div class="lb-ans lb-ans-open" hidden><b>Mögliche Antwort:</b><p>${x(it.answer)}</p></div>` : `<p class="lb-ans" hidden>Lösung: ${x(it.answer)}</p>`}`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
   }
 
   /* riddle inside the story: option buttons (try again as often as you like) + "Weiterlesen" without an answer */
@@ -250,8 +250,10 @@
     if (was === 'ok') right(); else if (was) open(false);
   }
 
+  let draftAt = '';   // "lb/<book>/<chapter>": own texts stay on the device (DM.store.drafts, like the writing area)
   function chapter(d, n) {
     const c = d.chapters.find(c => c.n === n) || d.chapters[0]; n = c.n;
+    draftAt = `lb/${d.id}/${n}`;
     const M = mem(); M.lesebuch[d.id] = n; M.done[`lb:${d.id}:${n}`] = 1; DM.save();
     const notes = []; let prev = '', alt = false;
     const para = p => {
@@ -293,6 +295,13 @@
         $$('input.lb-in[data-answer]', box).forEach(i => { if (i.value.trim()) i.classList.toggle('is-good', norm(i.value) === norm(i.dataset.answer)); });
         s.hidden = true;
       }
+    });
+    let wait;
+    main.addEventListener('input', ev => {
+      const k = ev.target.dataset.draft; if (!k) return;
+      const all = DM.store.drafts = DM.store.drafts || {};
+      if (ev.target.value.trim()) all[k] = ev.target.value; else delete all[k];
+      clearTimeout(wait); wait = setTimeout(() => DM.save(), 250);
     });
     main.addEventListener('keydown', ev => {
       if (ev.key !== 'Escape') return;

@@ -44,7 +44,7 @@
       { id: "kein-trinkwasser", sign: "Kein Trinkwasser", look: "ban", mean: "Trink dieses Wasser nicht.", no: "Dieses Wasser kannst du trinken.", also: "Gegenteil: Trinkwasser",
         tr: ["Do not drink this water.", "Не пий цю воду.", "Не пей эту воду.", "لا تشرب هذا الماء.", "این آب را ننوش.", "Bu suyu içme.", "No bebas esta agua.", "Non bere quest’acqua."],
         yes: svg(tap + ban()), wrong: svg(tap + ok()) },
-      { id: "bitte-klingeln", sign: "Bitte klingeln", look: "info", mean: "Drück auf die Klingel.", no: "Ruf mit dem Handy an.", also: "Auch: die Klingel",
+      { id: "bitte-klingeln", sign: "Bitte klingeln", look: "info", mean: "Drück auf die Klingel.", no: "Ruf mit dem Handy an.", also: "Auch: Bitte läuten",
         tr: ["Press the doorbell.", "Натисни на дзвінок.", "Нажми на звонок.", "اضغط على الجرس.", "زنگ را فشار بده.", "Zile bas.", "Pulsa el timbre.", "Premi il campanello."],
         yes: svg(`<rect x="22" y="14" width="34" height="62" rx="6" fill="#E8ECFB"/><circle cx="39" cy="45" r="9" fill="#F4B740"/><path fill="#F2D3B3" d="M52 40h28c14 0 26 4 34 10v20H84c-10 0-14-6-14-12v-8H52c-7 0-7-10 0-10z"/><path stroke="${B}" d="M12 30c-5 9-5 21 0 30"/>`), wrong: svg(`<rect x="38" y="6" width="42" height="78" rx="7" fill="#E8ECFB"/><path d="M54 76h10"/><path fill="${G}" stroke="none" d="M50 28c0 18 8 27 24 28l2-9-8-4-4 3c-4-2-6-5-7-9l4-3-3-8z"/><path stroke="${B}" d="M90 26c6 6 6 14 0 20M99 19c10 10 10 24 0 34"/>`) },
       { id: "nicht-beruehren", sign: "Bitte nicht berühren", look: "ban", mean: "Fass das nicht an.", no: "Das darfst du anfassen.", also: "Auch: Nicht anfassen",

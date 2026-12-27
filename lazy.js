@@ -45,9 +45,9 @@ window.DMLazy = (() => {
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
-    "schilder-data.js?v=20261227a",
+    "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
-    "lesebuch.js?v=20261227u"
+    "lesebuch.js?v=20261227v"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
@@ -107,7 +107,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "wc1": [
-    "c1-woerter-data.js?v=20261227u"
+    "c1-woerter-data.js?v=20261227v"
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
