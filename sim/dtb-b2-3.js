@@ -147,7 +147,7 @@ const MAILBOX = [
         "title": "Lesen Teil 3: Arbeitsbedingungen",
         "skill": "lesen",
         "pts": 3,
-        "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Lesen Sie die Fragen 1–4 und die Antworten a–f. Welche Antwort passt zu welcher Frage? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Wählen Sie dann x.",
+        "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Welche Antwort (a–f) passt zu welcher Frage? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Wählen Sie dort x.",
         "material": [
           {
             "h": "a) Antwort von Apfelbaum",
@@ -210,7 +210,7 @@ const MAILBOX = [
         "title": "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
         "skill": "lesen",
         "pts": 3,
-        "instr": "Lesen Sie das Protokoll einer Besprechung und die Aufgaben 1–5. Welche Lösung (a, b oder c) passt am besten?",
+        "instr": "Lesen Sie das Protokoll einer Besprechung. Welche Lösung (a, b oder c) passt am besten?",
         "material": [
           {
             "h": "Protokoll: Besprechung der Abteilungsleitungen, Wendtal Energie",

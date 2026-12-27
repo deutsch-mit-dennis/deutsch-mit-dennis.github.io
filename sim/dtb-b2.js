@@ -105,7 +105,7 @@
           "title": "Lesen Teil 2: Anweisungen verstehen",
           "skill": "lesen",
           "pts": 3,
-          "instr": "Sie sind neu bei der Firma Haustechnik Ostermoor und lesen zwei Texte aus der Willkommensmappe. Zu jedem Text gibt es zwei Aufgaben. Entscheiden Sie, ob die Aussage richtig oder falsch ist und welche Antwort (a, b oder c) am besten passt. Die Aufgaben 1 und 2 gehören zum ersten Text, die Aufgaben 3 und 4 zum zweiten.",
+          "instr": "Sie sind neu bei der Firma Haustechnik Ostermoor und lesen zwei Texte aus der Willkommensmappe. Zu jedem Text gibt es zwei Aufgaben. Entscheiden Sie, ob die Aussage richtig oder falsch ist und welche Antwort (a, b oder c) am besten passt.",
           "material": [
             {
               "h": "Text 1: Nutzung der Dienstfahrzeuge",
@@ -161,7 +161,7 @@
           "title": "Lesen Teil 3: Arbeitsbedingungen",
           "skill": "lesen",
           "pts": 3,
-          "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Lesen Sie die Fragen 1–4 und die Antworten a–f. Welche Antwort passt zu welcher Frage? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Wählen Sie dann x.",
+          "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Welche Antwort (a–f) passt zu welcher Frage? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Wählen Sie dort x.",
           "material": [
             {
               "h": "a) Antwort von Schraubenkönigin",
@@ -224,7 +224,7 @@
           "title": "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
           "skill": "lesen",
           "pts": 3,
-          "instr": "Lesen Sie das Protokoll einer Besprechung. Welche Ergänzung (a, b oder c) passt am besten zu den Satzanfängen 1–5?",
+          "instr": "Lesen Sie das Protokoll einer Besprechung. Welche Ergänzung (a, b oder c) passt am besten?",
           "material": [
             {
               "h": "Haustechnik Ostermoor GmbH – Protokoll der Besprechung der Abteilungsleitungen",

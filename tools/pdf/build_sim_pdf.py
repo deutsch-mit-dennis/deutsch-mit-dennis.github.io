@@ -193,6 +193,34 @@ def opt_list(p):
     return box([R("Auswahl", "math"), R(rows, "mat")], bg=NOTE)
 
 
+def long_box(flow):
+    """Like box(), but one row per paragraph so texts longer than a page can split."""
+    rows, keep = [], []
+    for f in flow:
+        keep.append(f)
+        # a "TOP 3: …" heading stays together with the paragraph that follows it
+        if not re.match(r"TOP \d+:", getattr(f, "text", "") or ""):
+            rows.append([keep])
+            keep = []
+    if keep:
+        rows.append([keep])
+    t = Table(rows, colWidths=[174 * mm])
+    t.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), SOFT),
+                ("LEFTPADDING", (0, 0), (-1, -1), 10),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+                ("TOPPADDING", (0, 0), (-1, -1), 1),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+                ("TOPPADDING", (0, 0), (-1, 0), 7),
+                ("BOTTOMPADDING", (0, -1), (-1, -1), 7),
+            ]
+        )
+    )
+    return t
+
+
 def material(p):
     mats = p.get("material") or []
     if not mats:
@@ -204,7 +232,8 @@ def material(p):
         inner = ([R(esc(m["h"]), "math")] if m.get("h") else []) + paras(
             m.get("t"), gap=gap
         )
-        fl += [box(inner, bg=SOFT), Spacer(1, 3)]
+        long = len(m.get("t") or "") > 2400
+        fl += [long_box(inner) if long else box(inner, bg=SOFT), Spacer(1, 3)]
     return fl
 
 

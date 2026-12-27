@@ -145,7 +145,7 @@ const MAILBOX = [{ s: 'f', t: 'Guten Tag, hier spricht Claudia Reinhardt von der
         "title": "Lesen Teil 3: Arbeitsbedingungen",
         "skill": "lesen",
         "pts": 3,
-        "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Welche Antwort (a–f) passt zu welcher Frage (1–4)? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Markieren Sie dort x.",
+        "instr": "Sie lesen in einem Online-Forum Fragen zu Arbeitsbedingungen. Welche Antwort (a–f) passt zu welcher Frage? Jede Antwort können Sie nur einmal verwenden. Für eine Frage gibt es keine passende Antwort. Wählen Sie dort x.",
         "material": [
           {
             "h": "a) Antwort von Kieselstein",
@@ -208,7 +208,7 @@ const MAILBOX = [{ s: 'f', t: 'Guten Tag, hier spricht Claudia Reinhardt von der
         "title": "Lesen Teil 4: Aufgaben und Aufgabenverteilung",
         "skill": "lesen",
         "pts": 3,
-        "instr": "Lesen Sie das Protokoll und die Aufgaben 1–5. Welche Ergänzung (a, b oder c) passt am besten?",
+        "instr": "Lesen Sie das Protokoll. Welche Ergänzung (a, b oder c) passt am besten?",
         "material": [
           {
             "h": "Protokoll: Umbau der Filiale Hafenstraße – Hellkamp Märkte GmbH",
