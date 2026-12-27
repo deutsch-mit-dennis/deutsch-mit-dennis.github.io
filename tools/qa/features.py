@@ -276,6 +276,20 @@ def t_heute(run):
         pg.wait_for_timeout(1500)
         if not pg.query_selector("#dm-daily-body .dd-q, #dm-daily-body .dd-in, #dm-daily-body .dd-opt"):
             prob.append("3 Fragen: aufgeklappt, aber keine Frage")
+    # back after a learning break (last practice 10 days ago, 20 due mistakes): short round of 5 instead of the whole list
+    pg.evaluate("""() => { const t = Date.now() - 10 * 864e5, m = JSON.parse(localStorage.getItem('dmd.v1') || '{}');
+      delete m.daily; delete m.pause; m.last = { route: 'grammatik/perfekt', title: 'Perfekt', ts: t };
+      m.fehler = { v: 1, learned: 0, items: Array.from({ length: 20 }, (_, i) => ({ id: 'f' + i, q: 'Frage ' + i, a: 'bin', src: 'Test', box: 1 + i % 4, due: t, n: 1, added: t, last: t })) };
+      localStorage.setItem('dmd.v1', JSON.stringify(m)); location.hash = ''; location.reload(); }""")
+    pg.wait_for_timeout(1800)
+    if not pg.query_selector('#dm-daily a[href="#fehler/pause"]'):
+        prob.append("Runde nach Pause: Block fehlt nach 10 Tagen Pause")
+    else:
+        pg.click('#dm-daily a[href="#fehler/pause"]')
+        pg.wait_for_timeout(500)
+        top = pg.inner_text(".fh-top") if pg.query_selector(".fh-top") else ""
+        if "1 / 5" not in top:
+            prob.append(f"Runde nach Pause: 5 Aufgaben erwartet, Anzeige „{top[:20]}“")
     # Lücken-Lied: all gaps of the first song
     go(pg, "#lieder/a1-01-hallo", 1500)
     sols = pg.evaluate("DM.songs.find(s => s.id === 'a1-01-hallo').gap.solutions")

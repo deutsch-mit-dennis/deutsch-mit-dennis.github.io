@@ -522,15 +522,30 @@
   const help = () =>
     `<aside class="dm-note fh-help"><p><b>So geht es:</b> Hier stehen deine Fehler. Du wiederholst sie nach 1, 3, 7 und 21 Tagen – so bleiben sie im Kopf.</p>${tr("help", "p")}</aside>`;
 
-  function session() {
-    const cards = dueList().slice(0, SESSION);
+  // short round after a learning break (#fehler/pause, link on the start page): the best-known mistakes first
+  // (highest box, multiple choice before reveal cards), at most 5
+  const WARM_UP = 5;
+  const warmUp = () =>
+    dueList()
+      .sort((x, y) => (y.box || 1) - (x.box || 1) || (y.opts ? 1 : 0) - (x.opts ? 1 : 0))
+      .slice(0, WARM_UP);
+  function nextStep() {
+    try {
+      const k = window.DMKurs && DMKurs.next && DM.store.level ? DMKurs.next(DM.store.level) : null;
+      if (k && k.href && k.title && !k.allDone) return k;
+    } catch {}
+    return null;
+  }
+
+  function session(pause) {
+    const cards = pause ? warmUp() : dueList().slice(0, SESSION);
     if (!cards.length) return home();
     let i = 0,
       right = 0,
       moved = 0,
       done = 0;
     const top = () =>
-      `${crumbs()}<div class="fh-top"><span>${i + 1} / ${cards.length}</span><div class="fh-bar"><i style="width:${(i / cards.length) * 100}%"></i></div><a href="#fehler" class="fh-quit" id="fh-quit">Beenden</a></div>`;
+      `${crumbs()}<div class="fh-top"><span>${i + 1} / ${cards.length}</span><div class="fh-bar"><i style="width:${(i / cards.length) * 100}%"></i></div><a ${pause ? 'href="#"' : 'href="#fehler" id="fh-quit"'} class="fh-quit">Beenden</a></div>`;
     const prompt = (
       it,
     ) => `<p class="fh-src"><span class="dm-tag">${esc(it.src)}</span> <span class="dm-small">Fach ${Number(it.box) || 1}</span></p>
@@ -626,15 +641,28 @@
     }
     function result() {
       const left = dueList().length,
-        all = right === cards.length;
+        all = right === cards.length,
+        step = pause ? nextStep() : null;
+      if (pause) {
+        const d = new Date();
+        DM.store.pause = {
+          d: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
+          done: 1,
+        };
+        save();
+      }
       DM.page(
         `${crumbs()}<section class="dm-card fh-result">
-        <p class="dm-kicker">Runde fertig${tr("result")}</p>
+        <p class="dm-kicker">Runde fertig${pause ? "" : tr("result")}</p>
         <h1>${all ? "Super! Alles richtig." : right >= cards.length / 2 ? "Gut gemacht!" : "Weiter üben – das wird!"}</h1>
         <p class="fh-score">${right} <small>von ${cards.length} richtig</small></p>
         <ul class="fh-sum">${moved ? `<li>⬆ ${moved} ${moved === 1 ? "Aufgabe ist" : "Aufgaben sind"} ein Fach weiter.</li>` : ""}${done ? `<li>🎉 ${done} ${done === 1 ? "Aufgabe ist" : "Aufgaben sind"} jetzt gelernt.</li>` : ""}${cards.length - right ? `<li>↺ ${cards.length - right} ${cards.length - right === 1 ? "Aufgabe kommt" : "Aufgaben kommen"} noch einmal.</li>` : ""}</ul>
-        <p class="dm-row">${left ? `<button type="button" class="dm-btn" id="fh-more">Noch eine Runde ▶ (${Math.min(left, SESSION)})</button>` : ""}<a class="dm-btn${left ? " dm-btn-quiet" : ""}" href="#fehler" id="fh-back">Zum Fehlerheft</a><a class="dm-btn dm-btn-quiet" href="#kurs">Weiterlernen →</a></p>
-        ${left ? "" : '<p class="dm-small">Für heute bist du fertig. Komm morgen wieder!</p>'}</section>`,
+        ${
+          pause
+            ? `<p>Du bist wieder drin. Jetzt geht es weiter:</p><p class="dm-row"><a class="dm-btn" href="${esc(step ? step.href : "#kurs")}">${step ? `Weiter: ${esc(step.title.replace(/\.$/, ""))}` : "Weiterlernen"} →</a>${left ? '<a class="dm-btn dm-btn-quiet" href="#fehler">Mehr Fehler wiederholen</a>' : ""}</p>`
+            : `<p class="dm-row">${left ? `<button type="button" class="dm-btn" id="fh-more">Noch eine Runde ▶ (${Math.min(left, SESSION)})</button>` : ""}<a class="dm-btn${left ? " dm-btn-quiet" : ""}" href="#fehler" id="fh-back">Zum Fehlerheft</a><a class="dm-btn dm-btn-quiet" href="#kurs">Weiterlernen →</a></p>
+        ${left ? "" : '<p class="dm-small">Für heute bist du fertig. Komm morgen wieder!</p>'}`
+        }</section>`,
         "fh-page",
       );
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -644,7 +672,8 @@
         } catch {}
       const m = $("#fh-more");
       if (m) m.onclick = () => session();
-      $("#fh-back").onclick = (e) => {
+      const bk = $("#fh-back");
+      if (bk) bk.onclick = (e) => {
         e.preventDefault();
         home();
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -668,7 +697,8 @@
   DM.routes = DM.routes || {};
   DM.routes.fehler = (p) => {
     flush();
-    if (p && p[1] === "start" && dueList().length) session();
+    if (p && p[1] === "pause" && dueList().length) session(true);
+    else if (p && p[1] === "start" && dueList().length) session();
     else home();
   };
   // items added before site.js was ready

@@ -92,6 +92,8 @@
       words_1: "{n} Wort wiederholen",
       words_n: "{n} Wörter wiederholen",
       backup_l: "Lernstand sichern",
+      back_h: "Schön, dass du wieder da bist!",
+      back_s: "Zum Warmwerden: {n} kurze Aufgaben",
       daily_h: "3 Fragen für heute",
       daily_s: "1 Minute: Lied, Leben in Deutschland, Verben",
       daily_s1: "1 Minute: Lied, Artikel, Verben",

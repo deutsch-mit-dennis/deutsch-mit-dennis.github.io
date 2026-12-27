@@ -300,6 +300,22 @@
   /* ONE "today" block under the tiles (one button + at most one small link). Priority: started daily questions > due mistakes >
      due words > 3 daily questions > continue. × hides it until tomorrow. */
   const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  /* Back after 5+ days without practice: for this day the block offers a short warm-up (at most 5 known mistakes, else the 3 questions)
+     instead of the whole review list; afterwards "Weitermachen". mem.pause = { d: day, done }. Checked before the first route() too,
+     because opening a lesson overwrites mem.last. */
+  const PAUSE_DAYS = 5, WARM_UP = 5;
+  function backToday() {
+    const d = dayKey();
+    if (mem.pause && mem.pause.d === d) return mem.pause;
+    const noon = k => { const t = new Date(k + 'T12:00:00').getTime(); return t > 0 ? t : 0; };
+    const items = (mem.fehler && Array.isArray(mem.fehler.items) && mem.fehler.items) || [];
+    const last = Math.max(0, Number(mem.last && mem.last.ts) || 0, mem.daily && mem.daily.d ? noon(mem.daily.d) : 0, ...items.map(i => Math.max(Number(i && i.last) || 0, Number(i && i.added) || 0)));
+    if (!last) return null;
+    const day = new Date(last), k = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+    if (Math.round((noon(d) - noon(k)) / 864e5) < PAUSE_DAYS) return null;
+    mem.pause = { d }; save();
+    return mem.pause;
+  }
   // A0/A1 chosen by the learner: the daily questions are song, article and present tense (mini.js) instead of Leben in Deutschland and Perfekt
   const firstLevel = () => mem.level === 'A0' || mem.level === 'A1';
   /* "Weitermachen": the page opened last. A finished lesson leads on to the next open course step of the chosen level,
@@ -325,16 +341,22 @@
     const words = due ? 0 : count(() => window.DMWoerter && DMWoerter.due ? DMWoerter.due() : 0);
     const contLink = last ? `<a href="#${x(last.route)}"><span aria-hidden="true">↩</span>&nbsp;<span data-i18n="go_cont">Weitermachen</span>:&nbsp;<span lang="de">${x(last.title)}</span></a>` : '';
     const x_ = `<button type="button" class="dm-daily-x" id="dm-daily-x" aria-label="Für heute ausblenden" title="Für heute ausblenden">×</button>`;
-    const started = n > 0 && n < 3;
-    if (!started && (due > 0 || words > 0)) {
+    const started = n > 0 && n < 3, back = backToday();
+    if (back && !back.done && !started && n < 3 && due >= 3) {
+      const k = Math.min(due, WARM_UP);
+      return `<section class="dm-daily" id="dm-daily" aria-label="Willkommen zurück" data-i18n-dir><div class="dm-daily-top">
+      <a class="dm-daily-go" href="#fehler/pause"><span class="dm-daily-ic" aria-hidden="true">👋</span><span class="dm-daily-t"><b data-i18n="back_h">Schön, dass du wieder da bist!</b><small data-i18n="back_s" data-n="${k}">Zum Warmwerden: ${k} kurze Aufgaben</small></span></a>${x_}</div></section>`
+        + (contLink ? `<p class="dm-hcont" data-i18n-dir>${contLink}</p>` : '');
+    }
+    if (!back && !started && (due > 0 || words > 0)) {
       const [href, key, k, de] = due > 0 ? ['#fehler', 'errors_n', due, 'Fehler'] : ['#meine-woerter', words === 1 ? 'words_1' : 'words_n', words, words === 1 ? 'Wort' : 'Wörter'];
       return `<section class="dm-daily" id="dm-daily" aria-label="Heute" data-i18n-dir><div class="dm-daily-top">
       <a class="dm-daily-go" href="${href}"><span class="dm-daily-ic" aria-hidden="true">🔁</span><span class="dm-daily-t"><b><span data-i18n="${key}" data-n="${k}">${k} ${de} wiederholen</span></b></span></a>${x_}</div></section>`
         + (contLink ? `<p class="dm-hcont" data-i18n-dir>${contLink}</p>` : '');
     }
-    if (n < 3) {
+    if (n < 3 && !(back && back.done)) {
       return `<section class="dm-daily" id="dm-daily" aria-label="3 Fragen für heute" data-i18n-dir><div class="dm-daily-top">
-      <button type="button" class="dm-daily-go" id="dm-daily-go" aria-expanded="false" aria-controls="dm-daily-body"><span class="dm-daily-ic" aria-hidden="true">☀️</span><span class="dm-daily-t"><b data-i18n="daily_h">3 Fragen für heute</b>${firstLevel() ? '<small data-i18n="daily_s1">1 Minute: Lied, Artikel, Verben</small>' : '<small data-i18n="daily_s">1 Minute: Lied, Leben in Deutschland, Verben</small>'}</span><span class="dm-daily-n" id="dm-daily-n">${n}/3</span></button>
+      <button type="button" class="dm-daily-go" id="dm-daily-go" aria-expanded="false" aria-controls="dm-daily-body"><span class="dm-daily-ic" aria-hidden="true">${back ? '👋' : '☀️'}</span><span class="dm-daily-t">${back ? '<b data-i18n="back_h">Schön, dass du wieder da bist!</b><small data-i18n="back_s" data-n="3">Zum Warmwerden: 3 kurze Aufgaben</small>' : `<b data-i18n="daily_h">3 Fragen für heute</b>${firstLevel() ? '<small data-i18n="daily_s1">1 Minute: Lied, Artikel, Verben</small>' : '<small data-i18n="daily_s">1 Minute: Lied, Leben in Deutschland, Verben</small>'}`}</span><span class="dm-daily-n" id="dm-daily-n">${n}/3</span></button>
       ${x_}</div>
       <div class="dm-daily-body dd-body" id="dm-daily-body" hidden></div></section>`
         + (contLink ? `<p class="dm-hcont" data-i18n-dir>${contLink}</p>` : '');
@@ -2241,6 +2263,7 @@
   const y = $('#dm-year'); if (y) y.textContent = new Date().getFullYear();
 
   DM.levelBar = levelBar; DM.page = page; DM.celebrate = celebrate; DM.art3d = art3d; DM.speechCoach = speechCoach; DM.bindSpeechCoach = bindSpeechCoach; DM.crumbs = crumbs; DM.note = note; DM.esc = x; DM.examTabs = examTabs;
+  backToday();
   route();
   DM.speak = speak; DM.stopSpeaking = stopSpeaking; DM.loadVideos = loadVideos;
   // footer link groups: folded on phones, open on larger screens
