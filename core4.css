@@ -2195,8 +2195,9 @@ main h1.dk-h{font-size:21px;margin:0 0 8px}
 /* "Korrigier den Brief": every word is a tap target */
 .st-letter{font-size:18px;line-height:2.1;border:1px solid var(--dm-line);border-radius:12px;padding:8px 14px;background:var(--dm-paper);overflow-wrap:anywhere}
 .st-letter p{margin:4px 0 8px}
-.st-w{display:inline;margin:0;padding:6px 1px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;line-height:1.2;cursor:pointer}
+.st-w{display:inline;margin:0;scroll-margin:90px 0 260px;padding:6px 1px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;line-height:1.2;cursor:pointer}
 .st-w:hover:not(:disabled){background:var(--dm-tinte-soft)}
+.st-e:focus{outline:none}
 .st-w:focus-visible{outline:3px solid var(--dm-tinte);outline-offset:1px}
 .st-w:disabled{cursor:default;opacity:1;color:inherit}
 .st-w.is-fine{text-decoration:underline dotted;text-underline-offset:4px}

@@ -217,7 +217,7 @@
         text: 'Sehr geehrte Frau Winter,\nich wohne {1} in der Gartenstraße 12. Ich schreibe Ihnen, {2}.\nAm Abend ist es dort sehr dunkel. {3} die Stufen nicht gesehen. Letzte Woche {4}. Das ist gefährlich, besonders für Kinder und ältere Menschen.\nIch habe schon {5} gesprochen, aber das Licht funktioniert immer noch nicht. Können Sie es bitte bis Freitag reparieren lassen?\nIch {6}.\nMit freundlichen Grüßen\nSamir Haddad',
         err: [
           { bad: 'seit drei *Jahre*', good: 'seit drei Jahren', rule: 'Nach „seit“ steht der Dativ. Im Dativ Plural hat das Nomen meistens ein -n: seit drei Jahren.' },
-          { bad: 'weil das Licht im Treppenhaus *ist* kaputt', good: 'weil das Licht im Treppenhaus kaputt ist', rule: 'Im Nebensatz mit „weil“ steht das Verb am Ende.' },
+          { bad: 'weil das Licht im Treppenhaus *ist* kaputt', good: 'weil das Licht im Treppenhaus kaputt ist', rule: 'Im Nebensatz mit „weil“ steht das Verb am Ende. Mit „denn“ bleibt das Verb auf Platz 2: denn das Licht ist kaputt.' },
           { bad: 'Gestern *ich* *habe*', good: 'Gestern habe ich', rule: 'Das Verb steht im Hauptsatz auf Platz 2. „Gestern“ ist Platz 1, dann kommt sofort das Verb.' },
           { bad: '*hat* meine Nachbarin auf der Treppe gestürzt', good: 'ist meine Nachbarin auf der Treppe gestürzt', rule: '„stürzen“ bildet das Perfekt hier mit „sein“, genau wie „fallen“: Sie ist gestürzt.' },
           { bad: 'mit *unser* Hausmeister', good: 'mit unserem Hausmeister', rule: 'Nach „mit“ steht immer der Dativ: der Hausmeister → mit unserem Hausmeister.' },
@@ -261,12 +261,17 @@
       el.classList.add(own ? 'is-ok' : 'is-miss');
       el.innerHTML = `<del><span class="dm-sr">falsch: </span>${x(e.bad.replace(/\*/g, ''))}</del> <ins><span class="dm-sr">richtig: </span>${x(e.good)}</ins>`;
     };
+    // whole sentence for the mistakes notebook: only mistake n is still wrong, the others are corrected
+    const sentence = n => {
+      const s = t.text.split('\n').flatMap(l => l.split(/(?<=[.!?])\s+(?=\p{Lu}|\{)/u)).find(l => l.includes(`{${n}}`));
+      return s.replace(/\{(\d)\}/g, (_, k) => +k === n ? t.err[k - 1].bad.replace(/\*/g, '') : t.err[k - 1].good);
+    };
     const finish = () => {
       over = true;
       t.err.forEach((e, k) => {
         if (found.has(k + 1)) return;
         fix(k + 1, false);
-        if (window.DMFehler) DMFehler.add({ q: `Korrigiere: ${e.bad.replace(/\*/g, '')}`, a: e.good, src: 'Schreiben: Korrigier den Brief', level: lv, hint: e.rule });
+        if (window.DMFehler) DMFehler.add({ q: `Korrigiere: ${sentence(k + 1)}`, a: e.good, src: 'Schreiben: Korrigier den Brief', level: lv, hint: e.rule });
       });
       letter.querySelectorAll('.st-w').forEach(b => { b.disabled = true; });
       const all = found.size === N;
@@ -287,11 +292,12 @@
       const n = Number(b.dataset.e), msg = $('#st-msg');
       if (n && b.dataset.h !== undefined) {
         found.add(n); fix(n, true);
+        if (!ev.detail) { const el = letter.querySelector(`.st-e[data-n="${n}"]`); el.tabIndex = -1; el.focus({ preventScroll: true }); } // keyboard: stay in the letter
         $('#st-n').textContent = `${found.size} von ${N} gefunden`;
         msg.innerHTML = `<p class="dk-ok"><b>✓ ${x(t.err[n - 1].good)}</b></p><p>${x(t.err[n - 1].rule)}</p>`;
-        if (found.size === N) { over = true; $('#st-show').textContent = 'Ergebnis ansehen'; $('#st-show').classList.remove('dm-btn-quiet'); $('#st-show').focus({ preventScroll: true }); }
+        if (found.size === N) { over = true; st('br', true)[t.id] = 1; DM.save(); $('#st-show').textContent = 'Ergebnis ansehen'; $('#st-show').classList.remove('dm-btn-quiet'); $('#st-show').focus({ preventScroll: true }); }
       } else if (n) {
-        msg.innerHTML = `<p><b>Nah dran!</b> In diesem Satzteil ist ein Fehler, aber „${x(b.textContent)}“ ist nicht das falsche Wort.</p>`;
+        msg.innerHTML = `<p><b>Nah dran!</b> In diesem Satzteil ist ein Fehler. Tippe noch ein anderes Wort an.</p>`;
       } else {
         wrong++; b.disabled = true; b.classList.add('is-fine');
         msg.innerHTML = `<p>„${x(b.textContent)}“ ist hier richtig. Such weiter.</p>`;
