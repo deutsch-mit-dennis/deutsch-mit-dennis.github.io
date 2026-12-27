@@ -38,7 +38,7 @@
   const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma', fb: 'eine Szene aus dem Fundbüro auf Gleis 9' };
   const meta = id => BOOKS.find(b => b.id === id);
   const cache = {};
-  const load = id => cache[id] || (cache[id] = fetch(`lesebuch/${id}.json?v=20261225a`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[id]; throw e; }));
+  const load = id => cache[id] || (cache[id] = fetch(`lesebuch/${id}.json?v=20261227k`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[id]; throw e; }));
   const mem = () => { const m = DM.store || {}; if (!m.lesebuch || typeof m.lesebuch !== 'object') m.lesebuch = {}; return m; };
   const pdf = id => `material/lesebuch/${id}.pdf`;
   const norm = t => String(t || '').toLocaleLowerCase('de').replace(/[.,!?;:„“"'»«…]/g, '').replace(/\s+/g, ' ').trim();

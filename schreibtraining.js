@@ -32,15 +32,15 @@
       { id: 'a2-wohnung', bad: 'Die Heizung in meine Wohnung ist kaputt seit Montag.', good: 'Die Heizung in meiner Wohnung ist seit Montag kaputt.', alt: ['Seit Montag ist die Heizung in meiner Wohnung kaputt.'], hint: 'Wo? „in“ + Dativ. „kaputt“ steht am Ende.' },
     ],
     B1: [
-      { id: 'b1-aufzug', bad: 'Ich schreibe Ihnen, weil der Aufzug ist kaputt seit eine Woche.', good: 'Ich schreibe Ihnen, weil der Aufzug seit einer Woche kaputt ist.', hint: 'Im weil-Satz steht das Verb am Ende. „seit“ + Dativ.' },
-      { id: 'b1-raum', bad: 'Wenn der Raum ist nicht frei, wir gehen in den Park.', good: 'Wenn der Raum nicht frei ist, gehen wir in den Park.', hint: 'Im wenn-Satz steht das Verb am Ende. Danach kommt sofort das nächste Verb.' },
-      { id: 'b1-jacke', bad: 'Am 2. Mai ich habe bei Ihnen eine blaue Jacke bestellt.', good: 'Am 2. Mai habe ich bei Ihnen eine blaue Jacke bestellt.', alt: ['Ich habe am 2. Mai bei Ihnen eine blaue Jacke bestellt.'], hint: 'Das Verb steht auf Platz 2.' },
-      { id: 'b1-nachbarn', bad: 'Ich schreibe Ihnen, weil meine Nachbarn sind seit drei Wochen sehr laut.', good: 'Ich schreibe Ihnen, weil meine Nachbarn seit drei Wochen sehr laut sind.', hint: 'Im weil-Satz steht das Verb am Ende.' },
-      { id: 'b1-schlafen', bad: 'Meine Nachbarn sind nachts sehr laut, deshalb ich schlafe zu wenig.', good: 'Meine Nachbarn sind nachts sehr laut, deshalb schlafe ich zu wenig.', hint: 'Nach „deshalb“ kommt sofort das Verb.' },
+      { id: 'b1-aufzug', bad: 'Ich schreibe Ihnen, weil der Aufzug ist kaputt seit eine Woche.', good: 'Ich schreibe Ihnen, weil der Aufzug seit einer Woche kaputt ist.', alt: ['Ich schreibe Ihnen, denn der Aufzug ist seit einer Woche kaputt.'], hint: 'Im weil-Satz steht das Verb am Ende. „seit“ + Dativ.' },
+      { id: 'b1-raum', bad: 'Wenn der Raum ist nicht frei, wir gehen in den Park.', good: 'Wenn der Raum nicht frei ist, gehen wir in den Park.', alt: ['Wenn der Raum nicht frei ist, dann gehen wir in den Park.', 'Wir gehen in den Park, wenn der Raum nicht frei ist.'], hint: 'Im wenn-Satz steht das Verb am Ende. Danach kommt sofort das nächste Verb.' },
+      { id: 'b1-jacke', bad: 'Am 2. Mai ich habe bei Ihnen eine blaue Jacke bestellt.', good: 'Am 2. Mai habe ich bei Ihnen eine blaue Jacke bestellt.', alt: ['Ich habe am 2. Mai bei Ihnen eine blaue Jacke bestellt.', 'Am 2. Mai habe ich eine blaue Jacke bei Ihnen bestellt.'], hint: 'Das Verb steht auf Platz 2.' },
+      { id: 'b1-nachbarn', bad: 'Ich schreibe Ihnen, weil meine Nachbarn sind seit drei Wochen sehr laut.', good: 'Ich schreibe Ihnen, weil meine Nachbarn seit drei Wochen sehr laut sind.', alt: ['Ich schreibe Ihnen, denn meine Nachbarn sind seit drei Wochen sehr laut.'], hint: 'Im weil-Satz steht das Verb am Ende.' },
+      { id: 'b1-schlafen', bad: 'Meine Nachbarn sind nachts sehr laut, deshalb ich schlafe zu wenig.', good: 'Meine Nachbarn sind nachts sehr laut, deshalb schlafe ich zu wenig.', alt: ['Weil meine Nachbarn nachts sehr laut sind, schlafe ich zu wenig.'], hint: 'Nach „deshalb“ kommt sofort das Verb.' },
       { id: 'b1-laptop', bad: 'Ich möchte wissen, ob ich brauche einen Laptop.', good: 'Ich möchte wissen, ob ich einen Laptop brauche.', hint: 'Im ob-Satz steht das Verb am Ende.' },
       { id: 'b1-spaetschicht', bad: 'Ab 1. Dezember ich arbeite in der Spätschicht, deshalb ich kann am Abend nicht kommen.', good: 'Ab dem 1. Dezember arbeite ich in der Spätschicht, deshalb kann ich am Abend nicht kommen.', alt: ['Ab 1. Dezember arbeite ich in der Spätschicht, deshalb kann ich am Abend nicht kommen.'], hint: 'Zwei Mal: Das Verb steht auf Platz 2.' },
-      { id: 'b1-pruefung', bad: 'Ich möchte fragen, ob ich kann die Prüfung trotzdem machen.', good: 'Ich möchte fragen, ob ich die Prüfung trotzdem machen kann.', hint: 'Im ob-Satz steht das Modalverb ganz am Ende.' },
-      { id: 'b1-chef', bad: 'Ich komme später, weil mein Chef hat mir eine andere Schicht gegeben.', good: 'Ich komme später, weil mein Chef mir eine andere Schicht gegeben hat.', hint: 'Im weil-Satz steht „hat“ ganz am Ende.' },
+      { id: 'b1-pruefung', bad: 'Ich möchte fragen, ob ich kann die Prüfung trotzdem machen.', good: 'Ich möchte fragen, ob ich die Prüfung trotzdem machen kann.', alt: ['Ich möchte fragen, ob ich trotzdem die Prüfung machen kann.'], hint: 'Im ob-Satz steht das Modalverb ganz am Ende.' },
+      { id: 'b1-chef', bad: 'Ich komme später, weil mein Chef hat mir eine andere Schicht gegeben.', good: 'Ich komme später, weil mein Chef mir eine andere Schicht gegeben hat.', alt: ['Ich komme später, denn mein Chef hat mir eine andere Schicht gegeben.', 'Ich komme später, weil mir mein Chef eine andere Schicht gegeben hat.'], hint: 'Im weil-Satz steht „hat“ ganz am Ende.' },
       { id: 'b1-kurs', bad: 'Ich habe gelesen, dass Sie haben einen Computerkurs für Anfänger.', good: 'Ich habe gelesen, dass Sie einen Computerkurs für Anfänger haben.', alt: ['Ich habe gelesen, dass Sie einen Computerkurs für Anfänger anbieten.'], hint: 'Im dass-Satz steht das Verb am Ende.' },
     ],
   };
@@ -80,7 +80,7 @@
           DM.save();
         };
         ta.disabled = true; $('#st-check').hidden = $('#st-skip').hidden = true;
-        const others = [t.good, ...(t.alt || [])].filter(s => s !== best.s);
+        const others = [t.good, ...(t.alt || [])].filter(s => s !== best.s).slice(0, 2); // two at most: short on a phone
         $('#st-res').innerHTML = `<p class="${ok ? 'dk-ok' : 'dk-no'}"><b>${ok ? '✓ Richtig!' : 'Vergleiche mit dem Muster.'}</b></p>
           ${ok ? '' : `<p class="dk-diff" lang="de">${best.d.map(w => w.extra ? `<del><span class="dm-sr">falsch: </span>${x(w.extra)}</del>` : w.ok ? x(w.w) : `${w.bad ? `<del><span class="dm-sr">falsch: </span>${x(w.bad)}</del> ` : ''}<mark><span class="dm-sr">richtig: </span>${x(w.w)}</mark>`).join(' ')}</p>`}
           ${noPoint ? `<p class="dm-small">Nach einer Ordnungszahl steht ein Punkt: <b>${noPoint}.</b> – zum Beispiel „im 5. Stock“, „am 2. Mai“.</p>` : ''}<p class="dm-small">Richtig:</p><p class="dk-sol" lang="de">${x(best.s)}</p>

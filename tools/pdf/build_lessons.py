@@ -13,6 +13,7 @@ from pypdf import PdfReader, PdfWriter
 sys.path.insert(0, os.path.dirname(__file__))
 S = os.path.dirname(os.path.abspath(__file__))
 REPO = sys.argv[1]
+ONLY = sys.argv[2:]   # optional lesson ids: build only these lerneinheit-<id>.pdf and the textbooks (lehrbuch-*) that contain them
 import importlib.util
 spec = importlib.util.spec_from_file_location('bm', os.path.join(S, 'build_material.py'))
 # nur die watermark-Funktion laden, ohne das Skript auszuführen
@@ -165,15 +166,19 @@ def merkblatt_story(l):
 n = 0
 for l in lessons:
     i = l['id']
+    if ONLY and i not in ONLY: continue
     build(os.path.join(MAT, f'lerneinheit-{i}.pdf'), f"Lerneinheit: {l['title']}", lerneinheit_story(l))
+    n += 1
+    if ONLY: continue
     build(os.path.join(MAT, f'wortschatz-{i}.pdf'), f"Wortschatz: {l['title']}", wortschatz_story(l))
     build(os.path.join(MAT, f'{i}.pdf'), f"Merkblatt: {l['title']}", merkblatt_story(l))
-    n += 3
+    n += 2
 print('Lektions-PDFs:', n)
 
 # Lehrbuch je Niveau: Deckblatt + alle Lerneinheiten
 for lev in ['A1', 'A2', 'B1', 'B2']:
     ls = [l for l in lessons if l['level'] == lev]
+    if ONLY and not any(l['id'] in ONLY for l in ls): continue
     cover = [Spacer(1, 50 * mm), P('Deutsch mit Dennis', 'kick'), P(f'Lehrbuch {LEVELNAME[lev]}', 'h1'),
              P({'A1': 'Erste Schritte', 'A2': 'Alltag meistern', 'B1': 'Sicher ausdrücken', 'B2': 'Deutsch im Beruf'}[lev], 'lead'), Spacer(1, 10), P('Inhalt', 'h2')]
     cover += [R(f"{k}. {safe(l['title'])} – <font color='#566078'>{safe(l['goal'])}</font>") for k, l in enumerate(ls, 1)]
@@ -185,7 +190,8 @@ for lev in ['A1', 'A2', 'B1', 'B2']:
     w.add_metadata({'/Title': f'Lehrbuch {LEVELNAME[lev]} – Deutsch mit Dennis', '/Author': 'Dzianis Prudnikau', '/Subject': 'created by D.Prudnikau'})
     with open(path, 'wb') as f: w.write(f)
     os.remove(path + '.cover.pdf')
-print('Lehrbücher: 4')
+print('Lehrbücher: ok')
+if ONLY: sys.exit()
 
 # Kahoot-QR-Codes
 import qrcode

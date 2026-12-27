@@ -226,7 +226,7 @@ THEMEN = [
         ("K", "infolgedessen", "Hauptsatz: Position 1 (dann Verb) oder Mittelfeld", "Die Lieferung kam zu spät, infolgedessen stand die Produktion still.", "Als Folge davon."),
         ("K", "andernfalls", "Hauptsatz: Position 1 (dann Verb) oder Mittelfeld", "Bitte zahlen Sie bis Freitag, andernfalls müssen wir Mahngebühren berechnen.", "Wenn nicht; sonst."),
         ("K", "demnach", "Hauptsatz: Position 1 (dann Verb) oder Mittelfeld", "Der Zeuge war zur Tatzeit im Ausland, demnach kann er nicht der Täter sein.", "Nach dem, was bekannt ist; also."),
-        ("K", "nichtsdestotrotz", "Hauptsatz: Position 1 (dann Verb) oder Mittelfeld", "Das Projekt war teuer. Nichtsdestotrotz hat es sich gelohnt.", "Trotzdem."),
+        ("K", "nichtsdestotrotz", "Hauptsatz: Position 1 (dann Verb) oder Mittelfeld", "Das Projekt war teuer. Nichtsdestotrotz hat es sich gelohnt.", "Trotzdem. Umgangssprachlich; in formellen Texten besser: dennoch, gleichwohl, nichtsdestoweniger."),
         ("K", "gleichwohl", "Hauptsatz: Position 1 (dann Verb) oder Mittelfeld", "Die Kritik ist berechtigt, gleichwohl sollte man die Erfolge nicht vergessen.", "Trotzdem, dennoch (gehoben)."),
         ("K", "hingegen", "Hauptsatz: Position 1 (dann Verb) oder Mittelfeld", "Mein Bruder liebt Großstädte, ich hingegen lebe lieber auf dem Land.", "Im Gegensatz dazu."),
         ("K", "wohingegen", "Nebensatz: Verb am Ende", "Im Norden regnete es tagelang, wohingegen der Süden unter Trockenheit litt.", "Während (als Gegensatz); im Gegensatz dazu, dass …"),

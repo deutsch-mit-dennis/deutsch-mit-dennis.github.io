@@ -25,7 +25,7 @@ window.DMLazy = (() => {
     "spiele/arcade.js?v=20261223g",
     "spiele/b2.js?v=20261223h",
     "spiele/beruf.js?v=20261223h",
-    "spiele/alltag.js?v=20261223h",
+    "spiele/alltag.js?v=20261227k",
     "spiele/nid.js?v=20261223g",
     "spiele/mikula.js?v=20261223g",
     "spiele/endungen.js?v=20261223h",
@@ -45,10 +45,10 @@ window.DMLazy = (() => {
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
-    "lesebuch.js?v=20261225f"
+    "lesebuch.js?v=20261227k"
   ],
   "erste": [
-    "erste-schritte-data.js?v=20261222c",
+    "erste-schritte-data.js?v=20261227k",
     "erste-schritte.js?v=20261225b"
   ],
   "bild": [
@@ -72,7 +72,7 @@ window.DMLazy = (() => {
     "lid-warum.js?v=20261111m"
   ],
   "muster": [
-    "muster-data.js?v=20261227a"
+    "muster-data.js?v=20261227k"
   ],
   "fakten": [
     "pruefung-fakten.js?v=20261225s"
@@ -104,7 +104,7 @@ window.DMLazy = (() => {
     "a1-woerter-data.js?v=20261117w"
   ],
   "wc1": [
-    "c1-woerter-data.js?v=20261220c"
+    "c1-woerter-data.js?v=20261227k"
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
@@ -127,7 +127,7 @@ window.DMLazy = (() => {
     "dtz30.js?v=20261112a"
   ],
   "lieder": [
-    "lieder-data.js?v=20261225a"
+    "lieder-data.js?v=20261227k"
   ],
   "diktat": [
     "diktat-data.js?v=20261217sd",
@@ -135,7 +135,7 @@ window.DMLazy = (() => {
   ],
   "schreibplus": [
     "diktat.js?v=20261218m",
-    "schreibtraining.js?v=20261217sc"
+    "schreibtraining.js?v=20261227k"
   ],
   "verben": [
     "verben-data.js?v=20261218m",
@@ -150,7 +150,7 @@ window.DMLazy = (() => {
     "ukrainian.js?v=20261218p"
   ],
   "pdata": [
-    "platform-data.js?v=20261218s"
+    "platform-data.js?v=20261227k"
   ],
   "odata": [
     "oral-data.js?v=20261218p"
@@ -163,10 +163,10 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261225f",
-    "ui-i18n-rows.js?v=20261225f"
+    "ui-i18n-rows.js?v=20261227k"
   ],
   "mini": [
-    "mini-data.js?v=20261225c",
+    "mini-data.js?v=20261227k",
     "mini.js?v=20261225a"
   ],
   "berufe": [

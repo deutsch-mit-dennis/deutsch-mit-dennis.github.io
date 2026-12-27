@@ -567,7 +567,7 @@
     page(`${crumbs([['Lernstand sichern']])}
       <div class="dm-head"><h1>Lernstand sichern</h1><p class="dm-lead">Alles bleibt auf deinem Gerät. Nichts wird an mich gesendet.</p></div>
       <section class="dm-card dm-ls"><h2><span aria-hidden="true">💾</span> Lernstand sichern</h2>
-        <p>Dein Fortschritt (Kurs, erledigte Schritte, Fehlerheft, Wörter, Diktat, Niveau, Challenge, Spiele) liegt nur auf diesem Gerät. Sichere ihn, bevor du das Handy wechselst oder Browserdaten löschst.</p>
+        <p>Dein Lernstand ist nur auf diesem Gerät. Neues Handy? Speichere hier die Datei und öffne sie auf dem neuen Handy.</p>
         <p class="dm-row"><button type="button" class="dm-btn" id="ls-save">Datei speichern</button><button type="button" class="dm-btn dm-btn-quiet" id="ls-copy">Code kopieren</button><button type="button" class="dm-btn dm-btn-quiet" id="ls-share" hidden>Senden …</button></p>
         <h3>Wiederherstellen</h3>
         <p><label for="ls-file">Datei auswählen</label><br><input type="file" id="ls-file"></p>
@@ -1050,7 +1050,7 @@
       : sunoConsent() ? `<div class="dm-suno"><iframe src="https://suno.com/embed/${x(sg.suno)}" title="${x(sg.title)}" loading="lazy" allow="autoplay; encrypted-media"></iframe></div><a class="dm-btn dm-btn-sun dm-pl-from" href="#lieder/playlist/alle/${x(sg.id)}">♫ Ab hier automatisch weiterhören</a><p class="dm-small"><a href="https://suno.com/song/${x(sg.suno)}" target="_blank" rel="noopener noreferrer">Bei Suno öffnen ↗</a></p>`
       : `<div class="dm-consent"><p><b>Das Lied wird von Suno geladen.</b> Beim Abspielen überträgt dein Browser Daten (zum Beispiel deine IP-Adresse) an Suno. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p><div class="dm-row"><button type="button" class="dm-btn" id="dm-suno-ok">▶ Lied hier abspielen</button><a class="dm-btn dm-btn-quiet" href="https://suno.com/song/${x(sg.suno)}" target="_blank" rel="noopener noreferrer">Bei Suno öffnen ↗</a></div></div>`;
     const gap = sg.gap, tf = Array.isArray(sg.tf) && sg.tf.length ? sg.tf : null, gram = sg.gram && Array.isArray(sg.gram.items) ? sg.gram : null;
-    const gramItems = gram ? gram.items.map((it, k) => songGramItem(it, gram.solutions[k] || '')) : [];
+    const gramItems = gram ? gram.items.map((it, k) => songGramItem(it, gram.solutions[k] || '', (gram.also || [])[k])) : [];
     page(`${crumbs([['Deutsch mit Liedern', '#lieder/' + sg.level], [sg.title]])}
       <div class="dm-head"><p class="dm-path-meta">Niveau ${sg.level} · ${x(sg.theme)}</p><h1>${x(sg.title)}</h1><p class="dm-lead">${x(sg.intro)}</p><p class="dm-small"><b>Grammatik:</b> ${x(sg.grammar)}</p></div>
       <div class="dm-practice">
@@ -1153,8 +1153,9 @@
     return a === b ? 'good' : a.toLowerCase() === b.toLowerCase() ? 'case' : 'bad';
   }
   // grammar item 'context → task with ___ (hint)' + solution sentence → the words for each gap (also for '(auch: …)' variants);
-  // items without ___ (or not matching the solution) are free sentences, compared with the whole solution
-  function songGramItem(item, sol) {
+  // items without ___ (or not matching the solution) are free sentences, compared with the whole solution.
+  // also (gram.also[k], optional): a second right answer for the one gap, e.g. two words 'der steigenden' next to 'steigender'
+  function songGramItem(item, sol, also) {
     const main = sol.replace(/\s*\(auch:[^)]*\)\s*$/, '').trim(), alsoW = ((sol.match(/\(auch:\s*([^)]*)\)/) || [])[1] || '').split(/\s+/).filter(Boolean);
     const alt = alsoW.length ? main.split(' ').map(w => { const o = alsoW.find(a => a.slice(0, 3).toLowerCase() === w.slice(0, 3).toLowerCase()); return o ? o + (w.match(/[.!?]$/) || [''])[0] : w; }).join(' ') : '';
     const free = { item, sols: [main, ...(alt ? [alt] : [])] };
@@ -1164,7 +1165,7 @@
     const re = new RegExp('^' + task.split('___').map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('(.+?)') + '$');
     const m = main.match(re), m2 = alt && alt.match(re);
     if (!m) return free;
-    return { item, task, hint, ctx: at >= 0 ? item.slice(0, at).trim() : '', ans: m.slice(1), alt: m2 ? m2.slice(1) : null };
+    return { item, task, hint, ctx: at >= 0 ? item.slice(0, at).trim() : '', ans: m.slice(1), alt: also ? [also] : m2 ? m2.slice(1) : null };
   }
 
 

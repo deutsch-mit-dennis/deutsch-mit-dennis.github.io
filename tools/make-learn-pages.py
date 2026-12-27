@@ -429,6 +429,11 @@ G_SEO = {
         "Konjunktiv II einfach erklärt: höflich bitten und Wünsche ausdrücken mit würde, wäre, hätte, könnte. {n} Übungen mit Lösungen, B1, kostenlos.",
         "Konjunktiv II mit würde, wäre, hätte und könnte",
     ),
+    "b2-indirekte-rede": (
+        "Indirekte Rede mit Konjunktiv I (B2): Übungen mit Lösungen",
+        "Konjunktiv I in der indirekten Rede: Er sagt, er habe keine Zeit. Formen, Beispiele und typische Fehler. {n} Übungen mit Lösungen, kostenlos.",
+        "Indirekte Rede mit Konjunktiv I",
+    ),
     "a2-kasus": (
         "Akkusativ oder Dativ? Nominativ, Akkusativ, Dativ (A2)",
         "Akkusativ oder Dativ? Frage mit wen? oder wem?, der – den – dem, Pronomen und typische Fehler. {n} Übungen mit Lösungen, A2, kostenlos.",

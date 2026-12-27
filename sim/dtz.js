@@ -810,7 +810,7 @@
           skill: "s",
           pts: 20,
           instr:
-            "Wählen Sie Aufgabe A oder Aufgabe B. Schreiben Sie zu allen vier Punkten etwas. Achten Sie auf den Betreff, die Anrede und den Gruß. Schreiben Sie ungefähr 80 bis 120 Wörter.",
+            "Wählen Sie Aufgabe A oder Aufgabe B. Schreiben Sie zu allen vier Punkten etwas. Achten Sie auf die Anrede und den Gruß. Schreiben Sie ungefähr 80 bis 120 Wörter.",
           options: [
             {
               h: "Aufgabe A: E-Mail an die Kursleiterin",
@@ -844,7 +844,7 @@
           minWords: 80,
           check: [
             "Zu allen vier Leitpunkten etwas geschrieben",
-            "Betreff passend formuliert",
+            "Einleitung vorhanden: Es ist klar, warum Sie schreiben",
             "Passende Anrede und passender Gruß (Liebe Frau … / Sehr geehrter Herr … – Viele Grüße / Mit freundlichen Grüßen)",
             "Konsequent die Sie-Form benutzt (Sie, Ihnen, Ihr – großgeschrieben), nicht zu „du“ gewechselt",
             "Sätze mit Verbindungswörtern verbunden (weil, deshalb, aber, außerdem, dann)",

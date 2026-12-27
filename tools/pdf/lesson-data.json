@@ -10,14 +10,14 @@
    "text": "Hallo! Ich heiße Samira. Ich komme aus Syrien und wohne jetzt in Hagen. Ich bin 29 Jahre alt. Meine Muttersprache ist Arabisch. Ich lerne Deutsch am Vormittag.",
    "questions": [
     {
-     "q": "Wo wohnt Samira jetzt?",
+     "q": "Wann lernt Samira Deutsch?",
      "options": [
-      "In Syrien",
-      "In Hagen",
-      "In Berlin"
+      "Am Vormittag",
+      "Am Abend",
+      "Am Wochenende"
      ],
-     "answer": 1,
-     "why": "„Ich wohne jetzt in Hagen“ nennt den aktuellen Wohnort."
+     "answer": 0,
+     "why": "Im Text steht: „Ich lerne Deutsch am Vormittag.“"
     },
     {
      "q": "Ergänze: Wo … du?",
@@ -106,7 +106,7 @@
    "text": "Die Praxis ist montags bis freitags von 8 bis 12 Uhr geöffnet. Am Donnerstag ist sie zusätzlich von 15 bis 18 Uhr geöffnet. Ihr Termin ist am Donnerstag um halb vier am Nachmittag.",
    "questions": [
     {
-     "q": "Wann ist der Termin?",
+     "q": "Lesetext: Wann ist Ihr Termin?",
      "options": [
       "14:30 Uhr",
       "15:30 Uhr",
@@ -586,14 +586,14 @@
    "text": "Sie haben vor einer Woche einen Drucker bestellt. Das Paket kam gestern an. Der Drucker lässt sich einschalten, aber er druckt nur leere Seiten. Sie haben die Anleitung gelesen und die Patronen geprüft.",
    "questions": [
     {
-     "q": "Was ist das Problem?",
+     "q": "Was haben Sie schon geprüft?",
      "options": [
-      "Die Lieferung fehlt.",
-      "Der Drucker druckt leere Seiten.",
-      "Der Drucker lässt sich nicht einschalten."
+      "die Rechnung",
+      "die Patronen",
+      "das Kabel"
      ],
      "answer": 1,
-     "why": "Einschalten ist möglich, aber die Seiten bleiben leer."
+     "why": "Im Text steht: „Sie haben die Anleitung gelesen und die Patronen geprüft.“"
     },
     {
      "q": "Der Drucker, … ich bestellt habe, ist kaputt.",
@@ -1232,7 +1232,7 @@
    ],
    "checks": [
     {
-     "q": "Wann ist der vereinbarte Termin?",
+     "q": "Dialog: Wann ist Noors Termin?",
      "options": [
       "Donnerstag um 16 Uhr.",
       "Donnerstag um 15:30 Uhr.",

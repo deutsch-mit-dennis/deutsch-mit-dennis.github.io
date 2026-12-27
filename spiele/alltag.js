@@ -199,8 +199,8 @@
 
   DMGame.register({
     id: 'alltag-wo', cat: 'alltag', title: 'Wo bin ich?', icon: '📍', level: 'A2–B1',
-    desc: 'Fangspiel: Du hörst oder liest einen Satz – fang den richtigen Ort mit dem Korb!',
-    intro: 'Wo spricht man so? Orte fallen vom Himmel – bewege den Korb und fang den richtigen Ort. Falsche Orte musst du ausweichen. Im Hör-Modus wird der Satz nur vorgelesen. 12 Sätze, 3 Leben.',
+    desc: 'Fangspiel: Du hörst oder liest einen Satz – fang den richtigen Ort!',
+    intro: 'Wo spricht man so? Orte fallen von oben. Tippe auf die Bahn mit dem richtigen Ort. Im Hör-Modus hörst du den Satz nur. 12 Sätze, 3 Leben.',
     optionsLabel: 'Modus',
     options: [{ id: 'lesen', label: '📖 Lesen' }, { id: 'hoeren', label: '🎧 Hören' }],
     start(api, opt) {

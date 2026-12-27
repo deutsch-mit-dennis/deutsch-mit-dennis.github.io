@@ -180,7 +180,7 @@
     ] },
     { id: 'schreiben', title: 'Schreiben', minutes: 30, parts: [
       { kind: 'write', title: 'Schreiben: E-Mail oder Brief', skill: 's', pts: 20,
-        instr: 'Wählen Sie Aufgabe A oder Aufgabe B. Schreiben Sie zu allen vier Punkten etwas. Achten Sie auf den Betreff, die Anrede und den Gruß. Schreiben Sie ungefähr 80 bis 120 Wörter.',
+        instr: 'Wählen Sie Aufgabe A oder Aufgabe B. Schreiben Sie zu allen vier Punkten etwas. Achten Sie auf die Anrede und den Gruß. Schreiben Sie ungefähr 80 bis 120 Wörter.',
         options: [
           { h: 'Aufgabe A: Brief an die Hausverwaltung', situation: 'In Ihrem Haus ist seit einer Woche der Aufzug kaputt. Sie wohnen im 5. Stock und haben ein kleines Kind mit Kinderwagen. Ihre Hausverwaltung ist die Firma „Wohnen Plus“.', task: 'Schreiben Sie einen Brief an die Hausverwaltung.',
             points: ['Grund für Ihr Schreiben', 'Welche Probleme Sie haben', 'Bitte um schnelle Reparatur', 'Frage, wann der Aufzug wieder funktioniert'],
@@ -190,7 +190,7 @@
             muster: 'Betreff: Dein Geburtstag\n\nLiebe Julia,\n\nvielen Dank für deine Einladung zu deinem 30. Geburtstag! Ich habe mich sehr gefreut.\n\nLeider kann ich am Samstag nicht kommen. Meine Schwester heiratet an diesem Tag in Hamburg und ich bin schon ab Freitag dort. Das tut mir wirklich leid.\n\nWollen wir uns vielleicht nächste Woche treffen? Ich lade dich zum Essen ein, zum Beispiel am Mittwochabend in unserem Lieblingsrestaurant. Was meinst du?\n\nUnd sag mal: Was wünschst du dir zum Geburtstag? Ich möchte dir gern etwas schenken, das dir wirklich gefällt.\n\nIch wünsche dir eine tolle Party!\n\nLiebe Grüße\nDeine Fatima' }
         ],
         minWords: 80,
-        check: ['Zu allen vier Leitpunkten etwas geschrieben', 'Betreff passend formuliert', 'Passende Anrede und passender Gruß (Sehr geehrte Damen und Herren … Mit freundlichen Grüßen / Liebe … Liebe Grüße)', 'Sie-Form bzw. du-Form durchgehend gleich', 'Sätze mit weil, dass, wenn richtig gebaut (Verb am Ende)', 'Höfliche Bitte mit „Könnten Sie …?“ oder „Bitte …“', 'Ungefähr 80–120 Wörter'] }
+        check: ['Zu allen vier Leitpunkten etwas geschrieben', 'Einleitung vorhanden: Es ist klar, warum Sie schreiben', 'Passende Anrede und passender Gruß (Sehr geehrte Damen und Herren … Mit freundlichen Grüßen / Liebe … Liebe Grüße)', 'Sie-Form bzw. du-Form durchgehend gleich', 'Sätze mit weil, dass, wenn richtig gebaut (Verb am Ende)', 'Höfliche Bitte mit „Könnten Sie …?“ oder „Bitte …“', 'Ungefähr 80–120 Wörter'] }
     ] },
     { id: 'sprechen', title: 'Sprechen', minutes: 16, note: 'In der echten Prüfung sprichst du zu zweit mit zwei Prüfenden. Hier wird die Paarprüfung simuliert: Lies die Fragen und Impulse und antworte laut.', parts: [
       { kind: 'speak', title: 'Teil 1: Über sich sprechen', skill: 'm', pts: 30, minutes: 4,

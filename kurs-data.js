@@ -99,6 +99,7 @@
             "Lektion",
             20,
           ),
+          S("Artikel: der, die, das", "#grammatik/artikel-genus", "Grammatik", 10),
           S("Der Plural", "#grammatik/a1-plural", "Grammatik", 10),
           S(
             "Nein sagen: nicht und kein",
@@ -112,7 +113,6 @@
             "Spiel",
             10,
           ),
-          S("Kleidung", "#erste-schritte/kleidung", "Wörter", 10),
         ]),
         U("Zeit und Termine", [
           S("Die Uhrzeit", "#erste-schritte/uhrzeit", "Wörter", 10),
@@ -135,7 +135,7 @@
           S("Möbel und Wohnung", "#erste-schritte/moebel", "Wörter", 10),
           S("Lektion 4: Hier wohne ich.", "#lektion/wohnen", "Lektion", 20),
           S(
-            "Wo? in, an, auf, neben …",
+            "Wo? Wohin? Woher? in, nach, zu, bei, aus",
             "#grammatik/a1-lokale-praepositionen",
             "Grammatik",
             10,
@@ -190,6 +190,7 @@
             20,
           ),
           S("Berufe", "#erste-schritte/berufe", "Wörter", 10),
+          S("Kleidung", "#erste-schritte/kleidung", "Wörter", 10),
           S(
             "Der Imperativ: Komm! Kommen Sie!",
             "#grammatik/a1-imperativ",
@@ -214,6 +215,12 @@
         U("Gestern und heute", [
           S("Lektion 1: Was war gestern?", "#lektion/alltag", "Lektion", 20),
           S(
+            "Perfekt: Ich habe gearbeitet. Ich bin gefahren.",
+            "#grammatik/a1-perfekt",
+            "Grammatik",
+            10,
+          ),
+          S(
             "Präteritum: war und hatte",
             "#grammatik/a2-praeteritum-war-hatte",
             "Grammatik",
@@ -226,7 +233,6 @@
             "Sprechen",
             10,
           ),
-          S("Aussprache: Welche Silbe ist stark?", "#laute/wortakzent", "Aussprache", 10),
         ]),
         U("Gesundheit und Termine", [
           S("Lektion 2: Gute Besserung!", "#lektion/gesundheit", "Lektion", 20),
@@ -249,6 +255,7 @@
             10,
           ),
           S("Hören im Alltag", "#hoeren/alltag", "Hören", 15),
+          S("Aussprache: Welche Silbe ist stark?", "#laute/wortakzent", "Aussprache", 10),
         ]),
         U("Unterwegs in der Stadt", [
           S(

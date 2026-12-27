@@ -86,7 +86,7 @@
         `Hallo,\nAufzug ist kaputt. Ich wohne 5 Stock. Ich habe Kind und Kinderwagen. Das ist nicht gut. Bitte machen Aufzug.\nDanke`,
         [
           "Aufgabenbewältigung: Grund, Problem und Bitte sind da, aber sehr kurz – der Leser muss mitdenken. Die Frage „Wann?“ fehlt ganz.",
-          "Kommunikative Gestaltung: kein Betreff, keine passende Anrede, kein Gruß mit Namen. Die Sätze stehen einzeln.",
+          "Kommunikative Gestaltung: keine passende Anrede, kein Gruß mit Namen. Die Sätze stehen einzeln.",
           "Korrektheit: Artikel und Präpositionen fehlen („5 Stock“), das Verb ist nicht konjugiert („Bitte machen“).",
           "Wortschatz: nur sehr einfache Wörter. „reparieren“ fehlt.",
         ],
@@ -100,7 +100,7 @@
         `Sehr geehrte Damen und Herren,\n\nich schreibe Ihnen, weil der Aufzug ist kaputt seit eine Woche. Ich wohne im 5. Stock und ich habe ein kleines Kind. Ich muss jeden Tag den Kinderwagen tragen. Das ist sehr schwer für mich.\nBitte reparieren Sie den Aufzug. Wann kommt der Techniker?\n\nMit freundlichen Grüße\nSamira Haddad`,
         [
           "Aufgabenbewältigung: Alle vier Punkte sind da. Die Bitte und die Frage sind aber nur je ein kurzer Satz.",
-          "Kommunikative Gestaltung: Anrede und Gruß passen. Die Sätze sind nur mit „weil“ und „und“ verbunden. Der Betreff fehlt.",
+          "Kommunikative Gestaltung: Anrede und Gruß passen. Die Sätze sind nur mit „weil“ und „und“ verbunden.",
           "Korrektheit: Nach „weil“ steht das Verb nicht am Ende. „seit eine Woche“ braucht Dativ. Im Gruß fehlt ein „n“ („Grüßen“).",
           "Wortschatz: reicht für die Situation, ist aber einfach.",
         ],
@@ -239,7 +239,7 @@
         `Sehr geehrter Herr Wagner,\n\nmein Sohn ist krank, er hat Fieber. Deshalb ich kann heute und morgen nicht arbeiten. Ich muss mit ihm zum Arzt gehen.\nFrau Petrova kann meine Arbeit machen, ich habe sie gefragt.\nBrauchen Sie eine Krankmeldung von mein Kind?\n\nMit freundlichen Grüßen\nAli Karimi`,
         [
           "Aufgabenbewältigung: Alle vier Punkte sind kurz bearbeitet.",
-          "Kommunikative Gestaltung: Anrede und Gruß sind richtig formell. Betreff fehlt.",
+          "Kommunikative Gestaltung: Anrede und Gruß sind richtig formell.",
           "Korrektheit: Nach „deshalb“ kommt das Verb („Deshalb kann ich“). „von mein Kind“ braucht Dativ.",
           "Wortschatz: reicht aus, „Arbeit machen“ ist ungenau.",
         ],
@@ -378,7 +378,7 @@
         `Liebe Frau Demir,\n\nich kann nächste Woche nicht zum Kurs kommen. Ich muss arbeiten, weil mein Chef hat mir eine andere Schicht gegeben.\nKönnen Sie mir bitte die Unterlagen schicken? Ich will die Hausaufgaben zu Hause machen.\nIch habe eine Frage: Wann wir schreiben den Test?\n\nViele Grüße\nYusuf Demirci`,
         [
           "Aufgabenbewältigung: Alle vier Punkte sind klar bearbeitet.",
-          "Kommunikative Gestaltung: freundlich und höflich, gute Reihenfolge. Betreff fehlt.",
+          "Kommunikative Gestaltung: freundlich und höflich, gute Reihenfolge.",
           "Korrektheit: Im „weil“-Satz steht das Verb nicht am Ende. In der Frage steht das Verb nicht auf Position 2.",
           "Wortschatz: passt gut zum Thema Kurs.",
         ],

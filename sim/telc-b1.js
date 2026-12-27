@@ -1424,7 +1424,7 @@
         time: "30 Min.",
         what: "Du schreibst eine E-Mail – persönlich an eine Freundin oder halbformell an eine Firma. Dabei bearbeitest du vier Leitpunkte.",
         steps: [
-          "Wähl schnell (max. 2 Minuten) – die Aufgabe, zu der dir sofort Ideen kommen.",
+          "Lies die Aufgabe genau (max. 2 Minuten): Wer schreibt an wen? Du oder Sie? In der echten Prüfung gibt es nur eine Aufgabe.",
           "Notiere zu jedem Leitpunkt zwei Stichwörter und leg eine sinnvolle Reihenfolge fest.",
           "Schreib: Anrede – Einleitung (Bezug) – vier Leitpunkte in eigenen Absätzen – Schluss – Gruß.",
           "Verbinde die Sätze mit Konnektoren (denn, deshalb, außerdem, aber, weil).",
@@ -1434,7 +1434,7 @@
           "Ein Leitpunkt wird vergessen – das kostet viele Punkte.",
           "Du und Sie werden gemischt, oder die Anrede passt nicht zum Gruß.",
           "Leitpunkte werden nur mit einem kurzen Satz bearbeitet.",
-          "Zu viel Zeit für die Auswahl, zu wenig für die Kontrolle.",
+          "Zu lange planen und am Ende keine Zeit für die Kontrolle haben.",
         ],
         tip: "Als Prüfer achte ich zuerst darauf, ob alle vier Leitpunkte da sind. Ein einfacher, klarer Text mit allen Punkten ist besser als ein komplizierter Text, in dem einer fehlt.",
       },

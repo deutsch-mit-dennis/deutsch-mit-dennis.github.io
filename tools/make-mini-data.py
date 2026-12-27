@@ -256,6 +256,12 @@ ALT = {
 # "3 Fragen für heute", song gap: wrong words by hand where the automatic ones would also fit: (part of the task, solution) -> two words.
 # After new songs read the new gaps in mini-data.js once and add the ones where a wrong word is possible too.
 WRONG = {
+    ("ein Teil von mir sich fürchtet", "wenngleich"): ("Infolgedessen", "Gleichwohl"),
+    ("hier mein Leben Wurzeln", "wohingegen"): ("Hingegen", "Dagegen"),
+    ("die Kinder groß sind", "zumal"): ("Zudem", "Deshalb"),
+    ("steigender Mieten", "Angesichts"): ("Obwohl", "Zumal"),
+    ("die Zahlen ___ korrekt", "seien"): ("sei", "wäre"),
+    ("es ein Recht auf Feierabend", "Gäbe"): ("Gebe", "Würde"),
     ("Mach die ___ zu", "Augen"): ("Herz", "Kopf"),
     ("die ___ ist schwer", "Tasche"): ("Sofa", "Dach"),
     ("Ich stehe vor der ___", "Tür"): ("Sofa", "Dach"),
