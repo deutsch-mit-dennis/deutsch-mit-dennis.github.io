@@ -999,7 +999,7 @@
     const sets = readSets().slice().sort((a, b) => (/^a[12]$/.test(b.id) - /^a[12]$/.test(a.id)) || 0);
     page(`${crumbs([['Lesen', '#lesen'], ['Lesetraining']])}
       <div class="dm-head"><h1>Lesetraining</h1><p class="dm-lead">Schilder, Nachrichten, Anzeigen, E-Mails und Artikel verstehen – von A1 bis B2, wie im Alltag, im DTZ und im DTB B2. Jede Woche kommt ein neuer Text dazu.</p></div>
-      <div class="dm-paths">${sets.map((st, k) => { const done = st.items.filter(it => mem.done['lesen:' + it.id] !== undefined).length;
+      <div class="dm-paths">${DM.signs ? `<a class="dm-path dm-g-sun" href="#lesen/schilder"><span class="dm-path-icon" aria-hidden="true">🪧</span><span class="dm-path-text"><span class="dm-path-meta">A0–A1 · Für den Anfang</span><b>Schilder verstehen</b><span>10 Schilder mit Bildern: Ziehen, Außer Betrieb, Nur Barzahlung …</span>${mem.done['lesen:schilder'] !== undefined ? `<small>${mem.done['lesen:schilder']} von ${DM.signs.items.length} richtig</small>` : ''}</span></a>` : ''}${sets.map((st, k) => { const done = st.items.filter(it => mem.done['lesen:' + it.id] !== undefined).length;
         return `<a class="dm-path dm-g-${k ? 'ink' : 'sun'}" href="#lesen/${st.id}"><span class="dm-path-icon" aria-hidden="true">📖</span><span class="dm-path-text"><span class="dm-path-meta">${x(st.level)} · ${x(st.exam)}</span><b>${x(st.title)}</b><span>${st.items.length} Lesetexte: ${x([...new Set(st.items.map(i => i.type))].slice(0, 3).join(', '))} …</span>${done ? `<span class="dm-mini-progress"><i style="width:${Math.round(done / st.items.length * 100)}%"></i></span><small>${done} von ${st.items.length} bearbeitet</small>` : ''}</span></a>`; }).join('')}</div>
       <p class="dm-small">Alle Lesetexte sind eigene Übungstexte im Stil der Prüfungen, keine offiziellen Prüfungsaufgaben.</p>`);
   }
@@ -2092,7 +2092,7 @@
     ueben: p => p[1] === 'schreiben' && DM.schreibPlus && Object.prototype.hasOwnProperty.call(DM.schreibPlus, p[3] || '') ? DM.schreibPlus[p[3]](String(p[2] || '').toUpperCase(), p[4]) : p[1] ? practice(p[1], p[2], p[3]) : practiceHub(),
     schreiben: () => toolkit(),
     hoeren: p => p[1] === 'telefonnotiz' && DM.telNotiz ? DM.telNotiz(p[2]) : p[1] ? listening(p[1], p[2]) : listeningHub(),
-    lesen: p => p[1] === 'buch' && DM.lesebuch ? DM.lesebuch.route(p)?.then(() => { if (!$('.dm-fontbtn', mainEl)) fontButton($('.lb-text', mainEl)); }) : p[1] === 'training' ? readingHub() : p[1] ? reading(p[1], p[2]) : DM.lesebuch ? DM.lesebuch.shelf(trainingLink()) : readingHub(),
+    lesen: p => p[1] === 'buch' && DM.lesebuch ? DM.lesebuch.route(p)?.then(() => { if (!$('.dm-fontbtn', mainEl)) fontButton($('.lb-text', mainEl)); }) : p[1] === 'training' ? readingHub() : p[1] === 'schilder' && DM.signs?.route ? DM.signs.route() : p[1] ? reading(p[1], p[2]) : DM.lesebuch ? DM.lesebuch.shelf(trainingLink()) : readingHub(),
     pruefung: p => exam(p[1]),
     videos: p => videos(p[1], p[2]),
     musik: () => musicPage(),

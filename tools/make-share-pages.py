@@ -768,7 +768,7 @@ EXTRA['hoeren'] = '\n<h2>Hörtexte nach Niveau</h2>\n' + link_list([('/hoeren/a1
 EXTRA['hoeren'] += ('<h2>Genauer hören</h2>\n<p><b>Noch einmal genau hören (B1–B2):</b> Nach den Fragen zu einem Hörtext kannst du denselben Text noch einmal hören und sechs Lücken ausfüllen. So hörst du auch die kleinen Wörter. Das gibt es bei fünf Texten (telc B1, DTB B1 und DTB B2).</p>\n'
                     '<p><b>Telefonnotiz (DTB B1–B2):</b> <a href="/hoeren/telefonnotiz/">Einen Anruf hören und eine Notiz mit vier Feldern schreiben</a> – Wer? Rückruf unter? Worum geht es? Bis wann? – und mit der Musternotiz vergleichen.</p>\n')
 EXTRA['hoeren'] += answer_html('hoeren')
-EXTRA['lesen'] = '\n<h2>Lesetexte nach Niveau</h2>\n' + link_list([('/lesen/a1/', 'Lesen A1'), ('/lesen/a2/', 'Lesen A2'), ('/lesen/alltag/', 'Lesen im Alltag (DTZ)'), ('/lesen/beruf/', 'Lesen im Beruf (DTB)')])
+EXTRA['lesen'] = '\n<h2>Lesetexte nach Niveau</h2>\n' + link_list([('/lesen/schilder/', 'Schilder verstehen (A0–A1)'), ('/lesen/a1/', 'Lesen A1'), ('/lesen/a2/', 'Lesen A2'), ('/lesen/alltag/', 'Lesen im Alltag (DTZ)'), ('/lesen/beruf/', 'Lesen im Beruf (DTB)')])
 # reading books, one row per series in LB_SER (lesebuch/<id>.json, tools/make-lesebuch.py): /lesen/ lists them, /lesen/buch/<id>/ per book
 LB = [json.load(open(os.path.join(R, 'lesebuch', i + '.json'), encoding='utf-8')) for i in (p + lv for p in ('', 'ck-', 'fb-') for lv in ('a1a2', 'b1', 'b2', 'c1')) if os.path.exists(os.path.join(R, 'lesebuch', i + '.json'))]
 LB_SER = {'ck': ('Café Komma – Gespräche an der Theke', 'Café Komma', 'Dialoge aus einem Café in Dortmund'),

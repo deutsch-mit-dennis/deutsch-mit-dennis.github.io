@@ -40,7 +40,7 @@ c.localStorage={getItem(){return null},setItem(){}};c.location={hash:''};c.addEv
 vm.createContext(c);
 const run=(f,extra)=>{try{vm.runInContext(fs.readFileSync(f,'utf8')+(extra||''),c,{filename:f})}catch(err){process.stderr.write(f+': '+err.message+'\n')}};
 run('content.js',';window.__lessons=lessons;');
-for(const f of ['site-data.js','hoeren-data.js','lesen-data.js','grammatik-data.js','beruf-b2-data.js','kurs-data.js','pruefung-fakten.js'])if(fs.existsSync(f))run(f);
+for(const f of ['site-data.js','hoeren-data.js','lesen-data.js','schilder-data.js','grammatik-data.js','beruf-b2-data.js','kurs-data.js','pruefung-fakten.js'])if(fs.existsSync(f))run(f);
 const G=c.DMGrammatik?Array.from({length:Object.keys(c.DMGrammatik).filter(k=>/^\d+$/.test(k)).length},(_,i)=>c.DMGrammatik[i]):[];
 const pick=o=>o?JSON.parse(JSON.stringify(o)):null;
 // level pages: run the app's own levelPage (erste-schritte.js) and keep the HTML it renders (DM.page)
@@ -64,7 +64,7 @@ const prep={};for(const [id,s] of Object.entries(c.SIM||{}))if(s.prep){const p=p
   prep[id]={id,title:s.title,short:s.short,level:s.level,sections:(s.sections||[]).map(x=>({title:x.title,minutes:x.minutes||0,prepMinutes:x.prepMinutes||0,
   parts:(x.parts||[]).map(q=>({kind:q.kind||'',title:q.title,minWords:q.minWords||0,minStrict:!!q.minStrict,also:q.also||'',minutes:q.minutes||0,items:(q.items||[]).length}))})),prep:p};}
 process.stdout.write(JSON.stringify({lessons:c.__lessons||[],grammar:pick(G),beruf:pick(c.DMBerufB2)||[],kurs:pick(c.DM.kurs)||{},
-  reading:pick(Array.isArray(c.DM.reading)?c.DM.reading:Object.values(c.DM.reading||{})),listening:pick(c.DM.listening)||{},
+  signs:pick(c.DM.signs),reading:pick(Array.isArray(c.DM.reading)?c.DM.reading:Object.values(c.DM.reading||{})),listening:pick(c.DM.listening)||{},
   fakten:c.DMFakten&&c.DMFakten.data?pick({stand:c.DMFakten.STAND,ids:c.DMFakten.ids,data:c.DMFakten.data,sources:c.DMFakten.sources,digital:c.DMFakten.digital}):null,
   levels,materials:pick(c.DM.materials)||[],materialCats:pick(c.DM.materialCats)||{},
   speakB2:{extra:pick((c.DM.extraScenes||{}).B2)||[],practice:pick(practice.B2)||[]},prep}));
@@ -929,6 +929,47 @@ if K:
         )
     )
 
+# ---------------- signs (schilder-data.js) ----------------
+SG = D["signs"]
+if SG:
+    n = len(SG["items"])
+    names = {"en": "English", "uk": "Українська", "ru": "Русский", "ar": "العربية", "fa": "فارسی", "tr": "Türkçe", "es": "Español", "it": "Italiano"}
+    look = {"info": "background:#2341B5;color:#fff", "exit": "background:#1D7A45;color:#fff", "ban": "background:#fff;color:#172036;border:4px solid #C2362B", "note": "background:#FFF8DC;color:#172036;border:2px solid #172036"}
+    cards = "".join(
+        f'''<div class="box" id="{s["id"]}"><h3><span style="display:inline-block;padding:6px 14px;border-radius:8px;{look[s["look"]]}">{e(s["sign"])}</span></h3>
+<div style="max-width:150px">{s["yes"]}</div><p><b>{e(s["mean"])}</b></p><p class="muted">{e(s["also"])}</p>
+<details><summary>Übersetzungen</summary><ul>{"".join(f'<li><span lang="{l}" dir="{"rtl" if l in ("ar", "fa") else "ltr"}">{e(t)}</span> <span class="muted">({names[l]})</span></li>' for l, t in zip(SG["langs"], s["tr"]))}</ul></details></div>'''
+        for s in SG["items"]
+    )
+    sfaq = [
+        ("Was bedeutet „Außer Betrieb“?", "„Außer Betrieb“ bedeutet: Das Gerät funktioniert im Moment nicht, zum Beispiel ein Automat oder ein Aufzug. Manchmal steht auch „Defekt“ auf dem Schild."),
+        ("Was ist der Unterschied zwischen „Ziehen“ und „Drücken“?", "Bei „Ziehen“ bewegst du die Tür zu dir. Bei „Drücken“ bewegst du die Tür von dir weg."),
+        ("Was bedeutet „Nur Barzahlung“?", "Du bezahlst mit Scheinen und Münzen. Die Karte geht hier nicht."),
+        ("Was bedeutet „Kein Trinkwasser“?", "Dieses Wasser sollst du nicht trinken. Das Schild hängt zum Beispiel an manchen Brunnen."),
+        ("Wie erkenne ich ein Verbot auf einem Schild?", "Achte auf die Wörter „verboten“, „nicht“ und „kein“. Oft ist das Schild rund und hat einen roten Rand."),
+    ]
+    body = f"""<h1>Schilder auf Deutsch verstehen</h1>
+<p><span class="tag">Niveau A0–A1</span><span class="tag">{n} Schilder</span><span class="tag">Mit Bildern</span><span class="tag">Kostenlos</span></p>
+<p class="lead">{n} wichtige Schilder aus dem Alltag in Deutschland: Was bedeuten sie und was machst du? Mit Bildern, einfachen Erklärungen und Übersetzungen in {len(SG["langs"])} Sprachen.</p>
+<p><a class="btn" href="/#lesen/schilder">▶ Schild-Runde starten</a></p>
+<h2>Die {n} Schilder</h2>
+{cards}
+<h2>Häufige Fragen</h2>
+{"".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in sfaq)}
+<p>Weiter üben: <a href="/lesen/a1/">Lesetexte A1</a> · <a href="/a1-woerter/">A1-Wörter</a> · <a href="/niveau/a0/">Deutsch ab null (A0)</a></p>
+<p class="muted">Die Zeichnungen sind eigene Übungsbilder. Echte Schilder können anders aussehen.</p>"""
+    title = "Schilder auf Deutsch verstehen: 10 Schilder mit Bildern"
+    desc = "Ziehen, Außer Betrieb, Nur Barzahlung: 10 wichtige Schilder auf Deutsch mit Bildern, einfacher Erklärung und 8 Übersetzungen. Kostenlos üben (A1)."
+    urls.append(
+        page(
+            "lesen/schilder", title, desc, body,
+            [("Lesen", "lesen"), ("Schilder", "lesen/schilder")], "start",
+            [learning_resource("lesen/schilder", title, desc, "A1", "Reading exercise"),
+             {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in sfaq]}],
+        )
+    )
+
 # ---------------- reading texts ----------------
 for st in D["reading"]:
     path = f"lesen/{st['id']}"
@@ -944,7 +985,7 @@ for st in D["reading"]:
 <p><a class="btn" href="/#lesen/{e(st["id"])}">▶ In der App üben</a></p>
 {parts}
 <p class="muted">Alle Lesetexte sind eigene Übungstexte, keine offiziellen Prüfungsaufgaben. Namen, Adressen und Zahlen sind erfunden.</p>
-{books_html(st["id"])}<p>{" · ".join(f'<a href="/lesen/{o["id"]}/">{e(o["title"])}</a>' for o in D["reading"] if o["id"] != st["id"])}</p>"""
+{books_html(st["id"])}<p>{'<a href="/lesen/schilder/">Schilder verstehen (A0–A1)</a> · ' if st["id"] == "a1" else ""}{" · ".join(f'<a href="/lesen/{o["id"]}/">{e(o["title"])}</a>' for o in D["reading"] if o["id"] != st["id"])}</p>"""
     lv, th = st["level"], theme_of(st["title"])
     base = f"Lesetexte {lv} {th}" if th.startswith("im ") else f"Lesetexte {lv}: {th}"
     title = fit_title(

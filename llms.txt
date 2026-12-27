@@ -65,6 +65,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [DTZ in 30 Tagen](https://deutsch-mit-dennis.de/dtz-30-tage/), [B1 in 30 Tagen](https://deutsch-mit-dennis.de/b1-30-tage/), [B2 in 30 Tagen](https://deutsch-mit-dennis.de/b2-30-tage/): Tagespläne
 
 ## Grammatik, Hören, Lesen, Sprechen
+- [Schilder auf Deutsch verstehen](https://deutsch-mit-dennis.de/lesen/schilder/): 10 Schilder aus dem Alltag mit Bildern, einfacher Erklärung und Übersetzungen in 8 Sprachen (A0–A1)
 - [Üben – Grammatik nach Thema](https://deutsch-mit-dennis.de/grammatik/): Grammatik gezielt üben, nach Thema sortiert (Verben, Zeiten, Artikel und Fälle, Präpositionen, Sätze …), mit kurzer Regel und Übungen
 - [Berufe A1](https://deutsch-mit-dennis.de/berufe/): 30 Berufe mit der/die, Plural, Arbeitsort und Beispielsatz
 - [Deutsch im Beruf B2](https://deutsch-mit-dennis.de/beruf-b2/): 8 Themen für den Berufssprachkurs B2 (Bewerbung, Arbeitsvertrag, Krankmeldung, Arbeitssicherheit, Besprechung, Beschwerde, Team, Abläufe) mit Wörtern, Redemitteln und 128 Übungen mit Lösungen
