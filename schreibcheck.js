@@ -316,6 +316,32 @@
   }
 
 
+  /* ---------- One next step: the grammar topic of the most frequent own rule ----------
+     Only own rules count (their meaning is certain, LanguageTool's is not). Same number of hits: the earlier line wins
+     (word order and verb first). Rules without a fitting topic (missing article, spelling in two words …) give no link. */
+  const TOPICS = [
+    [/^Nach „\p{L}+“ kommt sofort das Verb/u, 'wortstellung', 'Das Verb steht auf Platz 2'],
+    [/^Im Nebensatz steht das Verb am Ende/, w => ({ weil: ['a2-weil-denn', 'Verb am Ende nach „weil“'], ob: ['b1-indirekte-fragen', 'Verb am Ende nach „ob“'] }[w] || ['a2-dass-wenn', `Verb am Ende nach „${w}“`])],
+    [/^Das Verb passt nicht zu|^Subjekt „/, 'a1-praesens', 'Die richtige Endung beim Verb'],
+    [/^Diese Verben bilden das Perfekt mit „sein“/, 'a1-perfekt', 'Perfekt mit „sein“'],
+    [/^Die Handlung dauert noch an|^Nach „\p{L}+“ steht hier der Dativ/u, 'zeitangaben', 'Zeitangaben mit „seit“ und „vor“'],
+    [/^Nach „\p{L}+“ steht immer/u, 'a2-praepositionen-dativ-akkusativ', 'Dativ oder Akkusativ nach der Präposition'],
+    [/^Es heißt „sich interessieren für“|^„warten auf“/, 'b1-verben-praepositionen', 'Verben mit fester Präposition'],
+    [/^„\p{L}+“ braucht den Dativ|^Akkusativ: /u, 'a2-kasus', 'Akkusativ oder Dativ nach dem Verb'],
+    [/ist (feminin|maskulin|neutral)|^Falscher Artikel/, 'artikel-genus', 'der, die oder das?'],
+    [/^Nomen schreibt man|^Sprachen sind hier Nomen/, 'rechtschreibung', 'Nomen schreibt man groß']
+  ];
+  function nextTopic(mine, text) {
+    const n = new Map();
+    mine.forEach(m => {
+      const at = TOPICS.findIndex(([re]) => re.test(m.message)); if (at < 0) return;
+      let [, id, label] = TOPICS[at];
+      if (typeof id === 'function') [id, label] = id((text.slice(0, m.offset).match(/(?<!\p{L})(weil|wenn|dass|ob)(?!\p{L})/giu) || ['wenn']).pop().toLowerCase());
+      const o = n.get(id) || { id, label, at, n: 0 }; o.n++; n.set(id, o);
+    });
+    return [...n.values()].sort((a, b) => b.n - a.n || a.at - b.at)[0] || null;
+  }
+
   /* Gesprochener Text kommt ohne Punkte aus der Spracherkennung („… ist Dennis ich komme aus Belarus ich habe …“).
      Ohne Satzgrenzen findet LanguageTool kaum Fehler. Darum setzen wir vor der Prüfung Punkte an wahrscheinlichen
      Satzanfängen (vor „ich“, „mein“ … nach einem Nomen, nach „Guten Tag“) und rechnen die Fundstellen danach zurück. */
@@ -402,6 +428,7 @@
     const own = mine.filter(o => o.sure || !ltKept.some(m => hits(o, m)));
     const matches = [...ltKept, ...own].sort((a, b) => a.offset - b.offset);
     const ex = extraChecks(text, ta), words = ex.words, out = speech ? [] : ex.out;
+    const topic = nextTopic(mine, text);
     const counts = {};
     matches.forEach(m => { const c = CAT[m.rule?.category?.id] || 'Sonstiges'; counts[c] = (counts[c] || 0) + 1; });
     const score = matches.length === 0 && !out.length ? 'sc-good' : matches.length <= 3 ? 'sc-mid' : 'sc-bad';
@@ -409,6 +436,7 @@
       <div class="sc-head ${score}"><b>${matches.length === 0 ? '✓ Keine Fehler gefunden' : `${matches.length} ${matches.length === 1 ? 'Stelle' : 'Stellen'} zum Verbessern`}</b><span>${words} Wörter${Object.keys(counts).length ? ' · ' + Object.entries(counts).map(([k, v]) => `${v}× ${k}`).join(' · ') : ''}</span></div>
       ${matches.length ? `<p class="sc-legend"><span class="sc-sp">Rechtschreibung</span><span class="sc-gr">Grammatik</span><span class="sc-pu">Zeichen</span><span class="sc-st">Stil</span></p><div class="sc-text" lang="de">${marked(text, matches)}</div>` : ''}
       ${matches.length ? `<ol class="sc-list">${matches.map((m, i) => `<li data-i="${i}" class="sc-${COLOR[m.rule?.category?.id] || 'st'}"><span class="sc-cat">${esc(CAT[m.rule?.category?.id] || 'Hinweis')}</span> <q>${esc(text.slice(m.offset, m.offset + m.length))}</q> – ${esc(m.message)}${m.replacements?.length ? `<span class="sc-fix">${m.replacements.slice(0, 3).map(r => `<button type="button" data-i="${i}" data-r="${esc(r.value)}">${esc(r.value) || '(löschen)'}</button>`).join('')}</span>` : ''}</li>`).join('')}</ol>` : ''}
+      ${topic ? `<p class="sc-next"><span>Dein wichtigster Punkt heute:</span> <b>${esc(topic.label)}</b> <a class="dm-btn" href="/#grammatik/${topic.id}" target="_blank" rel="noopener">Regel üben<span class="dm-vh"> (neuer Tab)</span> →</a></p>` : ''}
       ${out.length ? `<ul class="sc-extra">${out.map(([t, d]) => `<li><b>${esc(t)}:</b> ${esc(d)}</li>`).join('')}</ul>` : ''}
       ${matches.length === 0 && !out.length ? '<p>Sehr gut! Lies deinen Text trotzdem noch einmal laut: Passt alles zur Aufgabe?</p>' : '<p class="sc-hint">Tipp: Klicke auf einen Vorschlag, um ihn zu übernehmen. Versuche aber zuerst selbst, den Fehler zu finden – so lernst du am meisten.</p>'}
       ${ltFailed ? `<p class="sc-hint">${ltFailed === 'limit' ? 'LanguageTool ist gerade ausgelastet' : 'LanguageTool ist gerade nicht erreichbar'} – angezeigt werden nur die typischen Lernerfehler. Prüfe später noch einmal.</p>` : ''}
@@ -443,7 +471,7 @@
   }
   window.DMSchreibcheck = { attach: ta => enhance(ta, true), taskHints, countWords,
     // for tools/qa/schreibcheck.py: only the own rules, nothing is sent
-    learner: text => lexReady().then(L => learnerChecks(text, L, false)), letter: extraChecks };
+    learner: text => lexReady().then(L => learnerChecks(text, L, false)), topic: text => lexReady().then(L => nextTopic(learnerChecks(text, L, false), text)), letter: extraChecks };
   const scan = () => document.querySelectorAll('main textarea:not([data-no-check])').forEach(ta => enhance(ta));   // not forEach(enhance): the index would be read as "force"
   new MutationObserver(scan).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
   window.addEventListener('hashchange', () => setTimeout(scan, 50));

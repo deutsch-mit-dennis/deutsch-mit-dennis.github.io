@@ -98,6 +98,14 @@ BAD = [("Ich heißen Dennis.", "heiße"), ("Die Menschen steht.", "stehen"), ("M
        ("Deshalb ich möchte einen Termin.", "Deshalb möchte ich"), ("Leider ich kann nicht kommen.", "Leider kann ich"), ("Wenn ich habe Zeit, komme ich.", "Nebensatz"), ("Ich lerne, weil ich möchte arbeiten.", "Nebensatz"),
        ("Ich habe gestern nach Köln gefahren.", "bin"), ("Ich habe nach Hause gegangen.", "bin"), ("Er hat zu Hause geblieben.", "ist"), ("Ich danke Sie.", "Ihnen"), ("Ich helfe dich.", "dir"),
        ("Ich warte auf dir.", "dich"), ("Ich interessiere mich in Musik.", "für"), ("Ich wohne hier seit 5 Jahre.", "Jahren"), ("Vor drei Monate war ich krank.", "Monaten"), ("Nach zwei Tage war alles fertig.", "Tagen")]
+# text -> grammar topic of the one link below the list (None = no link)
+TOPICS = [("Deshalb ich möchte einen Termin.", "wortstellung"), ("Ich lerne, weil ich möchte arbeiten.", "a2-weil-denn"), ("Wenn ich habe Zeit, komme ich.", "a2-dass-wenn"),
+          ("Ich frage, ob ich kann am Montag kommen.", "b1-indirekte-fragen"), ("Was machen ihr heute?", "a1-praesens"), ("Die Menschen steht.", "a1-praesens"), ("Er hat zu Hause geblieben.", "a1-perfekt"),
+          ("Ich lerne Deutsch vor zwei Jahren.", "zeitangaben"), ("Ich wohne hier seit 5 Jahre.", "zeitangaben"), ("Ich komme mit meine Schwester.", "a2-praepositionen-dativ-akkusativ"),
+          ("Ich warte auf dir.", "b1-verben-praepositionen"), ("Ich interessiere mich in Musik.", "b1-verben-praepositionen"), ("Ich danke Sie.", "a2-kasus"), ("Das ist ein Wohnung.", "artikel-genus"),
+          ("Ich spreche russisch.", "rechtschreibung"), ("Ich fahre mit Bus.", None), ("Ich komme morgen.", None),
+          ("Ich danke Sie. Leider ich kann nicht kommen.", "wortstellung"), ("Leider ich kann nicht kommen. Ich danke Sie. Ich helfe dich.", "a2-kasus"),
+          ("Wenn ich Zeit habe, lerne ich, weil ich möchte arbeiten.", "a2-weil-denn")]
 BODY = "ich schreibe Ihnen, weil die Heizung in meiner Wohnung seit Montag kaputt ist. Es ist sehr kalt und wir haben kleine Kinder. Bitte schicken Sie schnell einen Techniker. Wann kann er kommen?"
 END = "\nMit freundlichen Grüßen\nAmira Haddad"
 LETTERS = [("Betreff und Anrede", "Betreff: Kaputte Heizung\nSehr geehrter Herr Becker,\n" + BODY + END, []),
@@ -148,15 +156,20 @@ def main():
                 bad.append(f"nicht gefunden: {s} (erwartet: {want}) {hit}")
         if len(run("Ich wohne hier seit 5 Jahre.")) != 1:
             bad.append("seit 5 Jahre: nicht genau eine Meldung")
+        ids = set(pg.evaluate("() => fetch('/grammatik-data.js').then(r => r.text()).then(t => [...t.matchAll(/^\\s*id: \"([\\w-]+)\"/gm)].map(m => m[1]))"))
+        for t, want in TOPICS:
+            got = (pg.evaluate("t => DMSchreibcheck.topic(t)", t) or {}).get("id")
+            if got != want or (want and want not in ids):
+                bad.append(f"Regel-Link: {t} -> {got} statt {want}")
         for name, t, want in LETTERS:
             got = [h for h, _ in pg.evaluate("t => { const s = document.createElement('section'), a = document.createElement('textarea'); s.textContent = 'Brief schreiben'; s.append(a); document.querySelector('main').append(s); const r = DMSchreibcheck.letter(t, a).out; s.remove(); return r; }", t)]
             got = [g for g in got if g in ("Anrede fehlt", "Komma nach der Anrede", "du oder Sie?")]
             if got != want:
                 bad.append(f"Brief „{name}“: {got} statt {want}")
-        n = len(GOOD) + len(models) + len(BAD) + len(LETTERS)
+        n = len(GOOD) + len(models) + len(BAD) + len(TOPICS) + len(LETTERS)
         b.close()
     print("\n".join(bad))
-    print(f"schreibcheck: {n} Texte geprüft ({len(GOOD)} richtige Sätze, {len(models)} Mustertexte, {len(BAD)} Fehlersätze, {len(LETTERS)} Briefe), {len(bad)} Problem(e)")
+    print(f"schreibcheck: {n} Texte geprüft ({len(GOOD)} richtige Sätze, {len(models)} Mustertexte, {len(BAD)} Fehlersätze, {len(TOPICS)} Regel-Links, {len(LETTERS)} Briefe), {len(bad)} Problem(e)")
     sys.exit(1 if bad else 0)
 
 

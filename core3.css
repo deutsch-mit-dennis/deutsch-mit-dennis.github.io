@@ -116,6 +116,7 @@ li.sc-sp .sc-cat{background:#FDE3DC;color:#A3281E}li.sc-gr .sc-cat{background:#D
 .sc-fix button{border:1.5px solid var(--dm-gruen);background:#fff;color:var(--dm-gruen);border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px;cursor:pointer}
 .sc-fix button:hover{background:var(--dm-gruen);color:#fff}
 .sc-extra{margin:6px 0 10px;padding:10px 14px 10px 32px;background:#FFF8E1;border-radius:10px;font-size:16px}
+.sc-next{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 12px;padding:12px 14px;background:#DCEBFD;border-radius:10px;font-size:16px}
 .sc-hint,.sc-privacy{font-size:14px;color:var(--dm-muted);margin:6px 0 0}
 .sc-loading{display:flex;align-items:center;gap:10px;margin:0}
 .sc-loading span{width:18px;height:18px;border-radius:50%;border:3px solid var(--dm-tinte-soft);border-top-color:var(--dm-tinte);animation:dmSpin .8s linear infinite}
