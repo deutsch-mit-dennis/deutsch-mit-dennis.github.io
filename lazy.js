@@ -49,7 +49,7 @@ window.DMLazy = (() => {
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
-    "erste-schritte.js?v=20261227m"
+    "erste-schritte.js?v=20261227n"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -83,7 +83,7 @@ window.DMLazy = (() => {
   "b2t": [
     "sprachbausteine-data.js?v=20261225a",
     "telc-b2-sprechen-data.js?v=20261217a",
-    "b2-training.js?v=20261227m"
+    "b2-training.js?v=20261227n"
   ],
   "b130": [
     "b1-30.js?v=20261117w"
@@ -108,7 +108,7 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261227m"
+    "simulation.js?v=20261227n"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
@@ -142,7 +142,7 @@ window.DMLazy = (() => {
     "verbliste.js?v=20261222k"
   ],
   "suche": [
-    "suche.js?v=20261227m"
+    "suche.js?v=20261227n"
   ],
   "vdata": [
     "vocab-data.js?v=20261225a",
@@ -162,16 +162,16 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261227m",
-    "ui-i18n-rows.js?v=20261227m"
+    "home-i18n-more.js?v=20261227n",
+    "ui-i18n-rows.js?v=20261227n"
   ],
   "mini": [
     "mini-data.js?v=20261227k",
-    "mini.js?v=20261227m"
+    "mini.js?v=20261227n"
   ],
   "berufe": [
     "berufe-data.js?v=20261126b",
-    "berufe.js?v=20261227m"
+    "berufe.js?v=20261227n"
   ]
 };
   const NEED = { spiele: ['lidk', 'chal', 'spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen', 'vdata', 'odata', 'lidk'], lektion: ['pdata', 'vdata'], wortschatz: ['vdata'], wort: ['vdata'], orientierungskurs: ['vdata', 'lidk'], challenge: ['chal', 'vdata', 'lidk'], fehler: ['lidk'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], 'beruf-b2': ['beruf2'], laute: ['laute'], lid: ['lidk', 'lidx', 'lidt'], simulation: ['lidk', 'lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidk', 'lidx', 'muster', 'lidt', 'sim'], ueben: ['muster', 'schreibplus'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], 'c1-woerter': ['wc1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'], satzpuzzle: ['mini'] };

@@ -22,23 +22,23 @@ const CALL = [
   sections: [
     { id: 'lesen', title: 'Lesen', minutes: 40, note: 'Vier Teile. Arbeite zügig – pro Teil ca. 10 Minuten.', parts: [
       { title: 'Lesen Teil 1: Stellenanzeigen', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Für eine Person gibt es keine passende Anzeige. Markieren Sie dann x.',
+        instr: 'Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.',
         material: [
           { h: 'a) Seniorenzentrum Am Rosenhang', t: 'Pflegehelfer/innen (m/w/d) in Voll- oder Teilzeit, Früh- und Spätdienst. Den Pflegebasiskurs (200 Stunden) bezahlen wir und Sie lernen ihn in der Arbeitszeit. Deutsch ab B1.' },
           { h: 'b) Restaurant „Zur Linde“', t: 'Küchenhilfe (m/w/d) für den Abendservice, Di–Sa von 17 bis 23 Uhr. Minijob oder Teilzeit. Gemüse vorbereiten, Salate anrichten, Ordnung in der Küche. Ein warmes Essen pro Schicht ist gratis.' },
           { h: 'c) Autohaus Becker', t: 'Kfz-Mechatroniker/in (m/w/d) mit abgeschlossener Ausbildung. Sie arbeiten selbstständig an Pkw aller Marken. Führerschein Klasse B ist Pflicht.' },
           { h: 'd) Gebäudereinigung Blitzblank', t: 'Reinigungskräfte für Büros in der Innenstadt, Mo–Fr von 5 bis 8 Uhr – ideal als Nebenjob. Alle Einsatzorte sind gut mit Bus und Bahn zu erreichen.' },
           { h: 'e) Paketdienst FlinkExpress', t: 'Zusteller/innen (m/w/d) in Vollzeit, Mo–Sa ab 7 Uhr. Sie fahren mit unseren Elektro-Transportern. Führerschein Klasse B notwendig, Ortskenntnisse von Vorteil.' },
-          { h: 'f) Zahnarztpraxis Dr. Ahmadi', t: 'Zahnmedizinische Fachangestellte (m/w/d) mit abgeschlossener Ausbildung für Empfang und Assistenz. Moderne Praxis, nettes Team, kein Wochenenddienst.' },
+          { h: 'f) Reifenservice Kolbe', t: 'Helfer/in (m/w/d) für unsere Werkstatt in Vollzeit. Sie wechseln Reifen und Öl und helfen bei Reparaturen. Eine Ausbildung brauchen Sie nicht: Unsere Meisterin zeigt Ihnen Schritt für Schritt alles.' },
           { h: 'g) Stadtbibliothek', t: 'Aushilfe (m/w/d) am Samstag von 10 bis 16 Uhr. Sie sortieren zurückgegebene Bücher und helfen Besucherinnen und Besuchern am Computer.' },
           { h: 'h) Gärtnerei Grünfink', t: 'Saisonarbeit von März bis Oktober: Pflanzen gießen, umtopfen, Kunden helfen. Keine Vorkenntnisse nötig. Die Gärtnerei liegt außerhalb, ein eigenes Auto ist notwendig.' }
         ],
-        opts: ['a) Seniorenzentrum Am Rosenhang', 'b) Restaurant „Zur Linde“', 'c) Autohaus Becker', 'd) Gebäudereinigung Blitzblank', 'e) Paketdienst FlinkExpress', 'f) Zahnarztpraxis Dr. Ahmadi', 'g) Stadtbibliothek', 'h) Gärtnerei Grünfink', 'x) keine passende Anzeige'],
+        opts: ['a) Seniorenzentrum Am Rosenhang', 'b) Restaurant „Zur Linde“', 'c) Autohaus Becker', 'd) Gebäudereinigung Blitzblank', 'e) Paketdienst FlinkExpress', 'f) Reifenservice Kolbe', 'g) Stadtbibliothek', 'h) Gärtnerei Grünfink'],
         items: [
           { q: '1. Mariam hat in Syrien als Krankenschwester gearbeitet. Ihre Anerkennung dauert noch. Bis dahin möchte sie in der Pflege arbeiten und eine Weiterbildung machen.', a: 0, why: 'Seniorenzentrum: Pflegehelferin, den Pflegebasiskurs „bezahlen wir“, Deutsch ab B1.' },
           { q: '2. Dimitri arbeitet tagsüber in einem Büro. Er sucht einen Nebenjob am frühen Morgen. Ein Auto hat er nicht.', a: 3, why: 'Blitzblank: 5 bis 8 Uhr, „ideal als Nebenjob“, gut mit Bus und Bahn zu erreichen.' },
-          { q: '3. Fatou hat einen Führerschein und fährt gern. Sie möchte nicht im Büro sitzen und sucht eine Vollzeitstelle.', a: 4, why: 'FlinkExpress: Zusteller/in in Vollzeit, Führerschein Klasse B.' },
-          { q: '4. Kenan repariert gern Autos, hat aber keine Ausbildung. Er sucht eine Stelle in einer Werkstatt, wo er alles lernen kann.', a: 8, why: 'Das Autohaus will eine abgeschlossene Ausbildung, keine andere Anzeige ist eine Werkstatt → x.' },
+          { q: '3. Fatou hat einen Führerschein und fährt gern. Sie möchte auch bei der Arbeit viel fahren und sucht eine Vollzeitstelle.', a: 4, why: 'FlinkExpress: Zusteller/in in Vollzeit, Führerschein Klasse B.' },
+          { q: '4. Kenan repariert gern Autos, hat aber keine Ausbildung. Er sucht eine Stelle in einer Werkstatt, wo er alles lernen kann.', a: 5, why: 'Reifenservice Kolbe: Hilfe in der Werkstatt, „Eine Ausbildung brauchen Sie nicht“. Das Autohaus (c) verlangt eine abgeschlossene Ausbildung.' },
           { q: '5. Ana kocht sehr gern. Morgens bringt sie ihre Kinder in die Schule, deshalb kann sie nur abends arbeiten.', a: 1, why: 'Restaurant „Zur Linde“: Küchenhilfe für den Abendservice von 17 bis 23 Uhr.' }
         ] },
       { title: 'Lesen Teil 2: Informationen für neue Mitarbeitende', skill: 'lesen', pts: 3,

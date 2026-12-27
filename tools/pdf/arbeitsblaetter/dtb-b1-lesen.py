@@ -172,7 +172,7 @@ s = [
             ["<b>Teil</b>", "<b>Aufgabe</b>", "<b>Zeit</b>", "<b>Punkte</b>"],
             [
                 "<b>1</b> Stellenanzeigen",
-                "5 Personen (Aufgaben 1–5), 8 Anzeigen (a–h): Was passt zu wem? Für eine Person passt keine Anzeige: x.",
+                "5 Personen (Aufgaben 1–5), 8 Anzeigen (a–h): Was passt zu wem? Jede Person bekommt eine Anzeige, drei Anzeigen bleiben übrig.",
                 "ca. 10 Min.",
                 "5 × 3 = 15",
             ],
@@ -207,12 +207,12 @@ s += [
             "Lesen Sie zuerst die Personen und unterstreichen Sie die Bedingungen: Arbeitszeit, Teilzeit/Vollzeit, Beruf, Führerschein, Abschluss.",
             "Lesen Sie die Anzeigen dann nur suchend – nach genau diesen Punkten.",
             "Prüfen Sie <b>jede</b> Bedingung. Passt eine nicht, passt die Anzeige nicht.",
-            "Benutzte Anzeigen durchstreichen. Passt wirklich nichts: x.",
+            "Benutzte Anzeigen durchstreichen. Am Ende bleiben drei Anzeigen übrig.",
         ],
         [
             "Der Beruf passt, aber die Arbeitszeit nicht.",
             "Gleiche Wörter in Person und Anzeige, aber eine Bedingung fehlt (z. B. anerkannter Abschluss).",
-            "Man vergisst x und nimmt eine Anzeige, die „fast“ passt.",
+            "Man nimmt zu schnell eine Anzeige, die nur „fast“ passt.",
         ],
     ),
 ]
@@ -220,7 +220,7 @@ s += task(
     1,
     "Welche Anzeige passt?",
     "Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? "
-    "Jede Anzeige können Sie nur einmal verwenden. Für eine Person gibt es keine passende Anzeige. Schreiben Sie dann x.",
+    "Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.",
     2,
 )
 sit = [
@@ -249,8 +249,8 @@ ads = [
         "Bürokraft für die Buchhaltung in Teilzeit, Montag bis Freitag 8:00–12:00 Uhr. Erfahrung in der Buchhaltung, auch aus dem Ausland, ist uns willkommen.",
     ),
     (
-        "e) Getränke Albers, Ratingen",
-        "Fahrer/in (m/w/d) in Vollzeit für die Auslieferung an Restaurants. Führerschein Klasse C erforderlich. Arbeitsbeginn 5:30 Uhr.",
+        "e) Betriebskita Falkenrain, Erkrath",
+        "Pädagogische Hilfskraft (m/w/d) in Vollzeit. Ihr Abschluss aus dem Ausland ist noch nicht anerkannt? Kein Problem, wir helfen Ihnen beim Antrag.",
     ),
     (
         "f) Kurierdienst Falkner & Ruiz, Düsseldorf",
@@ -496,10 +496,10 @@ s += [R("Übung 1 · Teil 1", "solh")] + [
     for t in [
         "<b>1 b</b> – Vollzeit, Montag bis Freitag, „Samstag und Sonntag immer frei“. <i>Falle a:</i> Koch in Vollzeit, aber Arbeit am Wochenende.",
         "<b>2 d</b> – Teilzeit, vormittags (8–12 Uhr), Buchhaltung, Erfahrung aus dem Ausland willkommen. <i>Falle c:</i> Büro in Teilzeit, aber nachmittags.",
-        "<b>3 f</b> – Minijob nur am Wochenende, Führerschein B reicht. <i>Falle e:</i> Fahrer, aber Vollzeit und Klasse C.",
-        "<b>4 x</b> – Keine Anzeige passt. <i>Falle g:</i> Kita in Vollzeit, aber nur mit anerkannter Ausbildung – Anas Abschluss ist noch nicht anerkannt.",
+        "<b>3 f</b> – Minijob nur am Wochenende, Führerschein Klasse B reicht.",
+        "<b>4 e</b> – Kita in Vollzeit, der Abschluss muss noch nicht anerkannt sein. <i>Falle g:</i> auch Kita in Vollzeit, aber nur mit anerkannter Ausbildung.",
         "<b>5 h</b> – Elektriker, anerkannter Abschluss, Montage auf Baustellen in ganz NRW.",
-        "Übrig bleiben <b>a, c, e, g</b>.",
+        "Übrig bleiben <b>a, c, g</b>.",
     ]
 ]
 s += [R("Übung 2 · Teil 2", "solh")] + [

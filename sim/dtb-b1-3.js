@@ -22,24 +22,24 @@ const CALL = [
   sections: [
     { id: 'lesen', title: 'Lesen', minutes: 40, note: 'Vier Teile. Arbeite zügig – pro Teil ca. 10 Minuten.', parts: [
       { title: 'Lesen Teil 1: Stellenanzeigen', skill: 'lesen', pts: 3,
-        instr: 'Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Für eine Person gibt es keine passende Anzeige. Markieren Sie dann x.',
+        instr: 'Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.',
         material: [
           { h: 'a) Logistikzentrum Nord, Dortmund', t: 'Kommissionierer/innen (m/w/d) im Dreischichtbetrieb. Schichtzulage, kostenloser Werksbus ab Hauptbahnhof. Staplerschein von Vorteil, aber keine Voraussetzung.' },
-          { h: 'b) Supermarkt FrischMarkt', t: 'Mitarbeiter/in für die Frischetheke (Käse, Wurst), 25 Std./Woche, Mo–Fr 7–12 Uhr. Wir schulen Sie ein. Gesundheitszeugnis bringen wir gemeinsam auf den Weg.' },
+          { h: 'b) Supermarkt FrischMarkt', t: 'Mitarbeiter/in für die Frischetheke (Käse, Wurst), 25 Std./Woche, Mo–Fr 7–12 Uhr. Wir arbeiten Sie ein. Gesundheitszeugnis bringen wir gemeinsam auf den Weg.' },
           { h: 'c) Kita Sonnenschein', t: 'Wir suchen eine pädagogische Ergänzungskraft (m/w/d) mit Deutsch ab B1. Berufsbegleitende Ausbildung zur Kinderpflegerin/zum Kinderpfleger möglich – wir bezahlen die Schule.' },
-          { h: 'd) IT-Service Weber', t: 'Mitarbeiter/in im telefonischen Support. Sie helfen Kunden bei Problemen mit Computern und Druckern. Homeoffice an zwei Tagen pro Woche. Sehr gute Deutschkenntnisse (mindestens C1) erforderlich.' },
+          { h: 'd) IT-Service Weber', t: 'Mitarbeiter/in (m/w/d) für unser Kundentelefon. Sie nehmen Anrufe an, vereinbaren Termine und schreiben Aufträge für unsere Techniker. Technisches Wissen ist nicht nötig, gutes Deutsch (mindestens B2) schon. Homeoffice an zwei Tagen pro Woche.' },
           { h: 'e) Bauunternehmen Steinmann', t: 'Bauhelfer/innen für Baustellen in der Region. Arbeitsbeginn 6:30 Uhr, Fahrt zur Baustelle ab Betriebshof mit dem Firmenbus. Körperliche Fitness wichtig.' },
           { h: 'f) Hotel Am Stadtpark', t: 'Zimmermädchen/Roomboy (m/w/d) in Teilzeit, auch nur am Wochenende möglich. Arbeitszeit 9–14 Uhr. Kein Deutschzertifikat nötig, Freundlichkeit ist uns wichtiger.' },
           { h: 'g) Fahrradladen Speiche', t: 'Zweiradmechaniker/in oder Quereinsteiger mit technischem Geschick. Vollzeit, Di–Sa. Wir bieten ein Dienstrad und eine Einarbeitung in der Werkstatt.' },
           { h: 'h) Apotheke am Markt', t: 'Pharmazeutisch-technische/r Assistent/in (PTA) mit deutscher Anerkennung. Teilzeit oder Vollzeit, jeder zweite Samstag frei.' }
         ],
-        opts: ['a) Logistikzentrum Nord', 'b) Supermarkt FrischMarkt', 'c) Kita Sonnenschein', 'd) IT-Service Weber', 'e) Bauunternehmen Steinmann', 'f) Hotel Am Stadtpark', 'g) Fahrradladen Speiche', 'h) Apotheke am Markt', 'x) keine passende Anzeige'],
+        opts: ['a) Logistikzentrum Nord', 'b) Supermarkt FrischMarkt', 'c) Kita Sonnenschein', 'd) IT-Service Weber', 'e) Bauunternehmen Steinmann', 'f) Hotel Am Stadtpark', 'g) Fahrradladen Speiche', 'h) Apotheke am Markt'],
         items: [
           { q: '1. Oleksandr repariert in seiner Freizeit gern Fahrräder. Er hat keine Ausbildung als Mechaniker, möchte aber in diesem Bereich arbeiten.', a: 6, why: 'Fahrradladen Speiche sucht auch „Quereinsteiger mit technischem Geschick“.' },
           { q: '2. Leyla arbeitet unter der Woche in einer Bäckerei und sucht einen zweiten Job nur für Samstag und Sonntag.', a: 5, why: 'Hotel Am Stadtpark: Teilzeit „auch nur am Wochenende möglich“.' },
           { q: '3. Pedro hat kein Auto. Er möchte im Lager arbeiten und hat nichts gegen Nachtschichten.', a: 0, why: 'Logistikzentrum: Dreischichtbetrieb und kostenloser Werksbus ab Hauptbahnhof.' },
-          { q: '4. Ngozi hat in Nigeria als Apothekenassistentin gearbeitet. Ihr Abschluss ist in Deutschland noch nicht anerkannt. Sie spricht gut Deutsch (B2) und sucht eine Stelle im Büro am Telefon.', a: 8, why: 'Die Apotheke verlangt die deutsche Anerkennung, der IT-Support Deutsch C1 – keine Anzeige passt → x.' },
-          { q: '5. Hanna möchte gern mit Kindern arbeiten. Sie hat Deutsch B1 und möchte neben der Arbeit eine Ausbildung machen.', a: 2, why: 'Kita Sonnenschein: Deutsch ab B1, „berufsbegleitende Ausbildung … möglich“.' }
+          { q: '4. Ngozi war in Nigeria Apothekenassistentin. Ihr Abschluss ist hier noch nicht anerkannt. Bis dahin sucht sie eine Stelle, bei der sie viel telefoniert. Sie hat Deutsch B2.', a: 3, why: 'IT-Service Weber: Arbeit am Kundentelefon, Deutsch „mindestens B2“. Die Apotheke (h) verlangt die deutsche Anerkennung.' },
+          { q: '5. Hanna möchte gern mit Kindern arbeiten. Sie hat Deutsch B1 und möchte neben der Arbeit eine Ausbildung machen.', a: 2, why: 'Kita Sonnenschein: Deutsch ab B1, „Berufsbegleitende Ausbildung … möglich“.' }
         ] },
       { title: 'Lesen Teil 2: Informationen zu Leistungen für Mitarbeitende', skill: 'lesen', pts: 3,
         instr: 'Lesen Sie den Text und die Aufgaben 6–9. Welche Antwort (a, b oder c) passt am besten?',

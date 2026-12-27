@@ -28,7 +28,7 @@
           skill: "lesen",
           pts: 3,
           instr:
-            "Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Für eine Person gibt es keine passende Anzeige. Markieren Sie dann x.",
+            "Lesen Sie die Situationen 1–5 und die Anzeigen a–h. Welche Anzeige passt zu welcher Person? Jede Anzeige können Sie nur einmal verwenden. Drei Anzeigen bleiben übrig.",
           material: [
             {
               h: "a) Logistik Brandt GmbH, Hagen",
@@ -51,8 +51,8 @@
               t: "Zimmermädchen/Roomboy (m/w/d) in Vollzeit. Arbeitszeit 7:00–15:30 Uhr, Wochenendarbeit nach Plan. Deutschkenntnisse B1. Für neue Mitarbeitende aus anderen Städten können wir für die ersten sechs Monate ein möbliertes Zimmer im Personalhaus anbieten.",
             },
             {
-              h: "f) Bäckerei Kornfeld, Wuppertal",
-              t: "Verkäufer/in in Teilzeit für unsere Filiale am Hauptbahnhof. Arbeitsbeginn 5:30 Uhr, auch samstags. Freundliches Auftreten und gute Deutschkenntnisse sind uns wichtig. Bewerbungen bitte direkt in der Filiale abgeben.",
+              h: "f) Hausverwaltung Tannert, Wuppertal",
+              t: "Bürokraft (m/w/d) in Teilzeit gesucht. Arbeitszeit: Mo–Fr 13:00–17:30 Uhr. Sie schreiben Briefe und E-Mails, sprechen mit Mietern und sortieren Rechnungen. Gute PC-Kenntnisse sind notwendig.",
             },
             {
               h: "g) FrischMarkt Supermarkt, Gelsenkirchen",
@@ -60,7 +60,7 @@
             },
             {
               h: "h) Spedition Hollmann & Söhne, Duisburg",
-              t: "Bürokraft für den Empfang (m/w/d) in Vollzeit, Mo–Fr 8:00–16:30 Uhr. Sie nehmen Telefonate an, begrüßen Kunden und bearbeiten die Post. Sehr gute PC-Kenntnisse und Englisch erforderlich.",
+              t: "Bürokraft für den Empfang (m/w/d) in Teilzeit, Mo–Fr 8:00–12:30 Uhr. Sie nehmen Telefonate an, begrüßen Kunden und bearbeiten die Post. Gute PC-Kenntnisse und Englisch erforderlich.",
             },
           ],
           opts: [
@@ -69,10 +69,9 @@
             "c) Haus Lindenhof",
             "d) Glanzwerk Gebäudeservice",
             "e) Hotel Am Stadtpark",
-            "f) Bäckerei Kornfeld",
+            "f) Hausverwaltung Tannert",
             "g) FrischMarkt",
             "h) Spedition Hollmann",
-            "x) keine passende Anzeige",
           ],
           items: [
             {
@@ -97,8 +96,8 @@
             },
             {
               q: "5. Herr Yılmaz hat gute PC-Kenntnisse und spricht Englisch. Er sucht eine Stelle im Büro, kann aber nur vormittags arbeiten, weil er nachmittags seine Mutter pflegt.",
-              a: 8,
-              why: "Die Bürostelle bei Hollmann (h) ist Vollzeit bis 16:30 Uhr – keine Anzeige passt, also x.",
+              a: 7,
+              why: "Spedition Hollmann: Büroarbeit „Mo–Fr 8:00–12:30 Uhr“, PC und Englisch. Die Hausverwaltung (f) sucht jemanden für den Nachmittag.",
             },
           ],
         },
@@ -1245,23 +1244,23 @@
         name: "Lesen Teil 1 – Stellenanzeigen",
         skill: "Lesen",
         time: "ca. 10 Min.",
-        what: "Du liest fünf kurze Situationen und acht Stellenanzeigen. Du ordnest jeder Person eine Anzeige zu; für eine Person passt oft keine Anzeige (x).",
+        what: "Du liest fünf kurze Situationen und acht Stellenanzeigen. Du ordnest jeder Person eine Anzeige zu; drei Anzeigen bleiben übrig.",
         steps: [
           "Lies zuerst die Personen und unterstreiche die Bedingungen: Arbeitszeit, Teilzeit/Vollzeit, Branche, Führerschein/Staplerschein, Ort.",
           "Lies dann die Anzeigen nur nach diesen Punkten durch (Scanning).",
           "Prüfe jede Bedingung der Person – eine falsche Bedingung reicht, und die Anzeige passt nicht.",
-          "Streiche verwendete Anzeigen durch.",
-          "Wenn wirklich keine Anzeige alle Bedingungen erfüllt: x.",
+          "Jede Anzeige passt höchstens einmal: Streiche verwendete Anzeigen durch (am Computer: merk dir die Buchstaben).",
+          "Kontrolliere am Ende: Zu jeder Person gehört eine Anzeige, drei Anzeigen bleiben übrig.",
         ],
         traps: [
           "Die Branche passt, aber die Arbeitszeit nicht (z. B. Vollzeit statt halbtags).",
           "Gleiche Wörter in Person und Anzeige („Lager“), aber eine Bedingung fehlt (Staplerschein).",
-          "Man vergisst die x-Lösung und zwingt eine Anzeige passend.",
+          "Man nimmt zu schnell eine Anzeige, die nur fast passt. Dann fehlt sie später bei einer anderen Person.",
         ],
         tip: "Ich sehe oft: Die Leute lesen die Anzeigen ganz genau – das kostet Zeit. Lies die Personen genau und die Anzeigen nur suchend.",
         mini: {
           instr:
-            "Welche Anzeige passt? Für eine Person gibt es keine passende Anzeige (x).",
+            "Welche Anzeige passt? Eine Anzeige bleibt übrig.",
           material: [
             {
               h: "a) Pflegedienst Sonnenschein",
@@ -1272,15 +1271,14 @@
               t: "Servicekraft am Wochenende, Sa + So 10–18 Uhr, Erfahrung nicht nötig.",
             },
             {
-              h: "c) Autohaus Becker",
-              t: "Fahrzeugpfleger/in Vollzeit, Mo–Fr 7–16 Uhr.",
+              h: "c) Tagespflege Ahornweg",
+              t: "Hilfe in der Pflege, Teilzeit vormittags, gut mit dem Bus zu erreichen, kein Führerschein nötig.",
             },
           ],
           opts: [
             "a) Pflegedienst Sonnenschein",
             "b) Café Mühlenhof",
-            "c) Autohaus Becker",
-            "x) keine passende Anzeige",
+            "c) Tagespflege Ahornweg",
           ],
           items: [
             {
@@ -1290,8 +1288,8 @@
             },
             {
               q: "Frau Lukas möchte vormittags in der Pflege arbeiten, hat aber keinen Führerschein.",
-              a: 3,
-              why: "Der Pflegedienst verlangt einen Führerschein – also x.",
+              a: 2,
+              why: "Tagespflege Ahornweg: vormittags, „kein Führerschein nötig“. Der Pflegedienst (a) verlangt einen Führerschein.",
             },
           ],
         },
