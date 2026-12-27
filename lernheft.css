@@ -13,7 +13,7 @@ header.dm-header .lh-search{flex:none;display:inline-flex;align-items:center;jus
 .lh-mode legend{font-weight:700}
 .lh-mode label{display:flex;gap:10px;align-items:center;min-height:44px}
 .lh-mode input{width:22px;height:22px;flex:none}
-.lh-list,.vb-list,.su-list,.lh-today ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lh-list,.vb-list,.su-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .lh-list li{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--dm-line);border-radius:var(--dm-r);background:var(--dm-surface)}
 .lh-list li>div{flex:1;min-width:0;overflow-wrap:anywhere}
 .lh-list li>div>*{display:block}
@@ -75,16 +75,6 @@ main h1.dk-h{font-size:21px;margin:0 0 8px}
 .su-list a:hover{border-color:var(--dm-tinte)}
 .su-list b{color:var(--dm-tinte);overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .su-list small,.su-list span{color:var(--dm-muted);font-size:15px}
-.lh-today{margin:18px 0 0;padding:16px;border-radius:var(--dm-r);background:var(--dm-tinte-soft)}
-.lh-today h2{margin:0 0 10px;font-size:20px}
-.lh-today ul{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.lh-today li a{display:flex;gap:10px;align-items:center;min-height:56px;padding:6px 12px;border-radius:12px;background:var(--dm-surface);color:var(--dm-ink);text-decoration:none}
-.lh-today li b,.lh-today li small{display:block;line-height:1.3}
-.lh-today li small,.lh-wod small{color:var(--dm-muted)}
-.lh-wod{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--dm-surface)}
-.lh-wod[hidden]{display:none}
-.lh-wod p{margin:2px 0}
-.lh-wod b{font-size:20px}
 .lh-ex{color:var(--dm-muted)}
 .sp-lv-filter{margin:0 0 14px}
 .b2w-page .lh-star{margin-left:6px}
@@ -96,8 +86,6 @@ main h1.dk-h{font-size:21px;margin:0 0 8px}
 @media (max-width:400px){html body header.dm-header .lh-search{flex:0 0 40px;width:40px;height:40px}}
 .lh-page .dm-actions{display:flex;flex-wrap:wrap;gap:10px}
 .vb-list,.lh-list,.su-list{padding-bottom:60px}
-.dm-hero .lh-today{grid-column:1/-1;min-width:0;margin:6px 0 16px}
-.lh-today ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
 @media (max-width:400px){html body header.dm-header .lh-search,html body header.dm-header .dm-hshare,html body header.dm-header .dm-bell,html body header.dm-header #pl-menu{height:44px!important}}
 #dk-next,#vb-next{scroll-margin-bottom:80px}
 /* typo trainer (#diktat/tippfehler) and short writing drills (schreibtraining.js) */

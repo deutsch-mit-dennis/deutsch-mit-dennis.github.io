@@ -523,6 +523,13 @@ try {
     const joinedBefore = k => !!toks[k - 1] && CONJ.test(toks[k - 1].t) && nounish(toks[k - 2]);
     // "du und Anna": the pronoun at k is the first part of a joined subject
     const joinedAfter = k => !!toks[k + 1] && CONJ.test(toks[k + 1].t) && !!toks[k + 2] && toks[k + 2].w && (nounish(toks[k + 2]) || DETS.test(toks[k + 2].t) || POSS.test(toks[k + 2].t));
+    // "Hier wohnen ich, meine Frau und zwei Kinder.": plural verb + a list (comma … und) = joined subject
+    const listSubject = (k, vTok) => {
+      if (toks[k + 1]?.t !== ',' || !nounish(toks[k + 2]) && !(toks[k + 2]?.w && (DETS.test(toks[k + 2].t) || POSS.test(toks[k + 2].t)))) return false;
+      if (!(L.forms.get(vTok.t.toLowerCase()) || []).some(([, p]) => p === 3 || p === 5)) return false;
+      let j = k + 2; while (j < toks.length && !/[.!?;:\n]/.test(toks[j].t) && !CONJ.test(toks[j].t)) { if (toks[j].w && L.forms.has(toks[j].t.toLowerCase()) && !UPPER.test(toks[j].t) && !POSS.test(toks[j].t)) return false; j++; }
+      return !!toks[j] && CONJ.test(toks[j].t);
+    };
     /* "ihr" is the subject only in clear cases; it is also a possessive (Ihr Angebot, ihr Mann) and a dative (Ich habe ihr geschrieben) */
     const ihrSubject = k => {
       const nx = toks[k + 1], pv = toks[k - 1], ps = x => (L.forms.get(x.t.toLowerCase()) || []).map(c => c[1]);
@@ -553,7 +560,7 @@ try {
         // Inversion: „Morgen gehen ich“, „Was machen du“
         if (pv && pv.w && /^(ich|du|er|wir|ihr)$/.test(low) && !isSub(k) && L.forms.has(pv.t.toLowerCase()) && !(nx && nx.w && L.forms.has(nx.t.toLowerCase()) && !MODAL.test(nx.t))) {
           const pp = toks[k - 2], colloq = (L.forms.get(pv.t.toLowerCase()) || []).every(([, p]) => p === -1);
-          if ((!pp || !pp.w || clauseStart(k - 1) >= k - 2) && !colloq) { agree(tok, k, pv); lastSubj = [tok, k]; }
+          if ((!pp || !pp.w || clauseStart(k - 1) >= k - 2) && !colloq && !listSubject(k, pv)) { agree(tok, k, pv); lastSubj = [tok, k]; }
         }
       }
       // A2) Koordination: „Ich heiße Dennis und komm aus …“
@@ -661,7 +668,7 @@ try {
         }
       }
       // K) Präposition ohne Artikel: „um Hauptbahnhof“, „mit Bus“, „in Schule“
-      const artPrep = /^(in|an|um|bei|von|mit|auf)$/i.test(tok.t) && !(/^(mit|von)$/i.test(tok.t) && pv && pv.w && /^\p{Lu}/u.test(pv.t) && !sentStart(k - 1));
+      const artPrep = /^(in|an|um|bei|von|mit|auf)$/i.test(tok.t) && !(nx && pv && pv.t === nx.t) && !(/^(mit|von)$/i.test(tok.t) && pv && pv.w && /^\p{Lu}/u.test(pv.t) && !sentStart(k - 1));
       if (artPrep && nx && nx.w && L.nouns[nx.t] && L.nouns[nx.t][1] !== nx.t && !NOART.test(nx.t) && !/^(Vorteil|Nachteil)$/.test(nx.t) || (PREP.test(tok.t) && /^(nach|zu)$/i.test(tok.t) && nx && L.nouns[nx.t] && /^(Bahnhof|Hauptbahnhof|Arzt|Ärztin|Supermarkt|Schule|Apotheke|Post|Bank|Kita|Kindergarten|Haltestelle|Bushaltestelle|Polizei|Krankenhaus|Flughafen|Markt|Amt|Kurs|Chef|Chefin|Firma|Büro|Restaurant|Kino|Park)$/.test(nx.t))) {
         const g = L.nouns[nx.t][0], nn = toks[k + 2];
         const pair = nn && CONJ.test(nn.t) && toks[k + 3] && UPPER.test(toks[k + 3].t);   // „mit Zug und Bus“
@@ -674,7 +681,7 @@ try {
       }
       // M) „Deshalb ich möchte …“ → „Deshalb möchte ich …“
       const n2 = toks[k + 2], verb = x => !!x && x.w && /^\p{Ll}/u.test(x.t) && x.t !== 'zu' && (MODAL.test(x.t) || L.forms.has(x.t.toLowerCase()));
-      if (/^(deshalb|trotzdem|leider|dann|danach|außerdem)$/.test(low) && sentStart(k) && nx && /^(ich|du|er|wir)$/.test(nx.t) && verb(n2)) {
+      if (/^(deshalb|trotzdem|leider|dann|danach|außerdem|heute|morgen|gestern|jetzt|manchmal|zuerst|später)$/.test(low) && sentStart(k) && nx && /^(ich|du|er|wir)$/.test(nx.t) && verb(n2)) {
         const right = `${tok.t} ${n2.t} ${nx.t}`;
         add(tok, `Nach „${low}“ kommt sofort das Verb: „${right} …“.`, right, 'GRAMMAR', n2.i + n2.t.length - tok.i);
       }
@@ -709,9 +716,15 @@ try {
         const cl = toks.slice(clauseStart(k), clauseEnd(k)), at = cl.findIndex((x, n) => /^(mich|dich|sich|uns|euch)$/.test(x.t) && cl[n + 1] && /^(in|an)$/.test(cl[n + 1].t));
         if (at > -1 && !cl.some(x => /^(für|dafür|wofür)$/i.test(x.t))) add(cl[at + 1], 'Es heißt „sich interessieren für“: „Ich interessiere mich für Musik.“', 'für');
       }
-      if (low === 'auf' && nx && /^(dir|ihm|ihr)$/.test(nx.t) && !(nx.t === 'ihr' && n2 && n2.w) && toks.slice(clauseStart(k), clauseEnd(k)).some(x => /^wart(e|est|et|en|ete|eten)$/i.test(x.t))) {
-        const right = { dir: 'dich', ihm: 'ihn', ihr: 'sie' }[nx.t];
+      // „auf Ihnen“: not before an attribute („auf Ihnen bekannte Personen“)
+      if (low === 'auf' && nx && /^(dir|ihm|ihr|Ihnen|ihnen)$/.test(nx.t) && !(nx.t === 'ihr' && n2 && n2.w) && !(/^ihnen$/i.test(nx.t) && n2 && n2.w && /^\p{Ll}\p{L}*(e|en|er|es|em)$/u.test(n2.t) && !/^(heute|morgen|gestern|immer|lange|gerne)$/.test(n2.t)) && toks.slice(clauseStart(k), clauseEnd(k)).some(x => /^wart(e|est|et|en|ete|eten)$/i.test(x.t))) {
+        const right = { dir: 'dich', ihm: 'ihn', ihr: 'sie', Ihnen: 'Sie', ihnen: 'sie' }[nx.t];
         add(nx, `„warten auf“ + Akkusativ: „auf ${right}“.`, right);
+      }
+      // S) „Kannst ihr kommen?“ → „Könnt ihr kommen?“ (du-form + ihr at the start of a question)
+      if (low === 'ihr' && tok.t === 'ihr' && pv && sentStart(k - 1) && isQuestion(k) && !toks.slice(k, clauseEnd(k)).some(x => /^du$/i.test(x.t)) && !out.some(o => o.offset === pv.i)) {
+        const right = { kannst: 'könnt', willst: 'wollt', musst: 'müsst', darfst: 'dürft', sollst: 'sollt', möchtest: 'möchtet', hast: 'habt', bist: 'seid' }[pv.t.toLowerCase()];
+        if (right && !(nx && nx.w && UPPER.test(nx.t) && L.nouns[nx.t])) add(pv, `Das Verb passt nicht zu „ihr“. Mit „ihr“ heißt es „${right}“.`, keepCase(pv.t, right));
       }
       // L) Gesprochener Text: Wort doppelt („die die Menschen“)
       if (speech && nx && nx.w && nx.t.toLowerCase() === low && low.length > 1 && nx.i === tok.i + tok.t.length + 1) {

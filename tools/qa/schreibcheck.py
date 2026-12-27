@@ -16,7 +16,20 @@ except ModuleNotFoundError:
     sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 
 BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://localhost:8765/")
-GOOD = """Ich habe Fieber und mein Sohn ist auch krank.
+GOOD = """Er wohnt Tür an Tür mit mir.
+Hier wohnen ich, meine Frau und zwei Kinder.
+Heute kommen er, seine Mutter und mein Bruder.
+Morgen gehe ich zum Arzt.
+Morgen, ich gehe zum Arzt.
+Gestern habe ich gearbeitet.
+Ich warte auf Sie.
+Wir warten auf Ihnen bekannte Personen.
+Kannst du ihr helfen?
+Hast du ihr geschrieben?
+Könnt ihr kommen?
+Hast ihr Auto gesehen?
+Wie geht es ihr heute?
+Ich habe Fieber und mein Sohn ist auch krank.
 Ich habe gearbeitet und mein Chef war zufrieden.
 Ich kaufe Brot und mein Mann kocht Suppe.
 Ich habe Zeit, aber mein Bruder muss arbeiten.
@@ -102,7 +115,9 @@ BAD = [("Ich heißen Dennis.", "heiße"), ("Die Menschen steht.", "stehen"), ("M
        ("Ich lerne Deutsch vor zwei Jahren.", "seit"), ("Ich bin vor zwei Jahren in Deutschland.", "seit"), ("Ich fahre mit Bus.", "mit dem"), ("Ich bin in Schule.", "in der"),
        ("Deshalb ich möchte einen Termin.", "Deshalb möchte ich"), ("Leider ich kann nicht kommen.", "Leider kann ich"), ("Wenn ich habe Zeit, komme ich.", "Nebensatz"), ("Ich lerne, weil ich möchte arbeiten.", "Nebensatz"),
        ("Ich habe gestern nach Köln gefahren.", "bin"), ("Ich habe nach Hause gegangen.", "bin"), ("Er hat zu Hause geblieben.", "ist"), ("Ich danke Sie.", "Ihnen"), ("Ich helfe dich.", "dir"),
-       ("Ich warte auf dir.", "dich"), ("Ich interessiere mich in Musik.", "für"), ("Ich wohne hier seit 5 Jahre.", "Jahren"), ("Vor drei Monate war ich krank.", "Monaten"), ("Nach zwei Tage war alles fertig.", "Tagen")]
+       ("Ich warte auf dir.", "dich"), ("Ich interessiere mich in Musik.", "für"), ("Ich wohne hier seit 5 Jahre.", "Jahren"), ("Vor drei Monate war ich krank.", "Monaten"), ("Nach zwei Tage war alles fertig.", "Tagen"),
+       ("Ich warte auf Ihnen.", "Sie"), ("Wir warten auf ihnen.", "sie"), ("Kannst ihr kommen?", "Könnt"), ("Morgen ich gehe zum Arzt.", "Morgen gehe ich"), ("Gestern ich habe gearbeitet.", "Gestern habe ich"),
+       ("Heute kommen ich, aber meine Frau bleibt zu Hause.", "komme"), ("Ich warte auf Ihnen seit zwei Stunden.", "Sie")]
 # text -> grammar topic of the one link below the list (None = no link)
 TOPICS = [("Deshalb ich möchte einen Termin.", "wortstellung"), ("Ich lerne, weil ich möchte arbeiten.", "a2-weil-denn"), ("Wenn ich habe Zeit, komme ich.", "a2-dass-wenn"),
           ("Ich frage, ob ich kann am Montag kommen.", "b1-indirekte-fragen"), ("Was machen ihr heute?", "a1-praesens"), ("Die Menschen steht.", "a1-praesens"), ("Er hat zu Hause geblieben.", "a1-perfekt"),

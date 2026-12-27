@@ -47,7 +47,7 @@ window.DMLazy = (() => {
     "lesen-data.js?v=20261216a",
     "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
-    "lesebuch.js?v=20261227v"
+    "lesebuch.js?v=20261227w"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
@@ -148,7 +148,7 @@ window.DMLazy = (() => {
     "verbliste.js?v=20261222k"
   ],
   "suche": [
-    "suche.js?v=20261227n"
+    "suche.js?v=20261227o"
   ],
   "vdata": [
     "vocab-data.js?v=20261225a",

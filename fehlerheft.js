@@ -550,8 +550,10 @@
         }),
     );
   }
+  /* the sentence about typing only for people who get such tasks (not A0/A1, LiD) */
+  const typing = () => ((DM.store.fehler || {}).items || []).some((o) => !/^(A0|A1|LiD)/i.test(o.level || ""));
   const help = () =>
-    `<aside class="dm-note fh-help"><p><b>So geht es:</b> Hier stehen deine Fehler. Du wiederholst sie nach 1, 3, 7 und 21 Tagen – so bleiben sie im Kopf. Kurze Antworten schreibst du ab Fach 4 selbst.</p>${tr("help", "p")}</aside>`;
+    `<aside class="dm-note fh-help"><p><b>So geht es:</b> Hier stehen deine Fehler. Du wiederholst sie nach 1, 3, 7 und 21 Tagen – so bleiben sie im Kopf.${typing() ? " Kurze Antworten schreibst du ab Fach 4 selbst." : ""}</p>${tr("help", "p")}</aside>`;
 
   // short round after a learning break (#fehler/pause, link on the start page): the best-known mistakes first
   // (highest box, multiple choice before reveal cards), at most 5

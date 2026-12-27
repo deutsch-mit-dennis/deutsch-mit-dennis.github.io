@@ -162,9 +162,15 @@ def exercises(c):
             elif ex['type'] == 'gap':
                 blk.append(R(f'{j + 1}. ' + e(it['q']).replace('___', '<font color="#8A93A8">______________</font>'), 'item'))
             else:
-                blk.append(R(f'{j + 1}. {e(it["q"])}', 'item')); blk.append(lines(2))
+                blk.append(R(f'{j + 1}. {e(it["q"])}', 'item')); blk.append(lines(write_lines(ex['task'])))
         out.append(KeepTogether(blk))
     return out
+
+
+def write_lines(task):
+    """Writing lines for an open task: two per asked sentence ("4 bis 5 Sätze" -> 10), otherwise two."""
+    m = re.search(r'(\d+) Sätze', task)
+    return 2 * int(m.group(1)) if m else 2
 
 
 def solutions(d):
@@ -178,7 +184,7 @@ def solutions(d):
             if ex['type'] == 'mc':
                 a = '; '.join(f'{j + 1}. {"abcdefg"[it["options"].index(it["answer"])] if it["answer"] in it["options"] else ""}) {e(it["answer"])}' for j, it in enumerate(ex['items']))
             else:
-                a = '; '.join(f'{j + 1}. {e(it["answer"])}' if len(ex['items']) > 1 else e(it['answer']) for j, it in enumerate(ex['items']))
+                a = '; '.join(f'{j + 1}. {e(it["answer"])}' if len(ex['items']) > 1 else e(it['answer']).replace('\n', '<br/>') for j, it in enumerate(ex['items']))
             blk.append(R(f'<b>Übung {i + 1}:</b> {a}', 'item'))
         out.append(KeepTogether(blk))
     return out

@@ -346,24 +346,24 @@
    "text": "Noor ruft in der Praxis an. Sie hat seit zwei Tagen Halsschmerzen. Die Mitarbeiterin bietet einen Termin um 11 Uhr an. Noor soll ihre Versichertenkarte mitbringen.",
    "questions": [
     {
-     "q": "Seit wann hat Noor Beschwerden?",
+     "q": "Wo ruft Noor an?",
      "options": [
-      "Seit heute",
-      "Seit zwei Tagen",
-      "Seit zwei Wochen"
+      "In der Apotheke",
+      "In der Praxis",
+      "In der Sprachschule"
      ],
      "answer": 1,
-     "why": "Im Text steht „seit zwei Tagen“."
+     "why": "Im Text steht: „Noor ruft in der Praxis an.“"
     },
     {
-     "q": "Was soll Noor mitbringen?",
+     "q": "Ergänze: Noor hat … zwei Tagen Halsschmerzen.",
      "options": [
-      "Ihre Versichertenkarte",
-      "Einen Brief",
-      "Einen Ausweis ihres Kindes"
+      "seit",
+      "vor",
+      "für"
      ],
      "answer": 0,
-     "why": "Die Mitarbeiterin bittet um die Versichertenkarte."
+     "why": "Die Schmerzen sind noch da. Deshalb: „seit“ + Dativ."
     },
     {
      "q": "Ergänze für Noor: Sie … die Karte mitbringen.",
@@ -462,14 +462,14 @@
      "why": "Im weil-Satz steht das konjugierte Verb „ist“ am Ende."
     },
     {
-     "q": "Wann kommen die Kinder zurück?",
+     "q": "Wo beginnt der Ausflug?",
      "options": [
-      "Um 8:15 Uhr",
-      "Um 12 Uhr",
-      "Um 13 Uhr"
+      "Am Bahnhof",
+      "Im Klassenzimmer",
+      "Am Schultor"
      ],
      "answer": 2,
-     "why": "Die Rückkehr ist für 13 Uhr angekündigt."
+     "why": "Im Text steht: Der Ausflug beginnt am Schultor."
     }
    ],
    "task": "Dein Kind kann am Ausflug nicht teilnehmen. Schreibe an die Lehrkraft: Grund, Entschuldigung, Frage nach Aufgaben.",

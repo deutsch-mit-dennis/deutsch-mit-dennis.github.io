@@ -197,35 +197,6 @@
   DM.routes ||= {};
   DM.routes['meine-woerter'] = p => { if (p && p[1] === 'ueben') train(); else page(); };
 
-  /* ---------- "Heute für dich" on the start page (only after a level was chosen) ---------- */
-  DM.todayCard = lv => {
-    if (!lv) return '';
-    const dl = ['A1', 'A2', 'B1', 'B2'].includes(lv) ? lv : 'A1';
-    let ch = {};
-    try { ch = window.DMChallenge ? DMChallenge.status() || {} : {}; } catch { ch = {}; }
-    const dk = (DM.store.diktat || {}).day === new Date().toDateString(), w = due().length;
-    const row = (href, ico, t, s, ok) => `<li class="${ok ? 'is-done' : ''}"><a href="${href}"><span aria-hidden="true">${ok ? '✅' : ico}</span><span><b>${t}</b><small>${s}</small></span></a></li>`;
-    return `<section class="lh-today" aria-labelledby="lh-th"><h2 id="lh-th">Heute für dich</h2><ul>
-      ${lv === 'A0' ? row('#erste-schritte', '🖼️', 'Bildkarten', 'Wörter hören und sehen') : row('#challenge', '🔥', 'Tages-Challenge', ch.doneToday ? 'Heute geschafft' : ch.streak ? `${ch.streak} ${ch.streak === 1 ? 'Tag' : 'Tage'} in Folge` : '3 Minuten', ch.doneToday)}
-      ${lv === 'A0' ? row('#laute', '🗣️', 'Laute', 'Hören und nachsprechen') : row('#diktat/' + dl, '✍️', 'Diktat', dk ? 'Heute geschafft' : '5 Sätze hören und schreiben', dk)}
-      ${row('#meine-woerter', '⭐', 'Meine Wörter', w ? w + ' heute dran' : list().length ? 'Alles wiederholt' : 'Wörter merken', list().length > 0 && !w)}
-    </ul><div class="lh-wod" id="lh-wod" hidden></div></section>`;
-  };
-  const GROUP = { A0: ['wa1', 'a1'], A1: ['wa1', 'a1'], A2: ['wdtz', 'dtz'], B1: ['wb1', 'b1'], B2: ['wb2', 'b2'] };
-  DM.todayInit = async lv => {
-    const box = $('#lh-wod');
-    if (!box || lv === 'A0' || !GROUP[lv] || !window.DMLazy || !DMLazy.group) return;
-    const [g, id] = GROUP[lv];
-    await DMLazy.group(g);
-    const W = id === 'b2' ? DM.b2Woerter : DM.woerter && DM.woerter[id];
-    const words = W ? W.themes.flatMap(t => t.words).filter(w => w.k !== 'F') : [];
-    if (!words.length || !box.isConnected) return;
-    const d = new Date(), w = words[(Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY) * 37) % words.length];
-    box.hidden = false;
-    box.innerHTML = `<small>Wort des Tages</small><p><b lang="de">${x(clean(w.w, 80))}</b> ${sayBtn(clean(w.w, 80))} ${star(w)}</p><p class="lh-ex" lang="de">${x(clean(w.b, 200))}</p>`;
-    bindSay(box);
-  };
-
   /* ---------- search button in the header ---------- */
   function headerSearch() {
     const head = $('header.dm-header');

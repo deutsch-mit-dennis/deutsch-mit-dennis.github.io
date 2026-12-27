@@ -24,16 +24,19 @@
     const bare = one.replace(/^(der|die|das|sich) /, '');
     const ws = e => e[W] === bare ? 5 : e[W].startsWith(bare) ? 3 : e[F].includes(' ' + bare + ' ') ? 2 : bare.length > 3 && e[W].includes(bare) ? 1 : 0;
     const w = IX.w.map(e => [ws(e), e]).filter(p => p[0]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(p => p[1]);
+    /* „Konjunktiv I“ must not match „Konjunktiv II“ first: a Roman numeral counts fully only as a whole word */
+    const roman = t => /^(i{1,3}|iv|v)$/.test(t), whole = (text, t) => new RegExp('(^|[^a-z0-9])' + t + '($|[^a-z0-9])').test(text), last = parts[parts.length - 1];
     const ps = e => {
       let s = 0;
       for (const t of parts) {
         const at = e[T].indexOf(t);
-        if (at >= 0) s += at === 0 || !/[a-z0-9]/.test(e[T][at - 1]) ? 6 : 3;
+        if (roman(t) && parts.length > 1) s += whole(e[T], t) ? 6 : whole(e[D], t) ? 1 : 0;
+        else if (at >= 0) s += at === 0 || !/[a-z0-9]/.test(e[T][at - 1]) ? 6 : 3;
         else if (e[D].includes(t)) s += 1;
         else if (t.length > 2 && (' ' + (ALSO[e.k] || '')).includes(' ' + t.replace(/ü/g, 'ue').replace(/ö/g, 'oe').replace(/ä/g, 'ae'))) s += 1;
         else return 0;
       }
-      return s + (e[T].startsWith(one) ? 3 : 0) + (e.k === 'lid' && /frage/.test(e.u) ? -2 : 0);
+      return s + (e[T].startsWith(one) && !(roman(last) && /[a-z0-9]/.test(e[T][one.length] || '')) ? 3 : 0) + (e.k === 'lid' && /frage/.test(e.u) ? -2 : 0);
     };
     const p = IX.p.map(e => [ps(e), e]).filter(q2 => q2[0] > 0).sort((a, b) => b[0] - a[0]).map(q2 => q2[1]);
     return { p, w };
