@@ -310,9 +310,14 @@
       }
       // „auf Ihnen“: not before an attribute („auf Ihnen bekannte Personen“)
       // small „ihnen“ can be a place („Viele Leute warten auf ihnen“ = on the benches): only right after ich/du/er/wir/ihr + warten
-      const place = () => { const cl = toks.slice(clauseStart(k), clauseEnd(k)).map(x => x.t);
+      // only the part between „und/oder“ counts: „Ich sitze hier und warte auf dir“ stays an error
+      const part = () => { let i = k, j = k; const s = clauseStart(k), z = clauseEnd(k);
+        while (i > s && !/^(und|oder)$/i.test(toks[i - 1].t)) i--;
+        while (j < z && !/^(und|oder)$/i.test(toks[j].t)) j++;
+        return toks.slice(i, j); };
+      const place = () => { const cl = part().map(x => x.t);
         return cl.some(w => /^(sitz|steh|lieg|hock|saß|stand|lag)(e|est|st|t|en|et|end)?$/i.test(w)) || nx.t === 'ihnen' && !/(^| )((ich|du|er|wir|ihr) wart(e|est|et|en|ete|eten)|wart(e|est|et|en|ete|eten) (ich|du|er|wir|ihr))( |$)/i.test(cl.join(' ')); };
-      if (low === 'auf' && nx && /^(dir|ihm|ihr|Ihnen|ihnen)$/.test(nx.t) && !place() && !(nx.t === 'ihr' && n2 && n2.w) && !(/^ihnen$/i.test(nx.t) && n2 && n2.w && /^\p{Ll}\p{L}*(e|en|er|es|em)$/u.test(n2.t) && !/^(heute|morgen|gestern|immer|lange|gerne)$/.test(n2.t)) && toks.slice(clauseStart(k), clauseEnd(k)).some(x => /^wart(e|est|et|en|ete|eten)$/i.test(x.t))) {
+      if (low === 'auf' && nx && /^(dir|ihm|ihr|Ihnen|ihnen)$/.test(nx.t) && !place() && !(nx.t === 'ihr' && n2 && n2.w) && !(/^ihnen$/i.test(nx.t) && n2 && n2.w && /^\p{Ll}\p{L}*(e|en|er|es|em)$/u.test(n2.t) && !/^(heute|morgen|gestern|immer|lange|gerne)$/.test(n2.t)) && part().some(x => /^wart(e|est|et|en|ete|eten)$/i.test(x.t))) {
         const right = { dir: 'dich', ihm: 'ihn', ihr: 'sie', Ihnen: 'Sie', ihnen: 'sie' }[nx.t];
         add(nx, `„warten auf“ + Akkusativ: „auf ${right}“.`, right);
       }

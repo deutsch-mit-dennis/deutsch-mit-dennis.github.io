@@ -24,6 +24,8 @@ Es wird von Tag zu Tag besser.
 Die Bänke sind neu. Viele Leute warten auf ihnen.
 Die Kinder sitzen auf ihnen und warten.
 Die Katze liegt auf ihm und wartet.
+Die Leute sitzen auf ihnen und warten.
+Der Hund liegt auf ihm und wartet auf sein Essen.
 Ich warte auf sie.
 Hier wohnen ich, meine Frau und zwei Kinder.
 Heute kommen er, seine Mutter und mein Bruder.
@@ -126,7 +128,8 @@ BAD = [("Ich heißen Dennis.", "heiße"), ("Die Menschen steht.", "stehen"), ("M
        ("Ich warte auf dir.", "dich"), ("Ich interessiere mich in Musik.", "für"), ("Ich wohne hier seit 5 Jahre.", "Jahren"), ("Vor drei Monate war ich krank.", "Monaten"), ("Nach zwei Tage war alles fertig.", "Tagen"),
        ("Ich warte auf Ihnen.", "Sie"), ("Wir warten auf ihnen.", "sie"), ("Kannst ihr kommen?", "Könnt"), ("Morgen ich gehe zum Arzt.", "Morgen gehe ich"), ("Gestern ich habe gearbeitet.", "Gestern habe ich"),
        ("Heute kommen ich, aber meine Frau bleibt zu Hause.", "komme"), ("Ich warte auf Ihnen seit zwei Stunden.", "Sie"), ("Heute warten wir auf ihnen.", "sie"),
-       ("Meine Frau wartet auf Ihnen.", "Sie"), ("Ich warte auf ihm.", "ihn"), ("Ich gehe zu Arzt.", "zum"), ("Ich komme von Arzt.", "vom")]
+       ("Meine Frau wartet auf Ihnen.", "Sie"), ("Ich warte auf ihm.", "ihn"), ("Ich gehe zu Arzt.", "zum"), ("Ich komme von Arzt.", "vom"),
+       ("Ich stehe an der Haltestelle und warte auf dir.", "dich"), ("Ich sitze hier und warte auf dir.", "dich"), ("Ich sitze im Café und warte auf Ihnen.", "Sie"), ("Ich stehe vor dem Kino und warte auf ihm.", "ihn"), ("Ich liege im Bett und warte auf dir.", "dich"), ("Ich saß im Park und wartete auf ihm.", "ihn"), ("Wir sitzen im Wartezimmer und warten auf Ihnen.", "Sie"), ("Er steht am Bahnhof und wartet auf ihr.", "sie"), ("Ich warte auf dir und stehe vor der Tür.", "dich")]
 # text -> grammar topic of the one link below the list (None = no link)
 TOPICS = [("Deshalb ich möchte einen Termin.", "wortstellung"), ("Ich lerne, weil ich möchte arbeiten.", "a2-weil-denn"), ("Wenn ich habe Zeit, komme ich.", "a2-dass-wenn"),
           ("Ich frage, ob ich kann am Montag kommen.", "b1-indirekte-fragen"), ("Was machen ihr heute?", "a1-praesens"), ("Die Menschen steht.", "a1-praesens"), ("Er hat zu Hause geblieben.", "a1-perfekt"),
