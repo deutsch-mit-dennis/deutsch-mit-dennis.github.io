@@ -258,8 +258,10 @@
         }
       }
       // K) Präposition ohne Artikel: „um Hauptbahnhof“, „mit Bus“, „in Schule“
-      const artPrep = /^(in|an|um|bei|von|mit|auf)$/i.test(tok.t) && !(nx && pv && pv.t === nx.t) && !(/^(mit|von)$/i.test(tok.t) && pv && pv.w && /^\p{Lu}/u.test(pv.t) && !sentStart(k - 1));
-      if (artPrep && nx && nx.w && L.nouns[nx.t] && L.nouns[nx.t][1] !== nx.t && !NOART.test(nx.t) && !/^(Vorteil|Nachteil)$/.test(nx.t) || (PREP.test(tok.t) && /^(nach|zu)$/i.test(tok.t) && nx && L.nouns[nx.t] && /^(Bahnhof|Hauptbahnhof|Arzt|Ärztin|Supermarkt|Schule|Apotheke|Post|Bank|Kita|Kindergarten|Haltestelle|Bushaltestelle|Polizei|Krankenhaus|Flughafen|Markt|Amt|Kurs|Chef|Chefin|Firma|Büro|Restaurant|Kino|Park)$/.test(nx.t))) {
+      const artPrep = /^(in|an|um|bei|von|mit|auf)$/i.test(tok.t) && !(/^(mit|von)$/i.test(tok.t) && pv && pv.w && /^\p{Lu}/u.test(pv.t) && !sentStart(k - 1));
+      // „Tür an Tür“, „von Mann zu Mann“, „von Arzt zu Arzt“: fixed pattern without article
+      const twin = !!nx && (pv?.t === nx.t || PREP.test(toks[k + 2]?.t || '') && toks[k + 3]?.t === nx.t);
+      if (!twin && (artPrep && nx && nx.w && L.nouns[nx.t] && L.nouns[nx.t][1] !== nx.t && !NOART.test(nx.t) && !/^(Vorteil|Nachteil)$/.test(nx.t) || (PREP.test(tok.t) && /^(nach|zu)$/i.test(tok.t) && nx && L.nouns[nx.t] && /^(Bahnhof|Hauptbahnhof|Arzt|Ärztin|Supermarkt|Schule|Apotheke|Post|Bank|Kita|Kindergarten|Haltestelle|Bushaltestelle|Polizei|Krankenhaus|Flughafen|Markt|Amt|Kurs|Chef|Chefin|Firma|Büro|Restaurant|Kino|Park)$/.test(nx.t)))) {
         const g = L.nouns[nx.t][0], nn = toks[k + 2];
         const pair = nn && CONJ.test(nn.t) && toks[k + 3] && UPPER.test(toks[k + 3].t);   // „mit Zug und Bus“
         if (!(nn && nn.w && /^\p{Lu}/u.test(nn.t)) && !pair && !FIXED.test(low + ' ' + nx.t)) {
@@ -307,7 +309,10 @@
         if (at > -1 && !cl.some(x => /^(für|dafür|wofür)$/i.test(x.t))) add(cl[at + 1], 'Es heißt „sich interessieren für“: „Ich interessiere mich für Musik.“', 'für');
       }
       // „auf Ihnen“: not before an attribute („auf Ihnen bekannte Personen“)
-      if (low === 'auf' && nx && /^(dir|ihm|ihr|Ihnen|ihnen)$/.test(nx.t) && !(nx.t === 'ihr' && n2 && n2.w) && !(/^ihnen$/i.test(nx.t) && n2 && n2.w && /^\p{Ll}\p{L}*(e|en|er|es|em)$/u.test(n2.t) && !/^(heute|morgen|gestern|immer|lange|gerne)$/.test(n2.t)) && toks.slice(clauseStart(k), clauseEnd(k)).some(x => /^wart(e|est|et|en|ete|eten)$/i.test(x.t))) {
+      // small „ihnen“ can be a place („Viele Leute warten auf ihnen“ = on the benches): only right after ich/du/er/wir/ihr + warten
+      const place = () => { const cl = toks.slice(clauseStart(k), clauseEnd(k)).map(x => x.t);
+        return cl.some(w => /^(sitz|steh|lieg|hock|saß|stand|lag)(e|est|st|t|en|et|end)?$/i.test(w)) || nx.t === 'ihnen' && !/(^| )((ich|du|er|wir|ihr) wart(e|est|et|en|ete|eten)|wart(e|est|et|en|ete|eten) (ich|du|er|wir|ihr))( |$)/i.test(cl.join(' ')); };
+      if (low === 'auf' && nx && /^(dir|ihm|ihr|Ihnen|ihnen)$/.test(nx.t) && !place() && !(nx.t === 'ihr' && n2 && n2.w) && !(/^ihnen$/i.test(nx.t) && n2 && n2.w && /^\p{Ll}\p{L}*(e|en|er|es|em)$/u.test(n2.t) && !/^(heute|morgen|gestern|immer|lange|gerne)$/.test(n2.t)) && toks.slice(clauseStart(k), clauseEnd(k)).some(x => /^wart(e|est|et|en|ete|eten)$/i.test(x.t))) {
         const right = { dir: 'dich', ihm: 'ihn', ihr: 'sie', Ihnen: 'Sie', ihnen: 'sie' }[nx.t];
         add(nx, `„warten auf“ + Akkusativ: „auf ${right}“.`, right);
       }

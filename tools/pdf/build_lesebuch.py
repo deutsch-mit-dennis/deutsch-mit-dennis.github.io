@@ -186,7 +186,7 @@ def solutions(d):
             else:
                 a = '; '.join(f'{j + 1}. {e(it["answer"])}' if len(ex['items']) > 1 else e(it['answer']).replace('\n', '<br/>') for j, it in enumerate(ex['items']))
             blk.append(R(f'<b>Übung {i + 1}:</b> {a}', 'item'))
-        out.append(KeepTogether(blk))
+        out += [KeepTogether(blk[:3])] + blk[3:]   # heading + first answers stay together, the rest may continue on the next page
     return out
 
 
