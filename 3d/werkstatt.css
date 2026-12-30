@@ -302,6 +302,7 @@ body.touring .info{opacity:0;pointer-events:none}
 @media (max-width:560px){.sp-books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:520px){.to-classic{font-size:.72rem;padding:6px 9px}.top{gap:6px}}
 @media (max-width:400px){.top .all:not(.to-classic){display:none}}
+@media (max-width:350px){.top{padding:12px 8px;gap:4px}.snd+.to-classic{margin-left:0}.to-classic{padding:6px 7px;font-size:.68rem}}
 .hf-hint{display:block;font-size:.78rem;color:var(--muted);margin:-2px 0 6px}
 .hf-host.hf-hot{cursor:pointer;outline:3px solid rgba(255,228,92,.0)}
 

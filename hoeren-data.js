@@ -1130,7 +1130,7 @@
 "Das Protokoll schreiben."
 ],
 "answer": 0,
-"why": "Frau Arslan bittet ihn, „auszurechnen, wie viele wir wirklich brauchen“. Das Protokoll schreibt sie selbst."
+"why": "Frau Arslan fragt ihn: „Könnten Sie bis Freitag ausrechnen, wie viele wir wirklich brauchen?“ Das Protokoll schreibt sie selbst."
 },
 {
 "q": "Wie steht Frau Arslan zu Überstunden?",

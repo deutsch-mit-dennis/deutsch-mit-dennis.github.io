@@ -362,7 +362,7 @@ if X.get('words'):
     EXTRA['b2-woerter'] = words_html(X['words'], 'Mehr für B2: <a href="/niveau/b2/">alles für B2</a> · <a href="/ueben/sprechen/b2/">Sprechaufgaben B2</a> · <a href="/beruf-b2/">Deutsch im Beruf B2</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.')
 MORE = {'b1-woerter': 'Mehr für B1: <a href="/niveau/b1/">alles für B1</a> · <a href="/b1-30-tage/">B1 in 30 Tagen</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.',
         'dtz-woerter': 'Mehr für den DTZ: <a href="/dtz-30-tage/">DTZ in 30 Tagen</a> · <a href="/niveau/a2/">alles für A2</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.',
-        'c1-woerter': 'Lesebücher C1: <a href="/lesen/buch/c1/">Lebenswege am Holunderhof</a> · <a href="/lesen/buch/ck-c1/">Letzte Runde?</a> · <a href="/lesen/buch/fb-c1/">Was niemand abholt</a>. Mehr Wörter: <a href="/b2-woerter/">B2-Wörter</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.',
+        'c1-woerter': 'Lesebücher C1: <a href="/lesen/buch/c1/">Lebenswege am Holunderhof</a> · <a href="/lesen/buch/ck-c1/">Letzte Runde?</a> · <a href="/lesen/buch/fb-c1/">Was niemand abholt</a> · <a href="/lesen/buch/fe-c1/">In Ihrem Namen</a>. Mehr Wörter: <a href="/b2-woerter/">B2-Wörter</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.',
         'a1-woerter': 'Mehr für Anfänger: <a href="/niveau/a1/">alles für A1</a> · <a href="/berufe/">Berufe A1 mit der/die und Plural</a> · <a href="/niveau/a0/">ganz neu anfangen (A0)</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.'}
 for r, W in (X.get('w') or {}).items():
     if W:
@@ -787,7 +787,7 @@ def lb_voice(b): return 'KI-Stimmen' if b['id'].startswith('ck-') else 'KI-Stimm
 def lb_kurz(b):
     t = (f'„{b["title"]}“ ist ein kostenloses Lesebuch für Deutschlernende (Niveau {b["level"]}) aus der Reihe „{lb_ser(b)[1]}“: '
          f'{len(b["chapters"])} Kapitel' + (', jedes mit einem Rätsel, dazu Übungen und PDF.' if all(c.get('riddle') for c in b['chapters']) else ', die zusammen eine Geschichte ergeben, mit Übungen und PDF.' if b['id'].startswith('fe-') else ' mit Übungen und PDF.'))
-    t += (f' Online tippst du auf ein Wort und siehst Grundform und Übersetzung, auf Wunsch auch den ganzen Satz – auf {LB_LANG_TXT}.'
+    t += (f' Online tippst du auf ein Wort und siehst die Grundform, die Übersetzung und den ganzen Satz übersetzt – auf {LB_LANG_TXT}.'
           if lb_tr(b) else ' Schwierige Wörter sind auf Deutsch erklärt.')
     return t + (f' Jedes Kapitel gibt es auch zum Anhören ({lb_voice(b)}).' if lb_audio(b) else '')
 def lb_desc(b, what):
@@ -837,6 +837,9 @@ LB_KW = {'': ('Lesebuch Deutsch {lv} kostenlos (PDF)', 'Lesebuch Deutsch {lv}', 
          'fe': ('Nachrichten und E-Mails auf Deutsch lesen ({lv})', 'E-Mails auf Deutsch lesen ({lv})', 'Geschichte mit Übersetzung in 8 Sprachen')}
 def lb_kw(b):
     if '-' not in b['id'] and lb_tr(b): return ('Lesebuch Deutsch {lv} mit Übersetzung', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen')
+    # the titles name what the book really contains: short notes (A1–A2), letters (C1)
+    if b['id'] == 'fe-a1a2': return ('Kurze Nachrichten auf Deutsch lesen ({lv})',) * 2 + ('Geschichte mit Übersetzung in 8 Sprachen',)
+    if b['id'] == 'fe-c1': return ('Briefe auf Deutsch lesen ({lv})',) * 2 + ('Geschichte mit Übersetzung in 8 Sprachen',)
     return LB_KW[b['id'].split('-')[0] if '-' in b['id'] else '']
 def lb_ld(b):
     return [{'@context': 'https://schema.org', '@type': 'Book', 'name': b['title'], 'alternativeHeadline': b['subtitle'], 'url': f'{SITE}/lesen/buch/{b["id"]}/',

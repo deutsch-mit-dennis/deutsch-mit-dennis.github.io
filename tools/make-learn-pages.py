@@ -51,7 +51,7 @@ Object.assign(c.DM,{esc:s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<'
   store:{},save(){},crumbs:()=>'',note:()=>'',page:h=>{pageHTML=h}});
 c.DM.routes=c.DM.routes||{};
 // reading books for the level pages (same order as BOOKS in lesebuch.js)
-c.DM.lesebuch={books:['','ck-','fb-'].flatMap(p=>['a1a2','b1','b2','c1'].map(l=>`lesebuch/${p}${l}.json`)).filter(f=>fs.existsSync(f)).map(f=>JSON.parse(fs.readFileSync(f,'utf8'))).map(b=>({id:b.id,level:b.level,title:b.title}))};
+c.DM.lesebuch={books:['','ck-','fb-','fe-'].flatMap(p=>['a1a2','b1','b2','c1'].map(l=>`lesebuch/${p}${l}.json`)).filter(f=>fs.existsSync(f)).map(f=>JSON.parse(fs.readFileSync(f,'utf8'))).map(b=>({id:b.id,level:b.level,title:b.title}))};
 run('erste-schritte.js');
 if(c.DM.routes.niveau)for(const L of ['A0','A1','A2','B1','B2']){pageHTML='';c.DM.routes.niveau(['niveau',L]);levels[L]=pageHTML;}
 // guided speaking tasks of the practice page (learner-paths.js: top-level const practiceScenes; the rest needs the app)
@@ -323,6 +323,7 @@ GRAM_STORY = {
     "b1-indirekte-fragen": ("fb-b1", 10, "höflich und indirekt fragen"),
     "b2-indirekte-rede": ("fb-b2", 3, "Konjunktiv I"),
     "b2-nominalisierung": ("fb-b2", 9, "Nominalstil"),
+    "c1-bedingung-ohne-wenn": ("fe-b2", 9, "Bedingungen ohne „wenn“"),
 }
 
 
@@ -341,7 +342,7 @@ SET_BOOKS = {"a1": "a1a2", "a2": "a1a2", "alltag": "b1", "beruf": "b2"}
 
 
 def books_html(sid):
-    bs = [_book(p + SET_BOOKS[sid]) for p in ("", "ck-", "fb-")] if sid in SET_BOOKS else []
+    bs = [_book(p + SET_BOOKS[sid]) for p in ("", "ck-", "fb-", "fe-")] if sid in SET_BOOKS else []
     if not bs:
         return ""
     return (f'<p>Ganze Geschichten zum Lesen ({e(bs[0]["level"])}){", online mit Übersetzung zum Antippen" if sid != "beruf" else ""}, mit Übungen, Lösungen und PDF: '
@@ -1949,6 +1950,7 @@ if SPD:
 <details><summary>Lösung mit Regeln zeigen</summary><table><tr><th>Falsch</th><th>Richtig</th><th>Regel</th></tr>{br_rows}</table></details>
 <p><a class="btn" href="/#ueben/schreiben/B1/korrigieren">▶ Korrigier den Brief</a> <a class="btn ghost" href="/antworten/typische-fehler-brief-b1/">Typische Fehler im B1-Brief</a></p>
 {faq_vis}
+<p>Nachrichten in einer Geschichte lesen und selbst antworten: <a href="/lesen/buch/fe-a1a2/">Wer ist Frieda?</a> (A1–A2) · <a href="/lesen/buch/fe-b1/">Die ganze Insel liest mit</a> (B1). Jedes Kapitel endet mit einer Schreibaufgabe.</p>
 <p>Mehr dazu: <a href="/ueben/schreiben/amtsdeutsch/">Amtsdeutsch und Klartext (B2–C1)</a> · <a href="/dtz-schreiben/">DTZ-Briefe schreiben (Muster)</a> · <a href="/antworten/dtz-schreiben-brief-muster/">Den Brief im DTZ schreiben</a> · <a href="/ueben/">Sprechen und Schreiben</a> · <a href="/diktat/">Diktat</a></p>
 {OWN_NOTE}"""
     urls.append(

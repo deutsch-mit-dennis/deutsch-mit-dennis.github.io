@@ -374,6 +374,7 @@ def short(a, n=160):  # first sentence, max. n characters (llms.txt stays an ove
     # letter or „; never before a joining word – so „wen?“ oder „was?“ and „Ich bin Lehrer.“ oder … stay whole
     for m in re.finditer(r"(?:\.[“\"]?(?=\s+[A-ZÄÖÜ„a-zäöü])|[!?][“\"]?(?=\s+[A-ZÄÖÜ„]))"
                          r"(?!\s+(?:oder|und|bzw|sowie|aber|den|dem|die|der|das)\b)", a):
+        if m.end() < 25: continue  # skip a bare "Ja." – the condition follows in the next sentence
         if not re.search(r"(\b(ca|Min|Nr|z\. B|bzw|usw|Abs|Std|u\. a|d\. h|g\.a\.s\.t)|(?<![A-Za-z])\d+)\.$", a[: m.end()]):
             a = a[: m.end()]
             break

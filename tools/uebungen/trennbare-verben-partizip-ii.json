@@ -48,7 +48,7 @@
       "1. Wann sind Sie heute aufgestanden?\n→ ______________________________________________",
       "2. Wo haben Sie letzte Woche eingekauft?\n→ ______________________________________________",
       "3. Wen haben Sie gestern angerufen?\n→ ______________________________________________",
-      "4. Was haben Sie am Wochenende ferngesehen?\n→ ______________________________________________"
+      "4. Wie lange haben Sie am Wochenende ferngesehen?\n→ ______________________________________________"
     ]}
   ],
   "solutions": [
@@ -73,7 +73,7 @@
       "1. Beispiel: Ich bin heute um halb sieben aufgestanden.",
       "2. Beispiel: Ich habe letzte Woche bei Aldi eingekauft.",
       "3. Beispiel: Ich habe gestern meinen Bruder angerufen.",
-      "4. Beispiel: Ich habe am Wochenende einen Krimi ferngesehen."
+      "4. Beispiel: Ich habe am Wochenende zwei Stunden ferngesehen."
     ]}
   ],
   "note": "Bei Verben auf -ieren (telefonieren → telefoniert) und bei Verben mit untrennbarem Präfix (be-, er-, ver-) gibt es kein ge: Ich habe den Text verstanden."

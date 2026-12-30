@@ -732,7 +732,7 @@
         [
           "Meiner Ansicht nach …",
           "Ich bin fest davon überzeugt, dass …",
-          "Für mich spricht vor allem dafür, dass …",
+          "Dafür spricht für mich vor allem, dass …",
           "Ich halte es für sinnvoll / problematisch, dass …",
           "Wenn du mich fragst, …",
         ],

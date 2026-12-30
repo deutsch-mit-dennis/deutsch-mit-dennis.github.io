@@ -35,7 +35,7 @@ s = [
     R(TITLE, "h1"),
     R(
         "Kein Wasser, ein Termin für die Heizung, ein Fest im Hof: Im Treppenhaus hängen oft wichtige Informationen. "
-        "Lies vier Aushänge und finde die wichtigen Informationen – wie in der DTZ.",
+        "Lies vier Aushänge und finde die wichtigen Informationen – wie im DTZ.",
         "lead",
     ),
     R("Wichtige Wörter", "h2"),

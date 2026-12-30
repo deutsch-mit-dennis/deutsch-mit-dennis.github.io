@@ -48,7 +48,7 @@ st = {
  'hand': ParagraphStyle('hand', fontName='Cav', fontSize=16, leading=19, textColor=TINTE),
 }
 
-def R(html, s='p'): return Paragraph(html, st[s])
+def R(html, s='p'): return Paragraph(fallback(html), st[s])
 def sym(ch): return f'<font name="Sym">{ch}</font>'
 _HAS = {n: pdfmetrics.getFont(n).face.charToGlyph for n in ('Atk', 'Sym', 'Ext')}
 def fallback(text):

@@ -212,12 +212,14 @@
       <p class="lb-ai">Illustrationen: KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>`, 'lb-page');
   }
 
+  // answers in random order, so the position never gives the solution away
+  const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function exercise(e, i, k) {
     const id = `lb-e${k}`;
     const head = `<h3>Übung ${i + 1}</h3><p class="lb-task">${x(e.task)}</p>`;
     if (e.type === 'mc' || e.type === 'tf') {
       return `<section class="dm-card lb-ex" data-kind="choice">${head}${e.items.map((it, j) => {
-        const opts = e.type === 'tf' ? ['richtig', 'falsch'] : it.options;
+        const opts = e.type === 'tf' ? ['richtig', 'falsch'] : mix(it.options);
         return `<fieldset><legend>${j + 1}. ${x(it.q)}</legend><div class="${e.type === 'tf' ? 'lb-tf' : ''}">${opts.map(o => `<label class="dm-option"><input type="radio" name="${id}-${j}" value="${x(o)}" data-ok="${o === it.answer ? 1 : 0}"><span>${x(o)}</span></label>`).join('')}</div><p class="dm-feedback" aria-live="polite"></p></fieldset>`;
       }).join('')}</section>`;
     }

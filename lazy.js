@@ -34,7 +34,7 @@ window.DMLazy = (() => {
     "spiele/berufe-a1.js?v=20261223g",
     "spiele/uhrzeit.js?v=20261223g",
     "spiele/planen.js?v=20261223g",
-    "spiele/tagesmix.js?v=20261223g",
+    "spiele/tagesmix.js?v=20261230y",
     "spiele/lid-spiele.js?v=20261223g",
     "spiele/lino-extra.js?v=20261223a",
     "spiele/lino.js?v=20261223a"
@@ -86,7 +86,7 @@ window.DMLazy = (() => {
   ],
   "b2t": [
     "sprachbausteine-data.js?v=20261230s",
-    "telc-b2-sprechen-data.js?v=20261230s",
+    "telc-b2-sprechen-data.js?v=20261230y",
     "b2-training.js?v=20261230s"
   ],
   "b130": [
@@ -157,7 +157,7 @@ window.DMLazy = (() => {
     "ukrainian.js?v=20261218p"
   ],
   "pdata": [
-    "platform-data.js?v=20261227k"
+    "platform-data.js?v=20261230y"
   ],
   "odata": [
     "oral-data.js?v=20261218p"
@@ -169,8 +169,8 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261230w",
-    "ui-i18n-rows.js?v=20261230w"
+    "home-i18n-more.js?v=20261230y",
+    "ui-i18n-rows.js?v=20261230y"
   ],
   "mini": [
     "mini-data.js?v=20261227k",

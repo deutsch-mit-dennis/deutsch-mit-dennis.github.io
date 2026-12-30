@@ -692,7 +692,7 @@
     if (!mem.level) { mem.level = sel; save(); }
     const imgFor = l => typeof platformImage === 'function' ? platformImage(l) : 'alltag';
     page(`${crumbs([['Lektionen']])}
-      <div class="dm-head"><h1>Lektionen</h1><p class="dm-lead">Jede Lektion hat sieben kurze Schritte: Einstieg, Wortschatz, Grammatik, Dialog, Übungen, Anwenden, Mitnehmen.</p></div>
+      <div class="dm-head"><h1>Lektionen</h1><p class="dm-lead">Jede Lektion hat sieben kurze Schritte – von den ersten Wörtern bis zum Merkblatt.</p></div>
       <div class="dm-filter">
         <nav class="dm-tabs" aria-label="Niveau">${LEVELS.map(k => `<a href="#lernen/${k}" ${k === sel ? 'aria-current="page"' : ''}><b>${k === 'B2' ? 'B2 Beruf' : k}</b><small>${LEVEL_NAMES[k]}</small></a>`).join('')}</nav>
         <label class="dm-search"><span class="dm-sr">Thema suchen</span><input type="search" id="dm-q" placeholder="Thema suchen, z. B. Arzt, Wohnung, Beschwerde …"></label>
@@ -1644,11 +1644,11 @@
     const de = siteHelpText.de.answers, en = siteHelpText.en.answers;
     siteHelpText.de.titles[1] = 'Navigation'; siteHelpText.de.titles[5] = 'Audio & Vorlesen'; siteHelpText.en.titles[1] = 'Navigation'; siteHelpText.en.titles[5] = 'Audio & read aloud';
     de[0] = 'Du lernst ohne Anmeldung. Unter „Mein Lernweg“ findest du Wege für Anfänger, für mehr Sprechen, für besseres Schreiben, für den DTZ und für B2 Beruf. Der „Wegweiser“ hilft dir beim Auswählen.';
-    de[1] = 'Oben findest du das Menü: Start, Mein Lernweg, Lektionen, Üben, Prüfungstraining, Videos und Über mich. Auf dem Handy öffnest du es mit „Menü“. Jede Lektion hat sieben Lernschritte mit „Weiter“ und „Zurück“.';
+    de[1] = 'Oben findest du das Menü: Musik hören, Lernen, Üben, Spielen, Prüfung, Lesen, Videos, Materialien und Lernpakete. Auf dem Handy öffnest du es mit „Menü ☰“. Mit 🌐 wählst du deine Sprache. Jede Lektion hat sieben Lernschritte mit „Weiter“ und „Zurück“.';
     de[5] = 'Starte ein Hörbeispiel mit der Wiedergabetaste. Die Texte unter „Hören“ sind mit KI-Stimmen aufgenommen. Andere Texte liest zum Teil die Stimme deines Geräts. Wenn nichts zu hören ist, prüfe die Lautstärke deines Geräts.';
     de[8] = 'Unter „Videos“ siehst du alle Videos von Dennis. Neue Videos erscheinen automatisch. Wenn der Player nicht funktioniert, öffne das Video direkt auf YouTube.';
     en[0] = 'No account is needed. “Mein Lernweg” offers paths for beginners, for speaking more, for better writing, for the DTZ and for B2 at work. The “Wegweiser” helps you choose.';
-    en[1] = 'Use the menu at the top: Start, Mein Lernweg, Lektionen, Üben, Prüfungstraining, Videos and Über mich. On phones, open it with “Menü”. Each lesson has seven steps with “Weiter” and “Zurück”.';
+    en[1] = 'Use the menu at the top: Musik hören, Lernen, Üben, Spielen, Prüfung, Lesen, Videos, Materialien and Lernpakete. On phones, open it with “Menü ☰”. Choose your language with 🌐. Each lesson has seven steps with “Weiter” and “Zurück”.';
     en[5] = 'Press play to start an audio example. The texts under “Hören” are recorded with AI voices. Some other texts are read by your device voice. If you hear nothing, check your device volume.';
     en[8] = 'All of Dennis’ videos are under “Videos”. New videos appear automatically. If the player does not work, open the video directly on YouTube.';
   } catch { /* Hilfe nicht geladen */ }

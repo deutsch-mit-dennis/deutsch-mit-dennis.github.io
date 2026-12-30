@@ -74,7 +74,7 @@
           ] }
         ], plays: 1,
         items: [
-          { au: 0, q: 'Der Mann hat einen Termin bei der Bank.', opts: ['Richtig', 'Falsch'], a: 1, why: '„Haben Sie einen Termin?“ – „Äh, nein.“' },
+          { au: 0, q: 'Der Mann hat heute einen Termin bei der Bank.', opts: ['Richtig', 'Falsch'], a: 1, why: '„Haben Sie einen Termin?“ – „Äh, nein.“' },
           { au: 0, q: 'Was macht der Mann?', opts: ['Er eröffnet das Konto online.', 'Er kommt morgen wieder.', 'Er spricht heute mit der Kollegin.'], a: 1, why: '„Ich komme lieber morgen.“ – Termin morgen um zehn.' },
           { au: 1, q: 'Mateusz ist in Mathe sehr gut.', opts: ['Richtig', 'Falsch'], a: 0, why: '„In Mathe ist er einer der Besten in der Klasse.“' },
           { au: 1, q: 'Was rät die Lehrerin?', opts: ['Mateusz soll eine Nachhilfe bezahlen.', 'Mateusz soll weniger Comics lesen.', 'Die Mutter soll jeden Abend mit ihm lesen.'], a: 2, why: '„Lesen Sie jeden Abend zehn Minuten zusammen mit ihm.“' },

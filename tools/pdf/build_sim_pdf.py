@@ -262,7 +262,8 @@ def part_flow(p, sid):
         fl.append(Spacer(1, 4))
     fl += material(p)
     fl += [item_flow(p, it, it["_n"], has_gaps) for it in items if it["_n"] not in done]
-    return fl
+    # heading and instruction never stay alone at the end of a page
+    return fl[:1] + [KeepTogether(fl[1:4])] + fl[4:]
 
 
 def write_flow(p):

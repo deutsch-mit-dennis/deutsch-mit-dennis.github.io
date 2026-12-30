@@ -49,7 +49,7 @@
           "На рівнях A1 і A2 обери мову в «Kurzregel übersetzen» або «Wortübersetzung». Уроки B1 і B2 – німецькою. Розділ «Deutschland verstehen» має власні переклади. Мова чату не змінює мову уроку.",
           "Аудіоприклади є в кроці Dialog & Lesen. Натисни відтворення. Tempo змінює швидкість. Перевір гучність свого пристрою.",
           "Натисни «Lerneinheit als PDF» в уроці або «20 Wörter & Grammatik als PDF» у словнику. PDF містить навчальний матеріал і вправи. Файл можна також зберегти у вікні перегляду PDF у браузері.",
-          "DTZ і DTB B2 є в розділі Prüfungstraining. Орієнтаційний курс і Leben in Deutschland мають окремий розділ: Deutschland verstehen.",
+          "DTZ, telc B1, telc B2, DTB B1 і DTB B2 є в розділі Prüfungstraining. Орієнтаційний курс і Leben in Deutschland мають окремий розділ: Deutschland verstehen.",
           "Пояснення є в розділі «Videos». Якщо програвач не працює, натисни «Video auf YouTube öffnen». Там є також посилання на канал Деніса.",
           "Напиши Денісу електронною поштою або залиш відгук у розділі «Deine Meinung» (твоя думка). Повідомлення не надсилаються автоматично.",
         ],

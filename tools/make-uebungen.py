@@ -25,7 +25,7 @@ R = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(R)
 F = os.path.join(R, 'pdf', 'fonts')
 for n, f in [('Atk', 'Atk-R'), ('Atk-B', 'Atk-B'), ('Atk-I', 'Atk-I')]:
     pdfmetrics.registerFont(TTFont(n, os.path.join(F, f + '.ttf')))
-pdfmetrics.registerFont(TTFont('DJV', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
+pdfmetrics.registerFont(TTFont('DJV', next(p for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 'C:/Windows/Fonts/seguisym.ttf', '/System/Library/Fonts/Supplemental/Arial Unicode.ttf') if os.path.exists(p))))
 pdfmetrics.registerFontFamily('Atk', normal='Atk', bold='Atk-B', italic='Atk-I', boldItalic='Atk-B')
 MARK, SITE = 'created by D.Prudnikau', 'deutsch-mit-dennis.de'
 BLUE, GREY, SOFT = HexColor('#2440b5'), HexColor('#555c70'), HexColor('#eef2ff')

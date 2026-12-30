@@ -1154,7 +1154,7 @@
         [
           "Diese Regel ___ sich nicht ändern.",
           "lässt",
-          "wird",
+          "hat",
           "ist",
           "sich lassen + Infinitiv = kann nicht geändert werden.",
         ],
