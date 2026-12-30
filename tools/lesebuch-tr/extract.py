@@ -1,4 +1,4 @@
-"""Splits the A1-B1 readers into sentences and words for the tap-to-translate feature.
+"""Splits the readers into sentences and words for the tap-to-translate feature.
 
   python3 tools/lesebuch-tr/extract.py   -> tools/lesebuch-tr/src/<book>.json
 
@@ -9,7 +9,7 @@ import json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BOOKS = ['a1a2', 'b1', 'ck-a1a2', 'ck-b1', 'fb-a1a2', 'fb-b1']
+BOOKS = ['a1a2', 'b1', 'ck-a1a2', 'ck-b1', 'fb-a1a2', 'fb-b1', 'fe-a1a2', 'fe-b1', 'fe-b2', 'fe-c1']
 WORD = re.compile(r"[^\W_]+(?:[-’'][^\W_]+)*")
 SAY = re.compile(r'^([^:()\[\]]{1,40}?)(?: \(([^)]{1,60})\))?: (.+)$', re.S)
 ABBR = re.compile(r'(?:\b(?:Dr|Nr|Str|St|ca|bzw|usw|Tel|Prof|z|B|d|h|u|a|geb|inkl|evtl|Mio)|\b\d{1,2})\.$')

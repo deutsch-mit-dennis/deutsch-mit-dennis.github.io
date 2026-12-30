@@ -1,0 +1,5054 @@
+[
+{
+"id": 0,
+"k": 1,
+"p": 0,
+"de": "Fehroog ist eine kleine, flache Insel in der Nordsee, mit 186 Menschen, einem Leuchtturm und einer Fähre, die nur Fußgänger, Fahrräder und Pakete mitnimmt."
+},
+{
+"id": 1,
+"k": 1,
+"p": 0,
+"de": "Nermin Halilović lebte seit elf Jahren dort und leitete das Inselbüro in einem grünen Holzschuppen am Dorfrand."
+},
+{
+"id": 2,
+"k": 1,
+"p": 0,
+"de": "Man bekam bei ihr Auskunft, Bettwäsche und meistens auch die Wahrheit."
+},
+{
+"id": 3,
+"k": 1,
+"p": 1,
+"de": "An diesem Freitag im Juli waren es um elf Uhr schon 34 Grad."
+},
+{
+"id": 4,
+"k": 1,
+"p": 1,
+"de": "Vor der Tür standen vier Menschen, sechs Koffer und ein Hund namens Kasimir, der sich sofort in Nermins Schatten legte."
+},
+{
+"id": 5,
+"k": 1,
+"p": 1,
+"de": "Ihr Auto hatte Familie Roth am Festlandhafen stehen lassen müssen."
+},
+{
+"id": 6,
+"k": 1,
+"p": 2,
+"de": "Guten Morgen!"
+},
+{
+"id": 7,
+"k": 1,
+"p": 2,
+"de": "Roth, vier Personen und ein Hund."
+},
+{
+"id": 8,
+"k": 1,
+"p": 2,
+"de": "Wir hätten gern den Schlüssel für Haus Muschelwind."
+},
+{
+"id": 9,
+"k": 1,
+"p": 3,
+"de": "Guten Morgen."
+},
+{
+"id": 10,
+"k": 1,
+"p": 3,
+"de": "Ein Haus Muschelwind kenne ich leider nicht."
+},
+{
+"id": 11,
+"k": 1,
+"p": 3,
+"de": "Haben Sie eine Adresse?"
+},
+{
+"id": 12,
+"k": 1,
+"p": 4,
+"de": "Wir haben alles."
+},
+{
+"id": 13,
+"k": 1,
+"p": 4,
+"de": "Mein Mann hat eine Mappe angelegt."
+},
+{
+"id": 14,
+"k": 1,
+"p": 5,
+"de": "Die Mappe war blau und hatte ein Register."
+},
+{
+"id": 15,
+"k": 1,
+"p": 5,
+"de": "Unter „Unterkunft“ lag die Buchungsbestätigung, in Farbe gedruckt und ordentlich gelocht."
+},
+{
+"id": 16,
+"k": 1,
+"p": 5,
+"de": "Nermin las sie laut vor."
+},
+{
+"id": 17,
+"k": 1,
+"p": 6,
+"de": "Haus Muschelwind, Dünenweg 12, Fehroog"
+},
+{
+"id": 18,
+"k": 1,
+"p": 6,
+"de": "Gebucht: zwei Wochen, vier Personen, Hund willkommen"
+},
+{
+"id": 19,
+"k": 1,
+"p": 6,
+"de": "Schlüsselübergabe: ab 15 Uhr, persönlich am Haus"
+},
+{
+"id": 20,
+"k": 1,
+"p": 6,
+"de": "Lage: ruhig, mit traumhaftem Meerblick"
+},
+{
+"id": 21,
+"k": 1,
+"p": 6,
+"de": "Anreise: vom Hafen nur fünf Minuten mit dem Auto, Parkplatz direkt am Haus"
+},
+{
+"id": 22,
+"k": 1,
+"p": 6,
+"de": "Der Gesamtbetrag ist vollständig bei uns eingegangen."
+},
+{
+"id": 23,
+"k": 1,
+"p": 6,
+"de": "Vielen Dank!"
+},
+{
+"id": 24,
+"k": 1,
+"p": 6,
+"de": "Wir freuen uns auf Sie!"
+},
+{
+"id": 25,
+"k": 1,
+"p": 6,
+"de": "Herzlichst, Ihre Annika"
+},
+{
+"id": 26,
+"k": 1,
+"p": 7,
+"de": "Die Anzeige habe ich natürlich auch dabei."
+},
+{
+"id": 27,
+"k": 1,
+"p": 8,
+"de": "Haus Muschelwind auf Fehroog, 79 Euro pro Nacht, auch in der Hauptsaison"
+},
+{
+"id": 28,
+"k": 1,
+"p": 8,
+"de": "Ruhige Lage mit traumhaftem Meerblick"
+},
+{
+"id": 29,
+"k": 1,
+"p": 8,
+"de": "Küche, Holztreppe, Schlafzimmer, Hund willkommen"
+},
+{
+"id": 30,
+"k": 1,
+"p": 8,
+"de": "Freuen Sie sich auf viel Platz, viel Ruhe und viel Himmel."
+},
+{
+"id": 31,
+"k": 1,
+"p": 8,
+"de": "Kontakt: bitte nur schriftlich, wir antworten sofort"
+},
+{
+"id": 32,
+"k": 1,
+"p": 9,
+"de": "Drei Fotos, alle von innen."
+},
+{
+"id": 33,
+"k": 1,
+"p": 9,
+"de": "Hatten Sie kein Bild von draußen?"
+},
+{
+"id": 34,
+"k": 1,
+"p": 10,
+"de": "Nein."
+},
+{
+"id": 35,
+"k": 1,
+"p": 10,
+"de": "Wir dachten, das soll eine Überraschung werden."
+},
+{
+"id": 36,
+"k": 1,
+"p": 11,
+"de": "Nermin las die Bestätigung ein zweites Mal, nun leise."
+},
+{
+"id": 37,
+"k": 1,
+"p": 11,
+"de": "Laut Bestätigung war alles bezahlt."
+},
+{
+"id": 38,
+"k": 1,
+"p": 11,
+"de": "Laut Bestätigung gab es im Dünenweg eine Nummer 12."
+},
+{
+"id": 39,
+"k": 1,
+"p": 12,
+"de": "Und dann war da noch eine Zeile, die niemand schreiben würde, der jemals mit dieser Fähre gekommen war."
+},
+{
+"id": 40,
+"k": 1,
+"p": 13,
+"de": "Frau Roth, wo steht Ihr Auto?"
+},
+{
+"id": 41,
+"k": 1,
+"p": 14,
+"de": "Auf dem Festland."
+},
+{
+"id": 42,
+"k": 1,
+"p": 14,
+"de": "Der junge Mann auf der Fähre sagte, hier gebe es keine."
+},
+{
+"id": 43,
+"k": 1,
+"p": 15,
+"de": "So ist es."
+},
+{
+"id": 44,
+"k": 1,
+"p": 15,
+"de": "Es gibt auf Fehroog keine privaten Autos und folglich auch keinen Parkplatz."
+},
+{
+"id": 45,
+"k": 1,
+"p": 15,
+"de": "Wer diese Zeile geschrieben hat, war nie hier."
+},
+{
+"id": 46,
+"k": 1,
+"p": 15,
+"de": "Ich muss Ihnen leider etwas Unangenehmes sagen."
+},
+{
+"id": 47,
+"k": 1,
+"p": 15,
+"de": "Der Dünenweg endet bei Nummer 9."
+},
+{
+"id": 48,
+"k": 1,
+"p": 16,
+"de": "Sie gingen trotzdem alle hin."
+},
+{
+"id": 49,
+"k": 1,
+"p": 16,
+"de": "Manches glaubt man erst, wenn man davorsteht, auch wenn dort nichts ist."
+},
+{
+"id": 50,
+"k": 1,
+"p": 16,
+"de": "Nummer 7 hatte Rosen, Nummer 8 hatte Fahrräder, vor Nummer 9 winkte eine Frau."
+},
+{
+"id": 51,
+"k": 1,
+"p": 16,
+"de": "Dahinter begann der Sand."
+},
+{
+"id": 52,
+"k": 1,
+"p": 16,
+"de": "Herr Roth ging noch dreißig Schritte weiter."
+},
+{
+"id": 53,
+"k": 1,
+"p": 16,
+"de": "Kasimir grub an der Stelle, an der die 12 hätte stehen können, ein tiefes Loch und fand auch nichts."
+},
+{
+"id": 54,
+"k": 1,
+"p": 16,
+"de": "„Vielleicht ist es ein sehr kleines Haus“, sagte der jüngere Sohn."
+},
+{
+"id": 55,
+"k": 1,
+"p": 17,
+"de": "Frau Roth lachte."
+},
+{
+"id": 56,
+"k": 1,
+"p": 17,
+"de": "Einen Moment später weinte sie, beides ziemlich leise."
+},
+{
+"id": 57,
+"k": 1,
+"p": 17,
+"de": "Nermin stellte sich so neben sie, dass die Frau vor Nummer 9 nichts sehen konnte, und zählte im Kopf Matratzen."
+},
+{
+"id": 58,
+"k": 1,
+"p": 18,
+"de": "12.05 Uhr"
+},
+{
+"id": 59,
+"k": 1,
+"p": 18,
+"de": "Guten Tag, Annika."
+},
+{
+"id": 60,
+"k": 1,
+"p": 18,
+"de": "Wir stehen am Ende des Dünenwegs und finden Ihr Haus nicht."
+},
+{
+"id": 61,
+"k": 1,
+"p": 18,
+"de": "Hier ist nur Sand."
+},
+{
+"id": 62,
+"k": 1,
+"p": 18,
+"de": "Wohin müssen wir gehen?"
+},
+{
+"id": 63,
+"k": 1,
+"p": 18,
+"de": "Bitte melden Sie sich schnell, es ist sehr heiß."
+},
+{
+"id": 64,
+"k": 1,
+"p": 19,
+"de": "Ihre Nachricht konnte nicht zugestellt werden."
+},
+{
+"id": 65,
+"k": 1,
+"p": 19,
+"de": "Der Empfänger ist unbekannt."
+},
+{
+"id": 66,
+"k": 1,
+"p": 20,
+"de": "Ich lese beruflich Verträge."
+},
+{
+"id": 67,
+"k": 1,
+"p": 20,
+"de": "Wie kann man nur so dumm sein?"
+},
+{
+"id": 68,
+"k": 1,
+"p": 21,
+"de": "Im Moment sind Sie vor allem durstig."
+},
+{
+"id": 69,
+"k": 1,
+"p": 21,
+"de": "Es tut mir sehr leid, was Ihnen passiert ist."
+},
+{
+"id": 70,
+"k": 1,
+"p": 21,
+"de": "Ich bin ein Büro mit Bettwäsche, keine Polizei."
+},
+{
+"id": 71,
+"k": 1,
+"p": 21,
+"de": "Aber heute Nacht schlafen Sie nicht im Sand, das kann ich Ihnen zusagen."
+},
+{
+"id": 72,
+"k": 1,
+"p": 22,
+"de": "Noch auf dem Rückweg stellte sie die drei Fotos in die Inselgruppe, den Chat, in dem fast ganz Fehroog mitlas."
+},
+{
+"id": 73,
+"k": 1,
+"p": 23,
+"de": "12.40 Uhr"
+},
+{
+"id": 74,
+"k": 1,
+"p": 23,
+"de": "Kennt jemand dieses Haus?"
+},
+{
+"id": 75,
+"k": 1,
+"p": 23,
+"de": "Die Fotos zeigen nur Küche, Holztreppe und Schlafzimmer, eine Außenansicht fehlt."
+},
+{
+"id": 76,
+"k": 1,
+"p": 23,
+"de": "Angeblich steht es im Dünenweg 12. Vier Gäste und ein Hund suchen es gerade vergeblich."
+},
+{
+"id": 77,
+"k": 1,
+"p": 23,
+"de": "Außerdem brauche ich bis heute Abend vier Matratzen, die niemand vermisst."
+},
+{
+"id": 78,
+"k": 1,
+"p": 24,
+"de": "„Schöne Treppe.“"
+},
+{
+"id": 79,
+"k": 1,
+"p": 24,
+"de": "„Die Küche ist aufgeräumt."
+},
+{
+"id": 80,
+"k": 1,
+"p": 24,
+"de": "Also keine von uns.“"
+},
+{
+"id": 81,
+"k": 1,
+"p": 24,
+"de": "„Nie gesehen."
+},
+{
+"id": 82,
+"k": 1,
+"p": 24,
+"de": "Dabei kenne ich hier jedes Haus, wenigstens von außen.“"
+},
+{
+"id": 83,
+"k": 1,
+"p": 24,
+"de": "„Ist das nicht irgendwo in den Bergen?“"
+},
+{
+"id": 84,
+"k": 1,
+"p": 24,
+"de": "„Fragt Folkert im Inselladen, der weiß immer alles.“"
+},
+{
+"id": 85,
+"k": 1,
+"p": 24,
+"de": "„Zwei Matratzen könnt ihr von mir haben.“"
+},
+{
+"id": 86,
+"k": 1,
+"p": 25,
+"de": "Bis ein Uhr hatten 97 Leute die Nachricht gelesen."
+},
+{
+"id": 87,
+"k": 1,
+"p": 25,
+"de": "Das Haus kannte offenbar niemand."
+},
+{
+"id": 88,
+"k": 1,
+"p": 25,
+"de": "Als Nermin mit den Roths zum Inselbüro zurückkam, saß auf ihrer Treppe ein älterer Herr mit Strohhut."
+},
+{
+"id": 89,
+"k": 1,
+"p": 25,
+"de": "Auf seinen Knien lag eine blaue Mappe."
+},
+{
+"id": 90,
+"k": 1,
+"p": 26,
+"de": "Entschuldigen Sie bitte."
+},
+{
+"id": 91,
+"k": 1,
+"p": 26,
+"de": "Meine Frau kauft gerade Wasser."
+},
+{
+"id": 92,
+"k": 1,
+"p": 26,
+"de": "Ich bin den Dünenweg schon zweimal gegangen, aber ich muss Nummer 12 übersehen haben."
+},
+{
+"id": 93,
+"k": 2,
+"p": 0,
+"de": "Am Samstagmittag lagen auf dem Holzboden des Inselbüros vier Urlaube in langen weißen Reihen."
+},
+{
+"id": 94,
+"k": 2,
+"p": 0,
+"de": "Mit der Fähre waren zwei weitere Familien angekommen, die Grabowskis mit ihrer Tochter und Frau Oyelaran mit zwei Söhnen, und beide hatten nach dem Dünenweg 12 gefragt."
+},
+{
+"id": 95,
+"k": 2,
+"p": 1,
+"de": "Andere hätten in dieser Lage geschimpft."
+},
+{
+"id": 96,
+"k": 2,
+"p": 1,
+"de": "Frau Oyelaran, von Beruf Buchhalterin, bat um Büroklammern."
+},
+{
+"id": 97,
+"k": 2,
+"p": 2,
+"de": "Darf ich?"
+},
+{
+"id": 98,
+"k": 2,
+"p": 2,
+"de": "Wir legen am besten alle vier E-Mail-Verläufe nebeneinander, jeweils nach Datum."
+},
+{
+"id": 99,
+"k": 2,
+"p": 3,
+"de": "Sie haben doch Urlaub."
+},
+{
+"id": 100,
+"k": 2,
+"p": 4,
+"de": "Nein."
+},
+{
+"id": 101,
+"k": 2,
+"p": 4,
+"de": "Genau das ist ja das Problem."
+},
+{
+"id": 102,
+"k": 2,
+"p": 5,
+"de": "Also knieten sie sich hin und sortierten."
+},
+{
+"id": 103,
+"k": 2,
+"p": 5,
+"de": "Herr Roth reichte ihnen die Blätter und erklärte bei jedem zweiten, wie dumm er gewesen sei."
+},
+{
+"id": 104,
+"k": 2,
+"p": 6,
+"de": "Liebe Familie Roth, ich habe viele Anfragen, aber ich fühle, dass Sie die richtigen Gäste sind."
+},
+{
+"id": 105,
+"k": 2,
+"p": 6,
+"de": "Das Haus ist nur noch heute frei."
+},
+{
+"id": 106,
+"k": 2,
+"p": 6,
+"de": "Bitte schreiben Sie mir direkt, das Portal macht leider Probleme."
+},
+{
+"id": 107,
+"k": 2,
+"p": 6,
+"de": "Überweisen Sie den gesamten Betrag bitte bis heute Abend."
+},
+{
+"id": 108,
+"k": 2,
+"p": 6,
+"de": "Dann müssen Sie sich um nichts mehr kümmern."
+},
+{
+"id": 109,
+"k": 2,
+"p": 6,
+"de": "Hier dürfen sogar Ihre Sorgen ausschlafen."
+},
+{
+"id": 110,
+"k": 2,
+"p": 6,
+"de": "Herzlichst, Ihre Annika"
+},
+{
+"id": 111,
+"k": 2,
+"p": 7,
+"de": "Liebe Frau Oyelaran, bei Ihrer Nachricht wurde mir ganz warm ums Herz."
+},
+{
+"id": 112,
+"k": 2,
+"p": 7,
+"de": "Ich fühle, dass Sie die richtigen Gäste sind."
+},
+{
+"id": 113,
+"k": 2,
+"p": 7,
+"de": "Bitte schreiben Sie mir direkt, das Portal macht leider Probleme."
+},
+{
+"id": 114,
+"k": 2,
+"p": 7,
+"de": "Dort kann ich auch keine Zahlungen empfangen."
+},
+{
+"id": 115,
+"k": 2,
+"p": 7,
+"de": "Nur noch heute frei!"
+},
+{
+"id": 116,
+"k": 2,
+"p": 7,
+"de": "Drei andere Familien warten schon."
+},
+{
+"id": 117,
+"k": 2,
+"p": 7,
+"de": "Herzlichst, Ihr Bastian"
+},
+{
+"id": 118,
+"k": 2,
+"p": 8,
+"de": "Liebe Frau Grabowski, ich habe beim Lesen richtig gelächelt."
+},
+{
+"id": 119,
+"k": 2,
+"p": 8,
+"de": "Ich fühle, dass Sie die richtigen Gäste sind."
+},
+{
+"id": 120,
+"k": 2,
+"p": 8,
+"de": "Für Familien mit Kindern mache ich beim Preis gern eine Ausnahme, aber nur, wenn das Geld bis morgen früh da ist."
+},
+{
+"id": 121,
+"k": 2,
+"p": 8,
+"de": "Herzlichst, Ihr Thorben"
+},
+{
+"id": 122,
+"k": 2,
+"p": 9,
+"de": "Thorben hat meiner Tochter sogar Sonne versprochen."
+},
+{
+"id": 123,
+"k": 2,
+"p": 9,
+"de": "Schriftlich."
+},
+{
+"id": 124,
+"k": 2,
+"p": 10,
+"de": "So ging es weiter, Reihe für Reihe."
+},
+{
+"id": 125,
+"k": 2,
+"p": 10,
+"de": "Bei den Marchettis hatte eine Marlene unterschrieben."
+},
+{
+"id": 126,
+"k": 2,
+"p": 10,
+"de": "Es waren vier Vornamen, aber nur ein Text."
+},
+{
+"id": 127,
+"k": 2,
+"p": 11,
+"de": "Sowohl Annika als auch Bastian fühlen, dass wir die richtigen Gäste sind."
+},
+{
+"id": 128,
+"k": 2,
+"p": 11,
+"de": "Das nenne ich Menschenkenntnis."
+},
+{
+"id": 129,
+"k": 2,
+"p": 12,
+"de": "Ich habe mich darüber gefreut."
+},
+{
+"id": 130,
+"k": 2,
+"p": 12,
+"de": "Ich habe es meiner Frau sogar vorgelesen."
+},
+{
+"id": 131,
+"k": 2,
+"p": 12,
+"de": "Zweimal."
+},
+{
+"id": 132,
+"k": 2,
+"p": 13,
+"de": "Nermin nahm ein leeres Blatt und schrieb auf, was sich überall wiederholte: Jede E-Mail schmeichelte zuerst und machte dann Druck."
+},
+{
+"id": 133,
+"k": 2,
+"p": 13,
+"de": "Dazu kamen die Punkte, vor denen auch Verbraucherschützer warnen."
+},
+{
+"id": 134,
+"k": 2,
+"p": 14,
+"de": "1."
+},
+{
+"id": 135,
+"k": 2,
+"p": 14,
+"de": "Es gibt keine Telefonnummer, der Kontakt läuft nur schriftlich."
+},
+{
+"id": 136,
+"k": 2,
+"p": 14,
+"de": "2. Man soll außerhalb des Portals weiterschreiben."
+},
+{
+"id": 137,
+"k": 2,
+"p": 14,
+"de": "3. Man soll alles im Voraus bezahlen, und zwar am Portal vorbei."
+},
+{
+"id": 138,
+"k": 2,
+"p": 14,
+"de": "4."
+},
+{
+"id": 139,
+"k": 2,
+"p": 14,
+"de": "Die Beschreibung bleibt ungenau."
+},
+{
+"id": 140,
+"k": 2,
+"p": 14,
+"de": "„Viel Himmel“ ist keine Angabe."
+},
+{
+"id": 141,
+"k": 2,
+"p": 14,
+"de": "5."
+},
+{
+"id": 142,
+"k": 2,
+"p": 14,
+"de": "Das Haus ist billig und trotz Hauptsaison plötzlich frei."
+},
+{
+"id": 143,
+"k": 2,
+"p": 15,
+"de": "Beim fünften Punkt hielt sie den Stift länger über dem Papier, als nötig gewesen wäre."
+},
+{
+"id": 144,
+"k": 2,
+"p": 16,
+"de": "Im Januar hat mir jemand hundert Kissen für das Inselbüro angeboten."
+},
+{
+"id": 145,
+"k": 2,
+"p": 16,
+"de": "Zum halben Preis, nur noch an diesem Tag."
+},
+{
+"id": 146,
+"k": 2,
+"p": 16,
+"de": "Ich hatte die Überweisung schon ausgefüllt."
+},
+{
+"id": 147,
+"k": 2,
+"p": 17,
+"de": "Und dann haben Sie es durchschaut?"
+},
+{
+"id": 148,
+"k": 2,
+"p": 18,
+"de": "Dann ist das Netz ausgefallen."
+},
+{
+"id": 149,
+"k": 2,
+"p": 18,
+"de": "Es war keine Klugheit, es war Nordwestwind."
+},
+{
+"id": 150,
+"k": 2,
+"p": 19,
+"de": "Herr Roth sah sie an und sagte lange nichts."
+},
+{
+"id": 151,
+"k": 2,
+"p": 19,
+"de": "Das Wort „dumm“ benutzte er an diesem Tag nicht mehr."
+},
+{
+"id": 152,
+"k": 2,
+"p": 20,
+"de": "Alle Belege aufheben: Anzeige, E-Mails, Zahlungen"
+},
+{
+"id": 153,
+"k": 2,
+"p": 20,
+"de": "Sofort die eigene Bank anrufen"
+},
+{
+"id": 154,
+"k": 2,
+"p": 20,
+"de": "Bei der Polizei Anzeige erstatten, das geht auch online"
+},
+{
+"id": 155,
+"k": 2,
+"p": 20,
+"de": "Das Portal informieren"
+},
+{
+"id": 156,
+"k": 2,
+"p": 20,
+"de": "Wasser trinken."
+},
+{
+"id": 157,
+"k": 2,
+"p": 20,
+"de": "Es sind immer noch über 30 Grad."
+},
+{
+"id": 158,
+"k": 2,
+"p": 21,
+"de": "Für die Belege holte Nermin einen Schuhkarton aus dem Regal, der bis dahin nur alte Fahrpläne enthalten hatte."
+},
+{
+"id": 159,
+"k": 2,
+"p": 21,
+"de": "Frau Grabowski stand inzwischen am Fenster und tippte sehr schnell in ihr Handy."
+},
+{
+"id": 160,
+"k": 2,
+"p": 21,
+"de": "Jetzt drehte sie sich um."
+},
+{
+"id": 161,
+"k": 2,
+"p": 22,
+"de": "Und das Geld?"
+},
+{
+"id": 162,
+"k": 2,
+"p": 22,
+"de": "Bekommen wir das zurück?"
+},
+{
+"id": 163,
+"k": 2,
+"p": 23,
+"de": "Das weiß ich nicht."
+},
+{
+"id": 164,
+"k": 2,
+"p": 23,
+"de": "Ich möchte Ihnen nichts versprechen, was ich nicht weiß."
+},
+{
+"id": 165,
+"k": 2,
+"p": 24,
+"de": "Frau Grabowski nickte kurz und tippte weiter."
+},
+{
+"id": 166,
+"k": 2,
+"p": 24,
+"de": "Niemand fragte, was sie da schrieb."
+},
+{
+"id": 167,
+"k": 2,
+"p": 24,
+"de": "Am nächsten Morgen wusste es das halbe Netz."
+},
+{
+"id": 168,
+"k": 2,
+"p": 25,
+"de": "Frau Oyelaran betrachtete noch immer die Fotos aus der Anzeige: die Treppe, das Schlafzimmer, die Küche."
+},
+{
+"id": 169,
+"k": 2,
+"p": 25,
+"de": "Am Griff des Küchenfensters hing ein Geschirrtuch, etwas schief."
+},
+{
+"id": 170,
+"k": 2,
+"p": 25,
+"de": "Das Fenster selbst war nur weißes Licht."
+},
+{
+"id": 171,
+"k": 2,
+"p": 25,
+"de": "Sie tippte mit dem Finger darauf."
+},
+{
+"id": 172,
+"k": 2,
+"p": 26,
+"de": "Die Adresse ist erfunden, die Vornamen sind erfunden."
+},
+{
+"id": 173,
+"k": 2,
+"p": 26,
+"de": "Aber so ein Geschirrtuch erfindet niemand."
+},
+{
+"id": 174,
+"k": 2,
+"p": 26,
+"de": "Diese Küche gibt es wirklich irgendwo."
+},
+{
+"id": 175,
+"k": 3,
+"p": 0,
+"de": "Am Sonntagmorgen um sieben hatte Frau Grabowskis Beitrag im Netz 312 Kommentare."
+},
+{
+"id": 176,
+"k": 3,
+"p": 0,
+"de": "Fehroog hat 186 Einwohner."
+},
+{
+"id": 177,
+"k": 3,
+"p": 0,
+"de": "Es äußerten sich also vor allem Menschen, die noch nie dort gewesen waren."
+},
+{
+"id": 178,
+"k": 3,
+"p": 1,
+"de": "Samstag, 13.10 Uhr"
+},
+{
+"id": 179,
+"k": 3,
+"p": 1,
+"de": "Fehroog nimmt unser Geld und lacht uns aus."
+},
+{
+"id": 180,
+"k": 3,
+"p": 1,
+"de": "Wir haben ein Haus bezahlt, das es nicht gibt."
+},
+{
+"id": 181,
+"k": 3,
+"p": 1,
+"de": "Die Straße hört einfach auf, und im Büro sagt man uns, man sei keine Polizei."
+},
+{
+"id": 182,
+"k": 3,
+"p": 2,
+"de": "Nermin saß im Halbdunkel vor dem Laptop."
+},
+{
+"id": 183,
+"k": 3,
+"p": 2,
+"de": "Draußen lag der schönste Strandtag des Jahres, drinnen lagen die Reaktionen."
+},
+{
+"id": 184,
+"k": 3,
+"p": 3,
+"de": "„Nie wieder Inseln."
+},
+{
+"id": 185,
+"k": 3,
+"p": 3,
+"de": "Wir fahren seit zwanzig Jahren in die Berge, da steht das Haus noch.“"
+},
+{
+"id": 186,
+"k": 3,
+"p": 3,
+"de": "„Das Inselbüro steckt doch dahinter."
+},
+{
+"id": 187,
+"k": 3,
+"p": 3,
+"de": "Wer sonst weiß, wann Gäste kommen?“"
+},
+{
+"id": 188,
+"k": 3,
+"p": 3,
+"de": "„Was ist denn nun eigentlich passiert?"
+},
+{
+"id": 189,
+"k": 3,
+"p": 3,
+"de": "Ich lese seit einer Stunde und weiß es immer noch nicht.“"
+},
+{
+"id": 190,
+"k": 3,
+"p": 3,
+"de": "„Wir haben für August auf Fehroog gebucht."
+},
+{
+"id": 191,
+"k": 3,
+"p": 3,
+"de": "Gibt es unser Haus?"
+},
+{
+"id": 192,
+"k": 3,
+"p": 3,
+"de": "Wen kann man fragen?“"
+},
+{
+"id": 193,
+"k": 3,
+"p": 3,
+"de": "„Geht dort überhaupt jemand ans Telefon?“"
+},
+{
+"id": 194,
+"k": 3,
+"p": 4,
+"de": "7.12 Uhr"
+},
+{
+"id": 195,
+"k": 3,
+"p": 4,
+"de": "312."
+},
+{
+"id": 196,
+"k": 3,
+"p": 4,
+"de": "Ich sag nichts."
+},
+{
+"id": 197,
+"k": 3,
+"p": 5,
+"de": "7.13 Uhr"
+},
+{
+"id": 198,
+"k": 3,
+"p": 5,
+"de": "Danke, Folkert."
+},
+{
+"id": 199,
+"k": 3,
+"p": 5,
+"de": "Ich sitze schon dran."
+},
+{
+"id": 200,
+"k": 3,
+"p": 6,
+"de": "Folkert, dem der Inselladen gehörte, sagte meistens nichts und schickte es dann an alle."
+},
+{
+"id": 201,
+"k": 3,
+"p": 6,
+"de": "Nermin las bis zum Ende."
+},
+{
+"id": 202,
+"k": 3,
+"p": 6,
+"de": "Dann begann sie zu schreiben, und zwar dreimal."
+},
+{
+"id": 203,
+"k": 3,
+"p": 7,
+"de": "Fehroog lacht niemanden aus."
+},
+{
+"id": 204,
+"k": 3,
+"p": 7,
+"de": "Während Sie auf dem Sofa saßen und Ihre Vermutungen tippten, haben wir hier Matratzen geschleppt."
+},
+{
+"id": 205,
+"k": 3,
+"p": 7,
+"de": "Wer keine Ahnung hat, sollte vielleicht einmal fünf Minuten schweigen."
+},
+{
+"id": 206,
+"k": 3,
+"p": 7,
+"de": "Und wer keine Inseln mag, darf gern in seinen Bergen bleiben."
+},
+{
+"id": 207,
+"k": 3,
+"p": 8,
+"de": "Nermin gönnte sich höchstens ein Ausrufezeichen im Monat, und auch hier hatte sie keins gebraucht."
+},
+{
+"id": 208,
+"k": 3,
+"p": 8,
+"de": "Trotzdem sah der Text aus, als hätte sie bei jedem Punkt auf den Tisch geschlagen."
+},
+{
+"id": 209,
+"k": 3,
+"p": 9,
+"de": "Der Sachverhalt befindet sich in Prüfung."
+},
+{
+"id": 210,
+"k": 3,
+"p": 9,
+"de": "Nach Abschluss der Prüfung wird zu gegebener Zeit über das Ergebnis informiert."
+},
+{
+"id": 211,
+"k": 3,
+"p": 9,
+"de": "Von Rückfragen bitten wir bis dahin abzusehen."
+},
+{
+"id": 212,
+"k": 3,
+"p": 10,
+"de": "Sie stand auf, trank ein Glas Wasser, las die Kommentare noch einmal und setzte sich wieder hin."
+},
+{
+"id": 213,
+"k": 3,
+"p": 11,
+"de": "Was wir wissen: Im Internet wurde ein „Haus Muschelwind“ im Dünenweg 12 angeboten."
+},
+{
+"id": 214,
+"k": 3,
+"p": 11,
+"de": "Diese Adresse gibt es nicht."
+},
+{
+"id": 215,
+"k": 3,
+"p": 11,
+"de": "Fünf Familien haben bezahlt."
+},
+{
+"id": 216,
+"k": 3,
+"p": 11,
+"de": "Vier schlafen zurzeit in der Schule, eine bei mir."
+},
+{
+"id": 217,
+"k": 3,
+"p": 11,
+"de": "Was wir nicht wissen: wer die Anzeige geschrieben hat, woher die Fotos stammen und ob die Familien ihr Geld zurückbekommen."
+},
+{
+"id": 218,
+"k": 3,
+"p": 11,
+"de": "Was wir heute tun: Wir suchen Betten, sammeln Belege und helfen beim Kontakt mit Bank, Polizei und Portal."
+},
+{
+"id": 219,
+"k": 3,
+"p": 11,
+"de": "So erreichen Sie uns: Das Inselbüro ist heute von 9 bis 18 Uhr besetzt, am Telefon und an der Tür."
+},
+{
+"id": 220,
+"k": 3,
+"p": 11,
+"de": "Wenn Sie selbst gebucht haben, prüfen wir die Adresse Ihres Ferienhauses gern mit Ihnen."
+},
+{
+"id": 221,
+"k": 3,
+"p": 11,
+"de": "Nermin Halilović"
+},
+{
+"id": 222,
+"k": 3,
+"p": 12,
+"de": "Kurz vor acht kam Frau Oyelaran herein, um Büroklammern zurückzubringen."
+},
+{
+"id": 223,
+"k": 3,
+"p": 12,
+"de": "Nermin drehte den Laptop zu ihr."
+},
+{
+"id": 224,
+"k": 3,
+"p": 13,
+"de": "Bei A möchte ich mich entschuldigen, obwohl ich nichts getan habe."
+},
+{
+"id": 225,
+"k": 3,
+"p": 13,
+"de": "Bei B möchte ich fragen, wer gestorben ist."
+},
+{
+"id": 226,
+"k": 3,
+"p": 14,
+"de": "Und bei C?"
+},
+{
+"id": 227,
+"k": 3,
+"p": 15,
+"de": "Bei C weiß ich, wann Sie aufmachen."
+},
+{
+"id": 228,
+"k": 3,
+"p": 16,
+"de": "Um 8.15 Uhr stand C im Netz."
+},
+{
+"id": 229,
+"k": 3,
+"p": 16,
+"de": "Entwurf A druckte Nermin aus, las ihn noch einmal mit großem Genuss und legte ihn in den Schuhkarton, ganz nach unten."
+},
+{
+"id": 230,
+"k": 3,
+"p": 17,
+"de": "Bald änderte sich der Ton."
+},
+{
+"id": 231,
+"k": 3,
+"p": 17,
+"de": "Unter Nermins Text wurde kaum noch geschimpft, dafür wurde gefragt."
+},
+{
+"id": 232,
+"k": 3,
+"p": 17,
+"de": "„Danke, endlich verstehe ich, worum es geht“, schrieb jemand."
+},
+{
+"id": 233,
+"k": 3,
+"p": 17,
+"de": "Elf Leute riefen an und ließen die Adresse ihres Ferienhauses prüfen."
+},
+{
+"id": 234,
+"k": 3,
+"p": 17,
+"de": "Alle elf Häuser standen noch da."
+},
+{
+"id": 235,
+"k": 3,
+"p": 18,
+"de": "Am Nachmittag kam Frau Grabowski, die Sandalen in der Hand, und blieb an der Tür stehen."
+},
+{
+"id": 236,
+"k": 3,
+"p": 19,
+"de": "Ich lösche das nicht."
+},
+{
+"id": 237,
+"k": 3,
+"p": 19,
+"de": "Ich war wirklich so wütend."
+},
+{
+"id": 238,
+"k": 3,
+"p": 20,
+"de": "Das verlangt auch niemand."
+},
+{
+"id": 239,
+"k": 3,
+"p": 20,
+"de": "Sie sind betrogen worden."
+},
+{
+"id": 240,
+"k": 3,
+"p": 21,
+"de": "Aber es stimmt nur zur Hälfte."
+},
+{
+"id": 241,
+"k": 3,
+"p": 21,
+"de": "Haben Sie einen Stuhl für mich?"
+},
+{
+"id": 242,
+"k": 3,
+"p": 22,
+"de": "15.40 Uhr"
+},
+{
+"id": 243,
+"k": 3,
+"p": 22,
+"de": "Nachtrag zu meinem Beitrag: Unser Geld ist weg, das stimmt."
+},
+{
+"id": 244,
+"k": 3,
+"p": 22,
+"de": "Genommen hat es aber nicht Fehroog, sondern jemand, den hier niemand kennt."
+},
+{
+"id": 245,
+"k": 3,
+"p": 22,
+"de": "Ausgelacht hat uns auch keiner."
+},
+{
+"id": 246,
+"k": 3,
+"p": 22,
+"de": "Bitte lesen Sie, was das Inselbüro dazu schreibt."
+},
+{
+"id": 247,
+"k": 3,
+"p": 23,
+"de": "Es hätte ein ruhiger Abend werden können."
+},
+{
+"id": 248,
+"k": 3,
+"p": 23,
+"de": "Um 22.47 Uhr jedoch erschien unter Nermins Text ein neuer Kommentar, diesmal ohne Namen."
+},
+{
+"id": 249,
+"k": 3,
+"p": 24,
+"de": "„Fragt mal nach, wer auf der Insel ein Haus loswerden wollte.“"
+},
+{
+"id": 250,
+"k": 3,
+"p": 25,
+"de": "Nermin las ihn zweimal."
+},
+{
+"id": 251,
+"k": 3,
+"p": 25,
+"de": "Leute vom Festland schrieben „auf dieser Insel“ oder „auf Fehroog“."
+},
+{
+"id": 252,
+"k": 3,
+"p": 25,
+"de": "Nur wer hier lebte, schrieb „die Insel“, als gäbe es keine andere."
+},
+{
+"id": 253,
+"k": 4,
+"p": 0,
+"de": "Während draußen kommentiert wurde, fehlten drinnen Kissen."
+},
+{
+"id": 254,
+"k": 4,
+"p": 0,
+"de": "Diese Geschichte beginnt noch einmal am Samstagabend, als um 18.15 Uhr die letzte Fähre anlegte und Familie Nguyen brachte: drei Personen, eine blaue Mappe, dieselbe Adresse."
+},
+{
+"id": 255,
+"k": 4,
+"p": 0,
+"de": "Damit waren es fünfzehn Menschen und ein Hund."
+},
+{
+"id": 256,
+"k": 4,
+"p": 1,
+"de": "Nach Hause wollte fast niemand."
+},
+{
+"id": 257,
+"k": 4,
+"p": 1,
+"de": "Der Urlaub war genommen, das Geld war weg, anderswo war in der Hochsaison nichts mehr frei, und die Betten auf Fehroog kosteten nichts."
+},
+{
+"id": 258,
+"k": 4,
+"p": 1,
+"de": "Es stellte sich nur die Frage, welche Betten."
+},
+{
+"id": 259,
+"k": 4,
+"p": 2,
+"de": "Samstag, 18.40 Uhr"
+},
+{
+"id": 260,
+"k": 4,
+"p": 2,
+"de": "Heute geht es hier ausnahmsweise nicht um Fähre und Wetter."
+},
+{
+"id": 261,
+"k": 4,
+"p": 2,
+"de": "Fünf Familien haben ein Haus bezahlt, das es nicht gibt, insgesamt fünfzehn Personen und ein Hund."
+},
+{
+"id": 262,
+"k": 4,
+"p": 2,
+"de": "Diese Nacht schlafen sie im Klassenzimmer und bei mir."
+},
+{
+"id": 263,
+"k": 4,
+"p": 2,
+"de": "Ab morgen brauchen wir für rund zwei Wochen Zimmer, möglichst eine Familie pro Haus."
+},
+{
+"id": 264,
+"k": 4,
+"p": 2,
+"de": "Außerdem fehlen schon heute Abend fünfzehn Kissen, Bettwäsche habe ich genug."
+},
+{
+"id": 265,
+"k": 4,
+"p": 2,
+"de": "Bitte schreibt bis Sonntag, 12 Uhr: für wie viele Personen, ab wann, wie lange und unter welcher Bedingung."
+},
+{
+"id": 266,
+"k": 4,
+"p": 2,
+"de": "Auch eine einzelne Nacht hilft."
+},
+{
+"id": 267,
+"k": 4,
+"p": 3,
+"de": "Samstag, 18.42 Uhr"
+},
+{
+"id": 268,
+"k": 4,
+"p": 3,
+"de": "Die Schule ist offen, es sind ja Ferien."
+},
+{
+"id": 269,
+"k": 4,
+"p": 3,
+"de": "Die Stühle passen allerdings nur Siebenjährigen."
+},
+{
+"id": 270,
+"k": 4,
+"p": 3,
+"de": "Liebe Grüße, Rosalie"
+},
+{
+"id": 271,
+"k": 4,
+"p": 4,
+"de": "Kurz vor neun hielt der Elektrokarren vor dem Inselbüro."
+},
+{
+"id": 272,
+"k": 4,
+"p": 4,
+"de": "Elyas, der Decksmann der Fähre, war damit von Tür zu Tür gefahren und verschwand nun fast hinter einem Berg aus geblümten, gestreiften und sehr alten Kissen."
+},
+{
+"id": 273,
+"k": 4,
+"p": 4,
+"de": "Auf einem stand „Goldene Hochzeit“."
+},
+{
+"id": 274,
+"k": 4,
+"p": 4,
+"de": "Nermin zählte fünfzehn."
+},
+{
+"id": 275,
+"k": 4,
+"p": 4,
+"de": "Beim zweiten Mal kam sie auf vierzehn, denn auf dem letzten lag Kasimir und hatte offensichtlich nicht vor, es wieder herzugeben."
+},
+{
+"id": 276,
+"k": 4,
+"p": 5,
+"de": "Am Sonntagmittag, pünktlich zum Ende der Frist, schrieb Nermin alle Antworten auf ein Blatt."
+},
+{
+"id": 277,
+"k": 4,
+"p": 6,
+"de": "Folkert: „Drei Personen, keine Schnarcher.“"
+},
+{
+"id": 278,
+"k": 4,
+"p": 6,
+"de": "Wiebke: „Sonntag: Zimmer frei.“"
+},
+{
+"id": 279,
+"k": 4,
+"p": 6,
+"de": "Hauke: „Kojen auf der ‚Undine‘."
+},
+{
+"id": 280,
+"k": 4,
+"p": 6,
+"de": "Wecken 5.30 Uhr.“"
+},
+{
+"id": 281,
+"k": 4,
+"p": 6,
+"de": "Rosalie: „Das Klassenzimmer, sofern am Ferienende alles wieder an der Wand hängt."
+},
+{
+"id": 282,
+"k": 4,
+"p": 6,
+"de": "Und mein Gästezimmer für zwei."
+},
+{
+"id": 283,
+"k": 4,
+"p": 6,
+"de": "Liebe Grüße“"
+},
+{
+"id": 284,
+"k": 4,
+"p": 6,
+"de": "Herr Hinrichs: „Wer haftet?"
+},
+{
+"id": 285,
+"k": 4,
+"p": 6,
+"de": "Und wer zählt die Handtücher?“"
+},
+{
+"id": 286,
+"k": 4,
+"p": 7,
+"de": "12.10 Uhr"
+},
+{
+"id": 287,
+"k": 4,
+"p": 7,
+"de": "Vielen Dank an alle."
+},
+{
+"id": 288,
+"k": 4,
+"p": 7,
+"de": "Herr Hinrichs, die Handtücher zähle ich selbst."
+},
+{
+"id": 289,
+"k": 4,
+"p": 7,
+"de": "Sie dürfen gern vorbeikommen und mitzählen."
+},
+{
+"id": 290,
+"k": 4,
+"p": 8,
+"de": "Dann verteilte sie Menschen auf Betten, was schwieriger war als umgekehrt."
+},
+{
+"id": 291,
+"k": 4,
+"p": 9,
+"de": "Roth: Klassenzimmer, sofern Kasimir nicht die Landkarten frisst"
+},
+{
+"id": 292,
+"k": 4,
+"p": 9,
+"de": "Grabowski: Pension Windfang bei Wiebke"
+},
+{
+"id": 293,
+"k": 4,
+"p": 9,
+"de": "Oyelaran: Fähre „Undine“ im Hafen, es sei denn, es stürmt"
+},
+{
+"id": 294,
+"k": 4,
+"p": 9,
+"de": "Nguyen: bei Folkert über dem Laden, nach eigener Aussage schnarchfrei"
+},
+{
+"id": 295,
+"k": 4,
+"p": 9,
+"de": "Marchetti: Gästezimmer bei Rosalie, wissen noch nichts davon"
+},
+{
+"id": 296,
+"k": 4,
+"p": 10,
+"de": "Herr Marchetti stand bereits mit gepackter Tasche im Flur."
+},
+{
+"id": 297,
+"k": 4,
+"p": 10,
+"de": "Seine Frau saß auf dem Koffer und schüttelte hinter seinem Rücken den Kopf."
+},
+{
+"id": 298,
+"k": 4,
+"p": 11,
+"de": "Zwei Nächte haben Sie unseretwegen auf dem Sofa geschlafen, Frau Halilović."
+},
+{
+"id": 299,
+"k": 4,
+"p": 11,
+"de": "Meine Frau und ich fahren heute um vier nach Hause."
+},
+{
+"id": 300,
+"k": 4,
+"p": 12,
+"de": "Ihre Frau sieht das offenbar anders."
+},
+{
+"id": 301,
+"k": 4,
+"p": 13,
+"de": "Ich war vierzig Jahre lang Koch und habe immer bezahlt, was ich bekommen habe."
+},
+{
+"id": 302,
+"k": 4,
+"p": 13,
+"de": "Ich lasse mir nichts schenken."
+},
+{
+"id": 303,
+"k": 4,
+"p": 14,
+"de": "Bei mir gibt es auch nichts geschenkt."
+},
+{
+"id": 304,
+"k": 4,
+"p": 14,
+"de": "Ich habe im Ferienprogramm neun Kinder, die abends Hunger haben, und ich kann genau ein Gericht."
+},
+{
+"id": 305,
+"k": 4,
+"p": 15,
+"de": "Welches?"
+},
+{
+"id": 306,
+"k": 4,
+"p": 16,
+"de": "Nudeln."
+},
+{
+"id": 307,
+"k": 4,
+"p": 16,
+"de": "Ohne alles."
+},
+{
+"id": 308,
+"k": 4,
+"p": 17,
+"de": "Herr Marchetti schloss für einen Moment die Augen."
+},
+{
+"id": 309,
+"k": 4,
+"p": 18,
+"de": "Ich schlage Ihnen einen Tausch vor."
+},
+{
+"id": 310,
+"k": 4,
+"p": 18,
+"de": "Ein Bett gegen drei Abende Kochen, unter der Bedingung, dass die Kinder mithelfen dürfen."
+},
+{
+"id": 311,
+"k": 4,
+"p": 19,
+"de": "Einverstanden."
+},
+{
+"id": 312,
+"k": 4,
+"p": 19,
+"de": "Es sei denn, jemand nennt das ein Geschenk."
+},
+{
+"id": 313,
+"k": 4,
+"p": 20,
+"de": "Er gab ihr die Hand, so feierlich, als kauften sie zusammen ein Hotel."
+},
+{
+"id": 314,
+"k": 4,
+"p": 20,
+"de": "Seine Frau hatte den Koffer schon wieder ausgepackt."
+},
+{
+"id": 315,
+"k": 4,
+"p": 21,
+"de": "Hauke: „5.30 Uhr geweckt."
+},
+{
+"id": 316,
+"k": 4,
+"p": 21,
+"de": "Beschwerden: drei.“"
+},
+{
+"id": 317,
+"k": 4,
+"p": 21,
+"de": "Folkert: „Keiner schnarcht."
+},
+{
+"id": 318,
+"k": 4,
+"p": 21,
+"de": "Aber Frau Nguyen hat mein Lager aufgeräumt."
+},
+{
+"id": 319,
+"k": 4,
+"p": 21,
+"de": "Ich finde nichts mehr.“"
+},
+{
+"id": 320,
+"k": 4,
+"p": 21,
+"de": "Rosalie: „Die Landkarten sind noch ganz."
+},
+{
+"id": 321,
+"k": 4,
+"p": 21,
+"de": "Liebe Grüße“"
+},
+{
+"id": 322,
+"k": 4,
+"p": 21,
+"de": "Wiebke: „Alle satt.“"
+},
+{
+"id": 323,
+"k": 4,
+"p": 21,
+"de": "Herr Hinrichs: „Handtücher: 30. Stand: 9.00 Uhr.“"
+},
+{
+"id": 324,
+"k": 4,
+"p": 22,
+"de": "Am Montagabend roch es aus der Schule nach Knoblauch, und alle fünfzehn Gäste waren untergebracht."
+},
+{
+"id": 325,
+"k": 4,
+"p": 22,
+"de": "Nur einer hatte auf den Aufruf nicht reagiert: Enno Matthiesen, der Tischler."
+},
+{
+"id": 326,
+"k": 4,
+"p": 22,
+"de": "Jeder wusste, dass er ein freies Zimmer hatte."
+},
+{
+"id": 327,
+"k": 4,
+"p": 22,
+"de": "Gesehen hatte es seit Jahren niemand, denn Enno redete mit allen nur an der Tür."
+},
+{
+"id": 328,
+"k": 4,
+"p": 23,
+"de": "Montag, 21.05 Uhr"
+},
+{
+"id": 329,
+"k": 4,
+"p": 23,
+"de": "Enno, könntest du notfalls jemanden aufnehmen?"
+},
+{
+"id": 330,
+"k": 4,
+"p": 23,
+"de": "Ein Zimmer würde uns schon helfen, auch ohne Frühstück."
+},
+{
+"id": 331,
+"k": 4,
+"p": 24,
+"de": "Sie wartete eine Stunde lang."
+},
+{
+"id": 332,
+"k": 4,
+"p": 24,
+"de": "Eine Antwort kam nicht."
+},
+{
+"id": 333,
+"k": 4,
+"p": 24,
+"de": "Unter ihrer Nachricht stand, klein und grau, nur ein einziges Wort: „gelesen“."
+},
+{
+"id": 334,
+"k": 5,
+"p": 0,
+"de": "Am Dienstag bauten Frau Oyelarans Söhne am Strand die ganze Insel nach."
+},
+{
+"id": 335,
+"k": 5,
+"p": 0,
+"de": "Seit zwei Tagen wohnten sie auf der Fähre im Hafen, wurden um halb sechs geweckt und kannten Fehroog inzwischen besser als mancher Einheimische."
+},
+{
+"id": 336,
+"k": 5,
+"p": 1,
+"de": "Ein Stück Holz im Osten war der Hafen."
+},
+{
+"id": 337,
+"k": 5,
+"p": 1,
+"de": "In der Mitte stand ein spitzer Stein, die Kirche, und ganz im Westen ein Strohhalm, der Leuchtturm."
+},
+{
+"id": 338,
+"k": 5,
+"p": 1,
+"de": "Alle Ferienhäuser, auch der Dünenweg, waren weiße Muscheln im Norden."
+},
+{
+"id": 339,
+"k": 5,
+"p": 1,
+"de": "Im Süden lag nur eine einzige, schwarze Muschel."
+},
+{
+"id": 340,
+"k": 5,
+"p": 2,
+"de": "„Wenn wir aufwachen, versteckt sich der Leuchtturm hinter der Kirche“, erklärte der Kleinere."
+},
+{
+"id": 341,
+"k": 5,
+"p": 2,
+"de": "„Und vom Dünenweg sieht man ihn rechts.“"
+},
+{
+"id": 342,
+"k": 5,
+"p": 2,
+"de": "Nermin fotografierte die Karte."
+},
+{
+"id": 343,
+"k": 5,
+"p": 2,
+"de": "Sie fotografierte zurzeit grundsätzlich alles."
+},
+{
+"id": 344,
+"k": 5,
+"p": 3,
+"de": "10.20 Uhr"
+},
+{
+"id": 345,
+"k": 5,
+"p": 3,
+"de": "Frau Halilović, bitte kommen Sie in die Schulküche."
+},
+{
+"id": 346,
+"k": 5,
+"p": 3,
+"de": "Ich habe etwas gefunden."
+},
+{
+"id": 347,
+"k": 5,
+"p": 3,
+"de": "Gesucht habe ich eigentlich meine Enkelin."
+},
+{
+"id": 348,
+"k": 5,
+"p": 4,
+"de": "Er saß am Tisch und hielt sein Handy so weit von sich weg, wie es ging."
+},
+{
+"id": 349,
+"k": 5,
+"p": 5,
+"de": "Ich wollte unserer Gastgeberin ein Foto von der Kleinen zeigen."
+},
+{
+"id": 350,
+"k": 5,
+"p": 5,
+"de": "Stattdessen kam das hier."
+},
+{
+"id": 351,
+"k": 5,
+"p": 5,
+"de": "Ich hatte es völlig vergessen."
+},
+{
+"id": 352,
+"k": 5,
+"p": 6,
+"de": "Das ist nicht in Ihrer Mappe."
+},
+{
+"id": 353,
+"k": 5,
+"p": 7,
+"de": "Nein."
+},
+{
+"id": 354,
+"k": 5,
+"p": 7,
+"de": "Meine Frau hat nur ausgedruckt, was mit Geld zu tun hatte."
+},
+{
+"id": 355,
+"k": 5,
+"p": 7,
+"de": "Ich hatte vor der Buchung noch eine Frage."
+},
+{
+"id": 356,
+"k": 5,
+"p": 8,
+"de": "Guten Tag, ich war mein Leben lang Koch und stehe auch im Urlaub gern am Herd."
+},
+{
+"id": 357,
+"k": 5,
+"p": 8,
+"de": "Was sieht man bei Ihnen eigentlich aus dem Küchenfenster?"
+},
+{
+"id": 358,
+"k": 5,
+"p": 8,
+"de": "Meine Frau findet diese Frage komisch, ich finde sie wichtig."
+},
+{
+"id": 359,
+"k": 5,
+"p": 8,
+"de": "Mit freundlichen Grüßen"
+},
+{
+"id": 360,
+"k": 5,
+"p": 9,
+"de": "Lieber Herr Marchetti, was für eine schöne Frage!"
+},
+{
+"id": 361,
+"k": 5,
+"p": 9,
+"de": "So etwas fragen nur besondere Gäste."
+},
+{
+"id": 362,
+"k": 5,
+"p": 9,
+"de": "Anbei finden Sie den Blick aus der Küche, heute Morgen für Sie fotografiert."
+},
+{
+"id": 363,
+"k": 5,
+"p": 9,
+"de": "Nur noch heute frei!"
+},
+{
+"id": 364,
+"k": 5,
+"p": 9,
+"de": "Herzlichst, Ihre Marlene"
+},
+{
+"id": 365,
+"k": 5,
+"p": 10,
+"de": "Keiner der anderen Gäste hatte so ein Bild bekommen, und in der Anzeige fehlte es."
+},
+{
+"id": 366,
+"k": 5,
+"p": 10,
+"de": "Nermin vergrößerte es und schrieb auf, was sie sah."
+},
+{
+"id": 367,
+"k": 5,
+"p": 10,
+"de": "Was sie dachte, ließ sie vorerst weg."
+},
+{
+"id": 368,
+"k": 5,
+"p": 11,
+"de": "Vorn: Fensterbrett"
+},
+{
+"id": 369,
+"k": 5,
+"p": 11,
+"de": "Dahinter: eine Wiese mit Raureif, kein Meer"
+},
+{
+"id": 370,
+"k": 5,
+"p": 11,
+"de": "In der Mitte: ein Kirchturm, eindeutig unserer"
+},
+{
+"id": 371,
+"k": 5,
+"p": 11,
+"de": "Links daneben, weiter entfernt: der Leuchtturm"
+},
+{
+"id": 372,
+"k": 5,
+"p": 11,
+"de": "Nicht zu sehen: Hafen, Dünen, andere Häuser"
+},
+{
+"id": 373,
+"k": 5,
+"p": 12,
+"de": "Das ist unsere Kirche."
+},
+{
+"id": 374,
+"k": 5,
+"p": 12,
+"de": "Folglich steht das Haus doch auf Fehroog."
+},
+{
+"id": 375,
+"k": 5,
+"p": 13,
+"de": "Aber Eis auf der Wiese?"
+},
+{
+"id": 376,
+"k": 5,
+"p": 13,
+"de": "Im Mai?"
+},
+{
+"id": 377,
+"k": 5,
+"p": 14,
+"de": "Das Bild muss im Winter entstanden sein."
+},
+{
+"id": 378,
+"k": 5,
+"p": 14,
+"de": "„Heute Morgen“ war demnach auch gelogen."
+},
+{
+"id": 379,
+"k": 5,
+"p": 15,
+"de": "Sie legte ihr eigenes Handy mit der Muschelkarte neben seines und sah eine Weile von einem Bild zum anderen."
+},
+{
+"id": 380,
+"k": 5,
+"p": 16,
+"de": "Vom Dünenweg, also von Norden: Leuchtturm rechts von der Kirche"
+},
+{
+"id": 381,
+"k": 5,
+"p": 16,
+"de": "Vom Hafen, also von Osten: Leuchtturm hinter der Kirche"
+},
+{
+"id": 382,
+"k": 5,
+"p": 16,
+"de": "Auf dem Foto: Leuchtturm links"
+},
+{
+"id": 383,
+"k": 5,
+"p": 16,
+"de": "Folglich schaut man von Süden."
+},
+{
+"id": 384,
+"k": 5,
+"p": 16,
+"de": "Häuser dort: eins"
+},
+{
+"id": 385,
+"k": 5,
+"p": 17,
+"de": "Und wer wohnt da?"
+},
+{
+"id": 386,
+"k": 5,
+"p": 18,
+"de": "Nermin antwortete nicht."
+},
+{
+"id": 387,
+"k": 5,
+"p": 18,
+"de": "Im Süden stand nur die Tischlerei am alten Steg."
+},
+{
+"id": 388,
+"k": 5,
+"p": 18,
+"de": "Dort wohnte Enno, der den Aufruf gelesen und nicht geantwortet hatte."
+},
+{
+"id": 389,
+"k": 5,
+"p": 18,
+"de": "Dann fiel ihr der Kommentar ohne Namen ein."
+},
+{
+"id": 390,
+"k": 5,
+"p": 19,
+"de": "11.05 Uhr"
+},
+{
+"id": 391,
+"k": 5,
+"p": 19,
+"de": "Folkert, wer wollte auf der Insel ein Haus loswerden?"
+},
+{
+"id": 392,
+"k": 5,
+"p": 20,
+"de": "11.06 Uhr"
+},
+{
+"id": 393,
+"k": 5,
+"p": 20,
+"de": "Ich sag nichts."
+},
+{
+"id": 394,
+"k": 5,
+"p": 21,
+"de": "11.09 Uhr"
+},
+{
+"id": 395,
+"k": 5,
+"p": 21,
+"de": "Bist du noch da?"
+},
+{
+"id": 396,
+"k": 5,
+"p": 22,
+"de": "11.11 Uhr"
+},
+{
+"id": 397,
+"k": 5,
+"p": 22,
+"de": "Komm lieber in den Laden."
+},
+{
+"id": 398,
+"k": 5,
+"p": 22,
+"de": "Das schreibe ich nicht auf."
+},
+{
+"id": 399,
+"k": 5,
+"p": 22,
+"de": "Aufgeschrieben habe ich es schon einmal, das war ein Fehler."
+},
+{
+"id": 400,
+"k": 5,
+"p": 23,
+"de": "Folkert stand hinter der Theke und sortierte Erbsendosen, die schon sortiert waren."
+},
+{
+"id": 401,
+"k": 5,
+"p": 24,
+"de": "Der Kommentar war von mir."
+},
+{
+"id": 402,
+"k": 5,
+"p": 24,
+"de": "Im Winter war auf dem Tablet hier im Vorraum noch eine Seite offen: „Haus auf Fehroog zu verkaufen“."
+},
+{
+"id": 403,
+"k": 5,
+"p": 24,
+"de": "Kein Name, kein Bild."
+},
+{
+"id": 404,
+"k": 5,
+"p": 24,
+"de": "Seitdem frage ich mich, wer das war."
+},
+{
+"id": 405,
+"k": 5,
+"p": 25,
+"de": "Und statt mit mir zu reden, schreibst du so etwas anonym ins Netz?"
+},
+{
+"id": 406,
+"k": 5,
+"p": 26,
+"de": "Ich dachte, anonym ist fast so gut wie nichts sagen."
+},
+{
+"id": 407,
+"k": 5,
+"p": 27,
+"de": "Dann fiel sein Blick auf das Handy in ihrer Hand, auf die Karte und auf die eine schwarze Muschel."
+},
+{
+"id": 408,
+"k": 5,
+"p": 27,
+"de": "Nermin drehte es weg, allerdings eine Sekunde zu spät."
+},
+{
+"id": 409,
+"k": 5,
+"p": 28,
+"de": "Das bleibt unter uns."
+},
+{
+"id": 410,
+"k": 5,
+"p": 28,
+"de": "Ein Foto beweist, wo jemand stand."
+},
+{
+"id": 411,
+"k": 5,
+"p": 28,
+"de": "Es beweist nicht, wer die Anzeige geschrieben hat."
+},
+{
+"id": 412,
+"k": 5,
+"p": 29,
+"de": "Folkert nickte so ernst, dass sie sich sofort Sorgen machte."
+},
+{
+"id": 413,
+"k": 5,
+"p": 30,
+"de": "Am Nachmittag ging Nermin allein nach Süden."
+},
+{
+"id": 414,
+"k": 5,
+"p": 30,
+"de": "Vor Ennos Küchenfenster blieb sie stehen, kehrte dem Haus den Rücken zu und formte mit den Händen einen Rahmen: Wiese, Kirchturm, links der Leuchtturm."
+},
+{
+"id": 415,
+"k": 5,
+"p": 30,
+"de": "Bis auf den Raureif stimmte alles."
+},
+{
+"id": 416,
+"k": 5,
+"p": 31,
+"de": "Als sie sich umdrehte, sah sie hinter der Scheibe ein Geschirrtuch am Fenstergriff hängen, etwas schief."
+},
+{
+"id": 417,
+"k": 5,
+"p": 31,
+"de": "Darunter am Tisch saß Enno und sah sie an."
+},
+{
+"id": 418,
+"k": 6,
+"p": 0,
+"de": "Enno hatte die Tür nicht geöffnet."
+},
+{
+"id": 419,
+"k": 6,
+"p": 0,
+"de": "Nermin hatte dreimal geklopft und schließlich einen Zettel in den Türspalt geklemmt."
+},
+{
+"id": 420,
+"k": 6,
+"p": 1,
+"de": "Enno, ich möchte zuerst mit dir sprechen und erst danach mit den anderen."
+},
+{
+"id": 421,
+"k": 6,
+"p": 1,
+"de": "Ich bin heute bis zehn im Büro."
+},
+{
+"id": 422,
+"k": 6,
+"p": 1,
+"de": "Nermin"
+},
+{
+"id": 423,
+"k": 6,
+"p": 2,
+"de": "Am nächsten Morgen steckte der Zettel noch dort."
+},
+{
+"id": 424,
+"k": 6,
+"p": 2,
+"de": "Dafür war Folkert wach."
+},
+{
+"id": 425,
+"k": 6,
+"p": 3,
+"de": "Mittwoch, 7.40 Uhr"
+},
+{
+"id": 426,
+"k": 6,
+"p": 3,
+"de": "Ich hab nichts gesagt."
+},
+{
+"id": 427,
+"k": 6,
+"p": 4,
+"de": "7.41 Uhr"
+},
+{
+"id": 428,
+"k": 6,
+"p": 4,
+"de": "Zu wem hast du nichts gesagt?"
+},
+{
+"id": 429,
+"k": 6,
+"p": 5,
+"de": "7.43 Uhr"
+},
+{
+"id": 430,
+"k": 6,
+"p": 5,
+"de": "Zu Hauke."
+},
+{
+"id": 431,
+"k": 6,
+"p": 5,
+"de": "Zu Wiebke."
+},
+{
+"id": 432,
+"k": 6,
+"p": 5,
+"de": "Und zu den Leuten, die gestern noch im Laden waren."
+},
+{
+"id": 433,
+"k": 6,
+"p": 6,
+"de": "Mit anderen Worten: Die ganze Insel wusste es."
+},
+{
+"id": 434,
+"k": 6,
+"p": 6,
+"de": "Mittags meldete sich der Vorsitzende des Inselvereins."
+},
+{
+"id": 435,
+"k": 6,
+"p": 7,
+"de": "Mittwoch, 12.00 Uhr"
+},
+{
+"id": 436,
+"k": 6,
+"p": 7,
+"de": "Sehr geehrte Mitglieder, der Verein lädt zu einer außerordentlichen Sitzung ein: heute, 20.30 Uhr, im Inselladen."
+},
+{
+"id": 437,
+"k": 6,
+"p": 7,
+"de": "Einziges Thema sind die Fotos."
+},
+{
+"id": 438,
+"k": 6,
+"p": 7,
+"de": "Um Pünktlichkeit wird gebeten, um Sachlichkeit ebenfalls."
+},
+{
+"id": 439,
+"k": 6,
+"p": 7,
+"de": "Das Protokoll führe ich selbst."
+},
+{
+"id": 440,
+"k": 6,
+"p": 8,
+"de": "12.01 Uhr"
+},
+{
+"id": 441,
+"k": 6,
+"p": 8,
+"de": "Getränke stehen kalt."
+},
+{
+"id": 442,
+"k": 6,
+"p": 8,
+"de": "Mehr sag ich nicht."
+},
+{
+"id": 443,
+"k": 6,
+"p": 9,
+"de": "Um 21 Uhr zeigte das Thermometer im Laden noch 27 Grad."
+},
+{
+"id": 444,
+"k": 6,
+"p": 9,
+"de": "Die Leute saßen auf Klappstühlen und Getränkekisten und fächelten sich mit alten Fahrplänen Luft zu."
+},
+{
+"id": 445,
+"k": 6,
+"p": 9,
+"de": "Enno stand an der offenen Tür, halb drinnen, halb draußen, und hielt sich am Rahmen fest."
+},
+{
+"id": 446,
+"k": 6,
+"p": 10,
+"de": "Sag doch einfach, wie es ist."
+},
+{
+"id": 447,
+"k": 6,
+"p": 10,
+"de": "Sind die Bilder aus deiner Küche?"
+},
+{
+"id": 448,
+"k": 6,
+"p": 11,
+"de": "Mit der Sache habe ich nichts zu tun."
+},
+{
+"id": 449,
+"k": 6,
+"p": 11,
+"de": "Mehr sage ich heute nicht."
+},
+{
+"id": 450,
+"k": 6,
+"p": 12,
+"de": "Er sah dabei Nermin an, nicht Folkert."
+},
+{
+"id": 451,
+"k": 6,
+"p": 12,
+"de": "Dann ging er."
+},
+{
+"id": 452,
+"k": 6,
+"p": 12,
+"de": "Niemand hielt ihn auf, und niemand machte die Tür hinter ihm zu."
+},
+{
+"id": 453,
+"k": 6,
+"p": 13,
+"de": "Bitte haltet zwei Dinge auseinander."
+},
+{
+"id": 454,
+"k": 6,
+"p": 13,
+"de": "Das eine Foto zeigt den Blick aus Ennos Küche."
+},
+{
+"id": 455,
+"k": 6,
+"p": 13,
+"de": "Wer die Anzeige geschrieben hat, sagt es uns nicht."
+},
+{
+"id": 456,
+"k": 6,
+"p": 14,
+"de": "Darüber wurde noch eine gute Stunde diskutiert."
+},
+{
+"id": 457,
+"k": 6,
+"p": 14,
+"de": "Um halb elf klopfte Herr Hinrichs mit dem Stift an ein Glas."
+},
+{
+"id": 458,
+"k": 6,
+"p": 14,
+"de": "Er las jedes Protokoll noch am selben Abend vor, denn er war der Ansicht, dass man Fehler beseitigen müsse, solange alle wach seien."
+},
+{
+"id": 459,
+"k": 6,
+"p": 15,
+"de": "Die Sitzung wurde um 20.30 Uhr ordnungsgemäß eröffnet."
+},
+{
+"id": 460,
+"k": 6,
+"p": 15,
+"de": "Anwesend waren 41 Personen."
+},
+{
+"id": 461,
+"k": 6,
+"p": 15,
+"de": "Herr Matthiesen behauptete, er habe mit der Sache nichts zu tun, und verließ bezeichnenderweise früh den Raum."
+},
+{
+"id": 462,
+"k": 6,
+"p": 15,
+"de": "Frau Halilović legte anschließend überzeugend dar, das Foto zeige zwar den Blick aus seiner Küche, sage aber nichts über die Verfasser der Anzeige aus."
+},
+{
+"id": 463,
+"k": 6,
+"p": 15,
+"de": "Es wurde eine Stunde lang diskutiert, ohne dass ein Ergebnis erzielt wurde."
+},
+{
+"id": 464,
+"k": 6,
+"p": 15,
+"de": "Die Sitzung wurde um 22.15 Uhr geschlossen."
+},
+{
+"id": 465,
+"k": 6,
+"p": 16,
+"de": "Mehrere Leute nickten."
+},
+{
+"id": 466,
+"k": 6,
+"p": 16,
+"de": "Einer klatschte sogar, vermutlich aus Müdigkeit."
+},
+{
+"id": 467,
+"k": 6,
+"p": 17,
+"de": "Gibt es Einwände?"
+},
+{
+"id": 468,
+"k": 6,
+"p": 18,
+"de": "Ja."
+},
+{
+"id": 469,
+"k": 6,
+"p": 18,
+"de": "„Bezeichnenderweise“ heißt: Daran sieht man, was für einer er ist."
+},
+{
+"id": 470,
+"k": 6,
+"p": 18,
+"de": "Das haben wir nicht festgestellt."
+},
+{
+"id": 471,
+"k": 6,
+"p": 18,
+"de": "Das denken Sie."
+},
+{
+"id": 472,
+"k": 6,
+"p": 19,
+"de": "Das denken hier einige."
+},
+{
+"id": 473,
+"k": 6,
+"p": 20,
+"de": "Dann gehört es erst recht nicht hinein."
+},
+{
+"id": 474,
+"k": 6,
+"p": 20,
+"de": "Auch „behauptete“ bitte ich zu ändern."
+},
+{
+"id": 475,
+"k": 6,
+"p": 20,
+"de": "Das klingt, als hätte er gelogen."
+},
+{
+"id": 476,
+"k": 6,
+"p": 20,
+"de": "Und „überzeugend“ muss ebenfalls weg."
+},
+{
+"id": 477,
+"k": 6,
+"p": 21,
+"de": "Aber Frau Halilović, an dieser Stelle kommen Sie doch ausgesprochen gut weg."
+},
+{
+"id": 478,
+"k": 6,
+"p": 22,
+"de": "Es ist mir egal, dass Sie auf meiner Seite sind."
+},
+{
+"id": 479,
+"k": 6,
+"p": 22,
+"de": "Ein Protokoll hat keine."
+},
+{
+"id": 480,
+"k": 6,
+"p": 23,
+"de": "Es wurde so still, dass man den Kühlschrank hörte."
+},
+{
+"id": 481,
+"k": 6,
+"p": 23,
+"de": "Herr Hinrichs nahm die Brille ab, putzte sie lange und setzte sie wieder auf."
+},
+{
+"id": 482,
+"k": 6,
+"p": 23,
+"de": "Er war ein strenger Mann, aber er war auch streng mit sich selbst."
+},
+{
+"id": 483,
+"k": 6,
+"p": 23,
+"de": "Dann strich er drei Stellen durch, jede mit dem Lineal."
+},
+{
+"id": 484,
+"k": 6,
+"p": 24,
+"de": "Herr Matthiesen erklärte, er habe mit der Sache nichts zu tun."
+},
+{
+"id": 485,
+"k": 6,
+"p": 24,
+"de": "Er verließ die Sitzung um 21.10 Uhr."
+},
+{
+"id": 486,
+"k": 6,
+"p": 24,
+"de": "Frau Halilović erläuterte anschließend, das Foto zeige zwar den Blick aus seiner Küche, sage aber nichts über die Verfasser der Anzeige aus."
+},
+{
+"id": 487,
+"k": 6,
+"p": 24,
+"de": "Auf Antrag von Frau Halilović wurden drei Formulierungen geändert."
+},
+{
+"id": 488,
+"k": 6,
+"p": 25,
+"de": "Das liest sich jetzt sehr trocken."
+},
+{
+"id": 489,
+"k": 6,
+"p": 26,
+"de": "Danke."
+},
+{
+"id": 490,
+"k": 6,
+"p": 26,
+"de": "So war es gemeint."
+},
+{
+"id": 491,
+"k": 6,
+"p": 27,
+"de": "Folkert räumte die Klappstühle und die leeren Flaschen weg und sagte zum ersten Mal an diesem Abend wirklich nichts."
+},
+{
+"id": 492,
+"k": 6,
+"p": 28,
+"de": "Als Nermin nach Hause ging, war es immer noch warm."
+},
+{
+"id": 493,
+"k": 6,
+"p": 28,
+"de": "Im Süden brannte ein einzelnes Licht."
+},
+{
+"id": 494,
+"k": 6,
+"p": 28,
+"de": "Sie blieb an der Abzweigung zum alten Steg stehen, minutenlang, und ging dann doch weiter."
+},
+{
+"id": 495,
+"k": 6,
+"p": 28,
+"de": "An diesem Tag hatten genug Leute an Ennos Tür gestanden, wenigstens in Gedanken."
+},
+{
+"id": 496,
+"k": 6,
+"p": 29,
+"de": "Als sie am nächsten Morgen das Büro aufschloss, lag ein Umschlag auf dem Boden."
+},
+{
+"id": 497,
+"k": 6,
+"p": 29,
+"de": "Jemand hatte ihn unter der Tür durchgeschoben."
+},
+{
+"id": 498,
+"k": 6,
+"p": 29,
+"de": "Es stand kein Absender darauf, aber er roch nach frisch gesägtem Holz."
+},
+{
+"id": 499,
+"k": 7,
+"p": 0,
+"de": "Der Brief war mit Bleistift geschrieben, zwei Seiten, ohne ein einziges durchgestrichenes Wort."
+},
+{
+"id": 500,
+"k": 7,
+"p": 0,
+"de": "Es musste also schon mehrere Fassungen gegeben haben."
+},
+{
+"id": 501,
+"k": 7,
+"p": 0,
+"de": "Nermin setzte sich auf die Treppe vor dem Büro und las."
+},
+{
+"id": 502,
+"k": 7,
+"p": 1,
+"de": "Nermin, die Fotos sind meine."
+},
+{
+"id": 503,
+"k": 7,
+"p": 1,
+"de": "Ich habe sie im Januar gemacht, in meiner Küche, auf der Treppe und oben im Schlafzimmer."
+},
+{
+"id": 504,
+"k": 7,
+"p": 1,
+"de": "Sie waren für eine eigene Anzeige bestimmt."
+},
+{
+"id": 505,
+"k": 7,
+"p": 1,
+"de": "Ich wollte das Haus verkaufen und die Insel verlassen."
+},
+{
+"id": 506,
+"k": 7,
+"p": 1,
+"de": "Nach drei Tagen habe ich die Anzeige wieder gelöscht, denn mir war kein Ort eingefallen, an den ich hätte gehen wollen."
+},
+{
+"id": 507,
+"k": 7,
+"p": 1,
+"de": "Erzählt habe ich das niemandem."
+},
+{
+"id": 508,
+"k": 7,
+"p": 2,
+"de": "Sie sah auf."
+},
+{
+"id": 509,
+"k": 7,
+"p": 2,
+"de": "Es war Donnerstag, halb acht, und vom Hafen her tutete die Fähre."
+},
+{
+"id": 510,
+"k": 7,
+"p": 2,
+"de": "Dann drehte sie das Blatt um."
+},
+{
+"id": 511,
+"k": 7,
+"p": 3,
+"de": "Seit letztem Freitag weiß ich, dass jemand die Bilder kopiert hat, denn da hast du sie in die Gruppe gestellt."
+},
+{
+"id": 512,
+"k": 7,
+"p": 3,
+"de": "Mit dem Betrug habe ich zwar nichts zu tun, aber ich habe fast eine Woche lang geschwiegen."
+},
+{
+"id": 513,
+"k": 7,
+"p": 3,
+"de": "Dadurch habt ihr an der falschen Stelle gesucht, und das werfe ich mir vor."
+},
+{
+"id": 514,
+"k": 7,
+"p": 3,
+"de": "Geschwiegen habe ich, nicht weil ich beteiligt bin, sondern weil ich euch dann auch das andere hätte sagen müssen."
+},
+{
+"id": 515,
+"k": 7,
+"p": 3,
+"de": "Mach mit diesem Brief, was du für richtig hältst."
+},
+{
+"id": 516,
+"k": 7,
+"p": 3,
+"de": "Enno"
+},
+{
+"id": 517,
+"k": 7,
+"p": 4,
+"de": "Nermin las beide Seiten zweimal."
+},
+{
+"id": 518,
+"k": 7,
+"p": 4,
+"de": "Beim ersten Mal las sie wie eine Ermittlerin: Januar, drei Tage, letzter Freitag."
+},
+{
+"id": 519,
+"k": 7,
+"p": 4,
+"de": "Beim zweiten Mal blieb sie an einem einzigen Satz hängen."
+},
+{
+"id": 520,
+"k": 7,
+"p": 4,
+"de": "Ihm war kein Ort eingefallen."
+},
+{
+"id": 521,
+"k": 7,
+"p": 4,
+"de": "Sie nahm ihr Handy und suchte alles heraus, was sie Enno seit dem Winter geschrieben hatte."
+},
+{
+"id": 522,
+"k": 7,
+"p": 5,
+"de": "Februar: Die Bürotür klemmt."
+},
+{
+"id": 523,
+"k": 7,
+"p": 5,
+"de": "Kannst du kommen?"
+},
+{
+"id": 524,
+"k": 7,
+"p": 5,
+"de": "März: Danke, die Tür geht wieder."
+},
+{
+"id": 525,
+"k": 7,
+"p": 5,
+"de": "Mai: Wir brauchen zwei Regalbretter."
+},
+{
+"id": 526,
+"k": 7,
+"p": 5,
+"de": "Juli: Könntest du notfalls jemanden aufnehmen?"
+},
+{
+"id": 527,
+"k": 7,
+"p": 6,
+"de": "Alle Nachrichten waren höflich, vollständig und klar."
+},
+{
+"id": 528,
+"k": 7,
+"p": 6,
+"de": "In keiner stand die Frage, wie es ihm ging."
+},
+{
+"id": 529,
+"k": 7,
+"p": 7,
+"de": "Eine Antwort schrieb sie nicht."
+},
+{
+"id": 530,
+"k": 7,
+"p": 7,
+"de": "Kurz vor zehn kochte sie Kaffee, füllte ihn in eine Thermoskanne und lief zum alten Steg."
+},
+{
+"id": 531,
+"k": 7,
+"p": 7,
+"de": "Diesmal ging die Tür auf, bevor sie klopfen konnte."
+},
+{
+"id": 532,
+"k": 7,
+"p": 8,
+"de": "Hast du ihn gelesen?"
+},
+{
+"id": 533,
+"k": 7,
+"p": 9,
+"de": "Zweimal."
+},
+{
+"id": 534,
+"k": 7,
+"p": 9,
+"de": "Ich habe keine Antwort dabei, nur Kaffee."
+},
+{
+"id": 535,
+"k": 7,
+"p": 10,
+"de": "In der Werkstatt lagen Hobelspäne im Sonnenlicht."
+},
+{
+"id": 536,
+"k": 7,
+"p": 10,
+"de": "Enno schob ihr den Hocker hin."
+},
+{
+"id": 537,
+"k": 7,
+"p": 10,
+"de": "Offenbar besaß er nur diesen einen, denn er selbst setzte sich auf eine Kiste und drehte die Tasse lange in den Händen."
+},
+{
+"id": 538,
+"k": 7,
+"p": 11,
+"de": "Im Sommer hört man hier die Gäste, die Möwen, die Säge."
+},
+{
+"id": 539,
+"k": 7,
+"p": 11,
+"de": "Im Winter mache ich abends die Maschine aus, und dann ist es sehr still."
+},
+{
+"id": 540,
+"k": 7,
+"p": 11,
+"de": "Das steht nicht im Brief."
+},
+{
+"id": 541,
+"k": 7,
+"p": 12,
+"de": "Wir haben dich nie gefragt."
+},
+{
+"id": 542,
+"k": 7,
+"p": 13,
+"de": "Ich hätte sowieso „gut“ gesagt."
+},
+{
+"id": 543,
+"k": 7,
+"p": 14,
+"de": "Wahrscheinlich."
+},
+{
+"id": 544,
+"k": 7,
+"p": 14,
+"de": "Fragen hätten wir trotzdem müssen."
+},
+{
+"id": 545,
+"k": 7,
+"p": 15,
+"de": "Darauf sagte er nichts, aber er schenkte ihr nach, obwohl ihre Tasse noch halb voll war."
+},
+{
+"id": 546,
+"k": 7,
+"p": 16,
+"de": "Und was machst du jetzt mit dem Brief?"
+},
+{
+"id": 547,
+"k": 7,
+"p": 17,
+"de": "Nichts, was du nicht willst."
+},
+{
+"id": 548,
+"k": 7,
+"p": 18,
+"de": "Dann lese ich ihn selbst vor."
+},
+{
+"id": 549,
+"k": 7,
+"p": 18,
+"de": "Allen."
+},
+{
+"id": 550,
+"k": 7,
+"p": 19,
+"de": "Er stellte sich ans Fenster, hielt das Handy wie ein rohes Ei und nahm auf."
+},
+{
+"id": 551,
+"k": 7,
+"p": 19,
+"de": "Vor dem Brief sagte er zwei Sätze."
+},
+{
+"id": 552,
+"k": 7,
+"p": 20,
+"de": "Hier ist Enno, und bevor ihr weiter über mich redet, lese ich euch lieber selbst vor, was ich Nermin geschrieben habe."
+},
+{
+"id": 553,
+"k": 7,
+"p": 20,
+"de": "Die Fotos sind meine, die Anzeige ist es nicht, und dass ich nicht früher etwas gesagt habe, tut mir leid."
+},
+{
+"id": 554,
+"k": 7,
+"p": 21,
+"de": "Danach schwieg die Inselgruppe elf Minuten lang."
+},
+{
+"id": 555,
+"k": 7,
+"p": 21,
+"de": "Für Fehroog war das ein Rekord."
+},
+{
+"id": 556,
+"k": 7,
+"p": 22,
+"de": "10.51 Uhr"
+},
+{
+"id": 557,
+"k": 7,
+"p": 22,
+"de": "Ich sag immer, ich sag nichts."
+},
+{
+"id": 558,
+"k": 7,
+"p": 22,
+"de": "Das stimmt nicht."
+},
+{
+"id": 559,
+"k": 7,
+"p": 22,
+"de": "Es tut mir leid, Enno."
+},
+{
+"id": 560,
+"k": 7,
+"p": 23,
+"de": "10.52 Uhr"
+},
+{
+"id": 561,
+"k": 7,
+"p": 23,
+"de": "Komm essen, Enno."
+},
+{
+"id": 562,
+"k": 7,
+"p": 24,
+"de": "10.54 Uhr"
+},
+{
+"id": 563,
+"k": 7,
+"p": 24,
+"de": "Kaffee an Bord."
+},
+{
+"id": 564,
+"k": 7,
+"p": 24,
+"de": "Täglich, 11 Uhr."
+},
+{
+"id": 565,
+"k": 7,
+"p": 24,
+"de": "Kein Anmelden nötig."
+},
+{
+"id": 566,
+"k": 7,
+"p": 25,
+"de": "Enno las alles, legte das Handy mit dem Display nach unten auf die Werkbank und hobelte ein Brett, das längst glatt war."
+},
+{
+"id": 567,
+"k": 7,
+"p": 25,
+"de": "Nermin sah währenddessen sehr genau aus dem Fenster."
+},
+{
+"id": 568,
+"k": 7,
+"p": 26,
+"de": "Eins noch."
+},
+{
+"id": 569,
+"k": 7,
+"p": 26,
+"de": "Die Originaldateien sind auf meinem alten Rechner."
+},
+{
+"id": 570,
+"k": 7,
+"p": 26,
+"de": "Die Kamera schreibt das Datum dazu."
+},
+{
+"id": 571,
+"k": 7,
+"p": 27,
+"de": "Welches Datum?"
+},
+{
+"id": 572,
+"k": 7,
+"p": 28,
+"de": "Vierzehnter Januar."
+},
+{
+"id": 573,
+"k": 7,
+"p": 28,
+"de": "Auch bei dem Bild mit dem Raureif."
+},
+{
+"id": 574,
+"k": 7,
+"p": 29,
+"de": "Nermin stellte die Tasse ab."
+},
+{
+"id": 575,
+"k": 7,
+"p": 29,
+"de": "Die Betrüger hatten behauptet, das Foto sei im Mai entstanden."
+},
+{
+"id": 576,
+"k": 7,
+"p": 29,
+"de": "Nun ließ sich zeigen, dass es gestohlen war."
+},
+{
+"id": 577,
+"k": 7,
+"p": 29,
+"de": "Zum ersten Mal hatte sie einen Beleg, mit dem Polizei und Portal wirklich etwas anfangen konnten."
+},
+{
+"id": 578,
+"k": 8,
+"p": 0,
+"de": "Am Donnerstagabend schickte Nermin eine Pressemitteilung an die Zeitung vom Festland."
+},
+{
+"id": 579,
+"k": 8,
+"p": 0,
+"de": "Enno hatte vorher jeden Satz gelesen und genickt."
+},
+{
+"id": 580,
+"k": 8,
+"p": 1,
+"de": "Betrug mit einem Ferienhaus, das es nicht gibt"
+},
+{
+"id": 581,
+"k": 8,
+"p": 1,
+"de": "Fünf Familien haben im Internet das „Haus Muschelwind“ auf Fehroog gebucht und bezahlt."
+},
+{
+"id": 582,
+"k": 8,
+"p": 1,
+"de": "Die angegebene Adresse existiert nicht."
+},
+{
+"id": 583,
+"k": 8,
+"p": 1,
+"de": "Das Haus wurde nie von Inselbewohnern angeboten."
+},
+{
+"id": 584,
+"k": 8,
+"p": 1,
+"de": "Fotos eines Einwohners wurden ohne sein Wissen verwendet."
+},
+{
+"id": 585,
+"k": 8,
+"p": 1,
+"de": "Die Originale hat er der Polizei zur Verfügung gestellt."
+},
+{
+"id": 586,
+"k": 8,
+"p": 1,
+"de": "Wer die Anzeige verfasst hat, ist nicht bekannt."
+},
+{
+"id": 587,
+"k": 8,
+"p": 1,
+"de": "Fragen beantwortet das Inselbüro."
+},
+{
+"id": 588,
+"k": 8,
+"p": 2,
+"de": "Am Freitag um 10.45 Uhr kam die Zeitung mit der Fähre."
+},
+{
+"id": 589,
+"k": 8,
+"p": 2,
+"de": "Es war so windig, dass Hauke die „Undine“ mit einem Tau festhielt, als wäre sie ein großer Hund."
+},
+{
+"id": 590,
+"k": 8,
+"p": 2,
+"de": "Elyas sprang an Land und hielt Nermin ein Exemplar hin."
+},
+{
+"id": 591,
+"k": 8,
+"p": 3,
+"de": "Seite drei, unten."
+},
+{
+"id": 592,
+"k": 8,
+"p": 3,
+"de": "Kurz ist es ja geworden."
+},
+{
+"id": 593,
+"k": 8,
+"p": 3,
+"de": "Lies es lieber im Sitzen."
+},
+{
+"id": 594,
+"k": 8,
+"p": 4,
+"de": "Ferienhaus-Betrug auf Fehroog"
+},
+{
+"id": 595,
+"k": 8,
+"p": 4,
+"de": "Fotos stammen von Einwohner"
+},
+{
+"id": 596,
+"k": 8,
+"p": 4,
+"de": "Fünf Familien haben für ein Ferienhaus bezahlt, das nicht existiert."
+},
+{
+"id": 597,
+"k": 8,
+"p": 4,
+"de": "Nach Angaben des Inselbüros stammen die Fotos in der Anzeige von einem Einwohner."
+},
+{
+"id": 598,
+"k": 8,
+"p": 4,
+"de": "Wer die Anzeige verfasst hat, ist nicht bekannt."
+},
+{
+"id": 599,
+"k": 8,
+"p": 5,
+"de": "Nermin las die Meldung dreimal."
+},
+{
+"id": 600,
+"k": 8,
+"p": 5,
+"de": "Kein Wort darin war falsch, und trotzdem stimmte sie nicht."
+},
+{
+"id": 601,
+"k": 8,
+"p": 6,
+"de": "Schlechtes Wetter?"
+},
+{
+"id": 602,
+"k": 8,
+"p": 7,
+"de": "Nein."
+},
+{
+"id": 603,
+"k": 8,
+"p": 7,
+"de": "Nur vier Wörter."
+},
+{
+"id": 604,
+"k": 8,
+"p": 8,
+"de": "Reicht manchmal."
+},
+{
+"id": 605,
+"k": 8,
+"p": 9,
+"de": "Einen Namen nannte die Zeitung nicht."
+},
+{
+"id": 606,
+"k": 8,
+"p": 9,
+"de": "Aber seit der Sitzung stand er im Netz, irgendwo zwischen den vielen Kommentaren, und wer suchte, der fand ihn."
+},
+{
+"id": 607,
+"k": 8,
+"p": 10,
+"de": "„Also doch einer aus dem Dorf!“"
+},
+{
+"id": 608,
+"k": 8,
+"p": 10,
+"de": "„Der Tischler, oder?"
+},
+{
+"id": 609,
+"k": 8,
+"p": 10,
+"de": "Das war mir gleich klar.“"
+},
+{
+"id": 610,
+"k": 8,
+"p": 10,
+"de": "„Fotos lügen nicht."
+},
+{
+"id": 611,
+"k": 8,
+"p": 10,
+"de": "Und jetzt steht es sogar in der Zeitung.“"
+},
+{
+"id": 612,
+"k": 8,
+"p": 11,
+"de": "11.20 Uhr"
+},
+{
+"id": 613,
+"k": 8,
+"p": 11,
+"de": "Vierzehn Nachrichten seit dem Frühstück."
+},
+{
+"id": 614,
+"k": 8,
+"p": 11,
+"de": "Ein Herr schreibt, er sei noch nie auf einer Insel gewesen und wisse jetzt auch, warum."
+},
+{
+"id": 615,
+"k": 8,
+"p": 11,
+"de": "Die anderen sind weniger lustig."
+},
+{
+"id": 616,
+"k": 8,
+"p": 12,
+"de": "11.21 Uhr"
+},
+{
+"id": 617,
+"k": 8,
+"p": 12,
+"de": "Antworte bitte keinem, aber lösch nichts."
+},
+{
+"id": 618,
+"k": 8,
+"p": 12,
+"de": "Ich kümmere mich darum."
+},
+{
+"id": 619,
+"k": 8,
+"p": 13,
+"de": "Im Büro schrieb sie sich drei wütende Sätze auf die Hand, wusch sie wieder ab und rief erst dann in der Redaktion an."
+},
+{
+"id": 620,
+"k": 8,
+"p": 14,
+"de": "Lokales, Voigt."
+},
+{
+"id": 621,
+"k": 8,
+"p": 15,
+"de": "Guten Tag, Herr Voigt, hier ist Nermin Halilović vom Inselbüro auf Fehroog."
+},
+{
+"id": 622,
+"k": 8,
+"p": 15,
+"de": "Ich möchte Ihnen nichts vorwerfen."
+},
+{
+"id": 623,
+"k": 8,
+"p": 15,
+"de": "Ich möchte Ihnen nur zwei Sätze vorlesen."
+},
+{
+"id": 624,
+"k": 8,
+"p": 16,
+"de": "Bitte."
+},
+{
+"id": 625,
+"k": 8,
+"p": 17,
+"de": "Der erste ist meiner: „Fotos eines Einwohners wurden ohne sein Wissen verwendet.“"
+},
+{
+"id": 626,
+"k": 8,
+"p": 17,
+"de": "Der zweite ist Ihrer: „Fotos stammen von Einwohner.“"
+},
+{
+"id": 627,
+"k": 8,
+"p": 18,
+"de": "Es folgte eine Pause."
+},
+{
+"id": 628,
+"k": 8,
+"p": 18,
+"de": "Man hörte, wie jemand einen Stuhl an den Tisch zog."
+},
+{
+"id": 629,
+"k": 8,
+"p": 19,
+"de": "Ach so."
+},
+{
+"id": 630,
+"k": 8,
+"p": 20,
+"de": "Ja."
+},
+{
+"id": 631,
+"k": 8,
+"p": 21,
+"de": "Ich hatte genau elf Zeilen, da musste ich kürzen."
+},
+{
+"id": 632,
+"k": 8,
+"p": 22,
+"de": "Das verstehe ich."
+},
+{
+"id": 633,
+"k": 8,
+"p": 22,
+"de": "Weggefallen ist leider der Teil, der den Mann schützt."
+},
+{
+"id": 634,
+"k": 8,
+"p": 23,
+"de": "Online ändere ich es sofort, gedruckt wird es morgen."
+},
+{
+"id": 635,
+"k": 8,
+"p": 23,
+"de": "Schicken Sie mir einen Vorschlag?"
+},
+{
+"id": 636,
+"k": 8,
+"p": 23,
+"de": "Aber bitte nur vier Wörter."
+},
+{
+"id": 637,
+"k": 8,
+"p": 23,
+"de": "Mehr Platz habe ich in der Überschrift nicht."
+},
+{
+"id": 638,
+"k": 8,
+"p": 24,
+"de": "Sehr geehrter Herr Voigt,"
+},
+{
+"id": 639,
+"k": 8,
+"p": 24,
+"de": "vielen Dank für das Gespräch."
+},
+{
+"id": 640,
+"k": 8,
+"p": 24,
+"de": "Es geht um die Überschrift auf Seite drei."
+},
+{
+"id": 641,
+"k": 8,
+"p": 24,
+"de": "Sie ist nicht falsch, aber missverständlich: Man könnte meinen, der Einwohner habe die Anzeige selbst verfasst."
+},
+{
+"id": 642,
+"k": 8,
+"p": 24,
+"de": "Mein Vorschlag lautet: „Betrüger kopierten fremde Fotos“."
+},
+{
+"id": 643,
+"k": 8,
+"p": 24,
+"de": "Mit freundlichen Grüßen"
+},
+{
+"id": 644,
+"k": 8,
+"p": 24,
+"de": "Nermin Halilović"
+},
+{
+"id": 645,
+"k": 8,
+"p": 25,
+"de": "14.30 Uhr"
+},
+{
+"id": 646,
+"k": 8,
+"p": 25,
+"de": "Online ist es geändert."
+},
+{
+"id": 647,
+"k": 8,
+"p": 25,
+"de": "Vier Wörter, ich habe nachgezählt."
+},
+{
+"id": 648,
+"k": 8,
+"p": 25,
+"de": "Bitte sagen Sie dem Mann, dass es mir leidtut."
+},
+{
+"id": 649,
+"k": 8,
+"p": 25,
+"de": "Beim Kürzen habe ich nur auf die Länge geachtet."
+},
+{
+"id": 650,
+"k": 8,
+"p": 26,
+"de": "14.32 Uhr"
+},
+{
+"id": 651,
+"k": 8,
+"p": 26,
+"de": "Danke, das richte ich ihm aus."
+},
+{
+"id": 652,
+"k": 8,
+"p": 27,
+"de": "18.40 Uhr"
+},
+{
+"id": 653,
+"k": 8,
+"p": 27,
+"de": "Es wird ruhiger."
+},
+{
+"id": 654,
+"k": 8,
+"p": 27,
+"de": "Der Herr, der keine Inseln mag, hat noch einmal geschrieben."
+},
+{
+"id": 655,
+"k": 8,
+"p": 27,
+"de": "Er fragt, was bei mir ein Regal kostet."
+},
+{
+"id": 656,
+"k": 8,
+"p": 28,
+"de": "Am Samstag brachte Elyas die gedruckte Zeitung ins Büro."
+},
+{
+"id": 657,
+"k": 8,
+"p": 28,
+"de": "Diesmal musste Nermin länger suchen."
+},
+{
+"id": 658,
+"k": 8,
+"p": 29,
+"de": "Richtigstellung: In unserer Meldung über Fehroog konnte der Eindruck entstehen, ein Einwohner sei an dem Betrug beteiligt."
+},
+{
+"id": 659,
+"k": 8,
+"p": 29,
+"de": "Das ist nicht der Fall."
+},
+{
+"id": 660,
+"k": 8,
+"p": 29,
+"de": "Unbekannte haben seine Fotos ohne sein Wissen verwendet."
+},
+{
+"id": 661,
+"k": 8,
+"p": 29,
+"de": "Wir bitten um Entschuldigung."
+},
+{
+"id": 662,
+"k": 8,
+"p": 30,
+"de": "Die Richtigstellung stand zwischen dem Wetterbericht und einer Werbung für Gartenstühle und war halb so groß wie die Meldung."
+},
+{
+"id": 663,
+"k": 8,
+"p": 30,
+"de": "Nermin schnitt sie aus, sehr gerade, und legte sie in den Schuhkarton."
+},
+{
+"id": 664,
+"k": 8,
+"p": 30,
+"de": "Enno bekam an diesem Tag nur noch zwei Nachrichten."
+},
+{
+"id": 665,
+"k": 8,
+"p": 30,
+"de": "In einer davon entschuldigte sich jemand."
+},
+{
+"id": 666,
+"k": 8,
+"p": 31,
+"de": "Am Abend, als Nermin gerade das Licht ausmachen wollte, brummte ihr Handy noch einmal."
+},
+{
+"id": 667,
+"k": 8,
+"p": 32,
+"de": "Samstag, 19.10 Uhr"
+},
+{
+"id": 668,
+"k": 8,
+"p": 32,
+"de": "Ich habe heute eine Anzeige gelesen, die mir bekannt vorkam."
+},
+{
+"id": 669,
+"k": 8,
+"p": 32,
+"de": "Andere Insel, anderes Haus."
+},
+{
+"id": 670,
+"k": 8,
+"p": 32,
+"de": "Schauen Sie mal?"
+},
+{
+"id": 671,
+"k": 9,
+"p": 0,
+"de": "Die Anzeige war zurück."
+},
+{
+"id": 672,
+"k": 9,
+"p": 0,
+"de": "Das Haus hieß jetzt „Haus Dünenlied“, lag auf einer anderen Insel und gehörte angeblich einer Frau, die sich Carlotta nannte."
+},
+{
+"id": 673,
+"k": 9,
+"p": 0,
+"de": "Auch die Fotos waren neu."
+},
+{
+"id": 674,
+"k": 9,
+"p": 0,
+"de": "Am Montagmorgen druckte Nermin die Seite aus, und Frau Oyelaran, deren Urlaub immer mehr einer Arbeitsstelle glich, holte die alte Anzeige aus dem Schuhkarton."
+},
+{
+"id": 675,
+"k": 9,
+"p": 1,
+"de": "Bitte nebeneinander."
+},
+{
+"id": 676,
+"k": 9,
+"p": 1,
+"de": "Vergleichen kann man nur, was nebeneinanderliegt."
+},
+{
+"id": 677,
+"k": 9,
+"p": 2,
+"de": "79 Euro pro Nacht, auch in der Hauptsaison"
+},
+{
+"id": 678,
+"k": 9,
+"p": 2,
+"de": "Ruhige Lage mit traumhaftem Meerblick"
+},
+{
+"id": 679,
+"k": 9,
+"p": 2,
+"de": "Küche, Holztreppe, Schlafzimmer, Hund willkommen"
+},
+{
+"id": 680,
+"k": 9,
+"p": 2,
+"de": "Lassen Sie den Alltag hinter sich."
+},
+{
+"id": 681,
+"k": 9,
+"p": 2,
+"de": "Hier dürfen sogar Ihre Sorgen ausschlafen."
+},
+{
+"id": 682,
+"k": 9,
+"p": 3,
+"de": "84 Euro pro Nacht, nur noch heute frei"
+},
+{
+"id": 683,
+"k": 9,
+"p": 3,
+"de": "Direkt am Strand, herrlicher Meerblick"
+},
+{
+"id": 684,
+"k": 9,
+"p": 3,
+"de": "Kamin, helle Küche, zwei Schlafzimmer"
+},
+{
+"id": 685,
+"k": 9,
+"p": 3,
+"de": "Kommen Sie an und atmen Sie durch."
+},
+{
+"id": 686,
+"k": 9,
+"p": 3,
+"de": "Hier dürfen sogar Ihre Sorgen ausschlafen."
+},
+{
+"id": 687,
+"k": 9,
+"p": 4,
+"de": "Herr Roth beugte sich über den Tisch."
+},
+{
+"id": 688,
+"k": 9,
+"p": 4,
+"de": "Er las langsam, Zeile für Zeile, so wie er sonst Verträge las."
+},
+{
+"id": 689,
+"k": 9,
+"p": 5,
+"de": "Beide sind auffällig billig."
+},
+{
+"id": 690,
+"k": 9,
+"p": 5,
+"de": "Und Meerblick haben sie auch beide."
+},
+{
+"id": 691,
+"k": 9,
+"p": 6,
+"de": "Gleich lang sind die Texte ebenfalls."
+},
+{
+"id": 692,
+"k": 9,
+"p": 6,
+"de": "Das beweist aber noch nichts."
+},
+{
+"id": 693,
+"k": 9,
+"p": 7,
+"de": "Nermin holte sich Hilfe bei dem Mann, der die neue Anzeige entdeckt hatte."
+},
+{
+"id": 694,
+"k": 9,
+"p": 8,
+"de": "9.50 Uhr"
+},
+{
+"id": 695,
+"k": 9,
+"p": 8,
+"de": "Herr Voigt, darf ich raten, woran Sie es gemerkt haben?"
+},
+{
+"id": 696,
+"k": 9,
+"p": 9,
+"de": "9.52 Uhr"
+},
+{
+"id": 697,
+"k": 9,
+"p": 9,
+"de": "Gern."
+},
+{
+"id": 698,
+"k": 9,
+"p": 9,
+"de": "Die alte Anzeige hatte ich ja für unsere Meldung gelesen."
+},
+{
+"id": 699,
+"k": 9,
+"p": 9,
+"de": "Kleiner Hinweis: Ich lese beruflich den ganzen Tag schlechte Texte."
+},
+{
+"id": 700,
+"k": 9,
+"p": 9,
+"de": "Dieser hier war fast schön."
+},
+{
+"id": 701,
+"k": 9,
+"p": 10,
+"de": "Meerblick hat an der Küste jede zweite Anzeige, und billig sind viele."
+},
+{
+"id": 702,
+"k": 9,
+"p": 10,
+"de": "Aber wie oft haben Sie schon von ausschlafenden Sorgen gelesen?"
+},
+{
+"id": 703,
+"k": 9,
+"p": 11,
+"de": "Nur bei Annika."
+},
+{
+"id": 704,
+"k": 9,
+"p": 11,
+"de": "Ich fand den Satz damals sehr schön."
+},
+{
+"id": 705,
+"k": 9,
+"p": 12,
+"de": "Er sagte es leise, und niemand lachte."
+},
+{
+"id": 706,
+"k": 9,
+"p": 12,
+"de": "Nermin nahm einen Stift und unterstrich den Satz, zuerst auf dem alten Blatt und dann auf dem neuen."
+},
+{
+"id": 707,
+"k": 9,
+"p": 13,
+"de": "Sehr geehrte Damen und Herren,"
+},
+{
+"id": 708,
+"k": 9,
+"p": 13,
+"de": "die Anzeige „Haus Dünenlied“ enthält wörtlich denselben ungewöhnlichen Satz wie die Betrugsanzeige „Haus Muschelwind“."
+},
+{
+"id": 709,
+"k": 9,
+"p": 13,
+"de": "Beide Texte finden Sie im Anhang."
+},
+{
+"id": 710,
+"k": 9,
+"p": 13,
+"de": "Bitte prüfen und sperren Sie die neue Anzeige umgehend."
+},
+{
+"id": 711,
+"k": 9,
+"p": 13,
+"de": "Die Polizei ist informiert."
+},
+{
+"id": 712,
+"k": 9,
+"p": 13,
+"de": "Mit freundlichen Grüßen"
+},
+{
+"id": 713,
+"k": 9,
+"p": 13,
+"de": "Nermin Halilović"
+},
+{
+"id": 714,
+"k": 9,
+"p": 14,
+"de": "Das reicht aber nicht."
+},
+{
+"id": 715,
+"k": 9,
+"p": 14,
+"de": "Morgen heißt es dann „Haus Seestern“."
+},
+{
+"id": 716,
+"k": 9,
+"p": 15,
+"de": "Dann schreiben wir etwas, das die Leute vorher lesen."
+},
+{
+"id": 717,
+"k": 9,
+"p": 15,
+"de": "Und zwar so, dass es jeder versteht."
+},
+{
+"id": 718,
+"k": 9,
+"p": 16,
+"de": "Mittags stand ein langer Tisch im Schatten vor dem Büro."
+},
+{
+"id": 719,
+"k": 9,
+"p": 16,
+"de": "Alle Familien arbeiteten mit."
+},
+{
+"id": 720,
+"k": 9,
+"p": 16,
+"de": "Herr Roth strich jedes Fremdwort: Aus einer „Transaktion“ wurde eine Zahlung."
+},
+{
+"id": 721,
+"k": 9,
+"p": 16,
+"de": "Frau Oyelaran strich alles, was nicht belegt war."
+},
+{
+"id": 722,
+"k": 9,
+"p": 16,
+"de": "Der jüngere Sohn der Roths war der Prüfer."
+},
+{
+"id": 723,
+"k": 9,
+"p": 16,
+"de": "Verstand er einen Satz nicht, so flog der Satz hinaus."
+},
+{
+"id": 724,
+"k": 9,
+"p": 17,
+"de": "Nermins erster Titel lautete „Hinweise zur Vermeidung betrügerischer Ferienhausangebote“."
+},
+{
+"id": 725,
+"k": 9,
+"p": 17,
+"de": "Der Junge legte den Kopf auf den Tisch und schnarchte."
+},
+{
+"id": 726,
+"k": 9,
+"p": 17,
+"de": "Um vier Uhr war der Text fertig, und diesmal blieb der Kopf oben."
+},
+{
+"id": 727,
+"k": 9,
+"p": 18,
+"de": "Woran erkenne ich eine falsche Anzeige?"
+},
+{
+"id": 728,
+"k": 9,
+"p": 18,
+"de": "Fehlt die Telefonnummer, seien Sie vorsichtig."
+},
+{
+"id": 729,
+"k": 9,
+"p": 18,
+"de": "Das gilt auch, wenn das Haus sehr billig und mitten in der Hauptsaison plötzlich frei ist."
+},
+{
+"id": 730,
+"k": 9,
+"p": 18,
+"de": "Was prüfe ich vor der Buchung?"
+},
+{
+"id": 731,
+"k": 9,
+"p": 18,
+"de": "Suchen Sie die Adresse auf einer Karte."
+},
+{
+"id": 732,
+"k": 9,
+"p": 18,
+"de": "Rufen Sie dann den Menschen an, der das Haus vermietet."
+},
+{
+"id": 733,
+"k": 9,
+"p": 18,
+"de": "Was tue ich, wenn jemand nicht über das Portal schreiben will?"
+},
+{
+"id": 734,
+"k": 9,
+"p": 18,
+"de": "Bleiben Sie beim Portal, auch beim Bezahlen."
+},
+{
+"id": 735,
+"k": 9,
+"p": 18,
+"de": "Macht jemand Druck, buchen Sie nicht."
+},
+{
+"id": 736,
+"k": 9,
+"p": 19,
+"de": "Ich habe schon bezahlt."
+},
+{
+"id": 737,
+"k": 9,
+"p": 19,
+"de": "Was jetzt?"
+},
+{
+"id": 738,
+"k": 9,
+"p": 19,
+"de": "Rufen Sie sofort Ihre Bank an."
+},
+{
+"id": 739,
+"k": 9,
+"p": 19,
+"de": "Heben Sie alle E-Mails und Belege auf."
+},
+{
+"id": 740,
+"k": 9,
+"p": 19,
+"de": "Erstatten Sie Anzeige bei der Polizei, das geht auch online, und informieren Sie das Portal."
+},
+{
+"id": 741,
+"k": 9,
+"p": 19,
+"de": "Bekomme ich mein Geld zurück?"
+},
+{
+"id": 742,
+"k": 9,
+"p": 19,
+"de": "Das kann Ihnen niemand versprechen."
+},
+{
+"id": 743,
+"k": 9,
+"p": 19,
+"de": "Je schneller Sie handeln, desto besser."
+},
+{
+"id": 744,
+"k": 9,
+"p": 19,
+"de": "Und: Schämen Sie sich nicht."
+},
+{
+"id": 745,
+"k": 9,
+"p": 19,
+"de": "Es passiert auch Leuten, die beruflich Verträge lesen."
+},
+{
+"id": 746,
+"k": 9,
+"p": 20,
+"de": "Den letzten Satz hatte Herr Roth selbst geschrieben."
+},
+{
+"id": 747,
+"k": 9,
+"p": 20,
+"de": "Bis zum Abend baten drei andere Inseln um den Text."
+},
+{
+"id": 748,
+"k": 9,
+"p": 20,
+"de": "Eine wollte außerdem wissen, ob der Prüfer auch verreise."
+},
+{
+"id": 749,
+"k": 9,
+"p": 21,
+"de": "Um 18.20 Uhr kam eine Antwort vom Portal, zwei Zeilen lang: Die Anzeige „Haus Dünenlied“ sei gesperrt worden."
+},
+{
+"id": 750,
+"k": 9,
+"p": 21,
+"de": "Frau Oyelaran klatschte einmal in die Hände, so wie andere einen Ordner schließen."
+},
+{
+"id": 751,
+"k": 9,
+"p": 21,
+"de": "Ob es die letzte Anzeige gewesen war, wusste niemand."
+},
+{
+"id": 752,
+"k": 9,
+"p": 21,
+"de": "Nermin legte den Ausdruck zu den anderen Papieren."
+},
+{
+"id": 753,
+"k": 9,
+"p": 21,
+"de": "Sie nahm auch den Deckel des Schuhkartons in die Hand, betrachtete ihn eine Weile und stellte ihn dann neben das Regal."
+},
+{
+"id": 754,
+"k": 9,
+"p": 21,
+"de": "Der Karton blieb offen."
+},
+{
+"id": 755,
+"k": 10,
+"p": 0,
+"de": "Gut zwei Wochen nach der ersten blauen Mappe standen an einem Samstag vor dem Inselbüro wieder Koffer, Mappen und ein Hund."
+},
+{
+"id": 756,
+"k": 10,
+"p": 0,
+"de": "Es war der Tag der Abreise."
+},
+{
+"id": 757,
+"k": 10,
+"p": 0,
+"de": "Als Nermin morgens am Hafen vorbeikam, blieb sie vor Haukes Tafel stehen."
+},
+{
+"id": 758,
+"k": 10,
+"p": 1,
+"de": "Wind: 3 aus West"
+},
+{
+"id": 759,
+"k": 10,
+"p": 1,
+"de": "Fähre 7.30 Uhr: ja"
+},
+{
+"id": 760,
+"k": 10,
+"p": 1,
+"de": "Fähre 16.00 Uhr: ja, leider"
+},
+{
+"id": 761,
+"k": 10,
+"p": 1,
+"de": "Fragen: nein"
+},
+{
+"id": 762,
+"k": 10,
+"p": 2,
+"de": "Im Büro wartete Post."
+},
+{
+"id": 763,
+"k": 10,
+"p": 3,
+"de": "Sehr geehrte Frau Halilović,"
+},
+{
+"id": 764,
+"k": 10,
+"p": 3,
+"de": "wir bestätigen den Eingang der fünf Anzeigen sowie der Bilddateien von Herrn Matthiesen."
+},
+{
+"id": 765,
+"k": 10,
+"p": 3,
+"de": "Weitere Auskünfte können wir derzeit leider nicht geben."
+},
+{
+"id": 766,
+"k": 10,
+"p": 3,
+"de": "Mit freundlichen Grüßen"
+},
+{
+"id": 767,
+"k": 10,
+"p": 4,
+"de": "Das passt zu meiner Abschlussrechnung."
+},
+{
+"id": 768,
+"k": 10,
+"p": 4,
+"de": "Ich bin gestern Abend fertig geworden."
+},
+{
+"id": 769,
+"k": 10,
+"p": 5,
+"de": "Bezahlt: fünfmal die volle Miete für ein Haus"
+},
+{
+"id": 770,
+"k": 10,
+"p": 5,
+"de": "Erhalten: kein Haus, aber fünfzehn Betten und ein Schiff"
+},
+{
+"id": 771,
+"k": 10,
+"p": 5,
+"de": "Antwort der Polizei: Eingang bestätigt"
+},
+{
+"id": 772,
+"k": 10,
+"p": 5,
+"de": "Antwort der Banken: fünf von fünf Familien warten noch"
+},
+{
+"id": 773,
+"k": 10,
+"p": 5,
+"de": "Urlaubstage, an denen ich nicht gearbeitet habe: zwei"
+},
+{
+"id": 774,
+"k": 10,
+"p": 5,
+"de": "Nicht zu erklären: Laut Herrn Hinrichs fehlt ein Handtuch."
+},
+{
+"id": 775,
+"k": 10,
+"p": 6,
+"de": "Ich hätte Ihnen gern etwas Besseres mitgegeben."
+},
+{
+"id": 776,
+"k": 10,
+"p": 7,
+"de": "Sie haben von Anfang an gesagt, dass Sie es nicht wissen."
+},
+{
+"id": 777,
+"k": 10,
+"p": 7,
+"de": "Das war mir lieber als jede herzliche Annika."
+},
+{
+"id": 778,
+"k": 10,
+"p": 8,
+"de": "Dann schob sie Nermin das Gästebuch hin."
+},
+{
+"id": 779,
+"k": 10,
+"p": 8,
+"de": "Darin erkannte man fünf Handschriften und einen Pfotenabdruck."
+},
+{
+"id": 780,
+"k": 10,
+"p": 9,
+"de": "Haus Muschelwind, fünf Sterne."
+},
+{
+"id": 781,
+"k": 10,
+"p": 9,
+"de": "Das Haus war nicht vorhanden, das aber zuverlässig."
+},
+{
+"id": 782,
+"k": 10,
+"p": 9,
+"de": "Kein Fenster klemmte."
+},
+{
+"id": 783,
+"k": 10,
+"p": 9,
+"de": "Das Frühstück fand in vier fremden Küchen statt."
+},
+{
+"id": 784,
+"k": 10,
+"p": 9,
+"de": "Wir kommen wieder."
+},
+{
+"id": 785,
+"k": 10,
+"p": 10,
+"de": "Danach musste Nermin sehr lange Handtücher zählen, mit dem Rücken zum Raum."
+},
+{
+"id": 786,
+"k": 10,
+"p": 11,
+"de": "Enno hatte alle eingeladen: um zwölf bei Nummer 12, bitte ohne Koffer."
+},
+{
+"id": 787,
+"k": 10,
+"p": 11,
+"de": "Den Grund verriet er nicht."
+},
+{
+"id": 788,
+"k": 10,
+"p": 11,
+"de": "Sie gingen denselben Weg wie am ersten Tag, vorbei an den Rosen, an den Fahrrädern, an Nummer 9. Dahinter begann der Sand."
+},
+{
+"id": 789,
+"k": 10,
+"p": 11,
+"de": "Aber dort, wo die 12 gewesen wäre, stand jetzt eine Bank aus hellem Holz."
+},
+{
+"id": 790,
+"k": 10,
+"p": 12,
+"de": "Nermin kannte sie bereits."
+},
+{
+"id": 791,
+"k": 10,
+"p": 12,
+"de": "Am Abend zuvor hatte Enno sie mit dem Handwagen hergebracht, und die beiden hatten probeweise darauf gesessen, mit so viel Abstand, dass noch ein Hund dazwischengepasst hätte."
+},
+{
+"id": 792,
+"k": 10,
+"p": 12,
+"de": "Weit draußen fuhr die Fähre vorbei, klein wie ein Spielzeug."
+},
+{
+"id": 793,
+"k": 10,
+"p": 12,
+"de": "Viel gesagt hatten sie nicht."
+},
+{
+"id": 794,
+"k": 10,
+"p": 12,
+"de": "Es war trotzdem nicht still gewesen."
+},
+{
+"id": 795,
+"k": 10,
+"p": 13,
+"de": "„Das ist jetzt aber wirklich ein sehr kleines Haus“, sagte der jüngere Sohn der Roths."
+},
+{
+"id": 796,
+"k": 10,
+"p": 14,
+"de": "Ist diese Bank eigentlich genehmigt?"
+},
+{
+"id": 797,
+"k": 10,
+"p": 15,
+"de": "Alle sahen Enno an, der seine Schuhe betrachtete."
+},
+{
+"id": 798,
+"k": 10,
+"p": 15,
+"de": "Hauke, der ganz hinten gestanden hatte, ging nach vorn und setzte sich."
+},
+{
+"id": 799,
+"k": 10,
+"p": 16,
+"de": "Trägt."
+},
+{
+"id": 800,
+"k": 10,
+"p": 17,
+"de": "Herr Hinrichs zog sein Notizbuch aus der Weste."
+},
+{
+"id": 801,
+"k": 10,
+"p": 17,
+"de": "Er hatte dazugelernt."
+},
+{
+"id": 802,
+"k": 10,
+"p": 18,
+"de": "12.00 Uhr: Alle sind anwesend."
+},
+{
+"id": 803,
+"k": 10,
+"p": 18,
+"de": "12.10 Uhr: Auf der Bank wurde Platz genommen."
+},
+{
+"id": 804,
+"k": 10,
+"p": 18,
+"de": "12.11 Uhr: Sie hält, auch mit Kapitän."
+},
+{
+"id": 805,
+"k": 10,
+"p": 18,
+"de": "Wertung: keine"
+},
+{
+"id": 806,
+"k": 10,
+"p": 19,
+"de": "Das ist die erste Bank in dieser Angelegenheit, die uns nicht warten lässt."
+},
+{
+"id": 807,
+"k": 10,
+"p": 20,
+"de": "Um halb vier gab Herr Roth im Inselbüro den Schlüssel zum Klassenzimmer ab."
+},
+{
+"id": 808,
+"k": 10,
+"p": 20,
+"de": "Draußen rief seine Familie, aber er blieb noch stehen."
+},
+{
+"id": 809,
+"k": 10,
+"p": 21,
+"de": "Was behalten Sie eigentlich von all dem?"
+},
+{
+"id": 810,
+"k": 10,
+"p": 22,
+"de": "Nermin holte den Schuhkarton."
+},
+{
+"id": 811,
+"k": 10,
+"p": 22,
+"de": "Darin lagen Buchungen, eine sehr kleine Richtigstellung und, ganz unten, ein beleidigter Entwurf."
+},
+{
+"id": 812,
+"k": 10,
+"p": 22,
+"de": "Die Betrüger waren immer noch unbekannt, und das Geld war weg."
+},
+{
+"id": 813,
+"k": 10,
+"p": 22,
+"de": "Dennoch war es kein trauriger Karton."
+},
+{
+"id": 814,
+"k": 10,
+"p": 22,
+"de": "Obenauf lag eine neue Karte, die nach Holz roch."
+},
+{
+"id": 815,
+"k": 10,
+"p": 23,
+"de": "Zimmer frei."
+},
+{
+"id": 816,
+"k": 10,
+"p": 23,
+"de": "Ich auch, sonntags."
+},
+{
+"id": 817,
+"k": 10,
+"p": 23,
+"de": "Kaffee?"
+},
+{
+"id": 818,
+"k": 10,
+"p": 23,
+"de": "Enno"
+},
+{
+"id": 819,
+"k": 10,
+"p": 24,
+"de": "Ist das auch ein Beleg?"
+},
+{
+"id": 820,
+"k": 10,
+"p": 25,
+"de": "Ja."
+},
+{
+"id": 821,
+"k": 10,
+"p": 25,
+"de": "Aber keiner für die Polizei."
+},
+{
+"id": 822,
+"k": 10,
+"p": 26,
+"de": "Er lachte, gab ihr die Hand und lief los."
+},
+{
+"id": 823,
+"k": 10,
+"p": 26,
+"de": "Um 16 Uhr legte die „Undine“ ab."
+},
+{
+"id": 824,
+"k": 10,
+"p": 26,
+"de": "Fünf Familien winkten, bis man nicht mehr erkennen konnte, wer wer war."
+},
+{
+"id": 825,
+"k": 10,
+"p": 27,
+"de": "16.15 Uhr"
+},
+{
+"id": 826,
+"k": 10,
+"p": 27,
+"de": "Wir haben gerade ein Handtuch von Ihnen gefunden."
+},
+{
+"id": 827,
+"k": 10,
+"p": 27,
+"de": "Es lag in Kasimirs Korb, unter Kasimir."
+},
+{
+"id": 828,
+"k": 10,
+"p": 27,
+"de": "Damit müsste die Abschlussrechnung stimmen."
+},
+{
+"id": 829,
+"k": 10,
+"p": 28,
+"de": "16.17 Uhr"
+},
+{
+"id": 830,
+"k": 10,
+"p": 28,
+"de": "Jetzt stimmt sie."
+},
+{
+"id": 831,
+"k": 10,
+"p": 28,
+"de": "Bringen Sie es im nächsten Sommer mit, Herr Hinrichs zählt nach."
+},
+{
+"id": 832,
+"k": 10,
+"p": 29,
+"de": "16.19 Uhr"
+},
+{
+"id": 833,
+"k": 10,
+"p": 29,
+"de": "Endlich geht wenigstens etwas auf."
+},
+{
+"id": 834,
+"k": 10,
+"p": 29,
+"de": "Meine Söhne möchten übrigens wissen, ob man sie nächstes Jahr wieder um 5.30 Uhr weckt."
+},
+{
+"id": 835,
+"k": 10,
+"p": 29,
+"de": "Das ist keine Beschwerde, sondern eine Bitte."
+},
+{
+"id": 836,
+"k": 10,
+"p": 30,
+"de": "Dann setzte sich Nermin auf ihre Treppe, tippte eine Antwort an Enno, löschte sie und tippte sie noch einmal."
+},
+{
+"id": 837,
+"k": 10,
+"p": 31,
+"de": "16.25 Uhr"
+},
+{
+"id": 838,
+"k": 10,
+"p": 31,
+"de": "Morgen, 15 Uhr."
+},
+{
+"id": 839,
+"k": 10,
+"p": 31,
+"de": "Ich bringe Kuchen mit!"
+},
+{
+"id": 840,
+"k": 10,
+"p": 32,
+"de": "Der Juli hatte noch eine ganze Woche."
+},
+{
+"id": 841,
+"k": 10,
+"p": 32,
+"de": "Ihr Ausrufezeichen für diesen Monat war damit verbraucht, und sie fand, dass es genau an der richtigen Stelle stand."
+}
+]

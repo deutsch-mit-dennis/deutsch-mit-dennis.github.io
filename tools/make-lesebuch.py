@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Imports the reading books (series: Holunderhof 7, Café Komma, Fundbüro Gleis 9) into the website.
+"""Imports the reading books (series: Holunderhof 7, Café Komma, Fundbüro Gleis 9, Neue Nachricht von Fehroog) into the website.
 
 Source (default C:/Claude/lesebuecher, or first argument): <id>.json + bilder/<id>-cover.webp, bilder/<id>-k01..k10.webp,
 a series with an id prefix has its own folder below the source (FOLDER).
@@ -16,7 +16,7 @@ import json, os, sys
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'C:/Claude/lesebuecher'
-FOLDER = {'': '', 'ck': 'cafe-komma', 'fb': 'fundbuero'}   # id prefix of the series -> folder below the source
+FOLDER = {'': '', 'ck': 'cafe-komma', 'fb': 'fundbuero', 'fe': 'reihe4'}   # id prefix of the series -> folder below the source
 IDS = [(p + '-' if p else '') + lv for p in FOLDER for lv in ('a1a2', 'b1', 'b2', 'c1')]
 ONLY = sys.argv[2:]   # optional: only these ids
 os.makedirs(os.path.join(R, 'lesebuch'), exist_ok=True)

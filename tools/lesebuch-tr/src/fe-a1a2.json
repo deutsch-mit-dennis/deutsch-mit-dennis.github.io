@@ -1,0 +1,4274 @@
+[
+{
+"id": 0,
+"k": 1,
+"p": 0,
+"de": "Montag, 10.45 Uhr."
+},
+{
+"id": 1,
+"k": 1,
+"p": 0,
+"de": "Eine kleine weiße Fähre kommt auf der Insel Fehroog an."
+},
+{
+"id": 2,
+"k": 1,
+"p": 0,
+"de": "Beatriz Fonseca steht auf dem Schiff und liest noch einmal die Anzeige."
+},
+{
+"id": 3,
+"k": 1,
+"p": 1,
+"de": "Pension Windfang sucht Hilfe!"
+},
+{
+"id": 4,
+"k": 1,
+"p": 1,
+"de": "Insel Fehroog: 186 Menschen, keine privaten Autos, viel Himmel"
+},
+{
+"id": 5,
+"k": 1,
+"p": 1,
+"de": "Sechs Zimmer, blaue Tür"
+},
+{
+"id": 6,
+"k": 1,
+"p": 1,
+"de": "Arbeit: alles"
+},
+{
+"id": 7,
+"k": 1,
+"p": 1,
+"de": "Beginn: Montag"
+},
+{
+"id": 8,
+"k": 1,
+"p": 2,
+"de": "Beatriz ist 31 Jahre alt und kommt von den Kapverden."
+},
+{
+"id": 9,
+"k": 1,
+"p": 2,
+"de": "Das sind Inseln im Atlantik."
+},
+{
+"id": 10,
+"k": 1,
+"p": 2,
+"de": "Dort ist der Wind warm."
+},
+{
+"id": 11,
+"k": 1,
+"p": 2,
+"de": "Hier nicht."
+},
+{
+"id": 12,
+"k": 1,
+"p": 2,
+"de": "Am Hafen hängt eine Tafel."
+},
+{
+"id": 13,
+"k": 1,
+"p": 3,
+"de": "Wind: 4 aus West"
+},
+{
+"id": 14,
+"k": 1,
+"p": 3,
+"de": "Fähre 7.30 Uhr: ja"
+},
+{
+"id": 15,
+"k": 1,
+"p": 3,
+"de": "Fähre 16.00 Uhr: ja"
+},
+{
+"id": 16,
+"k": 1,
+"p": 3,
+"de": "Fragen: nein"
+},
+{
+"id": 17,
+"k": 1,
+"p": 4,
+"de": "Der Kapitän trägt ihren roten Koffer vom Schiff."
+},
+{
+"id": 18,
+"k": 1,
+"p": 5,
+"de": "Guten Tag!"
+},
+{
+"id": 19,
+"k": 1,
+"p": 5,
+"de": "Ich bin Beatriz."
+},
+{
+"id": 20,
+"k": 1,
+"p": 5,
+"de": "Ich bin neu hier."
+},
+{
+"id": 21,
+"k": 1,
+"p": 5,
+"de": "Und wie heißen Sie?"
+},
+{
+"id": 22,
+"k": 1,
+"p": 6,
+"de": "Moin."
+},
+{
+"id": 23,
+"k": 1,
+"p": 6,
+"de": "Hauke."
+},
+{
+"id": 24,
+"k": 1,
+"p": 7,
+"de": "Ist es weit bis zur Pension?"
+},
+{
+"id": 25,
+"k": 1,
+"p": 8,
+"de": "Nein."
+},
+{
+"id": 26,
+"k": 1,
+"p": 9,
+"de": "Mehr sagt er nicht."
+},
+{
+"id": 27,
+"k": 1,
+"p": 9,
+"de": "Die Pension ist ein weißes Haus."
+},
+{
+"id": 28,
+"k": 1,
+"p": 9,
+"de": "Die blaue Tür ist zu."
+},
+{
+"id": 29,
+"k": 1,
+"p": 9,
+"de": "Da brummt ihr Handy: eine Nachricht von Wiebke, ihrer neuen Chefin."
+},
+{
+"id": 30,
+"k": 1,
+"p": 10,
+"de": "11.10 Uhr"
+},
+{
+"id": 31,
+"k": 1,
+"p": 10,
+"de": "Bin weg."
+},
+{
+"id": 32,
+"k": 1,
+"p": 11,
+"de": "11.12 Uhr"
+},
+{
+"id": 33,
+"k": 1,
+"p": 11,
+"de": "Guten Tag, liebe Wiebke!"
+},
+{
+"id": 34,
+"k": 1,
+"p": 11,
+"de": "Hier ist Beatriz."
+},
+{
+"id": 35,
+"k": 1,
+"p": 11,
+"de": "Ich bin gerade angekommen."
+},
+{
+"id": 36,
+"k": 1,
+"p": 11,
+"de": "Ich stehe vor der blauen Tür."
+},
+{
+"id": 37,
+"k": 1,
+"p": 11,
+"de": "Wo ist bitte der Schlüssel?"
+},
+{
+"id": 38,
+"k": 1,
+"p": 11,
+"de": "Vielen Dank und viele Grüße!"
+},
+{
+"id": 39,
+"k": 1,
+"p": 12,
+"de": "11.15 Uhr"
+},
+{
+"id": 40,
+"k": 1,
+"p": 12,
+"de": "Schlüssel: Fisch."
+},
+{
+"id": 41,
+"k": 1,
+"p": 13,
+"de": "Fisch?"
+},
+{
+"id": 42,
+"k": 1,
+"p": 13,
+"de": "Beatriz geht mit dem Koffer in den Inselladen."
+},
+{
+"id": 43,
+"k": 1,
+"p": 14,
+"de": "Entschuldigung, wo ist der Fisch?"
+},
+{
+"id": 44,
+"k": 1,
+"p": 15,
+"de": "Hinten links, neben der Butter."
+},
+{
+"id": 45,
+"k": 1,
+"p": 16,
+"de": "Neben der Butter liegt Fisch."
+},
+{
+"id": 46,
+"k": 1,
+"p": 16,
+"de": "Unter dem Fisch liegt noch mehr Fisch."
+},
+{
+"id": 47,
+"k": 1,
+"p": 16,
+"de": "Also geht Beatriz zurück zum Hafen und sucht hinter den Kisten."
+},
+{
+"id": 48,
+"k": 1,
+"p": 16,
+"de": "Auch hier: nur Fisch."
+},
+{
+"id": 49,
+"k": 1,
+"p": 17,
+"de": "11.50 Uhr"
+},
+{
+"id": 50,
+"k": 1,
+"p": 17,
+"de": "Liebe Wiebke, im Laden gibt es Fisch."
+},
+{
+"id": 51,
+"k": 1,
+"p": 17,
+"de": "Am Hafen gibt es auch Fisch."
+},
+{
+"id": 52,
+"k": 1,
+"p": 17,
+"de": "Aber ich finde keinen Schlüssel."
+},
+{
+"id": 53,
+"k": 1,
+"p": 17,
+"de": "Welchen Fisch meinst du?"
+},
+{
+"id": 54,
+"k": 1,
+"p": 17,
+"de": "Viele Grüße, Beatriz"
+},
+{
+"id": 55,
+"k": 1,
+"p": 18,
+"de": "11.52 Uhr"
+},
+{
+"id": 56,
+"k": 1,
+"p": 18,
+"de": "Viel Glück!"
+},
+{
+"id": 57,
+"k": 1,
+"p": 19,
+"de": "Müde kommt Beatriz zurück zur Pension."
+},
+{
+"id": 58,
+"k": 1,
+"p": 19,
+"de": "Und da ist er: Neben der blauen Tür hängt ein großer Fisch aus Holz."
+},
+{
+"id": 59,
+"k": 1,
+"p": 19,
+"de": "Darunter liegt der Schlüssel."
+},
+{
+"id": 60,
+"k": 1,
+"p": 20,
+"de": "Guten Tag, Fisch."
+},
+{
+"id": 61,
+"k": 1,
+"p": 21,
+"de": "In der Küche liegen ein Handy und ein Zettel."
+},
+{
+"id": 62,
+"k": 1,
+"p": 22,
+"de": "Frühstück: 8 Uhr"
+},
+{
+"id": 63,
+"k": 1,
+"p": 22,
+"de": "Zimmer: 1 bis 6"
+},
+{
+"id": 64,
+"k": 1,
+"p": 22,
+"de": "Handy: ist neu, keine Nummern drin"
+},
+{
+"id": 65,
+"k": 1,
+"p": 22,
+"de": "Ich: 4 Wochen in den Bergen"
+},
+{
+"id": 66,
+"k": 1,
+"p": 22,
+"de": "F. + F.: 2-mal am Tag!"
+},
+{
+"id": 67,
+"k": 1,
+"p": 22,
+"de": "Wiebke"
+},
+{
+"id": 68,
+"k": 1,
+"p": 23,
+"de": "F. + F.?"
+},
+{
+"id": 69,
+"k": 1,
+"p": 23,
+"de": "Beatriz denkt nach."
+},
+{
+"id": 70,
+"k": 1,
+"p": 23,
+"de": "Sie sieht zum Fenster."
+},
+{
+"id": 71,
+"k": 1,
+"p": 23,
+"de": "Dann sieht sie in den Flur."
+},
+{
+"id": 72,
+"k": 1,
+"p": 24,
+"de": "Fenster und Flur!"
+},
+{
+"id": 73,
+"k": 1,
+"p": 24,
+"de": "Natürlich!"
+},
+{
+"id": 74,
+"k": 1,
+"p": 25,
+"de": "Sie öffnet alle Fenster und macht den Flur sauber."
+},
+{
+"id": 75,
+"k": 1,
+"p": 25,
+"de": "Den Zettel hängt sie an den Kühlschrank."
+},
+{
+"id": 76,
+"k": 1,
+"p": 25,
+"de": "Einmal ist fertig, denkt sie."
+},
+{
+"id": 77,
+"k": 1,
+"p": 25,
+"de": "Und am Abend noch einmal."
+},
+{
+"id": 78,
+"k": 2,
+"p": 0,
+"de": "Montag, 18.30 Uhr."
+},
+{
+"id": 79,
+"k": 2,
+"p": 0,
+"de": "Beatriz sitzt an der Rezeption und wartet auf ihre ersten Gäste."
+},
+{
+"id": 80,
+"k": 2,
+"p": 0,
+"de": "Da geht die Tür auf."
+},
+{
+"id": 81,
+"k": 2,
+"p": 0,
+"de": "Ein Mann und eine Frau kommen herein."
+},
+{
+"id": 82,
+"k": 2,
+"p": 0,
+"de": "Sie haben einen sehr großen Koffer."
+},
+{
+"id": 83,
+"k": 2,
+"p": 1,
+"de": "Guten Abend und herzlich willkommen!"
+},
+{
+"id": 84,
+"k": 2,
+"p": 1,
+"de": "Mein Name ist Beatriz Fonseca."
+},
+{
+"id": 85,
+"k": 2,
+"p": 1,
+"de": "Und wie ist Ihr Name, bitte?"
+},
+{
+"id": 86,
+"k": 2,
+"p": 2,
+"de": "Sommerfeld."
+},
+{
+"id": 87,
+"k": 2,
+"p": 2,
+"de": "Und das ist meine Frau."
+},
+{
+"id": 88,
+"k": 2,
+"p": 2,
+"de": "Wir sind seit fünf Uhr wach."
+},
+{
+"id": 89,
+"k": 2,
+"p": 3,
+"de": "Dann machen wir es kurz."
+},
+{
+"id": 90,
+"k": 2,
+"p": 3,
+"de": "Wann reisen Sie wieder ab?"
+},
+{
+"id": 91,
+"k": 2,
+"p": 4,
+"de": "Am Sonntag."
+},
+{
+"id": 92,
+"k": 2,
+"p": 5,
+"de": "Und was sind Sie von Beruf?"
+},
+{
+"id": 93,
+"k": 2,
+"p": 6,
+"de": "Herr Sommerfeld nimmt den Stift und schreibt selbst."
+},
+{
+"id": 94,
+"k": 2,
+"p": 6,
+"de": "Seine Frau liest mit und lacht."
+},
+{
+"id": 95,
+"k": 2,
+"p": 7,
+"de": "Name: Sommerfeld"
+},
+{
+"id": 96,
+"k": 2,
+"p": 7,
+"de": "Vornamen: Jochen und Gisela"
+},
+{
+"id": 97,
+"k": 2,
+"p": 7,
+"de": "Zimmer: 3"
+},
+{
+"id": 98,
+"k": 2,
+"p": 7,
+"de": "Ankunft: Montag"
+},
+{
+"id": 99,
+"k": 2,
+"p": 7,
+"de": "Abreise: Sonntag"
+},
+{
+"id": 100,
+"k": 2,
+"p": 7,
+"de": "Beruf: müde"
+},
+{
+"id": 101,
+"k": 2,
+"p": 8,
+"de": "Müde?"
+},
+{
+"id": 102,
+"k": 2,
+"p": 9,
+"de": "Ja."
+},
+{
+"id": 103,
+"k": 2,
+"p": 9,
+"de": "Seit vierzig Jahren."
+},
+{
+"id": 104,
+"k": 2,
+"p": 10,
+"de": "Beatriz gibt den Gästen den Schlüssel."
+},
+{
+"id": 105,
+"k": 2,
+"p": 10,
+"de": "Dann ist es still."
+},
+{
+"id": 106,
+"k": 2,
+"p": 10,
+"de": "Um 19.00 Uhr brummt das neue Handy der Pension."
+},
+{
+"id": 107,
+"k": 2,
+"p": 10,
+"de": "Das Handy kennt die Nummer nicht."
+},
+{
+"id": 108,
+"k": 2,
+"p": 10,
+"de": "Auf dem Display steht nur: „Unbekannt“."
+},
+{
+"id": 109,
+"k": 2,
+"p": 11,
+"de": "19.00 Uhr"
+},
+{
+"id": 110,
+"k": 2,
+"p": 11,
+"de": "Hat Frieda gegessen?"
+},
+{
+"id": 111,
+"k": 2,
+"p": 12,
+"de": "Beatriz sieht auf das Formular."
+},
+{
+"id": 112,
+"k": 2,
+"p": 12,
+"de": "Frau Sommerfeld heißt nicht Frieda."
+},
+{
+"id": 113,
+"k": 2,
+"p": 12,
+"de": "Sie heißt Gisela."
+},
+{
+"id": 114,
+"k": 2,
+"p": 13,
+"de": "19.04 Uhr"
+},
+{
+"id": 115,
+"k": 2,
+"p": 13,
+"de": "Guten Abend."
+},
+{
+"id": 116,
+"k": 2,
+"p": 13,
+"de": "Hier ist Beatriz, die Neue."
+},
+{
+"id": 117,
+"k": 2,
+"p": 13,
+"de": "Wer ist Frieda?"
+},
+{
+"id": 118,
+"k": 2,
+"p": 14,
+"de": "Die Antwort kommt schnell."
+},
+{
+"id": 119,
+"k": 2,
+"p": 15,
+"de": "19.06 Uhr"
+},
+{
+"id": 120,
+"k": 2,
+"p": 15,
+"de": "Haha!"
+},
+{
+"id": 121,
+"k": 2,
+"p": 15,
+"de": "Der war gut."
+},
+{
+"id": 122,
+"k": 2,
+"p": 15,
+"de": "Also: morgens und abends."
+},
+{
+"id": 123,
+"k": 2,
+"p": 15,
+"de": "Gute Nacht!"
+},
+{
+"id": 124,
+"k": 2,
+"p": 16,
+"de": "Beatriz liest die Nachricht noch einmal."
+},
+{
+"id": 125,
+"k": 2,
+"p": 16,
+"de": "Haha?"
+},
+{
+"id": 126,
+"k": 2,
+"p": 16,
+"de": "Sie hat doch keinen Witz gemacht!"
+},
+{
+"id": 127,
+"k": 2,
+"p": 16,
+"de": "Jetzt versteht sie: Der Mensch am Handy glaubt, sie kennt Frieda."
+},
+{
+"id": 128,
+"k": 2,
+"p": 16,
+"de": "Sie schreibt eine lange Antwort."
+},
+{
+"id": 129,
+"k": 2,
+"p": 17,
+"de": "Guten Abend!"
+},
+{
+"id": 130,
+"k": 2,
+"p": 17,
+"de": "Es tut mir leid, aber das war kein Witz."
+},
+{
+"id": 131,
+"k": 2,
+"p": 17,
+"de": "Ich bin heute erst angekommen."
+},
+{
+"id": 132,
+"k": 2,
+"p": 17,
+"de": "Ich kenne hier nur den Kapitän, den Mann im Laden und einen Fisch aus Holz."
+},
+{
+"id": 133,
+"k": 2,
+"p": 17,
+"de": "Bitte sagen Sie mir: Wer ist Frieda?"
+},
+{
+"id": 134,
+"k": 2,
+"p": 17,
+"de": "Wo ist sie?"
+},
+{
+"id": 135,
+"k": 2,
+"p": 17,
+"de": "Und was isst sie gern?"
+},
+{
+"id": 136,
+"k": 2,
+"p": 18,
+"de": "Das ist zu lang, denkt Beatriz."
+},
+{
+"id": 137,
+"k": 2,
+"p": 18,
+"de": "Es ist ihr erster Tag, und sie möchte niemanden stören."
+},
+{
+"id": 138,
+"k": 2,
+"p": 18,
+"de": "Sie löscht alles und schreibt nur zwei Wörter."
+},
+{
+"id": 139,
+"k": 2,
+"p": 19,
+"de": "19.20 Uhr"
+},
+{
+"id": 140,
+"k": 2,
+"p": 19,
+"de": "Gute Nacht."
+},
+{
+"id": 141,
+"k": 2,
+"p": 20,
+"de": "Dann fragt sie ihre Chefin."
+},
+{
+"id": 142,
+"k": 2,
+"p": 20,
+"de": "Wiebke kennt hier alle."
+},
+{
+"id": 143,
+"k": 2,
+"p": 21,
+"de": "19.25 Uhr"
+},
+{
+"id": 144,
+"k": 2,
+"p": 21,
+"de": "Liebe Wiebke, ich habe nur eine kurze Frage: Wer ist Frieda?"
+},
+{
+"id": 145,
+"k": 2,
+"p": 22,
+"de": "Beatriz wartet."
+},
+{
+"id": 146,
+"k": 2,
+"p": 22,
+"de": "In den Bergen gibt es fast kein Netz."
+},
+{
+"id": 147,
+"k": 2,
+"p": 22,
+"de": "Die Antwort kommt erst um 22.10 Uhr."
+},
+{
+"id": 148,
+"k": 2,
+"p": 23,
+"de": "22.10 Uhr"
+},
+{
+"id": 149,
+"k": 2,
+"p": 23,
+"de": "Na, Frieda eben."
+},
+{
+"id": 150,
+"k": 3,
+"p": 0,
+"de": "Dienstag."
+},
+{
+"id": 151,
+"k": 3,
+"p": 0,
+"de": "Der Küchenschrank ist fast leer."
+},
+{
+"id": 152,
+"k": 3,
+"p": 0,
+"de": "An der Schranktür hängt eine alte Liste von Wiebke."
+},
+{
+"id": 153,
+"k": 3,
+"p": 1,
+"de": "Für das Frühstück, wie immer:"
+},
+{
+"id": 154,
+"k": 3,
+"p": 1,
+"de": "10 Brötchen"
+},
+{
+"id": 155,
+"k": 3,
+"p": 1,
+"de": "1 Butter"
+},
+{
+"id": 156,
+"k": 3,
+"p": 1,
+"de": "2 Marmelade"
+},
+{
+"id": 157,
+"k": 3,
+"p": 2,
+"de": "Beatriz liest die Liste schnell."
+},
+{
+"id": 158,
+"k": 3,
+"p": 2,
+"de": "Dann nimmt sie das Handy und schreibt an den Inselladen."
+},
+{
+"id": 159,
+"k": 3,
+"p": 3,
+"de": "14.10 Uhr"
+},
+{
+"id": 160,
+"k": 3,
+"p": 3,
+"de": "Hallo, Folkert!"
+},
+{
+"id": 161,
+"k": 3,
+"p": 3,
+"de": "Hier ist Beatriz aus der Pension."
+},
+{
+"id": 162,
+"k": 3,
+"p": 3,
+"de": "Bitte für morgen: 10 Brote, 1 Butter, 2 Marmelade."
+},
+{
+"id": 163,
+"k": 3,
+"p": 3,
+"de": "Kannst du alles um 7 Uhr bringen?"
+},
+{
+"id": 164,
+"k": 3,
+"p": 3,
+"de": "Danke und bis morgen!"
+},
+{
+"id": 165,
+"k": 3,
+"p": 4,
+"de": "14.12 Uhr"
+},
+{
+"id": 166,
+"k": 3,
+"p": 4,
+"de": "10?"
+},
+{
+"id": 167,
+"k": 3,
+"p": 4,
+"de": "Wirklich?"
+},
+{
+"id": 168,
+"k": 3,
+"p": 5,
+"de": "14.13 Uhr"
+},
+{
+"id": 169,
+"k": 3,
+"p": 5,
+"de": "Ja, wie immer."
+},
+{
+"id": 170,
+"k": 3,
+"p": 6,
+"de": "14.15 Uhr"
+},
+{
+"id": 171,
+"k": 3,
+"p": 6,
+"de": "Wie viele Gäste hast du denn?"
+},
+{
+"id": 172,
+"k": 3,
+"p": 7,
+"de": "14.16 Uhr"
+},
+{
+"id": 173,
+"k": 3,
+"p": 7,
+"de": "Zwei, Frau und Herrn Sommerfeld."
+},
+{
+"id": 174,
+"k": 3,
+"p": 7,
+"de": "Und ich frühstücke auch."
+},
+{
+"id": 175,
+"k": 3,
+"p": 8,
+"de": "14.20 Uhr"
+},
+{
+"id": 176,
+"k": 3,
+"p": 8,
+"de": "Gut."
+},
+{
+"id": 177,
+"k": 3,
+"p": 8,
+"de": "Ich sage nichts."
+},
+{
+"id": 178,
+"k": 3,
+"p": 9,
+"de": "Am Mittwoch um sieben Uhr steht Folkert vor der blauen Tür."
+},
+{
+"id": 179,
+"k": 3,
+"p": 9,
+"de": "Er hat einen Handwagen mitgebracht."
+},
+{
+"id": 180,
+"k": 3,
+"p": 9,
+"de": "Über dem Wagen liegt ein Tuch."
+},
+{
+"id": 181,
+"k": 3,
+"p": 9,
+"de": "Der Wagen ist sehr hoch."
+},
+{
+"id": 182,
+"k": 3,
+"p": 10,
+"de": "Guten Morgen!"
+},
+{
+"id": 183,
+"k": 3,
+"p": 10,
+"de": "Hier ist deine Bestellung."
+},
+{
+"id": 184,
+"k": 3,
+"p": 11,
+"de": "Ist das alles für uns?"
+},
+{
+"id": 185,
+"k": 3,
+"p": 12,
+"de": "Alles."
+},
+{
+"id": 186,
+"k": 3,
+"p": 12,
+"de": "Wie immer, hast du geschrieben."
+},
+{
+"id": 187,
+"k": 3,
+"p": 13,
+"de": "Aber der Wagen ist so hoch!"
+},
+{
+"id": 188,
+"k": 3,
+"p": 14,
+"de": "Ja."
+},
+{
+"id": 189,
+"k": 3,
+"p": 15,
+"de": "Beatriz nimmt das Tuch in die Hand."
+},
+{
+"id": 190,
+"k": 3,
+"p": 16,
+"de": "Unter dem Tuch liegen zehn große Brote."
+},
+{
+"id": 191,
+"k": 3,
+"p": 16,
+"de": "Ganz oben liegen eine kleine Butter und zwei Gläser Marmelade."
+},
+{
+"id": 192,
+"k": 3,
+"p": 17,
+"de": "Oh nein!"
+},
+{
+"id": 193,
+"k": 3,
+"p": 17,
+"de": "Ich habe Brötchen gemeint!"
+},
+{
+"id": 194,
+"k": 3,
+"p": 17,
+"de": "Kleine!"
+},
+{
+"id": 195,
+"k": 3,
+"p": 18,
+"de": "Ein Brötchen ist klein."
+},
+{
+"id": 196,
+"k": 3,
+"p": 18,
+"de": "Ein Brot ist groß."
+},
+{
+"id": 197,
+"k": 3,
+"p": 18,
+"de": "Diese hier sind sehr groß."
+},
+{
+"id": 198,
+"k": 3,
+"p": 19,
+"de": "Beim Frühstück steht ein Berg Brot auf dem Tisch."
+},
+{
+"id": 199,
+"k": 3,
+"p": 20,
+"de": "Keine Sorge, ich helfe Ihnen."
+},
+{
+"id": 200,
+"k": 3,
+"p": 21,
+"de": "Er isst sechs Scheiben."
+},
+{
+"id": 201,
+"k": 3,
+"p": 22,
+"de": "Möchten Sie noch eine Scheibe?"
+},
+{
+"id": 202,
+"k": 3,
+"p": 23,
+"de": "Nein, danke."
+},
+{
+"id": 203,
+"k": 3,
+"p": 23,
+"de": "Sechs sind genug."
+},
+{
+"id": 204,
+"k": 3,
+"p": 23,
+"de": "Jetzt möchte ich ins Bett."
+},
+{
+"id": 205,
+"k": 3,
+"p": 24,
+"de": "Beatriz legt das Brot wieder auf den Handwagen und schreibt einen Zettel."
+},
+{
+"id": 206,
+"k": 3,
+"p": 25,
+"de": "Brot von heute!"
+},
+{
+"id": 207,
+"k": 3,
+"p": 25,
+"de": "Es kostet nichts."
+},
+{
+"id": 208,
+"k": 3,
+"p": 25,
+"de": "Bitte nehmen Sie eins."
+},
+{
+"id": 209,
+"k": 3,
+"p": 25,
+"de": "Oder zwei!"
+},
+{
+"id": 210,
+"k": 3,
+"p": 25,
+"de": "Beatriz, Pension Windfang"
+},
+{
+"id": 211,
+"k": 3,
+"p": 26,
+"de": "Am Nachmittag verschenkt sie im Dorf sieben Brote."
+},
+{
+"id": 212,
+"k": 3,
+"p": 26,
+"de": "Auch Folkert bekommt eins zurück."
+},
+{
+"id": 213,
+"k": 3,
+"p": 26,
+"de": "Er packt gerade eine sehr große Tüte mit Möhren."
+},
+{
+"id": 214,
+"k": 3,
+"p": 27,
+"de": "So viele Möhren?"
+},
+{
+"id": 215,
+"k": 3,
+"p": 28,
+"de": "Für Suppe."
+},
+{
+"id": 216,
+"k": 3,
+"p": 29,
+"de": "Er wird rot."
+},
+{
+"id": 217,
+"k": 3,
+"p": 29,
+"de": "Zu Hause schreibt Beatriz eine neue Bestellung."
+},
+{
+"id": 218,
+"k": 3,
+"p": 29,
+"de": "Jetzt liest sie jedes Wort zweimal."
+},
+{
+"id": 219,
+"k": 3,
+"p": 30,
+"de": "18.30 Uhr"
+},
+{
+"id": 220,
+"k": 3,
+"p": 30,
+"de": "Hallo, Folkert!"
+},
+{
+"id": 221,
+"k": 3,
+"p": 30,
+"de": "Ich habe gestern das falsche Wort geschrieben."
+},
+{
+"id": 222,
+"k": 3,
+"p": 30,
+"de": "Für morgen bitte 10 Brötchen."
+},
+{
+"id": 223,
+"k": 3,
+"p": 30,
+"de": "Keine Brote!"
+},
+{
+"id": 224,
+"k": 3,
+"p": 30,
+"de": "Danke!"
+},
+{
+"id": 225,
+"k": 3,
+"p": 31,
+"de": "18.35 Uhr"
+},
+{
+"id": 226,
+"k": 3,
+"p": 31,
+"de": "Schade."
+},
+{
+"id": 227,
+"k": 3,
+"p": 32,
+"de": "19.00 Uhr"
+},
+{
+"id": 228,
+"k": 3,
+"p": 32,
+"de": "Hat Frieda gegessen?"
+},
+{
+"id": 229,
+"k": 3,
+"p": 33,
+"de": "Auf dem Tisch liegt noch ein Brot."
+},
+{
+"id": 230,
+"k": 3,
+"p": 33,
+"de": "Vielleicht hat da jemand wirklich Hunger, denkt Beatriz."
+},
+{
+"id": 231,
+"k": 4,
+"p": 0,
+"de": "Samstagabend."
+},
+{
+"id": 232,
+"k": 4,
+"p": 0,
+"de": "Morgen reisen die Sommerfelds ab."
+},
+{
+"id": 233,
+"k": 4,
+"p": 0,
+"de": "Da kommt eine Nachricht von Wiebke."
+},
+{
+"id": 234,
+"k": 4,
+"p": 0,
+"de": "Aber Wiebke schreibt nicht, sie spricht."
+},
+{
+"id": 235,
+"k": 4,
+"p": 0,
+"de": "Und sie sagt mehr als drei Wörter!"
+},
+{
+"id": 236,
+"k": 4,
+"p": 1,
+"de": "Hallo, Beatriz, hier ist Wiebke."
+},
+{
+"id": 237,
+"k": 4,
+"p": 1,
+"de": "Ich stehe auf einem Berg."
+},
+{
+"id": 238,
+"k": 4,
+"p": 1,
+"de": "Hier ist es wunderbar, und ich habe sogar Netz."
+},
+{
+"id": 239,
+"k": 4,
+"p": 1,
+"de": "Also: Unsere Gäste nehmen morgen die Fähre um halb acht."
+},
+{
+"id": 240,
+"k": 4,
+"p": 1,
+"de": "Sie gehen zu Fuß zum Hafen."
+},
+{
+"id": 241,
+"k": 4,
+"p": 1,
+"de": "Aber ihr großer Koffer ist sehr schwer."
+},
+{
+"id": 242,
+"k": 4,
+"p": 1,
+"de": "Bitte bring ihn mit dem Handwagen zum Anleger."
+},
+{
+"id": 243,
+"k": 4,
+"p": 1,
+"de": "Danke!"
+},
+{
+"id": 244,
+"k": 4,
+"p": 1,
+"de": "Und vergiss bitte nicht, äh …"
+},
+{
+"id": 245,
+"k": 4,
+"p": 2,
+"de": "Dann ist das Netz weg."
+},
+{
+"id": 246,
+"k": 4,
+"p": 3,
+"de": "Halb acht …"
+},
+{
+"id": 247,
+"k": 4,
+"p": 3,
+"de": "Also zuerst acht, dann noch eine halbe Stunde."
+},
+{
+"id": 248,
+"k": 4,
+"p": 3,
+"de": "Das ist einfach!"
+},
+{
+"id": 249,
+"k": 4,
+"p": 4,
+"de": "Sonntag, 8.30 Uhr: Koffer mit dem Handwagen zum Hafen bringen!"
+},
+{
+"id": 250,
+"k": 4,
+"p": 5,
+"de": "Am Sonntagmorgen weckt sie ein lauter Ruf."
+},
+{
+"id": 251,
+"k": 4,
+"p": 5,
+"de": "Er ist lang und klingt wie eine alte Tür."
+},
+{
+"id": 252,
+"k": 4,
+"p": 5,
+"de": "Er kommt von der hohen Hecke hinter dem Haus."
+},
+{
+"id": 253,
+"k": 4,
+"p": 6,
+"de": "Die Gäste sind schon weg."
+},
+{
+"id": 254,
+"k": 4,
+"p": 6,
+"de": "Beatriz zieht den Handwagen am Deich entlang."
+},
+{
+"id": 255,
+"k": 4,
+"p": 6,
+"de": "Da geht ein Weg hinter die Hecke."
+},
+{
+"id": 256,
+"k": 4,
+"p": 6,
+"de": "Aber am Tor steht „Privat“."
+},
+{
+"id": 257,
+"k": 4,
+"p": 6,
+"de": "Also geht sie weiter."
+},
+{
+"id": 258,
+"k": 4,
+"p": 7,
+"de": "Um 8.20 Uhr steht sie stolz am Anleger, zehn Minuten zu früh."
+},
+{
+"id": 259,
+"k": 4,
+"p": 7,
+"de": "Aber wo ist die Fähre?"
+},
+{
+"id": 260,
+"k": 4,
+"p": 7,
+"de": "Und wo sind die Gäste?"
+},
+{
+"id": 261,
+"k": 4,
+"p": 7,
+"de": "Beatriz sieht nur Wasser."
+},
+{
+"id": 262,
+"k": 4,
+"p": 7,
+"de": "Und eine Tafel."
+},
+{
+"id": 263,
+"k": 4,
+"p": 8,
+"de": "Wind: 3 aus West"
+},
+{
+"id": 264,
+"k": 4,
+"p": 8,
+"de": "Fähre 7.30 Uhr: ja"
+},
+{
+"id": 265,
+"k": 4,
+"p": 8,
+"de": "Fähre 16.00 Uhr: ja"
+},
+{
+"id": 266,
+"k": 4,
+"p": 8,
+"de": "Fragen: später"
+},
+{
+"id": 267,
+"k": 4,
+"p": 9,
+"de": "Beatriz liest die Tafel zweimal."
+},
+{
+"id": 268,
+"k": 4,
+"p": 9,
+"de": "Da kommt Rosalie mit dem Fahrrad vorbei."
+},
+{
+"id": 269,
+"k": 4,
+"p": 9,
+"de": "Sie ist Lehrerin auf der Insel."
+},
+{
+"id": 270,
+"k": 4,
+"p": 10,
+"de": "Guten Morgen!"
+},
+{
+"id": 271,
+"k": 4,
+"p": 10,
+"de": "Wartest du auf jemanden?"
+},
+{
+"id": 272,
+"k": 4,
+"p": 11,
+"de": "Ja, auf die Fähre um halb acht."
+},
+{
+"id": 273,
+"k": 4,
+"p": 12,
+"de": "Oh."
+},
+{
+"id": 274,
+"k": 4,
+"p": 12,
+"de": "Halb acht ist vor acht, nicht nach acht."
+},
+{
+"id": 275,
+"k": 4,
+"p": 13,
+"de": "Beatriz sieht den Koffer an."
+},
+{
+"id": 276,
+"k": 4,
+"p": 13,
+"de": "Der Koffer sagt nichts."
+},
+{
+"id": 277,
+"k": 4,
+"p": 14,
+"de": "Um 10.45 Uhr kommt Hauke mit der Fähre zurück."
+},
+{
+"id": 278,
+"k": 4,
+"p": 15,
+"de": "Es tut mir leid, Hauke."
+},
+{
+"id": 279,
+"k": 4,
+"p": 15,
+"de": "Ich bin zu spät gekommen, und der Koffer ist noch hier."
+},
+{
+"id": 280,
+"k": 4,
+"p": 16,
+"de": "Hauke ist nicht böse."
+},
+{
+"id": 281,
+"k": 4,
+"p": 16,
+"de": "Er malt eine große Uhr auf die Tafel."
+},
+{
+"id": 282,
+"k": 4,
+"p": 17,
+"de": "Hier ist sieben."
+},
+{
+"id": 283,
+"k": 4,
+"p": 17,
+"de": "Hier ist acht."
+},
+{
+"id": 284,
+"k": 4,
+"p": 17,
+"de": "Halb acht: halber Weg zur Acht."
+},
+{
+"id": 285,
+"k": 4,
+"p": 18,
+"de": "Dann ist 8.30 Uhr halb neun?"
+},
+{
+"id": 286,
+"k": 4,
+"p": 19,
+"de": "Richtig."
+},
+{
+"id": 287,
+"k": 4,
+"p": 19,
+"de": "Ich nehme den Koffer um 16 Uhr mit."
+},
+{
+"id": 288,
+"k": 4,
+"p": 20,
+"de": "Für Hauke ist das eine lange Rede."
+},
+{
+"id": 289,
+"k": 4,
+"p": 21,
+"de": "Die Sommerfelds, 17.40 Uhr: Koffer ist da."
+},
+{
+"id": 290,
+"k": 4,
+"p": 21,
+"de": "Wir auch."
+},
+{
+"id": 291,
+"k": 4,
+"p": 21,
+"de": "Aber früher."
+},
+{
+"id": 292,
+"k": 4,
+"p": 21,
+"de": "Unbekannt, 19.00 Uhr: Frieda hat heute sehr laut gerufen, oder?"
+},
+{
+"id": 293,
+"k": 4,
+"p": 22,
+"de": "Beatriz liest die zweite Nachricht zweimal."
+},
+{
+"id": 294,
+"k": 4,
+"p": 22,
+"de": "Wen hat Frieda gerufen?"
+},
+{
+"id": 295,
+"k": 4,
+"p": 22,
+"de": "Und warum?"
+},
+{
+"id": 296,
+"k": 5,
+"p": 0,
+"de": "Montag."
+},
+{
+"id": 297,
+"k": 5,
+"p": 0,
+"de": "Beatriz ist jetzt eine Woche auf der Insel."
+},
+{
+"id": 298,
+"k": 5,
+"p": 0,
+"de": "Jeden Abend um 19 Uhr kommt die gleiche Frage."
+},
+{
+"id": 299,
+"k": 5,
+"p": 0,
+"de": "Heute fragt sie zurück, aber ganz vorsichtig."
+},
+{
+"id": 300,
+"k": 5,
+"p": 1,
+"de": "9.10 Uhr"
+},
+{
+"id": 301,
+"k": 5,
+"p": 1,
+"de": "Guten Morgen!"
+},
+{
+"id": 302,
+"k": 5,
+"p": 1,
+"de": "Ich habe eine kleine Frage: Wie sieht Frieda aus?"
+},
+{
+"id": 303,
+"k": 5,
+"p": 2,
+"de": "9.12 Uhr"
+},
+{
+"id": 304,
+"k": 5,
+"p": 2,
+"de": "Aha, ein Spiel!"
+},
+{
+"id": 305,
+"k": 5,
+"p": 2,
+"de": "Sehr gut, hier ist es so langweilig."
+},
+{
+"id": 306,
+"k": 5,
+"p": 3,
+"de": "9.14 Uhr"
+},
+{
+"id": 307,
+"k": 5,
+"p": 3,
+"de": "28 Jahre."
+},
+{
+"id": 308,
+"k": 5,
+"p": 3,
+"de": "Graue Haare, braune Augen."
+},
+{
+"id": 309,
+"k": 5,
+"p": 3,
+"de": "Sehr stur."
+},
+{
+"id": 310,
+"k": 5,
+"p": 3,
+"de": "Sehr schön."
+},
+{
+"id": 311,
+"k": 5,
+"p": 4,
+"de": "Beatriz nimmt schnell einen Stift und schreibt mit."
+},
+{
+"id": 312,
+"k": 5,
+"p": 4,
+"de": "Da brummt das Handy noch einmal."
+},
+{
+"id": 313,
+"k": 5,
+"p": 5,
+"de": "9.15 Uhr"
+},
+{
+"id": 314,
+"k": 5,
+"p": 5,
+"de": "Grüße aus der Reha-Klinik, Zimmer 12"
+},
+{
+"id": 315,
+"k": 5,
+"p": 6,
+"de": "„Stur“ …"
+},
+{
+"id": 316,
+"k": 5,
+"p": 6,
+"de": "Schreibt man das mit h?"
+},
+{
+"id": 317,
+"k": 5,
+"p": 7,
+"de": "Sie legt das Handy weg und schreibt weiter."
+},
+{
+"id": 318,
+"k": 5,
+"p": 8,
+"de": "Wer kennt Frieda?"
+},
+{
+"id": 319,
+"k": 5,
+"p": 8,
+"de": "28 Jahre alt, graue Haare, braune Augen"
+},
+{
+"id": 320,
+"k": 5,
+"p": 8,
+"de": "Sie ist sehr stur und sehr schön."
+},
+{
+"id": 321,
+"k": 5,
+"p": 8,
+"de": "Bitte hängen Sie Ihre Antwort hier auf."
+},
+{
+"id": 322,
+"k": 5,
+"p": 8,
+"de": "Danke!"
+},
+{
+"id": 323,
+"k": 5,
+"p": 8,
+"de": "Beatriz, Pension Windfang"
+},
+{
+"id": 324,
+"k": 5,
+"p": 9,
+"de": "Im Laden hängt sie das Papier an die Pinnwand."
+},
+{
+"id": 325,
+"k": 5,
+"p": 9,
+"de": "Folkert liest es sehr lange."
+},
+{
+"id": 326,
+"k": 5,
+"p": 10,
+"de": "Du kennst doch alle hier."
+},
+{
+"id": 327,
+"k": 5,
+"p": 10,
+"de": "Kennst du Frieda?"
+},
+{
+"id": 328,
+"k": 5,
+"p": 11,
+"de": "Frieda?"
+},
+{
+"id": 329,
+"k": 5,
+"p": 11,
+"de": "Nie gehört."
+},
+{
+"id": 330,
+"k": 5,
+"p": 12,
+"de": "Dabei sieht er nicht Beatriz an."
+},
+{
+"id": 331,
+"k": 5,
+"p": 12,
+"de": "Er sieht eine Kiste mit Möhren an."
+},
+{
+"id": 332,
+"k": 5,
+"p": 13,
+"de": "Am Nachmittag kommt Beatriz wieder."
+},
+{
+"id": 333,
+"k": 5,
+"p": 13,
+"de": "Neben ihrem Aushang hängen jetzt drei Zettel."
+},
+{
+"id": 334,
+"k": 5,
+"p": 14,
+"de": "Ich bin Frieda Lorenzen, 82. Ich habe gut gegessen, danke."
+},
+{
+"id": 335,
+"k": 5,
+"p": 14,
+"de": "Unsere Frieda ist vier Monate alt."
+},
+{
+"id": 336,
+"k": 5,
+"p": 14,
+"de": "Sie isst den ganzen Tag und die ganze Nacht."
+},
+{
+"id": 337,
+"k": 5,
+"p": 14,
+"de": "Wir sind müde!"
+},
+{
+"id": 338,
+"k": 5,
+"p": 14,
+"de": "Mein Boot heißt „Frieda“."
+},
+{
+"id": 339,
+"k": 5,
+"p": 14,
+"de": "Es ist grau und 28 Jahre alt."
+},
+{
+"id": 340,
+"k": 5,
+"p": 14,
+"de": "Es liegt im Hafen."
+},
+{
+"id": 341,
+"k": 5,
+"p": 15,
+"de": "Beatriz vergleicht die Zettel mit ihrem Aushang."
+},
+{
+"id": 342,
+"k": 5,
+"p": 16,
+"de": "Frau Lorenzen ist nicht 28."
+},
+{
+"id": 343,
+"k": 5,
+"p": 16,
+"de": "Das Baby hat keine grauen Haare."
+},
+{
+"id": 344,
+"k": 5,
+"p": 16,
+"de": "Und das Boot?"
+},
+{
+"id": 345,
+"k": 5,
+"p": 16,
+"de": "Das Alter ist richtig, die Farbe auch."
+},
+{
+"id": 346,
+"k": 5,
+"p": 16,
+"de": "Aber ein Boot hat keine braunen Augen!"
+},
+{
+"id": 347,
+"k": 5,
+"p": 17,
+"de": "Da steht eine alte Frau neben ihr."
+},
+{
+"id": 348,
+"k": 5,
+"p": 17,
+"de": "Sie sieht nach links und nach rechts."
+},
+{
+"id": 349,
+"k": 5,
+"p": 18,
+"de": "sehr leise"
+},
+{
+"id": 350,
+"k": 5,
+"p": 18,
+"de": "Kind, frag nicht."
+},
+{
+"id": 351,
+"k": 5,
+"p": 18,
+"de": "Wir haben es Okko alle versprochen."
+},
+{
+"id": 352,
+"k": 5,
+"p": 19,
+"de": "Wer ist Okko?"
+},
+{
+"id": 353,
+"k": 5,
+"p": 19,
+"de": "Und was habt ihr versprochen?"
+},
+{
+"id": 354,
+"k": 5,
+"p": 20,
+"de": "Aber Frau Lorenzen ist schon an der Tür."
+},
+{
+"id": 355,
+"k": 5,
+"p": 20,
+"de": "Sie ist eine kleine Frau mit einer großen Tasche."
+},
+{
+"id": 356,
+"k": 5,
+"p": 20,
+"de": "Die Tasche ist voll mit Äpfeln."
+},
+{
+"id": 357,
+"k": 5,
+"p": 21,
+"de": "Am Dienstagmorgen geht Beatriz noch einmal in den Laden."
+},
+{
+"id": 358,
+"k": 5,
+"p": 21,
+"de": "Die drei Zettel hängen noch da."
+},
+{
+"id": 359,
+"k": 5,
+"p": 21,
+"de": "Aber ihr Aushang ist weg."
+},
+{
+"id": 360,
+"k": 6,
+"p": 0,
+"de": "Mittwochmorgen."
+},
+{
+"id": 361,
+"k": 6,
+"p": 0,
+"de": "In Zimmer 4 wohnt seit Montag Herr Bassey."
+},
+{
+"id": 362,
+"k": 6,
+"p": 0,
+"de": "Er zeichnet jeden Tag Vögel."
+},
+{
+"id": 363,
+"k": 6,
+"p": 0,
+"de": "Aber heute liegt er mit einem dicken Schal im Bett."
+},
+{
+"id": 364,
+"k": 6,
+"p": 1,
+"de": "Guten Morgen, Herr Bassey!"
+},
+{
+"id": 365,
+"k": 6,
+"p": 1,
+"de": "Möchten Sie kein Frühstück?"
+},
+{
+"id": 366,
+"k": 6,
+"p": 2,
+"de": "Nein, danke."
+},
+{
+"id": 367,
+"k": 6,
+"p": 2,
+"de": "Ich bin erkältet."
+},
+{
+"id": 368,
+"k": 6,
+"p": 2,
+"de": "Und morgen um zehn habe ich eine Führung bei Rosalie."
+},
+{
+"id": 369,
+"k": 6,
+"p": 2,
+"de": "Ich kann nicht gehen."
+},
+{
+"id": 370,
+"k": 6,
+"p": 2,
+"de": "Können Sie für mich schreiben?"
+},
+{
+"id": 371,
+"k": 6,
+"p": 3,
+"de": "Kein Problem."
+},
+{
+"id": 372,
+"k": 6,
+"p": 3,
+"de": "Ich sage den Termin ab."
+},
+{
+"id": 373,
+"k": 6,
+"p": 3,
+"de": "Das geht schnell."
+},
+{
+"id": 374,
+"k": 6,
+"p": 4,
+"de": "Es geht wirklich schnell."
+},
+{
+"id": 375,
+"k": 6,
+"p": 5,
+"de": "9.05 Uhr"
+},
+{
+"id": 376,
+"k": 6,
+"p": 5,
+"de": "Hallo, Rosalie!"
+},
+{
+"id": 377,
+"k": 6,
+"p": 5,
+"de": "Herr Bassey kommt nicht."
+},
+{
+"id": 378,
+"k": 6,
+"p": 6,
+"de": "9.07 Uhr"
+},
+{
+"id": 379,
+"k": 6,
+"p": 6,
+"de": "Wohin kommt er nicht?"
+},
+{
+"id": 380,
+"k": 6,
+"p": 6,
+"de": "Und wann?"
+},
+{
+"id": 381,
+"k": 6,
+"p": 6,
+"de": "Und kommt er später?"
+},
+{
+"id": 382,
+"k": 6,
+"p": 6,
+"de": "Liebe Grüße!"
+},
+{
+"id": 383,
+"k": 6,
+"p": 6,
+"de": "Rosalie"
+},
+{
+"id": 384,
+"k": 6,
+"p": 7,
+"de": "Beatriz liest ihre Nachricht noch einmal."
+},
+{
+"id": 385,
+"k": 6,
+"p": 7,
+"de": "„Herr Bassey kommt nicht.“"
+},
+{
+"id": 386,
+"k": 6,
+"p": 7,
+"de": "Das sind nur vier Wörter."
+},
+{
+"id": 387,
+"k": 6,
+"p": 7,
+"de": "Fast wie bei Wiebke!"
+},
+{
+"id": 388,
+"k": 6,
+"p": 8,
+"de": "Wann sind Sie wieder gesund, Herr Bassey?"
+},
+{
+"id": 389,
+"k": 6,
+"p": 9,
+"de": "Am Samstag."
+},
+{
+"id": 390,
+"k": 6,
+"p": 9,
+"de": "Hoffentlich."
+},
+{
+"id": 391,
+"k": 6,
+"p": 10,
+"de": "Jetzt schreibt Beatriz neu."
+},
+{
+"id": 392,
+"k": 6,
+"p": 11,
+"de": "9.20 Uhr"
+},
+{
+"id": 393,
+"k": 6,
+"p": 11,
+"de": "Liebe Rosalie, Herr Bassey hat morgen, am Donnerstag, um 10 Uhr eine Führung bei dir."
+},
+{
+"id": 394,
+"k": 6,
+"p": 11,
+"de": "Er kann leider nicht kommen, weil er erkältet ist."
+},
+{
+"id": 395,
+"k": 6,
+"p": 11,
+"de": "Geht es auch am Samstag um 10 Uhr?"
+},
+{
+"id": 396,
+"k": 6,
+"p": 11,
+"de": "Viele Grüße, Beatriz"
+},
+{
+"id": 397,
+"k": 6,
+"p": 12,
+"de": "9.21 Uhr"
+},
+{
+"id": 398,
+"k": 6,
+"p": 12,
+"de": "Ja, Samstag um 10 Uhr passt gut."
+},
+{
+"id": 399,
+"k": 6,
+"p": 12,
+"de": "Gute Besserung an Herrn Bassey!"
+},
+{
+"id": 400,
+"k": 6,
+"p": 12,
+"de": "Liebe Grüße!"
+},
+{
+"id": 401,
+"k": 6,
+"p": 12,
+"de": "Rosalie"
+},
+{
+"id": 402,
+"k": 6,
+"p": 13,
+"de": "Sie haben am Samstag einen neuen Termin!"
+},
+{
+"id": 403,
+"k": 6,
+"p": 13,
+"de": "Und jetzt schlafen Sie bitte."
+},
+{
+"id": 404,
+"k": 6,
+"p": 14,
+"de": "So schnell?"
+},
+{
+"id": 405,
+"k": 6,
+"p": 14,
+"de": "Vielen Dank!"
+},
+{
+"id": 406,
+"k": 6,
+"p": 15,
+"de": "Beatriz ist stolz."
+},
+{
+"id": 407,
+"k": 6,
+"p": 15,
+"de": "Sie schreibt einen Zettel und hängt ihn an den Spiegel."
+},
+{
+"id": 408,
+"k": 6,
+"p": 15,
+"de": "Jetzt liest sie ihn jeden Morgen beim Zähneputzen."
+},
+{
+"id": 409,
+"k": 6,
+"p": 16,
+"de": "Absagen: vier Fragen"
+},
+{
+"id": 410,
+"k": 6,
+"p": 16,
+"de": "1. Wer kommt nicht?"
+},
+{
+"id": 411,
+"k": 6,
+"p": 16,
+"de": "2. Welcher Termin ist es?"
+},
+{
+"id": 412,
+"k": 6,
+"p": 16,
+"de": "3. Warum geht es nicht?"
+},
+{
+"id": 413,
+"k": 6,
+"p": 16,
+"de": "4. Wann geht es besser?"
+},
+{
+"id": 414,
+"k": 6,
+"p": 17,
+"de": "Am Abend bringt Beatriz einen heißen Tee in Zimmer 4. Am Fenster hängen viele Vögel aus Papier."
+},
+{
+"id": 415,
+"k": 6,
+"p": 17,
+"de": "Herr Bassey hat die Augen schon fast zu."
+},
+{
+"id": 416,
+"k": 6,
+"p": 18,
+"de": "Gestern war es so windig, und Sie waren ohne Mütze am Deich."
+},
+{
+"id": 417,
+"k": 6,
+"p": 18,
+"de": "Warum denn?"
+},
+{
+"id": 418,
+"k": 6,
+"p": 19,
+"de": "halb im Schlaf"
+},
+{
+"id": 419,
+"k": 6,
+"p": 19,
+"de": "Frieda hat meine Mütze gegessen."
+},
+{
+"id": 420,
+"k": 6,
+"p": 20,
+"de": "Was?"
+},
+{
+"id": 421,
+"k": 6,
+"p": 20,
+"de": "Wer hat Ihre Mütze …?"
+},
+{
+"id": 422,
+"k": 6,
+"p": 21,
+"de": "Aber Herr Bassey schläft schon."
+},
+{
+"id": 423,
+"k": 6,
+"p": 21,
+"de": "Beatriz steht mit dem Tee neben dem Bett."
+},
+{
+"id": 424,
+"k": 6,
+"p": 21,
+"de": "Da brummt das Handy."
+},
+{
+"id": 425,
+"k": 6,
+"p": 22,
+"de": "19.00 Uhr"
+},
+{
+"id": 426,
+"k": 6,
+"p": 22,
+"de": "Hat Frieda gegessen?"
+},
+{
+"id": 427,
+"k": 6,
+"p": 23,
+"de": "19.05 Uhr"
+},
+{
+"id": 428,
+"k": 6,
+"p": 23,
+"de": "Ja."
+},
+{
+"id": 429,
+"k": 6,
+"p": 23,
+"de": "Eine Mütze."
+},
+{
+"id": 430,
+"k": 6,
+"p": 24,
+"de": "19.06 Uhr"
+},
+{
+"id": 431,
+"k": 6,
+"p": 24,
+"de": "Haha!"
+},
+{
+"id": 432,
+"k": 6,
+"p": 24,
+"de": "Schon wieder?"
+},
+{
+"id": 433,
+"k": 6,
+"p": 25,
+"de": "Schon wieder?"
+},
+{
+"id": 434,
+"k": 6,
+"p": 25,
+"de": "Beatriz setzt sich auf den Stuhl und trinkt den Tee selbst."
+},
+{
+"id": 435,
+"k": 7,
+"p": 0,
+"de": "Freitag."
+},
+{
+"id": 436,
+"k": 7,
+"p": 0,
+"de": "Seit dem Morgen ist Sturm."
+},
+{
+"id": 437,
+"k": 7,
+"p": 0,
+"de": "Herr Bassey sitzt wieder beim Frühstück."
+},
+{
+"id": 438,
+"k": 7,
+"p": 1,
+"de": "Herr Bassey, was war denn mit Ihrer Mütze?"
+},
+{
+"id": 439,
+"k": 7,
+"p": 2,
+"de": "Ach, die Mütze!"
+},
+{
+"id": 440,
+"k": 7,
+"p": 2,
+"de": "Das habe ich nur geträumt."
+},
+{
+"id": 441,
+"k": 7,
+"p": 3,
+"de": "Dabei sieht er auf seinen Teller."
+},
+{
+"id": 442,
+"k": 7,
+"p": 3,
+"de": "Am Mittag wartet eine Familie mit fünf Koffern im Flur."
+},
+{
+"id": 443,
+"k": 7,
+"p": 3,
+"de": "Sie will heute nach Hause."
+},
+{
+"id": 444,
+"k": 7,
+"p": 4,
+"de": "12.30 Uhr"
+},
+{
+"id": 445,
+"k": 7,
+"p": 4,
+"de": "Hallo, Hauke!"
+},
+{
+"id": 446,
+"k": 7,
+"p": 4,
+"de": "Fährt heute eine Fähre?"
+},
+{
+"id": 447,
+"k": 7,
+"p": 4,
+"de": "Hier wartet eine Familie."
+},
+{
+"id": 448,
+"k": 7,
+"p": 5,
+"de": "Aber das Handy hat kein Netz."
+},
+{
+"id": 449,
+"k": 7,
+"p": 5,
+"de": "Erst um 15.40 Uhr brummt es, gleich dreimal."
+},
+{
+"id": 450,
+"k": 7,
+"p": 5,
+"de": "Hauke schreibt immer dazu, wann er die Nachricht geschrieben hat."
+},
+{
+"id": 451,
+"k": 7,
+"p": 6,
+"de": "15.35 Uhr: Wind wird schwächer."
+},
+{
+"id": 452,
+"k": 7,
+"p": 6,
+"de": "Fähre fährt um 18 Uhr."
+},
+{
+"id": 453,
+"k": 7,
+"p": 6,
+"de": "14.20 Uhr: Fähre fährt um 16 Uhr."
+},
+{
+"id": 454,
+"k": 7,
+"p": 6,
+"de": "15.10 Uhr: Fähre fällt aus."
+},
+{
+"id": 455,
+"k": 7,
+"p": 7,
+"de": "„Keine Fähre!“, ruft der Vater."
+},
+{
+"id": 456,
+"k": 7,
+"p": 7,
+"de": "„Das steht ganz unten.“"
+},
+{
+"id": 457,
+"k": 7,
+"p": 7,
+"de": "Die Mutter zeigt auf die Mitte: „Nein, um 16 Uhr!"
+},
+{
+"id": 458,
+"k": 7,
+"p": 7,
+"de": "Schnell, die Jacken!“"
+},
+{
+"id": 459,
+"k": 7,
+"p": 7,
+"de": "Das kleinste Kind isst schon das Brot für die Reise."
+},
+{
+"id": 460,
+"k": 7,
+"p": 8,
+"de": "Beatriz bleibt ruhig."
+},
+{
+"id": 461,
+"k": 7,
+"p": 8,
+"de": "Sie sieht nur auf die drei Uhrzeiten."
+},
+{
+"id": 462,
+"k": 7,
+"p": 9,
+"de": "ruhig"
+},
+{
+"id": 463,
+"k": 7,
+"p": 9,
+"de": "Bitte warten Sie."
+},
+{
+"id": 464,
+"k": 7,
+"p": 9,
+"de": "Das Handy zeigt die Nachrichten in der falschen Reihenfolge."
+},
+{
+"id": 465,
+"k": 7,
+"p": 9,
+"de": "Zuerst war 16 Uhr richtig."
+},
+{
+"id": 466,
+"k": 7,
+"p": 9,
+"de": "Dann war der Sturm zu stark."
+},
+{
+"id": 467,
+"k": 7,
+"p": 9,
+"de": "Aber jetzt ist der Wind schwächer."
+},
+{
+"id": 468,
+"k": 7,
+"p": 9,
+"de": "Die Fähre fährt um 18 Uhr."
+},
+{
+"id": 469,
+"k": 7,
+"p": 9,
+"de": "Ich frage noch einmal nach."
+},
+{
+"id": 470,
+"k": 7,
+"p": 10,
+"de": "15.44 Uhr"
+},
+{
+"id": 471,
+"k": 7,
+"p": 10,
+"de": "Hallo, Hauke!"
+},
+{
+"id": 472,
+"k": 7,
+"p": 10,
+"de": "Deine Nachrichten sind alle zusammen angekommen."
+},
+{
+"id": 473,
+"k": 7,
+"p": 10,
+"de": "Was ist richtig: 16 Uhr, 18 Uhr oder keine Fähre?"
+},
+{
+"id": 474,
+"k": 7,
+"p": 11,
+"de": "15.46 Uhr"
+},
+{
+"id": 475,
+"k": 7,
+"p": 11,
+"de": "18 Uhr."
+},
+{
+"id": 476,
+"k": 7,
+"p": 11,
+"de": "Nicht früher."
+},
+{
+"id": 477,
+"k": 7,
+"p": 11,
+"de": "Nicht später."
+},
+{
+"id": 478,
+"k": 7,
+"p": 12,
+"de": "Liebe Gäste,"
+},
+{
+"id": 479,
+"k": 7,
+"p": 12,
+"de": "die Fähre fährt heute erst um 18 Uhr."
+},
+{
+"id": 480,
+"k": 7,
+"p": 12,
+"de": "Vorher gibt es Suppe in der Küche."
+},
+{
+"id": 481,
+"k": 7,
+"p": 12,
+"de": "Wir gehen um halb sechs zum Hafen (17.30 Uhr!)."
+},
+{
+"id": 482,
+"k": 7,
+"p": 12,
+"de": "Beatriz"
+},
+{
+"id": 483,
+"k": 7,
+"p": 13,
+"de": "Die Kinder waschen das Gemüse, und der Vater sucht die Löffel."
+},
+{
+"id": 484,
+"k": 7,
+"p": 13,
+"de": "Um halb sechs gehen alle satt zum Hafen."
+},
+{
+"id": 485,
+"k": 7,
+"p": 14,
+"de": "19.00 Uhr"
+},
+{
+"id": 486,
+"k": 7,
+"p": 14,
+"de": "Ist bei euch noch Sturm?"
+},
+{
+"id": 487,
+"k": 7,
+"p": 14,
+"de": "Frieda mag das nicht."
+},
+{
+"id": 488,
+"k": 7,
+"p": 14,
+"de": "Und Frieda geht nicht gern durch Wasser."
+},
+{
+"id": 489,
+"k": 7,
+"p": 14,
+"de": "Bitte singen."
+},
+{
+"id": 490,
+"k": 7,
+"p": 15,
+"de": "19.02 Uhr"
+},
+{
+"id": 491,
+"k": 7,
+"p": 15,
+"de": "Es ist kein Sturm mehr."
+},
+{
+"id": 492,
+"k": 7,
+"p": 15,
+"de": "Es regnet nur noch."
+},
+{
+"id": 493,
+"k": 7,
+"p": 15,
+"de": "Aber … singen?"
+},
+{
+"id": 494,
+"k": 7,
+"p": 15,
+"de": "Wirklich?"
+},
+{
+"id": 495,
+"k": 7,
+"p": 16,
+"de": "19.03 Uhr"
+},
+{
+"id": 496,
+"k": 7,
+"p": 16,
+"de": "Ja."
+},
+{
+"id": 497,
+"k": 7,
+"p": 16,
+"de": "Laut, bitte."
+},
+{
+"id": 498,
+"k": 7,
+"p": 17,
+"de": "Beatriz ist allein in der Küche."
+},
+{
+"id": 499,
+"k": 7,
+"p": 17,
+"de": "Sie öffnet das Fenster zum Hof."
+},
+{
+"id": 500,
+"k": 7,
+"p": 17,
+"de": "Draußen ist es dunkel."
+},
+{
+"id": 501,
+"k": 7,
+"p": 17,
+"de": "Sie singt ein Lied von zu Hause in den Regen, zuerst leise und dann laut."
+},
+{
+"id": 502,
+"k": 7,
+"p": 17,
+"de": "Und aus dem Dunkeln antwortet etwas."
+},
+{
+"id": 503,
+"k": 7,
+"p": 17,
+"de": "Es ist lang und sehr laut."
+},
+{
+"id": 504,
+"k": 7,
+"p": 17,
+"de": "Ein Schiff?"
+},
+{
+"id": 505,
+"k": 7,
+"p": 17,
+"de": "Aber die Fähre ist schon weg."
+},
+{
+"id": 506,
+"k": 8,
+"p": 0,
+"de": "Sonntag, 19.00 Uhr."
+},
+{
+"id": 507,
+"k": 8,
+"p": 0,
+"de": "Beatriz sieht auf das Handy."
+},
+{
+"id": 508,
+"k": 8,
+"p": 0,
+"de": "Es brummt nicht."
+},
+{
+"id": 509,
+"k": 8,
+"p": 0,
+"de": "Sie trinkt einen Tee."
+},
+{
+"id": 510,
+"k": 8,
+"p": 0,
+"de": "Dann trinkt sie noch einen Tee."
+},
+{
+"id": 511,
+"k": 8,
+"p": 0,
+"de": "Es kommt keine Nachricht."
+},
+{
+"id": 512,
+"k": 8,
+"p": 0,
+"de": "Am Montag kommt auch nichts."
+},
+{
+"id": 513,
+"k": 8,
+"p": 1,
+"de": "Montag, 19.30 Uhr"
+},
+{
+"id": 514,
+"k": 8,
+"p": 1,
+"de": "Guten Abend!"
+},
+{
+"id": 515,
+"k": 8,
+"p": 1,
+"de": "Heute keine Frage?"
+},
+{
+"id": 516,
+"k": 8,
+"p": 1,
+"de": "Ist bei Ihnen alles in Ordnung?"
+},
+{
+"id": 517,
+"k": 8,
+"p": 2,
+"de": "Dann ruft sie an."
+},
+{
+"id": 518,
+"k": 8,
+"p": 2,
+"de": "Das andere Handy ist aus."
+},
+{
+"id": 519,
+"k": 8,
+"p": 2,
+"de": "Zwei Wochen lang war die Frage komisch."
+},
+{
+"id": 520,
+"k": 8,
+"p": 2,
+"de": "Jetzt fehlt sie ihr."
+},
+{
+"id": 521,
+"k": 8,
+"p": 2,
+"de": "Beatriz macht sich Sorgen um einen Menschen."
+},
+{
+"id": 522,
+"k": 8,
+"p": 2,
+"de": "Und sie kennt nicht einmal seinen Namen!"
+},
+{
+"id": 523,
+"k": 8,
+"p": 3,
+"de": "Sie liest alle Nachrichten noch einmal."
+},
+{
+"id": 524,
+"k": 8,
+"p": 3,
+"de": "Zwei liest sie jetzt ganz langsam."
+},
+{
+"id": 525,
+"k": 8,
+"p": 4,
+"de": "Montag, 9.15 Uhr: Grüße aus der Reha-Klinik, Zimmer 12"
+},
+{
+"id": 526,
+"k": 8,
+"p": 4,
+"de": "Freitag, 19.00 Uhr: Ist bei euch noch Sturm?"
+},
+{
+"id": 527,
+"k": 8,
+"p": 4,
+"de": "Frieda mag das nicht."
+},
+{
+"id": 528,
+"k": 8,
+"p": 4,
+"de": "Und Frieda geht nicht gern durch Wasser."
+},
+{
+"id": 529,
+"k": 8,
+"p": 4,
+"de": "Bitte singen."
+},
+{
+"id": 530,
+"k": 8,
+"p": 5,
+"de": "Durch Wasser?"
+},
+{
+"id": 531,
+"k": 8,
+"p": 5,
+"de": "Wer geht denn durch Wasser?"
+},
+{
+"id": 532,
+"k": 8,
+"p": 5,
+"de": "Aber hier: Zimmer 12!"
+},
+{
+"id": 533,
+"k": 8,
+"p": 5,
+"de": "Das ist eine Adresse."
+},
+{
+"id": 534,
+"k": 8,
+"p": 5,
+"de": "Fast."
+},
+{
+"id": 535,
+"k": 8,
+"p": 6,
+"de": "Sie holt eine Postkarte und einen Stift."
+},
+{
+"id": 536,
+"k": 8,
+"p": 6,
+"de": "Diesmal löscht sie nichts."
+},
+{
+"id": 537,
+"k": 8,
+"p": 6,
+"de": "Auf Papier geht das auch nicht."
+},
+{
+"id": 538,
+"k": 8,
+"p": 7,
+"de": "An die Reha-Klinik, Zimmer 12"
+},
+{
+"id": 539,
+"k": 8,
+"p": 7,
+"de": "Guten Tag!"
+},
+{
+"id": 540,
+"k": 8,
+"p": 7,
+"de": "Hier ist Beatriz aus der Pension Windfang."
+},
+{
+"id": 541,
+"k": 8,
+"p": 7,
+"de": "Sie schreiben nicht mehr, und ich mache mir Sorgen."
+},
+{
+"id": 542,
+"k": 8,
+"p": 7,
+"de": "Geht es Ihnen gut?"
+},
+{
+"id": 543,
+"k": 8,
+"p": 7,
+"de": "Ich muss Ihnen etwas sagen: Ich kenne Frieda nicht."
+},
+{
+"id": 544,
+"k": 8,
+"p": 7,
+"de": "Ich habe mich geschämt."
+},
+{
+"id": 545,
+"k": 8,
+"p": 7,
+"de": "Wer ist sie, und wer sind Sie?"
+},
+{
+"id": 546,
+"k": 8,
+"p": 7,
+"de": "Herzliche Grüße"
+},
+{
+"id": 547,
+"k": 8,
+"p": 7,
+"de": "Beatriz"
+},
+{
+"id": 548,
+"k": 8,
+"p": 8,
+"de": "Unten schreibt sie noch die Telefonnummer der Pension."
+},
+{
+"id": 549,
+"k": 8,
+"p": 8,
+"de": "Am Dienstag um elf Uhr bringt sie die Karte zum Hafen."
+},
+{
+"id": 550,
+"k": 8,
+"p": 9,
+"de": "Hauke, kannst du die Karte mitnehmen?"
+},
+{
+"id": 551,
+"k": 8,
+"p": 9,
+"de": "Ich habe leider keinen Namen und keine Straße."
+},
+{
+"id": 552,
+"k": 8,
+"p": 10,
+"de": "Hauke liest die Karte und sagt nichts."
+},
+{
+"id": 553,
+"k": 8,
+"p": 10,
+"de": "Dann nimmt er einen Stift und schreibt etwas dazu: einen Namen und eine Straße."
+},
+{
+"id": 554,
+"k": 8,
+"p": 10,
+"de": "Seine große Hand liegt auf der Karte, und Beatriz kann nichts lesen."
+},
+{
+"id": 555,
+"k": 8,
+"p": 10,
+"de": "Er klebt eine Briefmarke darauf und steckt die Karte ein."
+},
+{
+"id": 556,
+"k": 8,
+"p": 11,
+"de": "Kennst du ihn?"
+},
+{
+"id": 557,
+"k": 8,
+"p": 12,
+"de": "Fähre fährt."
+},
+{
+"id": 558,
+"k": 8,
+"p": 13,
+"de": "Beatriz sieht auf die Uhr."
+},
+{
+"id": 559,
+"k": 8,
+"p": 13,
+"de": "Die Fähre fährt erst in fünf Stunden."
+},
+{
+"id": 560,
+"k": 8,
+"p": 14,
+"de": "Am Mittwoch bleibt das Handy still."
+},
+{
+"id": 561,
+"k": 8,
+"p": 14,
+"de": "Aber am Donnerstag brummt es."
+},
+{
+"id": 562,
+"k": 8,
+"p": 14,
+"de": "Die Nummer ist fremd."
+},
+{
+"id": 563,
+"k": 8,
+"p": 15,
+"de": "Guten Tag!"
+},
+{
+"id": 564,
+"k": 8,
+"p": 15,
+"de": "Hier ist die Klinik."
+},
+{
+"id": 565,
+"k": 8,
+"p": 15,
+"de": "Ihre Karte ist angekommen."
+},
+{
+"id": 566,
+"k": 8,
+"p": 15,
+"de": "Der Herr aus Zimmer 12 lacht seit zehn Minuten."
+},
+{
+"id": 567,
+"k": 8,
+"p": 15,
+"de": "Es geht ihm gut, aber sein Handy ist kaputt."
+},
+{
+"id": 568,
+"k": 8,
+"p": 15,
+"de": "Er schreibt Ihnen jetzt einen Brief."
+},
+{
+"id": 569,
+"k": 8,
+"p": 16,
+"de": "Beatriz setzt sich auf den Küchenboden und lacht auch."
+},
+{
+"id": 570,
+"k": 8,
+"p": 16,
+"de": "Sie weiß nur nicht, warum."
+},
+{
+"id": 571,
+"k": 9,
+"p": 0,
+"de": "Samstag, 18.20 Uhr."
+},
+{
+"id": 572,
+"k": 9,
+"p": 0,
+"de": "Hauke steht mit einem Brief vor der blauen Tür."
+},
+{
+"id": 573,
+"k": 9,
+"p": 1,
+"de": "Post."
+},
+{
+"id": 574,
+"k": 9,
+"p": 2,
+"de": "Danke!"
+},
+{
+"id": 575,
+"k": 9,
+"p": 2,
+"de": "Von wem ist der Brief?"
+},
+{
+"id": 576,
+"k": 9,
+"p": 3,
+"de": "Lies."
+},
+{
+"id": 577,
+"k": 9,
+"p": 4,
+"de": "Und schon geht er wieder."
+},
+{
+"id": 578,
+"k": 9,
+"p": 4,
+"de": "Er geht sehr schnell."
+},
+{
+"id": 579,
+"k": 9,
+"p": 5,
+"de": "Liebe Beatriz,"
+},
+{
+"id": 580,
+"k": 9,
+"p": 5,
+"de": "ich heiße Okko Lorenzen und bin 83 Jahre alt."
+},
+{
+"id": 581,
+"k": 9,
+"p": 5,
+"de": "Ich habe ein neues Knie und darf in einer Woche nach Hause."
+},
+{
+"id": 582,
+"k": 9,
+"p": 5,
+"de": "Am Sonntag ist mein Handy in die Suppe gefallen."
+},
+{
+"id": 583,
+"k": 9,
+"p": 5,
+"de": "Entschuldigung!"
+},
+{
+"id": 584,
+"k": 9,
+"p": 5,
+"de": "Ich dachte, jeder kennt Frieda."
+},
+{
+"id": 585,
+"k": 9,
+"p": 5,
+"de": "Sie wohnt hinter dem alten Bootsschuppen, zusammen mit Fritz."
+},
+{
+"id": 586,
+"k": 9,
+"p": 5,
+"de": "Am Tor steht „Privat“, aber Sie dürfen hinein."
+},
+{
+"id": 587,
+"k": 9,
+"p": 5,
+"de": "Schauen Sie auf Wiebkes Zettel!"
+},
+{
+"id": 588,
+"k": 9,
+"p": 5,
+"de": "Herzliche Grüße"
+},
+{
+"id": 589,
+"k": 9,
+"p": 5,
+"de": "Okko"
+},
+{
+"id": 590,
+"k": 9,
+"p": 6,
+"de": "Der Zettel hängt seit fast drei Wochen am Kühlschrank."
+},
+{
+"id": 591,
+"k": 9,
+"p": 7,
+"de": "F. + F.: 2-mal am Tag!"
+},
+{
+"id": 592,
+"k": 9,
+"p": 8,
+"de": "Nicht Fenster und Flur."
+},
+{
+"id": 593,
+"k": 9,
+"p": 8,
+"de": "Frieda und Fritz!"
+},
+{
+"id": 594,
+"k": 9,
+"p": 9,
+"de": "Draußen wird es dunkel."
+},
+{
+"id": 595,
+"k": 9,
+"p": 9,
+"de": "Beatriz nimmt den Zettel und eine Laterne und geht am Deich entlang bis zum Tor."
+},
+{
+"id": 596,
+"k": 9,
+"p": 9,
+"de": "Auf dem nassen Boden sind viele kleine, runde Spuren."
+},
+{
+"id": 597,
+"k": 9,
+"p": 9,
+"de": "Schuhe sind das nicht."
+},
+{
+"id": 598,
+"k": 9,
+"p": 10,
+"de": "Da hört sie den Ruf."
+},
+{
+"id": 599,
+"k": 9,
+"p": 10,
+"de": "Er ist lang, sehr laut und ganz nah."
+},
+{
+"id": 600,
+"k": 9,
+"p": 11,
+"de": "28 Jahre und graue Haare."
+},
+{
+"id": 601,
+"k": 9,
+"p": 11,
+"de": "Und eine Mütze zum Abendessen …"
+},
+{
+"id": 602,
+"k": 9,
+"p": 12,
+"de": "Sie öffnet das Tor und geht um den Schuppen."
+},
+{
+"id": 603,
+"k": 9,
+"p": 12,
+"de": "Dort stehen zwei Esel im trockenen Stroh."
+},
+{
+"id": 604,
+"k": 9,
+"p": 12,
+"de": "Sie sind sehr rund."
+},
+{
+"id": 605,
+"k": 9,
+"p": 12,
+"de": "Und vor ihnen stehen fünf Leute mit Möhren, Äpfeln, Brot und einem Eimer."
+},
+{
+"id": 606,
+"k": 9,
+"p": 13,
+"de": "Nur heute!"
+},
+{
+"id": 607,
+"k": 9,
+"p": 14,
+"de": "Rosalie versteckt eine Möhre hinter dem Rücken."
+},
+{
+"id": 608,
+"k": 9,
+"p": 14,
+"de": "Frau Lorenzen und Herr Bassey sehen auf ihre Schuhe."
+},
+{
+"id": 609,
+"k": 9,
+"p": 14,
+"de": "Herr Bassey trägt keine Mütze."
+},
+{
+"id": 610,
+"k": 9,
+"p": 14,
+"de": "Und Hauke hält den Eimer."
+},
+{
+"id": 611,
+"k": 9,
+"p": 15,
+"de": "Ich bringe Wasser."
+},
+{
+"id": 612,
+"k": 9,
+"p": 15,
+"de": "Jeden Tag."
+},
+{
+"id": 613,
+"k": 9,
+"p": 15,
+"de": "Ich dachte, nur ich komme."
+},
+{
+"id": 614,
+"k": 9,
+"p": 16,
+"de": "Das dachte ich auch!"
+},
+{
+"id": 615,
+"k": 9,
+"p": 16,
+"de": "Und wir haben Okko versprochen: Frieda bekommt nichts extra."
+},
+{
+"id": 616,
+"k": 9,
+"p": 17,
+"de": "In Folkerts Tasche steckt ein Papier: Beatriz’ Aushang."
+},
+{
+"id": 617,
+"k": 9,
+"p": 17,
+"de": "Frieda zieht es langsam heraus und isst es."
+},
+{
+"id": 618,
+"k": 9,
+"p": 18,
+"de": "lacht"
+},
+{
+"id": 619,
+"k": 9,
+"p": 18,
+"de": "Guten Abend, Frieda."
+},
+{
+"id": 620,
+"k": 9,
+"p": 18,
+"de": "Du bist wirklich sehr schön."
+},
+{
+"id": 621,
+"k": 9,
+"p": 19,
+"de": "Dann schreibt sie ihr erstes Schild."
+},
+{
+"id": 622,
+"k": 9,
+"p": 19,
+"de": "Folkert hält die Laterne."
+},
+{
+"id": 623,
+"k": 9,
+"p": 20,
+"de": "Bitte NICHT füttern!"
+},
+{
+"id": 624,
+"k": 9,
+"p": 20,
+"de": "Frieda und Fritz haben schon gegessen."
+},
+{
+"id": 625,
+"k": 9,
+"p": 20,
+"de": "Jeden Tag."
+},
+{
+"id": 626,
+"k": 9,
+"p": 20,
+"de": "Fünfmal."
+},
+{
+"id": 627,
+"k": 9,
+"p": 20,
+"de": "Sie bekommen nur Stroh und Heu, kein Brot."
+},
+{
+"id": 628,
+"k": 9,
+"p": 20,
+"de": "Bitte fragen Sie immer zuerst!"
+},
+{
+"id": 629,
+"k": 9,
+"p": 21,
+"de": "Um 19.00 Uhr brummt das Handy."
+},
+{
+"id": 630,
+"k": 9,
+"p": 21,
+"de": "Okko schreibt wieder, vom Tablet der Klinik."
+},
+{
+"id": 631,
+"k": 9,
+"p": 22,
+"de": "19.00 Uhr"
+},
+{
+"id": 632,
+"k": 9,
+"p": 22,
+"de": "Hat Frieda gegessen?"
+},
+{
+"id": 633,
+"k": 9,
+"p": 23,
+"de": "19.01 Uhr"
+},
+{
+"id": 634,
+"k": 9,
+"p": 23,
+"de": "Ja."
+},
+{
+"id": 635,
+"k": 9,
+"p": 23,
+"de": "Sehr gut."
+},
+{
+"id": 636,
+"k": 9,
+"p": 23,
+"de": "Aber warum fragen Sie nie nach Fritz?"
+},
+{
+"id": 637,
+"k": 9,
+"p": 24,
+"de": "19.03 Uhr"
+},
+{
+"id": 638,
+"k": 9,
+"p": 24,
+"de": "Fritz isst immer."
+},
+{
+"id": 639,
+"k": 10,
+"p": 0,
+"de": "Es ist Montag."
+},
+{
+"id": 640,
+"k": 10,
+"p": 0,
+"de": "Das Handy brummt schon am Morgen."
+},
+{
+"id": 641,
+"k": 10,
+"p": 1,
+"de": "8.10 Uhr"
+},
+{
+"id": 642,
+"k": 10,
+"p": 1,
+"de": "Guten Morgen, Beatriz!"
+},
+{
+"id": 643,
+"k": 10,
+"p": 1,
+"de": "Am Samstag darf ich nach Hause."
+},
+{
+"id": 644,
+"k": 10,
+"p": 1,
+"de": "Ich nehme die Fähre um 10 Uhr."
+},
+{
+"id": 645,
+"k": 10,
+"p": 1,
+"de": "Sagen Sie es bitte Frieda!"
+},
+{
+"id": 646,
+"k": 10,
+"p": 2,
+"de": "8.15 Uhr"
+},
+{
+"id": 647,
+"k": 10,
+"p": 2,
+"de": "Das mache ich sofort."
+},
+{
+"id": 648,
+"k": 10,
+"p": 2,
+"de": "Und Fritz sage ich es auch."
+},
+{
+"id": 649,
+"k": 10,
+"p": 3,
+"de": "Am Mittag hängt im ganzen Dorf eine Einladung."
+},
+{
+"id": 650,
+"k": 10,
+"p": 4,
+"de": "Okko kommt zurück!"
+},
+{
+"id": 651,
+"k": 10,
+"p": 4,
+"de": "Wir feiern am Samstag um 15 Uhr auf der Wiese am Deich."
+},
+{
+"id": 652,
+"k": 10,
+"p": 4,
+"de": "Bitte bringt Kuchen mit."
+},
+{
+"id": 653,
+"k": 10,
+"p": 4,
+"de": "Bitte bringt KEINE Möhren mit."
+},
+{
+"id": 654,
+"k": 10,
+"p": 4,
+"de": "Könnt ihr kommen?"
+},
+{
+"id": 655,
+"k": 10,
+"p": 4,
+"de": "Schreibt mir bitte bis Donnerstag."
+},
+{
+"id": 656,
+"k": 10,
+"p": 4,
+"de": "Beatriz"
+},
+{
+"id": 657,
+"k": 10,
+"p": 5,
+"de": "Folkert: Ich komme gern."
+},
+{
+"id": 658,
+"k": 10,
+"p": 5,
+"de": "Ich bringe einen Kuchen mit."
+},
+{
+"id": 659,
+"k": 10,
+"p": 5,
+"de": "Es ist leider ein Möhrenkuchen."
+},
+{
+"id": 660,
+"k": 10,
+"p": 5,
+"de": "Rosalie: Vielen Dank für die Einladung!"
+},
+{
+"id": 661,
+"k": 10,
+"p": 5,
+"de": "Ich komme gern und bringe neun Kinder mit."
+},
+{
+"id": 662,
+"k": 10,
+"p": 5,
+"de": "Liebe Grüße!"
+},
+{
+"id": 663,
+"k": 10,
+"p": 5,
+"de": "Die Sommerfelds: Leider können wir nicht kommen."
+},
+{
+"id": 664,
+"k": 10,
+"p": 5,
+"de": "Aber wir schicken ein Paket."
+},
+{
+"id": 665,
+"k": 10,
+"p": 6,
+"de": "Im Paket ist ein Wecker."
+},
+{
+"id": 666,
+"k": 10,
+"p": 6,
+"de": "Er klingelt um halb acht."
+},
+{
+"id": 667,
+"k": 10,
+"p": 6,
+"de": "Also um 7.30 Uhr!"
+},
+{
+"id": 668,
+"k": 10,
+"p": 6,
+"de": "Das weiß Beatriz jetzt."
+},
+{
+"id": 669,
+"k": 10,
+"p": 7,
+"de": "Am Samstag um 10.45 Uhr kommt Okko an."
+},
+{
+"id": 670,
+"k": 10,
+"p": 7,
+"de": "Er geht langsam, mit einem Stock."
+},
+{
+"id": 671,
+"k": 10,
+"p": 8,
+"de": "Herzlich willkommen!"
+},
+{
+"id": 672,
+"k": 10,
+"p": 8,
+"de": "Ich bin Beatriz."
+},
+{
+"id": 673,
+"k": 10,
+"p": 8,
+"de": "Möchten Sie zuerst einen Kaffee?"
+},
+{
+"id": 674,
+"k": 10,
+"p": 9,
+"de": "Nein, danke."
+},
+{
+"id": 675,
+"k": 10,
+"p": 9,
+"de": "Zuerst Frieda."
+},
+{
+"id": 676,
+"k": 10,
+"p": 10,
+"de": "Auf der Wiese steht schon der lange Tisch mit den ersten Kuchen."
+},
+{
+"id": 677,
+"k": 10,
+"p": 10,
+"de": "Frieda sieht Okko."
+},
+{
+"id": 678,
+"k": 10,
+"p": 10,
+"de": "Sie ruft so laut, dass im Hafen die Fähre zurückruft."
+},
+{
+"id": 679,
+"k": 10,
+"p": 10,
+"de": "Okko legt die Arme um ihren Hals und sagt lange nichts."
+},
+{
+"id": 680,
+"k": 10,
+"p": 10,
+"de": "Fritz isst weiter."
+},
+{
+"id": 681,
+"k": 10,
+"p": 11,
+"de": "Dann gibt Okko Beatriz die Hand."
+},
+{
+"id": 682,
+"k": 10,
+"p": 12,
+"de": "Sie haben gesungen."
+},
+{
+"id": 683,
+"k": 10,
+"p": 12,
+"de": "Das hat Frieda mir erzählt."
+},
+{
+"id": 684,
+"k": 10,
+"p": 13,
+"de": "Er macht eine Pause und sieht auf das Meer."
+},
+{
+"id": 685,
+"k": 10,
+"p": 14,
+"de": "Wer für Frieda singt, sagt du."
+},
+{
+"id": 686,
+"k": 10,
+"p": 14,
+"de": "Ich bin Okko."
+},
+{
+"id": 687,
+"k": 10,
+"p": 15,
+"de": "Ich bin Beatriz."
+},
+{
+"id": 688,
+"k": 10,
+"p": 15,
+"de": "Und ich kenne Frieda."
+},
+{
+"id": 689,
+"k": 10,
+"p": 16,
+"de": "Um 15 Uhr sind alle da, auch die neun Kinder."
+},
+{
+"id": 690,
+"k": 10,
+"p": 16,
+"de": "Der Möhrenkuchen steht ganz weit weg von Frieda."
+},
+{
+"id": 691,
+"k": 10,
+"p": 17,
+"de": "Am Abend kommt noch jemand von der Fähre: Wiebke, mit einem großen Rucksack."
+},
+{
+"id": 692,
+"k": 10,
+"p": 17,
+"de": "Sie sieht die Esel an."
+},
+{
+"id": 693,
+"k": 10,
+"p": 17,
+"de": "Sie sieht Beatriz an."
+},
+{
+"id": 694,
+"k": 10,
+"p": 17,
+"de": "Dann nimmt sie ihr Handy und schreibt sehr lange."
+},
+{
+"id": 695,
+"k": 10,
+"p": 17,
+"de": "Dabei steht sie direkt neben Beatriz."
+},
+{
+"id": 696,
+"k": 10,
+"p": 18,
+"de": "18.40 Uhr"
+},
+{
+"id": 697,
+"k": 10,
+"p": 18,
+"de": "Liebe Beatriz, du hast alles sehr gut gemacht, bitte bleib bei uns."
+},
+{
+"id": 698,
+"k": 10,
+"p": 19,
+"de": "So viel hat Wiebke noch nie geschrieben."
+},
+{
+"id": 699,
+"k": 10,
+"p": 19,
+"de": "Beatriz liest den Satz zweimal."
+},
+{
+"id": 700,
+"k": 10,
+"p": 20,
+"de": "18.42 Uhr"
+},
+{
+"id": 701,
+"k": 10,
+"p": 20,
+"de": "Ja."
+},
+{
+"id": 702,
+"k": 10,
+"p": 20,
+"de": "Sehr gern."
+},
+{
+"id": 703,
+"k": 10,
+"p": 21,
+"de": "Drei Wörter."
+},
+{
+"id": 704,
+"k": 10,
+"p": 21,
+"de": "Genau richtig!"
+},
+{
+"id": 705,
+"k": 10,
+"p": 22,
+"de": "Um 19 Uhr brummt kein Handy."
+},
+{
+"id": 706,
+"k": 10,
+"p": 22,
+"de": "Okko sieht alle Gäste an."
+},
+{
+"id": 707,
+"k": 10,
+"p": 23,
+"de": "Hat Frieda gegessen?"
+},
+{
+"id": 708,
+"k": 10,
+"p": 24,
+"de": "Alle sehen auf ihre Schuhe."
+},
+{
+"id": 709,
+"k": 10,
+"p": 25,
+"de": "Später geht Beatriz nach Hause."
+},
+{
+"id": 710,
+"k": 10,
+"p": 25,
+"de": "Sie öffnet noch einmal alle Fenster und macht den Flur sauber."
+},
+{
+"id": 711,
+"k": 10,
+"p": 25,
+"de": "Aus Gewohnheit."
+}
+]

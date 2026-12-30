@@ -1,0 +1,842 @@
+0	Fehroog, Kuzey Denizi'nde küçük, dümdüz bir ada; 186 insanı, bir deniz feneri ve yalnızca yayaları, bisikletleri ve paketleri taşıyan bir feribotu var.
+1	Nermin Halilović on bir yıldır orada yaşıyor ve köyün kenarında yeşil, ahşap bir barakadaki ada ofisini yönetiyordu.
+2	Ondan bilgi, nevresim ve çoğu zaman da gerçeği alırdınız.
+3	Temmuzda o cuma günü daha saat on birde hava 34 dereceydi.
+4	Kapının önünde dört kişi, altı bavul ve hemen Nermin'in gölgesine uzanan Kasimir adlı bir köpek duruyordu.
+5	Roth ailesi arabasını anakara limanında bırakmak zorunda kalmıştı.
+6	Günaydın!
+7	Roth, dört kişi ve bir köpek.
+8	Haus Muschelwind'in anahtarını alabilir miyiz?
+9	Günaydın.
+10	Maalesef Haus Muschelwind diye bir ev bilmiyorum.
+11	Adresiniz var mı?
+12	Her şeyimiz var.
+13	Eşim bir dosya hazırladı.
+14	Dosya maviydi ve içinde ayraçlar vardı.
+15	“Konaklama” başlığının altında renkli basılmış, düzgünce delinmiş rezervasyon onayı duruyordu.
+16	Nermin onu yüksek sesle okudu.
+17	Haus Muschelwind, Dünenweg 12, Fehroog
+18	Rezervasyon: iki hafta, dört kişi, köpek kabul edilir
+19	Anahtar teslimi: saat 15'ten itibaren, evde elden
+20	Konum: sakin, rüya gibi deniz manzaralı
+21	Ulaşım: limandan arabayla yalnız beş dakika, otopark evin hemen yanında
+22	Toplam tutarın tamamı hesabımıza ulaşmıştır.
+23	Çok teşekkürler!
+24	Sizi dört gözle bekliyoruz!
+25	İçten sevgilerle, Annika
+26	İlan da tabii yanımda.
+27	Fehroog'da Haus Muschelwind, yüksek sezonda bile geceliği 79 avro
+28	Rüya gibi deniz manzaralı sakin konum
+29	Mutfak, ahşap merdiven, yatak odası, köpek kabul edilir
+30	Bol alanın, bol huzurun ve bol gökyüzünün keyfini çıkarın.
+31	İletişim: lütfen yalnız yazılı, hemen cevap veriyoruz
+32	Üç fotoğraf, hepsi içeriden.
+33	Dışarıdan çekilmiş bir resim yok muydu?
+34	Hayır.
+35	Sürpriz olacak sanmıştık.
+36	Nermin onayı bir kez daha, bu sefer sessizce okudu.
+37	Onaya göre her şey ödenmişti.
+38	Onaya göre Dünenweg'de 12 numara vardı.
+39	Bir de, bu feribotla bir kez bile gelmiş hiç kimsenin yazmayacağı bir satır vardı.
+40	Roth Hanım, arabanız nerede?
+41	Anakarada.
+42	Feribottaki genç adam burada araba olmadığını söyledi.
+43	Doğrudur.
+44	Fehroog'da özel araba yoktur, dolayısıyla otopark da yoktur.
+45	Bu satırı yazan buraya hiç gelmemiş.
+46	Maalesef size tatsız bir şey söylemem gerekiyor.
+47	Dünenweg 9 numarada bitiyor.
+48	Yine de hepsi oraya gitti.
+49	Bazı şeylere insan ancak karşısında durunca inanır, orada hiçbir şey olmasa bile.
+50	7 numarada güller, 8 numarada bisikletler vardı, 9 numaranın önünde bir kadın el sallıyordu.
+51	Onun ötesinde kum başlıyordu.
+52	Bay Roth otuz adım daha yürüdü.
+53	Kasimir 12 numaranın olabileceği yerde derin bir çukur kazdı ve o da bir şey bulamadı.
+54	Küçük oğlan, “Belki çok küçük bir evdir,” dedi.
+55	Roth Hanım güldü.
+56	Bir an sonra da ağlıyordu; ikisi de epeyce sessizdi.
+57	Nermin, 9 numaranın önündeki kadın bir şey göremesin diye yanında öyle bir durdu ve kafasından şilte saydı.
+58	Saat 12.05
+59	İyi günler Annika.
+60	Dünenweg'in sonunda duruyoruz ve evinizi bulamıyoruz.
+61	Burada yalnız kum var.
+62	Nereye gitmemiz gerekiyor?
+63	Lütfen çabuk cevap verin, hava çok sıcak.
+64	Mesajınız iletilemedi.
+65	Alıcı bilinmiyor.
+66	Ben mesleğim gereği sözleşme okuyorum.
+67	İnsan nasıl bu kadar aptal olabilir?
+68	Şu anda her şeyden önce susamışsınız.
+69	Başınıza gelene çok üzüldüm.
+70	Ben nevresimi olan bir ofisim, polis değilim.
+71	Ama bu gece kumda uyumayacaksınız, bunun sözünü verebilirim.
+72	Daha dönüş yolunda üç fotoğrafı, neredeyse bütün Fehroog'un okuduğu sohbete, ada grubuna koydu.
+73	Saat 12.40
+74	Bu evi tanıyan var mı?
+75	Fotoğraflarda yalnız mutfak, ahşap merdiven ve yatak odası görünüyor, dış görünüm yok.
+76	Güya Dünenweg 12'deymiş. Dört misafirle bir köpek şu anda onu boşuna arıyor.
+77	Ayrıca bu akşama kadar kimsenin eksikliğini duymayacağı dört şilteye ihtiyacım var.
+78	“Güzel merdiven.”
+79	“Mutfak toplu.
+80	Demek bizimkilerden değil.”
+81	“Hiç görmedim.
+82	Oysa buradaki her evi bilirim, en azından dışarıdan.”
+83	“Orası dağlarda bir yer değil mi?”
+84	“Ada bakkalındaki Folkert'e sorun, o her şeyi bilir.”
+85	“Benden iki şilte alabilirsiniz.”
+86	Saat bire kadar mesajı 97 kişi okumuştu.
+87	Anlaşılan evi tanıyan yoktu.
+88	Nermin Roth'larla ada ofisine döndüğünde merdiveninde hasır şapkalı yaşlıca bir beyefendi oturuyordu.
+89	Dizlerinin üstünde mavi bir dosya vardı.
+90	Affedersiniz.
+91	Eşim su alıyor.
+92	Dünenweg'i iki kere baştan başa yürüdüm ama 12 numarayı gözden kaçırmış olmalıyım.
+93	Cumartesi öğleyin ada ofisinin ahşap zemininde dört tatil, uzun beyaz sıralar hâlinde seriliydi.
+94	Feribotla iki aile daha gelmişti, kızlarıyla Grabowski'ler ve iki oğluyla Oyelaran Hanım; ikisi de Dünenweg 12'yi sormuştu.
+95	Bu durumda başkaları olsa söylenirdi.
+96	Mesleği muhasebecilik olan Oyelaran Hanım ise ataş istedi.
+97	İzin verir misiniz?
+98	En iyisi dört e-posta yazışmasının hepsini tarihe göre yan yana dizelim.
+99	Ama siz tatildesiniz.
+100	Hayır.
+101	Sorun da tam bu ya.
+102	Böylece diz çöküp ayıklamaya başladılar.
+103	Bay Roth onlara kâğıtları uzatıyor ve her iki kâğıtta bir ne kadar aptallık ettiğini anlatıyordu.
+104	Sevgili Roth ailesi, çok talep alıyorum ama doğru misafirlerin siz olduğunuzu hissediyorum.
+105	Ev yalnız bugüne kadar boş.
+106	Lütfen bana doğrudan yazın, portalda maalesef sorun var.
+107	Lütfen tutarın tamamını bu akşama kadar havale edin.
+108	Sonrasında hiçbir şeyi düşünmeniz gerekmeyecek.
+109	Burada endişeleriniz bile uykusunu alabilir.
+110	İçten sevgilerle, Annika
+111	Sevgili Oyelaran Hanım, mesajınız içimi ısıttı.
+112	Doğru misafirlerin siz olduğunuzu hissediyorum.
+113	Lütfen bana doğrudan yazın, portalda maalesef sorun var.
+114	Orada ödeme de alamıyorum.
+115	Yalnız bugün boş!
+116	Üç aile daha bekliyor bile.
+117	İçten sevgilerle, Bastian
+118	Sevgili Grabowski Hanım, okurken gerçekten gülümsedim.
+119	Doğru misafirlerin siz olduğunuzu hissediyorum.
+120	Çocuklu aileler için fiyatta seve seve bir istisna yaparım, ama yalnız para yarın sabaha kadar gelirse.
+121	İçten sevgilerle, Thorben
+122	Thorben kızıma güneş bile sözü verdi.
+123	Hem de yazılı olarak.
+124	Sıra sıra böyle devam etti.
+125	Marchetti'lerinkini bir Marlene imzalamıştı.
+126	Dört ayrı ad vardı ama tek bir metin.
+127	Hem Annika hem Bastian doğru misafirlerin biz olduğumuzu hissediyor.
+128	Ben buna insan sarraflığı derim.
+129	Ben buna sevinmiştim.
+130	Hatta karıma sesli okumuştum.
+131	İki kere.
+132	Nermin boş bir kâğıt alıp her yerde tekrar edeni yazdı: Her e-posta önce pohpohluyor, sonra baskı yapıyordu.
+133	Bunlara tüketici derneklerinin de uyardığı noktalar ekleniyordu.
+134	1.
+135	Telefon numarası yok, iletişim yalnız yazılı yürüyor.
+136	2. Yazışmaya portalın dışında devam edilmesi isteniyor.
+137	3. Her şeyin peşin, hem de portalı atlayarak ödenmesi isteniyor.
+138	4.
+139	Tarif belirsiz kalıyor.
+140	“Bol gökyüzü” bir bilgi değil.
+141	5.
+142	Ev ucuz ve yüksek sezon olmasına rağmen birdenbire boş.
+143	Beşinci maddede kalemini kâğıdın üstünde gereğinden uzun tuttu.
+144	Ocakta biri bana ada ofisi için yüz yastık teklif etti.
+145	Yarı fiyatına, yalnız o gün için.
+146	Havaleyi doldurmuştum bile.
+147	Sonra da işin aslını mı anladınız?
+148	Sonra internet gitti.
+149	Akıllılık değildi, kuzeybatı rüzgârıydı.
+150	Bay Roth ona baktı ve uzun süre bir şey demedi.
+151	“Aptal” kelimesini o gün bir daha kullanmadı.
+152	Bütün belgeleri saklayın: ilan, e-postalar, ödemeler
+153	Hemen kendi bankanızı arayın
+154	Polise suç duyurusunda bulunun, internetten de olur
+155	Portala bilgi verin
+156	Su için.
+157	Hava hâlâ 30 derecenin üstünde.
+158	Nermin belgeler için raftan, o güne kadar yalnız eski feribot tarifeleri duran bir ayakkabı kutusu indirdi.
+159	Grabowski Hanım bu arada pencerenin önünde durmuş, telefonuna çok hızlı bir şeyler yazıyordu.
+160	Şimdi arkasını döndü.
+161	Peki ya para?
+162	Onu geri alabilecek miyiz?
+163	Bunu bilmiyorum.
+164	Bilmediğim bir şeyin sözünü size vermek istemem.
+165	Grabowski Hanım kısaca başını salladı ve yazmaya devam etti.
+166	Kimse ne yazdığını sormadı.
+167	Ertesi sabah internetin yarısı biliyordu.
+168	Oyelaran Hanım hâlâ ilandaki fotoğraflara bakıyordu: merdiven, yatak odası, mutfak.
+169	Mutfak penceresinin kolunda hafif yamuk bir kurulama bezi asılıydı.
+170	Pencerenin kendisi yalnız beyaz bir ışıktı.
+171	Parmağıyla üstüne vurdu.
+172	Adres uydurma, adlar uydurma.
+173	Ama böyle bir kurulama bezini kimse uydurmaz.
+174	Bu mutfak gerçekten bir yerlerde var.
+175	Pazar sabahı saat yedide Grabowski Hanım'ın internetteki paylaşımının altında 312 yorum vardı.
+176	Fehroog'un nüfusu 186.
+177	Demek ki fikir belirtenlerin çoğu oraya hiç gitmemiş insanlardı.
+178	Cumartesi, saat 13.10
+179	Fehroog paramızı alıp bize gülüyor.
+180	Var olmayan bir evin parasını ödedik.
+181	Sokak birden bitiyor, ofiste de bize polis olmadıkları söyleniyor.
+182	Nermin loş odada dizüstü bilgisayarın başında oturuyordu.
+183	Dışarıda yılın en güzel plaj günü, içeride tepkiler duruyordu.
+184	“Bir daha asla ada yok.
+185	Biz yirmi yıldır dağlara gidiyoruz, orada ev hâlâ yerinde duruyor.”
+186	“Bunun arkasında ada ofisi var.
+187	Misafirlerin ne zaman geleceğini başka kim bilir ki?”
+188	“Peki aslında tam olarak ne oldu?
+189	Bir saattir okuyorum, hâlâ anlamadım.”
+190	“Biz ağustos için Fehroog'da yer ayırttık.
+191	Evimiz var mı?
+192	Kime sorulur?”
+193	“Orada telefona bakan biri var mı acaba?”
+194	Saat 7.12
+195	312.
+196	Ben bir şey demiyorum.
+197	Saat 7.13
+198	Teşekkürler Folkert.
+199	Üzerinde çalışıyorum.
+200	Ada bakkalının sahibi Folkert çoğu zaman bir şey demediğini söyler, sonra da herkese gönderirdi.
+201	Nermin sonuna kadar okudu.
+202	Sonra yazmaya başladı, hem de üç kere.
+203	Fehroog kimseye gülmüyor.
+204	Siz koltuğunuzda oturup tahminlerinizi yazarken biz burada şilte taşıdık.
+205	Hiçbir fikri olmayan belki beş dakika susabilir.
+206	Adaları sevmeyen de dağlarında kalabilir.
+207	Nermin kendine ayda en fazla bir ünlem işareti izin verirdi, burada da hiç ihtiyaç duymamıştı.
+208	Yine de metin, her noktada masaya yumruk vurmuş gibi görünüyordu.
+209	Konu inceleme aşamasındadır.
+210	İncelemenin tamamlanmasının ardından sonuç hakkında uygun zamanda bilgi verilecektir.
+211	O zamana kadar soru yöneltilmemesini rica ederiz.
+212	Ayağa kalktı, bir bardak su içti, yorumları bir kez daha okudu ve yeniden oturdu.
+213	Bildiklerimiz: İnternette Dünenweg 12'de bir “Haus Muschelwind” kiraya sunuldu.
+214	Böyle bir adres yok.
+215	Beş aile ödeme yaptı.
+216	Dördü şu anda okulda, biri benim yanımda uyuyor.
+217	Bilmediklerimiz: İlanı kimin yazdığı, fotoğrafların nereden geldiği ve ailelerin paralarını geri alıp alamayacağı.
+218	Bugün yaptıklarımız: Yatak arıyoruz, belge topluyoruz ve bankayla, polisle ve portalla iletişime yardım ediyoruz.
+219	Bize şöyle ulaşabilirsiniz: Ada ofisi bugün saat 9 ile 18 arasında açık, telefonda ve kapıda.
+220	Kendiniz rezervasyon yaptıysanız tatil evinizin adresini seve seve sizinle birlikte kontrol ederiz.
+221	Nermin Halilović
+222	Sekize az kala Oyelaran Hanım ataşları geri vermek için içeri girdi.
+223	Nermin dizüstü bilgisayarı ona çevirdi.
+224	A'yı okuyunca, hiçbir şey yapmadığım hâlde özür dilemek istiyorum.
+225	B'yi okuyunca kimin öldüğünü sormak istiyorum.
+226	Peki ya C?
+227	C'yi okuyunca ne zaman açtığınızı öğreniyorum.
+228	Saat 8.15'te C internetteydi.
+229	Nermin A taslağının çıktısını aldı, büyük bir keyifle bir kez daha okudu ve ayakkabı kutusuna, en alta koydu.
+230	Çok geçmeden havanın tonu değişti.
+231	Nermin'in metninin altında artık pek sövülmüyor, bunun yerine soru soruluyordu.
+232	Biri “Teşekkürler, nihayet meselenin ne olduğunu anlıyorum,” yazdı.
+233	On bir kişi arayıp tatil evinin adresini kontrol ettirdi.
+234	On bir evin hepsi yerinde duruyordu.
+235	Öğleden sonra Grabowski Hanım elinde sandaletleriyle geldi ve kapıda durdu.
+236	Onu silmeyeceğim.
+237	Gerçekten o kadar öfkeliydim.
+238	Bunu isteyen de yok.
+239	Dolandırıldınız.
+240	Ama yalnız yarısı doğru.
+241	Bana bir sandalyeniz var mı?
+242	Saat 15.40
+243	Paylaşımıma ek: Paramız gitti, bu doğru.
+244	Ama onu Fehroog değil, burada kimsenin tanımadığı biri aldı.
+245	Bize gülen de olmadı.
+246	Lütfen ada ofisinin bu konuda yazdıklarını okuyun.
+247	Sakin bir akşam olabilirdi.
+248	Ancak saat 22.47'de Nermin'in metninin altında yeni bir yorum belirdi, bu sefer isimsiz.
+249	“Adada bir evden kurtulmak isteyen kimdi, bir sorun bakalım.”
+250	Nermin onu iki kere okudu.
+251	Anakaralılar “bu adada” ya da “Fehroog'da” diye yazardı.
+252	Başka ada yokmuş gibi “ada” diye yazan yalnız burada yaşayanlardı.
+253	Dışarıda yorum yağarken içeride yastık eksikti.
+254	Bu hikâye bir kez daha cumartesi akşamı başlıyor; saat 18.15'te son feribot yanaşıp Nguyen ailesini getirdi: üç kişi, mavi bir dosya, aynı adres.
+255	Böylece on beş insan ve bir köpek oldular.
+256	Neredeyse kimse eve dönmek istemiyordu.
+257	İzin alınmıştı, para gitmişti, yüksek sezonda başka hiçbir yerde boş yer kalmamıştı, Fehroog'daki yataklar ise bedavaydı.
+258	Geriye yalnız hangi yataklar sorusu kalıyordu.
+259	Cumartesi, saat 18.40
+260	Bugün burada istisna olarak feribot ve hava konuşulmayacak.
+261	Beş aile var olmayan bir evin parasını ödedi, toplam on beş kişi ve bir köpek.
+262	Bu gece sınıfta ve benim yanımda uyuyacaklar.
+263	Yarından itibaren yaklaşık iki hafta için odaya ihtiyacımız var, mümkünse her eve bir aile.
+264	Ayrıca daha bu akşam on beş yastık eksik, nevresim bende yeterince var.
+265	Lütfen pazar saat 12'ye kadar yazın: kaç kişi için, ne zamandan itibaren, ne kadar süre ve hangi şartla.
+266	Tek bir gece bile yardımcı olur.
+267	Cumartesi, saat 18.42
+268	Okul açık, nasılsa tatil.
+269	Yalnız sandalyeler yedi yaşındakilere göre.
+270	Sevgiler, Rosalie
+271	Dokuza az kala elektrikli yük arabası ada ofisinin önünde durdu.
+272	Feribotun güverte tayfası Elyas onunla kapı kapı dolaşmış, şimdi çiçekli, çizgili ve çok eski yastıklardan bir dağın arkasında neredeyse görünmez olmuştu.
+273	Birinin üstünde “Altın Yıl Dönümü” yazıyordu.
+274	Nermin on beş tane saydı.
+275	İkinci sayışta on dörtte kaldı, çünkü sonuncusunun üstünde Kasimir yatıyordu ve belli ki onu geri vermeye niyeti yoktu.
+276	Pazar öğleyin, süre dolar dolmaz, Nermin bütün cevapları bir kâğıda yazdı.
+277	Folkert: “Üç kişi, horlayan olmasın.”
+278	Wiebke: “Pazar: oda boş.”
+279	Hauke: “‘Undine’de ranzalar.
+280	Kalk saati 5.30.”
+281	Rosalie: “Sınıf, yeter ki tatil sonunda her şey yine duvarda asılı olsun.
+282	Bir de iki kişilik misafir odam.
+283	Sevgiler”
+284	Bay Hinrichs: “Sorumlu kim?
+285	Havluları da kim sayacak?”
+286	Saat 12.10
+287	Herkese çok teşekkürler.
+288	Bay Hinrichs, havluları ben kendim sayarım.
+289	Dilerseniz uğrayıp birlikte sayabilirsiniz.
+290	Sonra insanları yataklara dağıttı; bu, tersinden daha zordu.
+291	Roth: sınıf, yeter ki Kasimir haritaları yemesin
+292	Grabowski: Wiebke'nin yanında, Pension Windfang
+293	Oyelaran: limandaki “Undine” feribotu, fırtına çıkmazsa
+294	Nguyen: Folkert'in bakkalının üst katı, kendi beyanına göre horlamasız
+295	Marchetti: Rosalie'nin misafir odası, henüz haberleri yok
+296	Bay Marchetti toplanmış çantasıyla holde bekliyordu bile.
+297	Karısı bavulun üstünde oturmuş, onun arkasından başını iki yana sallıyordu.
+298	Bizim yüzümüzden iki gece koltukta uyudunuz Halilović Hanım.
+299	Eşim ve ben bugün saat dörtte eve dönüyoruz.
+300	Eşiniz galiba başka türlü düşünüyor.
+301	Kırk yıl aşçılık yaptım ve aldığım her şeyin parasını hep ödedim.
+302	Bana bir şey hediye edilmesini istemem.
+303	Bende de hiçbir şey bedava değil.
+304	Tatil programında akşamları acıkan dokuz çocuğum var ve ben tam bir yemek yapabiliyorum.
+305	Hangisi?
+306	Makarna.
+307	Sade.
+308	Bay Marchetti bir an gözlerini kapadı.
+309	Size bir takas öneriyorum.
+310	Üç akşam yemek pişirmeme karşılık bir yatak, çocukların yardım edebilmesi şartıyla.
+311	Anlaştık.
+312	Yeter ki biri buna hediye demesin.
+313	Nermin'in elini, birlikte otel satın alıyorlarmış gibi törenle sıktı.
+314	Karısı bavulu çoktan yine boşaltmıştı.
+315	Hauke: “5.30'da uyandırıldılar.
+316	Şikâyet: üç.”
+317	Folkert: “Horlayan yok.
+318	Ama Nguyen Hanım depomu toplamış.
+319	Artık hiçbir şey bulamıyorum.”
+320	Rosalie: “Haritalar hâlâ sağlam.
+321	Sevgiler”
+322	Wiebke: “Herkes tok.”
+323	Bay Hinrichs: “Havlular: 30. Saat 9.00 itibarıyla.”
+324	Pazartesi akşamı okuldan sarımsak kokusu geliyordu ve on beş misafirin hepsi yerleştirilmişti.
+325	Çağrıya yalnız bir kişi karşılık vermemişti: marangoz Enno Matthiesen.
+326	Boş bir odası olduğunu herkes biliyordu.
+327	Ama yıllardır o odayı kimse görmemişti, çünkü Enno herkesle yalnız kapıda konuşurdu.
+328	Pazartesi, saat 21.05
+329	Enno, gerekirse birini yanına alabilir misin?
+330	Bir oda bile bize yardımcı olur, kahvaltısız da olur.
+331	Nermin bir saat bekledi.
+332	Cevap gelmedi.
+333	Mesajının altında küçücük ve gri, tek bir kelime vardı: “okundu”.
+334	Salı günü Oyelaran Hanım'ın oğulları kumsalda bütün adayı yeniden kurdu.
+335	İki gündür limandaki feribotta kalıyor, saat beş buçukta uyandırılıyor ve Fehroog'u artık bazı yerlilerden daha iyi tanıyorlardı.
+336	Doğudaki bir tahta parçası limandı.
+337	Ortada sivri bir taş, yani kilise, en batıda da bir saman çöpü, yani deniz feneri duruyordu.
+338	Dünenweg dahil bütün tatil evleri, kuzeydeki beyaz deniz kabuklarıydı.
+339	Güneyde ise yalnız tek bir siyah midye vardı.
+340	Küçüğü, “Uyandığımızda deniz feneri kilisenin arkasına saklanıyor,” diye açıkladı.
+341	“Dünenweg'den bakınca da sağda görünüyor.”
+342	Nermin haritanın fotoğrafını çekti.
+343	Şu aralar ilke olarak her şeyin fotoğrafını çekiyordu.
+344	Saat 10.20
+345	Halilović Hanım, lütfen okulun mutfağına gelin.
+346	Bir şey buldum.
+347	Aslında torunumu arıyordum.
+348	Masada oturmuş, telefonunu olabildiğince uzakta tutuyordu.
+349	Ev sahibemize küçüğün bir fotoğrafını göstermek istemiştim.
+350	Onun yerine bu çıktı.
+351	Tamamen unutmuştum.
+352	Bu dosyanızda yok.
+353	Hayır.
+354	Eşim yalnız parayla ilgili olanları yazdırmıştı.
+355	Rezervasyondan önce bir sorum daha vardı.
+356	İyi günler, ben ömrüm boyunca aşçılık yaptım ve tatilde de ocak başına geçmeyi severim.
+357	Sizin mutfak penceresinden acaba ne görünüyor?
+358	Eşim bu soruyu komik buluyor, bense önemli buluyorum.
+359	Saygılarımla
+360	Sevgili Bay Marchetti, ne güzel bir soru!
+361	Böyle şeyleri ancak özel misafirler sorar.
+362	Ekte mutfaktan görünen manzarayı bulacaksınız, bu sabah sizin için çektim.
+363	Yalnız bugün boş!
+364	İçten sevgilerle, Marlene
+365	Öteki misafirlerin hiçbiri böyle bir resim almamıştı, ilanda da yoktu.
+366	Nermin resmi büyütüp gördüklerini yazdı.
+367	Düşündüklerini şimdilik yazmadı.
+368	Önde: pencere pervazı
+369	Arkasında: kırağılı bir çayır, deniz yok
+370	Ortada: bir çan kulesi, kesinlikle bizimki
+371	Onun solunda, daha uzakta: deniz feneri
+372	Görünmeyenler: liman, kumullar, başka evler
+373	Bu bizim kilisemiz.
+374	Demek ki ev yine de Fehroog'da.
+375	Ama çayırda buz mu var?
+376	Mayısta mı?
+377	Resim kışın çekilmiş olmalı.
+378	Dolayısıyla “bu sabah” da yalandı.
+379	Midyeli haritanın resmi olan kendi telefonunu onunkinin yanına koydu ve bir süre iki resme sırayla baktı.
+380	Dünenweg'den, yani kuzeyden: deniz feneri kilisenin sağında
+381	Limandan, yani doğudan: deniz feneri kilisenin arkasında
+382	Fotoğrafta: deniz feneri solda
+383	Demek ki güneyden bakılıyor.
+384	Oradaki ev sayısı: bir
+385	Peki orada kim oturuyor?
+386	Nermin cevap vermedi.
+387	Güneyde yalnız eski iskelenin yanındaki marangozhane vardı.
+388	Orada, çağrıyı okuyup cevap vermeyen Enno oturuyordu.
+389	Sonra aklına isimsiz yorum geldi.
+390	Saat 11.05
+391	Folkert, adada bir evden kurtulmak isteyen kimdi?
+392	Saat 11.06
+393	Ben bir şey demiyorum.
+394	Saat 11.09
+395	Orada mısın hâlâ?
+396	Saat 11.11
+397	En iyisi bakkala gel.
+398	Bunu yazıya dökmem.
+399	Bir kere yazmıştım, o da hataydı.
+400	Folkert tezgâhın arkasında durmuş, zaten sıralanmış olan bezelye konservelerini sıralıyordu.
+401	O yorumu ben yazdım.
+402	Kışın buradaki giriş holünde duran tablette bir sayfa açık kalmıştı: “Fehroog'da satılık ev”.
+403	Ne isim vardı ne resim.
+404	O günden beri kim olduğunu merak ediyorum.
+405	Benimle konuşmak yerine internete isimsiz böyle bir şey mi yazıyorsun?
+406	İsimsiz olunca neredeyse hiçbir şey söylememiş gibi olur sanmıştım.
+407	Sonra gözü onun elindeki telefona, haritaya ve o tek siyah midyeye ilişti.
+408	Nermin telefonu çevirdi, ama bir saniye geç kalmıştı.
+409	Bu aramızda kalacak.
+410	Bir fotoğraf birinin nerede durduğunu kanıtlar.
+411	İlanı kimin yazdığını kanıtlamaz.
+412	Folkert öyle ciddi bir yüzle başını salladı ki Nermin hemen endişelenmeye başladı.
+413	Öğleden sonra Nermin tek başına güneye yürüdü.
+414	Enno'nun mutfak penceresinin önünde durdu, sırtını eve döndü ve elleriyle bir çerçeve yaptı: çayır, çan kulesi, solda deniz feneri.
+415	Kırağı dışında her şey tutuyordu.
+416	Arkasını döndüğünde camın ardında, pencere koluna asılı, hafif yamuk bir kurulama bezi gördü.
+417	Bezin altında, masada Enno oturmuş ona bakıyordu.
+418	Enno kapıyı açmamıştı.
+419	Nermin üç kere çalmış, sonunda kapı aralığına bir not sıkıştırmıştı.
+420	Enno, önce seninle, ancak ondan sonra başkalarıyla konuşmak istiyorum.
+421	Bugün saat ona kadar ofisteyim.
+422	Nermin
+423	Ertesi sabah not hâlâ orada sıkışık duruyordu.
+424	Buna karşılık Folkert uyanmıştı.
+425	Çarşamba, saat 7.40
+426	Ben bir şey demedim.
+427	Saat 7.41
+428	Kime bir şey demedin?
+429	Saat 7.43
+430	Hauke'ye.
+431	Wiebke'ye.
+432	Bir de dün bakkalda kalanlara.
+433	Başka bir deyişle: Bütün ada biliyordu.
+434	Öğleyin ada derneğinin başkanı haber gönderdi.
+435	Çarşamba, saat 12.00
+436	Sayın üyeler, dernek olağanüstü bir toplantıya davet etmektedir: bugün, saat 20.30, ada bakkalında.
+437	Tek gündem maddesi fotoğraflardır.
+438	Dakik olunması, aynı şekilde nesnel davranılması rica olunur.
+439	Tutanağı bizzat ben tutacağım.
+440	Saat 12.01
+441	İçecekler soğuk.
+442	Fazlasını demiyorum.
+443	Saat 21'de bakkaldaki termometre hâlâ 27 dereceyi gösteriyordu.
+444	İnsanlar katlanır sandalyelerde ve içecek kasalarının üstünde oturmuş, eski feribot tarifeleriyle yelpazeleniyordu.
+445	Enno açık kapıda, yarı içeride yarı dışarıda, pervaza tutunmuş duruyordu.
+446	Olduğu gibi söylesene.
+447	Resimler senin mutfağından mı?
+448	Bu meseleyle hiçbir ilgim yok.
+449	Bugün başka bir şey söylemeyeceğim.
+450	Bunu söylerken Folkert'e değil, Nermin'e bakıyordu.
+451	Sonra gitti.
+452	Onu kimse durdurmadı, arkasından kapıyı da kimse kapatmadı.
+453	Lütfen iki şeyi birbirinden ayırın.
+454	O tek fotoğraf, Enno'nun mutfağından görünen manzarayı gösteriyor.
+455	İlanı kimin yazdığını ise bize söylemiyor.
+456	Bu konu bir saatten fazla daha tartışıldı.
+457	On buçukta Bay Hinrichs kalemiyle bir bardağa vurdu.
+458	Her tutanağı daha aynı akşam okurdu, çünkü hataların herkes uyanıkken giderilmesi gerektiği kanısındaydı.
+459	Toplantı saat 20.30'da usulüne uygun olarak açılmıştır.
+460	41 kişi hazır bulunmuştur.
+461	Bay Matthiesen meseleyle hiçbir ilgisi olmadığını iddia etmiş ve manidar bir şekilde salonu erken terk etmiştir.
+462	Halilović Hanım ardından ikna edici biçimde, fotoğrafın gerçi onun mutfağından görünen manzarayı gösterdiğini, ancak ilanı yazanlar hakkında hiçbir şey söylemediğini ortaya koymuştur.
+463	Bir saat boyunca tartışılmış, bir sonuca varılamamıştır.
+464	Toplantı saat 22.15'te kapatılmıştır.
+465	Birkaç kişi başını salladı.
+466	Biri alkışladı bile, herhalde yorgunluktan.
+467	İtiraz var mı?
+468	Var.
+469	“Bezeichnenderweise” (manidar bir şekilde) şu demek: Nasıl biri olduğu bundan belli.
+470	Biz böyle bir şey tespit etmedik.
+471	Siz öyle düşünüyorsunuz.
+472	Burada bazıları öyle düşünüyor.
+473	O zaman hiç yeri yok demektir.
+474	“Behauptete” (iddia etti) kelimesinin de değiştirilmesini rica ediyorum.
+475	Sanki yalan söylemiş gibi geliyor.
+476	“Überzeugend” (ikna edici) de çıkmalı.
+477	Ama Halilović Hanım, bu kısımda siz pek de güzel görünüyorsunuz.
+478	Benim tarafımda olmanız umurumda değil.
+479	Tutanağın tarafı olmaz.
+480	Öyle bir sessizlik oldu ki buzdolabının sesi duyuldu.
+481	Bay Hinrichs gözlüğünü çıkardı, uzun uzun sildi ve yeniden taktı.
+482	Katı bir adamdı, ama kendine karşı da katıydı.
+483	Sonra üç yerin üstünü çizdi, her birini cetvelle.
+484	Bay Matthiesen meseleyle hiçbir ilgisi olmadığını açıklamıştır.
+485	Toplantıdan saat 21.10'da ayrılmıştır.
+486	Halilović Hanım ardından, fotoğrafın gerçi onun mutfağından görünen manzarayı gösterdiğini, ancak ilanı yazanlar hakkında hiçbir şey söylemediğini açıklamıştır.
+487	Halilović Hanım'ın önerisi üzerine üç ifade değiştirilmiştir.
+488	Şimdi pek kuru okunuyor.
+489	Teşekkür ederim.
+490	Amaç da buydu.
+491	Folkert katlanır sandalyelerle boş şişeleri kaldırdı ve o akşam ilk kez gerçekten hiçbir şey demedi.
+492	Nermin eve giderken hava hâlâ sıcaktı.
+493	Güneyde tek bir ışık yanıyordu.
+494	Eski iskeleye giden sapakta dakikalarca durdu, sonra yine de yoluna devam etti.
+495	O gün Enno'nun kapısında, hiç olmazsa akıllarından, yeterince insan durmuştu.
+496	Ertesi sabah ofisin kilidini açtığında yerde bir zarf duruyordu.
+497	Biri onu kapının altından itmişti.
+498	Üstünde gönderen yazmıyordu, ama yeni biçilmiş tahta kokuyordu.
+499	Mektup kurşun kalemle yazılmıştı, iki sayfaydı ve üstü çizili tek bir kelime yoktu.
+500	Demek ki daha önce birkaç taslağı olmuştu.
+501	Nermin ofisin önündeki merdivene oturup okudu.
+502	Nermin, fotoğraflar benim.
+503	Onları ocakta mutfağımda, merdivende ve yukarıdaki yatak odasında çektim.
+504	Kendi ilanım için çekilmişlerdi.
+505	Evi satıp adadan ayrılmak istiyordum.
+506	Üç gün sonra ilanı sildim, çünkü gitmek isteyeceğim hiçbir yer aklıma gelmedi.
+507	Bunu kimseye anlatmadım.
+508	Başını kaldırdı.
+509	Günlerden perşembeydi, saat yedi buçuktu ve limandan feribotun düdüğü duyuluyordu.
+510	Sonra sayfayı çevirdi.
+511	Birinin resimleri kopyaladığını geçen cumadan beri biliyorum, çünkü sen onları o gün gruba koydun.
+512	Dolandırıcılıkla bir ilgim yok, ama neredeyse bir hafta sustum.
+513	Bu yüzden yanlış yerde aradınız, kendimi bunun için suçluyorum.
+514	Bu işte parmağım olduğu için değil, o zaman size öteki şeyi de söylemem gerekeceği için sustum.
+515	Bu mektupla ne doğru buluyorsan onu yap.
+516	Enno
+517	Nermin iki sayfayı da iki kere okudu.
+518	İlkinde bir müfettiş gibi okudu: ocak, üç gün, geçen cuma.
+519	İkincisinde tek bir cümleye takılıp kaldı.
+520	Aklına hiçbir yer gelmemişti.
+521	Telefonunu alıp kıştan beri Enno'ya yazdığı her şeyi bulup çıkardı.
+522	Şubat: Ofisin kapısı sıkışıyor.
+523	Gelebilir misin?
+524	Mart: Teşekkürler, kapı yine açılıyor.
+525	Mayıs: İki raf tahtasına ihtiyacımız var.
+526	Temmuz: Gerekirse birini yanına alabilir misin?
+527	Bütün mesajlar nazik, eksiksiz ve açıktı.
+528	Hiçbirinde nasıl olduğu sorusu yoktu.
+529	Cevap yazmadı.
+530	Ona doğru kahve pişirdi, termosa doldurdu ve eski iskeleye yürüdü.
+531	Bu sefer kapı, o daha çalmadan açıldı.
+532	Okudun mu?
+533	İki kere.
+534	Yanımda cevap yok, sadece kahve.
+535	Atölyede talaşlar güneş ışığının içinde yatıyordu.
+536	Enno ona tabureyi itti.
+537	Anlaşılan yalnız bu bir tanesi vardı, çünkü kendisi bir sandığın üstüne oturup fincanı uzun uzun elinde çevirdi.
+538	Yazın burada misafirlerin, martıların, testerenin sesi duyulur.
+539	Kışın akşamları makineyi kapatırım, sonra ortalık çok sessiz olur.
+540	Bu, mektupta yazmıyor.
+541	Sana hiç sormadık.
+542	Nasılsa “iyi” derdim.
+543	Muhtemelen.
+544	Yine de sormalıydık.
+545	Buna bir şey demedi, ama Nermin'in fincanı hâlâ yarı dolu olduğu hâlde ona kahve koydu.
+546	Peki mektubu ne yapacaksın?
+547	Senin istemediğin hiçbir şey.
+548	O zaman onu ben kendim okurum.
+549	Herkese.
+550	Pencerenin önüne geçti, telefonu çiğ bir yumurta gibi tuttu ve ses kaydı yaptı.
+551	Mektuptan önce iki cümle söyledi.
+552	Ben Enno; hakkımda konuşmaya devam etmeden önce Nermin'e ne yazdığımı size kendim okuyayım dedim.
+553	Fotoğraflar benim, ilan benim değil; daha önce bir şey söylemediğim için de özür dilerim.
+554	Ardından ada grubu on bir dakika boyunca sustu.
+555	Fehroog için bu bir rekordu.
+556	Saat 10.51
+557	Hep bir şey demiyorum derim.
+558	Doğru değil.
+559	Özür dilerim, Enno.
+560	Saat 10.52
+561	Yemeğe gel, Enno.
+562	Saat 10.54
+563	Gemide kahve.
+564	Her gün, saat 11.
+565	Kayıt gerekmez.
+566	Enno hepsini okudu, telefonu ekranı alta gelecek şekilde tezgâha koydu ve çoktan pürüzsüz olmuş bir tahtayı rendeledi.
+567	Nermin bu sırada büyük bir dikkatle pencereden dışarı baktı.
+568	Bir şey daha var.
+569	Asıl dosyalar eski bilgisayarımda.
+570	Kamera tarihi de yazıyor.
+571	Hangi tarih?
+572	On dört ocak.
+573	Kırağılı resimde de.
+574	Nermin fincanı yere koydu.
+575	Dolandırıcılar fotoğrafın mayısta çekildiğini ileri sürmüştü.
+576	Şimdi onun çalıntı olduğu gösterilebilirdi.
+577	İlk kez elinde polisle portalın gerçekten işine yarayacak bir belge vardı.
+578	Perşembe akşamı Nermin anakara gazetesine bir basın açıklaması gönderdi.
+579	Enno öncesinde her cümleyi okuyup başıyla onaylamıştı.
+580	Var olmayan tatil eviyle dolandırıcılık
+581	Beş aile internette Fehroog'daki “Haus Muschelwind”i ayırtıp parasını ödedi.
+582	Verilen adres mevcut değil.
+583	Ev hiçbir zaman ada sakinlerince kiraya sunulmadı.
+584	Bir ada sakininin fotoğrafları bilgisi dışında kullanıldı.
+585	Kendisi asıllarını polise teslim etti.
+586	İlanı kimin hazırladığı bilinmiyor.
+587	Sorular ada ofisince yanıtlanır.
+588	Cuma günü saat 10.45'te gazete feribotla geldi.
+589	Hava öyle rüzgârlıydı ki Hauke “Undine”yi kocaman bir köpekmiş gibi halatla zaptediyordu.
+590	Elyas karaya atlayıp Nermin'e bir nüsha uzattı.
+591	Üçüncü sayfa, altta.
+592	Gerçekten de kısa olmuş.
+593	En iyisi oturarak oku.
+594	Fehroog'da tatil evi dolandırıcılığı
+595	Fotoğraflar ada sakininden
+596	Beş aile var olmayan bir tatil evi için ödeme yaptı.
+597	Ada ofisinin verdiği bilgiye göre ilandaki fotoğraflar bir ada sakininden geliyor.
+598	İlanı kimin hazırladığı bilinmiyor.
+599	Nermin haberi üç kere okudu.
+600	İçindeki hiçbir kelime yanlış değildi, ama yine de haber doğru değildi.
+601	Hava mı bozuk?
+602	Hayır.
+603	Sadece dört kelime.
+604	Bazen yeter.
+605	Gazete ad vermiyordu.
+606	Ama toplantıdan beri ad internetteydi, onca yorumun arasında bir yerde, arayan da buluyordu.
+607	“Demek yine de köyden biriymiş!”
+608	“Marangoz, değil mi?
+609	Ben hemen anlamıştım.”
+610	“Fotoğraflar yalan söylemez.
+611	Üstelik şimdi gazetede bile yazıyor.”
+612	Saat 11.20
+613	Kahvaltıdan beri on dört mesaj.
+614	Bir beyefendi, hiç adaya gitmediğini, şimdi nedenini de bildiğini yazıyor.
+615	Ötekiler daha az komik.
+616	Saat 11.21
+617	Lütfen hiçbirine cevap verme, ama hiçbir şeyi de silme.
+618	Ben ilgileneceğim.
+619	Ofiste eline üç öfkeli cümle yazdı, sonra yıkayıp çıkardı ve ancak ondan sonra yazı işlerini aradı.
+620	Yerel haberler, Voigt.
+621	İyi günler Bay Voigt, ben Fehroog ada ofisinden Nermin Halilović.
+622	Sizi suçlamak istemiyorum.
+623	Size yalnızca iki cümle okumak istiyorum.
+624	Buyurun.
+625	İlki benim: “Bir ada sakininin fotoğrafları bilgisi dışında kullanıldı.”
+626	İkincisi sizin: “Fotoğraflar ada sakininden.”
+627	Bir sessizlik oldu.
+628	Birinin masaya sandalye çektiği duyuldu.
+629	Haa.
+630	Evet.
+631	Tam on bir satırım vardı, kısaltmak zorunda kaldım.
+632	Anlıyorum.
+633	Ne yazık ki adamı koruyan kısım gitmiş.
+634	İnternettekini hemen değiştiririm, basılısı yarın çıkar.
+635	Bana bir öneri gönderir misiniz?
+636	Ama lütfen yalnız dört kelime.
+637	Başlıkta daha fazla yerim yok.
+638	Sayın Bay Voigt,
+639	görüşme için çok teşekkür ederim.
+640	Üçüncü sayfadaki başlıkla ilgili yazıyorum.
+641	Yanlış değil, ama yanlış anlaşılmaya açık: Ada sakininin ilanı kendisinin hazırladığı sanılabilir.
+642	Önerim şöyle: “Dolandırıcılar başkasının fotoğraflarını kopyaladı”.
+643	Saygılarımla
+644	Nermin Halilović
+645	Saat 14.30
+646	İnternette değiştirildi.
+647	Dört kelime, saydım.
+648	Lütfen adama üzgün olduğumu söyleyin.
+649	Kısaltırken yalnız uzunluğa bakmışım.
+650	Saat 14.32
+651	Teşekkürler, iletirim.
+652	Saat 18.40
+653	Ortalık sakinleşiyor.
+654	Adaları sevmeyen beyefendi yine yazmış.
+655	Bende bir rafın kaça olduğunu soruyor.
+656	Cumartesi günü Elyas basılı gazeteyi ofise getirdi.
+657	Bu sefer Nermin'in daha uzun araması gerekti.
+658	Düzeltme: Fehroog'la ilgili haberimizde bir ada sakininin dolandırıcılığa karıştığı izlenimi doğmuş olabilir.
+659	Durum böyle değildir.
+660	Kimliği bilinmeyen kişiler onun fotoğraflarını bilgisi dışında kullanmıştır.
+661	Özür dileriz.
+662	Düzeltme, hava durumuyla bahçe sandalyesi reklamının arasında duruyordu ve haberin yarısı kadardı.
+663	Nermin onu dümdüz kesip ayakkabı kutusuna koydu.
+664	Enno o gün yalnız iki mesaj daha aldı.
+665	Birinde biri özür diliyordu.
+666	Akşam Nermin tam ışığı kapatacakken telefonu bir kez daha titredi.
+667	Cumartesi, saat 19.10
+668	Bugün bana tanıdık gelen bir ilan okudum.
+669	Başka ada, başka ev.
+670	Bir bakar mısınız?
+671	İlan geri dönmüştü.
+672	Evin adı artık “Haus Dünenlied”di, başka bir adadaydı ve güya Carlotta adını kullanan bir kadına aitti.
+673	Fotoğraflar da yeniydi.
+674	Pazartesi sabahı Nermin sayfayı yazdırdı, tatili giderek daha çok bir işe benzeyen Oyelaran Hanım da eski ilanı ayakkabı kutusundan çıkardı.
+675	Yan yana koyalım lütfen.
+676	İnsan ancak yan yana duran şeyleri karşılaştırabilir.
+677	Yüksek sezonda bile geceliği 79 avro
+678	Rüya gibi deniz manzaralı sakin konum
+679	Mutfak, ahşap merdiven, yatak odası, köpek kabul edilir
+680	Gündelik hayatı geride bırakın.
+681	Burada endişeleriniz bile uykusunu alabilir.
+682	Geceliği 84 avro, yalnız bugün boş
+683	Plajın hemen dibinde, şahane deniz manzarası
+684	Şömine, aydınlık mutfak, iki yatak odası
+685	Gelin ve derin bir nefes alın.
+686	Burada endişeleriniz bile uykusunu alabilir.
+687	Bay Roth masanın üstüne eğildi.
+688	Sözleşme okuduğu gibi yavaş yavaş, satır satır okudu.
+689	İkisi de dikkat çekecek kadar ucuz.
+690	İkisinin de deniz manzarası var.
+691	Metinler de aynı uzunlukta.
+692	Ama bu henüz bir şey kanıtlamaz.
+693	Nermin yeni ilanı fark eden adamdan yardım istedi.
+694	Saat 9.50
+695	Bay Voigt, bunu neden fark ettiğinizi tahmin edebilir miyim?
+696	Saat 9.52
+697	Buyurun.
+698	Eski ilanı bizim haber için okumuştum ya.
+699	Küçük bir ipucu: Mesleğim gereği bütün gün kötü metin okuyorum.
+700	Bu neredeyse güzeldi.
+701	Kıyıda her iki ilandan birinde deniz manzarası vardır, ucuz olanı da çoktur.
+702	Ama uykusunu alan endişeleri kaç kere okudunuz?
+703	Yalnız Annika'da.
+704	O zaman cümleyi çok güzel bulmuştum.
+705	Bunu alçak sesle söyledi ve kimse gülmedi.
+706	Nermin bir kalem alıp cümlenin altını çizdi, önce eski kâğıtta, sonra yenisinde.
+707	Sayın yetkililer,
+708	“Haus Dünenlied” ilanı, “Haus Muschelwind” dolandırıcılık ilanındaki sıra dışı cümlenin kelimesi kelimesine aynısını içeriyor.
+709	İki metni de ekte bulacaksınız.
+710	Lütfen yeni ilanı derhal inceleyip engelleyin.
+711	Polise bilgi verildi.
+712	Saygılarımla
+713	Nermin Halilović
+714	Ama bu yetmez.
+715	Yarın da adı “Haus Seestern” olur.
+716	O zaman insanların önceden okuyacağı bir şey yazarız.
+717	Hem de herkesin anlayacağı şekilde.
+718	Öğleyin ofisin önünde gölgede uzun bir masa duruyordu.
+719	Bütün aileler iş başındaydı.
+720	Bay Roth her yabancı sözcüğün üstünü çizdi: “Transaktion” (işlem) oldu ödeme.
+721	Oyelaran Hanım kanıtlanmamış her şeyin üstünü çizdi.
+722	Roth'ların küçük oğlu denetçiydi.
+723	Bir cümleyi anlamazsa o cümle dışarı atılıyordu.
+724	Nermin'in ilk başlığı “Dolandırıcılık amaçlı tatil evi ilanlarının önlenmesine ilişkin uyarılar”dı.
+725	Çocuk başını masaya koyup horladı.
+726	Saat dörtte metin hazırdı ve bu sefer baş masaya inmedi.
+727	Sahte bir ilanı nasıl anlarım?
+728	Telefon numarası yoksa dikkatli olun.
+729	Ev çok ucuzsa ve yüksek sezonun ortasında birdenbire boşsa da aynısı geçerli.
+730	Rezervasyondan önce neyi kontrol etmeliyim?
+731	Adresi haritada arayın.
+732	Sonra evi kiraya veren kişiyi telefonla arayın.
+733	Biri portal üzerinden yazışmak istemezse ne yapmalıyım?
+734	Portaldan ayrılmayın, ödeme yaparken de.
+735	Biri baskı yapıyorsa rezervasyon yapmayın.
+736	Ödemeyi yaptım bile.
+737	Şimdi ne olacak?
+738	Hemen bankanızı arayın.
+739	Bütün e-postaları ve belgeleri saklayın.
+740	Polise suç duyurusunda bulunun, internetten de olur, portala da bilgi verin.
+741	Paramı geri alabilir miyim?
+742	Bunun sözünü size kimse veremez.
+743	Ne kadar çabuk davranırsanız o kadar iyi.
+744	Bir de: Utanmayın.
+745	Bu, mesleği sözleşme okumak olan insanların da başına gelir.
+746	Son cümleyi Bay Roth kendisi yazmıştı.
+747	Akşama kadar üç ada daha metni istedi.
+748	Biri ayrıca denetçinin tatile de çıkıp çıkmadığını sordu.
+749	Saat 18.20'de portaldan iki satırlık bir cevap geldi: “Haus Dünenlied” ilanı engellenmişti.
+750	Oyelaran Hanım, başkalarının klasör kapattığı gibi ellerini bir kez çırptı.
+751	Bunun son ilan olup olmadığını kimse bilmiyordu.
+752	Nermin çıktıyı öteki kâğıtların yanına koydu.
+753	Ayakkabı kutusunun kapağını da eline aldı, bir süre baktı, sonra rafın yanına koydu.
+754	Kutu açık kaldı.
+755	İlk mavi dosyadan iki haftadan biraz fazla sonra, bir cumartesi günü ada ofisinin önünde yine bavullar, dosyalar ve bir köpek duruyordu.
+756	Ayrılış günüydü.
+757	Nermin sabah limanın oradan geçerken Hauke'nin tahtasının önünde durdu.
+758	Rüzgâr: batıdan 3
+759	7.30 feribotu: evet
+760	16.00 feribotu: evet, maalesef
+761	Soru: hayır
+762	Ofiste posta bekliyordu.
+763	Sayın Halilović Hanım,
+764	beş suç duyurusunun ve Bay Matthiesen'in resim dosyalarının elimize ulaştığını teyit ederiz.
+765	Şu anda ne yazık ki başka bilgi veremiyoruz.
+766	Saygılarımızla
+767	Bu benim kapanış hesabıma uyuyor.
+768	Dün akşam bitirdim.
+769	Ödenen: bir ev için beş kere tam kira
+770	Alınan: ev yok, ama on beş yatak ve bir gemi
+771	Polisin cevabı: elimize ulaştı
+772	Bankaların cevabı: beş ailenin beşi de hâlâ bekliyor
+773	Çalışmadığım tatil günü: iki
+774	Açıklanamayan: Bay Hinrichs'e göre bir havlu eksik.
+775	Size yanınızda daha iyi bir şey vermek isterdim.
+776	Siz en baştan bilmediğinizi söylediniz.
+777	Bunu her candan Annika'ya tercih ederim.
+778	Sonra misafir defterini Nermin'e doğru itti.
+779	İçinde beş ayrı el yazısı ve bir pati izi seçiliyordu.
+780	Haus Muschelwind, beş yıldız.
+781	Ev mevcut değildi, ama bu konuda son derece güvenilirdi.
+782	Hiçbir pencere sıkışmadı.
+783	Kahvaltı dört yabancı mutfakta yapıldı.
+784	Yine geleceğiz.
+785	Sonra Nermin'in, sırtı odaya dönük, çok uzun süre havlu sayması gerekti.
+786	Enno herkesi davet etmişti: saat on ikide 12 numarada, lütfen bavulsuz.
+787	Nedenini söylemedi.
+788	İlk günkü yoldan yürüdüler: güllerin, bisikletlerin, 9 numaranın önünden geçtiler. Onun ötesinde kum başlıyordu.
+789	Ama 12 numaranın olacağı yerde şimdi açık renk ahşaptan bir bank duruyordu.
+790	Nermin onu zaten biliyordu.
+791	Bir akşam önce Enno onu el arabasıyla getirmiş, ikisi de deneme olsun diye üstüne oturmuştu, aralarında bir köpek daha sığacak kadar mesafe bırakarak.
+792	Çok açıkta, oyuncak gibi küçücük, feribot geçiyordu.
+793	Pek bir şey konuşmamışlardı.
+794	Yine de sessiz olmamıştı.
+795	Roth'ların küçük oğlu, “Ama bu sefer gerçekten çok küçük bir ev,” dedi.
+796	Bu bankın izni var mı acaba?
+797	Herkes, ayakkabılarına bakan Enno'ya baktı.
+798	En arkada duran Hauke öne çıkıp oturdu.
+799	Sağlam.
+800	Bay Hinrichs yeleğinden not defterini çıkardı.
+801	Dersini almıştı.
+802	Saat 12.00: Herkes hazır bulunmaktadır.
+803	Saat 12.10: Banka oturulmuştur.
+804	Saat 12.11: Kaptanla birlikte bile dayanmaktadır.
+805	Değerlendirme: yok
+806	Bu meselede bizi bekletmeyen ilk “Bank” (Almancada hem banka hem oturma bankı) bu.
+807	Saat üç buçukta Bay Roth ada ofisinde sınıfın anahtarını teslim etti.
+808	Dışarıda ailesi sesleniyordu ama o hâlâ duruyordu.
+809	Peki siz bütün bunlardan neyi saklayacaksınız?
+810	Nermin ayakkabı kutusunu getirdi.
+811	İçinde rezervasyonlar, küçücük bir düzeltme ve en altta kırgın bir taslak duruyordu.
+812	Dolandırıcılar hâlâ bilinmiyordu ve para gitmişti.
+813	Yine de üzgün bir kutu değildi.
+814	En üstte tahta kokan yeni bir kart duruyordu.
+815	Oda boş.
+816	Ben de, pazarları.
+817	Kahve?
+818	Enno
+819	Bu da bir belge mi?
+820	Evet.
+821	Ama polislik değil.
+822	Adam güldü, elini sıktı ve koşarak gitti.
+823	Saat 16'da “Undine” iskeleden ayrıldı.
+824	Beş aile, kim kimdir artık seçilemeyene kadar el salladı.
+825	Saat 16.15
+826	Az önce sizin bir havlunuzu bulduk.
+827	Kasimir'in sepetindeydi, Kasimir'in altında.
+828	Böylece kapanış hesabı tutmuş olmalı.
+829	Saat 16.17
+830	Şimdi tuttu.
+831	Gelecek yaz yanınızda getirin, Bay Hinrichs sayar.
+832	Saat 16.19
+833	Nihayet hiç olmazsa bir şey denk geliyor.
+834	Bu arada oğullarım seneye yine saat 5.30'da uyandırılıp uyandırılmayacaklarını öğrenmek istiyor.
+835	Bu bir şikâyet değil, bir rica.
+836	Sonra Nermin merdivenine oturdu, Enno'ya bir cevap yazdı, sildi ve bir daha yazdı.
+837	Saat 16.25
+838	Yarın, saat 15.
+839	Pasta getireceğim!
+840	Temmuzun daha koca bir haftası vardı.
+841	Böylece bu ayki ünlem işaretini harcamıştı ve onun tam yerinde durduğunu düşünüyordu.

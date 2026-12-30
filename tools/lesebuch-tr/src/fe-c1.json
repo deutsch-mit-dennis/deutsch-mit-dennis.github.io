@@ -1,0 +1,7334 @@
+[
+{
+"id": 0,
+"k": 1,
+"p": 0,
+"de": "Fehroog ist eine flache Nordseeinsel mit 186 Einwohnerinnen und Einwohnern, ohne private Autos und seit diesem November mit einer Schreibstube."
+},
+{
+"id": 1,
+"k": 1,
+"p": 0,
+"de": "Untergebracht war sie neben dem Inselladen, im früheren Postraum."
+},
+{
+"id": 2,
+"k": 1,
+"p": 0,
+"de": "Der Schalter war noch da, ebenso der Geruch nach Paketband."
+},
+{
+"id": 3,
+"k": 1,
+"p": 0,
+"de": "Folkert, dem der Laden gehörte, hatte beim Umbau geholfen und dabei mehrere Kisten mit alten Büchern verschenkt, ohne jemanden zu fragen."
+},
+{
+"id": 4,
+"k": 1,
+"p": 1,
+"de": "Viktoria Sawicka, geboren in Łódź, war mit zwei Muttersprachen aufgewachsen, Polnisch und Zeitungsdeutsch."
+},
+{
+"id": 5,
+"k": 1,
+"p": 1,
+"de": "Zwanzig Jahre lang hatte sie als Redakteurin fremde Sätze repariert."
+},
+{
+"id": 6,
+"k": 1,
+"p": 1,
+"de": "Im Spätsommer war sie auf die Insel gezogen, der Ruhe wegen, wie sie sagte."
+},
+{
+"id": 7,
+"k": 1,
+"p": 1,
+"de": "Wer nachfragte, bekam eine elegante Antwort, in der nichts stand."
+},
+{
+"id": 8,
+"k": 1,
+"p": 1,
+"de": "An die Tür hängte sie drei Sätze."
+},
+{
+"id": 9,
+"k": 1,
+"p": 2,
+"de": "Ich schreibe."
+},
+{
+"id": 10,
+"k": 1,
+"p": 2,
+"de": "Ich berate nicht."
+},
+{
+"id": 11,
+"k": 1,
+"p": 2,
+"de": "Was Sie mir sagen, bleibt hier."
+},
+{
+"id": 12,
+"k": 1,
+"p": 3,
+"de": "Die erste Anfrage kam kurz vor elf Uhr abends."
+},
+{
+"id": 13,
+"k": 1,
+"p": 4,
+"de": "Dienstag, 22.47 Uhr"
+},
+{
+"id": 14,
+"k": 1,
+"p": 4,
+"de": "Guten Abend."
+},
+{
+"id": 15,
+"k": 1,
+"p": 4,
+"de": "Schreiben Sie auch Kündigungen?"
+},
+{
+"id": 16,
+"k": 1,
+"p": 4,
+"de": "Es eilt nicht."
+},
+{
+"id": 17,
+"k": 1,
+"p": 4,
+"de": "Ich möchte nur bis Freitag damit fertig sein."
+},
+{
+"id": 18,
+"k": 1,
+"p": 5,
+"de": "Mittwoch, 8.05 Uhr"
+},
+{
+"id": 19,
+"k": 1,
+"p": 5,
+"de": "Guten Morgen, Herr Schadek."
+},
+{
+"id": 20,
+"k": 1,
+"p": 5,
+"de": "Gern, kommen Sie morgen vorbei."
+},
+{
+"id": 21,
+"k": 1,
+"p": 5,
+"de": "Bringen Sie bitte alles mit, was Sie schon haben, auch wenn es Ihnen nicht gefällt."
+},
+{
+"id": 22,
+"k": 1,
+"p": 6,
+"de": "Mittwoch, 8.06 Uhr"
+},
+{
+"id": 23,
+"k": 1,
+"p": 6,
+"de": "Es gefällt mir ausgezeichnet, vor allem der Schluss."
+},
+{
+"id": 24,
+"k": 1,
+"p": 6,
+"de": "Ist das schlimm?"
+},
+{
+"id": 25,
+"k": 1,
+"p": 7,
+"de": "Mittwoch, 8.15 Uhr"
+},
+{
+"id": 26,
+"k": 1,
+"p": 7,
+"de": "Das kommt auf den Schluss an."
+},
+{
+"id": 27,
+"k": 1,
+"p": 7,
+"de": "Geht der Brief an eine Person oder an eine Firma?"
+},
+{
+"id": 28,
+"k": 1,
+"p": 8,
+"de": "Mittwoch, 8.15 Uhr"
+},
+{
+"id": 29,
+"k": 1,
+"p": 8,
+"de": "An eine Person."
+},
+{
+"id": 30,
+"k": 1,
+"p": 8,
+"de": "Leider."
+},
+{
+"id": 31,
+"k": 1,
+"p": 9,
+"de": "Am Donnerstag stand er da, achtunddreißig, Buchhalter, den Mantel falsch zugeknöpft."
+},
+{
+"id": 32,
+"k": 1,
+"p": 9,
+"de": "Er war extra vom Festland herübergefahren, weil ihn auf Fehroog niemand kannte."
+},
+{
+"id": 33,
+"k": 1,
+"p": 10,
+"de": "Ich möchte meine Stelle kündigen."
+},
+{
+"id": 34,
+"k": 1,
+"p": 10,
+"de": "Und zwar, ohne wütend zu klingen."
+},
+{
+"id": 35,
+"k": 1,
+"p": 11,
+"de": "Sind Sie es denn?"
+},
+{
+"id": 36,
+"k": 1,
+"p": 12,
+"de": "sehr leise"
+},
+{
+"id": 37,
+"k": 1,
+"p": 12,
+"de": "Nicht im Geringsten."
+},
+{
+"id": 38,
+"k": 1,
+"p": 13,
+"de": "Er sagte das so ruhig, dass Viktoria den Brieföffner unauffällig ein Stück zur Seite schob."
+},
+{
+"id": 39,
+"k": 1,
+"p": 14,
+"de": "Mein Chef hat elf Jahre lang meine Berichte vorgelesen und sich hinterher für seine Klarheit gelobt."
+},
+{
+"id": 40,
+"k": 1,
+"p": 14,
+"de": "Aber davon steht da nichts."
+},
+{
+"id": 41,
+"k": 1,
+"p": 14,
+"de": "Es sind nur vier Sätze."
+},
+{
+"id": 42,
+"k": 1,
+"p": 14,
+"de": "Auf den letzten bin ich stolz."
+},
+{
+"id": 43,
+"k": 1,
+"p": 15,
+"de": "Sehr geehrter Herr Ruland,"
+},
+{
+"id": 44,
+"k": 1,
+"p": 15,
+"de": "hiermit kündige ich mein Arbeitsverhältnis zum nächstmöglichen Zeitpunkt."
+},
+{
+"id": 45,
+"k": 1,
+"p": 15,
+"de": "Die Übergabe der laufenden Vorgänge an meine Nachfolgerin erfolgt in vollständiger und geordneter Form."
+},
+{
+"id": 46,
+"k": 1,
+"p": 15,
+"de": "Bitte bestätigen Sie mir den Eingang dieses Schreibens."
+},
+{
+"id": 47,
+"k": 1,
+"p": 15,
+"de": "Für die lehrreichen Jahre unter Ihrer Leitung danke ich; ich weiß jetzt, wie viel ich aushalte."
+},
+{
+"id": 48,
+"k": 1,
+"p": 15,
+"de": "Mit freundlichen Grüßen"
+},
+{
+"id": 49,
+"k": 1,
+"p": 15,
+"de": "Jost Schadek"
+},
+{
+"id": 50,
+"k": 1,
+"p": 16,
+"de": "Seine Schwester hatte den Entwurf schon gelesen."
+},
+{
+"id": 51,
+"k": 1,
+"p": 16,
+"de": "Er zeigte Viktoria ihre Antwort."
+},
+{
+"id": 52,
+"k": 1,
+"p": 17,
+"de": "Klingt höflich."
+},
+{
+"id": 53,
+"k": 1,
+"p": 17,
+"de": "So höflich warst du zuletzt, als dir jemand ins neue Auto gefahren ist."
+},
+{
+"id": 54,
+"k": 1,
+"p": 17,
+"de": "Soll ich trotzdem vorbeikommen?"
+},
+{
+"id": 55,
+"k": 1,
+"p": 17,
+"de": "Ich bringe Suppe mit und stelle keine Fragen."
+},
+{
+"id": 56,
+"k": 1,
+"p": 18,
+"de": "Viktoria las den Text zweimal, einmal wie eine Kundin und einmal wie ein Chef."
+},
+{
+"id": 57,
+"k": 1,
+"p": 18,
+"de": "Ihre Einwände schrieb sie zunächst an den Rand; das hatte sie in der Redaktion gelernt, wo die Wände dünn gewesen waren."
+},
+{
+"id": 58,
+"k": 1,
+"p": 19,
+"de": "Satz 1: klar."
+},
+{
+"id": 59,
+"k": 1,
+"p": 19,
+"de": "So lassen."
+},
+{
+"id": 60,
+"k": 1,
+"p": 19,
+"de": "Satz 2: Bei Ihnen „erfolgt“ etwas."
+},
+{
+"id": 61,
+"k": 1,
+"p": 19,
+"de": "Wer tut es denn?"
+},
+{
+"id": 62,
+"k": 1,
+"p": 19,
+"de": "Vorschlag: „Ich übergebe meine Aufgaben geordnet an meine Nachfolgerin.“"
+},
+{
+"id": 63,
+"k": 1,
+"p": 19,
+"de": "Kürzer, und Sie kommen darin vor."
+},
+{
+"id": 64,
+"k": 1,
+"p": 19,
+"de": "Satz 3: eine Bitte, die auch wie eine klingt."
+},
+{
+"id": 65,
+"k": 1,
+"p": 19,
+"de": "Bleibt."
+},
+{
+"id": 66,
+"k": 1,
+"p": 19,
+"de": "Satz 4: sehr höflich."
+},
+{
+"id": 67,
+"k": 1,
+"p": 20,
+"de": "Darf ich bei der Übergabe anfangen?"
+},
+{
+"id": 68,
+"k": 1,
+"p": 20,
+"de": "Solche Sätze sind wie ein Mantel mit hochgeschlagenem Kragen: Man sieht, dass jemand darin steckt, aber nicht, wer."
+},
+{
+"id": 69,
+"k": 1,
+"p": 21,
+"de": "Ich war in dieser Firma noch nie in einem Satz."
+},
+{
+"id": 70,
+"k": 1,
+"p": 22,
+"de": "Er übernahm den Vorschlag sofort."
+},
+{
+"id": 71,
+"k": 1,
+"p": 22,
+"de": "Viktorias Bleistift blieb danach eine Weile in der Luft stehen, als hätte er etwas gehört."
+},
+{
+"id": 72,
+"k": 1,
+"p": 23,
+"de": "Und jetzt zu der Stelle, an der man Sie bis auf den Flur hört."
+},
+{
+"id": 73,
+"k": 1,
+"p": 24,
+"de": "Welche?"
+},
+{
+"id": 74,
+"k": 1,
+"p": 24,
+"de": "Da steht doch kein einziges böses Wort!"
+},
+{
+"id": 75,
+"k": 1,
+"p": 25,
+"de": "Eben."
+},
+{
+"id": 76,
+"k": 1,
+"p": 25,
+"de": "„Lehrreich“ ließe sich noch freundlich lesen."
+},
+{
+"id": 77,
+"k": 1,
+"p": 25,
+"de": "Nach dem Strichpunkt weiß man dann, was Sie gelernt haben."
+},
+{
+"id": 78,
+"k": 1,
+"p": 25,
+"de": "Sie bedanken sich für etwas, das Sie überstehen mussten."
+},
+{
+"id": 79,
+"k": 1,
+"p": 25,
+"de": "Das ist kein Dank, das ist eine Rechnung mit Schleife."
+},
+{
+"id": 80,
+"k": 1,
+"p": 26,
+"de": "Gerade das gefällt mir ja daran."
+},
+{
+"id": 81,
+"k": 1,
+"p": 27,
+"de": "Mir auch, das ist das Problem."
+},
+{
+"id": 82,
+"k": 1,
+"p": 27,
+"de": "Der Satz ist gut."
+},
+{
+"id": 83,
+"k": 1,
+"p": 27,
+"de": "Er schadet Ihnen nur."
+},
+{
+"id": 84,
+"k": 1,
+"p": 27,
+"de": "Drei Sätze lang gehen Sie, und im vierten warten Sie, ob er zusammenzuckt."
+},
+{
+"id": 85,
+"k": 1,
+"p": 27,
+"de": "Ich würde es an Ihrer Stelle etwas nüchterner formulieren."
+},
+{
+"id": 86,
+"k": 1,
+"p": 27,
+"de": "Oder gar nicht."
+},
+{
+"id": 87,
+"k": 1,
+"p": 28,
+"de": "Sie strich den Satz durch, langsam, mit einem Lineal."
+},
+{
+"id": 88,
+"k": 1,
+"p": 28,
+"de": "Herr Schadek sah dabei zu wie jemand, dem ein Zahn gezogen wird, den er mochte."
+},
+{
+"id": 89,
+"k": 1,
+"p": 29,
+"de": "Sehr geehrter Herr Ruland,"
+},
+{
+"id": 90,
+"k": 1,
+"p": 29,
+"de": "hiermit kündige ich mein Arbeitsverhältnis zum nächstmöglichen Zeitpunkt."
+},
+{
+"id": 91,
+"k": 1,
+"p": 29,
+"de": "Ich übergebe meine Aufgaben geordnet an meine Nachfolgerin."
+},
+{
+"id": 92,
+"k": 1,
+"p": 29,
+"de": "Bitte bestätigen Sie mir den Eingang dieses Schreibens."
+},
+{
+"id": 93,
+"k": 1,
+"p": 29,
+"de": "(gestrichen: Für die lehrreichen Jahre unter Ihrer Leitung danke ich; ich weiß jetzt, wie viel ich aushalte.)"
+},
+{
+"id": 94,
+"k": 1,
+"p": 29,
+"de": "Mit freundlichen Grüßen"
+},
+{
+"id": 95,
+"k": 1,
+"p": 30,
+"de": "nach einer Pause"
+},
+{
+"id": 96,
+"k": 1,
+"p": 30,
+"de": "Und wohin jetzt damit?"
+},
+{
+"id": 97,
+"k": 1,
+"p": 30,
+"de": "Mit dem Satz, meine ich."
+},
+{
+"id": 98,
+"k": 1,
+"p": 30,
+"de": "Ich habe drei Abende daran gesessen."
+},
+{
+"id": 99,
+"k": 1,
+"p": 31,
+"de": "Damit hatte sie nicht gerechnet."
+},
+{
+"id": 100,
+"k": 1,
+"p": 31,
+"de": "In der Redaktion war Gestrichenes einfach verschwunden."
+},
+{
+"id": 101,
+"k": 1,
+"p": 31,
+"de": "Sie schnitt den Streifen Papier aus dem Entwurf und gab ihn ihrem Kunden zurück."
+},
+{
+"id": 102,
+"k": 1,
+"p": 32,
+"de": "Lesen Sie ihn vor."
+},
+{
+"id": 103,
+"k": 1,
+"p": 32,
+"de": "Laut, aber nur einmal."
+},
+{
+"id": 104,
+"k": 1,
+"p": 33,
+"de": "Herr Schadek stand auf."
+},
+{
+"id": 105,
+"k": 1,
+"p": 33,
+"de": "Er knöpfte den Mantel auf, knöpfte ihn richtig wieder zu und las."
+},
+{
+"id": 106,
+"k": 1,
+"p": 33,
+"de": "Beim Wort „aushalte“ brach ihm die Stimme weg, und in der Stille danach hörte man im Laden nebenan jemanden sehr rücksichtsvoll keine Dosen einräumen."
+},
+{
+"id": 107,
+"k": 1,
+"p": 33,
+"de": "Dann öffnete er die Klappe des kleinen Ofens und warf den Streifen hinein."
+},
+{
+"id": 108,
+"k": 1,
+"p": 33,
+"de": "Er brannte schlecht, wie alles, woran man lange gearbeitet hat."
+},
+{
+"id": 109,
+"k": 1,
+"p": 34,
+"de": "Übrig blieben drei Sätze, die niemanden mehr etwas angingen."
+},
+{
+"id": 110,
+"k": 1,
+"p": 35,
+"de": "Wissen Sie, was seltsam ist?"
+},
+{
+"id": 111,
+"k": 1,
+"p": 35,
+"de": "So klingt es viel endgültiger."
+},
+{
+"id": 112,
+"k": 1,
+"p": 36,
+"de": "Wer keinen Applaus braucht, ist wirklich schon weg."
+},
+{
+"id": 113,
+"k": 1,
+"p": 37,
+"de": "Den Satz fand sie gelungen, und sie merkte, dass sie wartete, ob er ihn auch gelungen fand."
+},
+{
+"id": 114,
+"k": 1,
+"p": 37,
+"de": "Herr Schadek zählte jedoch nur das Honorar auf den Schalter, auf den Cent genau, und steckte seinen Umschlag ein."
+},
+{
+"id": 115,
+"k": 1,
+"p": 37,
+"de": "An der Tür las er noch einmal den Aushang."
+},
+{
+"id": 116,
+"k": 1,
+"p": 38,
+"de": "Und wer streicht bei Ihnen?"
+},
+{
+"id": 117,
+"k": 1,
+"p": 39,
+"de": "Viktoria lachte."
+},
+{
+"id": 118,
+"k": 1,
+"p": 39,
+"de": "Es war eine gute Frage, und auf gute Fragen lachte sie immer zuerst."
+},
+{
+"id": 119,
+"k": 1,
+"p": 39,
+"de": "Als er gegangen war, schrieb sie ihre Notiz für den Tag."
+},
+{
+"id": 120,
+"k": 1,
+"p": 40,
+"de": "Kunde: Nummer 1. Behalten: drei Sätze."
+},
+{
+"id": 121,
+"k": 1,
+"p": 40,
+"de": "Gestrichen: einer, und zwar der beste."
+},
+{
+"id": 122,
+"k": 1,
+"p": 40,
+"de": "Gelernt: Auch ein gestrichener Satz möchte einmal gehört werden."
+},
+{
+"id": 123,
+"k": 1,
+"p": 40,
+"de": "Offen: seine Frage an der Tür."
+},
+{
+"id": 124,
+"k": 1,
+"p": 41,
+"de": "Sie wollte den Zettel in die Schublade unter dem Schalter legen, doch die klemmte."
+},
+{
+"id": 125,
+"k": 1,
+"p": 41,
+"de": "Viktoria zog einmal, nicht sehr fest, und ließ es dann bleiben."
+},
+{
+"id": 126,
+"k": 2,
+"p": 0,
+"de": "Ende November lag zum ersten Mal Schnee auf den Dünen, so dünn, als hätte jemand vorsichtig angefragt."
+},
+{
+"id": 127,
+"k": 2,
+"p": 0,
+"de": "Viktoria, die seit drei Wochen in der Schreibstube neben dem Inselladen Briefe für andere verfasste, war zu ihrem ersten Hausbesuch bestellt."
+},
+{
+"id": 128,
+"k": 2,
+"p": 1,
+"de": "Frau Nissen war einundsiebzig und seit dreizehn Tagen Witwe."
+},
+{
+"id": 129,
+"k": 2,
+"p": 1,
+"de": "Auf ihrem Küchentisch lagen vierundsechzig Karten: ein hoher Stapel, ein niedriger und, ganz am Rand, eine einzelne."
+},
+{
+"id": 130,
+"k": 2,
+"p": 2,
+"de": "Ich habe gezählt."
+},
+{
+"id": 131,
+"k": 2,
+"p": 2,
+"de": "Einundfünfzigmal steht dasselbe drin."
+},
+{
+"id": 132,
+"k": 2,
+"p": 2,
+"de": "Gedruckt."
+},
+{
+"id": 133,
+"k": 2,
+"p": 3,
+"de": "In stiller Trauer nehmen wir Anteil an Ihrem schweren Verlust."
+},
+{
+"id": 134,
+"k": 2,
+"p": 4,
+"de": "Einundfünfzigmal still."
+},
+{
+"id": 135,
+"k": 2,
+"p": 4,
+"de": "Das wird mit der Zeit ganz schön laut."
+},
+{
+"id": 136,
+"k": 2,
+"p": 5,
+"de": "Und der kleine Stapel?"
+},
+{
+"id": 137,
+"k": 2,
+"p": 6,
+"de": "Zwölf Stück."
+},
+{
+"id": 138,
+"k": 2,
+"p": 6,
+"de": "Die haben sich Mühe gegeben."
+},
+{
+"id": 139,
+"k": 2,
+"p": 7,
+"de": "„Was bleibt, sind Liebe und Erinnerung.“"
+},
+{
+"id": 140,
+"k": 2,
+"p": 7,
+"de": "(siebenmal)"
+},
+{
+"id": 141,
+"k": 2,
+"p": 7,
+"de": "„Melden Sie sich jederzeit, wenn Sie etwas brauchen.“"
+},
+{
+"id": 142,
+"k": 2,
+"p": 7,
+"de": "(viermal, davon viermal ohne Telefonnummer)"
+},
+{
+"id": 143,
+"k": 2,
+"p": 7,
+"de": "„Wir sind unendlich traurig.“"
+},
+{
+"id": 144,
+"k": 2,
+"p": 7,
+"de": "(von einem Herrn, der Geert nie begegnet ist)"
+},
+{
+"id": 145,
+"k": 2,
+"p": 8,
+"de": "Das ist ja kein Vorwurf."
+},
+{
+"id": 146,
+"k": 2,
+"p": 8,
+"de": "Ich habe selbst solche verschickt."
+},
+{
+"id": 147,
+"k": 2,
+"p": 8,
+"de": "Ich will mich nur bei allen bedanken, vierundsechzigmal, und dabei nicht lügen."
+},
+{
+"id": 148,
+"k": 2,
+"p": 9,
+"de": "Viktoria nickte."
+},
+{
+"id": 149,
+"k": 2,
+"p": 9,
+"de": "Darauf war sie vorbereitet: Aus ihrer Mappe zog sie drei Vorschläge, sauber getippt und dreimal überarbeitet."
+},
+{
+"id": 150,
+"k": 2,
+"p": 10,
+"de": "Vorschlag A: Für die überwältigende Anteilnahme beim Heimgang meines geliebten Mannes danke ich von ganzem Herzen."
+},
+{
+"id": 151,
+"k": 2,
+"p": 10,
+"de": "Vorschlag B: Worte vermögen nicht auszudrücken, wie sehr mich Ihr Mitgefühl in diesen dunklen Stunden getragen hat."
+},
+{
+"id": 152,
+"k": 2,
+"p": 10,
+"de": "Vorschlag C: Er ist sanft entschlafen."
+},
+{
+"id": 153,
+"k": 2,
+"p": 10,
+"de": "Ihre tröstenden Zeilen haben den Schmerz gelindert."
+},
+{
+"id": 154,
+"k": 2,
+"p": 11,
+"de": "Frau Nissen las alle drei, langsam, mit dem Zeigefinger unter den Zeilen."
+},
+{
+"id": 155,
+"k": 2,
+"p": 11,
+"de": "Dann schwieg sie."
+},
+{
+"id": 156,
+"k": 2,
+"p": 11,
+"de": "Viktoria zählte die Sekunden, wie man es nach einem Blitz tut."
+},
+{
+"id": 157,
+"k": 2,
+"p": 12,
+"de": "Heimgang."
+},
+{
+"id": 158,
+"k": 2,
+"p": 12,
+"de": "Er war doch zu Hause."
+},
+{
+"id": 159,
+"k": 2,
+"p": 13,
+"de": "Man sagt das so, um …"
+},
+{
+"id": 160,
+"k": 2,
+"p": 14,
+"de": "Und entschlafen ist er auch nicht."
+},
+{
+"id": 161,
+"k": 2,
+"p": 14,
+"de": "Geert hat seit zehn Jahren schlecht geschlafen."
+},
+{
+"id": 162,
+"k": 2,
+"p": 14,
+"de": "Er ist gestorben."
+},
+{
+"id": 163,
+"k": 2,
+"p": 14,
+"de": "An einem Donnerstag, beim Abtrocknen."
+},
+{
+"id": 164,
+"k": 2,
+"p": 14,
+"de": "Den Teller hatte er schon weggestellt."
+},
+{
+"id": 165,
+"k": 2,
+"p": 15,
+"de": "Viktoria öffnete den Mund."
+},
+{
+"id": 166,
+"k": 2,
+"p": 15,
+"de": "Ihr lagen mindestens vier passende Sätze auf der Zunge, alle mit Nebensatz."
+},
+{
+"id": 167,
+"k": 2,
+"p": 15,
+"de": "Da sah sie die einzelne Karte."
+},
+{
+"id": 168,
+"k": 2,
+"p": 15,
+"de": "Es war gar keine Trauerkarte, sondern die Rückseite einer Rechnung aus dem Inselladen."
+},
+{
+"id": 169,
+"k": 2,
+"p": 16,
+"de": "Er schuldet mir noch eine Partie Schach."
+},
+{
+"id": 170,
+"k": 2,
+"p": 16,
+"de": "Ich lasse das Brett stehen."
+},
+{
+"id": 171,
+"k": 2,
+"p": 17,
+"de": "Auf der Fensterbank stand das zweite Brett, mitten im Spiel."
+},
+{
+"id": 172,
+"k": 2,
+"p": 17,
+"de": "Die beiden Männer hatten sich ihre Züge jeden Morgen beim Brötchenkauf mitgeteilt und die Figuren jeder für sich verschoben, vierzehn Jahre lang."
+},
+{
+"id": 173,
+"k": 2,
+"p": 18,
+"de": "Geert wäre dran gewesen."
+},
+{
+"id": 174,
+"k": 2,
+"p": 18,
+"de": "Er hat drei Tage überlegt und dabei gepfiffen."
+},
+{
+"id": 175,
+"k": 2,
+"p": 18,
+"de": "Das konnte er nämlich auch nicht."
+},
+{
+"id": 176,
+"k": 2,
+"p": 19,
+"de": "Sie lachte kurz, und gleich danach lachte sie nicht mehr."
+},
+{
+"id": 177,
+"k": 2,
+"p": 19,
+"de": "Viktoria nahm Folkerts Karte in die Hand."
+},
+{
+"id": 178,
+"k": 2,
+"p": 19,
+"de": "Kein Wort von Trauer, nicht einmal ein Gruß."
+},
+{
+"id": 179,
+"k": 2,
+"p": 19,
+"de": "Trotzdem war es unter vierundsechzig Karten die einzige, in der ein bestimmter Mensch fehlte und nicht irgendeiner."
+},
+{
+"id": 180,
+"k": 2,
+"p": 19,
+"de": "Zum ersten Mal in ihrem Berufsleben begriff sie, dass sie nicht zu wenig Wörter dabeihatte, sondern zu viele."
+},
+{
+"id": 181,
+"k": 2,
+"p": 20,
+"de": "Sie klappte die Mappe zu."
+},
+{
+"id": 182,
+"k": 2,
+"p": 21,
+"de": "Ich muss jetzt Kartoffeln schälen."
+},
+{
+"id": 183,
+"k": 2,
+"p": 21,
+"de": "Können Sie das?"
+},
+{
+"id": 184,
+"k": 2,
+"p": 22,
+"de": "Ja."
+},
+{
+"id": 185,
+"k": 2,
+"p": 23,
+"de": "Das war für zwei Stunden ihr längster Beitrag."
+},
+{
+"id": 186,
+"k": 2,
+"p": 23,
+"de": "Sie schälten."
+},
+{
+"id": 187,
+"k": 2,
+"p": 23,
+"de": "Frau Nissen erzählte vom Pfeifen, dann eine Weile nichts, dann von einem Boot, das er grün gestrichen hatte, obwohl blau vereinbart gewesen war."
+},
+{
+"id": 188,
+"k": 2,
+"p": 23,
+"de": "Viktoria sagte „hm“ und einmal „grün?“."
+},
+{
+"id": 189,
+"k": 2,
+"p": 23,
+"de": "Es wurden sehr viele Kartoffeln, viel zu viele für eine Person, und keine der beiden Frauen erwähnte das."
+},
+{
+"id": 190,
+"k": 2,
+"p": 23,
+"de": "Unter dem Tisch leuchtete Viktorias Handy."
+},
+{
+"id": 191,
+"k": 2,
+"p": 24,
+"de": "15.12 Uhr"
+},
+{
+"id": 192,
+"k": 2,
+"p": 24,
+"de": "Du bist bei ihr."
+},
+{
+"id": 193,
+"k": 2,
+"p": 24,
+"de": "Ich sag nichts."
+},
+{
+"id": 194,
+"k": 2,
+"p": 24,
+"de": "Aber räumt sie die Figuren weg?"
+},
+{
+"id": 195,
+"k": 2,
+"p": 24,
+"de": "Ich habe mir die Stellung aufgeschrieben."
+},
+{
+"id": 196,
+"k": 2,
+"p": 24,
+"de": "Sicherheitshalber zweimal."
+},
+{
+"id": 197,
+"k": 2,
+"p": 25,
+"de": "15.14 Uhr"
+},
+{
+"id": 198,
+"k": 2,
+"p": 25,
+"de": "Sie räumt nichts weg."
+},
+{
+"id": 199,
+"k": 2,
+"p": 26,
+"de": "15.14 Uhr"
+},
+{
+"id": 200,
+"k": 2,
+"p": 26,
+"de": "Gut."
+},
+{
+"id": 201,
+"k": 2,
+"p": 26,
+"de": "Sag ihr bitte einen Gruß von mir."
+},
+{
+"id": 202,
+"k": 2,
+"p": 26,
+"de": "Oder ist das heute zu viel?"
+},
+{
+"id": 203,
+"k": 2,
+"p": 26,
+"de": "Bei Karten bin ich nicht so geübt."
+},
+{
+"id": 204,
+"k": 2,
+"p": 27,
+"de": "15.21 Uhr"
+},
+{
+"id": 205,
+"k": 2,
+"p": 27,
+"de": "Deine war die beste."
+},
+{
+"id": 206,
+"k": 2,
+"p": 28,
+"de": "Als es dämmerte, wischte Frau Nissen sich die Hände ab, schob ihr einen Stift hin und diktierte."
+},
+{
+"id": 207,
+"k": 2,
+"p": 28,
+"de": "Sie brauchte dafür nicht einmal eine Minute."
+},
+{
+"id": 208,
+"k": 2,
+"p": 29,
+"de": "Danke für eure Karten, ich habe jede einzelne gelesen, auch die gleichen."
+},
+{
+"id": 209,
+"k": 2,
+"p": 29,
+"de": "Der große Topf ist jetzt zu groß für mich, also kommt donnerstags vorbei und bringt einen Löffel mit."
+},
+{
+"id": 210,
+"k": 2,
+"p": 29,
+"de": "Antje Nissen"
+},
+{
+"id": 211,
+"k": 2,
+"p": 30,
+"de": "Viktorias Stift blieb über dem Wort „groß“ hängen, das zweimal vorkam."
+},
+{
+"id": 212,
+"k": 2,
+"p": 30,
+"de": "In jeder Redaktion der Welt hätte sie eines davon ersetzt."
+},
+{
+"id": 213,
+"k": 2,
+"p": 30,
+"de": "Sie sah in den Topf auf dem Herd."
+},
+{
+"id": 214,
+"k": 2,
+"p": 30,
+"de": "Er war wirklich sehr groß."
+},
+{
+"id": 215,
+"k": 2,
+"p": 30,
+"de": "Sie änderte nichts und erzählte stattdessen, dass Folkert nach den Figuren gefragt habe."
+},
+{
+"id": 216,
+"k": 2,
+"p": 30,
+"de": "Frau Nissen ließ sich das Handy geben und tippte mit einem Finger."
+},
+{
+"id": 217,
+"k": 2,
+"p": 31,
+"de": "16.48 Uhr"
+},
+{
+"id": 218,
+"k": 2,
+"p": 31,
+"de": "Hier schreibt Antje."
+},
+{
+"id": 219,
+"k": 2,
+"p": 31,
+"de": "Das Brett bleibt stehen."
+},
+{
+"id": 220,
+"k": 2,
+"p": 31,
+"de": "Geert hätte den Springer genommen."
+},
+{
+"id": 221,
+"k": 2,
+"p": 32,
+"de": "16.49 Uhr"
+},
+{
+"id": 222,
+"k": 2,
+"p": 32,
+"de": "Den Springer."
+},
+{
+"id": 223,
+"k": 2,
+"p": 32,
+"de": "Das habe ich befürchtet."
+},
+{
+"id": 224,
+"k": 2,
+"p": 33,
+"de": "16.52 Uhr"
+},
+{
+"id": 225,
+"k": 2,
+"p": 33,
+"de": "Morgen beim Brötchenkauf sage ich meinen Zug an."
+},
+{
+"id": 226,
+"k": 2,
+"p": 33,
+"de": "Falls jemand zuhören möchte."
+},
+{
+"id": 227,
+"k": 2,
+"p": 34,
+"de": "In der Mappe hatte Viktoria heimlich eine Liste geführt, aus alter Gewohnheit."
+},
+{
+"id": 228,
+"k": 2,
+"p": 35,
+"de": "Dass die Zeit alle Wunden heile."
+},
+{
+"id": 229,
+"k": 2,
+"p": 35,
+"de": "Dass er es jetzt besser habe."
+},
+{
+"id": 230,
+"k": 2,
+"p": 35,
+"de": "Dass er in unseren Herzen weiterlebe."
+},
+{
+"id": 231,
+"k": 2,
+"p": 35,
+"de": "Dass das Leben weitergehen müsse."
+},
+{
+"id": 232,
+"k": 2,
+"p": 35,
+"de": "Dass sie stark sein müsse."
+},
+{
+"id": 233,
+"k": 2,
+"p": 35,
+"de": "Dass ich genau wisse, wie sie sich fühle."
+},
+{
+"id": 234,
+"k": 2,
+"p": 35,
+"de": "Dass „groß“ zweimal vorkommt."
+},
+{
+"id": 235,
+"k": 2,
+"p": 36,
+"de": "An der Tür drückte ihr Frau Nissen eine Tüte Kartoffeln in den Arm, geschält, in einem nassen Tuch."
+},
+{
+"id": 236,
+"k": 2,
+"p": 36,
+"de": "Das Honorar wollte Viktoria nicht nehmen."
+},
+{
+"id": 237,
+"k": 2,
+"p": 36,
+"de": "Frau Nissen steckte es ihr in die Manteltasche und ließ die Hand einen Moment dort, auf dem Stoff."
+},
+{
+"id": 238,
+"k": 2,
+"p": 37,
+"de": "Sie können gut zuhören."
+},
+{
+"id": 239,
+"k": 2,
+"p": 37,
+"de": "Passen Sie auf, was Sie damit machen."
+},
+{
+"id": 240,
+"k": 2,
+"p": 38,
+"de": "Viktoria hielt das für ein Kompliment."
+},
+{
+"id": 241,
+"k": 2,
+"p": 38,
+"de": "Erst auf halbem Weg nach Hause, zwischen zwei Laternen, fiel ihr auf, dass es auch eine Warnung sein konnte."
+},
+{
+"id": 242,
+"k": 3,
+"p": 0,
+"de": "Es war Anfang Dezember, und die Schreibstube auf Fehroog hatte sich herumgesprochen."
+},
+{
+"id": 243,
+"k": 3,
+"p": 0,
+"de": "Viktoria machte sich nach jedem Gespräch Notizen."
+},
+{
+"id": 244,
+"k": 3,
+"p": 0,
+"de": "Sie schrieb auf, was die Leute sagten, und daneben, was sie nicht sagten."
+},
+{
+"id": 245,
+"k": 3,
+"p": 0,
+"de": "Die zweite Spalte war meistens länger."
+},
+{
+"id": 246,
+"k": 3,
+"p": 1,
+"de": "Am Montag kam eine Frau in einer Arbeitsjacke, die Hände voll dunkelblauer Farbflecken."
+},
+{
+"id": 247,
+"k": 3,
+"p": 1,
+"de": "Viktoria kannte sie vom Sehen; sie wohnte abseits, unten am Wasser, und kam selten ins Dorf."
+},
+{
+"id": 248,
+"k": 3,
+"p": 2,
+"de": "Levke."
+},
+{
+"id": 249,
+"k": 3,
+"p": 2,
+"de": "Mehr brauchen Sie nicht, oder?"
+},
+{
+"id": 250,
+"k": 3,
+"p": 2,
+"de": "Ich will einem Mann auf dem Festland schreiben."
+},
+{
+"id": 251,
+"k": 3,
+"p": 3,
+"de": "Worum soll es gehen?"
+},
+{
+"id": 252,
+"k": 3,
+"p": 4,
+"de": "Um eine Halle."
+},
+{
+"id": 253,
+"k": 3,
+"p": 4,
+"de": "Ich habe Post bekommen, wegen eines Daches."
+},
+{
+"id": 254,
+"k": 3,
+"p": 4,
+"de": "Er muss mir eine Antwort geben, der Mann."
+},
+{
+"id": 255,
+"k": 3,
+"p": 5,
+"de": "Wie stehen Sie zu ihm?"
+},
+{
+"id": 256,
+"k": 3,
+"p": 6,
+"de": "schaut zum Fenster"
+},
+{
+"id": 257,
+"k": 3,
+"p": 6,
+"de": "Der Mann weiß, wer ich bin."
+},
+{
+"id": 258,
+"k": 3,
+"p": 6,
+"de": "Das reicht."
+},
+{
+"id": 259,
+"k": 3,
+"p": 7,
+"de": "Viktoria wartete."
+},
+{
+"id": 260,
+"k": 3,
+"p": 7,
+"de": "Seit ihrem Nachmittag bei Frau Nissen, der Witwe mit den vielen Karten, konnte sie das ziemlich gut."
+},
+{
+"id": 261,
+"k": 3,
+"p": 7,
+"de": "Levke rieb mit dem Daumen über die Innenseite ihres linken Handgelenks, immer dieselbe Stelle, und dann erzählte sie doch: vom Stapellauf eines Kutters, von einer Flasche, die nicht zerbrechen wollte, und davon, dass der Alte sie am Abend selbst ausgetrunken habe."
+},
+{
+"id": 262,
+"k": 3,
+"p": 8,
+"de": "Nach seinem letzten Boot wurde er krank."
+},
+{
+"id": 263,
+"k": 3,
+"p": 8,
+"de": "Am letzten Abend war außer mir niemand da, der Mann war ja seit Monaten fort."
+},
+{
+"id": 264,
+"k": 3,
+"p": 8,
+"de": "Der Alte schaut zur Wand, als stünde da die Halle, und sagt: „Das Tor klemmt nur."
+},
+{
+"id": 265,
+"k": 3,
+"p": 8,
+"de": "Zu ist es nicht.“"
+},
+{
+"id": 266,
+"k": 3,
+"p": 8,
+"de": "Sonst nichts mehr."
+},
+{
+"id": 267,
+"k": 3,
+"p": 9,
+"de": "Der Ofen knackte."
+},
+{
+"id": 268,
+"k": 3,
+"p": 9,
+"de": "Viktoria spürte, wie sich ihre Hand um den Stift schloss, ganz von allein."
+},
+{
+"id": 269,
+"k": 3,
+"p": 10,
+"de": "Das schreiben Sie nicht auf."
+},
+{
+"id": 270,
+"k": 3,
+"p": 11,
+"de": "Nein."
+},
+{
+"id": 271,
+"k": 3,
+"p": 12,
+"de": "Das war nur für mich."
+},
+{
+"id": 272,
+"k": 3,
+"p": 12,
+"de": "Ich weiß gar nicht, warum ich Ihnen das erzähle."
+},
+{
+"id": 273,
+"k": 3,
+"p": 13,
+"de": "Viktoria legte den Stift hin, gut sichtbar."
+},
+{
+"id": 274,
+"k": 3,
+"p": 13,
+"de": "Den Satz vom Tor schrieb sie wirklich nicht auf."
+},
+{
+"id": 275,
+"k": 3,
+"p": 13,
+"de": "Das war auch nicht nötig; sie konnte ihn auswendig."
+},
+{
+"id": 276,
+"k": 3,
+"p": 14,
+"de": "Levke, nur Vorname."
+},
+{
+"id": 277,
+"k": 3,
+"p": 14,
+"de": "Möchte „einem Mann auf dem Festland“ schreiben."
+},
+{
+"id": 278,
+"k": 3,
+"p": 14,
+"de": "Sagt „der Mann“, dreimal."
+},
+{
+"id": 279,
+"k": 3,
+"p": 14,
+"de": "Kein Name, auch auf Nachfrage nicht."
+},
+{
+"id": 280,
+"k": 3,
+"p": 14,
+"de": "Thema: Halle, Dach, Post."
+},
+{
+"id": 281,
+"k": 3,
+"p": 14,
+"de": "Rückt nicht damit heraus, was in der Post steht."
+},
+{
+"id": 282,
+"k": 3,
+"p": 14,
+"de": "Arbeitet mit Farbe, vermutlich an Booten."
+},
+{
+"id": 283,
+"k": 3,
+"p": 14,
+"de": "Geschichte von der Flasche: gab es bei ihr als Kind „statt Märchen“."
+},
+{
+"id": 284,
+"k": 3,
+"p": 14,
+"de": "Sagt nur „der Alte“."
+},
+{
+"id": 285,
+"k": 3,
+"p": 14,
+"de": "Reibt sich beim Nachdenken das linke Handgelenk, innen."
+},
+{
+"id": 286,
+"k": 3,
+"p": 15,
+"de": "Die zweite Anfrage kam schriftlich."
+},
+{
+"id": 287,
+"k": 3,
+"p": 16,
+"de": "Dienstag, 21.36 Uhr"
+},
+{
+"id": 288,
+"k": 3,
+"p": 16,
+"de": "Guten Abend."
+},
+{
+"id": 289,
+"k": 3,
+"p": 16,
+"de": "An Ihrer Tür soll stehen, dass alles bei Ihnen bleibt."
+},
+{
+"id": 290,
+"k": 3,
+"p": 16,
+"de": "Stimmt das?"
+},
+{
+"id": 291,
+"k": 3,
+"p": 17,
+"de": "Mittwoch, 8.10 Uhr"
+},
+{
+"id": 292,
+"k": 3,
+"p": 17,
+"de": "Guten Morgen."
+},
+{
+"id": 293,
+"k": 3,
+"p": 17,
+"de": "Ja, das stimmt."
+},
+{
+"id": 294,
+"k": 3,
+"p": 17,
+"de": "Worum geht es denn?"
+},
+{
+"id": 295,
+"k": 3,
+"p": 18,
+"de": "Mittwoch, 8.44 Uhr"
+},
+{
+"id": 296,
+"k": 3,
+"p": 18,
+"de": "Um einen Brief."
+},
+{
+"id": 297,
+"k": 3,
+"p": 18,
+"de": "Ich habe es schon selbst versucht."
+},
+{
+"id": 298,
+"k": 3,
+"p": 18,
+"de": "Es wurden entweder zwölf Seiten oder keine."
+},
+{
+"id": 299,
+"k": 3,
+"p": 19,
+"de": "Mittwoch, 8.46 Uhr"
+},
+{
+"id": 300,
+"k": 3,
+"p": 19,
+"de": "Dann treffen wir uns in der Mitte."
+},
+{
+"id": 301,
+"k": 3,
+"p": 19,
+"de": "Passt es Ihnen morgen?"
+},
+{
+"id": 302,
+"k": 3,
+"p": 20,
+"de": "Mittwoch, 8.47 Uhr"
+},
+{
+"id": 303,
+"k": 3,
+"p": 20,
+"de": "Ich nehme die erste Fähre vom Festland."
+},
+{
+"id": 304,
+"k": 3,
+"p": 20,
+"de": "Falls ich es mir nicht noch anders überlege."
+},
+{
+"id": 305,
+"k": 3,
+"p": 21,
+"de": "Er überlegte es sich nicht anders."
+},
+{
+"id": 306,
+"k": 3,
+"p": 21,
+"de": "Am Donnerstag, kurz nach elf, stand er in der Tür, in einem langen Mantel, der für die Insel zu fein war, und wartete, als brauchte man zum Eintreten eine Genehmigung."
+},
+{
+"id": 307,
+"k": 3,
+"p": 22,
+"de": "Arne."
+},
+{
+"id": 308,
+"k": 3,
+"p": 22,
+"de": "Der Nachname tut nichts zur Sache."
+},
+{
+"id": 309,
+"k": 3,
+"p": 22,
+"de": "Ich möchte … also, ich würde gern einer Frau hier etwas schreiben."
+},
+{
+"id": 310,
+"k": 3,
+"p": 23,
+"de": "Kennt sie Sie?"
+},
+{
+"id": 311,
+"k": 3,
+"p": 24,
+"de": "Das ist eine schwierige Frage."
+},
+{
+"id": 312,
+"k": 3,
+"p": 24,
+"de": "Schreiben Sie: von früher."
+},
+{
+"id": 313,
+"k": 3,
+"p": 25,
+"de": "Er setzte sich, stand wieder auf, setzte sich noch einmal."
+},
+{
+"id": 314,
+"k": 3,
+"p": 25,
+"de": "Der Kapitän habe ihn die ganze Überfahrt lang angesehen, erzählte er, und beim Aussteigen dann nur „Moin“ gesagt."
+},
+{
+"id": 315,
+"k": 3,
+"p": 25,
+"de": "Viktoria kannte Hauke."
+},
+{
+"id": 316,
+"k": 3,
+"p": 25,
+"de": "Wenn der so lange für ein einziges Wort brauchte, hatte er mehrere andere weggelassen."
+},
+{
+"id": 317,
+"k": 3,
+"p": 26,
+"de": "Sagen Sie, das große Tor unten am Wasser – klemmt das eigentlich noch?"
+},
+{
+"id": 318,
+"k": 3,
+"p": 27,
+"de": "zu schnell"
+},
+{
+"id": 319,
+"k": 3,
+"p": 27,
+"de": "Warum fragen Sie?"
+},
+{
+"id": 320,
+"k": 3,
+"p": 28,
+"de": "Ach, nur so."
+},
+{
+"id": 321,
+"k": 3,
+"p": 28,
+"de": "Damals konnte man es nur zu zweit aufschieben."
+},
+{
+"id": 322,
+"k": 3,
+"p": 28,
+"de": "Sie soll wissen, dass ich mit anpacken würde."
+},
+{
+"id": 323,
+"k": 3,
+"p": 28,
+"de": "Bei unserem Dach."
+},
+{
+"id": 324,
+"k": 3,
+"p": 28,
+"de": "Bei dem Dach, meine ich."
+},
+{
+"id": 325,
+"k": 3,
+"p": 29,
+"de": "Arne, ebenfalls nur Vorname."
+},
+{
+"id": 326,
+"k": 3,
+"p": 29,
+"de": "Möchte „einer Frau hier“ schreiben, „von früher“."
+},
+{
+"id": 327,
+"k": 3,
+"p": 29,
+"de": "Will seine Hilfe anbieten, findet keinen Anfang."
+},
+{
+"id": 328,
+"k": 3,
+"p": 29,
+"de": "Bittet um „etwas Schlichtes“."
+},
+{
+"id": 329,
+"k": 3,
+"p": 29,
+"de": "Erzählt ungefragt von einer Flasche, die nicht zerbrach."
+},
+{
+"id": 330,
+"k": 3,
+"p": 29,
+"de": "„Der Alte“ habe sie dann getrunken."
+},
+{
+"id": 331,
+"k": 3,
+"p": 29,
+"de": "Diese Geschichte habe er zu jedem Geburtstag hören wollen."
+},
+{
+"id": 332,
+"k": 3,
+"p": 29,
+"de": "„Unser Dach“, sofort verbessert: „das Dach“."
+},
+{
+"id": 333,
+"k": 3,
+"p": 29,
+"de": "Sieht dabei auf seine Schuhe."
+},
+{
+"id": 334,
+"k": 3,
+"p": 29,
+"de": "Reibt sich beim Nachdenken das linke"
+},
+{
+"id": 335,
+"k": 3,
+"p": 30,
+"de": "Weiter kam sie nicht."
+},
+{
+"id": 336,
+"k": 3,
+"p": 30,
+"de": "Sie sah auf seinen Daumen, der langsam über die Innenseite des Handgelenks ging, hin und her, und ihr wurde warm, obwohl der Ofen seit einer Stunde aus war."
+},
+{
+"id": 337,
+"k": 3,
+"p": 30,
+"de": "Noch während er sprach, legte sie im Kopf zwei Blätter übereinander."
+},
+{
+"id": 338,
+"k": 3,
+"p": 31,
+"de": "Arne merkte nichts davon."
+},
+{
+"id": 339,
+"k": 3,
+"p": 31,
+"de": "Er suchte in der Manteltasche und schob ihr ein gefaltetes Schreiben über den Schalter, damit sie wisse, worum es gehe."
+},
+{
+"id": 340,
+"k": 3,
+"p": 32,
+"de": "An Levke Brodersen und Arne Brodersen"
+},
+{
+"id": 341,
+"k": 3,
+"p": 32,
+"de": "Das Dach der alten Bootshalle übersteht keinen weiteren Winter."
+},
+{
+"id": 342,
+"k": 3,
+"p": 32,
+"de": "Es muss repariert oder die Halle muss abgerissen werden."
+},
+{
+"id": 343,
+"k": 3,
+"p": 32,
+"de": "Da die Halle Ihnen beiden gehört, benötigen wir bis Ende Februar eine Antwort, die Sie beide unterschrieben haben."
+},
+{
+"id": 344,
+"k": 3,
+"p": 32,
+"de": "Bitte sprechen Sie sich vorher kurz untereinander ab."
+},
+{
+"id": 345,
+"k": 3,
+"p": 33,
+"de": "Meine Schwester hat denselben Brief bekommen, Ende November."
+},
+{
+"id": 346,
+"k": 3,
+"p": 33,
+"de": "Wir reden nicht miteinander."
+},
+{
+"id": 347,
+"k": 3,
+"p": 33,
+"de": "Seit neunzehn Jahren."
+},
+{
+"id": 348,
+"k": 3,
+"p": 33,
+"de": "Ich bin damals gegangen, eine Woche vor einem Stapellauf, und habe ihr nicht gesagt, dass ich die Werft nicht will."
+},
+{
+"id": 349,
+"k": 3,
+"p": 33,
+"de": "Sie hat mir dann geschrieben."
+},
+{
+"id": 350,
+"k": 3,
+"p": 33,
+"de": "Zwei Wörter."
+},
+{
+"id": 351,
+"k": 3,
+"p": 34,
+"de": "Welche?"
+},
+{
+"id": 352,
+"k": 3,
+"p": 35,
+"de": "„Bleib dort.“"
+},
+{
+"id": 353,
+"k": 3,
+"p": 35,
+"de": "Und das habe ich gemacht."
+},
+{
+"id": 354,
+"k": 3,
+"p": 36,
+"de": "Viktoria überlegte."
+},
+{
+"id": 355,
+"k": 3,
+"p": 36,
+"de": "An ihrer Tür stand: „Was Sie mir sagen, bleibt hier.“"
+},
+{
+"id": 356,
+"k": 3,
+"p": 36,
+"de": "Sie durfte ihm also nicht verraten, wer drei Tage zuvor auf demselben Stuhl gesessen hatte."
+},
+{
+"id": 357,
+"k": 3,
+"p": 36,
+"de": "Der Anstand verlangte aber, dass sie einen der beiden Aufträge ablehnte."
+},
+{
+"id": 358,
+"k": 3,
+"p": 36,
+"de": "Die Absage stand schon da, klein, am unteren Rand der Notizen."
+},
+{
+"id": 359,
+"k": 3,
+"p": 37,
+"de": "Ich fürchte, ich bin dafür nicht die Richtige."
+},
+{
+"id": 360,
+"k": 3,
+"p": 37,
+"de": "Bitte fragen Sie mich nicht nach dem Grund."
+},
+{
+"id": 361,
+"k": 3,
+"p": 37,
+"de": "Gern nenne ich Ihnen jemanden auf dem Festland, der Ihnen helfen kann."
+},
+{
+"id": 362,
+"k": 3,
+"p": 38,
+"de": "Arne sah sie an."
+},
+{
+"id": 363,
+"k": 3,
+"p": 38,
+"de": "Er hatte denselben Blick wie die Frau vom Montag."
+},
+{
+"id": 364,
+"k": 3,
+"p": 38,
+"de": "Viktoria legte die Hand über den unteren Rand des Blattes und griff nach dem Stift."
+},
+{
+"id": 365,
+"k": 3,
+"p": 39,
+"de": "Also gut."
+},
+{
+"id": 366,
+"k": 3,
+"p": 39,
+"de": "Wie fangen wir an?"
+},
+{
+"id": 367,
+"k": 4,
+"p": 0,
+"de": "Mitte Dezember blieb die Fähre zweimal wegen Sturm im Hafen, und auf Fehroog wurde es noch stiller als sonst."
+},
+{
+"id": 368,
+"k": 4,
+"p": 0,
+"de": "In Viktorias Schreibstube lagen seit einer Woche zwei Aufträge, um die sie einen Bogen machte."
+},
+{
+"id": 369,
+"k": 4,
+"p": 0,
+"de": "Umso mehr freute sie sich über eine Kundin, die nur eine Kleinigkeit wollte."
+},
+{
+"id": 370,
+"k": 4,
+"p": 1,
+"de": "9.32 Uhr"
+},
+{
+"id": 371,
+"k": 4,
+"p": 1,
+"de": "Guten Morgen!"
+},
+{
+"id": 372,
+"k": 4,
+"p": 1,
+"de": "Drucken Sie auch?"
+},
+{
+"id": 373,
+"k": 4,
+"p": 1,
+"de": "Ich habe etwas sehr Schönes bekommen und möchte es schön groß."
+},
+{
+"id": 374,
+"k": 4,
+"p": 2,
+"de": "9.35 Uhr"
+},
+{
+"id": 375,
+"k": 4,
+"p": 2,
+"de": "Guten Morgen."
+},
+{
+"id": 376,
+"k": 4,
+"p": 2,
+"de": "Ich drucke auch."
+},
+{
+"id": 377,
+"k": 4,
+"p": 2,
+"de": "Was ist es denn?"
+},
+{
+"id": 378,
+"k": 4,
+"p": 3,
+"de": "9.36 Uhr"
+},
+{
+"id": 379,
+"k": 4,
+"p": 3,
+"de": "Ein Zeugnis."
+},
+{
+"id": 380,
+"k": 4,
+"p": 3,
+"de": "Den Rahmen habe ich schon."
+},
+{
+"id": 381,
+"k": 4,
+"p": 4,
+"de": "9.37 Uhr"
+},
+{
+"id": 382,
+"k": 4,
+"p": 4,
+"de": "Dann bringen Sie beides mit."
+},
+{
+"id": 383,
+"k": 4,
+"p": 5,
+"de": "9.37 Uhr"
+},
+{
+"id": 384,
+"k": 4,
+"p": 5,
+"de": "Den Nagel auch?"
+},
+{
+"id": 385,
+"k": 4,
+"p": 6,
+"de": "Eine Stunde später stand sie da, in weißer Kochjacke, einen leeren Bilderrahmen unter dem Arm."
+},
+{
+"id": 386,
+"k": 4,
+"p": 6,
+"de": "Rahel Lüders war dreiunddreißig und kochte seit Oktober aushilfsweise in der Pension Windfang."
+},
+{
+"id": 387,
+"k": 4,
+"p": 6,
+"de": "Für das Frühjahr suchte sie eine feste Stelle, am liebsten als Küchenchefin."
+},
+{
+"id": 388,
+"k": 4,
+"p": 6,
+"de": "Das Zeugnis legte sie so vorsichtig auf den Schalter wie einen Fisch, der noch lebt."
+},
+{
+"id": 389,
+"k": 4,
+"p": 7,
+"de": "Frau Rahel Lüders war drei Jahre lang als Köchin in unserem Haus tätig."
+},
+{
+"id": 390,
+"k": 4,
+"p": 7,
+"de": "Frau Lüders war stets bemüht, den Anforderungen gerecht zu werden."
+},
+{
+"id": 391,
+"k": 4,
+"p": 7,
+"de": "Ihr geselliges Wesen trug zur Verbesserung des Betriebsklimas bei."
+},
+{
+"id": 392,
+"k": 4,
+"p": 7,
+"de": "Wir wünschen ihr für die Zukunft alles Gute."
+},
+{
+"id": 393,
+"k": 4,
+"p": 8,
+"de": "„Stets“!"
+},
+{
+"id": 394,
+"k": 4,
+"p": 8,
+"de": "Das hat noch nie jemand über mich geschrieben."
+},
+{
+"id": 395,
+"k": 4,
+"p": 8,
+"de": "Meine Mutter hat es schon viermal am Telefon gehört."
+},
+{
+"id": 396,
+"k": 4,
+"p": 9,
+"de": "Viktoria las die zweite Zeile und dann die dritte."
+},
+{
+"id": 397,
+"k": 4,
+"p": 9,
+"de": "In der Zeitung hatte sie einmal eine ganze Seite über solche Sätze betreut."
+},
+{
+"id": 398,
+"k": 4,
+"p": 9,
+"de": "Sie wusste, wie manche Leute sie lasen: „bemüht“ als gewollt und nicht gekonnt, „gesellig“ als jemand, der lieber redet als arbeitet."
+},
+{
+"id": 399,
+"k": 4,
+"p": 9,
+"de": "Sie wusste aber auch, dass nicht jeder, der so etwas schreibt, es so meint."
+},
+{
+"id": 400,
+"k": 4,
+"p": 10,
+"de": "Darf ich fragen, wie Sie auseinandergegangen sind, Ihr Chef und Sie?"
+},
+{
+"id": 401,
+"k": 4,
+"p": 11,
+"de": "Er hat geweint."
+},
+{
+"id": 402,
+"k": 4,
+"p": 11,
+"de": "Beim Zwiebelschneiden, angeblich."
+},
+{
+"id": 403,
+"k": 4,
+"p": 11,
+"de": "Zum Abschied hat er mir sein bestes Messer geschenkt."
+},
+{
+"id": 404,
+"k": 4,
+"p": 11,
+"de": "Warten Sie, dieser Zettel lag dabei."
+},
+{
+"id": 405,
+"k": 4,
+"p": 12,
+"de": "Liebe Rahel, hier ist dein Zeugnis."
+},
+{
+"id": 406,
+"k": 4,
+"p": 12,
+"de": "Ich schreibe das immer so, weil es nett klingt."
+},
+{
+"id": 407,
+"k": 4,
+"p": 12,
+"de": "Das Messer bitte nie in die Spülmaschine."
+},
+{
+"id": 408,
+"k": 4,
+"p": 12,
+"de": "Es ist mein bestes, und du bist die Einzige, die damit umgehen kann."
+},
+{
+"id": 409,
+"k": 4,
+"p": 12,
+"de": "Komm zurück, wenn sie auf deiner Insel keinen Geschmack haben."
+},
+{
+"id": 410,
+"k": 4,
+"p": 12,
+"de": "Dein Küchenchef (immer noch)"
+},
+{
+"id": 411,
+"k": 4,
+"p": 13,
+"de": "Viktoria legte beide Blätter nebeneinander."
+},
+{
+"id": 412,
+"k": 4,
+"p": 13,
+"de": "Sie stammten von derselben Person, und man hätte schwören können, dass es zwei waren."
+},
+{
+"id": 413,
+"k": 4,
+"p": 13,
+"de": "Rahel hielt inzwischen den leeren Rahmen gegen das Licht und prüfte, ob er gerade war."
+},
+{
+"id": 414,
+"k": 4,
+"p": 14,
+"de": "Ein bisschen größer als normal, geht das?"
+},
+{
+"id": 415,
+"k": 4,
+"p": 14,
+"de": "Damit man es auch von der Tür aus sieht."
+},
+{
+"id": 416,
+"k": 4,
+"p": 15,
+"de": "Viktoria nahm die Brille ab, putzte sie und setzte sie wieder auf."
+},
+{
+"id": 417,
+"k": 4,
+"p": 15,
+"de": "Das dauerte ungewöhnlich lange."
+},
+{
+"id": 418,
+"k": 4,
+"p": 16,
+"de": "Bevor ich drucke, muss ich Ihnen etwas sagen."
+},
+{
+"id": 419,
+"k": 4,
+"p": 16,
+"de": "Was Ihr Chef gemeint hat, weiß ich nicht."
+},
+{
+"id": 420,
+"k": 4,
+"p": 16,
+"de": "Ich kann Ihnen nur sagen, wie es ankommen könnte."
+},
+{
+"id": 421,
+"k": 4,
+"p": 16,
+"de": "Manche Personalabteilungen könnten das als Kritik lesen."
+},
+{
+"id": 422,
+"k": 4,
+"p": 17,
+"de": "Als Kritik?"
+},
+{
+"id": 423,
+"k": 4,
+"p": 17,
+"de": "Wo denn?"
+},
+{
+"id": 424,
+"k": 4,
+"p": 17,
+"de": "Da steht doch: bemüht."
+},
+{
+"id": 425,
+"k": 4,
+"p": 17,
+"de": "Stets!"
+},
+{
+"id": 426,
+"k": 4,
+"p": 18,
+"de": "Eben das."
+},
+{
+"id": 427,
+"k": 4,
+"p": 18,
+"de": "„Stets bemüht“ ließe sich so verstehen, dass Sie es versucht haben und es nicht geklappt hat."
+},
+{
+"id": 428,
+"k": 4,
+"p": 18,
+"de": "Es muss nicht so gemeint sein."
+},
+{
+"id": 429,
+"k": 4,
+"p": 18,
+"de": "Viele lesen es trotzdem so."
+},
+{
+"id": 430,
+"k": 4,
+"p": 19,
+"de": "Und „gesellig“?"
+},
+{
+"id": 431,
+"k": 4,
+"p": 20,
+"de": "Könnte heißen, dass man Sie nett findet."
+},
+{
+"id": 432,
+"k": 4,
+"p": 20,
+"de": "Es könnte auch heißen, dass Sie viel plaudern."
+},
+{
+"id": 433,
+"k": 4,
+"p": 21,
+"de": "Rahel stellte den Rahmen auf den Boden."
+},
+{
+"id": 434,
+"k": 4,
+"p": 21,
+"de": "Sie sagte nichts, sie sah nur auf ihre Hände, an denen mehrere kleine helle Narben waren, wie bei allen, die lange in Küchen arbeiten."
+},
+{
+"id": 435,
+"k": 4,
+"p": 21,
+"de": "Dann nahm sie ihr Handy und ging hinaus in den Wind."
+},
+{
+"id": 436,
+"k": 4,
+"p": 21,
+"de": "Durch das Fenster sah Viktoria sie auf und ab gehen, erst schnell, dann langsamer."
+},
+{
+"id": 437,
+"k": 4,
+"p": 21,
+"de": "Einmal hielt Rahel das Telefon weit vom Ohr weg."
+},
+{
+"id": 438,
+"k": 4,
+"p": 22,
+"de": "11.24 Uhr"
+},
+{
+"id": 439,
+"k": 4,
+"p": 22,
+"de": "Ich bin noch draußen, mein Akku ist kalt, ich schreibe lieber."
+},
+{
+"id": 440,
+"k": 4,
+"p": 22,
+"de": "Er ist entsetzt."
+},
+{
+"id": 441,
+"k": 4,
+"p": 22,
+"de": "Er hat die Sätze aus einem uralten Zeugnis abgeschrieben, weil sie so schön höflich waren."
+},
+{
+"id": 442,
+"k": 4,
+"p": 22,
+"de": "Jetzt schämt er sich und will wissen, wie vielen er das schon geschrieben hat."
+},
+{
+"id": 443,
+"k": 4,
+"p": 22,
+"de": "Ich glaube, er zählt gerade."
+},
+{
+"id": 444,
+"k": 4,
+"p": 23,
+"de": "11.26 Uhr"
+},
+{
+"id": 445,
+"k": 4,
+"p": 23,
+"de": "Kommen Sie herein, bevor Sie festfrieren."
+},
+{
+"id": 446,
+"k": 4,
+"p": 23,
+"de": "Wir machen ihm einen Vorschlag."
+},
+{
+"id": 447,
+"k": 4,
+"p": 23,
+"de": "Was haben Sie dort eigentlich gemacht, drei Jahre lang?"
+},
+{
+"id": 448,
+"k": 4,
+"p": 24,
+"de": "11.26 Uhr"
+},
+{
+"id": 449,
+"k": 4,
+"p": 24,
+"de": "Alles."
+},
+{
+"id": 450,
+"k": 4,
+"p": 25,
+"de": "11.27 Uhr"
+},
+{
+"id": 451,
+"k": 4,
+"p": 25,
+"de": "Das glaube ich sofort."
+},
+{
+"id": 452,
+"k": 4,
+"p": 25,
+"de": "Aber das kann niemand überprüfen."
+},
+{
+"id": 453,
+"k": 4,
+"p": 26,
+"de": "Rahel wärmte sich am Ofen und zählte auf: wie viele Gäste, wie viele Leute, welche Suppe."
+},
+{
+"id": 454,
+"k": 4,
+"p": 26,
+"de": "Viktoria schrieb mit und strich jedes Wort, das auch in einem anderen Zeugnis hätte stehen können."
+},
+{
+"id": 455,
+"k": 4,
+"p": 26,
+"de": "Um zwei ging der Text per E-Mail aufs Festland, um halb drei kam er mit Unterschrift zurück."
+},
+{
+"id": 456,
+"k": 4,
+"p": 27,
+"de": "Frau Lüders hat drei Jahre lang die warme Küche für bis zu neunzig Gäste am Abend geleitet."
+},
+{
+"id": 457,
+"k": 4,
+"p": 27,
+"de": "Sie hat die Speisekarte alle vier Wochen neu geplant und die Dienstpläne für sechs Personen geschrieben."
+},
+{
+"id": 458,
+"k": 4,
+"p": 27,
+"de": "Zwei Auszubildende hat sie angeleitet; beide haben ihre Prüfung bestanden."
+},
+{
+"id": 459,
+"k": 4,
+"p": 27,
+"de": "Ihre Fischsuppe steht noch heute auf unserer Karte, unter ihrem Namen."
+},
+{
+"id": 460,
+"k": 4,
+"p": 27,
+"de": "Ich würde sie jederzeit wieder einstellen."
+},
+{
+"id": 461,
+"k": 4,
+"p": 28,
+"de": "Den letzten Satz hatte der Küchenchef selbst hinzugefügt."
+},
+{
+"id": 462,
+"k": 4,
+"p": 28,
+"de": "Viktoria hätte ihn vermutlich gestrichen, weil er so schmucklos war."
+},
+{
+"id": 463,
+"k": 4,
+"p": 28,
+"de": "Rahel las ihn dreimal."
+},
+{
+"id": 464,
+"k": 4,
+"p": 29,
+"de": "Das andere war schöner."
+},
+{
+"id": 465,
+"k": 4,
+"p": 29,
+"de": "Aber hier komme ich drin vor."
+},
+{
+"id": 466,
+"k": 4,
+"p": 30,
+"de": "Sie rahmte das neue Zeugnis nicht ein; das brauchte sie jetzt für ihre Bewerbungen."
+},
+{
+"id": 467,
+"k": 4,
+"p": 30,
+"de": "In den Rahmen kam der Zettel mit dem Messer."
+},
+{
+"id": 468,
+"k": 4,
+"p": 31,
+"de": "an der Tür"
+},
+{
+"id": 469,
+"k": 4,
+"p": 31,
+"de": "Komisch."
+},
+{
+"id": 470,
+"k": 4,
+"p": 31,
+"de": "Alle Wörter waren freundlich, und zusammen waren sie gemein."
+},
+{
+"id": 471,
+"k": 4,
+"p": 32,
+"de": "Viktoria lächelte, bis die Tür zu war."
+},
+{
+"id": 472,
+"k": 4,
+"p": 32,
+"de": "Am Abend kam noch eine Nachricht."
+},
+{
+"id": 473,
+"k": 4,
+"p": 33,
+"de": "19.05 Uhr"
+},
+{
+"id": 474,
+"k": 4,
+"p": 33,
+"de": "Er ist fertig mit Zählen."
+},
+{
+"id": 475,
+"k": 4,
+"p": 33,
+"de": "Es waren elf."
+},
+{
+"id": 476,
+"k": 4,
+"p": 33,
+"de": "Er ruft sie morgen alle an."
+},
+{
+"id": 477,
+"k": 4,
+"p": 34,
+"de": "Viktoria legte das Handy weg und sah auf die Schublade unter dem Schalter, in der zwei Umschläge lagen, einer für Levke, einer für Arne, beide noch leer."
+},
+{
+"id": 478,
+"k": 4,
+"p": 34,
+"de": "Sie fragte sich, ob es auch umgekehrt ging: ob man lauter ehrliche Wörter nehmen und daraus etwas Unehrliches bauen konnte."
+},
+{
+"id": 479,
+"k": 4,
+"p": 34,
+"de": "Dann machte sie das Licht aus."
+},
+{
+"id": 480,
+"k": 5,
+"p": 0,
+"de": "Zwischen Weihnachten und Neujahr gehörte Fehroog sich selbst."
+},
+{
+"id": 481,
+"k": 5,
+"p": 0,
+"de": "Die Gäste waren fort, und in der Schreibstube brannte abends lange Licht."
+},
+{
+"id": 482,
+"k": 5,
+"p": 0,
+"de": "Viktoria schrieb zwei Briefe zugleich: einen von Levke an Arne, einen von Arne an Levke."
+},
+{
+"id": 483,
+"k": 5,
+"p": 0,
+"de": "Die Geschwister sprachen seit neunzehn Jahren nicht miteinander."
+},
+{
+"id": 484,
+"k": 5,
+"p": 0,
+"de": "Dass beide bei ihr gewesen waren, hatte sie keinem von ihnen gesagt."
+},
+{
+"id": 485,
+"k": 5,
+"p": 1,
+"de": "Levkes Brief war nach zwanzig Minuten fertig, inklusive Tee; die Frist hatte Levke telefonisch nachgereicht."
+},
+{
+"id": 486,
+"k": 5,
+"p": 2,
+"de": "Arne,"
+},
+{
+"id": 487,
+"k": 5,
+"p": 2,
+"de": "das Dach der Halle übersteht keinen weiteren Winter."
+},
+{
+"id": 488,
+"k": 5,
+"p": 2,
+"de": "Die Dachdeckerei braucht bis Ende Februar eine Antwort von uns beiden."
+},
+{
+"id": 489,
+"k": 5,
+"p": 2,
+"de": "Ich habe eine Frage: abreißen oder reparieren?"
+},
+{
+"id": 490,
+"k": 5,
+"p": 2,
+"de": "Levke"
+},
+{
+"id": 491,
+"k": 5,
+"p": 3,
+"de": "Sonntag, 10.04 Uhr"
+},
+{
+"id": 492,
+"k": 5,
+"p": 3,
+"de": "Ist er fertig?"
+},
+{
+"id": 493,
+"k": 5,
+"p": 4,
+"de": "Sonntag, 10.05 Uhr"
+},
+{
+"id": 494,
+"k": 5,
+"p": 4,
+"de": "Seit gestern."
+},
+{
+"id": 495,
+"k": 5,
+"p": 4,
+"de": "Sie müssten ihn nur noch lesen und unterschreiben."
+},
+{
+"id": 496,
+"k": 5,
+"p": 4,
+"de": "Es sind vier Zeilen."
+},
+{
+"id": 497,
+"k": 5,
+"p": 5,
+"de": "Sonntag, 10.05 Uhr"
+},
+{
+"id": 498,
+"k": 5,
+"p": 5,
+"de": "Ist er freundlich?"
+},
+{
+"id": 499,
+"k": 5,
+"p": 6,
+"de": "Sonntag, 10.06 Uhr"
+},
+{
+"id": 500,
+"k": 5,
+"p": 6,
+"de": "Nein."
+},
+{
+"id": 501,
+"k": 5,
+"p": 7,
+"de": "Sonntag, 10.06 Uhr"
+},
+{
+"id": 502,
+"k": 5,
+"p": 7,
+"de": "Gut."
+},
+{
+"id": 503,
+"k": 5,
+"p": 7,
+"de": "Ich komme am Mittwoch."
+},
+{
+"id": 504,
+"k": 5,
+"p": 8,
+"de": "An Arnes Brief saß sie dagegen schon den vierten Abend."
+},
+{
+"id": 505,
+"k": 5,
+"p": 8,
+"de": "Er sollte nur sagen, dass er gern helfen würde."
+},
+{
+"id": 506,
+"k": 5,
+"p": 8,
+"de": "Unter ihren Händen wurde er schön, dann sehr schön, und noch immer fehlte ihm der Schluss."
+},
+{
+"id": 507,
+"k": 5,
+"p": 9,
+"de": "17.02 Uhr"
+},
+{
+"id": 508,
+"k": 5,
+"p": 9,
+"de": "Guten Abend, Herr Brodersen."
+},
+{
+"id": 509,
+"k": 5,
+"p": 9,
+"de": "Ihr Brief ist fast fertig."
+},
+{
+"id": 510,
+"k": 5,
+"p": 9,
+"de": "Haben Sie einen Wunsch für den letzten Satz?"
+},
+{
+"id": 511,
+"k": 5,
+"p": 10,
+"de": "17.31 Uhr"
+},
+{
+"id": 512,
+"k": 5,
+"p": 10,
+"de": "Mir fällt keiner ein."
+},
+{
+"id": 513,
+"k": 5,
+"p": 10,
+"de": "Bitte nichts Rührendes."
+},
+{
+"id": 514,
+"k": 5,
+"p": 10,
+"de": "Sie merkt so was sofort."
+},
+{
+"id": 515,
+"k": 5,
+"p": 11,
+"de": "17.32 Uhr"
+},
+{
+"id": 516,
+"k": 5,
+"p": 11,
+"de": "Natürlich."
+},
+{
+"id": 517,
+"k": 5,
+"p": 12,
+"de": "Levke,"
+},
+{
+"id": 518,
+"k": 5,
+"p": 12,
+"de": "neunzehn Jahre sind eine lange Zeit, um nach einem Anfang zu suchen."
+},
+{
+"id": 519,
+"k": 5,
+"p": 12,
+"de": "Ich habe viele gefunden und keinen davon abgeschickt."
+},
+{
+"id": 520,
+"k": 5,
+"p": 12,
+"de": "Ich will dir nichts erklären und dich um nichts bitten."
+},
+{
+"id": 521,
+"k": 5,
+"p": 12,
+"de": "Aber wenn es um das Dach geht, möchte ich helfen, mit Geld, mit meinen Händen oder mit beidem."
+},
+{
+"id": 522,
+"k": 5,
+"p": 12,
+"de": "Sag mir, wann ich kommen soll, oder sag mir, dass ich nicht kommen soll."
+},
+{
+"id": 523,
+"k": 5,
+"p": 12,
+"de": "Ich denke oft an die Halle."
+},
+{
+"id": 524,
+"k": 5,
+"p": 13,
+"de": "Danach kam nichts mehr."
+},
+{
+"id": 525,
+"k": 5,
+"p": 13,
+"de": "Der Brief stand da wie jemand, der an der Tür noch etwas sagen will."
+},
+{
+"id": 526,
+"k": 5,
+"p": 13,
+"de": "Viktoria las ihn laut, sie las ihn leise, und die ganze Zeit wusste sie, wie er aufhören musste."
+},
+{
+"id": 527,
+"k": 5,
+"p": 13,
+"de": "Sie wusste es seit einem Montag Anfang Dezember, seit Levke zum Fenster geschaut und von ihrem Vater erzählt hatte."
+},
+{
+"id": 528,
+"k": 5,
+"p": 14,
+"de": "Natürlich ging das nicht."
+},
+{
+"id": 529,
+"k": 5,
+"p": 14,
+"de": "Darüber musste man gar nicht nachdenken."
+},
+{
+"id": 530,
+"k": 5,
+"p": 14,
+"de": "Sie dachte darüber nach, und weil sie gründlich war, schriftlich."
+},
+{
+"id": 531,
+"k": 5,
+"p": 15,
+"de": "Erstens tue ich im Grunde nichts anderes als übersetzen: aus dem Schweigen ins Deutsche."
+},
+{
+"id": 532,
+"k": 5,
+"p": 15,
+"de": "Zweitens ist es der Satz eines Vaters, und der Vater hatte zwei Kinder."
+},
+{
+"id": 533,
+"k": 5,
+"p": 15,
+"de": "So betrachtet bekommt Arne nur, was ihm längst hätte gehören müssen."
+},
+{
+"id": 534,
+"k": 5,
+"p": 15,
+"de": "Drittens hat Levke lediglich verlangt, dass ich ihn nicht aufschreibe."
+},
+{
+"id": 535,
+"k": 5,
+"p": 15,
+"de": "Ich habe ihn nicht aufgeschrieben."
+},
+{
+"id": 536,
+"k": 5,
+"p": 15,
+"de": "Ich habe ihn behalten."
+},
+{
+"id": 537,
+"k": 5,
+"p": 15,
+"de": "Viertens ist er schön."
+},
+{
+"id": 538,
+"k": 5,
+"p": 16,
+"de": "Ihr Handy leuchtete auf."
+},
+{
+"id": 539,
+"k": 5,
+"p": 16,
+"de": "Nermin aus dem Inselbüro hatte offenbar denselben Schlaf wie sie, nämlich keinen."
+},
+{
+"id": 540,
+"k": 5,
+"p": 17,
+"de": "0.41 Uhr"
+},
+{
+"id": 541,
+"k": 5,
+"p": 17,
+"de": "Bei dir brennt noch Licht."
+},
+{
+"id": 542,
+"k": 5,
+"p": 17,
+"de": "Arbeitest du?"
+},
+{
+"id": 543,
+"k": 5,
+"p": 18,
+"de": "0.43 Uhr"
+},
+{
+"id": 544,
+"k": 5,
+"p": 18,
+"de": "Ich übersetze."
+},
+{
+"id": 545,
+"k": 5,
+"p": 19,
+"de": "0.43 Uhr"
+},
+{
+"id": 546,
+"k": 5,
+"p": 19,
+"de": "Aus welcher Sprache?"
+},
+{
+"id": 547,
+"k": 5,
+"p": 20,
+"de": "Viktoria tippte eine Antwort, las sie und löschte sie wieder."
+},
+{
+"id": 548,
+"k": 5,
+"p": 21,
+"de": "0.52 Uhr"
+},
+{
+"id": 549,
+"k": 5,
+"p": 21,
+"de": "Auch gut."
+},
+{
+"id": 550,
+"k": 5,
+"p": 21,
+"de": "Morgen bringe ich dir Holz vorbei."
+},
+{
+"id": 551,
+"k": 5,
+"p": 21,
+"de": "Und Suppe, denn vom Übersetzen wird man nicht satt."
+},
+{
+"id": 552,
+"k": 5,
+"p": 22,
+"de": "Viktoria legte das Handy weg."
+},
+{
+"id": 553,
+"k": 5,
+"p": 22,
+"de": "Dann strich sie einen Grund nach dem anderen durch, zerknüllte den Umschlag und warf ihn in den Ofen."
+},
+{
+"id": 554,
+"k": 5,
+"p": 23,
+"de": "Um halb zwei Uhr nachts schrieb sie weiter, ohne einmal abzusetzen."
+},
+{
+"id": 555,
+"k": 5,
+"p": 24,
+"de": "Ich denke oft an die Halle."
+},
+{
+"id": 556,
+"k": 5,
+"p": 24,
+"de": "Das Tor klemmt nur."
+},
+{
+"id": 557,
+"k": 5,
+"p": 24,
+"de": "Zu ist es nicht."
+},
+{
+"id": 558,
+"k": 5,
+"p": 24,
+"de": "Arne"
+},
+{
+"id": 559,
+"k": 5,
+"p": 25,
+"de": "Sie lehnte sich zurück."
+},
+{
+"id": 560,
+"k": 5,
+"p": 25,
+"de": "Es war vollkommen, und niemand war da, dem sie es hätte zeigen können."
+},
+{
+"id": 561,
+"k": 5,
+"p": 25,
+"de": "Einen Augenblick lang bedauerte sie das."
+},
+{
+"id": 562,
+"k": 5,
+"p": 26,
+"de": "Für die Reinschrift brauchte sie das gute Papier."
+},
+{
+"id": 563,
+"k": 5,
+"p": 26,
+"de": "Es lag in der Schublade, und die klemmte."
+},
+{
+"id": 564,
+"k": 5,
+"p": 26,
+"de": "Diesmal zog Viktoria zu fest."
+},
+{
+"id": 565,
+"k": 5,
+"p": 26,
+"de": "Das ganze Fach kam ihr entgegen, Gummibänder, Umschläge, Büroklammern, und zuletzt segelte ein einzelnes Blatt auf den Boden."
+},
+{
+"id": 566,
+"k": 5,
+"p": 26,
+"de": "Sie erkannte es sofort."
+},
+{
+"id": 567,
+"k": 5,
+"p": 27,
+"de": "Liebe Magda,"
+},
+{
+"id": 568,
+"k": 5,
+"p": 27,
+"de": "ich hätte damals etwas sagen müssen, und"
+},
+{
+"id": 569,
+"k": 5,
+"p": 28,
+"de": "Weiter ging es nicht."
+},
+{
+"id": 570,
+"k": 5,
+"p": 28,
+"de": "Magda war ihre Kollegin in der Redaktion gewesen, neun Jahre lang, Schreibtisch an Schreibtisch."
+},
+{
+"id": 571,
+"k": 5,
+"p": 28,
+"de": "Viktoria stand mit dem Blatt in der Hand da und betrachtete das kleine „und“, hinter dem so viel Platz war."
+},
+{
+"id": 572,
+"k": 5,
+"p": 28,
+"de": "Dann legte sie es zurück, ganz nach unten, und die Büroklammern darüber."
+},
+{
+"id": 573,
+"k": 5,
+"p": 29,
+"de": "Am Morgen ging der Umschlag mit Arnes Brief per Fähre aufs Festland, zur Unterschrift."
+},
+{
+"id": 574,
+"k": 5,
+"p": 29,
+"de": "Zwei Tage später, am Mittwoch, kam Levke, las ihren im Stehen und nickte bei jedem Satz einmal."
+},
+{
+"id": 575,
+"k": 5,
+"p": 30,
+"de": "Gut."
+},
+{
+"id": 576,
+"k": 5,
+"p": 30,
+"de": "Er wird sich ärgern, das darf er."
+},
+{
+"id": 577,
+"k": 5,
+"p": 30,
+"de": "Aber da ist nichts drin, was da nicht hingehört."
+},
+{
+"id": 578,
+"k": 5,
+"p": 31,
+"de": "Nein."
+},
+{
+"id": 579,
+"k": 5,
+"p": 32,
+"de": "Bei den schönen Sätzen weiß man ja nie, wer sie sagt."
+},
+{
+"id": 580,
+"k": 5,
+"p": 32,
+"de": "Und Sie?"
+},
+{
+"id": 581,
+"k": 5,
+"p": 32,
+"de": "Ist noch etwas?"
+},
+{
+"id": 582,
+"k": 5,
+"p": 32,
+"de": "Sie sehen müde aus."
+},
+{
+"id": 583,
+"k": 5,
+"p": 33,
+"de": "Nein, nichts."
+},
+{
+"id": 584,
+"k": 5,
+"p": 33,
+"de": "Die Feiertage."
+},
+{
+"id": 585,
+"k": 5,
+"p": 34,
+"de": "Levke unterschrieb, steckte das Blatt in den Umschlag und trug ihn selbst zum Anleger."
+},
+{
+"id": 586,
+"k": 5,
+"p": 34,
+"de": "Viktoria sah ihr nach."
+},
+{
+"id": 587,
+"k": 5,
+"p": 34,
+"de": "Sie hätte rufen können."
+},
+{
+"id": 588,
+"k": 5,
+"p": 34,
+"de": "Bis zum Ende des Weges hätte Levke sie noch gehört."
+},
+{
+"id": 589,
+"k": 5,
+"p": 35,
+"de": "Am dritten Januar klingelte das Telefon."
+},
+{
+"id": 590,
+"k": 5,
+"p": 35,
+"de": "Arne hatte die Reinschrift vor sich, man hörte das Papier."
+},
+{
+"id": 591,
+"k": 5,
+"p": 36,
+"de": "Den Anfang habe ich dreimal gelesen."
+},
+{
+"id": 592,
+"k": 5,
+"p": 36,
+"de": "Neunzehn Jahre, und dann das mit den Händen."
+},
+{
+"id": 593,
+"k": 5,
+"p": 36,
+"de": "So würde ich es sagen, wenn ich so etwas sagen könnte."
+},
+{
+"id": 594,
+"k": 5,
+"p": 37,
+"de": "Das freut mich."
+},
+{
+"id": 595,
+"k": 5,
+"p": 37,
+"de": "Dann passt alles?"
+},
+{
+"id": 596,
+"k": 5,
+"p": 38,
+"de": "Fast."
+},
+{
+"id": 597,
+"k": 5,
+"p": 38,
+"de": "Woher haben Sie das mit dem Tor?"
+},
+{
+"id": 598,
+"k": 5,
+"p": 38,
+"de": "Das ist gut."
+},
+{
+"id": 599,
+"k": 5,
+"p": 38,
+"de": "Das ist nur nicht von mir."
+},
+{
+"id": 600,
+"k": 5,
+"p": 39,
+"de": "Das fiel mir so ein."
+},
+{
+"id": 601,
+"k": 5,
+"p": 40,
+"de": "Die Pause, die nun folgte, war so lang, dass Viktoria ihren eigenen Ofen hörte."
+},
+{
+"id": 602,
+"k": 5,
+"p": 40,
+"de": "Er konnte jetzt nachfragen."
+},
+{
+"id": 603,
+"k": 5,
+"p": 40,
+"de": "Sie wünschte es sich beinahe."
+},
+{
+"id": 604,
+"k": 5,
+"p": 41,
+"de": "Ich hätte so etwas gern selbst gesagt."
+},
+{
+"id": 605,
+"k": 5,
+"p": 41,
+"de": "Na ja."
+},
+{
+"id": 606,
+"k": 5,
+"p": 41,
+"de": "Jetzt sage ich es eben."
+},
+{
+"id": 607,
+"k": 5,
+"p": 42,
+"de": "Dann hörte sie ein leises Kratzen, einmal kurz, einmal lang."
+},
+{
+"id": 608,
+"k": 5,
+"p": 42,
+"de": "Er unterschrieb."
+},
+{
+"id": 609,
+"k": 6,
+"p": 0,
+"de": "Am letzten Freitag im Januar ging Hauke Tedsen von Bord."
+},
+{
+"id": 610,
+"k": 6,
+"p": 0,
+"de": "Dreißig Jahre lang hatte er die „Undine“, die einzige Fähre von Fehroog, gesteuert, und jeden Morgen hatte er am Anleger eine Tafel beschrieben: Wind, Abfahrt, und in der letzten Zeile immer dasselbe: „Fragen: nein“."
+},
+{
+"id": 611,
+"k": 6,
+"p": 0,
+"de": "Nun sollte Viktoria, die in der Schreibstube Briefe für andere schrieb, eine Rede auf ihn halten."
+},
+{
+"id": 612,
+"k": 6,
+"p": 0,
+"de": "Das wusste die ganze Insel."
+},
+{
+"id": 613,
+"k": 6,
+"p": 0,
+"de": "Hauke erfuhr es am Montag davor."
+},
+{
+"id": 614,
+"k": 6,
+"p": 1,
+"de": "12.20 Uhr"
+},
+{
+"id": 615,
+"k": 6,
+"p": 1,
+"de": "Kein Fest."
+},
+{
+"id": 616,
+"k": 6,
+"p": 1,
+"de": "Kein Lob."
+},
+{
+"id": 617,
+"k": 6,
+"p": 1,
+"de": "Kein Gedicht."
+},
+{
+"id": 618,
+"k": 6,
+"p": 2,
+"de": "12.24 Uhr"
+},
+{
+"id": 619,
+"k": 6,
+"p": 2,
+"de": "Wiebke hat schon Stühle bestellt."
+},
+{
+"id": 620,
+"k": 6,
+"p": 3,
+"de": "12.25 Uhr"
+},
+{
+"id": 621,
+"k": 6,
+"p": 3,
+"de": "Wie viele?"
+},
+{
+"id": 622,
+"k": 6,
+"p": 4,
+"de": "12.25 Uhr"
+},
+{
+"id": 623,
+"k": 6,
+"p": 4,
+"de": "Hundertzwanzig."
+},
+{
+"id": 624,
+"k": 6,
+"p": 5,
+"de": "12.31 Uhr"
+},
+{
+"id": 625,
+"k": 6,
+"p": 5,
+"de": "Dann hoffe ich auf Sturm."
+},
+{
+"id": 626,
+"k": 6,
+"p": 6,
+"de": "12.33 Uhr"
+},
+{
+"id": 627,
+"k": 6,
+"p": 6,
+"de": "Darf ich wenigstens „danke“ sagen?"
+},
+{
+"id": 628,
+"k": 6,
+"p": 7,
+"de": "12.40 Uhr"
+},
+{
+"id": 629,
+"k": 6,
+"p": 7,
+"de": "Einmal."
+},
+{
+"id": 630,
+"k": 6,
+"p": 8,
+"de": "Viktoria war fast erleichtert."
+},
+{
+"id": 631,
+"k": 6,
+"p": 8,
+"de": "Ein Lob, das der Gelobte nicht hören will, ist leicht zu schreiben und kaum auszuhalten."
+},
+{
+"id": 632,
+"k": 6,
+"p": 8,
+"de": "Sie fragte also drei Tage lang herum, aber nicht, was Hauke Großes geleistet habe."
+},
+{
+"id": 633,
+"k": 6,
+"p": 8,
+"de": "Sie fragte, was er nie gesagt hatte."
+},
+{
+"id": 634,
+"k": 6,
+"p": 9,
+"de": "14.10 Uhr"
+},
+{
+"id": 635,
+"k": 6,
+"p": 9,
+"de": "Isst nachts Kuchen."
+},
+{
+"id": 636,
+"k": 6,
+"p": 10,
+"de": "14.11 Uhr"
+},
+{
+"id": 637,
+"k": 6,
+"p": 10,
+"de": "Wo denn?"
+},
+{
+"id": 638,
+"k": 6,
+"p": 11,
+"de": "14.12 Uhr"
+},
+{
+"id": 639,
+"k": 6,
+"p": 11,
+"de": "Bei mir."
+},
+{
+"id": 640,
+"k": 6,
+"p": 12,
+"de": "Folkert, dem der Inselladen gehörte, brauchte für dieselbe Frage länger."
+},
+{
+"id": 641,
+"k": 6,
+"p": 13,
+"de": "Ich sag nichts."
+},
+{
+"id": 642,
+"k": 6,
+"p": 13,
+"de": "Aber der hat 23 Winter lang auf Antje Nissen gewartet, wenn sie zu spät zur Fähre kam."
+},
+{
+"id": 643,
+"k": 6,
+"p": 13,
+"de": "Und mir hat er erzählt, das liegt am Motor."
+},
+{
+"id": 644,
+"k": 6,
+"p": 14,
+"de": "Hat sie das je gemerkt?"
+},
+{
+"id": 645,
+"k": 6,
+"p": 15,
+"de": "Sie hat immer gesagt: Was für ein unzuverlässiger Motor."
+},
+{
+"id": 646,
+"k": 6,
+"p": 16,
+"de": "Bis Donnerstag war der Block voll."
+},
+{
+"id": 647,
+"k": 6,
+"p": 16,
+"de": "Es las sich wie eine Liste von Vergehen."
+},
+{
+"id": 648,
+"k": 6,
+"p": 17,
+"de": "Motor (siehe Frau Nissen)."
+},
+{
+"id": 649,
+"k": 6,
+"p": 17,
+"de": "Beatriz aus der Pension stand in ihrer ersten Woche mit dem Koffer ihrer Gäste am Anleger, als die Fähre schon weg war."
+},
+{
+"id": 650,
+"k": 6,
+"p": 17,
+"de": "Er hat nicht geschimpft."
+},
+{
+"id": 651,
+"k": 6,
+"p": 17,
+"de": "Er hat ihr eine Uhr auf Papier gemalt."
+},
+{
+"id": 652,
+"k": 6,
+"p": 17,
+"de": "Elyas, damals noch Inselbote, hat Haukes Laune vor der ganzen Insel mit drei Tagen Regen verglichen."
+},
+{
+"id": 653,
+"k": 6,
+"p": 17,
+"de": "Hauke hat ihn danach als Decksmann eingestellt."
+},
+{
+"id": 654,
+"k": 6,
+"p": 17,
+"de": "Mag er die Insel?"
+},
+{
+"id": 655,
+"k": 6,
+"p": 17,
+"de": "Antwort, nach langem Nachdenken: „Ich fahre ja jedes Mal wieder hin.“"
+},
+{
+"id": 656,
+"k": 6,
+"p": 17,
+"de": "Beim Kuchen ist Wiebke unsere einzige Quelle."
+},
+{
+"id": 657,
+"k": 6,
+"p": 18,
+"de": "Freitag, 6.50 Uhr"
+},
+{
+"id": 658,
+"k": 6,
+"p": 18,
+"de": "Wind 3. Kein Sturm."
+},
+{
+"id": 659,
+"k": 6,
+"p": 19,
+"de": "Freitag, 6.58 Uhr"
+},
+{
+"id": 660,
+"k": 6,
+"p": 19,
+"de": "Das tut mir leid für dich."
+},
+{
+"id": 661,
+"k": 6,
+"p": 20,
+"de": "Freitag, 6.59 Uhr"
+},
+{
+"id": 662,
+"k": 6,
+"p": 20,
+"de": "Wie lang?"
+},
+{
+"id": 663,
+"k": 6,
+"p": 21,
+"de": "Freitag, 7.02 Uhr"
+},
+{
+"id": 664,
+"k": 6,
+"p": 21,
+"de": "Vier Minuten."
+},
+{
+"id": 665,
+"k": 6,
+"p": 22,
+"de": "Freitag, 7.02 Uhr"
+},
+{
+"id": 666,
+"k": 6,
+"p": 22,
+"de": "Drei."
+},
+{
+"id": 667,
+"k": 6,
+"p": 23,
+"de": "Um halb acht am Abend waren alle Stühle unter den Lampions besetzt, und Wiebke holte noch Bierkisten zum Sitzen."
+},
+{
+"id": 668,
+"k": 6,
+"p": 23,
+"de": "Hauke saß in der ersten Reihe, die Mütze auf den Knien, und sah aus wie ein Mann, der gleich sein Urteil hört."
+},
+{
+"id": 669,
+"k": 6,
+"p": 24,
+"de": "Viktoria trat ans Pult."
+},
+{
+"id": 670,
+"k": 6,
+"p": 24,
+"de": "Sie sagte nicht „Liebe Gäste“ und nicht „lieber Hauke“."
+},
+{
+"id": 671,
+"k": 6,
+"p": 24,
+"de": "Sie wartete, bis es still war, und dann noch zwei Sekunden länger."
+},
+{
+"id": 672,
+"k": 6,
+"p": 25,
+"de": "Er hat nicht gesagt, dass ich heute reden darf."
+},
+{
+"id": 673,
+"k": 6,
+"p": 25,
+"de": "Er hat nicht gesagt, dass er 23 Winter lang die Leinen noch einmal festgemacht hat, sobald am Ende des Weges ein grauer Hut auftauchte."
+},
+{
+"id": 674,
+"k": 6,
+"p": 25,
+"de": "Er hat nicht gesagt, dass es an der „Undine“ nie einen Motorschaden gab."
+},
+{
+"id": 675,
+"k": 6,
+"p": 25,
+"de": "Er hat nicht gesagt, dass es länger dauert, einer Neuen eine Uhr zu malen, als sie anzubrüllen, und dass er sich diese Zeit genommen hat."
+},
+{
+"id": 676,
+"k": 6,
+"p": 26,
+"de": "Beim grauen Hut hatte noch jemand gekichert."
+},
+{
+"id": 677,
+"k": 6,
+"p": 26,
+"de": "Beim Motorschaden drehte sich die halbe erste Reihe zu Frau Nissen um, die sehr gerade saß und den Hut langsam vom Kopf nahm."
+},
+{
+"id": 678,
+"k": 6,
+"p": 27,
+"de": "halblaut"
+},
+{
+"id": 679,
+"k": 6,
+"p": 27,
+"de": "Der arme Motor."
+},
+{
+"id": 680,
+"k": 6,
+"p": 28,
+"de": "Danach war es so still, dass man das Papier der Lampions hörte."
+},
+{
+"id": 681,
+"k": 6,
+"p": 28,
+"de": "Viktoria hätte gern gewusst, wie sie selbst in dieser Stille aussah."
+},
+{
+"id": 682,
+"k": 6,
+"p": 29,
+"de": "Er hat nicht gesagt, dass er einen jungen Mann eingestellt hat, der ihn vor uns allen mit drei Tagen Regen verglichen hatte."
+},
+{
+"id": 683,
+"k": 6,
+"p": 29,
+"de": "Er hat nicht gesagt, dass er den Vergleich zutreffend fand."
+},
+{
+"id": 684,
+"k": 6,
+"p": 29,
+"de": "Er hat nicht gesagt, dass zweimal Nebelhorn genügt hätte und das dritte Mal immer für die Kinder am Deich war."
+},
+{
+"id": 685,
+"k": 6,
+"p": 29,
+"de": "Er hat nicht gesagt, dass die letzte Zeile auf seiner Tafel gelogen war, denn beantwortet hat er am Ende jede Frage, auch die dummen, auch meine."
+},
+{
+"id": 686,
+"k": 6,
+"p": 29,
+"de": "Er hat nicht gesagt, dass ihm das hier zu lang wird."
+},
+{
+"id": 687,
+"k": 6,
+"p": 29,
+"de": "Er hat nicht gesagt, dass wir ihm fehlen werden."
+},
+{
+"id": 688,
+"k": 6,
+"p": 30,
+"de": "Viktoria faltete das Blatt zusammen."
+},
+{
+"id": 689,
+"k": 6,
+"p": 30,
+"de": "Der ganze Saal sah Hauke an."
+},
+{
+"id": 690,
+"k": 6,
+"p": 30,
+"de": "Hauke sah seine Mütze an."
+},
+{
+"id": 691,
+"k": 6,
+"p": 30,
+"de": "Dann fing hinten jemand an zu klatschen, und es wurde so laut, dass die Fenster mitmachten."
+},
+{
+"id": 692,
+"k": 6,
+"p": 31,
+"de": "Als es nachließ, stand er auf."
+},
+{
+"id": 693,
+"k": 6,
+"p": 31,
+"de": "Er drehte sich zum Saal, holte Luft und überlegte."
+},
+{
+"id": 694,
+"k": 6,
+"p": 32,
+"de": "So."
+},
+{
+"id": 695,
+"k": 6,
+"p": 33,
+"de": "Damit setzte er sich wieder."
+},
+{
+"id": 696,
+"k": 6,
+"p": 33,
+"de": "Es gilt bis heute als die längste Rede seines Lebens."
+},
+{
+"id": 697,
+"k": 6,
+"p": 34,
+"de": "Später stand er bei der Garderobe neben Viktoria, ein Stück Kuchen in der Hand, und schaute geradeaus wie auf See."
+},
+{
+"id": 698,
+"k": 6,
+"p": 35,
+"de": "Vier Minuten zwanzig."
+},
+{
+"id": 699,
+"k": 6,
+"p": 36,
+"de": "Du hast mitgezählt?"
+},
+{
+"id": 700,
+"k": 6,
+"p": 37,
+"de": "Ohne die Stille."
+},
+{
+"id": 701,
+"k": 6,
+"p": 38,
+"de": "Er kaute eine Weile."
+},
+{
+"id": 702,
+"k": 6,
+"p": 39,
+"de": "Das mit dem Motor hätte nicht sein müssen."
+},
+{
+"id": 703,
+"k": 6,
+"p": 40,
+"de": "Doch."
+},
+{
+"id": 704,
+"k": 6,
+"p": 41,
+"de": "Hm."
+},
+{
+"id": 705,
+"k": 6,
+"p": 42,
+"de": "Er brach das Stück durch und gab ihr die größere Hälfte."
+},
+{
+"id": 706,
+"k": 6,
+"p": 42,
+"de": "Neben der Tür lehnte schon die Tafel für Montag."
+},
+{
+"id": 707,
+"k": 6,
+"p": 42,
+"de": "Am Steuer würde dann Theda Boysen vom Festland stehen."
+},
+{
+"id": 708,
+"k": 6,
+"p": 42,
+"de": "Die Tafel aber übernahm Elyas, der wochenlang um diese Aufgabe gebettelt hatte."
+},
+{
+"id": 709,
+"k": 6,
+"p": 43,
+"de": "Wind: wird noch geliefert"
+},
+{
+"id": 710,
+"k": 6,
+"p": 43,
+"de": "Fähre 7.30 Uhr: ja"
+},
+{
+"id": 711,
+"k": 6,
+"p": 43,
+"de": "Fähre 16.00 Uhr: ja"
+},
+{
+"id": 712,
+"k": 6,
+"p": 43,
+"de": "Am Steuer: Theda Boysen"
+},
+{
+"id": 713,
+"k": 6,
+"p": 43,
+"de": "Fragen: ja"
+},
+{
+"id": 714,
+"k": 6,
+"p": 44,
+"de": "Hauke las die letzte Zeile zweimal und wischte mit dem Ärmel einen Kreidefleck vom Rand."
+},
+{
+"id": 715,
+"k": 6,
+"p": 45,
+"de": "Der Saal leerte sich langsam."
+},
+{
+"id": 716,
+"k": 6,
+"p": 45,
+"de": "Viktoria sammelte Händedrücke ein und lobende Worte, mehr, als sie brauchte."
+},
+{
+"id": 717,
+"k": 6,
+"p": 45,
+"de": "Erst als sie ihre Blätter vom Pult nahm, fiel ihr auf, dass in der letzten Reihe noch jemand saß, im Mantel über der Arbeitsjacke."
+},
+{
+"id": 718,
+"k": 6,
+"p": 45,
+"de": "Es war Levke."
+},
+{
+"id": 719,
+"k": 6,
+"p": 45,
+"de": "In der Hand hielt sie einen Brief, der am Vormittag mit der Fähre gekommen war."
+},
+{
+"id": 720,
+"k": 6,
+"p": 45,
+"de": "Sie sah nicht zu Hauke hinüber, sondern zu Viktoria, und sie lächelte nicht."
+},
+{
+"id": 721,
+"k": 7,
+"p": 0,
+"de": "Das ganze Wochenende hatte die Fähre im Hafen gelegen."
+},
+{
+"id": 722,
+"k": 7,
+"p": 0,
+"de": "Am Montag nach Haukes Abschied fuhr die „Undine“ zum ersten Mal ohne ihn, und auf die Minute pünktlich."
+},
+{
+"id": 723,
+"k": 7,
+"p": 0,
+"de": "Viktoria saß in ihrer Schreibstube und wartete auf jemand anderen, auf eine Frau mit einem Brief in der Hand."
+},
+{
+"id": 724,
+"k": 7,
+"p": 0,
+"de": "Levke kam nicht."
+},
+{
+"id": 725,
+"k": 7,
+"p": 0,
+"de": "Stattdessen meldete sich das Handy."
+},
+{
+"id": 726,
+"k": 7,
+"p": 1,
+"de": "13.04 Uhr"
+},
+{
+"id": 727,
+"k": 7,
+"p": 1,
+"de": "Tjark kommt gleich zu dir."
+},
+{
+"id": 728,
+"k": 7,
+"p": 1,
+"de": "Er hat sich die Haare gekämmt."
+},
+{
+"id": 729,
+"k": 7,
+"p": 1,
+"de": "Ich sag nichts."
+},
+{
+"id": 730,
+"k": 7,
+"p": 2,
+"de": "13.06 Uhr"
+},
+{
+"id": 731,
+"k": 7,
+"p": 2,
+"de": "Können Sie etwas prüfen?"
+},
+{
+"id": 732,
+"k": 7,
+"p": 2,
+"de": "Nur kurz."
+},
+{
+"id": 733,
+"k": 7,
+"p": 2,
+"de": "Es ist eilig, aber nicht wichtig."
+},
+{
+"id": 734,
+"k": 7,
+"p": 3,
+"de": "13.07 Uhr"
+},
+{
+"id": 735,
+"k": 7,
+"p": 3,
+"de": "Doch, es ist wichtig."
+},
+{
+"id": 736,
+"k": 7,
+"p": 4,
+"de": "13.08 Uhr"
+},
+{
+"id": 737,
+"k": 7,
+"p": 4,
+"de": "Dann kommen Sie."
+},
+{
+"id": 738,
+"k": 7,
+"p": 4,
+"de": "Was ist es denn?"
+},
+{
+"id": 739,
+"k": 7,
+"p": 5,
+"de": "13.09 Uhr"
+},
+{
+"id": 740,
+"k": 7,
+"p": 5,
+"de": "Ein Brief."
+},
+{
+"id": 741,
+"k": 7,
+"p": 5,
+"de": "Es dürfen nur keine Fehler drin sein."
+},
+{
+"id": 742,
+"k": 7,
+"p": 5,
+"de": "Der Inhalt ist schon fertig."
+},
+{
+"id": 743,
+"k": 7,
+"p": 6,
+"de": "13.10 Uhr"
+},
+{
+"id": 744,
+"k": 7,
+"p": 6,
+"de": "Das gute Hemd hat er auch an."
+},
+{
+"id": 745,
+"k": 7,
+"p": 6,
+"de": "Aber wie gesagt."
+},
+{
+"id": 746,
+"k": 7,
+"p": 7,
+"de": "Tjark war siebzehn und half nachmittags im Inselladen."
+},
+{
+"id": 747,
+"k": 7,
+"p": 7,
+"de": "Er blieb vor dem Schalter stehen und tat so, als wäre er zufällig da."
+},
+{
+"id": 748,
+"k": 7,
+"p": 7,
+"de": "An seinem Ärmel hing grauer Staub bis zum Ellenbogen."
+},
+{
+"id": 749,
+"k": 7,
+"p": 7,
+"de": "Beim Umbau im Herbst hatte Folkert kistenweise alte Bücher aus dem Postraum verschenkt; was niemand wollte, stand noch immer im Lager."
+},
+{
+"id": 750,
+"k": 7,
+"p": 8,
+"de": "Es ist für ein Mädchen."
+},
+{
+"id": 751,
+"k": 7,
+"p": 8,
+"de": "Sie wohnt zwei Häuser weiter."
+},
+{
+"id": 752,
+"k": 7,
+"p": 8,
+"de": "Wir kennen uns, seit wir vier sind."
+},
+{
+"id": 753,
+"k": 7,
+"p": 8,
+"de": "Sie müssen nur schauen, ob Fehler drin sind."
+},
+{
+"id": 754,
+"k": 7,
+"p": 9,
+"de": "Liebe Jonna, lach bitte nicht."
+},
+{
+"id": 755,
+"k": 7,
+"p": 9,
+"de": "Seit jenem Abend, da ich Ihnen in die Droschke half, finde ich keine Ruhe."
+},
+{
+"id": 756,
+"k": 7,
+"p": 9,
+"de": "Ihr Bild steht vor mir, wohin ich mich auch wende, und kein Geschäft vermag mich zu zerstreuen."
+},
+{
+"id": 757,
+"k": 7,
+"p": 9,
+"de": "Darf ich hoffen, dass auch Sie meiner bisweilen gedenken?"
+},
+{
+"id": 758,
+"k": 7,
+"p": 9,
+"de": "Dein Tjark"
+},
+{
+"id": 759,
+"k": 7,
+"p": 9,
+"de": "(am Rand, sehr klein: 14)"
+},
+{
+"id": 760,
+"k": 7,
+"p": 10,
+"de": "Viktoria las den Brief zweimal."
+},
+{
+"id": 761,
+"k": 7,
+"p": 10,
+"de": "Er enthielt keinen einzigen Fehler."
+},
+{
+"id": 762,
+"k": 7,
+"p": 10,
+"de": "Auf Fehroog gab es Fahrräder, Handwagen und einen langsamen Elektrokarren."
+},
+{
+"id": 763,
+"k": 7,
+"p": 10,
+"de": "Es gab nicht einmal Autos."
+},
+{
+"id": 764,
+"k": 7,
+"p": 11,
+"de": "Wann genau haben Sie Jonna denn in eine Droschke geholfen?"
+},
+{
+"id": 765,
+"k": 7,
+"p": 12,
+"de": "sehr rot"
+},
+{
+"id": 766,
+"k": 7,
+"p": 12,
+"de": "Das ist mehr so ein Gefühl."
+},
+{
+"id": 767,
+"k": 7,
+"p": 13,
+"de": "Und warum siezen Sie sie ab der zweiten Zeile?"
+},
+{
+"id": 768,
+"k": 7,
+"p": 14,
+"de": "Aus Respekt?"
+},
+{
+"id": 769,
+"k": 7,
+"p": 15,
+"de": "Er sah dabei nicht Viktoria an, sondern seinen Ärmel."
+},
+{
+"id": 770,
+"k": 7,
+"p": 15,
+"de": "Dann klopfte er den Staub ab, sehr vorsichtig, als könnte der etwas verraten."
+},
+{
+"id": 771,
+"k": 7,
+"p": 16,
+"de": "Hat Ihnen jemand geholfen?"
+},
+{
+"id": 772,
+"k": 7,
+"p": 17,
+"de": "Niemand, den Sie kennen."
+},
+{
+"id": 773,
+"k": 7,
+"p": 18,
+"de": "Und die Vierzehn hier am Rand?"
+},
+{
+"id": 774,
+"k": 7,
+"p": 19,
+"de": "Das ist … das Datum."
+},
+{
+"id": 775,
+"k": 7,
+"p": 20,
+"de": "Wir haben Anfang Februar."
+},
+{
+"id": 776,
+"k": 7,
+"p": 21,
+"de": "Tjark wurde noch ein wenig röter und betrachtete den Ofen, als wäre er deswegen gekommen."
+},
+{
+"id": 777,
+"k": 7,
+"p": 22,
+"de": "Tjark, der Brief ist tadellos."
+},
+{
+"id": 778,
+"k": 7,
+"p": 22,
+"de": "Er ist nur ungefähr hundertzwanzig Jahre älter als Sie."
+},
+{
+"id": 779,
+"k": 7,
+"p": 23,
+"de": "Da griff Tjark unter seinen Parka und legte ein dickes Buch auf den Schalter."
+},
+{
+"id": 780,
+"k": 7,
+"p": 23,
+"de": "Der Rücken war gebrochen, die Seiten rochen nach Keller."
+},
+{
+"id": 781,
+"k": 7,
+"p": 23,
+"de": "„Briefsteller für alle Lebenslagen“ stand auf dem Einband."
+},
+{
+"id": 782,
+"k": 7,
+"p": 24,
+"de": "An eine junge Dame nach flüchtiger Begegnung"
+},
+{
+"id": 783,
+"k": 7,
+"p": 24,
+"de": "„Seit jenem Abend, da ich Ihnen in die Droschke half, finde ich keine Ruhe."
+},
+{
+"id": 784,
+"k": 7,
+"p": 24,
+"de": "Ihr Bild steht vor mir, wohin ich mich auch wende …“"
+},
+{
+"id": 785,
+"k": 7,
+"p": 24,
+"de": "Anmerkung: Bei älteren Damen lasse man die Droschke weg und lobe stattdessen den Garten."
+},
+{
+"id": 786,
+"k": 7,
+"p": 25,
+"de": "Ich habe zwei Stunden lang auf ein leeres Blatt geschaut."
+},
+{
+"id": 787,
+"k": 7,
+"p": 25,
+"de": "Und da stand es schon, fertig."
+},
+{
+"id": 788,
+"k": 7,
+"p": 25,
+"de": "Ist das verboten?"
+},
+{
+"id": 789,
+"k": 7,
+"p": 26,
+"de": "Verboten nicht."
+},
+{
+"id": 790,
+"k": 7,
+"p": 26,
+"de": "Aber Sie leihen sich ein Gefühl von jemandem, der längst tot ist."
+},
+{
+"id": 791,
+"k": 7,
+"p": 26,
+"de": "Jonna würde sich in einen Herrn mit Zylinder verlieben."
+},
+{
+"id": 792,
+"k": 7,
+"p": 26,
+"de": "Und wenn sie anruft, gehen Sie ans Telefon."
+},
+{
+"id": 793,
+"k": 7,
+"p": 27,
+"de": "Das war hübsch gesagt, und sie holte Luft für einen noch hübscheren Satz."
+},
+{
+"id": 794,
+"k": 7,
+"p": 27,
+"de": "Tjark kam ihr zuvor."
+},
+{
+"id": 795,
+"k": 7,
+"p": 28,
+"de": "Sie schreiben doch auch für Leute, was die selbst nicht sagen."
+},
+{
+"id": 796,
+"k": 7,
+"p": 28,
+"de": "Wo ist der Unterschied?"
+},
+{
+"id": 797,
+"k": 7,
+"p": 29,
+"de": "Eine berechtigte Frage."
+},
+{
+"id": 798,
+"k": 7,
+"p": 29,
+"de": "Zugegeben, auf den ersten Blick ist es dasselbe."
+},
+{
+"id": 799,
+"k": 7,
+"p": 29,
+"de": "Aber ich höre den Leuten vorher zu."
+},
+{
+"id": 800,
+"k": 7,
+"p": 29,
+"de": "Ich nehme, was sie meinen, und suche die Wörter dazu."
+},
+{
+"id": 801,
+"k": 7,
+"p": 29,
+"de": "Am Ende lesen sie es, und wer unterschreibt, dem gehört der Text."
+},
+{
+"id": 802,
+"k": 7,
+"p": 29,
+"de": "Das ist eine Dienstleistung."
+},
+{
+"id": 803,
+"k": 7,
+"p": 30,
+"de": "Und die Leute, die den Brief kriegen?"
+},
+{
+"id": 804,
+"k": 7,
+"p": 30,
+"de": "Wissen die, dass er von Ihnen ist?"
+},
+{
+"id": 805,
+"k": 7,
+"p": 31,
+"de": "Das ist nicht meine Entscheidung."
+},
+{
+"id": 806,
+"k": 7,
+"p": 32,
+"de": "Also nicht."
+},
+{
+"id": 807,
+"k": 7,
+"p": 33,
+"de": "Er sagte es ohne Triumph, eher so, wie man feststellt, dass es regnet."
+},
+{
+"id": 808,
+"k": 7,
+"p": 33,
+"de": "Viktoria sprach noch zwei Minuten weiter."
+},
+{
+"id": 809,
+"k": 7,
+"p": 33,
+"de": "Sie verteidigte sich wirklich gut."
+},
+{
+"id": 810,
+"k": 7,
+"p": 33,
+"de": "Nur glaubte sie sich ab der Hälfte nicht mehr und redete deshalb etwas lauter."
+},
+{
+"id": 811,
+"k": 7,
+"p": 34,
+"de": "Haben Sie ein Blatt?"
+},
+{
+"id": 812,
+"k": 7,
+"p": 35,
+"de": "Er setzte sich auf den Kundenstuhl, mit dem Rücken zu ihr, und schrieb."
+},
+{
+"id": 813,
+"k": 7,
+"p": 35,
+"de": "Er strich nichts durch."
+},
+{
+"id": 814,
+"k": 7,
+"p": 35,
+"de": "Nach vier Minuten faltete er das Blatt so klein, dass es in eine Streichholzschachtel gepasst hätte."
+},
+{
+"id": 815,
+"k": 7,
+"p": 36,
+"de": "Drei Sätze."
+},
+{
+"id": 816,
+"k": 7,
+"p": 36,
+"de": "In einem geht es um einen kaputten Regenschirm, den kennen nur Jonna und ich."
+},
+{
+"id": 817,
+"k": 7,
+"p": 36,
+"de": "Mehr sage ich nicht."
+},
+{
+"id": 818,
+"k": 7,
+"p": 37,
+"de": "Dann ist es wahrscheinlich sehr gut."
+},
+{
+"id": 819,
+"k": 7,
+"p": 38,
+"de": "Das Buch ließ er liegen; das brauche er jetzt nicht mehr."
+},
+{
+"id": 820,
+"k": 7,
+"p": 38,
+"de": "Zwanzig Minuten später summte noch einmal das Handy."
+},
+{
+"id": 821,
+"k": 7,
+"p": 39,
+"de": "14.32 Uhr"
+},
+{
+"id": 822,
+"k": 7,
+"p": 39,
+"de": "Sie hat gelacht."
+},
+{
+"id": 823,
+"k": 7,
+"p": 39,
+"de": "Also das gute Lachen."
+},
+{
+"id": 824,
+"k": 7,
+"p": 39,
+"de": "Danke fürs Nichtlesen."
+},
+{
+"id": 825,
+"k": 7,
+"p": 40,
+"de": "14.34 Uhr"
+},
+{
+"id": 826,
+"k": 7,
+"p": 40,
+"de": "Das freut mich sehr."
+},
+{
+"id": 827,
+"k": 7,
+"p": 40,
+"de": "Und der Regenschirm?"
+},
+{
+"id": 828,
+"k": 7,
+"p": 41,
+"de": "14.34 Uhr"
+},
+{
+"id": 829,
+"k": 7,
+"p": 41,
+"de": "Bleibt kaputt."
+},
+{
+"id": 830,
+"k": 7,
+"p": 42,
+"de": "Sie freute sich wirklich."
+},
+{
+"id": 831,
+"k": 7,
+"p": 42,
+"de": "Danach blätterte sie im Handbuch, ohne besondere Absicht, so wie man bei fremden Leuten ins Fenster schaut."
+},
+{
+"id": 832,
+"k": 7,
+"p": 43,
+"de": "Nr. 8: Kündigung eines Dienstmädchens"
+},
+{
+"id": 833,
+"k": 7,
+"p": 43,
+"de": "Nr. 19: Dank für einen übersandten Schinken"
+},
+{
+"id": 834,
+"k": 7,
+"p": 43,
+"de": "Nr. 22: Bitte um Geduld bei Schulden, höflich"
+},
+{
+"id": 835,
+"k": 7,
+"p": 43,
+"de": "Nr. 23: Dasselbe, weniger höflich"
+},
+{
+"id": 836,
+"k": 7,
+"p": 43,
+"de": "Nr. 27: Bitte um Rückgabe eines Klaviers"
+},
+{
+"id": 837,
+"k": 7,
+"p": 43,
+"de": "Nr. 31: An einen Verwandten nach langem Schweigen"
+},
+{
+"id": 838,
+"k": 7,
+"p": 44,
+"de": "Bei Nummer 31 hörte sie auf zu lächeln und schlug die Seite auf."
+},
+{
+"id": 839,
+"k": 7,
+"p": 45,
+"de": "„Teurer Vetter!"
+},
+{
+"id": 840,
+"k": 7,
+"p": 45,
+"de": "Neun Jahre sind eine lange Zeit, um nach einem Anfange zu suchen."
+},
+{
+"id": 841,
+"k": 7,
+"p": 45,
+"de": "Ich habe deren viele gefunden und keinen davon abgesandt.“"
+},
+{
+"id": 842,
+"k": 7,
+"p": 45,
+"de": "Anmerkung: Hier füge man nach Belieben ein Wort über Haus, Dach oder Gesundheit ein."
+},
+{
+"id": 843,
+"k": 7,
+"p": 46,
+"de": "Den Brief, den sie für Arne geschrieben hatte, musste sie nicht erst aus dem Ordner holen."
+},
+{
+"id": 844,
+"k": 7,
+"p": 46,
+"de": "Ihren schönsten Anfang hatte es schon gegeben, vor mehr als hundert Jahren, für jeden Vetter der Welt."
+},
+{
+"id": 845,
+"k": 7,
+"p": 46,
+"de": "Viktoria klappte das Buch zu."
+},
+{
+"id": 846,
+"k": 7,
+"p": 46,
+"de": "Der Staub blieb an ihren Händen."
+},
+{
+"id": 847,
+"k": 8,
+"p": 0,
+"de": "Mittwoch, 8.05 Uhr"
+},
+{
+"id": 848,
+"k": 8,
+"p": 0,
+"de": "Sind Sie da?"
+},
+{
+"id": 849,
+"k": 8,
+"p": 1,
+"de": "Mittwoch, 8.06 Uhr"
+},
+{
+"id": 850,
+"k": 8,
+"p": 1,
+"de": "Ab neun."
+},
+{
+"id": 851,
+"k": 8,
+"p": 1,
+"de": "Geht es um den Brief?"
+},
+{
+"id": 852,
+"k": 8,
+"p": 2,
+"de": "Mittwoch, 8.06 Uhr"
+},
+{
+"id": 853,
+"k": 8,
+"p": 2,
+"de": "Ja."
+},
+{
+"id": 854,
+"k": 8,
+"p": 3,
+"de": "Es war der fünfte Tag nach Haukes Abschied."
+},
+{
+"id": 855,
+"k": 8,
+"p": 3,
+"de": "Levke klopfte die Stiefel nicht ab und ließ die Tür der Schreibstube einen Spalt offen."
+},
+{
+"id": 856,
+"k": 8,
+"p": 3,
+"de": "Auf den Schalter legte sie den Brief, den ihr Bruder Arne geschickt hatte, und strich ihn mit der flachen Hand glatt, als wäre er aus Holz."
+},
+{
+"id": 857,
+"k": 8,
+"p": 4,
+"de": "Setzen Sie sich doch."
+},
+{
+"id": 858,
+"k": 8,
+"p": 5,
+"de": "Nein."
+},
+{
+"id": 859,
+"k": 8,
+"p": 5,
+"de": "Ich habe ihn seit Freitag."
+},
+{
+"id": 860,
+"k": 8,
+"p": 5,
+"de": "Aber ich wollte Hauke seinen Abend nicht verderben, und ich musste erst etwas herausfinden."
+},
+{
+"id": 861,
+"k": 8,
+"p": 6,
+"de": "Sie las den Schluss im Stehen vor, ohne jede Betonung, wie eine Rechnung."
+},
+{
+"id": 862,
+"k": 8,
+"p": 7,
+"de": "Sag mir, wann ich kommen soll, oder sag mir, dass ich nicht kommen soll."
+},
+{
+"id": 863,
+"k": 8,
+"p": 7,
+"de": "Ich denke oft an die Halle."
+},
+{
+"id": 864,
+"k": 8,
+"p": 7,
+"de": "Das Tor klemmt nur."
+},
+{
+"id": 865,
+"k": 8,
+"p": 7,
+"de": "Zu ist es nicht."
+},
+{
+"id": 866,
+"k": 8,
+"p": 7,
+"de": "Arne"
+},
+{
+"id": 867,
+"k": 8,
+"p": 8,
+"de": "Viktoria hörte den Ofen."
+},
+{
+"id": 868,
+"k": 8,
+"p": 8,
+"de": "Sie dachte an einen Montag Anfang Dezember."
+},
+{
+"id": 869,
+"k": 8,
+"p": 8,
+"de": "Damals hatte Levke hier vom letzten Abend ihres Vaters erzählt: Außer ihr war niemand bei ihm gewesen, Arne war seit Monaten fort."
+},
+{
+"id": 870,
+"k": 8,
+"p": 8,
+"de": "„Das schreiben Sie nicht auf“, hatte sie gesagt."
+},
+{
+"id": 871,
+"k": 8,
+"p": 8,
+"de": "An der Tür hing noch immer der Aushang."
+},
+{
+"id": 872,
+"k": 8,
+"p": 9,
+"de": "Ich schreibe."
+},
+{
+"id": 873,
+"k": 8,
+"p": 9,
+"de": "Ich berate nicht."
+},
+{
+"id": 874,
+"k": 8,
+"p": 9,
+"de": "Was Sie mir sagen, bleibt hier."
+},
+{
+"id": 875,
+"k": 8,
+"p": 10,
+"de": "Levke legte ihr Handy neben den Brief und drehte es um, damit Viktoria mitlesen konnte."
+},
+{
+"id": 876,
+"k": 8,
+"p": 11,
+"de": "Montag, 18.40 Uhr"
+},
+{
+"id": 877,
+"k": 8,
+"p": 11,
+"de": "Hat Vater dir je etwas über das Tor gesagt?"
+},
+{
+"id": 878,
+"k": 8,
+"p": 12,
+"de": "Montag, 18.52 Uhr"
+},
+{
+"id": 879,
+"k": 8,
+"p": 12,
+"de": "Klemmt."
+},
+{
+"id": 880,
+"k": 8,
+"p": 13,
+"de": "Montag, 18.53 Uhr"
+},
+{
+"id": 881,
+"k": 8,
+"p": 13,
+"de": "Ich meine nicht das Tor selbst."
+},
+{
+"id": 882,
+"k": 8,
+"p": 13,
+"de": "Hat er dir einmal etwas darüber gesagt, etwas Schönes, zum Schluss?"
+},
+{
+"id": 883,
+"k": 8,
+"p": 14,
+"de": "Montag, 19.10 Uhr"
+},
+{
+"id": 884,
+"k": 8,
+"p": 14,
+"de": "Nein."
+},
+{
+"id": 885,
+"k": 8,
+"p": 14,
+"de": "Etwas Schönes hätte ich mir gemerkt."
+},
+{
+"id": 886,
+"k": 8,
+"p": 14,
+"de": "Frag Okko, der war sein ältester Freund."
+},
+{
+"id": 887,
+"k": 8,
+"p": 15,
+"de": "Dienstag, 11.20 Uhr"
+},
+{
+"id": 888,
+"k": 8,
+"p": 15,
+"de": "Okko weiß auch nichts."
+},
+{
+"id": 889,
+"k": 8,
+"p": 16,
+"de": "leise"
+},
+{
+"id": 890,
+"k": 8,
+"p": 16,
+"de": "Frau Brodersen …"
+},
+{
+"id": 891,
+"k": 8,
+"p": 17,
+"de": "Also frage ich jetzt Sie."
+},
+{
+"id": 892,
+"k": 8,
+"p": 17,
+"de": "Wann ist mein Bruder auf der Insel gewesen?"
+},
+{
+"id": 893,
+"k": 8,
+"p": 18,
+"de": "Es gab mehrere Antworten, und Viktoria kannte sie alle."
+},
+{
+"id": 894,
+"k": 8,
+"p": 18,
+"de": "Es sei ein Zufall, so etwas sage man eben an der Küste."
+},
+{
+"id": 895,
+"k": 8,
+"p": 18,
+"de": "Man müsse Arne selbst fragen."
+},
+{
+"id": 896,
+"k": 8,
+"p": 18,
+"de": "Sie habe eine Schweigepflicht, ausgerechnet."
+},
+{
+"id": 897,
+"k": 8,
+"p": 18,
+"de": "Oder gar nichts; damit hatte sie in der Redaktion einmal Erfahrung gesammelt."
+},
+{
+"id": 898,
+"k": 8,
+"p": 19,
+"de": "Der Satz ist nicht von ihm."
+},
+{
+"id": 899,
+"k": 8,
+"p": 19,
+"de": "Er ist von Ihnen."
+},
+{
+"id": 900,
+"k": 8,
+"p": 19,
+"de": "Ich habe ihn genommen."
+},
+{
+"id": 901,
+"k": 8,
+"p": 20,
+"de": "Levke nickte langsam, wie jemand, der einen Schmerz schon erwartet hat und nun feststellt, wo genau er sitzt."
+},
+{
+"id": 902,
+"k": 8,
+"p": 21,
+"de": "Sie haben für uns beide geschrieben und es keinem gesagt."
+},
+{
+"id": 903,
+"k": 8,
+"p": 21,
+"de": "Meinen Nachnamen kennen Sie übrigens auch nicht von mir."
+},
+{
+"id": 904,
+"k": 8,
+"p": 21,
+"de": "Wissen Sie, was mich am meisten ärgert?"
+},
+{
+"id": 905,
+"k": 8,
+"p": 21,
+"de": "Ich habe mich gefreut."
+},
+{
+"id": 906,
+"k": 8,
+"p": 21,
+"de": "Zwei Tage lang."
+},
+{
+"id": 907,
+"k": 8,
+"p": 21,
+"de": "Ich dachte, Vater hat es ihm irgendwie auch gesagt."
+},
+{
+"id": 908,
+"k": 8,
+"p": 22,
+"de": "Sie nahm den Brief und ging, ohne die Tür zu schließen."
+},
+{
+"id": 909,
+"k": 8,
+"p": 22,
+"de": "Draußen vor dem Aushang stand Herr Hinrichs, der als Einziger auf Fehroog alle Menschen siezte."
+},
+{
+"id": 910,
+"k": 8,
+"p": 22,
+"de": "Er hatte durch den Türspalt genau ein Wort verstanden, nämlich „genommen“, und nun sah er Levkes Gesicht."
+},
+{
+"id": 911,
+"k": 8,
+"p": 22,
+"de": "Den Rest dachte er sich auf dem Heimweg dazu, und der Heimweg war lang."
+},
+{
+"id": 912,
+"k": 8,
+"p": 22,
+"de": "Am Samstag stand es in der Zeitung vom Festland."
+},
+{
+"id": 913,
+"k": 8,
+"p": 23,
+"de": "Man hört, dass es inzwischen Personen gibt, die gegen Bezahlung für andere schreiben."
+},
+{
+"id": 914,
+"k": 8,
+"p": 23,
+"de": "Früher schrieb man seine Briefe selbst."
+},
+{
+"id": 915,
+"k": 8,
+"p": 23,
+"de": "Gut, die Zeiten ändern sich, dagegen wäre nichts einzuwenden."
+},
+{
+"id": 916,
+"k": 8,
+"p": 23,
+"de": "Wer sich dabei jedoch an fremdem Eigentum bedient, den nenne ich nicht Schreiber, sondern Fälscher, gegebenenfalls Fälscherin."
+},
+{
+"id": 917,
+"k": 8,
+"p": 23,
+"de": "Ich nenne keine Namen."
+},
+{
+"id": 918,
+"k": 8,
+"p": 23,
+"de": "Die Betreffende wird wissen, dass sie gemeint ist."
+},
+{
+"id": 919,
+"k": 8,
+"p": 23,
+"de": "G."
+},
+{
+"id": 920,
+"k": 8,
+"p": 23,
+"de": "Hinrichs, Fehroog"
+},
+{
+"id": 921,
+"k": 8,
+"p": 24,
+"de": "Nichts daran war genau, und deshalb passte alles hinein."
+},
+{
+"id": 922,
+"k": 8,
+"p": 24,
+"de": "Bis zum Mittag hatten acht Leute Viktoria gefragt, ob irgendwo Geld fehle."
+},
+{
+"id": 923,
+"k": 8,
+"p": 24,
+"de": "Folkert fragte nicht; er stellte ihr wortlos einen Eimer Kohlen vor die Tür."
+},
+{
+"id": 924,
+"k": 8,
+"p": 24,
+"de": "Im November hätte sie auf einen solchen Brief noch mit Vergnügen geantwortet, geschliffen und vernichtend."
+},
+{
+"id": 925,
+"k": 8,
+"p": 24,
+"de": "Nun schrieb sie im Stehen, was stimmte."
+},
+{
+"id": 926,
+"k": 8,
+"p": 25,
+"de": "Der Verfasser schreibt, die Betreffende werde wissen, dass sie gemeint ist."
+},
+{
+"id": 927,
+"k": 8,
+"p": 25,
+"de": "Das trifft zu."
+},
+{
+"id": 928,
+"k": 8,
+"p": 25,
+"de": "Ich habe bei meiner Arbeit einen Fehler gemacht, und zwar keinen kleinen."
+},
+{
+"id": 929,
+"k": 8,
+"p": 25,
+"de": "Um Geld ging es nicht."
+},
+{
+"id": 930,
+"k": 8,
+"p": 25,
+"de": "Weitere Einzelheiten nenne ich nicht, denn sie gehören nicht mir."
+},
+{
+"id": 931,
+"k": 8,
+"p": 25,
+"de": "Ich schulde zwei Menschen etwas, und denen sage ich es selbst."
+},
+{
+"id": 932,
+"k": 8,
+"p": 25,
+"de": "Die Schreibstube bleibt vorerst geschlossen."
+},
+{
+"id": 933,
+"k": 8,
+"p": 25,
+"de": "Viktoria Sawicka"
+},
+{
+"id": 934,
+"k": 8,
+"p": 26,
+"de": "Am Montag wurde das gedruckt."
+},
+{
+"id": 935,
+"k": 8,
+"p": 26,
+"de": "Am Dienstag lag ein Zettel unter der Tür, in sehr gerader Handschrift."
+},
+{
+"id": 936,
+"k": 8,
+"p": 27,
+"de": "Sehr geehrte Frau Sawicka, ich hatte erwartet, dass Sie sich verteidigen."
+},
+{
+"id": 937,
+"k": 8,
+"p": 27,
+"de": "Dass Sie es nicht tun, macht mich unsicher."
+},
+{
+"id": 938,
+"k": 8,
+"p": 27,
+"de": "Falls ich etwas zu wenig gehört und etliches zu viel geschrieben haben sollte, bitte ich um Mitteilung."
+},
+{
+"id": 939,
+"k": 8,
+"p": 27,
+"de": "Hochachtungsvoll, G."
+},
+{
+"id": 940,
+"k": 8,
+"p": 27,
+"de": "Hinrichs"
+},
+{
+"id": 941,
+"k": 8,
+"p": 28,
+"de": "Viktoria legte ihn zu den anderen Dingen, auf die sie noch keine Antwort hatte."
+},
+{
+"id": 942,
+"k": 8,
+"p": 28,
+"de": "Am selben Abend saß sie im Dunkeln und suchte einen Anfang für das, was sie den Geschwistern schuldete."
+},
+{
+"id": 943,
+"k": 8,
+"p": 29,
+"de": "20.14 Uhr"
+},
+{
+"id": 944,
+"k": 8,
+"p": 29,
+"de": "Sind Sie noch wach?"
+},
+{
+"id": 945,
+"k": 8,
+"p": 30,
+"de": "20.15 Uhr"
+},
+{
+"id": 946,
+"k": 8,
+"p": 30,
+"de": "Ja."
+},
+{
+"id": 947,
+"k": 8,
+"p": 31,
+"de": "20.31 Uhr"
+},
+{
+"id": 948,
+"k": 8,
+"p": 31,
+"de": "Dann rufe ich jetzt an."
+},
+{
+"id": 949,
+"k": 8,
+"p": 31,
+"de": "Bitte nicht wundern, falls ich nichts sage."
+},
+{
+"id": 950,
+"k": 8,
+"p": 32,
+"de": "Hier ist Arne Brodersen."
+},
+{
+"id": 951,
+"k": 8,
+"p": 33,
+"de": "Danach sagte er tatsächlich lange nichts."
+},
+{
+"id": 952,
+"k": 8,
+"p": 33,
+"de": "Man hörte Papier."
+},
+{
+"id": 953,
+"k": 8,
+"p": 34,
+"de": "Levke hat mir meinen Brief zurückgeschickt, ohne ein Wort dazu."
+},
+{
+"id": 954,
+"k": 8,
+"p": 34,
+"de": "Aber der Satz mit dem Tor ist unterstrichen, und am Rand steht: „Vater."
+},
+{
+"id": 955,
+"k": 8,
+"p": 34,
+"de": "Letzter Abend.“"
+},
+{
+"id": 956,
+"k": 8,
+"p": 34,
+"de": "Ich habe ja gewusst, dass er nicht von mir ist."
+},
+{
+"id": 957,
+"k": 8,
+"p": 34,
+"de": "Ich habe trotzdem unterschrieben."
+},
+{
+"id": 958,
+"k": 8,
+"p": 34,
+"de": "Und dann lag er gut drei Wochen hier, neben ihrem, weil er mir zu schön war."
+},
+{
+"id": 959,
+"k": 8,
+"p": 35,
+"de": "Herr Brodersen, ich hätte Ihnen damals am Telefon …"
+},
+{
+"id": 960,
+"k": 8,
+"p": 36,
+"de": "Warten Sie."
+},
+{
+"id": 961,
+"k": 8,
+"p": 36,
+"de": "Zu seiner Beerdigung bin ich nur bis zum Festlandhafen gekommen."
+},
+{
+"id": 962,
+"k": 8,
+"p": 36,
+"de": "Es war Sturm, es fuhr nichts."
+},
+{
+"id": 963,
+"k": 8,
+"p": 36,
+"de": "Ich bin umgekehrt und habe es ihr nie geschrieben."
+},
+{
+"id": 964,
+"k": 8,
+"p": 36,
+"de": "Das ist keine Entschuldigung."
+},
+{
+"id": 965,
+"k": 8,
+"p": 36,
+"de": "Ich wollte nur, dass es einmal jemand weiß."
+},
+{
+"id": 966,
+"k": 8,
+"p": 37,
+"de": "Viktoria griff nach dem Stift, aus Gewohnheit."
+},
+{
+"id": 967,
+"k": 8,
+"p": 37,
+"de": "Dann legte sie ihn weg, obwohl niemand es sehen konnte."
+},
+{
+"id": 968,
+"k": 8,
+"p": 38,
+"de": "Frau Sawicka?"
+},
+{
+"id": 969,
+"k": 8,
+"p": 38,
+"de": "Hat er das wirklich gesagt?"
+},
+{
+"id": 970,
+"k": 9,
+"p": 0,
+"de": "„Das müssen Sie Ihre Schwester fragen“, hatte Viktoria am Telefon zu Arne gesagt."
+},
+{
+"id": 971,
+"k": 9,
+"p": 0,
+"de": "„Es ist ihr Satz.“"
+},
+{
+"id": 972,
+"k": 9,
+"p": 0,
+"de": "Nun war Mittwoch, eine Woche, nachdem Levke die Tür offen gelassen hatte, und Viktoria versuchte, den Geschwistern zu schreiben."
+},
+{
+"id": 973,
+"k": 9,
+"p": 0,
+"de": "Die Schreibstube war geschlossen, der Boden bedeckt mit Papier."
+},
+{
+"id": 974,
+"k": 9,
+"p": 1,
+"de": "Es gibt Sätze, die man findet wie Bernstein am Strand, und in der Freude vergisst man, dass der Strand jemandem gehört."
+},
+{
+"id": 975,
+"k": 9,
+"p": 2,
+"de": "Brillant."
+},
+{
+"id": 976,
+"k": 9,
+"p": 2,
+"de": "Sie las es sich laut vor, zweimal."
+},
+{
+"id": 977,
+"k": 9,
+"p": 2,
+"de": "Dann merkte sie, dass sie auf Beifall wartete, und nahm ein neues Blatt."
+},
+{
+"id": 978,
+"k": 9,
+"p": 3,
+"de": "Nummer 2: Wer für andere schreibt, bewegt sich stets auf dem schmalen Grat zwischen Einfühlung und Erfindung."
+},
+{
+"id": 979,
+"k": 9,
+"p": 3,
+"de": "Lassen Sie mich zunächst erklären, worin meine Tätigkeit eigentlich besteht."
+},
+{
+"id": 980,
+"k": 9,
+"p": 3,
+"de": "Nummer 3: Seit jenem Mittwoch finde ich keine Ruhe."
+},
+{
+"id": 981,
+"k": 9,
+"p": 3,
+"de": "Das Wort „Schuld“ ist viel zu klein für das, was ich empfinde."
+},
+{
+"id": 982,
+"k": 9,
+"p": 4,
+"de": "Die eine Fassung hielt einen Vortrag, die andere litt so heftig, dass man ihr eine Decke bringen wollte."
+},
+{
+"id": 983,
+"k": 9,
+"p": 4,
+"de": "Beim Satz mit der Ruhe fiel Viktoria auch noch ein, woher sie ihn kannte: aus Tjarks altem Buch mit den Musterbriefen."
+},
+{
+"id": 984,
+"k": 9,
+"p": 5,
+"de": "9.15 Uhr"
+},
+{
+"id": 985,
+"k": 9,
+"p": 5,
+"de": "Dein Ofen raucht nicht."
+},
+{
+"id": 986,
+"k": 9,
+"p": 5,
+"de": "Lebst du noch?"
+},
+{
+"id": 987,
+"k": 9,
+"p": 6,
+"de": "9.17 Uhr"
+},
+{
+"id": 988,
+"k": 9,
+"p": 6,
+"de": "Ich schreibe."
+},
+{
+"id": 989,
+"k": 9,
+"p": 7,
+"de": "9.17 Uhr"
+},
+{
+"id": 990,
+"k": 9,
+"p": 7,
+"de": "Das war nicht die Frage."
+},
+{
+"id": 991,
+"k": 9,
+"p": 7,
+"de": "Ich bringe Holz."
+},
+{
+"id": 992,
+"k": 9,
+"p": 8,
+"de": "Nermin leitete das Inselbüro und war mit Lob so sparsam wie mit Ausrufezeichen."
+},
+{
+"id": 993,
+"k": 9,
+"p": 8,
+"de": "Sie stellte den Korb ab, stieg über Fassung 2 und nahm Viktoria das vierte Blatt aus der Hand."
+},
+{
+"id": 994,
+"k": 9,
+"p": 8,
+"de": "Was genau geschehen war, fragte sie nicht."
+},
+{
+"id": 995,
+"k": 9,
+"p": 8,
+"de": "Sie las eine Zeile und hob eine Augenbraue."
+},
+{
+"id": 996,
+"k": 9,
+"p": 9,
+"de": "Für wen ist der Satz?"
+},
+{
+"id": 997,
+"k": 9,
+"p": 10,
+"de": "Für die beiden natürlich."
+},
+{
+"id": 998,
+"k": 9,
+"p": 11,
+"de": "Dass dein Herz schwer ist?"
+},
+{
+"id": 999,
+"k": 9,
+"p": 11,
+"de": "Was sollen sie damit machen?"
+},
+{
+"id": 1000,
+"k": 9,
+"p": 12,
+"de": "So ging es weiter, Satz für Satz."
+},
+{
+"id": 1001,
+"k": 9,
+"p": 12,
+"de": "Nermin wurde dabei kein bisschen lauter."
+},
+{
+"id": 1002,
+"k": 9,
+"p": 12,
+"de": "Nach einer Viertelstunde nahm sie den Bleistift zu Hilfe, weil Viktoria nicht mehr antwortete."
+},
+{
+"id": 1003,
+"k": 9,
+"p": 13,
+"de": "„Ich schreibe Ihnen mit schwerem Herzen.“"
+},
+{
+"id": 1004,
+"k": 9,
+"p": 13,
+"de": "Für wen?"
+},
+{
+"id": 1005,
+"k": 9,
+"p": 13,
+"de": "(Für mich.)"
+},
+{
+"id": 1006,
+"k": 9,
+"p": 13,
+"de": "„Worte sind mein Beruf und in diesem Fall mein Verhängnis.“"
+},
+{
+"id": 1007,
+"k": 9,
+"p": 13,
+"de": "Für wen?"
+},
+{
+"id": 1008,
+"k": 9,
+"p": 13,
+"de": "(Für mich.)"
+},
+{
+"id": 1009,
+"k": 9,
+"p": 13,
+"de": "„Ich habe einen Satz weitergegeben, der mir anvertraut worden war.“"
+},
+{
+"id": 1010,
+"k": 9,
+"p": 13,
+"de": "Für wen?"
+},
+{
+"id": 1011,
+"k": 9,
+"p": 13,
+"de": "(Für sie."
+},
+{
+"id": 1012,
+"k": 9,
+"p": 13,
+"de": "Bleibt.)"
+},
+{
+"id": 1013,
+"k": 9,
+"p": 13,
+"de": "„Sie können sich nicht vorstellen, wie ich mich schäme.“"
+},
+{
+"id": 1014,
+"k": 9,
+"p": 13,
+"de": "Für wen?"
+},
+{
+"id": 1015,
+"k": 9,
+"p": 13,
+"de": "(Nein."
+},
+{
+"id": 1016,
+"k": 9,
+"p": 13,
+"de": "Weg damit.)"
+},
+{
+"id": 1017,
+"k": 9,
+"p": 14,
+"de": "Dann bleibt ja nichts Schönes übrig."
+},
+{
+"id": 1018,
+"k": 9,
+"p": 15,
+"de": "Wäre das schlimm?"
+},
+{
+"id": 1019,
+"k": 9,
+"p": 16,
+"de": "Darauf hätte Viktoria im November noch eine Antwort gehabt."
+},
+{
+"id": 1020,
+"k": 9,
+"p": 16,
+"de": "Jetzt sah sie die Blätter auf dem Boden an und erkannte in jedem denselben Menschen: eine Frau, die sich beim Bereuen über die Schulter schaute."
+},
+{
+"id": 1021,
+"k": 9,
+"p": 16,
+"de": "Jede gelungene Wendung ließ sie selbst besser aussehen und den Brief schlechter werden."
+},
+{
+"id": 1022,
+"k": 9,
+"p": 16,
+"de": "Wer streicht bei Ihnen, hatte einmal ein Buchhalter gefragt."
+},
+{
+"id": 1023,
+"k": 9,
+"p": 16,
+"de": "Heute war es Nermin, und sie nahm nicht einmal Geld dafür."
+},
+{
+"id": 1024,
+"k": 9,
+"p": 17,
+"de": "Fassung 6 hatte noch acht Sätze."
+},
+{
+"id": 1025,
+"k": 9,
+"p": 17,
+"de": "Gegen Mittag waren es fünf."
+},
+{
+"id": 1026,
+"k": 9,
+"p": 18,
+"de": "Sehr geehrte Frau Brodersen, sehr geehrter Herr Brodersen,"
+},
+{
+"id": 1027,
+"k": 9,
+"p": 18,
+"de": "ich habe im Dezember für Sie beide geschrieben und es Ihnen verschwiegen."
+},
+{
+"id": 1028,
+"k": 9,
+"p": 18,
+"de": "Den Satz vom Tor hat mir Frau Brodersen im Vertrauen erzählt; er gehörte ihr, und ich habe ihn ohne ihr Wissen in Herrn Brodersens Brief gesetzt."
+},
+{
+"id": 1029,
+"k": 9,
+"p": 18,
+"de": "Als Herr Brodersen mich fragte, woher er stammt, habe ich gelogen."
+},
+{
+"id": 1030,
+"k": 9,
+"p": 18,
+"de": "Nichts davon stand mir zu, und es tut mir leid."
+},
+{
+"id": 1031,
+"k": 9,
+"p": 18,
+"de": "Das Honorar gebe ich Ihnen zurück; eine Antwort erwarte ich nicht."
+},
+{
+"id": 1032,
+"k": 9,
+"p": 18,
+"de": "Viktoria Sawicka"
+},
+{
+"id": 1033,
+"k": 9,
+"p": 19,
+"de": "Bevor sie das Blatt aus der Hand gab, klebte Viktoria kleine Papierstreifen über die Namen."
+},
+{
+"id": 1034,
+"k": 9,
+"p": 19,
+"de": "So viel hatte sie immerhin gelernt."
+},
+{
+"id": 1035,
+"k": 9,
+"p": 19,
+"de": "Nermin las es, und dann las sie es noch einmal."
+},
+{
+"id": 1036,
+"k": 9,
+"p": 20,
+"de": "Der ist nicht schön."
+},
+{
+"id": 1037,
+"k": 9,
+"p": 21,
+"de": "Nein."
+},
+{
+"id": 1038,
+"k": 9,
+"p": 22,
+"de": "In keinem Satz kommt dein Herz vor."
+},
+{
+"id": 1039,
+"k": 9,
+"p": 22,
+"de": "Den kann man glauben."
+},
+{
+"id": 1040,
+"k": 9,
+"p": 23,
+"de": "Soll ich nicht wenigstens noch schreiben, wie es dazu gekommen ist?"
+},
+{
+"id": 1041,
+"k": 9,
+"p": 24,
+"de": "Hat dich jemand danach gefragt?"
+},
+{
+"id": 1042,
+"k": 9,
+"p": 25,
+"de": "Sie legte Holz nach und ging."
+},
+{
+"id": 1043,
+"k": 9,
+"p": 25,
+"de": "Viktoria schrieb den Brief zweimal ab, steckte ihn in zwei Umschläge und zählte in jeden das Geld."
+},
+{
+"id": 1044,
+"k": 9,
+"p": 25,
+"de": "Dann öffnete sie die Schublade und nahm das Blatt heraus, das ganz unten lag."
+},
+{
+"id": 1045,
+"k": 9,
+"p": 25,
+"de": "Unter einem Foto in der Zeitung hatten damals zwei Namen vertauscht gestanden."
+},
+{
+"id": 1046,
+"k": 9,
+"p": 25,
+"de": "Geprüft hatten die Seite zwei Redakteurinnen, aber in der Konferenz war nur von einer die Rede gewesen."
+},
+{
+"id": 1047,
+"k": 9,
+"p": 25,
+"de": "Viktoria hörte die Stimme noch."
+},
+{
+"id": 1048,
+"k": 9,
+"p": 26,
+"de": "Möchtest du etwas dazu sagen, Viktoria?"
+},
+{
+"id": 1049,
+"k": 9,
+"p": 27,
+"de": "Sie hatte auf ihren Notizblock gesehen und den Kopf geschüttelt."
+},
+{
+"id": 1050,
+"k": 9,
+"p": 27,
+"de": "Das war sechs Jahre her."
+},
+{
+"id": 1051,
+"k": 9,
+"p": 27,
+"de": "Jetzt setzte sie den Stift hinter das kleine „und“ und schrieb weiter."
+},
+{
+"id": 1052,
+"k": 9,
+"p": 28,
+"de": "Liebe Magda, ich hätte damals etwas sagen müssen, und ich habe es nicht getan."
+},
+{
+"id": 1053,
+"k": 9,
+"p": 28,
+"de": "Du hast mich gefragt, vor allen, und ich habe den Kopf geschüttelt."
+},
+{
+"id": 1054,
+"k": 9,
+"p": 28,
+"de": "Ich hatte die Seite auch geprüft."
+},
+{
+"id": 1055,
+"k": 9,
+"p": 28,
+"de": "Ich hatte die Namen auch nicht gesehen."
+},
+{
+"id": 1056,
+"k": 9,
+"p": 28,
+"de": "Das wusste nur ich, und du hast es dir bestimmt gedacht."
+},
+{
+"id": 1057,
+"k": 9,
+"p": 28,
+"de": "Danach habe ich dich nicht mehr angerufen, weil ich nicht wusste, wie."
+},
+{
+"id": 1058,
+"k": 9,
+"p": 28,
+"de": "Ich weiß es immer noch nicht."
+},
+{
+"id": 1059,
+"k": 9,
+"p": 28,
+"de": "Viktoria"
+},
+{
+"id": 1060,
+"k": 9,
+"p": 29,
+"de": "Schön war das nicht, und am Ende hörte es einfach auf."
+},
+{
+"id": 1061,
+"k": 9,
+"p": 29,
+"de": "Sie las es nicht noch einmal."
+},
+{
+"id": 1062,
+"k": 9,
+"p": 29,
+"de": "Mit drei Umschlägen lief sie ohne Mütze zum Anleger, warf sie in den Briefkasten und blieb noch eine Weile davor stehen, die Hand auf dem kalten Blech."
+},
+{
+"id": 1063,
+"k": 9,
+"p": 30,
+"de": "17.10 Uhr"
+},
+{
+"id": 1064,
+"k": 9,
+"p": 30,
+"de": "Beide abgeschickt?"
+},
+{
+"id": 1065,
+"k": 9,
+"p": 31,
+"de": "17.12 Uhr"
+},
+{
+"id": 1066,
+"k": 9,
+"p": 31,
+"de": "Alle drei."
+},
+{
+"id": 1067,
+"k": 9,
+"p": 32,
+"de": "17.12 Uhr"
+},
+{
+"id": 1068,
+"k": 9,
+"p": 32,
+"de": "Es waren zwei."
+},
+{
+"id": 1069,
+"k": 9,
+"p": 33,
+"de": "17.13 Uhr"
+},
+{
+"id": 1070,
+"k": 9,
+"p": 33,
+"de": "Es waren immer drei."
+},
+{
+"id": 1071,
+"k": 9,
+"p": 34,
+"de": "Dann geschah zwei Wochen lang nichts, und zwar sehr gründlich."
+},
+{
+"id": 1072,
+"k": 9,
+"p": 34,
+"de": "An einem Donnerstag Ende Februar tropfte es zum ersten Mal von den Dächern."
+},
+{
+"id": 1073,
+"k": 9,
+"p": 34,
+"de": "Auf der Tafel am Anleger stand in Elyas’ Schrift eine Zeile mehr als sonst."
+},
+{
+"id": 1074,
+"k": 9,
+"p": 35,
+"de": "Wind: 4 aus Südwest, fast warm"
+},
+{
+"id": 1075,
+"k": 9,
+"p": 35,
+"de": "Fähre 7.30 Uhr: ja"
+},
+{
+"id": 1076,
+"k": 9,
+"p": 35,
+"de": "Fähre 16.00 Uhr: ja"
+},
+{
+"id": 1077,
+"k": 9,
+"p": 35,
+"de": "Fragen: ja"
+},
+{
+"id": 1078,
+"k": 9,
+"p": 35,
+"de": "Post für Viktoria."
+},
+{
+"id": 1079,
+"k": 9,
+"p": 35,
+"de": "Schwer zu lesen."
+},
+{
+"id": 1080,
+"k": 10,
+"p": 0,
+"de": "Der Brief lag im Vorraum des Inselladens, in einem Umschlag, auf dem die Adresse in zwei Handschriften stand: „Viktoria“ in großen blauen Buchstaben, „Sawicka“ in kleinen grauen."
+},
+{
+"id": 1081,
+"k": 10,
+"p": 0,
+"de": "Es war der letzte Donnerstag im Februar."
+},
+{
+"id": 1082,
+"k": 10,
+"p": 0,
+"de": "Seit knapp drei Wochen war Viktorias Schreibstube geschlossen, weil sie das Vertrauen zweier Geschwister missbraucht hatte."
+},
+{
+"id": 1083,
+"k": 10,
+"p": 0,
+"de": "Sie las im Stehen, zwischen Paketen."
+},
+{
+"id": 1084,
+"k": 10,
+"p": 1,
+"de": "(blau) Wir haben das zusammen geschrieben, was lange gedauert hat."
+},
+{
+"id": 1085,
+"k": 10,
+"p": 1,
+"de": "(grau) (durchgestrichen: Wir sind Ihnen)"
+},
+{
+"id": 1086,
+"k": 10,
+"p": 1,
+"de": "(blau) Nein."
+},
+{
+"id": 1087,
+"k": 10,
+"p": 1,
+"de": "Wir sind Ihnen nicht dankbar."
+},
+{
+"id": 1088,
+"k": 10,
+"p": 1,
+"de": "(grau) Wir sind auch nicht mehr so wütend wie am Dienstag."
+},
+{
+"id": 1089,
+"k": 10,
+"p": 1,
+"de": "Am Dienstag waren wir sehr wütend, auch auf Sie."
+},
+{
+"id": 1090,
+"k": 10,
+"p": 1,
+"de": "(blau) Er hat mich angerufen und gefragt, ob das stimmt mit Vater."
+},
+{
+"id": 1091,
+"k": 10,
+"p": 1,
+"de": "Es stimmt."
+},
+{
+"id": 1092,
+"k": 10,
+"p": 1,
+"de": "Das geht Sie aber nichts mehr an."
+},
+{
+"id": 1093,
+"k": 10,
+"p": 1,
+"de": "(grau) Seitdem streiten wir."
+},
+{
+"id": 1094,
+"k": 10,
+"p": 1,
+"de": "Vorher haben wir ja nicht einmal das gemacht."
+},
+{
+"id": 1095,
+"k": 10,
+"p": 1,
+"de": "(blau) Das Geld haben wir gezählt."
+},
+{
+"id": 1096,
+"k": 10,
+"p": 1,
+"de": "Es stimmt."
+},
+{
+"id": 1097,
+"k": 10,
+"p": 1,
+"de": "(grau) Das Tor klemmt."
+},
+{
+"id": 1098,
+"k": 10,
+"p": 1,
+"de": "Zu zweit geht es."
+},
+{
+"id": 1099,
+"k": 10,
+"p": 1,
+"de": "(blau) Am Sonntag um drei gibt es Kuchen in der Halle, der Kuchen ist von Arne, also bringen Sie vielleicht Brot mit."
+},
+{
+"id": 1100,
+"k": 10,
+"p": 1,
+"de": "Levke."
+},
+{
+"id": 1101,
+"k": 10,
+"p": 1,
+"de": "Arne."
+},
+{
+"id": 1102,
+"k": 10,
+"p": 2,
+"de": "Viktoria hatte den roten Stift schon in der Hand."
+},
+{
+"id": 1103,
+"k": 10,
+"p": 2,
+"de": "Sie sah vier Stellen, die sie besser könnte: den holprigen ersten Satz, zweimal „wütend“ hintereinander, das „vielleicht“, das niemand brauchte, und dieses „Nein“, einfach so, mitten im Weg."
+},
+{
+"id": 1104,
+"k": 10,
+"p": 2,
+"de": "Dann schraubte sie den Stift zu."
+},
+{
+"id": 1105,
+"k": 10,
+"p": 2,
+"de": "Es gab in dem ganzen Brief keinen Satz, bei dem sie hätte fragen müssen, für wen er war."
+},
+{
+"id": 1106,
+"k": 10,
+"p": 3,
+"de": "18.02 Uhr"
+},
+{
+"id": 1107,
+"k": 10,
+"p": 3,
+"de": "Guten Abend, ich habe eine Gruppe gemacht."
+},
+{
+"id": 1108,
+"k": 10,
+"p": 3,
+"de": "Sie heißt „Dach“."
+},
+{
+"id": 1109,
+"k": 10,
+"p": 4,
+"de": "18.03 Uhr"
+},
+{
+"id": 1110,
+"k": 10,
+"p": 4,
+"de": "Warum ist sie dabei?"
+},
+{
+"id": 1111,
+"k": 10,
+"p": 5,
+"de": "18.03 Uhr"
+},
+{
+"id": 1112,
+"k": 10,
+"p": 5,
+"de": "Wegen des Brotes."
+},
+{
+"id": 1113,
+"k": 10,
+"p": 6,
+"de": "18.04 Uhr"
+},
+{
+"id": 1114,
+"k": 10,
+"p": 6,
+"de": "Dann nenn sie „Brot“."
+},
+{
+"id": 1115,
+"k": 10,
+"p": 7,
+"de": "18.20 Uhr"
+},
+{
+"id": 1116,
+"k": 10,
+"p": 7,
+"de": "Danke für den Brief."
+},
+{
+"id": 1117,
+"k": 10,
+"p": 7,
+"de": "Ich komme gern."
+},
+{
+"id": 1118,
+"k": 10,
+"p": 7,
+"de": "Reicht ein Brot?"
+},
+{
+"id": 1119,
+"k": 10,
+"p": 8,
+"de": "18.21 Uhr"
+},
+{
+"id": 1120,
+"k": 10,
+"p": 8,
+"de": "Ja."
+},
+{
+"id": 1121,
+"k": 10,
+"p": 9,
+"de": "18.21 Uhr"
+},
+{
+"id": 1122,
+"k": 10,
+"p": 9,
+"de": "Zwei wären schön."
+},
+{
+"id": 1123,
+"k": 10,
+"p": 10,
+"de": "18.22 Uhr"
+},
+{
+"id": 1124,
+"k": 10,
+"p": 10,
+"de": "Eins."
+},
+{
+"id": 1125,
+"k": 10,
+"p": 11,
+"de": "Zwei Tage lang blieb es in der Gruppe still."
+},
+{
+"id": 1126,
+"k": 10,
+"p": 12,
+"de": "Sonntag, 10.15 Uhr"
+},
+{
+"id": 1127,
+"k": 10,
+"p": 12,
+"de": "Zieht euch warm an."
+},
+{
+"id": 1128,
+"k": 10,
+"p": 13,
+"de": "Sonntag, 10.16 Uhr"
+},
+{
+"id": 1129,
+"k": 10,
+"p": 13,
+"de": "Ist sie mit „euch“ auch gemeint?"
+},
+{
+"id": 1130,
+"k": 10,
+"p": 14,
+"de": "Sonntag, 10.31 Uhr"
+},
+{
+"id": 1131,
+"k": 10,
+"p": 14,
+"de": "Ja."
+},
+{
+"id": 1132,
+"k": 10,
+"p": 15,
+"de": "Sonntag, 14.25 Uhr"
+},
+{
+"id": 1133,
+"k": 10,
+"p": 15,
+"de": "Ich gehe jetzt los."
+},
+{
+"id": 1134,
+"k": 10,
+"p": 15,
+"de": "Soll ich außer dem Brot noch etwas mitbringen?"
+},
+{
+"id": 1135,
+"k": 10,
+"p": 16,
+"de": "Sonntag, 14.26 Uhr"
+},
+{
+"id": 1136,
+"k": 10,
+"p": 16,
+"de": "Handschuhe."
+},
+{
+"id": 1137,
+"k": 10,
+"p": 16,
+"de": "Und keine Vorschläge."
+},
+{
+"id": 1138,
+"k": 10,
+"p": 17,
+"de": "Sonntag, 14.27 Uhr"
+},
+{
+"id": 1139,
+"k": 10,
+"p": 17,
+"de": "Vorschläge für das Brot wären in Ordnung."
+},
+{
+"id": 1140,
+"k": 10,
+"p": 18,
+"de": "Nur an den Rändern des Weges lag noch Schnee."
+},
+{
+"id": 1141,
+"k": 10,
+"p": 18,
+"de": "In der Halle war es kälter als draußen, und es roch nach Teer."
+},
+{
+"id": 1142,
+"k": 10,
+"p": 18,
+"de": "Niemand umarmte jemanden."
+},
+{
+"id": 1143,
+"k": 10,
+"p": 18,
+"de": "Auf der Werkbank stand ein Apfelkuchen, der in der Mitte ein wenig eingesunken war."
+},
+{
+"id": 1144,
+"k": 10,
+"p": 19,
+"de": "nimmt das Brot"
+},
+{
+"id": 1145,
+"k": 10,
+"p": 19,
+"de": "Damit das klar ist: Ich erzähle Ihnen nichts mehr."
+},
+{
+"id": 1146,
+"k": 10,
+"p": 20,
+"de": "Das verstehe ich."
+},
+{
+"id": 1147,
+"k": 10,
+"p": 21,
+"de": "Kuchen können Sie haben."
+},
+{
+"id": 1148,
+"k": 10,
+"p": 22,
+"de": "Das ist mehr, als ich erwartet habe."
+},
+{
+"id": 1149,
+"k": 10,
+"p": 23,
+"de": "Sie sollten doch gar nichts erwarten."
+},
+{
+"id": 1150,
+"k": 10,
+"p": 23,
+"de": "Stand in Ihrem Brief."
+},
+{
+"id": 1151,
+"k": 10,
+"p": 23,
+"de": "Ihr Geld kommt übrigens ins Dach."
+},
+{
+"id": 1152,
+"k": 10,
+"p": 24,
+"de": "An der Wand hing eine Liste, in denselben zwei Handschriften wie der Brief."
+},
+{
+"id": 1153,
+"k": 10,
+"p": 24,
+"de": "Neunzehn Jahre lang hatte jeder von ihnen allein gestritten, im Kopf und mit großem Erfolg."
+},
+{
+"id": 1154,
+"k": 10,
+"p": 24,
+"de": "Zu zweit war es deutlich schwieriger."
+},
+{
+"id": 1155,
+"k": 10,
+"p": 25,
+"de": "(blau) Rechts: trocken."
+},
+{
+"id": 1156,
+"k": 10,
+"p": 25,
+"de": "(grau) Rechts: nass."
+},
+{
+"id": 1157,
+"k": 10,
+"p": 25,
+"de": "(grau) Habe eine Leiter mitgebracht."
+},
+{
+"id": 1158,
+"k": 10,
+"p": 25,
+"de": "(blau) Wir haben Leitern."
+},
+{
+"id": 1159,
+"k": 10,
+"p": 25,
+"de": "(blau) Balken über dem Tor: hält noch."
+},
+{
+"id": 1160,
+"k": 10,
+"p": 25,
+"de": "(grau) Hält nicht mehr."
+},
+{
+"id": 1161,
+"k": 10,
+"p": 25,
+"de": "Habe draufgedrückt."
+},
+{
+"id": 1162,
+"k": 10,
+"p": 25,
+"de": "(blau) Wer hat dir erlaubt, da draufzudrücken?"
+},
+{
+"id": 1163,
+"k": 10,
+"p": 25,
+"de": "(grau) Abreißen?"
+},
+{
+"id": 1164,
+"k": 10,
+"p": 25,
+"de": "Ich meine nur, der Vollständigkeit halber."
+},
+{
+"id": 1165,
+"k": 10,
+"p": 25,
+"de": "(blau) Frag das noch einmal, und du gehst zu Fuß nach Hause."
+},
+{
+"id": 1166,
+"k": 10,
+"p": 25,
+"de": "(grau) Von einer Insel?"
+},
+{
+"id": 1167,
+"k": 10,
+"p": 25,
+"de": "(blau) Eben."
+},
+{
+"id": 1168,
+"k": 10,
+"p": 26,
+"de": "Rechts steht aber ein Eimer."
+},
+{
+"id": 1169,
+"k": 10,
+"p": 27,
+"de": "Der steht da immer."
+},
+{
+"id": 1170,
+"k": 10,
+"p": 28,
+"de": "Ja, weil es da immer nass ist."
+},
+{
+"id": 1171,
+"k": 10,
+"p": 28,
+"de": "Reicht mir mal jemand die Leiter?"
+},
+{
+"id": 1172,
+"k": 10,
+"p": 28,
+"de": "Ich war damals übrigens am Hafen."
+},
+{
+"id": 1173,
+"k": 10,
+"p": 28,
+"de": "Am Tag der Beerdigung."
+},
+{
+"id": 1174,
+"k": 10,
+"p": 28,
+"de": "Drüben, am Festlandhafen."
+},
+{
+"id": 1175,
+"k": 10,
+"p": 28,
+"de": "Es war Sturm, es fuhr nichts."
+},
+{
+"id": 1176,
+"k": 10,
+"p": 29,
+"de": "Er sagte es nicht lauter als den Rest und sah dabei nach oben, zu den Balken."
+},
+{
+"id": 1177,
+"k": 10,
+"p": 29,
+"de": "Levke hielt die Leiter schon in den Händen."
+},
+{
+"id": 1178,
+"k": 10,
+"p": 29,
+"de": "Sie stellte sie nicht hin, und sie ließ sie auch nicht los."
+},
+{
+"id": 1179,
+"k": 10,
+"p": 30,
+"de": "Das hättest du schreiben können."
+},
+{
+"id": 1180,
+"k": 10,
+"p": 31,
+"de": "Ja."
+},
+{
+"id": 1181,
+"k": 10,
+"p": 32,
+"de": "Es tropfte in den Eimer, einmal, zweimal."
+},
+{
+"id": 1182,
+"k": 10,
+"p": 32,
+"de": "Viktoria hätte an dieser Stelle etwas gewusst."
+},
+{
+"id": 1183,
+"k": 10,
+"p": 32,
+"de": "Sie aß ein Stück Kuchen."
+},
+{
+"id": 1184,
+"k": 10,
+"p": 33,
+"de": "Halt mal unten fest."
+},
+{
+"id": 1185,
+"k": 10,
+"p": 33,
+"de": "Wegen des Balkens hast du übrigens recht."
+},
+{
+"id": 1186,
+"k": 10,
+"p": 34,
+"de": "Das Tor kam zum Schluss."
+},
+{
+"id": 1187,
+"k": 10,
+"p": 34,
+"de": "Allein war es nicht zu bewegen, und Levke war lange allein gewesen."
+},
+{
+"id": 1188,
+"k": 10,
+"p": 34,
+"de": "Hauke, die Wirtin Wiebke und der alte Fischer Okko hielten es fest, damit es nicht aus der Schiene sprang."
+},
+{
+"id": 1189,
+"k": 10,
+"p": 34,
+"de": "Die Geschwister stellten sich links und rechts hin."
+},
+{
+"id": 1190,
+"k": 10,
+"p": 35,
+"de": "Backbord mehr."
+},
+{
+"id": 1191,
+"k": 10,
+"p": 36,
+"de": "Welche Seite ist das?"
+},
+{
+"id": 1192,
+"k": 10,
+"p": 37,
+"de": "Deine."
+},
+{
+"id": 1193,
+"k": 10,
+"p": 37,
+"de": "Du hast wirklich alles vergessen."
+},
+{
+"id": 1194,
+"k": 10,
+"p": 38,
+"de": "Es quietschte, blieb hängen, ruckte und blieb noch einmal hängen."
+},
+{
+"id": 1195,
+"k": 10,
+"p": 38,
+"de": "Dann ging es auf."
+},
+{
+"id": 1196,
+"k": 10,
+"p": 38,
+"de": "Ein breiter Streifen Licht fiel über den Boden, und draußen lag das Wasser, ganz nah."
+},
+{
+"id": 1197,
+"k": 10,
+"p": 39,
+"de": "So."
+},
+{
+"id": 1198,
+"k": 10,
+"p": 40,
+"de": "Auf dem Tisch lag die Antwort an die Dachdeckerei."
+},
+{
+"id": 1199,
+"k": 10,
+"p": 40,
+"de": "Es standen zwei Unterschriften darunter und ein Wort: reparieren."
+},
+{
+"id": 1200,
+"k": 10,
+"p": 40,
+"de": "Am Montag würde sie mit der ersten Fähre abgehen, gerade noch rechtzeitig."
+},
+{
+"id": 1201,
+"k": 10,
+"p": 41,
+"de": "Und mit der nächsten Fähre vom Festland kam eine Postkarte für Viktoria."
+},
+{
+"id": 1202,
+"k": 10,
+"p": 42,
+"de": "Endlich."
+},
+{
+"id": 1203,
+"k": 10,
+"p": 42,
+"de": "Komm vorbei."
+},
+{
+"id": 1204,
+"k": 10,
+"p": 42,
+"de": "Magda"
+},
+{
+"id": 1205,
+"k": 10,
+"p": 43,
+"de": "Sie stellte die Karte auf den Schalter, wo jeder sie sehen konnte, auch sie selbst."
+},
+{
+"id": 1206,
+"k": 10,
+"p": 43,
+"de": "Danach nahm sie den alten Aushang von der Tür."
+},
+{
+"id": 1207,
+"k": 10,
+"p": 43,
+"de": "Die Schreibstube war wieder geöffnet."
+},
+{
+"id": 1208,
+"k": 10,
+"p": 44,
+"de": "Ich höre zu."
+},
+{
+"id": 1209,
+"k": 10,
+"p": 44,
+"de": "Schreiben müssen Sie."
+},
+{
+"id": 1210,
+"k": 10,
+"p": 45,
+"de": "Der erste Kunde stand schon davor und las ihn, den Hut in der Hand."
+},
+{
+"id": 1211,
+"k": 10,
+"p": 46,
+"de": "Ich möchte jemandem mitteilen, dass ich ein einziges Wort gehört und mir den Rest ausgedacht habe."
+},
+{
+"id": 1212,
+"k": 10,
+"p": 46,
+"de": "An wen der Brief geht, sage ich Ihnen nicht."
+},
+{
+"id": 1213,
+"k": 10,
+"p": 47,
+"de": "Das müssen Sie auch nicht."
+},
+{
+"id": 1214,
+"k": 10,
+"p": 48,
+"de": "Er setzte sich."
+},
+{
+"id": 1215,
+"k": 10,
+"p": 48,
+"de": "Viktoria schob ihm ein Blatt hin."
+},
+{
+"id": 1216,
+"k": 10,
+"p": 48,
+"de": "Herr Hinrichs nahm den Stift und sah sie an."
+},
+{
+"id": 1217,
+"k": 10,
+"p": 49,
+"de": "Und wie fange ich an?"
+},
+{
+"id": 1218,
+"k": 10,
+"p": 50,
+"de": "Viktoria antwortete nicht."
+},
+{
+"id": 1219,
+"k": 10,
+"p": 50,
+"de": "Der Ofen knackte, vom Dach tropfte es, und irgendwo unten am Wasser wurde gehämmert."
+},
+{
+"id": 1220,
+"k": 10,
+"p": 50,
+"de": "Er wartete noch einen Moment."
+},
+{
+"id": 1221,
+"k": 10,
+"p": 50,
+"de": "Dann schrieb er los."
+}
+]
