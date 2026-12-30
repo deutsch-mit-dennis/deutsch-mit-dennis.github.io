@@ -90,7 +90,8 @@ def briefe():
         for t in text: ln(t)
         y += 6; ln('Schreiben Sie etwas zu diesen Punkten:', 'i', after=20)
         for t in pts: put(p, 89, y, '•', 'r', 12, (0, 0, 0)); ln(t, x=107, after=18)
-        y += 22
+        y += 8
+        if head == 'Aufgabe A': ln('oder', 'b', after=30)
     save(d, n)
 
 def drop(n, pages):
