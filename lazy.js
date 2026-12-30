@@ -40,15 +40,15 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261223a"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261230r",
+    "hoeren-data.js?v=20261230s",
     "hoeren-extra.js?v=20261225s"
   ],
   "lesen": [
     "lesen-data.js?v=20261216a",
     "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
-    "lesebuch-tr.js?v=20261230e",
-    "lesebuch.js?v=20261230e"
+    "lesebuch-tr.js?v=20261230i",
+    "lesebuch.js?v=20261230h"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
@@ -64,7 +64,7 @@ window.DMLazy = (() => {
     "grammatik.js?v=20261227u"
   ],
   "beruf2": [
-    "beruf-b2-data.js?v=20261230r",
+    "beruf-b2-data.js?v=20261230s",
     "beruf-b2-sprechen.js?v=20261227a",
     "grammatik.js?v=20261227u"
   ],
@@ -76,7 +76,7 @@ window.DMLazy = (() => {
     "lid-warum.js?v=20261111m"
   ],
   "muster": [
-    "muster-data.js?v=20261230r"
+    "muster-data.js?v=20261230s"
   ],
   "fakten": [
     "pruefung-fakten.js?v=20261225s"
@@ -85,9 +85,9 @@ window.DMLazy = (() => {
     "b2-30.js?v=20261113g2"
   ],
   "b2t": [
-    "sprachbausteine-data.js?v=20261230r",
-    "telc-b2-sprechen-data.js?v=20261230r",
-    "b2-training.js?v=20261230r"
+    "sprachbausteine-data.js?v=20261230s",
+    "telc-b2-sprechen-data.js?v=20261230s",
+    "b2-training.js?v=20261230s"
   ],
   "b130": [
     "b1-30.js?v=20261117w"
@@ -112,7 +112,7 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261230r"
+    "simulation.js?v=20261230s"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
@@ -139,7 +139,7 @@ window.DMLazy = (() => {
   ],
   "schreibplus": [
     "diktat.js?v=20261218m",
-    "schreibtraining.js?v=20261230r"
+    "schreibtraining.js?v=20261230s"
   ],
   "amt": [
     "amtsdeutsch.js?v=20261227a"
@@ -169,8 +169,8 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261230r",
-    "ui-i18n-rows.js?v=20261230r"
+    "home-i18n-more.js?v=20261230s",
+    "ui-i18n-rows.js?v=20261230s"
   ],
   "mini": [
     "mini-data.js?v=20261227k",

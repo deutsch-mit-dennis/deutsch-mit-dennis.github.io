@@ -491,8 +491,6 @@
     "Grammatik C1 und B2|Grammar C1 and B2|Граматика C1 і B2|Грамматика C1 и B2|قواعد C1 و B2|دستور زبان C1 و B2|C1 ve B2 dil bilgisi|Gramática C1 y B2|Grammatica C1 e B2",
     "Amtsdeutsch und Klartext|Official German and plain language|Мова офіційних листів і проста мова|Язык официальных писем и простой язык|لغة الدوائر الرسمية واللغة البسيطة|زبان اداری و زبان ساده|Resmî dil ve sade dil|Lenguaje administrativo y lenguaje claro|Tedesco burocratico e linguaggio semplice",
     "Weiter mit C1: Lesen, Lieder, Wörter|Continue with C1: reading, songs, words|Далі з C1: читання, пісні, слова|Дальше с C1: чтение, песни, слова|تابع مع C1: قراءة، أغانٍ، كلمات|ادامه با C1: خواندن، آهنگ، واژه|C1 ile devam et: okuma, şarkılar, kelimeler|Sigue con C1: lectura, canciones, palabras|Continua con C1: lettura, canzoni, parole",
-    "Übersetzen: Tippe auf ein Wort.|Translate: tap a word.|Переклад: торкнися слова.|Перевод: нажми на слово.|الترجمة: اضغط على كلمة.|ترجمه: روی یک کلمه بزن.|Çeviri: Bir kelimeye dokun.|Traducir: toca una palabra.|Tradurre: tocca una parola.",
-    "Satz für Satz|Sentence by sentence|Речення за реченням|Предложение за предложением|جملة بعد جملة|جمله به جمله|Cümle cümle|Frase por frase|Frase per frase",
   ];
   if (DM.uiRowsReady) DM.uiRowsReady();
 })();

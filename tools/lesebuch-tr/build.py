@@ -2,9 +2,10 @@
 
   python3 tools/lesebuch-tr/extract.py && python3 tools/lesebuch-tr/check.py lex && python3 tools/lesebuch-tr/check.py lang en ...
   python3 tools/lesebuch-tr/build.py            (then raise V in lesebuch-tr.js)
+New book: add its id to BOOKS in extract.py – build.py writes the list into lesebuch-tr.js, the page needs no other change.
 After a text change in lesebuch/<book>.json the unit numbers move: extract.py prints new numbers, translate again from there.
 """
-import json, sys
+import json, re, sys
 from pathlib import Path
 from check import H, src, tsv, used
 from extract import BOOKS, ROOT, paragraphs
@@ -35,3 +36,5 @@ for b in BOOKS:
         s, w = dict(tsv(H / 'tr' / c / f'{b}.tsv', 2)), dict(tsv(H / 'tr' / c / 'words.tsv', 2))
         dump(f'{b}.{c}', {'s': [s[str(r['id'])] for r in rows], 'w': [w[l] for l in lem]})
     print(b, len(rows), 'sentences', len(lem), 'words')
+js = ROOT / 'lesebuch-tr.js'; old = js.read_text(encoding='utf-8')
+js.write_text(re.sub(r'/\*books\*/.*?/\*end\*/', lambda m: '/*books*/[' + ', '.join(f"'{b}'" for b in BOOKS) + ']/*end*/', old, count=1), encoding='utf-8')
