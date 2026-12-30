@@ -12,7 +12,7 @@
    Keyboard: the text is one tab stop, arrow keys go to the next word / sentence, Enter translates. */
 (function () {
   'use strict';
-  const DM = window.DM, x = DM.esc, V = '20261230g';
+  const DM = window.DM, x = DM.esc, V = '20261230h';
   const BOOKS = /*books*/['a1a2', 'b1', 'ck-a1a2', 'ck-b1', 'fb-a1a2', 'fb-b1', 'fe-a1a2', 'fe-b1', 'fe-b2', 'fe-c1']/*end*/;   // written by tools/lesebuch-tr/build.py
   const LANGS = { en: 'English', uk: 'Українська', ru: 'Русский', ar: 'العربية', fa: 'فارسی', tr: 'Türkçe', es: 'Español', it: 'Italiano' };
   /* second line of the note above the text; the first line is always German */

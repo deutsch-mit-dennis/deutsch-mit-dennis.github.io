@@ -156,7 +156,7 @@ def exercises(c):
                 blk.append(R(f'{j + 1}. {e(it["q"])}', 'item'))
                 blk += [R(f'&nbsp;&nbsp;&nbsp;&nbsp;{"abcdefg"[m]}) {e(o)}', 'item') for m, o in enumerate(it['options'])]
             elif ex['type'] == 'tf':
-                blk.append(R(f'{j + 1}. {e(it["q"])} &nbsp; <font color="#566078">☐ richtig &nbsp; ☐ falsch</font>'.replace('☐', '<font name="Sym">☐</font>'), 'item'))
+                blk.append(R(f'{j + 1}. {e(it["q"])} &nbsp; <font color="#566078">☐ richtig &nbsp; ☐ falsch</font>'.replace('☐', '<font name="Sym">☐</font>'), 'item'))
             elif ex['type'] == 'order':
                 parts = re.split(r'\s+(?:–\s+)?(?=[A-H][:)]\s)', it['q'])
                 blk += [R(e(s), 'item') for s in parts]
