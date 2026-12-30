@@ -278,12 +278,11 @@
       <h1>${n}. ${x(c.title)}</h1>
       <figure class="lb-fig"><img src="assets/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.webp" alt="${c.img_alt ? x(c.img_alt) : `Bild zur Geschichte „${x(c.title)}“: ${SCENE[ser(meta(d.id))]}`}" width="1200" height="${size(meta(d.id))[0]}" loading="lazy" decoding="async"><figcaption>KI-Bild (Gemini)</figcaption></figure>
       ${audio}
-      ${window.LBTR ? LBTR.bar(d.id) : ''}
-      <p class="dm-small">Tipp: Tippe auf ein <span class="lb-fn" style="cursor:default">markiertes Wort</span>. Dann siehst du die Erklärung.</p>
+      ${window.LBTR && LBTR.has(d.id) ? LBTR.bar(d.id) : `<p class="dm-small">Tipp: Tippe auf ein <span class="lb-fn" style="cursor:default">markiertes Wort</span>. Dann siehst du die Erklärung.</p>`}
       <div class="lb-text" lang="de">${text}</div>
       ${rid ? riddle(rid) + '<div id="lb-rest" tabindex="-1"></div>' : tail}`, 'lb-page');
     const main = $('main .dm-page');
-    if (window.LBTR) LBTR.attach(main, d.id, n);   // tap-to-translate (A1-B1), lesebuch-tr.js
+    if (window.LBTR) LBTR.attach(main, d.id, n);   // tap-to-translate (books in LBTR.has), lesebuch-tr.js
     if (rid) riddlePlay(main, rid, `lbr:${d.id}:${n}`, solved => { setTimeout(() => { if (window.LBTR) LBTR.attach(main, d.id, n); }, 0); return `<div class="lb-text" lang="de">${more}${solved ? '' : `<p class="lb-rsol"><b>Auflösung des Rätsels:</b> ${x(rid.answer.replace(/([^.!?])$/, '$1.'))} ${x(rid.why)}</p>`}</div>${tail}`; });
     main.addEventListener('click', ev => {
       const b = ev.target.closest('.lb-fn[aria-controls]');

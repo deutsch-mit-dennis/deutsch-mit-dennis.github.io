@@ -490,8 +490,6 @@
     "{1} Wörter und Wendungen|{1} words and phrases|Слова й вислови: {1}|Слова и выражения: {1}|{1} كلمة وتعبير|{1} واژه و عبارت|{1} kelime ve kalıp|{1} palabras y expresiones|{1} parole ed espressioni",
     "Grammatik zum Auffrischen (B2)|Grammar to refresh (B2)|Граматика для повторення (B2)|Грамматика для повторения (B2)|قواعد للمراجعة (B2)|مرور دستور زبان (B2)|Tekrar için dil bilgisi (B2)|Gramática para repasar (B2)|Grammatica da ripassare (B2)",
     "Weiter mit C1: Lesen, Lieder, Wörter|Continue with C1: reading, songs, words|Далі з C1: читання, пісні, слова|Дальше с C1: чтение, песни, слова|تابع مع C1: قراءة، أغانٍ، كلمات|ادامه با C1: خواندن، آهنگ، واژه|C1 ile devam et: okuma, şarkılar, kelimeler|Sigue con C1: lectura, canciones, palabras|Continua con C1: lettura, canzoni, parole",
-    "Übersetzen: Tippe auf ein Wort.|Translate: tap a word.|Переклад: торкнися слова.|Перевод: нажми на слово.|الترجمة: اضغط على كلمة.|ترجمه: روی یک کلمه بزن.|Çeviri: Bir kelimeye dokun.|Traducir: toca una palabra.|Tradurre: tocca una parola.",
-    "Satz für Satz|Sentence by sentence|Речення за реченням|Предложение за предложением|جملة بعد جملة|جمله به جمله|Cümle cümle|Frase por frase|Frase per frase",
   ];
   if (DM.uiRowsReady) DM.uiRowsReady();
 })();
