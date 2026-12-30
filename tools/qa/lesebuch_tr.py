@@ -5,7 +5,9 @@ python tools/qa/lesebuch_tr.py [width ...] [book ...] [lang ...]      BROWSER=we
 - every book of lesebuch.js has a translation (exceptions: NO_TR), every chapter: all words of the story are wrapped, word order = data
 - one tap = word + sentence + German explanation of a marked word; next word, same word, tap beside, tap between two lines, ✕, Escape
 - language: device language is used at once, unknown or English: one tap on a language and the translation is there
-- keyboard: one tab stop, arrow keys, Enter, Escape; offline message; text behind a riddle
+- keyboard: one tab stop, arrow keys, Enter, Escape; text behind a riddle
+- slow or missing internet: a tap before the book file is there is answered later, message in the own language, the same word tries again
+- turned phone: the tapped word stays visible; no "Ich → ich" at the start of a sentence
 - every sentence of three chapters and of two long C1 chapters (test data): the panel never covers the tapped sentence"""
 import json, os, re, sys
 from playwright.sync_api import sync_playwright
@@ -28,19 +30,19 @@ check(len(shelf) >= 12 and not [b for b in shelf if b not in ALL and b not in NO
 check(not [f for b in ALL for f in [b] + [f'{b}.{l}' for l in LANGS] if not os.path.exists(os.path.join(R, 'lesebuch-tr', f + '.json'))], 'Übersetzungsdatei fehlt')
 
 PANEL = '#lb-trp:not([hidden]) .lb-trp-s'
-# tap on every sentence (last word, and every marked word): is it readable above the panel?
+# tap on every sentence (first and last word, and every marked word): is it readable above the panel?
 EVERY = """async max=>{const out=[],wait=()=>new Promise(r=>setTimeout(r,0)),p=()=>document.getElementById('lb-trp'),seen=new Set(),todo=[];
- document.querySelectorAll('.lb-text .lb-w').forEach(w=>{const u=w.dataset.u;if(!seen.has(u)||w.closest('.lb-fn')){seen.add(u);const ws=[...document.querySelectorAll(`.lb-w[data-u="${u}"]`)];const e=w.closest('.lb-fn')?w:ws[ws.length-1];if(!todo.includes(e))todo.push(e)}});
+ document.querySelectorAll('.lb-text .lb-w').forEach(w=>{const u=w.dataset.u;if(!seen.has(u)||w.closest('.lb-fn')){seen.add(u);const ws=[...document.querySelectorAll(`.lb-w[data-u="${u}"]`)];const e=w.closest('.lb-fn')?w:ws[ws.length-1];if(!todo.includes(e))todo.push(e);if(ws[0]!==e&&!todo.includes(ws[0]))todo.push(ws[0])}});
  for(const [k,w] of todo.entries()){scrollTo(0,scrollY+w.getBoundingClientRect().top-(k%3?innerHeight-30:120));w.click();for(let j=0;j<200&&!(p()&&!p().hidden&&p().querySelector('.lb-trp-s')&&w.classList.contains('lb-w-on')&&p().querySelector('.lb-trp-w').textContent.includes(w.textContent));j++)await wait();
   await wait();await wait();const r=[...document.querySelectorAll('.lb-s-on')].map(e=>e.getBoundingClientRect()),a=Math.min(...r.map(q=>q.top)),b=Math.max(...r.map(q=>q.bottom)),q=w.getBoundingClientRect(),t=p().getBoundingClientRect(),h=document.querySelector('header.dm-header').getBoundingClientRect().bottom;
-  out.push({u:w.dataset.u,w:w.textContent,sent:Math.round(b-a),a:Math.round(a-h),b:Math.round(t.top-b),wa:Math.round(q.top-h),wb:Math.round(t.top-q.bottom),high:Math.round(t.height),inside:p().scrollHeight>p().clientHeight+1,over:p().scrollWidth>p().clientWidth+1,expl:!w.closest('.lb-fn')||!!p().querySelector('.lb-trp-e')})}
+  out.push({u:w.dataset.u,w:w.textContent,sent:Math.round(b-a),a:Math.round(a-h),b:Math.round(t.top-b),wa:Math.round(q.top-h),wb:Math.round(t.top-q.bottom),high:Math.round(t.height),inside:p().scrollHeight>p().clientHeight+1,over:p().scrollWidth>p().clientWidth+1,same:(x=>x.length>1&&x[0].trim().toLowerCase()===x[1].trim().toLowerCase())(p().querySelector('.lb-trp-w').textContent.split('→')),expl:!w.closest('.lb-fn')||!!p().querySelector('.lb-trp-e')})}
  return out}"""
 def every(pg, tag, height):
     for q in pg.evaluate(EVERY, height):
         stat['n'] += 1; stat['inside'] += q['inside']; stat['high'] = max(stat['high'], q['high'])
         fits = q['sent'] + 150 + 100 < height; stat['long'] += not fits
         check((q['a'] >= -1 and q['b'] >= -1) if fits else (q['wa'] >= -1 and q['wb'] >= -1), f'{tag} Satz verdeckt {q}')
-        check(not q['over'] and q['expl'], f'{tag} Fenster: {q}')
+        check(not q['over'] and q['expl'] and not q['same'], f'{tag} Fenster: {q}')
 
 def fake(lang_len=1.2):
     """C1 book with test data in the real format: the German sentence again, 20 % longer, stands for the translation"""
@@ -122,11 +124,41 @@ with sync_playwright() as pw:
         pg = page(width, 780, 'de-DE'); fb = next(x for x in ('b1', *ALL) if x in ALL); opened(pg, fb, 4); f = pg.locator('.lb-fn .lb-w').first; high = pg.evaluate("document.querySelector('.lb-text').offsetHeight")
         press(pg, f); pg.wait_for_selector('.lb-trp-l'); check(pg.is_visible('.lb-trp-e'), f'{width}: Erklärung fehlt bei der Sprachfrage')
         pg.route('**/lesebuch-tr/*.*.json*', lambda r: r.abort()); press(pg, pg.locator('[data-tl=ru]')); pg.wait_for_selector(PANEL)
-        check('lädt gerade nicht' in pg.inner_text(PANEL) and pg.is_visible('.lb-trp-e'), f'{width}: Meldung ohne Internet'); pg.unroute('**/lesebuch-tr/*.*.json*')
+        check('Проверь интернет' in pg.inner_text(PANEL) and pg.is_visible('.lb-trp-e'), f'{width}: Meldung ohne Internet')
+        press(pg, f); pg.wait_for_timeout(300); check(pg.is_visible('.lb-trp-s') and 'Проверь интернет' in pg.inner_text(PANEL), f'{width}: zweiter Tipp ohne Internet schließt das Fenster'); pg.unroute('**/lesebuch-tr/*.*.json*')
+        ru = load(f'{fb}.ru')['s']; there = "t=>{const e=document.querySelector('#lb-trp:not([hidden]) .lb-trp-s');return e&&t.includes(e.textContent)}"
+        press(pg, f); pg.wait_for_function(there, arg=ru[int(f.get_attribute('data-u'))])   # internet is back: ONE tap on the same word
         press(pg, pg.locator('.lb-w').nth(2)); pg.wait_for_selector('.lb-trp-s[lang=ru]'); press(pg, f); pg.wait_for_selector('.lb-trp-e')
         check(pg.evaluate("document.querySelector('.lb-text').offsetHeight") == high, f'{width}: der Text springt')
         if SHOTS: pg.screenshot(path=f'{SHOTS}/{width}-ru-erklaerung.png')
         check(not pg.err, f'{width}: JS {pg.err[:3]}'); pg.context.close()
+        # 6b. tap before the book file is there (slow internet), on normal and on marked words; failed download; keyboard
+        for sel, how in (('p:nth-of-type(2)', 'tap'), ('.lb-fn', 'tap'), ('.lb-fn', 'key'), ('p:nth-of-type(2)', 'fail'), ('.lb-fn', 'fail'), ('p:nth-of-type(2)', 'online')):
+            pg = page(width, 780, 'ru'); held = []; tag = f'{width} früher Tipp {sel} {how}'; pg.route(f'**/lesebuch-tr/{fb}.json*', lambda r: held.append(r))
+            pg.goto(BASE + '#lesen'); pg.goto(f'{BASE}#lesen/buch/{fb}/4'); pg.wait_for_selector('.lb-text'); e = pg.locator(f'.lb-text {sel}').first; e.scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+            pt = e.evaluate("e=>{const w=document.createTreeWalker(e,4);let n=w.nextNode();while(!/\\p{L}{3}/u.test(n.data)||n.parentElement.closest('.lb-who'))n=w.nextNode();const r=document.createRange(),i=n.data.search(/\\p{L}{3}/u);r.setStart(n,i);r.setEnd(n,i+3);const q=r.getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2,n.data.slice(i).match(/[\\p{L}\\p{N}]+(?:[-’'][\\p{L}\\p{N}]+)*/u)[0]]}")
+            def go():
+                if how == 'key': e.focus(); pg.keyboard.press('Enter')
+                else: (pg.touchscreen.tap if width < 1000 else pg.mouse.click)(pt[0], pt[1])
+            go(); pg.wait_for_function("document.querySelector('#lb-trp:not([hidden])')", timeout=1000); check('Einen Moment' in pg.inner_text('.lb-trp-w'), f'{tag}: keine Rückmeldung'); check(pg.locator('.lb-tip:visible').count() == 0, f'{tag}: Erklärung klappt im Text auf')
+            pg.wait_for_timeout(600); go(); check(pg.is_visible('#lb-trp'), f'{tag}: ungeduldiger zweiter Tipp schließt')
+            if how in ('fail', 'online'):
+                for h in held: h.abort()
+                held.clear(); pg.wait_for_selector(PANEL); check('Проверь интернет' in pg.inner_text(PANEL) and (sel != '.lb-fn' or pg.is_visible('.lb-trp-e')), f'{tag}: Meldung'); check(pg.is_hidden('#lb-trp [data-a=lang]'), f'{tag}: 🌐 ohne Buchdatei')
+                pg.unroute(f'**/lesebuch-tr/{fb}.json*')
+                if how == 'fail': go()
+                else: pg.evaluate("dispatchEvent(new Event('online'))")
+            else:
+                for h in held: h.continue_()
+            pg.wait_for_selector('.lb-w-on'); on = pg.locator('.lb-w-on'); check(on.inner_text() == pt[2], f'{tag}: {on.inner_text()} statt {pt[2]}'); pg.wait_for_function(there, arg=ru[int(on.get_attribute('data-u'))])
+            press(pg, pg.locator('#lb-trp [data-a=close]')); check(pg.is_hidden('#lb-trp'), f'{tag}: ✕'); check(not pg.err, f'{tag}: JS {pg.err[:3]}'); pg.context.close()
+        # 6c. phone turned while the panel is open
+        if width < 1000:
+            pg = page(width, 780, 'ru'); opened(pg, 'fb-b1' if 'fb-b1' in ALL else fb, 1); w = pg.locator('.lb-w').nth(150); press(pg, w); pg.wait_for_selector(PANEL)
+            for size in ((780, width), (width, 780)):
+                pg.set_viewport_size({'width': size[0], 'height': size[1]}); pg.wait_for_timeout(700)
+                q, t = w.bounding_box(), pg.locator('#lb-trp').bounding_box(); check(q['y'] >= 0 and q['y'] + q['height'] <= t['y'] + 1 and t['height'] <= size[1] / 2 + 2, f'{width} gedreht auf {size}: Wort {q} Fenster {t}')
+            check(not pg.err, f'{width} gedreht: JS {pg.err[:3]}'); pg.context.close()
         # 7. every sentence stays visible
         pg = page(width, 568, 'es' if 'en' in TAPS else TAPS[-1])
         for b2, n, h in (('fb-b1', 1, 568), ('b1', 4, 640), ('ck-b1', 7, 740), ('a1a2', 4, 360)):
