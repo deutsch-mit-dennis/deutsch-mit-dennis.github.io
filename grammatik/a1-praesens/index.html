@@ -18,7 +18,7 @@
 a{color:var(--blue)}header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pn a{min-height:44px;display:inline-flex;align-items:center}
-header a{white-space:nowrap}.time td:last-child,.time th:last-child{white-space:nowrap}td{overflow-wrap:anywhere}.q li,.q h3{overflow-wrap:anywhere;hyphens:auto}@media(max-width:360px){header{gap:8px}.brand{font-size:1rem}header a:last-child{font-size:.9rem}}.brand{font-weight:800;color:var(--ink);text-decoration:none;font-size:1.1rem;gap:.28em}.brand i{font-style:normal;color:var(--blue)}
+header a{white-space:nowrap}.time td:last-child,.time th:last-child{white-space:nowrap}td,th{overflow-wrap:break-word}.facts td{overflow-wrap:anywhere}.q li,.q h3{overflow-wrap:anywhere;hyphens:auto}@media(max-width:360px){header{gap:8px}.brand{font-size:1rem}header a:last-child{font-size:.9rem}}.brand{font-weight:800;color:var(--ink);text-decoration:none;font-size:1.1rem;gap:.28em}.brand i{font-style:normal;color:var(--blue)}
 .crumbs{font-size:.9rem;color:var(--muted);margin:16px 0 4px}.crumbs a{color:var(--muted)}
 header a,.crumbs a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}@media(max-width:340px){header a{padding:0 3px}}
 h1{font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.2;margin:.3em 0}h2{font-size:1.3rem;margin:1.6em 0 .4em}
@@ -29,6 +29,7 @@ h1{font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.2;margin:.3em 0}h2{font-size
 .lyrics{white-space:pre-line;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .lyrics b{display:block;color:var(--muted);font-size:.85rem;margin-top:10px}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+@media(max-width:480px){table{display:block;overflow-x:auto}td,th{padding:8px 5px;font-size:.94rem}}
 .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
 .q h3{font-size:1rem;margin:0 0 8px}.q ol{margin:0;padding-left:1.4em}.q li.ok{font-weight:700;color:var(--green)}.q li.ok::after{content:" ✓"}
 .q img{width:calc(25% - 6px);max-width:110px;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 4px 6px 0}
@@ -64,6 +65,6 @@ mark{background:#fff3b0;padding:0 2px;border-radius:3px}.box{background:#fff;bor
 <p class="small stand">Stand: 23.12.2026</p>
 <p class="report">Fehler gefunden? Ein Prüfer liest mit – schreib mir: <a href="mailto:dennis.prudnikau@gmail.com?subject=Fehler%20gefunden%3A%20https%3A%2F%2Fdeutsch-mit-dennis.de%2Fgrammatik%2Fa1-praesens%2F&amp;body=Seite%3A%20https%3A%2F%2Fdeutsch-mit-dennis.de%2Fgrammatik%2Fa1-praesens%2F%0A%0A">dennis.prudnikau@gmail.com</a></p>
 </main>
-<footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/grammatik/">Grammatik</a><a href="/lektionen/">Lektionen</a><a href="/pruefung/">Prüfung</a><a href="/material/">Arbeitsblätter</a><a href="/ueber-mich/">Über mich</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis Prudnikau, DaZ-Lehrer und lizenziertem Prüfer.</footer>
+<footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/grammatik/">Grammatik</a><a href="/lektionen/">Lektionen</a><a href="/pruefung/">Prüfung</a><a href="/material/">Arbeitsblätter</a><a href="/ueber-mich/">Über mich</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis C1 – Kurse bis B2, Prüfungstraining, Lieder und Bücher. Von Dennis Prudnikau, DaZ-Lehrer und lizenziertem Prüfer.</footer>
 <script defer src="/kaffee.js?v=20261225a"></script>
 </body></html>
