@@ -124,7 +124,7 @@
         const w = part.items[n - 1] ? solOf(part.items[n - 1]) : m;
         return /(^|[.!?]\s+)$/.test(all.slice(0, at)) ? w.charAt(0).toUpperCase() + w.slice(1) : w;   // first word of a sentence
       });
-      const sent = full.split(/(?<=[^\s.\d][^\s.][.!?])\s+(?=[\p{Lu}„\u0001])|\n+/u).find((s) => s.includes("\u0001")) || full;
+      const sent = full.replace(/([^\s.\d][^\s.][.!?])\s+(?=[\p{Lu}„\u0001])/gu, "$1\u0002").split(/\u0002|\n+/).find((s) => s.includes("\u0001")) || full;
       const more = bank ? [part.opts[answers[i]], ...part.opts.filter((o, k) => k !== it.a && k !== answers[i])].slice(0, 2).map(bare) : [];
       return { q: sent.replace("\u0001", "…").trim(), a: sol, opts: bank ? [sol, ...more].sort((a, b) => a.localeCompare(b, "de")) : it.opts, hint: it.why || "", src: "Sprachbausteine: " + set.title, level: "B2" };
     };

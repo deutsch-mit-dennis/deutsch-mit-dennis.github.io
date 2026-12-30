@@ -3,7 +3,7 @@
    LiD-Simulation: Fragen aus window.LID_KATALOG (BAMF-Gesamtfragenkatalog).
    Fortschritt und Antworten bleiben nur im Browser (DM.store.sim). */
 (() => {
-  const V = '20261227n';
+  const V = '20261230r';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const e = s => DM.esc(s);
@@ -187,7 +187,7 @@
       if (!synth) { finish(); return; }
       const V = pickVoices();
       const chunks = [];
-      lines.forEach(l => String(l.t).split(/(?<=[.!?…])\s+/).reduce((acc, s) => { if (acc.length && (acc[acc.length - 1] + ' ' + s).length < 180) acc[acc.length - 1] += ' ' + s; else acc.push(s); return acc; }, []).forEach((t, i) => chunks.push({ s: l.s, t, pause: i === 0 })));
+      lines.forEach(l => String(l.t).replace(/([.!?…])\s+/g, '$1\u0002').split('\u0002').reduce((acc, s) => { if (acc.length && (acc[acc.length - 1] + ' ' + s).length < 180) acc[acc.length - 1] += ' ' + s; else acc.push(s); return acc; }, []).forEach((t, i) => chunks.push({ s: l.s, t, pause: i === 0 })));
       let i = 0;
       const next = () => {
         if (job.cancelled) return;
@@ -937,13 +937,13 @@
     return { got: ok * p.pts, max: its.length * p.pts, rated: true, ok, n: its.length };
   }
   function score(ex, st) {
-    const sk = {}, raw = {}, open = {};   // open: skills with a handed-in text or a speaking part that is not rated yet (DTZ, telc)
+    const sk = {}, raw = {}, open = {};   // open: skills with a handed-in text or a speaking part that is not rated yet (DTZ, telc, DTB)
     let unrated = 0;
     st.secs.forEach(si => ex.sections[si].parts.forEach((p, pi) => {
       if (!onlyOK(st, pi)) return;
       const r = partScore(p, st);
       if (!r.rated) unrated++;
-      if (!r.rated && /^(dtz|telc)$/.test(ex.rule) && (p.kind === 'speak' || st.paper || words(st.write[p._key]?.text) > 0)) open[p.skill] = true;
+      if (!r.rated && /^(dtz|telc|dtb)$/.test(ex.rule) && (p.kind === 'speak' || st.paper || words(st.write[p._key]?.text) > 0)) open[p.skill] = true;
       raw[p.skill] ||= { got: 0, max: 0 };
       raw[p.skill].got += r.got; raw[p.skill].max += r.max;
     }));
@@ -979,6 +979,7 @@
     }
     if (rule === 'dtb') {
       const ks = ['lesen', 'hoeren', 'schreiben', 'sprechen'], vals = ks.map(g), tot = vals.reduce((a, b) => a + b, 0);
+      if (isOpen) return { pass: null, open: true, head: `Noch kein Ergebnis: Bewerte zuerst ${waiting(open)}`, lines: ks.map(k => `${sk[k]?.label || k}: ${open[k] ? NOTYET : `${fmt(g(k))} von 60 (60 % = 36) ${g(k) >= 36 ? '✓' : '✗'}`}`) };
       const strong = vals.filter(v => v >= 36).length, weakest = Math.min(...vals);
       const pass = tot >= 144 && strong >= 3 && weakest >= 24;
       return { pass, head: pass ? 'Bestanden' : 'Noch nicht bestanden', lines: [`Gesamt: ${fmt(tot)} von 240 Punkten (nötig: 144) ${tot >= 144 ? '✓' : '✗'}`, `Fertigkeiten mit mindestens 60 %: ${strong} von 4 (nötig: 3) ${strong >= 3 ? '✓' : '✗'}`, `Schwächste Fertigkeit: ${fmt(weakest)} von 60 (nötig: 24) ${weakest >= 24 ? '✓' : '✗'}`] };
@@ -1010,7 +1011,8 @@
     }
     if (rule === 'dtb') {
       const ks = mode === 'written' ? ['lesen', 'hoeren', 'schreiben'] : ['sprechen'];
-      const lines = ks.map(k => `${sk[k]?.label || k}: ${fmt(g(k))} von 60 (60 % = 36) ${mark(g(k) >= 36)}`);
+      const lines = ks.map(k => `${sk[k]?.label || k}: ${open[k] ? `${NOTYET} – ${RATE_IT}` : `${fmt(g(k))} von 60 (60 % = 36) ${mark(g(k) >= 36)}`}`);
+      if (ks.some(k => open[k])) return { pass: null, open: true, head: `Noch kein Ergebnis: Bewerte zuerst ${waiting(open)}`, lines: [...lines, tail] };
       const tot = ks.reduce((a, k) => a + g(k), 0);
       return { pass: null, head: `${mode === 'written' ? 'Schriftlicher' : 'Mündlicher'} Teil: ${fmt(tot)} von ${ks.length * 60} Punkten`, lines: [...lines, 'Beim DTB zählen alle vier Fertigkeiten zusammen (mind. 144 von 240, drei Fertigkeiten mit 60 %, die schwächste mit 40 %). ' + tail] };
     }

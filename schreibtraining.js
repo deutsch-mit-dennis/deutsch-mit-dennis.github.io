@@ -264,7 +264,7 @@
     };
     // whole sentence for the mistakes notebook: only mistake n is still wrong, the others are corrected
     const sentence = (n, right) => {
-      const s = t.text.split('\n').flatMap(l => l.split(/(?<=[.!?])\s+(?=\p{Lu}|\{)/u)).find(l => l.includes(`{${n}}`));
+      const s = t.text.split('\n').flatMap(l => l.replace(/([.!?])\s+(?=\p{Lu}|\{)/gu, '$1\u0002').split('\u0002')).find(l => l.includes(`{${n}}`));
       const r = s.replace(/\{(\d)\}/g, (_, k) => +k === n && !right ? t.err[k - 1].bad.replace(/\*/g, '') : t.err[k - 1].good);
       return r[0].toLocaleUpperCase('de') + r.slice(1); // the first sentence after the greeting starts small in the letter
     };

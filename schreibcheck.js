@@ -332,9 +332,9 @@
       }
     });
     // R) „seit 5 Jahre“ → „seit 5 Jahren“ (numbers are no tokens, so this rule reads the text itself). sure: wins against LanguageTool
-    for (const m of text.matchAll(/(?<!\p{L})(seit|vor|nach|in)\s+((?:[2-9]|[1-9]\d+)|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn|\p{Ll}*(?:zig|ßig))\s+(Jahre|Monate|Tage)(?!\p{L})(?!\s+(?:alt|alte|alten|alter|altes|lang|lange)(?!\p{L}))/giu)) {
-      if (!/^\p{Lu}/u.test(m[3])) continue;
-      out.push({ offset: m.index + m[0].length - m[3].length, length: m[3].length, message: `Nach „${m[1].toLowerCase()}“ steht hier der Dativ. Im Plural bekommt das Nomen ein -n: „seit 5 Jahren“, „seit 3 Monaten“, „seit 2 Tagen“.`, replacements: [{ value: m[3] + 'n' }], rule: { id: 'DMD_LERNER', category: { id: 'GRAMMAR' } }, own: true, sure: true });
+    for (const m of text.matchAll(/(^|[^\p{L}])(seit|vor|nach|in)\s+((?:[2-9]|[1-9]\d+)|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn|\p{Ll}*(?:zig|ßig))\s+(Jahre|Monate|Tage)(?!\p{L})(?!\s+(?:alt|alte|alten|alter|altes|lang|lange)(?!\p{L}))/giu)) {
+      if (!/^\p{Lu}/u.test(m[4])) continue;
+      out.push({ offset: m.index + m[0].length - m[4].length, length: m[4].length, message: `Nach „${m[2].toLowerCase()}“ steht hier der Dativ. Im Plural bekommt das Nomen ein -n: „seit 5 Jahren“, „seit 3 Monaten“, „seit 2 Tagen“.`, replacements: [{ value: m[4] + 'n' }], rule: { id: 'DMD_LERNER', category: { id: 'GRAMMAR' } }, own: true, sure: true });
     }
     return out;
   }
@@ -360,7 +360,7 @@
     mine.forEach(m => {
       const at = TOPICS.findIndex(([re]) => re.test(m.message)); if (at < 0) return;
       let [, id, label] = TOPICS[at];
-      if (typeof id === 'function') [id, label] = id((text.slice(0, m.offset).match(/(?<!\p{L})(weil|wenn|dass|ob)(?!\p{L})/giu) || ['wenn']).pop().toLowerCase());
+      if (typeof id === 'function') [id, label] = id(([...text.slice(0, m.offset).matchAll(/(^|[^\p{L}])(weil|wenn|dass|ob)(?!\p{L})/giu)].map(x => x[2]).pop() || 'wenn').toLowerCase());
       const o = n.get(id) || { id, label, at, n: 0 }; o.n++; n.set(id, o);
     });
     return [...n.values()].sort((a, b) => b.n - a.n || a.at - b.at)[0] || null;

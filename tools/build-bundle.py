@@ -196,8 +196,22 @@ def globals_check():
         raise SystemExit('nothing written:\n' + r.stderr.strip()[-1500:])
 
 
+def lookbehind_check():
+    """Safari before 16.4 cannot parse (?<=…) / (?<!…): one such regex literal stops the whole file, so the app never starts."""
+    bad = []
+    for d in ('', 'spiele', 'sim', '3d'):
+        for f in sorted(os.listdir(os.path.join(R, d))):
+            if f.endswith('.js') and f not in BUNDLES:
+                for n, line in enumerate(open(os.path.join(R, d, f), encoding='utf-8'), 1):
+                    if '(?<=' in line or '(?<!' in line:
+                        bad.append(f'{os.path.join(d, f)}:{n}')
+    if bad:
+        raise SystemExit('regex lookbehind (?<= / (?<! breaks the site on iOS before 16.4 – rewrite it without: ' + ', '.join(bad))
+
+
 def main():
     check = '--check' in sys.argv
+    lookbehind_check()
     if not check:
         globals_check()
     html = open(INDEX, encoding='utf-8').read()
