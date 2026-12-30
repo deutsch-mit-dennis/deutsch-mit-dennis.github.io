@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import ck_audio as ck
 
-WORK = Path.home() / 'Dennis-Projekte/02_Website-und-Unterricht/_buch-audio-gemini'
+WORK = Path.home() / 'Dennis-Projekte/03_Werkzeuge/buch-audio-gemini'
 VOICE = {'narr': 'Aoede', 'sabine': 'Gacrux', 'joy': 'Leda', 'ana': 'Callirrhoe', 'mariam': 'Vindemiatrix', 'henryk': 'Algieba', 'tarek': 'Puck',
          'lev': 'Enceladus', 'marko': 'Charon', 'luka': 'Zephyr', 'x_f': 'Kore', 'x_fo': 'Sulafat', 'x_m': 'Iapetus'}
 MAX = 2600   # characters per take
