@@ -8,7 +8,7 @@
    Chosen language: DM.store.lesebuch.lang (own choice, otherwise the language of the site). */
 (function () {
   'use strict';
-  const DM = window.DM, x = DM.esc, V = '20261230d';
+  const DM = window.DM, x = DM.esc, V = '20261230e';
   const BOOKS = ['a1a2', 'b1', 'ck-a1a2', 'ck-b1', 'fb-a1a2', 'fb-b1'];
   const LANGS = { en: 'English', uk: 'Українська', ru: 'Русский', ar: 'العربية', fa: 'فارسی', tr: 'Türkçe', es: 'Español', it: 'Italiano' };
   const RTL = { ar: 1, fa: 1 };
@@ -33,7 +33,7 @@
 .lb-trp-de{margin:8px 0 4px;line-height:1.9}
 .lb-trp-de button{display:inline;margin:0;padding:3px 1px;border:0;border-bottom:2px dotted var(--dm-tinte);background:none;color:inherit;font:inherit;cursor:pointer}
 .lb-trp-de button[aria-pressed=true]{background:var(--dm-tinte);color:#fff;border-radius:3px}
-.lb-trp-t{margin:4px 0 8px;line-height:1.5}
+.lb-trp-t{margin:6px 0;padding-top:6px;border-top:1px solid var(--dm-line);line-height:1.5}
 .lb-trp-row{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--dm-surface)}
 .lb-trp-de span{white-space:nowrap}
 .lb-trp-row .dm-btn{min-height:44px;margin:0}
