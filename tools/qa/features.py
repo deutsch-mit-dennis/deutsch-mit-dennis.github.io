@@ -24,7 +24,7 @@ try:
 except ModuleNotFoundError:
     sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
 
-BASE = "http://localhost:8765/"
+BASE = os.environ.get("BASE", "http://localhost:8765/")
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 INIT = """window.__tts=[];window.__mp3=[];
 if(window.speechSynthesis){window.speechSynthesis.speak=u=>{window.__tts.push(u.text);setTimeout(()=>{try{u.onend&&u.onend({})}catch(e){}},30)}}

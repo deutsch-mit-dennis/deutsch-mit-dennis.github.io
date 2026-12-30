@@ -11,7 +11,7 @@ try:
     from playwright.async_api import async_playwright
 except ModuleNotFoundError:
     sys.exit("Python-Playwright fehlt: python3 -m pip install playwright && python3 -m playwright install chromium")
-BASE="http://localhost:8765/"
+BASE = os.environ.get("BASE", "http://localhost:8765/")
 async def run_variant(b, gid, opt, vw):
     ctx=await b.new_context(viewport={"width":vw,"height":740},is_mobile=True,has_touch=True)
     pg=await ctx.new_page()

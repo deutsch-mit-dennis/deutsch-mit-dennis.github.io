@@ -110,6 +110,7 @@ with sync_playwright() as pw:
             (pg.touchscreen.tap if width < 1000 else pg.mouse.click)(*xy); pg.wait_for_selector(PANEL); check(pg.locator('.lb-w-on').count() == 1, f'{width} {l}: Tipp zwischen zwei Zeilen')
             # 4. change the language with the globe, it is kept after a reload
             o = 'tr' if l != 'tr' else 'es'; press(pg, w.nth(12)); right(pg, w.nth(12), l, 'vor 🌐'); press(pg, pg.locator('#lb-trp [data-a=lang]')); press(pg, pg.locator(f'[data-tl={o}]')); right(pg, w.nth(12), o, '🌐')
+            check(pg.locator(f'.lb-trbar p[lang={o}]').count() == 1, f'{width} {l}: Hinweis wechselt die Sprache nicht mit')
             pg.reload(); pg.wait_for_selector('.lb-w'); press(pg, w.nth(12)); right(pg, w.nth(12), o, 'neu geladen')
             check(pg.locator('.lb-trbar p[lang]').count() == 2, f'{width} {l}: Hinweis ohne zweite Sprache')
             # 5. keyboard: one stop, arrows, Enter, Escape
@@ -140,7 +141,7 @@ with sync_playwright() as pw:
             def go():
                 if how == 'key': e.focus(); pg.keyboard.press('Enter')
                 else: (pg.touchscreen.tap if width < 1000 else pg.mouse.click)(pt[0], pt[1])
-            go(); pg.wait_for_function("document.querySelector('#lb-trp:not([hidden])')", timeout=1000); check('Einen Moment' in pg.inner_text('.lb-trp-w'), f'{tag}: keine Rückmeldung'); check(pg.locator('.lb-tip:visible').count() == 0, f'{tag}: Erklärung klappt im Text auf')
+            go(); pg.wait_for_function("document.querySelector('#lb-trp:not([hidden])')", timeout=1000); check('Минутку' in pg.inner_text('.lb-trp-w'), f'{tag}: keine Rückmeldung'); check(pg.locator('.lb-tip:visible').count() == 0, f'{tag}: Erklärung klappt im Text auf')
             pg.wait_for_timeout(600); go(); check(pg.is_visible('#lb-trp'), f'{tag}: ungeduldiger zweiter Tipp schließt')
             if how in ('fail', 'online'):
                 for h in held: h.abort()
