@@ -838,7 +838,7 @@ LB_KW = {'': ('Lesebuch Deutsch {lv} kostenlos (PDF)', 'Lesebuch Deutsch {lv}', 
 def lb_kw(b):
     if '-' not in b['id'] and lb_tr(b): return ('Lesebuch Deutsch {lv} mit Übersetzung', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen')
     # the titles name what the book really contains: short notes (A1–A2), letters (C1)
-    if b['id'] == 'fe-a1a2': return ('Kurze Nachrichten auf Deutsch lesen ({lv})',) * 2 + ('Geschichte mit Übersetzung in 8 Sprachen',)
+    if b['id'] == 'fe-a1a2': return ('Nachrichten auf Deutsch lesen ({lv})',) * 2 + ('Geschichte mit Übersetzung in 8 Sprachen',)
     if b['id'] == 'fe-c1': return ('Briefe auf Deutsch lesen ({lv})',) * 2 + ('Geschichte mit Übersetzung in 8 Sprachen',)
     return LB_KW[b['id'].split('-')[0] if '-' in b['id'] else '']
 def lb_ld(b):

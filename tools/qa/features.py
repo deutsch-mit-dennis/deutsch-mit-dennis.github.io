@@ -342,7 +342,7 @@ def t_lesebuch(run):
             box = pg.locator(".lb-ex").nth(i); n_ex += 1
             if e["type"] in ("mc", "tf"):
                 for j, it in enumerate(e["items"]):
-                    fs = box.locator("fieldset").nth(j); opts = ["richtig", "falsch"] if e["type"] == "tf" else it["options"]
+                    fs = box.locator("fieldset").nth(j); opts = [t.strip() for t in fs.locator("label").all_inner_texts()]  # shown in random order
                     k = opts.index(it["answer"])
                     fs.locator("label").nth((k + 1) % len(opts)).click()
                     want("Richtig ist: " + it["answer"] in fs.locator(".dm-feedback").inner_text(), tag + f"Übung {i + 1}.{j + 1}: falsche Antwort")
