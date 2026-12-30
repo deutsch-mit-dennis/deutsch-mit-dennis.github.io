@@ -676,7 +676,7 @@
 "title": "DTZ Hören · Übungssatz 4",
 "level": "A2–B1",
 "exam": "DTZ",
-"intro": "Stadtwerke, Schwimmbad, Streik und Wohnungssuche: Der letzte Übungssatz ist etwas schneller gesprochen. Wenn du ein Wort nicht verstehst, hör einfach weiter.",
+"intro": "Stadtwerke, Schwimmbad, Streik und Wohnungssuche: Dieser Übungssatz ist etwas schneller gesprochen. Wenn du ein Wort nicht verstehst, hör einfach weiter.",
 "group": "dtz",
 "items": [
 {
@@ -905,7 +905,7 @@
 "title": "DTZ Hören · Übungssatz 5",
 "level": "A2–B1",
 "exam": "DTZ",
-"intro": "Dieser Übungssatz wächst: Nach und nach kommen neue Hörtexte dazu, bis alle vier Teile komplett sind. Hör genau auf Zeiten und Tage – oft wird etwas geändert.",
+"intro": "Kurzer Übungssatz mit drei Hörtexten zu Teil 1 und Teil 2. Hör genau auf Zeiten und Tage – oft wird etwas geändert.",
 "group": "dtz",
 "items": [
 {
@@ -2021,7 +2021,7 @@
 "title": "DTB B2 Hören · Übungssatz 4",
 "level": "B2",
 "exam": "DTB",
-"intro": "Dieser Übungssatz wächst: Nach und nach kommen neue Hörtexte aus dem Berufsalltag dazu. Achte darauf, was sich ändert und was von dir erwartet wird.",
+"intro": "Kurzer Übungssatz mit drei Hörtexten zu Teil 1 und Teil 2. Achte darauf, was sich ändert und was von dir erwartet wird.",
 "group": "b2",
 "items": [
 {
@@ -2187,7 +2187,7 @@
 "title": "telc B1 Hören · Übungssatz 1",
 "level": "B1",
 "exam": "telc B1",
-"intro": "Aufgebaut wie die telc-Prüfung Deutsch B1: Radionachrichten (Teil 1), ein Interview im Radio (Teil 2) und kurze Durchsagen und Nachrichten auf dem Anrufbeantworter (Teil 3). Entscheide bei jeder Aussage: richtig oder falsch? In der Prüfung hörst du Teil 1 nur einmal, Teil 2 und Teil 3 zweimal.",
+"intro": "Üben im Stil der telc-Prüfung Deutsch B1: kurze Radiomeldungen (Teil 1), ein Interview im Radio (Teil 2) und kurze Durchsagen und Nachrichten auf dem Anrufbeantworter (Teil 3). In der echten Prüfung sprechen in Teil 1 fünf Personen kurz über ein Thema. Entscheide bei jeder Aussage: richtig oder falsch? In der Prüfung hörst du Teil 1 nur einmal, Teil 2 und Teil 3 zweimal.",
 "group": "telcb1",
 "items": [
 {
@@ -2219,7 +2219,7 @@
 "falsch"
 ],
 "answer": 1,
-"why": "Nur Busse und Straßenbahnen streiken. Der Sprecher sagt: „S-Bahnen und Regionalzüge sind nicht betroffen.“"
+"why": "Nur Busse und Straßenbahnen fallen aus. Der Sprecher sagt: „S-Bahnen und Regionalzüge sind nicht betroffen.“"
 },
 {
 "q": "Meldung 3: Menschen ab sechzig müssen für die Grippeimpfung nichts bezahlen.",

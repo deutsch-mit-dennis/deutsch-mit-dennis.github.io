@@ -2656,7 +2656,7 @@ add(
       `Liebe Kolleginnen und Kollegen,\n\nich möchte meine Meinung zur Vier-Tage-Woche sagen. Ich finde die Idee gut, aber ich habe auch Zweifel.\nDer Vorteil ist, dass man hat einen freien Tag mehr. Man kann Arzttermine machen und mehr Zeit mit der Familie verbringen. Außerdem man fährt einen Tag weniger zur Arbeit.\nDer Nachteil ist, dass zehn Stunden sehr lang sind. Ich arbeite im Kundenservice und nach acht Stunden am Telefon ich bin schon müde. Meine Kollegin hat zwei Kinder und die Kita schließt um 16 Uhr. Wie soll sie das machen?\nIch schlage vor, dass wir es zuerst in einer Abteilung testen.\n\nViele Grüße\nOlga Schneider, Kundenservice`,
       [
         "Aufgabenbewältigung: Meinung, Vor- und Nachteile, zwei Beispiele und ein Vorschlag – alles vorhanden. Der Vorschlag ist aber sehr knapp.",
-        "Sprache (Kriterien II–IV): gute Gliederung, aber zu kurz (etwa 120 statt ca. 150 Wörter, Richtwert). Wiederholter Fehler bei der Verbposition („dass man hat“, „Außerdem man fährt“, „nach acht Stunden … ich bin“).",
+        "Sprache (Kriterien II–IV): gute Gliederung, aber zu kurz (etwa 105 statt ca. 150 Wörter, Richtwert). Wiederholter Fehler bei der Verbposition („dass man hat“, „Außerdem man fährt“, „nach acht Stunden … ich bin“).",
       ],
       [
         [
@@ -3352,8 +3352,8 @@ u(
           "Leider kann ich nicht kommen, weil mein Kind krank ist.",
         ],
         [
-          "Kann ich am Donnerstag kommen?",
-          "Kann ich am Donnerstag kommen? Am Vormittag habe ich Zeit.",
+          "(fehlt)",
+          "Am Vormittag habe ich Zeit.",
         ],
       ],
     ],

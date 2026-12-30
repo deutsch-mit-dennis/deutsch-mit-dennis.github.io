@@ -320,7 +320,7 @@
                 "Kontaktmöglichkeit für Fragen nennen",
               ],
               muster:
-                "Sehr geehrte Frau Dr. Berger,\n\nvielen Dank für Ihre E-Mail. Es tut uns sehr leid, dass die Reinigung am Montag nicht in Ordnung war. Unsere Mitarbeiterin Frau Nowak war leider krank, und die Vertretung war noch neu. Wir möchten Ihnen gern eine kostenlose Zusatzreinigung anbieten, und zwar am Donnerstag um 18 Uhr. Bitte sagen Sie uns kurz, ob Ihnen der Termin passt.\n\nZu Ihrer Frage nach dem Samstag: Im Dezember haben wir leider kein Personal dafür. Ab Januar ist eine Reinigung am Samstag aber möglich. Ein Angebot schicken wir Ihnen nächste Woche.\n\nWenn Sie Fragen haben, können Sie meine Chefin, Frau Weber, gern unter 0201 / 38 72 05 anrufen.\n\nMit freundlichen Grüßen\nAndrea Kurz\nGlanzwerk Gebäudeservice",
+                "Sehr geehrte Frau Dr. Berger,\n\nvielen Dank für Ihre E-Mail. Es tut uns sehr leid, dass die Reinigung am Montag nicht in Ordnung war. Unsere Mitarbeiterin Frau Nowak war leider krank, und die Vertretung war noch neu. Wir möchten Ihnen gern eine kostenlose Zusatzreinigung anbieten, und zwar am Donnerstag um 18 Uhr. Bitte sagen Sie uns kurz, ob Ihnen der Termin passt.\n\nZu Ihrer Frage nach dem Samstag: Im Dezember haben wir leider kein Personal dafür. Ab Januar ist eine Reinigung am Samstag aber möglich. Ein Angebot schicken wir Ihnen nächste Woche.\n\nWenn Sie Fragen haben, können Sie meine Chefin, Frau Weber, gern unter 0201 / 38 72 05 anrufen. Sie hilft Ihnen gern weiter.\n\nMit freundlichen Grüßen\nAndrea Kurz\nGlanzwerk Gebäudeservice",
             },
           ],
           minWords: 70,
@@ -891,7 +891,7 @@
           pts: 15,
           plays: 2,
           instr:
-            "Hören Sie das Telefongespräch noch einmal. Schreiben Sie für Ihren Kollegen Herrn Brandt eine Gesprächsnotiz. Notieren Sie die wichtigsten Informationen in Stichpunkten.",
+            "Schreiben Sie für Ihren Kollegen Herrn Brandt eine Gesprächsnotiz. Notieren Sie die wichtigsten Informationen in Stichpunkten. In der Prüfung hören Sie das Gespräch insgesamt zweimal (für beide Aufgaben) – hier können Sie es zur Übung noch einmal abspielen.",
           audio: [
             {
               h: "Telefongespräch (noch einmal)",

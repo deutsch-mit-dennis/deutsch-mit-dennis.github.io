@@ -235,9 +235,9 @@
           },
           {
             q: "",
-            opts: ["würde", "werde", "wäre"],
+            opts: ["würde", "hätte", "wäre"],
             a: 0,
-            why: "Höflicher Wunsch im Konjunktiv II: „Ich würde mich sehr freuen“ (würde + Infinitiv); „wäre“ passt nicht zu „freuen“.",
+            why: "Höflicher Wunsch im Konjunktiv II: „Ich würde mich sehr freuen“ (würde + Infinitiv); „wäre“ und „hätte“ passen nicht zum Infinitiv „freuen“.",
           },
         ],
       },
@@ -292,7 +292,7 @@
           {
             q: "",
             a: 6,
-            why: "Plusquamperfekt im Konjunktiv II: „die sich sonst nie kennengelernt hätten“ (sich kennenlernen + haben).",
+            why: "Konjunktiv II der Vergangenheit: „die sich sonst nie kennengelernt hätten“ (sich kennenlernen + haben).",
           },
           {
             q: "",

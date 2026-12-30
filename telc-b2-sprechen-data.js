@@ -275,7 +275,7 @@
     },
     {
       h: "Inlandsflüge verbieten?",
-      t: "Eine Umweltorganisation fordert, Flüge innerhalb Deutschlands zu verbieten, wenn man das Ziel mit der Bahn in weniger als fünf Stunden erreichen kann. Ein Kurzstreckenflug verursache pro Person ein Vielfaches an Treibhausgasen im Vergleich zu einer Zugfahrt. Frankreich habe ähnliche Regeln bereits eingeführt. Die Luftfahrtbranche widerspricht: Ein Verbot treffe vor allem Geschäftsreisende und Menschen, die zu internationalen Flügen umsteigen müssen. Außerdem sei die Bahn schon heute oft überfüllt und unpünktlich. Statt Verbote brauche es zuerst ein besseres und günstigeres Bahnangebot, sagen auch viele Reisende.",
+      t: "Eine Umweltorganisation fordert, Flüge innerhalb Deutschlands zu verbieten, wenn man das Ziel mit der Bahn in weniger als fünf Stunden erreichen kann. Ein Kurzstreckenflug verursache pro Person ein Vielfaches an Treibhausgasen im Vergleich zu einer Zugfahrt. Frankreich habe ähnliche Regeln bereits eingeführt. Die Luftfahrtbranche widerspricht: Ein Verbot treffe vor allem Geschäftsreisende und Menschen, die zu internationalen Flügen umsteigen müssen. Außerdem sei die Bahn schon heute oft überfüllt und unpünktlich. Statt eines Verbots brauche es zuerst ein besseres und günstigeres Bahnangebot, sagen auch viele Reisende.",
       pro: [
         "Kurzstreckenflüge schaden dem Klima besonders stark.",
         "Mit der Bahn kommt man direkt ins Stadtzentrum.",

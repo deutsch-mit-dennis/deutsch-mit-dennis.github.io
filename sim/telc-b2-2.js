@@ -54,7 +54,7 @@
           { q: 'Ihre Nachbarin ist Krankenpflegerin und möchte neben dem Beruf das Abitur machen, um später zu studieren.', a: 8, why: 'i: Abitur berufsbegleitend, Voraussetzung abgeschlossene Ausbildung.' },
           { q: 'Ein Freund möchte ein eigenes Café eröffnen und sucht Unterstützung bei der Planung.', a: 10, why: 'k: Coaching für Geschäftsideen.' },
           { q: 'Sie planen mit Ihrer Familie und Ihrem Hund einen Urlaub auf dem Land.', a: 9, why: 'j: Bauernhof, „Ihr Hund ist bei uns herzlich willkommen“ (g erlaubt keine Hunde).' },
-          { q: 'Ihre Kinder sind seit Jahren ausgezogen. Ihre Eltern suchen jetzt eine kleinere Wohnung in derselben Stadt.', a: 1, why: 'b: Wohnungstausch von der großen in die kleine Wohnung.' },
+          { q: 'Ihre Eltern wohnen allein in einer großen Wohnung, seit alle Kinder ausgezogen sind. Ihre Eltern suchen jetzt eine kleinere Wohnung in derselben Stadt.', a: 1, why: 'b: Wohnungstausch von der großen in die kleine Wohnung.' },
           { q: 'Ihr Kollege muss nächsten Monat zum ersten Mal einen Vortrag vor 200 Menschen halten und ist sehr nervös.', a: 0, why: 'a: Präsentieren vor Publikum üben, mit Feedback.' },
           { q: 'Sie möchten Spanisch lernen, haben aber kein Geld für einen Kurs.', a: 2, why: 'c: Sprachtandem, kostenlos.' },
           { q: 'Ihre Abteilung möchte im Sommer einen gemeinsamen Ausflug mit Übernachtung machen.', a: 5, why: 'f: Firmenausflüge mit Übernachtung in Holzhütten.' },

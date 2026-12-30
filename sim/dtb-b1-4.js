@@ -199,7 +199,7 @@ const CALL = [
         audio: [{ h: 'Telefongespräch', lines: CALL }],
         items: [{ au: 0, q: '40. Was ist das Problem?', opts: ['a) Der Rollstuhl ist kaputt.', 'b) Herr Krause braucht keinen Rollstuhl mehr.', 'c) Der Rollstuhl wird später geliefert.'], a: 2, why: 'Die Krankenkasse hat noch nicht zugestimmt – Lieferung erst Donnerstagnachmittag statt Montag.' }] },
       { kind: 'write', title: 'Hören und Schreiben Teil 2: Eine Gesprächsnotiz schreiben', skill: 'schreiben', pts: 15, plays: 2,
-        instr: 'Hören Sie das Telefongespräch noch einmal. Schreiben Sie für Ihre Chefin Frau Petrović eine Gesprächsnotiz. Notieren Sie die wichtigsten Informationen in Stichpunkten.',
+        instr: 'Schreiben Sie für Ihre Chefin Frau Petrović eine Gesprächsnotiz. Notieren Sie die wichtigsten Informationen in Stichpunkten. In der Prüfung hören Sie das Gespräch insgesamt zweimal (für beide Aufgaben) – hier können Sie es zur Übung noch einmal abspielen.',
         audio: [{ h: 'Telefongespräch (noch einmal)', lines: CALL }],
         options: [{ h: 'Gesprächsnotiz', situation: 'Frau Petrović leitet den Wohnbereich 2 im Seniorenzentrum Am Rosenhang. Sie ist gerade in einer Besprechung.', task: 'Schreiben Sie eine Gesprächsnotiz für Frau Petrović. Füllen Sie die Felder in Stichpunkten aus.',
           points: ['Wer? (Name, Firma, Kontakt)', 'Problem', 'Lösung bis dahin', 'Was tun? (bis wann)'],
