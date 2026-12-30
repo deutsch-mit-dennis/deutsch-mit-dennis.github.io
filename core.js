@@ -551,7 +551,7 @@ function findLearningHelp(input,previous,selectedLanguage='de'){
  const q=norm(input),tokens=q.match(/[\p{L}\p{N}]+/gu)||[];
  const level=q.match(/\b(a1|a2|b1|b2)\b/)?.[1]?.toUpperCase();
  if(selectedLanguage==='de'){
-  const link= /b2.*(wiederhol|nicht bestanden|durchgefallen)|(wiederhol|durchgefallen).*b2/.test(q)?['B2 gezielt wiederholen','#lernweg/repeat']:/b2.*(vorbereit|anfang|start)|bsk/.test(q)?['Vorbereitung auf B2','#lernweg/bridge']:/schreib.*(besser|uben|verbessern)|(besser|mehr).*schreib/.test(q)?['Schreibwerkstatt','#ueben/schreiben/'+(level||'A2')]:/sprech.*(besser|uben|verbessern)|(besser|mehr).*sprech/.test(q)?['Sprechtraining','#ueben/sprechen/'+(level||'A2')]:/pinnwand|meinung|feedback|wunsch/.test(q)?['Deine Meinung','#pinnwand']:/konjug|bedeut|heisst|beispiel|plural|artikel|perfekt/.test(q)?null:/einstufung/.test(q)?['Einstufungstest','#einstufung']:/einburgerung/.test(q)?['Einbürgerung / LiD','#lid']:/\b(lied|lieder|liedern|musik)\b/.test(q)?['Lieder','#lieder']:/\b(lern)?spiele\b/.test(q)?['Lernspiele','#spiele']:/fehlerheft|meine fehler/.test(q)?['Meine Fehler','#fehler']:/kurstagebuch/.test(q)?['Kurstagebuch','/kurstagebuch/']:/\b(telc|dtb)\b/.test(q)?['Prüfungstraining','#pruefung']:null;
+  const link= /b2.*(wiederhol|nicht bestanden|durchgefallen)|(wiederhol|durchgefallen).*b2/.test(q)?['B2 gezielt wiederholen','#lernweg/repeat']:/b2.*(vorbereit|anfang|start)|bsk/.test(q)?['Vorbereitung auf B2','#lernweg/bridge']:/schreib.*(besser|uben|verbessern)|(besser|mehr).*schreib/.test(q)?['Schreibwerkstatt','#ueben/schreiben/'+(level||'A2')]:/sprech.*(besser|uben|verbessern)|(besser|mehr).*sprech/.test(q)?['Sprechtraining','#ueben/sprechen/'+(level||'A2')]:/pinnwand|meinung|feedback|wunsch/.test(q)?['Deine Meinung','#pinnwand']:/konjug|bedeut|heisst|beispiel|plural|artikel|perfekt/.test(q)?null:/einstufung/.test(q)?['Einstufungstest','#einstufung']:/einburgerung/.test(q)?['Einbürgerung / LiD','#lid']:/\b(lied|lieder|liedern|musik)\b/.test(q)?['Lieder','#lieder']:/\b(lern)?spiele\b/.test(q)?['Lernspiele','#spiele']:/fehlerheft|meine fehler/.test(q)?['Meine Fehler','#fehler']:/\bhortexte?\b/.test(q)?['Hören','#hoeren']:/kurstagebuch/.test(q)?['Kurstagebuch','/kurstagebuch/']:/\b(telc|dtb)\b/.test(q)?['Prüfungstraining','#pruefung']:null;
   if(link)return {topic:'learning',paragraphs:['Dafür gibt es einen eigenen Bereich. Tippe auf den Link.'],actions:[link]};
  }
  const studyQuestion=/(wie|was|tipps?|methode|plan|besser|besten|effektiv|schnell|richtig|anfangen|beginnen).*(lern|deutsch|vokabel|worter)|(lern|deutsch|vokabel|worter).*(besser|besten|effektiv|schnell|richtig|tipps?|methode|plan)|how.*(learn|study)|как.*(учить|изучать)|كيف.*(أتعلم|اتعلم)/.test(q);
@@ -5720,18 +5720,18 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261223a"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261230s",
+    "hoeren-data.js?v=20261230y",
     "hoeren-extra.js?v=20261225s"
   ],
   "lesen": [
-    "lesen-data.js?v=20261216a",
+    "lesen-data.js?v=20261230y",
     "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
     "lesebuch-tr.js?v=20261230x",
-    "lesebuch.js?v=20261230w"
+    "lesebuch.js?v=20261230y"
   ],
   "erste": [
-    "erste-schritte-data.js?v=20261227k",
+    "erste-schritte-data.js?v=20261230y",
     "erste-schritte.js?v=20261230w"
   ],
   "bild": [
@@ -5739,7 +5739,7 @@ window.DMLazy = (() => {
     "bild.js?v=20261113q"
   ],
   "grammatik": [
-    "grammatik-data.js?v=20261227r",
+    "grammatik-data.js?v=20261230y",
     "grammatik-links.js?v=20261227r",
     "grammatik.js?v=20261227u"
   ],

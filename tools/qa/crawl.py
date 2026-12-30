@@ -46,22 +46,33 @@ async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         ctx = await browser.new_context(viewport={"width": WIDTH, "height": 844}, is_mobile=True, has_touch=True)
-        page = await ctx.new_page()
-        errs, cur = [], {"r": ""}
-        page.on("pageerror", lambda e: errs.append((cur["r"], "JS", str(e)[:200])))
-        page.on("console", lambda m: errs.append((cur["r"], "console", m.text[:200])) if m.type == "error" else None)
-        page.on("response", lambda r: errs.append((cur["r"], f"HTTP{r.status}", r.url)) if r.status >= 400 and r.url.startswith(BASE) else None)
-        await page.goto(BASE)
-        await page.wait_for_timeout(1500)
-        seen, queue, res, assets = set(), [("", "")], [], set()
-        while queue and len(seen) < 5000:
-            r, parent = queue.pop(0)
-            if r in seen:
-                continue
-            seen.add(r)
+        errs, seen, queue, res, assets, busy = [], set(), [("", "")], [], set(), [0]
+
+        async def worker():   # four pages share one queue
+            page, cur = await ctx.new_page(), {"r": ""}
+            page.on("pageerror", lambda e: errs.append((cur["r"], "JS", str(e)[:200])))
+            page.on("console", lambda m: errs.append((cur["r"], "console", m.text[:200])) if m.type == "error" else None)
+            page.on("response", lambda r: errs.append((cur["r"], f"HTTP{r.status}", r.url)) if r.status >= 400 and r.url.startswith(BASE) else None)
+            await page.goto(BASE)
+            await page.wait_for_timeout(1500)
+            while (queue or busy[0]) and len(seen) < 5000:
+                if not queue:
+                    await page.wait_for_timeout(100)
+                    continue
+                r, parent = queue.pop(0)
+                if r in seen:
+                    continue
+                seen.add(r)
+                busy[0] += 1
+                try:
+                    await visit(page, cur, r, parent)
+                finally:
+                    busy[0] -= 1
+
+        async def visit(page, cur, r, parent):
             cur["r"] = r
             await page.evaluate("h => { location.hash = h }", "#" + r)
-            await page.wait_for_timeout(220)
+            await page.wait_for_timeout(300)
             info = await page.evaluate("""() => {
               const m = document.querySelector('main') || document.body;
               const links = [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
@@ -77,6 +88,8 @@ async def main():
             for link in info["links"]:
                 if link.startswith("#") and len(link) > 1 and not any(s in link for s in SKIP) and link[1:] not in seen:
                     queue.append((link[1:], r))
+
+        await asyncio.gather(*(worker() for _ in range(4)))
         await browser.close()
 
     missing = []

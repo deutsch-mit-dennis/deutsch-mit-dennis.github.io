@@ -26,7 +26,7 @@ JOBS = {
  'erst-zweitstimme': dict(erase=[(52, 512, 478, 612)], text=[(55, 508 + round(i * 25.5), 21, None, [(t, NAVY, 1)]) for i, t in enumerate(
      ['Wer im Wahlkreis die meisten Stimmen', 'bekommt, kommt meistens in den', 'Bundestag. Die Partei braucht dafür', 'aber genug Zweitstimmen.'])], foot=('Erststimme und Zweitstimme', ' · Stand: Dezember 2026')),
  'modul4-sozialstaat': dict(erase=[(190, 746, 275, 772), (430, 862, 602, 981)], text=[(191, 744, 19, 81, [('krank und', NAVY, 1)])] + [(433, 860 + i * 19, 16, None, r) for i, r in enumerate(
-     [[('Beiträge automatisch', NAVY, 1)], [('vom ', NAVY, 1), ('Bruttolohn', RED, 1), ('.', NAVY, 1)], [('Ausnahme:', RED, 1)], [('Die Unfallversiche-', NAVY, 1)], [('rung zahlt nur der', NAVY, 1)], [('Arbeitgeber.', NAVY, 1)]])], foot=None),
+     [[('Abzug automatisch', NAVY, 1)], [('vom ', NAVY, 1), ('Bruttolohn', RED, 1), ('.', NAVY, 1)], [('Ausnahme:', RED, 1)], [('Die Unfallversiche-', NAVY, 1)], [('rung zahlt nur der', NAVY, 1)], [('Arbeitgeber.', NAVY, 1)]])], foot=None),
  'modul4-pruefungsfallen': dict(erase=[(83, 136, 412, 173)], text=[(85, 131, 28, 324, [('Schöffen – haben Jura studiert?', NAVY, 1)])], foot=None),
  'modul4-ueberblick': dict(erase=[(222, 1232, 561, 1258)], text=[(223, 1231, 18, 334, [('wird von den Mitarbeitern in einer Firma gewählt', NAVY, 1)])], foot=None),
 }

@@ -12,7 +12,7 @@ PLAN = [(1, 'es anderes sagen', [('i', 'Ich habe das Thema noch nicht ganz verst
         (2, 'dann sage dir', [('r', 'können. Und dann sage ich dir Bescheid.', BL)], 12)]
 JOBS = {
  'dtz-gemeinsam-etwas-planen': PLAN + [(6, 'Hast du Lust, wenn wir', [('r', 'Hast du Lust, ins Kino zu gehen?', BL)], 12), (6, '= Hast du Lust, ins', None, 12),
-        (7, 'Ich schlage vor, sich am', [('r', 'Ich schlage vor, ', BL), ('r', 'uns', RD), ('r', ' am Bahnhof zu treffen', BL)], 12)],
+        (7, 'Ich schlage vor, sich am', [('r', 'Ich schlage vor, ', BL), ('r', 'uns', RD), ('r', ' am Bahnhof ', BL), ('r', 'zu', RD), ('r', ' treffen', BL)], 12)],
  'dtz-sprechen-teil-3-wortschatz-zum-planen': PLAN,
  'dialoge-zum-vorlesen': [(2, 'Ja, sehr gerne. Hier ist', [('ab', 'Dialog 2: Am Bahnschalter', BL)], 12), (2, 'Zahlenverständnisses', None, 11)],
  'fragen-zur-uhrzeit': [(1, 'Er dauert 45', [('r', '1. Es dauert 45 Minuten.', BL)], 12)],

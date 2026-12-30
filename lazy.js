@@ -40,18 +40,18 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261223a"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261230s",
+    "hoeren-data.js?v=20261230y",
     "hoeren-extra.js?v=20261225s"
   ],
   "lesen": [
-    "lesen-data.js?v=20261216a",
+    "lesen-data.js?v=20261230y",
     "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
     "lesebuch-tr.js?v=20261230x",
-    "lesebuch.js?v=20261230w"
+    "lesebuch.js?v=20261230y"
   ],
   "erste": [
-    "erste-schritte-data.js?v=20261227k",
+    "erste-schritte-data.js?v=20261230y",
     "erste-schritte.js?v=20261230w"
   ],
   "bild": [
@@ -59,7 +59,7 @@ window.DMLazy = (() => {
     "bild.js?v=20261113q"
   ],
   "grammatik": [
-    "grammatik-data.js?v=20261227r",
+    "grammatik-data.js?v=20261230y",
     "grammatik-links.js?v=20261227r",
     "grammatik.js?v=20261227u"
   ],
