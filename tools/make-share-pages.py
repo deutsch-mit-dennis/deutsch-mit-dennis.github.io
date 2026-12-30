@@ -833,7 +833,8 @@ def lb_html(b):
 # one search intent per series, so that three books of the same level do not compete with the same <title>; (title start, title start if too long, story word)
 LB_KW = {'': ('Lesebuch Deutsch {lv} kostenlos (PDF)', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen'),
          'ck': ('Dialoge Deutsch {lv} mit Audio und PDF', 'Dialoge Deutsch {lv} (PDF)', 'Geschichten mit vielen Dialogen'),
-         'fb': ('Rätselgeschichten Deutsch {lv} (PDF)', 'Rätselgeschichten Deutsch {lv}', 'Rätselgeschichten mit Worterklärungen')}
+         'fb': ('Rätselgeschichten Deutsch {lv} (PDF)', 'Rätselgeschichten Deutsch {lv}', 'Rätselgeschichten mit Worterklärungen'),
+         'fe': ('Nachrichten und E-Mails auf Deutsch lesen ({lv})', 'E-Mails auf Deutsch lesen ({lv})', 'Geschichte mit Übersetzung in 8 Sprachen')}
 def lb_kw(b):
     if '-' not in b['id'] and lb_tr(b): return ('Lesebuch Deutsch {lv} mit Übersetzung', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen')
     return LB_KW[b['id'].split('-')[0] if '-' in b['id'] else '']
@@ -851,7 +852,7 @@ def lb_og(b):
     im = Image.open(os.path.join(R, 'assets', 'lesebuch', f'{b["id"]}-cover.webp')).convert('RGB'); w, h = im.size
     sq = os.path.join(R, 'qa-out', f'_lb-{b["id"]}.jpg'); os.makedirs(os.path.dirname(sq), exist_ok=True)
     im.crop((0, h - w, w, h)).save(sq, quality=90)
-    card(b['title'], f'Lesebuch Deutsch {b["level"]}: 10 Geschichten mit Worterklärungen, Übungen und PDF. Kostenlos.', out, pic=sq, kicker=f'Lesebuch · {lb_ser(b)[1]}')
+    card(b['title'], f'Lesebuch Deutsch {b["level"]}: 10 {"Kapitel mit Übersetzung" if b["id"].startswith("fe-") else "Geschichten mit Worterklärungen"}, Übungen und PDF. Kostenlos.', out, pic=sq, kicker=f'Lesebuch · {lb_ser(b)[1]}')
 EXTRA['vorbereitung'] = '\n<h2>Deine Prüfung</h2>\n' + link_list([('/vorbereitung/telc-b1/', 'telc Deutsch B1'), ('/vorbereitung/telc-b2/', 'telc Deutsch B2'), ('/vorbereitung/dtb-b1/', 'DTB B1'), ('/vorbereitung/dtb-b2/', 'DTB B2'), ('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/telc-b2-sprechen/', 'Sprechen telc B2')]) + answer_html('pruefung', 'Häufige Fragen kurz erklärt') + practice_html('hub', '/vorbereitung/')
 # /ueben/ = the 5 areas of the Üben hub (site.js practiceHub, since 2026-12-18); exam tasks (Bild, DTZ-Briefe, telc B2 Sprechen)
 # are linked from /pruefung/ ("Üben ohne Uhr"), games from /spiele/, reading from /lesen/
