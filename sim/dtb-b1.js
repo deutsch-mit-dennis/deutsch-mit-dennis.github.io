@@ -891,7 +891,7 @@
           pts: 15,
           plays: 2,
           instr:
-            "Schreiben Sie für Ihren Kollegen Herrn Brandt eine Gesprächsnotiz. Notieren Sie die wichtigsten Informationen in Stichpunkten. In der Prüfung hören Sie das Gespräch insgesamt zweimal (für beide Aufgaben) – hier können Sie es zur Übung noch einmal abspielen.",
+            "Schreiben Sie für Ihren Kollegen Herrn Brandt eine Gesprächsnotiz. Notieren Sie die wichtigsten Informationen in Stichpunkten. In der Prüfung hören Sie das Gespräch insgesamt zweimal (für beide Aufgaben) – hier können Sie es zur Übung öfter hören.",
           audio: [
             {
               h: "Telefongespräch (noch einmal)",

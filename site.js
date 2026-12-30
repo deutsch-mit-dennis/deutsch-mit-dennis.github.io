@@ -24,9 +24,13 @@
   if (typeof mem !== 'object' || Array.isArray(mem)) mem = {};
   ['visited', 'done', 'drafts'].forEach(g => { if (mem[g] && typeof mem[g] !== 'object') mem[g] = {}; });
   mem.visited ||= {}; mem.done ||= {}; mem.drafts ||= {};
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* privater Modus: nur für diese Sitzung */ } };
+  // Consent for YouTube/Suno = time of the tap (old value true counts as 1). The revoke buttons on /datenschutz/ store their time in
+  // dmd.ytOff / dmd.sunoOff: an older consent is dropped here, also from the memory of a page that was still open (other tab, back button).
+  const consentOk = k => { try { if (mem[k + 'Consent'] && +mem[k + 'Consent'] <= (+localStorage.getItem(`dmd.${k}Off`) || 0)) delete mem[k + 'Consent']; } catch { /* storage blocked */ } return !!mem[k + 'Consent']; };
+  const save = () => { consentOk('yt'); consentOk('suno'); try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* privater Modus: nur für diese Sitzung */ } };
   DM.store = mem;
   DM.save = save;
+  DM.consentOk = consentOk;
   DM.routes ||= {};
 
   /* ---------- Sprachausgabe (Vorlesen) ---------- */
@@ -160,10 +164,10 @@
   }
   const isRussian = t => /[А-Яа-яЁё]/.test(t);
   const fmtDate = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }); };
-  const ytConsent = () => !!mem.ytConsent;
+  const ytConsent = () => consentOk('yt');
   /* Vorschaubilder liegen auf dieser Website (assets/yt, täglich synchronisiert) – kein Abruf bei YouTube nötig */
   const vthumb = v => `<img src="${v.thumb || `assets/yt/${v.id}.jpg`}" alt="" loading="lazy" width="640" height="360" onerror="this.parentNode.classList.add('is-empty');this.remove()"><span class="dm-vthumb-ph" aria-hidden="true"><b>${x(v.title.split(/[|:–]/)[0].trim().slice(0, 60))}</b></span><span class="dm-vplay" aria-hidden="true">▶</span>`;
-  function giveYtConsent() { mem.ytConsent = true; save(); }
+  function giveYtConsent() { mem.ytConsent = Date.now(); save(); }
   function videoCard(v, { big = false } = {}) {
     const thumb = vthumb(v);
     return `<button type="button" class="dm-vcard dm-cat-${v.category}" data-play="${v.id}" data-title="${x(v.title)}">
@@ -426,7 +430,7 @@
       idle(() => { if (window.DMLazy && !DMLazy.ready('spiele')) DMLazy.load('spiele').catch(() => {}); }, { timeout: 4000 });
     }
     // tapping "Musik hören" counts as consent for the Suno player in this browser session (notice sits right under the tiles)
-    $$('[data-music-go]', mainEl).forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('dmd.sunoSession', '1'); } catch (e) { sunoPageOk = true; } }));
+    $$('[data-music-go]', mainEl).forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('dmd.sunoSession', Date.now()); } catch (e) { sunoPageOk = true; } }));
     if (H) {
       $$('[data-lang-set]', mainEl).forEach(b => b.onclick = () => { H.set(b.dataset.langSet); H.apply(document); drawLearnTile(); });
       H.apply(document);
@@ -1045,12 +1049,13 @@
 
   /* ---------- Deutsch mit Liedern ---------- */
   const SONG_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
-  // mem.sunoConsent: explicit consent on a song/playlist page (stored). The start-page tap only counts for this browser session.
+  // mem.sunoConsent: explicit consent on a song/playlist page (stored). The start-page tap only counts for this browser session
+  // (value = time of the tap; the revoke button on /datenschutz/ stores its own time in dmd.sunoOff, so older taps in every open tab stop counting).
   let sunoPageOk = false;   // fallback when sessionStorage is blocked: allowed for this page view only
-  const sunoSession = () => { try { return sunoPageOk || sessionStorage.getItem('dmd.sunoSession') === '1'; } catch (e) { return sunoPageOk; } };
-  const sunoConsent = () => !!mem.sunoConsent || sunoSession();
+  const sunoSession = () => { try { return sunoPageOk || +sessionStorage.getItem('dmd.sunoSession') > (+localStorage.getItem('dmd.sunoOff') || 0); } catch (e) { return sunoPageOk; } };
+  const sunoConsent = () => consentOk('suno') || sunoSession();
   // store consent permanently only where the consent box was shown (not after the session-only start-page tap)
-  const sunoKeep = () => { if (!sunoSession()) { mem.sunoConsent = true; save(); } };
+  const sunoKeep = () => { if (!sunoSession()) { mem.sunoConsent = Date.now(); save(); } };
   function songOfDay(lv) { const songs = (DM.songs || []).filter(sg => sg.suno), want = lv || (mem.level === 'A0' ? 'A1' : mem.level), fit = songs.filter(sg => sg.level === want), all = fit.length ? fit : songs; if (!all.length) return null; const d = new Date(); return all[(d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % all.length]; }
   function songStage(isHub, lv) {
     const all = DM.songs || [], sod = songOfDay(lv);
@@ -1083,7 +1088,7 @@
       <aside class="dm-card dm-song-how"><p>${(DM.songs || []).length} eigene Lieder von A1 bis C1 – über Wohnung, Arzt, Arbeit, Gefühle und Grammatik. Hör zu, sing mit und lerne die Wörter mit Aufgaben und Lösungen.</p><p class="dm-small">🤖 Texte von mir, Musik und Gesang mit KI erstellt (Suno).</p><h2>So lernst du mit einem Lied</h2><ol class="dm-list"><li>Hör das Lied einmal nur zu. Worum geht es?</li><li>Lies die wichtigen Wörter und mach die Lückenaufgabe.</li><li>Hör noch einmal und lies den Text mit.</li><li>Sing mit – das trainiert Aussprache und Satzmelodie.</li><li>Lade das PDF herunter: Liedtext, Aufgaben und Lösungen.</li></ol><p><a href="/lieder/alle/">Alle Liedtexte als Liste (A1–C1)</a></p></aside>
       `);
     // like the start-page tile: tapping "Musik hören" (notice right below it) counts as consent for this browser session
-    $$('[data-music-go]', mainEl).forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('dmd.sunoSession', '1'); } catch (e) { sunoPageOk = true; } }));
+    $$('[data-music-go]', mainEl).forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('dmd.sunoSession', Date.now()); } catch (e) { sunoPageOk = true; } }));
   }
   function songPage(id) {
     const all = DM.songs || [], i = all.findIndex(sg => sg.id === id);
@@ -1119,7 +1124,7 @@
         </section>
       </div>
       <div class="dm-row dm-next">${next ? `<a class="dm-btn" href="#lieder/${next.id}">Nächstes Lied: „${x(next.title)}“</a>` : ''}${prev ? `<a class="dm-btn dm-btn-quiet" href="#lieder/${prev.id}">Vorheriges Lied</a>` : ''}<a class="dm-btn dm-btn-quiet" href="#lieder/${sg.level}">Alle Lieder ${sg.level}</a></div>`);
-    $('#dm-suno-ok') && ($('#dm-suno-ok').onclick = () => { mem.sunoConsent = true; save(); songPage(id); });
+    $('#dm-suno-ok') && ($('#dm-suno-ok').onclick = () => { mem.sunoConsent = Date.now(); save(); songPage(id); });
     // marks one input: 'good', 'case' (only capital/small letters differ) or 'bad'; returns the result
     const mark = (inp, ...answers) => {
       const rs = answers.map(a => songCmp(inp.value, a)), r = rs.includes('good') ? 'good' : rs.includes('case') ? 'case' : 'bad';

@@ -199,7 +199,7 @@ const CALL = [
         audio: [{ h: 'Telefongespräch', lines: CALL }],
         items: [{ au: 0, q: '40. Was ist das Problem?', opts: ['a) Die Wäscherei hat zu wenig Bettwäsche gewaschen.', 'b) Die Wäscherei liefert die Bettwäsche einen Tag später.', 'c) Das Hotel hat die Rechnung nicht bezahlt.'], a: 1, why: 'Der Lieferwagen ist kaputt, die Wäsche kommt „erst am Freitag“ statt am Donnerstag.' }] },
       { kind: 'write', title: 'Hören und Schreiben Teil 2: Eine Gesprächsnotiz schreiben', skill: 'schreiben', pts: 15, plays: 2,
-        instr: 'Schreiben Sie für Ihre Chefin Frau Hoffmann eine Gesprächsnotiz. Notieren Sie die wichtigsten Informationen in Stichpunkten. In der Prüfung hören Sie das Gespräch insgesamt zweimal (für beide Aufgaben) – hier können Sie es zur Übung noch einmal abspielen.',
+        instr: 'Schreiben Sie für Ihre Chefin Frau Hoffmann eine Gesprächsnotiz. Notieren Sie die wichtigsten Informationen in Stichpunkten. In der Prüfung hören Sie das Gespräch insgesamt zweimal (für beide Aufgaben) – hier können Sie es zur Übung öfter hören.',
         audio: [{ h: 'Telefongespräch (noch einmal)', lines: CALL }],
         options: [{ h: 'Gesprächsnotiz', situation: 'Frau Hoffmann leitet die Hauswirtschaft im Hotel Am Stadtpark. Sie ist heute nicht im Haus.', task: 'Schreiben Sie eine Gesprächsnotiz für Frau Hoffmann. Füllen Sie die Felder in Stichpunkten aus.',
           points: ['Wer? (Name, Firma, Telefon)', 'Problem', 'Angebot / Lösung', 'Was tun? (bis wann)'],
