@@ -12,7 +12,7 @@ Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://d
 - 1315 Karteikarten A1–C1 im Spiel „Wörter wischen“
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
 - 16 Probeprüfungen (DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5), dazu die LiD-Simulation
-- 12 Lesebücher in 3 Reihen: „Holunderhof 7“, „Café Komma“ und „Fundbüro Gleis 9“ (je A1–A2, B1, B2, C1); 8 davon mit Audio (Holunderhof 7 und Café Komma), 6 mit Übersetzung zum Antippen in 8 Sprachen (A1–A2 und B1)
+- 16 Lesebücher in 4 Reihen: „Holunderhof 7“, „Café Komma“, „Fundbüro Gleis 9“ und „Neue Nachricht von Fehroog“ (je A1–A2, B1, B2, C1); 8 davon mit Audio (Holunderhof 7 und Café Komma), 10 mit Übersetzung zum Antippen in 8 Sprachen (alle für A1–A2 und B1, die Reihe Fehroog auch B2 und C1)
 - 39 Antwortseiten zu häufigen Fragen
 
 Zuletzt aktualisiert: 30.12.2026
@@ -37,7 +37,7 @@ Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1,
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 33 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland, Vokabeln mit „Wörter wischen“), darunter drei Spiele mit Geschichte; dazu [Kahoot-Quiz](https://deutsch-mit-dennis.de/kahoot/)
 - [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, telc B1/B2 und DTB B1/B2 – ein Knopf für den nächsten Modelltest, „Üben ohne Uhr“ nach Prüfungsteil, dazu alle Modelltests, Infos und PDFs; eigene Aufgaben im Stil der Prüfung
   - [Leben in Deutschland / Einbürgerungstest](https://deutsch-mit-dennis.de/lid/): eigener Bereich unter Prüfung mit allen 310 Fragen je Bundesland (300 allgemeine + 10 zum Bundesland), Lernmodus und Testsimulation mit 33 Fragen und Uhr
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 12 Lesebücher in 3 Reihen (Holunderhof 7, Café Komma mit vielen Dialogen, Fundbüro Gleis 9 mit Rätseln zum Mitraten), A1–C1. In den Büchern für A1–A2 und B1 zeigt ein Tipp auf ein Wort sofort Grundform, Übersetzung des Wortes und Übersetzung des ganzen Satzes (Englisch, Ukrainisch, Russisch, Arabisch, Persisch, Türkisch, Spanisch, Italienisch); Holunderhof 7 und Café Komma auch zum Anhören. Dazu Lesetraining wie im DTZ und DTB
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 16 Lesebücher in 4 Reihen (Holunderhof 7, Café Komma mit vielen Dialogen, Fundbüro Gleis 9 mit Rätseln zum Mitraten, Neue Nachricht von Fehroog mit Chats, E-Mails und Briefen), A1–C1. In den Büchern für A1–A2 und B1 und in allen vier Fehroog-Büchern zeigt ein Tipp auf ein Wort sofort Grundform, Übersetzung des Wortes und Übersetzung des ganzen Satzes (Englisch, Ukrainisch, Russisch, Arabisch, Persisch, Türkisch, Spanisch, Italienisch); Holunderhof 7 und Café Komma auch zum Anhören. Dazu Lesetraining wie im DTZ und DTB
 Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät.
 
 ## Niveaus A0–B2
@@ -81,7 +81,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Rechtschreibung: das oder dass, groß oder klein, ss oder ß](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): Regel mit Probe und Übungen (B1)
 - [Indirekte Fragen: höflich fragen](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/), [obwohl, trotzdem, deshalb](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/), [Lange Wörter (Komposita)](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): neue Grammatik-Themen B1 und A2 mit je 18 Übungen
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 12 Lesebücher (8 mit Audio, 6 mit Übersetzung) und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 16 Lesebücher (8 mit Audio, 10 mit Übersetzung) und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
 - [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute und Wortakzent üben, mit Hörquiz, „Hör und schreib das Wort“ und Nachsprechen
 
@@ -105,6 +105,13 @@ Geschichten aus einem erfundenen Fundbüro am Bahnhof: Erzählung, Dialoge und k
 - [Der Ring in der Manteltasche (B1)](https://deutsch-mit-dennis.de/lesen/buch/fb-b1/): Arbeit, Ämter und Missverständnisse
 - [Das Handy, das nicht schweigt (B2)](https://deutsch-mit-dennis.de/lesen/buch/fb-b2/): Datenschutz, Konflikte und Verantwortung
 - [Was niemand abholt (C1)](https://deutsch-mit-dennis.de/lesen/buch/fb-c1/): Erinnerung, Herkunft und ein Fundbüro vor dem Ende
+
+## Lesebücher „Neue Nachricht von Fehroog“ (kostenlos, je 10 Kapitel, Worterklärungen, Übungen, Lösungen, PDF)
+Geschichten von einer erfundenen kleinen Nordseeinsel, erzählt mit Chats, Zetteln, E-Mails, Formularen und Briefen. Jedes Buch ist eine durchgehende Geschichte mit fünf Rätseln im Text; in den Übungen schreibt man selbst Antworten. Ein Kapitel hat im Schnitt rund 350 (A1–A2), 550 (B1), 700 (B2) oder 950 (C1) Wörter. Alle vier Bücher online mit Übersetzung in 8 Sprachen. Kein Audio.
+- [Wer ist Frieda? (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/fe-a1a2/): Zettel, Termine und kurze Nachrichten
+- [Die ganze Insel liest mit (B1)](https://deutsch-mit-dennis.de/lesen/buch/fe-b1/): Gruppenchat, Bewerbung und Missverständnisse
+- [Dieses Haus gibt es nicht (B2)](https://deutsch-mit-dennis.de/lesen/buch/fe-b2/): Beschwerden, Betrug und klare Antworten
+- [In Ihrem Namen (C1)](https://deutsch-mit-dennis.de/lesen/buch/fe-c1/): Briefe, Untertöne und ein langes Schweigen
 
 ## Wortschatz und Spiele
 - [A1-Wortschatz](https://deutsch-mit-dennis.de/a1-woerter/), [B1-Wortschatz](https://deutsch-mit-dennis.de/b1-woerter/), [B2-Wortschatz](https://deutsch-mit-dennis.de/b2-woerter/), [DTZ-Wortschatz](https://deutsch-mit-dennis.de/dtz-woerter/): Wortlisten
@@ -818,7 +825,7 @@ Automatisch aus der Sitemap erzeugt (742 Seiten, dazu 180 Arbeitsblätter als PD
 - [Rätselgeschichten Deutsch B1: Der Ring in der Manteltasche](https://deutsch-mit-dennis.de/lesen/buch/fb-b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Missverständnisse. 10 Rätselgeschichten mit Übersetzung in 8 Sprachen, Übungen und PDF.
 - [Rätselgeschichten Deutsch B2: Das Handy, das nicht schweigt](https://deutsch-mit-dennis.de/lesen/buch/fb-b2/): Kostenloses Lesebuch Deutsch B2: Datenschutz, Konflikte und Verantwortung. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
 - [Rätselgeschichten Deutsch C1 (PDF): Was niemand abholt](https://deutsch-mit-dennis.de/lesen/buch/fb-c1/): Kostenloses Lesebuch Deutsch C1: Erinnerung, Herkunft und ein Fundbüro vor dem Ende. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Deutsch lesen: 12 Lesebücher A1–C1 und Lesetraining](https://deutsch-mit-dennis.de/lesen/): 12 kostenlose Lesebücher A1–C1 mit Übungen und PDF, 8 davon zum Anhören. Bis B1 mit Übersetzung in 8 Sprachen. Dazu Lesetraining wie im DTZ und DTB.
+- [Deutsch lesen: 16 Lesebücher A1–C1 und Lesetraining](https://deutsch-mit-dennis.de/lesen/): 16 kostenlose Lesebücher A1–C1 mit Übungen und PDF, 10 mit Übersetzung in 8 Sprachen, 8 zum Anhören. Dazu Lesetraining wie im DTZ und DTB.
 - [Schilder auf Deutsch verstehen: 10 Schilder mit Bildern](https://deutsch-mit-dennis.de/lesen/schilder/): Ziehen, Außer Betrieb, Nur Barzahlung: 10 wichtige Schilder auf Deutsch mit Bildern, einfacher Erklärung und 8 Übersetzungen. Kostenlos üben (A1).
 
 ### Leben in Deutschland (Einbürgerungstest)
