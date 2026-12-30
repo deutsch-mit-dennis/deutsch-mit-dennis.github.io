@@ -33,11 +33,11 @@ def _same(old, doc):
     return len(o) == len(n) and all(b == TODAY or a == b for a, b in zip(o, n))
 
 
-FOOTER = re.compile(r'<footer>.*?</footer>|<script defer src="/kaffee\.js\?v=\w+"></script>', re.S)
+FOOTER = re.compile(r'<footer>.*?</footer>|<style>.*?</style>|<script defer src="/kaffee\.js\?v=\w+"></script>', re.S)
 
 
 def _keep_dates(old, doc):
-    """Only the site footer or the version stamp of kaffee.js changed (same content): write the new footer, but keep the run dates of the old file –
+    """Only the site footer, the CSS or the version stamp of kaffee.js changed (same content): write the new page, but keep the run dates of the old file –
     that is no content check, "Stand" and dateModified must not move on hundreds of pages."""
     if '<footer>' not in doc or not _same(FOOTER.sub('', old), FOOTER.sub('', doc)):
         return doc

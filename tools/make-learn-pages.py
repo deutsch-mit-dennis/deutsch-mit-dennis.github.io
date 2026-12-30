@@ -217,7 +217,7 @@ def page(path, title, desc, body, crumbs, og="start", extra_ld=None, stand=None,
 {body}
 {report_line(url) if path.startswith(("grammatik", "pruefungsinfo")) else ""}
 </main>
-<footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/grammatik/">Grammatik</a><a href="/lektionen/">Lektionen</a><a href="/pruefung/">Prüfung</a><a href="/material/">Arbeitsblätter</a><a href="/ueber-mich/">Über mich</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis B2 (Lieder bis C1) – von Dennis Prudnikau, DaZ-Lehrer und lizenziertem Prüfer.</footer>
+<footer><a href="/">Startseite</a><a href="/kurs/">Kurse A0–B2</a><a href="/grammatik/">Grammatik</a><a href="/lektionen/">Lektionen</a><a href="/pruefung/">Prüfung</a><a href="/material/">Arbeitsblätter</a><a href="/ueber-mich/">Über mich</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><br>Kostenlos Deutsch lernen von A0 bis C1 – Kurse bis B2, Prüfungstraining, Lieder und Bücher. Von Dennis Prudnikau, DaZ-Lehrer und lizenziertem Prüfer.</footer>
 </body></html>
 """
     f = os.path.join(R, path, "index.html")
@@ -805,7 +805,9 @@ STATIC = {
         if len(r) > 1 and D.get("fakten") and r[1] in D["fakten"]["data"]
         else "/pruefungsinfo/"
     ),
-    "niveau": lambda r: f"/niveau/{r[1].lower()}/" if len(r) > 1 else "/niveau/a1/",
+    "niveau": lambda r: (  # C1 has no page of its own, only the app page
+        "/niveau/a1/" if len(r) < 2 else f"/niveau/{r[1].lower()}/" if r[1].lower() in ("a0", "a1", "a2", "b1", "b2") else f"/#niveau/{r[1]}"
+    ),
     "b2-30-tage": lambda r: "/b2-30-tage/" + (f"#{r[1]}" if len(r) > 1 else ""),
     "b2-woerter": lambda r: "/b2-woerter/",
     "dtz-30-tage": lambda r: "/dtz-30-tage/",

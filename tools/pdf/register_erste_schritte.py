@@ -26,6 +26,9 @@ for t in topics:
     if not os.path.exists(p):
         continue
     a0 = t["level"] == "A0"
+    pdf = PdfReader(p)
+    # sheets that only have free writing tasks contain no solutions page
+    loes = any("Lösungen" in (pg.extract_text() or "") for pg in pdf.pages)
     new.append(
         {
             "file": f,
@@ -33,10 +36,10 @@ for t in topics:
             "level": "A1",
             "cat": "wortschatz",
             "desc": ("Für ganz neue Lernende (A0). " if a0 else "")
-            + "Bildwörterbuch mit Artikel und Plural, Übungen und Lösungen – Ton und Übungen online unter „Erste Schritte“.",
-            "pages": len(PdfReader(p).pages),
+            + f"Bildwörterbuch mit Artikel und Plural, Übungen{' und Lösungen' if loes else ''} – Ton und Übungen online unter „Erste Schritte“.",
+            "pages": len(pdf.pages),
             "kb": os.path.getsize(p) // 1024,
-            "loes": True,
+            **({"loes": True} if loes else {}),
         }
     )
 out = (

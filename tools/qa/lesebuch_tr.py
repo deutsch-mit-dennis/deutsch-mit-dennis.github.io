@@ -14,7 +14,7 @@ def check(ok, msg):
 with sync_playwright() as pw:
     br = pw.chromium.launch(); shots = os.environ.get('SHOTS')
     for width in WIDTHS:
-        pg = br.new_page(viewport={'width': width, 'height': 780}); pg.set_default_timeout(10000); err = []
+        pg = br.new_page(reduced_motion='reduce', viewport={'width': width, 'height': 780}); pg.set_default_timeout(10000); err = []
         pg.on('pageerror', lambda e: err.append(str(e)))
         pg.add_init_script("try{localStorage.setItem('dmd.tour','1')}catch(e){}")
         for b in BOOKS:

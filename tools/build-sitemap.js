@@ -86,6 +86,8 @@ const plainHash = txt => crypto.createHash('sha1').update(txt.replace(/\r\n/g, '
   .replace(/<style>[\s\S]*?<\/style>/g, '')  // design only: a CSS tweak must not move <lastmod>
   .replace(/<script defer src="\/kaffee\.js\?v=\w+"><\/script>\n?/g, '')  // version stamp of a script, not content
   .replace(/"dateModified": ?"\d{4}-\d\d-\d\d"/g, '')
+  // footer sentence of 2026-12-30: hashed like the old one
+  .replace('A0 bis C1 – Kurse bis B2, Prüfungstraining, Lieder und Bücher. Von Dennis', 'A0 bis B2 (Lieder bis C1) – von Dennis')
   // footer edit of 2026-12-23 (full author name, link "Über mich"): hashed like the old footer, so <lastmod> stays
   .replace(/(<footer>[\s\S]*?)<a href="\/ueber-mich\/">Über mich<\/a>([\s\S]*?– von Dennis) Prudnikau(, DaZ-Lehrer)/, '$1$2$3')
   .replace(/Prüfer · (?:<span class="small">)?Stand: \d\d\.\d\d\.\d{4}(?:<\/span>)?/g, 'Prüfer ·')   // author byline
