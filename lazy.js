@@ -40,7 +40,7 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261223a"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261225a",
+    "hoeren-data.js?v=20261230r",
     "hoeren-extra.js?v=20261225s"
   ],
   "lesen": [
@@ -64,7 +64,7 @@ window.DMLazy = (() => {
     "grammatik.js?v=20261227u"
   ],
   "beruf2": [
-    "beruf-b2-data.js?v=20261216a",
+    "beruf-b2-data.js?v=20261230r",
     "beruf-b2-sprechen.js?v=20261227a",
     "grammatik.js?v=20261227u"
   ],
@@ -76,7 +76,7 @@ window.DMLazy = (() => {
     "lid-warum.js?v=20261111m"
   ],
   "muster": [
-    "muster-data.js?v=20261227k"
+    "muster-data.js?v=20261230r"
   ],
   "fakten": [
     "pruefung-fakten.js?v=20261225s"
@@ -85,9 +85,9 @@ window.DMLazy = (() => {
     "b2-30.js?v=20261113g2"
   ],
   "b2t": [
-    "sprachbausteine-data.js?v=20261225a",
-    "telc-b2-sprechen-data.js?v=20261217a",
-    "b2-training.js?v=20261227n"
+    "sprachbausteine-data.js?v=20261230r",
+    "telc-b2-sprechen-data.js?v=20261230r",
+    "b2-training.js?v=20261230r"
   ],
   "b130": [
     "b1-30.js?v=20261117w"
@@ -112,7 +112,7 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261227n"
+    "simulation.js?v=20261230r"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
@@ -139,7 +139,7 @@ window.DMLazy = (() => {
   ],
   "schreibplus": [
     "diktat.js?v=20261218m",
-    "schreibtraining.js?v=20261227u"
+    "schreibtraining.js?v=20261230r"
   ],
   "amt": [
     "amtsdeutsch.js?v=20261227a"
@@ -169,8 +169,8 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261227q",
-    "ui-i18n-rows.js?v=20261230e"
+    "home-i18n-more.js?v=20261230r",
+    "ui-i18n-rows.js?v=20261230r"
   ],
   "mini": [
     "mini-data.js?v=20261227k",

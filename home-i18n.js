@@ -86,6 +86,9 @@
       tile_exam_s: "DTZ · telc · Beruf · Einbürgerung",
       tile_read: "Lesen",
       tile_read_s: "12 Bücher mit Geschichten",
+      trust: "Dennis – Deutschlehrer, DTZ- und telc-Prüfer",
+      trust_l: "Über mich",
+      pkg_l: "Übungsbücher und PDF-Lernpakete",
       change_lv: "Niveau ändern",
       errors_l: "Meine Fehler wiederholen",
       errors_n: "{n} Fehler wiederholen",
@@ -186,7 +189,9 @@
   const LRI = "⁦",
     PDI = "⁩";
   // a run ends at a sentence end (". ", not after "z.B.") – the next German sentence becomes its own run, in right-to-left order
-  const RUN = /[\p{Script=Latin}0-9](?:(?:[\p{Script=Latin}0-9 ,:;=+\-–—\/×·'’%&()]|\.(?!\s)|(?<=(?:^|[^\p{L}])\p{L})\. (?=[\p{Script=Latin}0-9]))*[\p{Script=Latin}0-9])?/gu;
+  const RUN = /[\p{Script=Latin}0-9](?:(?:[\p{Script=Latin}0-9 ,:;=+\-–—\/×·'’%&()]|\.(?!\s)|\u0002 (?=[\p{Script=Latin}0-9]))*[\p{Script=Latin}0-9])?/gu;
+  // the full stop after a single letter ("z. B.") is marked first (same length) – no lookbehind: Safari before 16.4 could not read the file
+  const ABBR = /(^|[^\p{L}])(\p{L})\.(?= [\p{Script=Latin}0-9])/gu;
   const OPEN = "„‚“\"",
     CLOSE = "“”‘’\"»«)";
   function iso(text, l) {
@@ -194,8 +199,9 @@
     let out = "",
       last = 0,
       m;
+    const marked = text.replace(ABBR, "$1$2\u0002");
     RUN.lastIndex = 0;
-    while ((m = RUN.exec(text))) {
+    while ((m = RUN.exec(marked))) {
       let a = m.index,
         b = a + m[0].length;
       // sentence marks that belong to a quoted German sentence: «Wie bitte?» / „Guten Tag.“

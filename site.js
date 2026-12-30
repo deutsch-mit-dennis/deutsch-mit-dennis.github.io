@@ -358,12 +358,12 @@
       return `<section class="dm-daily" id="dm-daily" aria-label="3 Fragen für heute" data-i18n-dir><div class="dm-daily-top">
       <button type="button" class="dm-daily-go" id="dm-daily-go" aria-expanded="false" aria-controls="dm-daily-body"><span class="dm-daily-ic" aria-hidden="true">${back ? '👋' : '☀️'}</span><span class="dm-daily-t">${back ? '<b data-i18n="back_h">Schön, dass du wieder da bist!</b><small data-i18n="back_s" data-n="3">Zum Warmwerden: 3 kurze Aufgaben</small>' : `<b data-i18n="daily_h">3 Fragen für heute</b>${firstLevel() ? '<small data-i18n="daily_s1">1 Minute: Lied, Artikel, Verben</small>' : '<small data-i18n="daily_s">1 Minute: Lied, Leben in Deutschland, Verben</small>'}`}</span><span class="dm-daily-n" id="dm-daily-n">${n}/3</span></button>
       ${x_}</div>
-      <div class="dm-daily-body dd-body" id="dm-daily-body" hidden></div></section>`
+      <div class="dm-daily-body dd-body" id="dm-daily-body" lang="de" dir="ltr" hidden></div></section>`
         + (contLink ? `<p class="dm-hcont" data-i18n-dir>${contLink}</p>` : '');
     }
     if (last) {
       return `<section class="dm-daily" id="dm-daily" aria-label="Weitermachen" data-i18n-dir><div class="dm-daily-top">
-      <a class="dm-daily-go" href="#${x(last.route)}"><span class="dm-daily-ic" aria-hidden="true">↩</span><span class="dm-daily-t"><b><span data-i18n="go_cont">Weitermachen</span>:</b><small lang="de">${x(last.title)}</small></span></a>${x_}</div></section>`;
+      <a class="dm-daily-go" href="#${x(last.route)}"><span class="dm-daily-ic" aria-hidden="true">↩</span><span class="dm-daily-t"><b><span data-i18n="go_cont">Weitermachen</span>:</b><small lang="de" dir="ltr">${x(last.title)}</small></span></a>${x_}</div></section>`;
     }
     return '';
   }
@@ -408,9 +408,9 @@
     ${homeToday()}
     ${(mem.kurs && mem.kurs.test && mem.kurs.test.level) || courseBegun() ? '' : `<p class="dm-htest" data-i18n-dir><span data-i18n="test_hint">Du kennst dein Niveau nicht?</span> <a href="#einstufung"><span aria-hidden="true">🎯</span>&nbsp;<span data-i18n="test_l">Einstufungstest – 5 Minuten</span></a></p>`}
     ${langRow()}
-    <a class="dm-htrust" href="#ueber-mich"><img src="assets/dennis-112.webp" alt="Dennis Prudnikau" width="56" height="56" loading="lazy"><span>Dennis – Deutschlehrer, DTZ- und telc-Prüfer · <b>Über mich →</b></span></a>
+    <a class="dm-htrust" href="#ueber-mich" data-i18n-dir><img src="assets/dennis-112.webp" alt="Dennis Prudnikau" width="56" height="56" loading="lazy"><span><span data-i18n="trust">Dennis – Deutschlehrer, DTZ- und telc-Prüfer</span> · <b><span data-i18n="trust_l">Über mich</span> →</b></span></a>
     <p class="small dm-byline">Von <a href="#ueber-mich">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer${homeStand()}</p>
-    <p class="dm-hpkg"><a href="#lernpakete"><span aria-hidden="true">📘</span>&nbsp;Übungsbücher und PDF-Lernpakete</a></p>
+    <p class="dm-hpkg" data-i18n-dir><a href="#lernpakete"><span aria-hidden="true">📘</span>&nbsp;<span data-i18n="pkg_l">Übungsbücher und PDF-Lernpakete</span></a></p>
     <p class="dm-social" aria-label="Dennis in den sozialen Netzwerken"><a class="dm-soc dm-soc-yt" href="https://www.youtube.com/@deutsch-mit-Dennis" target="_blank" rel="noopener noreferrer" aria-label="YouTube – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg><span>YouTube</span></a><a class="dm-soc dm-soc-ig" href="https://www.instagram.com/deutsch_mit_dennis/" target="_blank" rel="noopener noreferrer" aria-label="Instagram – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="dm-soc dm-soc-tt" href="https://www.tiktok.com/@deutsch_mit_dennis" target="_blank" rel="noopener noreferrer" aria-label="TikTok – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M16.6 2h-3.2v13.2a2.8 2.8 0 1 1-2-2.7V9.2a6 6 0 1 0 5.2 5.9V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8a4.3 4.3 0 0 1-4.3-4.8z"/></svg><span>TikTok</span></a></p>`, 'dm-home');
     wireHome();
   }
@@ -903,7 +903,7 @@
     const ex = DM.listeningExam || {};
     const group = g => Object.entries(ex).filter(([, s]) => s.group === g);
     page(`${crumbs([['Üben', '#ueben'], ['Hören']])}
-      <div class="dm-head dm-head-art"><div><h1>Hören</h1><p class="dm-lead dm-lead-full">Ansagen, Mailbox-Nachrichten, Gespräche und Radiobeiträge – mit Fragen und Lösungen. Die Texte sind mit natürlich klingenden KI-Stimmen vertont, verschiedene Figuren sprechen.</p></div><span class="dm-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="dm-head dm-head-art"><div><h1>Hören</h1><p class="dm-lead">Ansagen, Mailbox-Nachrichten, Gespräche und Radiobeiträge – mit Fragen und Lösungen. Die Texte sind mit natürlich klingenden KI-Stimmen vertont, verschiedene Figuren sprechen.</p></div><span class="dm-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
       <section class="dm-section"><div class="dm-section-head"><h2>Für den Anfang: kurze Hörtexte</h2><p>A1 bis B1 · Alltag und Beruf · ohne Prüfungsdruck</p></div>
         <div class="dm-paths">${Object.entries(DM.listening).map(([id, set]) => setCard(id, set, id === 'beruf' ? 'sky' : 'mint')).join('')}</div></section>
       <section class="dm-section"><div class="dm-section-head"><h2>DTZ Hören – Übungssätze</h2><p>A2–B1 · Sätze 1–4 mit allen vier Teilen wie in der Prüfung, Satz 5 wird noch ergänzt</p></div>
@@ -1366,7 +1366,7 @@
     .then(feed => feed.length ? feed : (typeof kahootQuizzes !== 'undefined' ? kahootQuizzes.map(q => ({ title: q.title, url: q.url, qr: `material/kahoot/kahoot-${q.n}.png` })) : []));
   async function kahootPage() {
     page(`${crumbs([['Spielen', '#spiele'], ['Kahoot-Quiz']])}
-      <div class="dm-head dm-head-art"><div><h1>Kahoot-Quiz</h1><p class="dm-lead">Spiel allein oder im Kurs: Öffne ein Quiz oder scanne den QR-Code mit dem Handy. Neue Quiz von meinem Kahoot-Profil erscheinen hier automatisch.</p></div><span class="dm-head-emoji" aria-hidden="true">🎲</span></div>
+      <div class="dm-head dm-head-art"><div><h1>Kahoot-Quiz</h1><p class="dm-lead">Spiel allein oder im Kurs: Öffne ein Quiz oder scanne den QR-Code mit dem Handy.</p></div><span class="dm-head-emoji" aria-hidden="true">🎲</span></div>
       <div class="dm-kgrid" id="dm-kgrid" aria-busy="true"><p class="dm-hint">Quiz werden geladen …</p></div>
       <div class="dm-row"><a class="dm-btn dm-btn-quiet" href="https://create.kahoot.it/profiles/28070f1f-b266-41cd-a90f-0e8f04c31f07" target="_blank" rel="noopener noreferrer">Mein Kahoot-Profil ↗</a><a class="dm-btn dm-btn-quiet" href="material/kahoot/alle-kahoot-qr-codes.pdf" download>QR-Codes als PDF</a></div>
       <p class="dm-small">Für eine gemeinsame Runde startet die Lehrkraft das Spiel bei Kahoot und teilt die Spiel-PIN. Kahoot ist ein Angebot der Kahoot! ASA; beim Öffnen gelten deren Datenschutzbestimmungen.</p>`);
@@ -1655,7 +1655,7 @@
     if (!LEVELS.includes(lvl) && lvl !== 'C1') lvl = 'alle';
     const size = kb => kb >= 1024 ? (kb / 1024).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB' : kb + ' KB';
     page(`${crumbs([['Materialien']])}
-      <div class="dm-head"><h1>Materialien</h1><p class="dm-lead">Arbeitsblätter, Wortlisten und ganze Unterrichtsstunden von Dennis als PDF – jede Stunde mit Regeln, Beispielen, Übungen und Lösungen. Zum Ausdrucken und Üben – kostenlos.</p></div>
+      <div class="dm-head"><h1>Materialien</h1><p class="dm-lead">Arbeitsblätter, Wortlisten und ganze Unterrichtsstunden als PDF – zum Ausdrucken und Üben, kostenlos.</p></div>
       <div class="dm-filter dm-mat-filter">
         <nav class="dm-tabs dm-tabs-small" aria-label="Thema">${[['alle', 'Alle']].concat(Object.entries(C)).map(([k, t]) => `<a href="#material/${k}/${lvl}" ${k === cat ? 'aria-current="page"' : ''}><b>${t}</b><small>${k === 'alle' ? all.length : all.filter(m => m.cat === k).length}</small></a>`).join('')}</nav>
       </div>
@@ -1759,7 +1759,7 @@
         </div>
       </div></article>`;
     page(`${crumbs([['Lernpakete']])}
-      <div class="dm-head"><h1>Lernpakete</h1><p class="dm-lead">Gedruckte Übungsbücher bei Amazon und ausführliche PDF-Pakete zum Selbstlernen – alle mit Lösungen. Alle Übungen auf dieser Website bleiben kostenlos.</p></div>
+      <div class="dm-head"><h1>Lernpakete</h1><p class="dm-lead">Übungsbücher bei Amazon und PDF-Pakete zum Selbstlernen – alle mit Lösungen. Die Übungen auf der Website bleiben kostenlos.</p></div>
       ${booksBlock()}
       <h2 class="dm-pkg-digi-h">Lernpakete als PDF</h2>
       <nav class="dm-tabs dm-tabs-small dm-pkg-jump" aria-label="Zielgruppe"><a href="#lernpakete" data-jump="pk-lernende"><b>Für Lernende</b><small>${P.filter(k => k.group !== 'lehrende').length} Pakete</small></a><a href="#lernpakete" data-jump="pk-lehrende"><b>Für Lehrkräfte</b><small>${P.filter(k => k.group === 'lehrende').length} Pakete</small></a></nav>
