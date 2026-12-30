@@ -33,8 +33,8 @@
   const ser = b => b.series || 'hh';
   const serOf = b => SERIES.find(s => s.key === ser(b));
   const size = b => serOf(b).w || [805, 537];
-  const AUDIO = { a1a2: 1, b1: 1, b2: 1, c1: 1, 'ck-a1a2': 'ck', 'ck-b1': 'ck' };  /* 1 = one ElevenLabs voice, 'ck' = several ElevenLabs voices, 'vs' = VoiceStudio (Dennis' clone voice + role voices) */
-  const AUDIO_NOTE = { 1: 'KI-Stimme (ElevenLabs)', ck: 'KI-Stimmen (ElevenLabs), eine Stimme pro Figur', vs: 'KI-Stimmen: Erzähler = Dennis’ geklonte Stimme, Figuren = KI-Stimmen (VoiceStudio)' };
+  const AUDIO = { a1a2: 1, b1: 1, b2: 1, c1: 1, 'ck-a1a2': 'ck', 'ck-b1': 'ck', 'ck-b2': 'gm', 'ck-c1': 'gm' };  /* 1 = one ElevenLabs voice, 'ck' = several ElevenLabs voices, 'gm' = several Gemini voices (AI Studio) */
+  const AUDIO_NOTE = { 1: 'KI-Stimme (ElevenLabs)', ck: 'KI-Stimmen (ElevenLabs), jede Hauptfigur mit eigener Stimme', gm: 'KI-Stimmen (Gemini), jede Hauptfigur mit eigener Stimme' };
   const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma', fb: 'eine Szene aus dem Fundbüro auf Gleis 9' };
   const meta = id => BOOKS.find(b => b.id === id);
   const cache = {};
@@ -197,7 +197,7 @@
   function book(d) {
     const last = mem().lesebuch[d.id], st = DM.store.done || {}, b = meta(d.id), s = serOf(b);
     DM.page(`${DM.crumbs([['Lesen', '#lesen'], [d.title]])}
-      <div class="lb-top"><img src="assets/lesebuch/${d.id}-cover-s.webp" alt="Buchcover „${x(d.title)}“ (KI-Bild)" width="360" height="${size(b)[1]}"><div><p><span class="dm-path-meta">Niveau ${x(d.level)} · 10 Kapitel</span></p><h1>${x(d.title)}</h1><p class="dm-small">${x(d.subtitle)}</p></div></div>
+      <div class="lb-top"><img src="assets/lesebuch/${d.id}-cover-s.webp" alt="Buchcover „${x(d.title)}“ (KI-Bild)" width="360" height="${size(b)[1]}"><div><p><span class="dm-path-meta">Niveau ${x(d.level)} · 10 Kapitel${AUDIO[d.id] ? ' · 🎧 <span>Audio</span>' : ''}${window.LBTR && LBTR.has(d.id) ? ' · 🌐 <span>Übersetzung</span>' : ''}</span></p><h1>${x(d.title)}</h1><p class="dm-small">${x(d.subtitle)}</p></div></div>
       <p class="lb-ser-lead"><b>Reihe „${x(s.name)}“:</b> <span>${x(s.lead)}</span></p>
       <p class="lb-intro">${x(d.intro)}</p>
       <div class="lb-actions"><a class="dm-btn" href="#lesen/buch/${d.id}/${last || 1}">${last ? `▶ Weiterlesen: Kapitel ${last}` : '▶ Kapitel 1 lesen'}</a><a class="dm-btn dm-btn-quiet" href="${pdf(d.id)}" download>📄 PDF herunterladen</a></div>
@@ -278,11 +278,13 @@
       <h1>${n}. ${x(c.title)}</h1>
       <figure class="lb-fig"><img src="assets/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.webp" alt="${c.img_alt ? x(c.img_alt) : `Bild zur Geschichte „${x(c.title)}“: ${SCENE[ser(meta(d.id))]}`}" width="1200" height="${size(meta(d.id))[0]}" loading="lazy" decoding="async"><figcaption>KI-Bild (Gemini)</figcaption></figure>
       ${audio}
+      ${window.LBTR ? LBTR.bar(d.id) : ''}
       <p class="dm-small">Tipp: Tippe auf ein <span class="lb-fn" style="cursor:default">markiertes Wort</span>. Dann siehst du die Erklärung.</p>
       <div class="lb-text" lang="de">${text}</div>
       ${rid ? riddle(rid) + '<div id="lb-rest" tabindex="-1"></div>' : tail}`, 'lb-page');
     const main = $('main .dm-page');
-    if (rid) riddlePlay(main, rid, `lbr:${d.id}:${n}`, solved => `<div class="lb-text" lang="de">${more}${solved ? '' : `<p class="lb-rsol"><b>Auflösung des Rätsels:</b> ${x(rid.answer.replace(/([^.!?])$/, '$1.'))} ${x(rid.why)}</p>`}</div>${tail}`);
+    if (window.LBTR) LBTR.attach(main, d.id, n);   // tap-to-translate (A1-B1), lesebuch-tr.js
+    if (rid) riddlePlay(main, rid, `lbr:${d.id}:${n}`, solved => { setTimeout(() => { if (window.LBTR) LBTR.attach(main, d.id, n); }, 0); return `<div class="lb-text" lang="de">${more}${solved ? '' : `<p class="lb-rsol"><b>Auflösung des Rätsels:</b> ${x(rid.answer.replace(/([^.!?])$/, '$1.'))} ${x(rid.why)}</p>`}</div>${tail}`; });
     main.addEventListener('click', ev => {
       const b = ev.target.closest('.lb-fn[aria-controls]');
       if (b) { const tip = document.getElementById(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); tip.hidden = !open; return; }

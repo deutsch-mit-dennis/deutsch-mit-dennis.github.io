@@ -1,0 +1,3926 @@
+[
+{
+"id": 0,
+"k": 1,
+"p": 0,
+"de": "Montag, 3. März, 15 Uhr."
+},
+{
+"id": 1,
+"k": 1,
+"p": 0,
+"de": "Im Bahnhof von Lauterfurt ist es laut, nur auf Gleis 9 nicht."
+},
+{
+"id": 2,
+"k": 1,
+"p": 0,
+"de": "Hier fährt kein Zug mehr."
+},
+{
+"id": 3,
+"k": 1,
+"p": 0,
+"de": "Ganz am Ende vom Bahnsteig steht ein kleines Haus mit einer grünen Tür: das Fundbüro."
+},
+{
+"id": 4,
+"k": 1,
+"p": 0,
+"de": "Olga ist die Chefin, Herr Tillmann ist ihr Kollege."
+},
+{
+"id": 5,
+"k": 1,
+"p": 1,
+"de": "Eine Frau kommt herein."
+},
+{
+"id": 6,
+"k": 1,
+"p": 1,
+"de": "Sie hat einen schwarzen Koffer und einen Kaffee."
+},
+{
+"id": 7,
+"k": 1,
+"p": 2,
+"de": "Guten Tag!"
+},
+{
+"id": 8,
+"k": 1,
+"p": 2,
+"de": "Ich habe ein Problem."
+},
+{
+"id": 9,
+"k": 1,
+"p": 2,
+"de": "Das ist nicht mein Koffer!"
+},
+{
+"id": 10,
+"k": 1,
+"p": 3,
+"de": "Guten Tag."
+},
+{
+"id": 11,
+"k": 1,
+"p": 3,
+"de": "Wie sieht Ihr Koffer denn aus?"
+},
+{
+"id": 12,
+"k": 1,
+"p": 4,
+"de": "Auch schwarz."
+},
+{
+"id": 13,
+"k": 1,
+"p": 4,
+"de": "Aber dieser hier ist so schwer!"
+},
+{
+"id": 14,
+"k": 1,
+"p": 4,
+"de": "Am Kiosk waren zwei Koffer."
+},
+{
+"id": 15,
+"k": 1,
+"p": 5,
+"de": "Olga und Herr Tillmann öffnen den Koffer zusammen."
+},
+{
+"id": 16,
+"k": 1,
+"p": 5,
+"de": "Das ist die Regel: immer zu zweit."
+},
+{
+"id": 17,
+"k": 1,
+"p": 6,
+"de": "Gegenstand: Koffer, schwarz"
+},
+{
+"id": 18,
+"k": 1,
+"p": 6,
+"de": "Inhalt: ein Anzug, schwarz; Schuhe, schwarz, Größe 46; ein kleines Tuch und ein bisschen Öl"
+},
+{
+"id": 19,
+"k": 1,
+"p": 6,
+"de": "Dazu Papier: fünf Linien und viele schwarze Punkte"
+},
+{
+"id": 20,
+"k": 1,
+"p": 6,
+"de": "Auf einem Zettel: „Heute, 19 Uhr, Stadthalle“"
+},
+{
+"id": 21,
+"k": 1,
+"p": 7,
+"de": "Größe 46!"
+},
+{
+"id": 22,
+"k": 1,
+"p": 7,
+"de": "Ich habe Größe 38."
+},
+{
+"id": 23,
+"k": 1,
+"p": 8,
+"de": "Da kommt Linh herein."
+},
+{
+"id": 24,
+"k": 1,
+"p": 8,
+"de": "Ihr gehört der Kiosk vor der Tür."
+},
+{
+"id": 25,
+"k": 1,
+"p": 9,
+"de": "Der Koffer?"
+},
+{
+"id": 26,
+"k": 1,
+"p": 9,
+"de": "Der gehört einem Mann."
+},
+{
+"id": 27,
+"k": 1,
+"p": 9,
+"de": "Er hat große Füße und eine weiße Jacke."
+},
+{
+"id": 28,
+"k": 1,
+"p": 9,
+"de": "Er klopft immer mit den Fingern auf meinen Tisch: tam, ta-tam!"
+},
+{
+"id": 29,
+"k": 1,
+"p": 10,
+"de": "Eine weiße Jacke und Öl?"
+},
+{
+"id": 30,
+"k": 1,
+"p": 10,
+"de": "Dann ist er Koch!"
+},
+{
+"id": 31,
+"k": 1,
+"p": 11,
+"de": "Vielleicht."
+},
+{
+"id": 32,
+"k": 1,
+"p": 11,
+"de": "Aber wo ist sein Messer?"
+},
+{
+"id": 33,
+"k": 1,
+"p": 11,
+"de": "Und wo ist ein Rezept?"
+},
+{
+"id": 34,
+"k": 1,
+"p": 12,
+"de": "Olga nimmt ein Blatt: Linien, Punkte, kein Wort."
+},
+{
+"id": 35,
+"k": 1,
+"p": 12,
+"de": "Dann sieht sie den schönen Anzug an."
+},
+{
+"id": 36,
+"k": 1,
+"p": 12,
+"de": "„Dinge lügen nicht“, sagt sie."
+},
+{
+"id": 37,
+"k": 1,
+"p": 12,
+"de": "„Sie reden nur leise.“"
+},
+{
+"id": 38,
+"k": 1,
+"p": 13,
+"de": "Olga ruft in der Stadthalle an."
+},
+{
+"id": 39,
+"k": 1,
+"p": 14,
+"de": "Guten Tag, hier ist das Fundbüro."
+},
+{
+"id": 40,
+"k": 1,
+"p": 14,
+"de": "Haben Sie einen Musiker ohne schwarze Schuhe?"
+},
+{
+"id": 41,
+"k": 1,
+"p": 15,
+"de": "am Telefon"
+},
+{
+"id": 42,
+"k": 1,
+"p": 15,
+"de": "Ja, mich!"
+},
+{
+"id": 43,
+"k": 1,
+"p": 15,
+"de": "Falk ist mein Name."
+},
+{
+"id": 44,
+"k": 1,
+"p": 15,
+"de": "Ich spiele heute Abend Trompete."
+},
+{
+"id": 45,
+"k": 1,
+"p": 15,
+"de": "Aber in meinem Koffer ist ein Sommerkleid mit Blumen!"
+},
+{
+"id": 46,
+"k": 1,
+"p": 16,
+"de": "laut"
+},
+{
+"id": 47,
+"k": 1,
+"p": 16,
+"de": "Das ist mein Kleid!"
+},
+{
+"id": 48,
+"k": 1,
+"p": 17,
+"de": "Zwanzig Minuten später kommt Herr Falk mit einem schwarzen Koffer."
+},
+{
+"id": 49,
+"k": 1,
+"p": 17,
+"de": "Er trägt eine weiße Jacke und Sportschuhe."
+},
+{
+"id": 50,
+"k": 1,
+"p": 18,
+"de": "Ist das Ihr Koffer?"
+},
+{
+"id": 51,
+"k": 1,
+"p": 19,
+"de": "Ja, das ist meiner."
+},
+{
+"id": 52,
+"k": 1,
+"p": 19,
+"de": "Und das ist Ihrer."
+},
+{
+"id": 53,
+"k": 1,
+"p": 19,
+"de": "Jetzt haben Sie wieder schwarze Schuhe!"
+},
+{
+"id": 54,
+"k": 1,
+"p": 20,
+"de": "Vielen Dank!"
+},
+{
+"id": 55,
+"k": 1,
+"p": 20,
+"de": "Haben Sie heute Abend Zeit?"
+},
+{
+"id": 56,
+"k": 1,
+"p": 20,
+"de": "Hier ist eine Karte für das Konzert."
+},
+{
+"id": 57,
+"k": 1,
+"p": 21,
+"de": "lacht"
+},
+{
+"id": 58,
+"k": 1,
+"p": 21,
+"de": "Sehr gern!"
+},
+{
+"id": 59,
+"k": 1,
+"p": 21,
+"de": "Ein Kleid habe ich ja jetzt."
+},
+{
+"id": 60,
+"k": 1,
+"p": 22,
+"de": "Um 17.20 Uhr kommt noch ein Koffer."
+},
+{
+"id": 61,
+"k": 1,
+"p": 22,
+"de": "Er ist türkisfarben und sehr groß."
+},
+{
+"id": 62,
+"k": 1,
+"p": 22,
+"de": "Herr Tillmann schreibt:"
+},
+{
+"id": 63,
+"k": 1,
+"p": 23,
+"de": "Gegenstand: Koffer, blau"
+},
+{
+"id": 64,
+"k": 1,
+"p": 23,
+"de": "Gefunden: Montag, 3. März, 17.20 Uhr, Gleis 5"
+},
+{
+"id": 65,
+"k": 1,
+"p": 23,
+"de": "Inhalt: vier Pinsel, eine orange Mütze, eine Tasse mit einer Katze, ein Buch über alte Bilder"
+},
+{
+"id": 66,
+"k": 1,
+"p": 23,
+"de": "Besonderes: kein Name"
+},
+{
+"id": 67,
+"k": 1,
+"p": 24,
+"de": "Der Koffer passt nicht ins Regal."
+},
+{
+"id": 68,
+"k": 1,
+"p": 24,
+"de": "Er kommt in ein anderes Haus am Ostbahnhof, zu den großen Dingen."
+},
+{
+"id": 69,
+"k": 2,
+"p": 0,
+"de": "Dienstagmorgen, kurz vor acht."
+},
+{
+"id": 70,
+"k": 2,
+"p": 0,
+"de": "Eine junge Frau geht auf Gleis 9 bis zur grünen Tür."
+},
+{
+"id": 71,
+"k": 2,
+"p": 0,
+"de": "Vor der Tür liegt ein Schlüsselbund."
+},
+{
+"id": 72,
+"k": 2,
+"p": 0,
+"de": "Sie nimmt ihn mit ins Haus."
+},
+{
+"id": 73,
+"k": 2,
+"p": 1,
+"de": "Guten Morgen!"
+},
+{
+"id": 74,
+"k": 2,
+"p": 1,
+"de": "Ich heiße Imani Wekesa."
+},
+{
+"id": 75,
+"k": 2,
+"p": 1,
+"de": "Heute ist mein erster Arbeitstag."
+},
+{
+"id": 76,
+"k": 2,
+"p": 2,
+"de": "Willkommen, Imani!"
+},
+{
+"id": 77,
+"k": 2,
+"p": 2,
+"de": "Ich bin Olga."
+},
+{
+"id": 78,
+"k": 2,
+"p": 2,
+"de": "Das sind Cem und Herr Tillmann."
+},
+{
+"id": 79,
+"k": 2,
+"p": 3,
+"de": "Hallo!"
+},
+{
+"id": 80,
+"k": 2,
+"p": 3,
+"de": "Wir sagen alle du."
+},
+{
+"id": 81,
+"k": 2,
+"p": 3,
+"de": "Nur Herr Tillmann sagt Sie, auch zur Taube."
+},
+{
+"id": 82,
+"k": 2,
+"p": 4,
+"de": "Guten Morgen, Frau Wekesa."
+},
+{
+"id": 83,
+"k": 2,
+"p": 4,
+"de": "Möchten Sie einen Kaffee?"
+},
+{
+"id": 84,
+"k": 2,
+"p": 4,
+"de": "Ach nein."
+},
+{
+"id": 85,
+"k": 2,
+"p": 4,
+"de": "Das geht heute leider nicht."
+},
+{
+"id": 86,
+"k": 2,
+"p": 5,
+"de": "Er fasst in seine Tasche."
+},
+{
+"id": 87,
+"k": 2,
+"p": 5,
+"de": "Dann zeigt er in die Ecke."
+},
+{
+"id": 88,
+"k": 2,
+"p": 5,
+"de": "Dort steht ein alter Schrank mit einem Zettel."
+},
+{
+"id": 89,
+"k": 2,
+"p": 6,
+"de": "Heute kein Kaffee!"
+},
+{
+"id": 90,
+"k": 2,
+"p": 6,
+"de": "Der Schrank ist zu."
+},
+{
+"id": 91,
+"k": 2,
+"p": 7,
+"de": "Kein Kaffee?"
+},
+{
+"id": 92,
+"k": 2,
+"p": 7,
+"de": "Das ist ein Notfall!"
+},
+{
+"id": 93,
+"k": 2,
+"p": 8,
+"de": "Ich habe auch etwas: diese Schlüssel."
+},
+{
+"id": 94,
+"k": 2,
+"p": 8,
+"de": "Wem gehören sie?"
+},
+{
+"id": 95,
+"k": 2,
+"p": 9,
+"de": "Sehr gut!"
+},
+{
+"id": 96,
+"k": 2,
+"p": 9,
+"de": "Das ist dein erster Fund."
+},
+{
+"id": 97,
+"k": 2,
+"p": 9,
+"de": "Schreib bitte einen Zettel."
+},
+{
+"id": 98,
+"k": 2,
+"p": 10,
+"de": "Gegenstand: Schlüsselbund, elf Schlüssel"
+},
+{
+"id": 99,
+"k": 2,
+"p": 10,
+"de": "Gefunden: Dienstag, 7.50 Uhr, vor der grünen Tür"
+},
+{
+"id": 100,
+"k": 2,
+"p": 10,
+"de": "Besonderes: eine kleine Zitrone aus Filz; auf dem kleinsten Schlüssel steht „K“"
+},
+{
+"id": 101,
+"k": 2,
+"p": 10,
+"de": "Angenommen von: Wekesa"
+},
+{
+"id": 102,
+"k": 2,
+"p": 11,
+"de": "Elf Schlüssel!"
+},
+{
+"id": 103,
+"k": 2,
+"p": 11,
+"de": "So viele hat nur die Hausmeisterin der Schule."
+},
+{
+"id": 104,
+"k": 2,
+"p": 11,
+"de": "Ich rufe sie an."
+},
+{
+"id": 105,
+"k": 2,
+"p": 12,
+"de": "Cem telefoniert."
+},
+{
+"id": 106,
+"k": 2,
+"p": 12,
+"de": "Nach einer Minute ist er fertig."
+},
+{
+"id": 107,
+"k": 2,
+"p": 13,
+"de": "Nein."
+},
+{
+"id": 108,
+"k": 2,
+"p": 13,
+"de": "Sie hat ihre Schlüssel."
+},
+{
+"id": 109,
+"k": 2,
+"p": 13,
+"de": "Es sind neunzehn!"
+},
+{
+"id": 110,
+"k": 2,
+"p": 14,
+"de": "K wie Keller?"
+},
+{
+"id": 111,
+"k": 2,
+"p": 15,
+"de": "Ein Kellerschlüssel ist meistens groß."
+},
+{
+"id": 112,
+"k": 2,
+"p": 15,
+"de": "Dieser hier ist klein."
+},
+{
+"id": 113,
+"k": 2,
+"p": 16,
+"de": "K wie Koffer?"
+},
+{
+"id": 114,
+"k": 2,
+"p": 16,
+"de": "Ich suche nämlich auch einen Koffer."
+},
+{
+"id": 115,
+"k": 2,
+"p": 16,
+"de": "Er war gestern im Zug aus Kassel."
+},
+{
+"id": 116,
+"k": 2,
+"p": 16,
+"de": "Er ist groß und grün."
+},
+{
+"id": 117,
+"k": 2,
+"p": 17,
+"de": "Herr Tillmann liest seine Liste, langsam, von oben nach unten."
+},
+{
+"id": 118,
+"k": 2,
+"p": 18,
+"de": "Grün?"
+},
+{
+"id": 119,
+"k": 2,
+"p": 18,
+"de": "Nein, wir haben leider keinen grünen Koffer."
+},
+{
+"id": 120,
+"k": 2,
+"p": 19,
+"de": "Wieder fasst er in seine Tasche."
+},
+{
+"id": 121,
+"k": 2,
+"p": 19,
+"de": "Links, rechts, noch einmal links."
+},
+{
+"id": 122,
+"k": 2,
+"p": 19,
+"de": "Dort ist nichts."
+},
+{
+"id": 123,
+"k": 2,
+"p": 19,
+"de": "Olga sieht zuerst ihn an, dann den kleinen Schlüssel und dann die leeren Tassen."
+},
+{
+"id": 124,
+"k": 2,
+"p": 20,
+"de": "Herr Tillmann, was suchen Sie denn?"
+},
+{
+"id": 125,
+"k": 2,
+"p": 21,
+"de": "leise"
+},
+{
+"id": 126,
+"k": 2,
+"p": 21,
+"de": "Meine Schlüssel."
+},
+{
+"id": 127,
+"k": 2,
+"p": 21,
+"de": "Es sind elf."
+},
+{
+"id": 128,
+"k": 2,
+"p": 21,
+"de": "Mit einer Zitrone."
+},
+{
+"id": 129,
+"k": 2,
+"p": 22,
+"de": "Alle sehen auf den Tresen."
+},
+{
+"id": 130,
+"k": 2,
+"p": 22,
+"de": "Aber Imani gibt ihm die Schlüssel noch nicht."
+},
+{
+"id": 131,
+"k": 2,
+"p": 23,
+"de": "Zuerst brauche ich Ihren Namen und Ihre Unterschrift, bitte."
+},
+{
+"id": 132,
+"k": 2,
+"p": 23,
+"de": "Das ist die Regel, oder?"
+},
+{
+"id": 133,
+"k": 2,
+"p": 24,
+"de": "lacht"
+},
+{
+"id": 134,
+"k": 2,
+"p": 24,
+"de": "Ja, das ist die Regel!"
+},
+{
+"id": 135,
+"k": 2,
+"p": 25,
+"de": "Herr Tillmann schreibt seinen Namen, langsam und sehr schön."
+},
+{
+"id": 136,
+"k": 2,
+"p": 25,
+"de": "Dann öffnet er den Schrank mit dem kleinen Schlüssel."
+},
+{
+"id": 137,
+"k": 2,
+"p": 25,
+"de": "Bald haben alle einen heißen Kaffee."
+},
+{
+"id": 138,
+"k": 2,
+"p": 26,
+"de": "K wie Kaffee!"
+},
+{
+"id": 139,
+"k": 2,
+"p": 26,
+"de": "Imani, du bleibst hier."
+},
+{
+"id": 140,
+"k": 2,
+"p": 26,
+"de": "Für immer!"
+},
+{
+"id": 141,
+"k": 2,
+"p": 27,
+"de": "Ganz oben im Regal sieht Imani eine blaue Brotdose."
+},
+{
+"id": 142,
+"k": 2,
+"p": 27,
+"de": "Auf ihr steht „A."
+},
+{
+"id": 143,
+"k": 2,
+"p": 27,
+"de": "M.“, und an ihr hängt ein alter Zettel mit der Nummer 1."
+},
+{
+"id": 144,
+"k": 2,
+"p": 28,
+"de": "Und wem gehört die Dose?"
+},
+{
+"id": 145,
+"k": 2,
+"p": 29,
+"de": "Das wissen wir nicht."
+},
+{
+"id": 146,
+"k": 2,
+"p": 29,
+"de": "Sie steht seit 1976 hier."
+},
+{
+"id": 147,
+"k": 3,
+"p": 0,
+"de": "Mittwochmorgen."
+},
+{
+"id": 148,
+"k": 3,
+"p": 0,
+"de": "Es regnet, und es ist kalt."
+},
+{
+"id": 149,
+"k": 3,
+"p": 0,
+"de": "Imani kommt ins Fundbüro und friert."
+},
+{
+"id": 150,
+"k": 3,
+"p": 1,
+"de": "Olga, hast du eine Mütze für mich?"
+},
+{
+"id": 151,
+"k": 3,
+"p": 1,
+"de": "Meine ist weg."
+},
+{
+"id": 152,
+"k": 3,
+"p": 2,
+"de": "Hier, nimm meine."
+},
+{
+"id": 153,
+"k": 3,
+"p": 2,
+"de": "Heute haben wir viel Arbeit."
+},
+{
+"id": 154,
+"k": 3,
+"p": 2,
+"de": "Bei Regen suchen alle ihren Schirm!"
+},
+{
+"id": 155,
+"k": 3,
+"p": 3,
+"de": "An der Tür hängt ein Papier."
+},
+{
+"id": 156,
+"k": 3,
+"p": 4,
+"de": "Gefunden: ein Regenschirm, gelb"
+},
+{
+"id": 157,
+"k": 3,
+"p": 4,
+"de": "Ist das Ihr Schirm?"
+},
+{
+"id": 158,
+"k": 3,
+"p": 4,
+"de": "Bitte kommen Sie zu Gleis 9."
+},
+{
+"id": 159,
+"k": 3,
+"p": 5,
+"de": "Mehr steht dort nicht."
+},
+{
+"id": 160,
+"k": 3,
+"p": 5,
+"de": "Den Schirm sieht man auch nicht, denn er liegt unter dem Tresen."
+},
+{
+"id": 161,
+"k": 3,
+"p": 5,
+"de": "Nur Olga kennt den ganzen Zettel."
+},
+{
+"id": 162,
+"k": 3,
+"p": 6,
+"de": "Gegenstand: Regenschirm, gelb"
+},
+{
+"id": 163,
+"k": 3,
+"p": 6,
+"de": "Gefunden: Montag, 8.10 Uhr, Gleis 4, Zug aus Seefeld"
+},
+{
+"id": 164,
+"k": 3,
+"p": 6,
+"de": "Besonderes: Griff aus Holz, sieht aus wie eine Ente"
+},
+{
+"id": 165,
+"k": 3,
+"p": 7,
+"de": "Um neun Uhr stehen drei Leute am Tresen."
+},
+{
+"id": 166,
+"k": 3,
+"p": 7,
+"de": "Alle drei suchen einen gelben Schirm."
+},
+{
+"id": 167,
+"k": 3,
+"p": 8,
+"de": "laut"
+},
+{
+"id": 168,
+"k": 3,
+"p": 8,
+"de": "Ich war zuerst hier!"
+},
+{
+"id": 169,
+"k": 3,
+"p": 8,
+"de": "Es ist meiner, ganz sicher!"
+},
+{
+"id": 170,
+"k": 3,
+"p": 9,
+"de": "Guten Morgen."
+},
+{
+"id": 171,
+"k": 3,
+"p": 9,
+"de": "Bitte beschreiben Sie Ihren Schirm."
+},
+{
+"id": 172,
+"k": 3,
+"p": 10,
+"de": "Er ist gelb, und der Griff ist schwarz."
+},
+{
+"id": 173,
+"k": 3,
+"p": 10,
+"de": "Am Montagabend hatte ich ihn noch."
+},
+{
+"id": 174,
+"k": 3,
+"p": 11,
+"de": "Danke."
+},
+{
+"id": 175,
+"k": 3,
+"p": 11,
+"de": "Und Sie, bitte?"
+},
+{
+"id": 176,
+"k": 3,
+"p": 12,
+"de": "Ich habe meinen Schirm am Montag verloren, sehr früh."
+},
+{
+"id": 177,
+"k": 3,
+"p": 12,
+"de": "Ich bin mit dem Zug aus Seefeld gekommen."
+},
+{
+"id": 178,
+"k": 3,
+"p": 12,
+"de": "Der Griff ist ein Tier aus Holz."
+},
+{
+"id": 179,
+"k": 3,
+"p": 13,
+"de": "Das gibt es doch nicht!"
+},
+{
+"id": 180,
+"k": 3,
+"p": 13,
+"de": "Mein Griff ist auch ein Tier!"
+},
+{
+"id": 181,
+"k": 3,
+"p": 14,
+"de": "Und wann haben Sie Ihren Schirm verloren?"
+},
+{
+"id": 182,
+"k": 3,
+"p": 15,
+"de": "Am Dienstag."
+},
+{
+"id": 183,
+"k": 3,
+"p": 15,
+"de": "Nein, am Mittwoch."
+},
+{
+"id": 184,
+"k": 3,
+"p": 15,
+"de": "Doch, am Dienstag!"
+},
+{
+"id": 185,
+"k": 3,
+"p": 15,
+"de": "Im Bus."
+},
+{
+"id": 186,
+"k": 3,
+"p": 16,
+"de": "Imani schreibt alles auf."
+},
+{
+"id": 187,
+"k": 3,
+"p": 16,
+"de": "Frau Brandl klopft auf den Tresen."
+},
+{
+"id": 188,
+"k": 3,
+"p": 17,
+"de": "Ist das hier eine Prüfung?"
+},
+{
+"id": 189,
+"k": 3,
+"p": 17,
+"de": "Gelb ist gelb!"
+},
+{
+"id": 190,
+"k": 3,
+"p": 18,
+"de": "Olga sieht unter den Tresen."
+},
+{
+"id": 191,
+"k": 3,
+"p": 18,
+"de": "Dann liest sie noch einmal ihren Zettel: den Tag, die Uhrzeit und den Griff."
+},
+{
+"id": 192,
+"k": 3,
+"p": 19,
+"de": "Herr Diop, welches Tier ist es denn?"
+},
+{
+"id": 193,
+"k": 3,
+"p": 20,
+"de": "Eine Ente."
+},
+{
+"id": 194,
+"k": 3,
+"p": 20,
+"de": "Sie heißt Frau Schnabel."
+},
+{
+"id": 195,
+"k": 3,
+"p": 21,
+"de": "Dann gehört Frau Schnabel Ihnen."
+},
+{
+"id": 196,
+"k": 3,
+"p": 21,
+"de": "Bitte schreiben Sie hier Ihren Namen."
+},
+{
+"id": 197,
+"k": 3,
+"p": 22,
+"de": "freundlich"
+},
+{
+"id": 198,
+"k": 3,
+"p": 22,
+"de": "Frau Brandl, was hängt da an Ihrer Tasche?"
+},
+{
+"id": 199,
+"k": 3,
+"p": 23,
+"de": "Alle sehen hin."
+},
+{
+"id": 200,
+"k": 3,
+"p": 23,
+"de": "An der Tasche hängt ein Schirm."
+},
+{
+"id": 201,
+"k": 3,
+"p": 23,
+"de": "Er ist gelb, und der Griff ist schwarz."
+},
+{
+"id": 202,
+"k": 3,
+"p": 24,
+"de": "leise"
+},
+{
+"id": 203,
+"k": 3,
+"p": 24,
+"de": "Oh."
+},
+{
+"id": 204,
+"k": 3,
+"p": 24,
+"de": "Das ist meiner."
+},
+{
+"id": 205,
+"k": 3,
+"p": 24,
+"de": "Entschuldigung."
+},
+{
+"id": 206,
+"k": 3,
+"p": 25,
+"de": "Frau Ritter steht schon vor der Wand mit den Schirmen und lacht."
+},
+{
+"id": 207,
+"k": 3,
+"p": 25,
+"de": "Dort hängt ihr Schirm: mit einem Papagei aus Holz."
+},
+{
+"id": 208,
+"k": 3,
+"p": 25,
+"de": "Und er ist grün!"
+},
+{
+"id": 209,
+"k": 3,
+"p": 26,
+"de": "Ach, richtig: grün, nicht gelb!"
+},
+{
+"id": 210,
+"k": 3,
+"p": 26,
+"de": "Fährt jemand mit mir im Bus?"
+},
+{
+"id": 211,
+"k": 3,
+"p": 27,
+"de": "Der grüne Schirm ist leider kaputt, und der Schirm von Frau Brandl ist sehr klein."
+},
+{
+"id": 212,
+"k": 3,
+"p": 27,
+"de": "Also gehen alle drei zusammen unter der Ente zum Bus."
+},
+{
+"id": 213,
+"k": 4,
+"p": 0,
+"de": "Freitagnachmittag."
+},
+{
+"id": 214,
+"k": 4,
+"p": 0,
+"de": "Heute arbeitet auch Ruth im Fundbüro."
+},
+{
+"id": 215,
+"k": 4,
+"p": 0,
+"de": "Sie weiß alles über Computer."
+},
+{
+"id": 216,
+"k": 4,
+"p": 0,
+"de": "Das Telefon klingelt."
+},
+{
+"id": 217,
+"k": 4,
+"p": 1,
+"de": "Fundbüro Gleis 9, guten Tag!"
+},
+{
+"id": 218,
+"k": 4,
+"p": 2,
+"de": "am Telefon"
+},
+{
+"id": 219,
+"k": 4,
+"p": 2,
+"de": "Guten Tag, hier ist Mansour."
+},
+{
+"id": 220,
+"k": 4,
+"p": 2,
+"de": "Meine Tochter hat gestern im Zug ihren Hasen verloren."
+},
+{
+"id": 221,
+"k": 4,
+"p": 2,
+"de": "Einen Stoffhasen!"
+},
+{
+"id": 222,
+"k": 4,
+"p": 3,
+"de": "Da bin ich froh."
+},
+{
+"id": 223,
+"k": 4,
+"p": 3,
+"de": "Einen echten Hasen haben wir nämlich nicht."
+},
+{
+"id": 224,
+"k": 4,
+"p": 4,
+"de": "am Telefon"
+},
+{
+"id": 225,
+"k": 4,
+"p": 4,
+"de": "Ich bin Noor, und ich bin fünf!"
+},
+{
+"id": 226,
+"k": 4,
+"p": 4,
+"de": "Mein Hase heißt Doktor Möhre!"
+},
+{
+"id": 227,
+"k": 4,
+"p": 5,
+"de": "Ruth sieht zum Regal."
+},
+{
+"id": 228,
+"k": 4,
+"p": 5,
+"de": "Dort sitzen drei Hasen nebeneinander."
+},
+{
+"id": 229,
+"k": 4,
+"p": 5,
+"de": "Dann rollt sie mit ihrem Rollstuhl zum Computer und sucht die drei Zettel."
+},
+{
+"id": 230,
+"k": 4,
+"p": 6,
+"de": "Hase A: weiß, zwei lange Ohren, blaue Hose"
+},
+{
+"id": 231,
+"k": 4,
+"p": 6,
+"de": "Hase B: grau, nur ein Ohr, rote Jacke"
+},
+{
+"id": 232,
+"k": 4,
+"p": 6,
+"de": "Hase C: grau, nur ein Ohr, keine Kleidung, ein Pflaster am Bein"
+},
+{
+"id": 233,
+"k": 4,
+"p": 7,
+"de": "Hallo, Noor!"
+},
+{
+"id": 234,
+"k": 4,
+"p": 7,
+"de": "Ich bin Ruth."
+},
+{
+"id": 235,
+"k": 4,
+"p": 7,
+"de": "Welche Farbe hat Doktor Möhre?"
+},
+{
+"id": 236,
+"k": 4,
+"p": 8,
+"de": "am Telefon"
+},
+{
+"id": 237,
+"k": 4,
+"p": 8,
+"de": "Grau."
+},
+{
+"id": 238,
+"k": 4,
+"p": 8,
+"de": "Und er hat nur ein Ohr."
+},
+{
+"id": 239,
+"k": 4,
+"p": 8,
+"de": "Aber er hört alles!"
+},
+{
+"id": 240,
+"k": 4,
+"p": 9,
+"de": "leise"
+},
+{
+"id": 241,
+"k": 4,
+"p": 9,
+"de": "Dann ist es nicht Hase A."
+},
+{
+"id": 242,
+"k": 4,
+"p": 10,
+"de": "leise"
+},
+{
+"id": 243,
+"k": 4,
+"p": 10,
+"de": "Ein Doktor hat oft eine Jacke."
+},
+{
+"id": 244,
+"k": 4,
+"p": 10,
+"de": "Vielleicht ist es B?"
+},
+{
+"id": 245,
+"k": 4,
+"p": 11,
+"de": "Noor, was macht dein Hase am liebsten?"
+},
+{
+"id": 246,
+"k": 4,
+"p": 12,
+"de": "am Telefon"
+},
+{
+"id": 247,
+"k": 4,
+"p": 12,
+"de": "Er macht alle gesund."
+},
+{
+"id": 248,
+"k": 4,
+"p": 12,
+"de": "Aber gestern war er selbst krank."
+},
+{
+"id": 249,
+"k": 4,
+"p": 12,
+"de": "Er ist vom Stuhl gefallen."
+},
+{
+"id": 250,
+"k": 4,
+"p": 13,
+"de": "Oh, der arme Doktor!"
+},
+{
+"id": 251,
+"k": 4,
+"p": 13,
+"de": "Hat er vielleicht eine rote Jacke?"
+},
+{
+"id": 252,
+"k": 4,
+"p": 14,
+"de": "am Telefon"
+},
+{
+"id": 253,
+"k": 4,
+"p": 14,
+"de": "Eine Jacke?"
+},
+{
+"id": 254,
+"k": 4,
+"p": 14,
+"de": "Nein!"
+},
+{
+"id": 255,
+"k": 4,
+"p": 14,
+"de": "Ihm ist immer warm."
+},
+{
+"id": 256,
+"k": 4,
+"p": 15,
+"de": "Ruth legt den Stift auf den Tisch."
+},
+{
+"id": 257,
+"k": 4,
+"p": 15,
+"de": "Sie sieht die drei Hasen noch einmal genau an, vom Kopf bis zu den Füßen."
+},
+{
+"id": 258,
+"k": 4,
+"p": 16,
+"de": "Jetzt weiß ich es: Er hat ein Pflaster am Bein!"
+},
+{
+"id": 259,
+"k": 4,
+"p": 17,
+"de": "am Telefon"
+},
+{
+"id": 260,
+"k": 4,
+"p": 17,
+"de": "Ja!"
+},
+{
+"id": 261,
+"k": 4,
+"p": 17,
+"de": "Das Pflaster ist von mir!"
+},
+{
+"id": 262,
+"k": 4,
+"p": 18,
+"de": "am Telefon"
+},
+{
+"id": 263,
+"k": 4,
+"p": 18,
+"de": "Wunderbar!"
+},
+{
+"id": 264,
+"k": 4,
+"p": 18,
+"de": "Wir sind schon im Bahnhof, am Haupteingang."
+},
+{
+"id": 265,
+"k": 4,
+"p": 18,
+"de": "Aber wo ist Gleis 9?"
+},
+{
+"id": 266,
+"k": 4,
+"p": 19,
+"de": "Gehen Sie durch die Halle geradeaus bis zur großen Uhr."
+},
+{
+"id": 267,
+"k": 4,
+"p": 19,
+"de": "Dann links die Treppe hinunter in die Unterführung."
+},
+{
+"id": 268,
+"k": 4,
+"p": 19,
+"de": "Gehen Sie bis ganz zum Ende und dann rechts die Treppe hinauf."
+},
+{
+"id": 269,
+"k": 4,
+"p": 20,
+"de": "am Telefon"
+},
+{
+"id": 270,
+"k": 4,
+"p": 20,
+"de": "Und dann?"
+},
+{
+"id": 271,
+"k": 4,
+"p": 21,
+"de": "Dann am Kiosk vorbei bis zur grünen Tür."
+},
+{
+"id": 272,
+"k": 4,
+"p": 21,
+"de": "Folgen Sie dem Gleis ohne Züge!"
+},
+{
+"id": 273,
+"k": 4,
+"p": 22,
+"de": "Zehn Minuten später steht Noor im Fundbüro und hält ihren Hasen fest im Arm."
+},
+{
+"id": 274,
+"k": 4,
+"p": 22,
+"de": "Aber sie lacht nicht."
+},
+{
+"id": 275,
+"k": 4,
+"p": 23,
+"de": "Er ist gestern ohne Fahrschein gefahren."
+},
+{
+"id": 276,
+"k": 4,
+"p": 23,
+"de": "Ist das schlimm?"
+},
+{
+"id": 277,
+"k": 4,
+"p": 24,
+"de": "Olga denkt kurz nach."
+},
+{
+"id": 278,
+"k": 4,
+"p": 24,
+"de": "Dann nimmt sie einen Stift und ein kleines Stück Papier."
+},
+{
+"id": 279,
+"k": 4,
+"p": 25,
+"de": "Für: Doktor Möhre"
+},
+{
+"id": 280,
+"k": 4,
+"p": 25,
+"de": "Platz: bei Noor auf dem Arm"
+},
+{
+"id": 281,
+"k": 4,
+"p": 25,
+"de": "Preis: 0 Euro"
+},
+{
+"id": 282,
+"k": 4,
+"p": 26,
+"de": "Noor zeigt den Fahrschein ihrem Hasen."
+},
+{
+"id": 283,
+"k": 4,
+"p": 26,
+"de": "Dann hält sie ihr Ohr an seinen Mund."
+},
+{
+"id": 284,
+"k": 4,
+"p": 27,
+"de": "Doktor Möhre sagt: Vielen Dank, und Sie sind alle gesund!"
+},
+{
+"id": 285,
+"k": 5,
+"p": 0,
+"de": "Dienstag, kurz vor zehn."
+},
+{
+"id": 286,
+"k": 5,
+"p": 0,
+"de": "Cem trinkt Kaffee, Imani trinkt Wasser aus einem Glas."
+},
+{
+"id": 287,
+"k": 5,
+"p": 1,
+"de": "Möchtest du keine Tasse?"
+},
+{
+"id": 288,
+"k": 5,
+"p": 2,
+"de": "Nein, danke."
+},
+{
+"id": 289,
+"k": 5,
+"p": 2,
+"de": "Meine Lieblingstasse ist nicht da."
+},
+{
+"id": 290,
+"k": 5,
+"p": 3,
+"de": "Da kommt Linh mit ihrer Tochter Pippa herein."
+},
+{
+"id": 291,
+"k": 5,
+"p": 3,
+"de": "Pippa ist neun und hat Ferien."
+},
+{
+"id": 292,
+"k": 5,
+"p": 3,
+"de": "Zusammen tragen sie eine große braune Tasche."
+},
+{
+"id": 293,
+"k": 5,
+"p": 3,
+"de": "„Brrrrr!“, macht die Tasche."
+},
+{
+"id": 294,
+"k": 5,
+"p": 4,
+"de": "Die war an meinem Kiosk."
+},
+{
+"id": 295,
+"k": 5,
+"p": 4,
+"de": "Eine Frau hat Kaffee gekauft und ist dann schnell weggegangen."
+},
+{
+"id": 296,
+"k": 5,
+"p": 4,
+"de": "Und jetzt brummt die Tasche!"
+},
+{
+"id": 297,
+"k": 5,
+"p": 5,
+"de": "Da ist ein Tier drin!"
+},
+{
+"id": 298,
+"k": 5,
+"p": 6,
+"de": "Ein Tier?"
+},
+{
+"id": 299,
+"k": 5,
+"p": 6,
+"de": "Ich rufe das Tierheim an!"
+},
+{
+"id": 300,
+"k": 5,
+"p": 7,
+"de": "Warte!"
+},
+{
+"id": 301,
+"k": 5,
+"p": 7,
+"de": "Zuerst öffnen wir die Tasche, wie immer zu zweit."
+},
+{
+"id": 302,
+"k": 5,
+"p": 8,
+"de": "Cem macht die Tasche langsam auf."
+},
+{
+"id": 303,
+"k": 5,
+"p": 8,
+"de": "Dann springt er zurück: Er sieht zwei Augen und viele Zähne!"
+},
+{
+"id": 304,
+"k": 5,
+"p": 9,
+"de": "Keine Angst, Cem."
+},
+{
+"id": 305,
+"k": 5,
+"p": 9,
+"de": "Das Krokodil ist aus Stoff."
+},
+{
+"id": 306,
+"k": 5,
+"p": 10,
+"de": "Gegenstand: Tasche, groß, braun"
+},
+{
+"id": 307,
+"k": 5,
+"p": 10,
+"de": "Gefunden: Dienstag, 9.50 Uhr, Kiosk"
+},
+{
+"id": 308,
+"k": 5,
+"p": 10,
+"de": "Inhalt: weiße Jacke; Krokodil aus Stoff, sehr weiße Zähne; 22 kleine Becher; kleiner runder Spiegel"
+},
+{
+"id": 309,
+"k": 5,
+"p": 10,
+"de": "Besonderes: Die Tasche brummt."
+},
+{
+"id": 310,
+"k": 5,
+"p": 11,
+"de": "In der Tasche liegt auch ein Zettel."
+},
+{
+"id": 311,
+"k": 5,
+"p": 12,
+"de": "Kita Regenbogen, 10.30 Uhr"
+},
+{
+"id": 312,
+"k": 5,
+"p": 12,
+"de": "Krokodil nicht vergessen!"
+},
+{
+"id": 313,
+"k": 5,
+"p": 13,
+"de": "Ein Krokodil und eine weiße Jacke!"
+},
+{
+"id": 314,
+"k": 5,
+"p": 13,
+"de": "Ich glaube, die Frau ist Tierärztin."
+},
+{
+"id": 315,
+"k": 5,
+"p": 14,
+"de": "Aber das Krokodil ist nicht echt."
+},
+{
+"id": 316,
+"k": 5,
+"p": 15,
+"de": "Vielleicht ist sie Köchin und kocht für die Kinder."
+},
+{
+"id": 317,
+"k": 5,
+"p": 16,
+"de": "Ohne Topf und ohne Löffel?"
+},
+{
+"id": 318,
+"k": 5,
+"p": 16,
+"de": "Und warum hat sie einen Spiegel?"
+},
+{
+"id": 319,
+"k": 5,
+"p": 17,
+"de": "Pippa nimmt den kleinen Spiegel."
+},
+{
+"id": 320,
+"k": 5,
+"p": 17,
+"de": "Er hat einen langen, dünnen Griff."
+},
+{
+"id": 321,
+"k": 5,
+"p": 17,
+"de": "Sie hält ihn in den Mund vom Krokodil."
+},
+{
+"id": 322,
+"k": 5,
+"p": 17,
+"de": "Der Mund ist weit offen."
+},
+{
+"id": 323,
+"k": 5,
+"p": 18,
+"de": "Um zehn nach zehn kommt eine Frau herein."
+},
+{
+"id": 324,
+"k": 5,
+"p": 18,
+"de": "Sie ist sehr schnell gelaufen."
+},
+{
+"id": 325,
+"k": 5,
+"p": 19,
+"de": "Guten Tag, Diallo!"
+},
+{
+"id": 326,
+"k": 5,
+"p": 19,
+"de": "Ich suche eine braune Tasche mit einem Krokodil."
+},
+{
+"id": 327,
+"k": 5,
+"p": 19,
+"de": "Ich bin Zahnärztin und muss um halb elf in der Kita sein!"
+},
+{
+"id": 328,
+"k": 5,
+"p": 20,
+"de": "Hier ist sie."
+},
+{
+"id": 329,
+"k": 5,
+"p": 20,
+"de": "Aber was brummt denn da?"
+},
+{
+"id": 330,
+"k": 5,
+"p": 21,
+"de": "Frau Dr. Diallo greift unter das Krokodil und holt eine elektrische Zahnbürste heraus."
+},
+{
+"id": 331,
+"k": 5,
+"p": 21,
+"de": "Klick!"
+},
+{
+"id": 332,
+"k": 5,
+"p": 21,
+"de": "Jetzt ist es still."
+},
+{
+"id": 333,
+"k": 5,
+"p": 22,
+"de": "Das Krokodil und ich zeigen den Kindern: So putzt man die Zähne."
+},
+{
+"id": 334,
+"k": 5,
+"p": 23,
+"de": "Eine Zahnbürste!"
+},
+{
+"id": 335,
+"k": 5,
+"p": 23,
+"de": "Ich hatte überhaupt keine Angst."
+},
+{
+"id": 336,
+"k": 5,
+"p": 24,
+"de": "Doch!"
+},
+{
+"id": 337,
+"k": 5,
+"p": 25,
+"de": "Frau Dr. Diallo lacht und gibt Cem eine kleine grüne Kinderzahnbürste."
+},
+{
+"id": 338,
+"k": 5,
+"p": 26,
+"de": "Für Sie!"
+},
+{
+"id": 339,
+"k": 5,
+"p": 26,
+"de": "Zweimal am Tag, immer zwei Minuten."
+},
+{
+"id": 340,
+"k": 5,
+"p": 26,
+"de": "Auf Wiedersehen!"
+},
+{
+"id": 341,
+"k": 5,
+"p": 27,
+"de": "Zeig mal, Cem!"
+},
+{
+"id": 342,
+"k": 5,
+"p": 27,
+"de": "Nein, nicht so schnell."
+},
+{
+"id": 343,
+"k": 5,
+"p": 27,
+"de": "Und hinten auch!"
+},
+{
+"id": 344,
+"k": 5,
+"p": 28,
+"de": "Cem putzt und putzt."
+},
+{
+"id": 345,
+"k": 5,
+"p": 28,
+"de": "Pippa sieht auf die Uhr."
+},
+{
+"id": 346,
+"k": 5,
+"p": 28,
+"de": "Es sind erst zwanzig Sekunden."
+},
+{
+"id": 347,
+"k": 6,
+"p": 0,
+"de": "Freitag, 14 Uhr."
+},
+{
+"id": 348,
+"k": 6,
+"p": 0,
+"de": "Linh kommt mit einem großen weißen Karton herein."
+},
+{
+"id": 349,
+"k": 6,
+"p": 0,
+"de": "Sie geht sehr langsam."
+},
+{
+"id": 350,
+"k": 6,
+"p": 1,
+"de": "Vorsicht!"
+},
+{
+"id": 351,
+"k": 6,
+"p": 1,
+"de": "Der stand auf der Bank vor meinem Kiosk."
+},
+{
+"id": 352,
+"k": 6,
+"p": 1,
+"de": "Er riecht nach Sahne."
+},
+{
+"id": 353,
+"k": 6,
+"p": 2,
+"de": "Olga und Herr Tillmann öffnen den Karton zusammen."
+},
+{
+"id": 354,
+"k": 6,
+"p": 2,
+"de": "Es ist eine Torte!"
+},
+{
+"id": 355,
+"k": 6,
+"p": 2,
+"de": "Herr Tillmann holt seine Brille und zählt alles zweimal."
+},
+{
+"id": 356,
+"k": 6,
+"p": 3,
+"de": "Gegenstand: Torte, sehr groß"
+},
+{
+"id": 357,
+"k": 6,
+"p": 3,
+"de": "Gefunden: Freitag, 13.50 Uhr, Bank am Kiosk"
+},
+{
+"id": 358,
+"k": 6,
+"p": 3,
+"de": "Besonderes: oben steht „80 Jahre!“; kleine Fahnen, grün und weiß; elf kleine Leute und ein Ball aus Marzipan"
+},
+{
+"id": 359,
+"k": 6,
+"p": 3,
+"de": "Dazu: 60 Teller aus Papier"
+},
+{
+"id": 360,
+"k": 6,
+"p": 4,
+"de": "Am Karton klebt noch ein Zettel."
+},
+{
+"id": 361,
+"k": 6,
+"p": 5,
+"de": "Abholung: 13.15 Uhr"
+},
+{
+"id": 362,
+"k": 6,
+"p": 5,
+"de": "Fest: 16 Uhr, Waldstraße, Marnitz"
+},
+{
+"id": 363,
+"k": 6,
+"p": 6,
+"de": "80 Jahre!"
+},
+{
+"id": 364,
+"k": 6,
+"p": 6,
+"de": "Das ist ein großer Geburtstag."
+},
+{
+"id": 365,
+"k": 6,
+"p": 7,
+"de": "Und 60 Teller!"
+},
+{
+"id": 366,
+"k": 6,
+"p": 7,
+"de": "Vielleicht wartet eine Oma auf ihre Torte."
+},
+{
+"id": 367,
+"k": 6,
+"p": 8,
+"de": "Oder ein Opa mit vielen Enkeln."
+},
+{
+"id": 368,
+"k": 6,
+"p": 9,
+"de": "Heute ist Freitag."
+},
+{
+"id": 369,
+"k": 6,
+"p": 9,
+"de": "Morgen ist die Torte nicht mehr gut."
+},
+{
+"id": 370,
+"k": 6,
+"p": 9,
+"de": "Wir müssen schnell sein!"
+},
+{
+"id": 371,
+"k": 6,
+"p": 10,
+"de": "Herr Tillmann ruft im Seniorenheim in Marnitz an."
+},
+{
+"id": 372,
+"k": 6,
+"p": 10,
+"de": "Er spricht lange und sehr höflich."
+},
+{
+"id": 373,
+"k": 6,
+"p": 11,
+"de": "Leider nein."
+},
+{
+"id": 374,
+"k": 6,
+"p": 11,
+"de": "Dort hat heute niemand Geburtstag."
+},
+{
+"id": 375,
+"k": 6,
+"p": 12,
+"de": "Komisch."
+},
+{
+"id": 376,
+"k": 6,
+"p": 12,
+"de": "Auf der Torte steht auch kein Name."
+},
+{
+"id": 377,
+"k": 6,
+"p": 12,
+"de": "Bei meiner Oma steht immer „Liebe Oma“."
+},
+{
+"id": 378,
+"k": 6,
+"p": 12,
+"de": "Und dazu gibt es Rosen, keine Leute."
+},
+{
+"id": 379,
+"k": 6,
+"p": 13,
+"de": "Die kleinen Leute sind aber schön."
+},
+{
+"id": 380,
+"k": 6,
+"p": 13,
+"de": "Alle haben ein grünes Hemd und eine weiße Hose an."
+},
+{
+"id": 381,
+"k": 6,
+"p": 14,
+"de": "Alle elf?"
+},
+{
+"id": 382,
+"k": 6,
+"p": 15,
+"de": "Alle elf."
+},
+{
+"id": 383,
+"k": 6,
+"p": 15,
+"de": "Ich habe zweimal gezählt."
+},
+{
+"id": 384,
+"k": 6,
+"p": 16,
+"de": "Olga sieht auf die Uhr."
+},
+{
+"id": 385,
+"k": 6,
+"p": 16,
+"de": "Es ist schon kurz nach drei."
+},
+{
+"id": 386,
+"k": 6,
+"p": 16,
+"de": "In einer Stunde beginnt das Fest!"
+},
+{
+"id": 387,
+"k": 6,
+"p": 16,
+"de": "Sie sieht noch einmal die Fahnen, die Leute und den Ball an."
+},
+{
+"id": 388,
+"k": 6,
+"p": 17,
+"de": "Um 15.20 Uhr läuft ein Mann zur grünen Tür."
+},
+{
+"id": 389,
+"k": 6,
+"p": 17,
+"de": "Er trägt ein Hemd in Grün und Weiß."
+},
+{
+"id": 390,
+"k": 6,
+"p": 18,
+"de": "Guten Tag, Achterberg!"
+},
+{
+"id": 391,
+"k": 6,
+"p": 18,
+"de": "Ist unsere Torte hier?"
+},
+{
+"id": 392,
+"k": 6,
+"p": 18,
+"de": "Unser Fußballverein wird heute 80!"
+},
+{
+"id": 393,
+"k": 6,
+"p": 19,
+"de": "Wie viele Leute sind denn auf der Torte?"
+},
+{
+"id": 394,
+"k": 6,
+"p": 20,
+"de": "Elf natürlich!"
+},
+{
+"id": 395,
+"k": 6,
+"p": 20,
+"de": "Und ein Ball."
+},
+{
+"id": 396,
+"k": 6,
+"p": 20,
+"de": "Ich hatte so viele Taschen, da habe ich die Torte vergessen."
+},
+{
+"id": 397,
+"k": 6,
+"p": 21,
+"de": "Das ist richtig."
+},
+{
+"id": 398,
+"k": 6,
+"p": 21,
+"de": "Ihr Zug fährt in zwölf Minuten!"
+},
+{
+"id": 399,
+"k": 6,
+"p": 22,
+"de": "15.32 Uhr – Marnitz – Gleis 2"
+},
+{
+"id": 400,
+"k": 6,
+"p": 22,
+"de": "15.41 Uhr – Seefeld – Gleis 4"
+},
+{
+"id": 401,
+"k": 6,
+"p": 22,
+"de": "15.58 Uhr – Oberwalden – Gleis 6"
+},
+{
+"id": 402,
+"k": 6,
+"p": 23,
+"de": "Alle helfen, auch Cem."
+},
+{
+"id": 403,
+"k": 6,
+"p": 23,
+"de": "Sie tragen die Torte zum Aufzug, durch die Unterführung und hinauf zu Gleis 2."
+},
+{
+"id": 404,
+"k": 6,
+"p": 23,
+"de": "Der Zug steht schon da."
+},
+{
+"id": 405,
+"k": 6,
+"p": 24,
+"de": "Geschafft!"
+},
+{
+"id": 406,
+"k": 6,
+"p": 24,
+"de": "Tausend Dank!"
+},
+{
+"id": 407,
+"k": 6,
+"p": 24,
+"de": "Kommen Sie am Sonntag zu unserem Spiel?"
+},
+{
+"id": 408,
+"k": 6,
+"p": 25,
+"de": "Sehr gern!"
+},
+{
+"id": 409,
+"k": 6,
+"p": 25,
+"de": "Aber warten Sie kurz."
+},
+{
+"id": 410,
+"k": 6,
+"p": 26,
+"de": "Sie zählt noch einmal."
+},
+{
+"id": 411,
+"k": 6,
+"p": 26,
+"de": "Auf dem Fundzettel standen elf kleine Leute."
+},
+{
+"id": 412,
+"k": 6,
+"p": 26,
+"de": "Jetzt sind es zehn."
+},
+{
+"id": 413,
+"k": 6,
+"p": 27,
+"de": "Cem?"
+},
+{
+"id": 414,
+"k": 6,
+"p": 28,
+"de": "Cem sagt nichts."
+},
+{
+"id": 415,
+"k": 6,
+"p": 28,
+"de": "Er hat Zucker am Mund."
+},
+{
+"id": 416,
+"k": 7,
+"p": 0,
+"de": "Mittwoch, 15 Uhr."
+},
+{
+"id": 417,
+"k": 7,
+"p": 0,
+"de": "Auf dem Tresen stehen drei Schuhe."
+},
+{
+"id": 418,
+"k": 7,
+"p": 0,
+"de": "Cem sieht sie an und versteht nichts."
+},
+{
+"id": 419,
+"k": 7,
+"p": 0,
+"de": "Da kommt Imani."
+},
+{
+"id": 420,
+"k": 7,
+"p": 1,
+"de": "Entschuldigung, ich bin spät!"
+},
+{
+"id": 421,
+"k": 7,
+"p": 1,
+"de": "Ich habe noch einen Pinsel für die Uni gekauft."
+},
+{
+"id": 422,
+"k": 7,
+"p": 1,
+"de": "Was machst du da?"
+},
+{
+"id": 423,
+"k": 7,
+"p": 2,
+"de": "Ich suche drei rechte Schuhe."
+},
+{
+"id": 424,
+"k": 7,
+"p": 3,
+"de": "Heute im Zug aus Marnitz gefunden:"
+},
+{
+"id": 425,
+"k": 7,
+"p": 3,
+"de": "Wagen 1: ein blauer Schuh"
+},
+{
+"id": 426,
+"k": 7,
+"p": 3,
+"de": "Wagen 2: ein roter Schuh"
+},
+{
+"id": 427,
+"k": 7,
+"p": 3,
+"de": "Wagen 4: ein grüner Stiefel"
+},
+{
+"id": 428,
+"k": 7,
+"p": 3,
+"de": "Alle drei sind links!"
+},
+{
+"id": 429,
+"k": 7,
+"p": 4,
+"de": "Nach der Schule kommt auch Pippa."
+},
+{
+"id": 430,
+"k": 7,
+"p": 4,
+"de": "Sie holt ihr Detektivheft aus dem Rucksack."
+},
+{
+"id": 431,
+"k": 7,
+"p": 5,
+"de": "Das war ein Dieb!"
+},
+{
+"id": 432,
+"k": 7,
+"p": 6,
+"de": "Ein Dieb nimmt zwei Schuhe, nicht einen."
+},
+{
+"id": 433,
+"k": 7,
+"p": 7,
+"de": "Vielleicht hatte er wenig Zeit."
+},
+{
+"id": 434,
+"k": 7,
+"p": 8,
+"de": "Dreimal?"
+},
+{
+"id": 435,
+"k": 7,
+"p": 9,
+"de": "Imani nimmt den blauen Schuh und dreht ihn um."
+},
+{
+"id": 436,
+"k": 7,
+"p": 9,
+"de": "Die Sohle ist ganz sauber."
+},
+{
+"id": 437,
+"k": 7,
+"p": 9,
+"de": "Auf dem Schuh klebt eine kleine Nummer."
+},
+{
+"id": 438,
+"k": 7,
+"p": 9,
+"de": "Die anderen zwei haben auch eine."
+},
+{
+"id": 439,
+"k": 7,
+"p": 10,
+"de": "Alle sind neu, und alle haben Größe 37."
+},
+{
+"id": 440,
+"k": 7,
+"p": 11,
+"de": "Dann gehören sie einer Tänzerin!"
+},
+{
+"id": 441,
+"k": 7,
+"p": 11,
+"de": "Eine Tänzerin braucht viele Schuhe."
+},
+{
+"id": 442,
+"k": 7,
+"p": 12,
+"de": "Ja, viele linke und viele rechte."
+},
+{
+"id": 443,
+"k": 7,
+"p": 12,
+"de": "Und tanzt sie in Stiefeln?"
+},
+{
+"id": 444,
+"k": 7,
+"p": 12,
+"de": "Diese Schuhe hat noch nie jemand getragen."
+},
+{
+"id": 445,
+"k": 7,
+"p": 13,
+"de": "Schade."
+},
+{
+"id": 446,
+"k": 7,
+"p": 13,
+"de": "Der blaue ist so schön!"
+},
+{
+"id": 447,
+"k": 7,
+"p": 13,
+"de": "Er ist viel schöner als meine Schuhe."
+},
+{
+"id": 448,
+"k": 7,
+"p": 14,
+"de": "Deine Füße sind aber größer, Cem."
+},
+{
+"id": 449,
+"k": 7,
+"p": 15,
+"de": "Pippa schreibt in ihr Heft: „neu, links, Größe 37, mit Nummer“."
+},
+{
+"id": 450,
+"k": 7,
+"p": 15,
+"de": "Dann malt sie ein großes Fragezeichen."
+},
+{
+"id": 451,
+"k": 7,
+"p": 16,
+"de": "Um vier Uhr kommt eine Frau mit einem leeren Koffer herein."
+},
+{
+"id": 452,
+"k": 7,
+"p": 16,
+"de": "Sie füllt ein Papier aus."
+},
+{
+"id": 453,
+"k": 7,
+"p": 17,
+"de": "Name: Castillo"
+},
+{
+"id": 454,
+"k": 7,
+"p": 17,
+"de": "Gegenstand: drei Schuhe, alle links, alle neu"
+},
+{
+"id": 455,
+"k": 7,
+"p": 17,
+"de": "Verloren: heute, im Zug aus Marnitz"
+},
+{
+"id": 456,
+"k": 7,
+"p": 18,
+"de": "Das sind sie!"
+},
+{
+"id": 457,
+"k": 7,
+"p": 18,
+"de": "Aber warum haben Sie nur linke Schuhe?"
+},
+{
+"id": 458,
+"k": 7,
+"p": 19,
+"de": "Ich bin Verkäuferin."
+},
+{
+"id": 459,
+"k": 7,
+"p": 19,
+"de": "Ich fahre von Geschäft zu Geschäft und zeige neue Schuhe."
+},
+{
+"id": 460,
+"k": 7,
+"p": 19,
+"de": "Zum Zeigen ist ein Schuh genug."
+},
+{
+"id": 461,
+"k": 7,
+"p": 20,
+"de": "Und warum waren sie in drei Wagen?"
+},
+{
+"id": 462,
+"k": 7,
+"p": 21,
+"de": "Mein Koffer war nicht richtig zu."
+},
+{
+"id": 463,
+"k": 7,
+"p": 21,
+"de": "Ich bin durch den ganzen Zug gelaufen und habe nichts gemerkt."
+},
+{
+"id": 464,
+"k": 7,
+"p": 21,
+"de": "Und meine Schuhe sind einfach dageblieben!"
+},
+{
+"id": 465,
+"k": 7,
+"p": 22,
+"de": "Also kein Dieb."
+},
+{
+"id": 466,
+"k": 7,
+"p": 23,
+"de": "Sie ist ein bisschen traurig."
+},
+{
+"id": 467,
+"k": 7,
+"p": 23,
+"de": "Aber dann schreibt sie in ihr Heft: „Fall gelöst!“"
+},
+{
+"id": 468,
+"k": 7,
+"p": 24,
+"de": "Entschuldigung, gibt es den blauen Schuh auch in Größe 44?"
+},
+{
+"id": 469,
+"k": 7,
+"p": 25,
+"de": "Ja, natürlich."
+},
+{
+"id": 470,
+"k": 7,
+"p": 25,
+"de": "Hier in meiner Tasche habe ich sogar einen in 44!"
+},
+{
+"id": 471,
+"k": 7,
+"p": 26,
+"de": "Cem zieht den Schuh an."
+},
+{
+"id": 472,
+"k": 7,
+"p": 26,
+"de": "Er passt!"
+},
+{
+"id": 473,
+"k": 7,
+"p": 26,
+"de": "Cem geht einmal um den Tresen und ist glücklich."
+},
+{
+"id": 474,
+"k": 7,
+"p": 27,
+"de": "Wunderbar!"
+},
+{
+"id": 475,
+"k": 7,
+"p": 27,
+"de": "Und wo ist der rechte?"
+},
+{
+"id": 476,
+"k": 7,
+"p": 28,
+"de": "Der kommt im Herbst."
+},
+{
+"id": 477,
+"k": 8,
+"p": 0,
+"de": "Donnerstag, 16 Uhr."
+},
+{
+"id": 478,
+"k": 8,
+"p": 0,
+"de": "Die Sonne scheint."
+},
+{
+"id": 479,
+"k": 8,
+"p": 0,
+"de": "Auf der Bank vor dem Kiosk liegt ein Buch in einer Plastiktüte."
+},
+{
+"id": 480,
+"k": 8,
+"p": 1,
+"de": "Mama, wem gehört das Buch?"
+},
+{
+"id": 481,
+"k": 8,
+"p": 2,
+"de": "Heute Mittag war ein Mann da."
+},
+{
+"id": 482,
+"k": 8,
+"p": 2,
+"de": "Er hat es auf die Bank gelegt."
+},
+{
+"id": 483,
+"k": 8,
+"p": 2,
+"de": "Dann ist er drei Schritte gegangen und hat gelächelt."
+},
+{
+"id": 484,
+"k": 8,
+"p": 3,
+"de": "Und warum ist es in einer Tüte?"
+},
+{
+"id": 485,
+"k": 8,
+"p": 3,
+"de": "Es regnet doch gar nicht!"
+},
+{
+"id": 486,
+"k": 8,
+"p": 4,
+"de": "Pippa bringt das Buch ins Fundbüro."
+},
+{
+"id": 487,
+"k": 8,
+"p": 4,
+"de": "Es ist ein Roman mit 300 Seiten."
+},
+{
+"id": 488,
+"k": 8,
+"p": 4,
+"de": "Vorne klebt ein kleiner Vogel aus Papier."
+},
+{
+"id": 489,
+"k": 8,
+"p": 4,
+"de": "Herr Tillmann klebt sofort eine Nummer daneben, denn jedes Ding bekommt eine Nummer."
+},
+{
+"id": 490,
+"k": 8,
+"p": 5,
+"de": "Oh, ein Buch!"
+},
+{
+"id": 491,
+"k": 8,
+"p": 5,
+"de": "Ich habe im Moment nichts zum Lesen."
+},
+{
+"id": 492,
+"k": 8,
+"p": 5,
+"de": "Mein Buch über alte Bilder ist auch weg."
+},
+{
+"id": 493,
+"k": 8,
+"p": 6,
+"de": "Sehen Sie, Frau Wekesa, auf der ersten Seite steht etwas."
+},
+{
+"id": 494,
+"k": 8,
+"p": 7,
+"de": "Ella, Hamburg, 2. Juni"
+},
+{
+"id": 495,
+"k": 8,
+"p": 7,
+"de": "Samir, Leipzig, 19. August"
+},
+{
+"id": 496,
+"k": 8,
+"p": 7,
+"de": "Dorota, Görlitz, 5. Oktober"
+},
+{
+"id": 497,
+"k": 8,
+"p": 7,
+"de": "Lorin, Bremen, 11. Januar"
+},
+{
+"id": 498,
+"k": 8,
+"p": 7,
+"de": "Mei, Ulm, 28. April"
+},
+{
+"id": 499,
+"k": 8,
+"p": 8,
+"de": "Fünf Namen, fünf Städte und fünf Handschriften!"
+},
+{
+"id": 500,
+"k": 8,
+"p": 9,
+"de": "Dann kommt es aus einer Bücherei."
+},
+{
+"id": 501,
+"k": 8,
+"p": 10,
+"de": "Das glaube ich nicht."
+},
+{
+"id": 502,
+"k": 8,
+"p": 10,
+"de": "Ein Buch aus der Bücherei hat einen Stempel."
+},
+{
+"id": 503,
+"k": 8,
+"p": 10,
+"de": "Hier ist keiner."
+},
+{
+"id": 504,
+"k": 8,
+"p": 11,
+"de": "Vielleicht ist es ein Geschenk?"
+},
+{
+"id": 505,
+"k": 8,
+"p": 12,
+"de": "Für wen?"
+},
+{
+"id": 506,
+"k": 8,
+"p": 12,
+"de": "Ein Geschenk ist meistens für eine Person, nicht für fünf."
+},
+{
+"id": 507,
+"k": 8,
+"p": 13,
+"de": "Wir können die fünf Leute anrufen!"
+},
+{
+"id": 508,
+"k": 8,
+"p": 14,
+"de": "Aber im Buch steht keine Telefonnummer."
+},
+{
+"id": 509,
+"k": 8,
+"p": 14,
+"de": "Pippa sieht den kleinen Vogel an."
+},
+{
+"id": 510,
+"k": 8,
+"p": 14,
+"de": "Dann sieht sie durch die offene Tür zur Bank."
+},
+{
+"id": 511,
+"k": 8,
+"p": 14,
+"de": "Das Buch ist sauber, trocken und ganz."
+},
+{
+"id": 512,
+"k": 8,
+"p": 15,
+"de": "Pippa öffnet das Buch noch einmal, diesmal ganz hinten."
+},
+{
+"id": 513,
+"k": 8,
+"p": 16,
+"de": "Lies mich, schreib deinen Namen"
+},
+{
+"id": 514,
+"k": 8,
+"p": 16,
+"de": "und lass mich wieder fliegen!"
+},
+{
+"id": 515,
+"k": 8,
+"p": 17,
+"de": "Es ist gar nicht verloren."
+},
+{
+"id": 516,
+"k": 8,
+"p": 17,
+"de": "Es ist auf Reisen!"
+},
+{
+"id": 517,
+"k": 8,
+"p": 18,
+"de": "Auf Reisen?"
+},
+{
+"id": 518,
+"k": 8,
+"p": 18,
+"de": "Aber es hat schon eine Nummer!"
+},
+{
+"id": 519,
+"k": 8,
+"p": 19,
+"de": "Dann muss die Nummer wieder weg, Herr Tillmann."
+},
+{
+"id": 520,
+"k": 8,
+"p": 20,
+"de": "Herr Tillmann holt warmes Wasser und arbeitet zehn Minuten."
+},
+{
+"id": 521,
+"k": 8,
+"p": 20,
+"de": "Seine Nummern kleben immer sehr gut."
+},
+{
+"id": 522,
+"k": 8,
+"p": 21,
+"de": "Und was machen wir jetzt mit dem Buch?"
+},
+{
+"id": 523,
+"k": 8,
+"p": 22,
+"de": "Ich kann es lesen und dann weitergeben."
+},
+{
+"id": 524,
+"k": 8,
+"p": 23,
+"de": "Eine gute Idee!"
+},
+{
+"id": 525,
+"k": 8,
+"p": 23,
+"de": "Aber bitte mit Unterschrift."
+},
+{
+"id": 526,
+"k": 8,
+"p": 24,
+"de": "Natürlich."
+},
+{
+"id": 527,
+"k": 8,
+"p": 24,
+"de": "Sie steht dann auf der ersten Seite."
+},
+{
+"id": 528,
+"k": 8,
+"p": 25,
+"de": "Eine Woche später fährt Imani nach Seefeld."
+},
+{
+"id": 529,
+"k": 8,
+"p": 25,
+"de": "Am See legt sie das Buch auf eine Bank."
+},
+{
+"id": 530,
+"k": 8,
+"p": 25,
+"de": "Auf der ersten Seite steht jetzt ein Name mehr: Imani, Lauterfurt."
+},
+{
+"id": 531,
+"k": 8,
+"p": 25,
+"de": "Dann geht sie drei Schritte und lächelt."
+},
+{
+"id": 532,
+"k": 9,
+"p": 0,
+"de": "Dienstagnachmittag."
+},
+{
+"id": 533,
+"k": 9,
+"p": 0,
+"de": "Pippa kommt aus der Schule."
+},
+{
+"id": 534,
+"k": 9,
+"p": 0,
+"de": "Auf dem Tresen liegt ein alter Umschlag von Gleis 3. Darin ist ein Foto."
+},
+{
+"id": 535,
+"k": 9,
+"p": 1,
+"de": "Vier Leute stehen an einem See."
+},
+{
+"id": 536,
+"k": 9,
+"p": 1,
+"de": "Links steht eine Frau in einem türkisfarbenen Kleid."
+},
+{
+"id": 537,
+"k": 9,
+"p": 1,
+"de": "Rechts stehen zwei Männer, vorne ein Kind mit einem Eis."
+},
+{
+"id": 538,
+"k": 9,
+"p": 1,
+"de": "Die Sonne scheint, alle sehen nach vorn und lachen."
+},
+{
+"id": 539,
+"k": 9,
+"p": 2,
+"de": "Was für ein schönes grünes Kleid!"
+},
+{
+"id": 540,
+"k": 9,
+"p": 3,
+"de": "Grün?"
+},
+{
+"id": 541,
+"k": 9,
+"p": 3,
+"de": "Das Kleid ist blau, Frau Wekesa."
+},
+{
+"id": 542,
+"k": 9,
+"p": 4,
+"de": "Grün!"
+},
+{
+"id": 543,
+"k": 9,
+"p": 5,
+"de": "Blau!"
+},
+{
+"id": 544,
+"k": 9,
+"p": 6,
+"de": "Alle lachen."
+},
+{
+"id": 545,
+"k": 9,
+"p": 6,
+"de": "Dann dreht Olga das Foto um."
+},
+{
+"id": 546,
+"k": 9,
+"p": 7,
+"de": "Wir fünf in Seefeld, Sommer"
+},
+{
+"id": 547,
+"k": 9,
+"p": 8,
+"de": "Fünf?"
+},
+{
+"id": 548,
+"k": 9,
+"p": 8,
+"de": "Eins, zwei, drei, vier."
+},
+{
+"id": 549,
+"k": 9,
+"p": 8,
+"de": "Da sind nur vier!"
+},
+{
+"id": 550,
+"k": 9,
+"p": 9,
+"de": "Dann hängen wir ein Papier an die Tür."
+},
+{
+"id": 551,
+"k": 9,
+"p": 9,
+"de": "Vielleicht kennt jemand die Leute."
+},
+{
+"id": 552,
+"k": 9,
+"p": 10,
+"de": "Gefunden auf Gleis 3: ein altes Foto"
+},
+{
+"id": 553,
+"k": 9,
+"p": 10,
+"de": "Kennen Sie das Bild?"
+},
+{
+"id": 554,
+"k": 9,
+"p": 10,
+"de": "Bitte fragen Sie uns!"
+},
+{
+"id": 555,
+"k": 9,
+"p": 11,
+"de": "Da draußen auf dem Bahnsteig!"
+},
+{
+"id": 556,
+"k": 9,
+"p": 11,
+"de": "Diese Frau sieht aus wie die Frau im Kleid."
+},
+{
+"id": 557,
+"k": 9,
+"p": 11,
+"de": "Ich frage sie!"
+},
+{
+"id": 558,
+"k": 9,
+"p": 12,
+"de": "Nach zwei Minuten ist Imani wieder da."
+},
+{
+"id": 559,
+"k": 9,
+"p": 13,
+"de": "Leider nein."
+},
+{
+"id": 560,
+"k": 9,
+"p": 13,
+"de": "Sie ist es nicht."
+},
+{
+"id": 561,
+"k": 9,
+"p": 13,
+"de": "Sie war noch nie in Seefeld."
+},
+{
+"id": 562,
+"k": 9,
+"p": 14,
+"de": "Darf ich noch mal sehen?"
+},
+{
+"id": 563,
+"k": 9,
+"p": 14,
+"de": "Hier unten auf dem Gras ist etwas Dunkles."
+},
+{
+"id": 564,
+"k": 9,
+"p": 15,
+"de": "Olga holt eine Lupe."
+},
+{
+"id": 565,
+"k": 9,
+"p": 16,
+"de": "Das ist ein Schatten!"
+},
+{
+"id": 566,
+"k": 9,
+"p": 16,
+"de": "Er gehört nicht zu den vier Leuten."
+},
+{
+"id": 567,
+"k": 9,
+"p": 17,
+"de": "Ich sehe zwei Arme und einen großen Hut!"
+},
+{
+"id": 568,
+"k": 9,
+"p": 18,
+"de": "Komisch."
+},
+{
+"id": 569,
+"k": 9,
+"p": 18,
+"de": "Auf dem Foto trägt niemand einen Hut."
+},
+{
+"id": 570,
+"k": 9,
+"p": 19,
+"de": "Pippa denkt nach."
+},
+{
+"id": 571,
+"k": 9,
+"p": 19,
+"de": "Alle vier Leute lachen und sehen in die gleiche Richtung."
+},
+{
+"id": 572,
+"k": 9,
+"p": 20,
+"de": "Am nächsten Tag geht die Tür auf."
+},
+{
+"id": 573,
+"k": 9,
+"p": 20,
+"de": "Zuerst sieht man nur einen großen Hut."
+},
+{
+"id": 574,
+"k": 9,
+"p": 20,
+"de": "Darunter ist eine Frau, ungefähr 65 Jahre alt."
+},
+{
+"id": 575,
+"k": 9,
+"p": 21,
+"de": "Der Schatten!"
+},
+{
+"id": 576,
+"k": 9,
+"p": 22,
+"de": "Wie bitte?"
+},
+{
+"id": 577,
+"k": 9,
+"p": 22,
+"de": "Ich heiße Sievers."
+},
+{
+"id": 578,
+"k": 9,
+"p": 22,
+"de": "Ich suche ein altes Foto, vier Leute am See."
+},
+{
+"id": 579,
+"k": 9,
+"p": 23,
+"de": "Und Sie sind Nummer fünf!"
+},
+{
+"id": 580,
+"k": 9,
+"p": 24,
+"de": "Richtig."
+},
+{
+"id": 581,
+"k": 9,
+"p": 24,
+"de": "Das sind mein Mann, mein Bruder, meine Schwester und mein Sohn."
+},
+{
+"id": 582,
+"k": 9,
+"p": 24,
+"de": "Und ich habe das Foto gemacht."
+},
+{
+"id": 583,
+"k": 9,
+"p": 24,
+"de": "Ich mache immer die Fotos."
+},
+{
+"id": 584,
+"k": 9,
+"p": 24,
+"de": "Deshalb bin ich auf keinem Bild."
+},
+{
+"id": 585,
+"k": 9,
+"p": 25,
+"de": "Sie sagt es freundlich."
+},
+{
+"id": 586,
+"k": 9,
+"p": 25,
+"de": "Aber Pippa findet das nicht gut."
+},
+{
+"id": 587,
+"k": 9,
+"p": 25,
+"de": "Sie holt die kleine Kamera vom Fundbüro."
+},
+{
+"id": 588,
+"k": 9,
+"p": 26,
+"de": "Frau Sievers, stellen Sie sich bitte vor die grüne Tür!"
+},
+{
+"id": 589,
+"k": 9,
+"p": 27,
+"de": "Ich?"
+},
+{
+"id": 590,
+"k": 9,
+"p": 27,
+"de": "Ganz allein?"
+},
+{
+"id": 591,
+"k": 9,
+"p": 28,
+"de": "Nein."
+},
+{
+"id": 592,
+"k": 9,
+"p": 28,
+"de": "Wir kommen alle mit!"
+},
+{
+"id": 593,
+"k": 9,
+"p": 29,
+"de": "Auf dem neuen Foto steht Frau Sievers in der Mitte und lacht."
+},
+{
+"id": 594,
+"k": 9,
+"p": 29,
+"de": "Neben ihr stehen Olga, Imani und Herr Tillmann."
+},
+{
+"id": 595,
+"k": 9,
+"p": 29,
+"de": "Und ganz unten sieht man einen kleinen Schatten mit einem Rucksack."
+},
+{
+"id": 596,
+"k": 10,
+"p": 0,
+"de": "Montag, 26. Mai."
+},
+{
+"id": 597,
+"k": 10,
+"p": 0,
+"de": "Ein Ding bleibt zwölf Wochen im Fundbüro."
+},
+{
+"id": 598,
+"k": 10,
+"p": 0,
+"de": "Dann ist die Frist zu Ende."
+},
+{
+"id": 599,
+"k": 10,
+"p": 0,
+"de": "Heute ist der letzte Tag für einen großen Koffer."
+},
+{
+"id": 600,
+"k": 10,
+"p": 0,
+"de": "Cem holt ihn vom Ostbahnhof, Imani ist am Kiosk."
+},
+{
+"id": 601,
+"k": 10,
+"p": 1,
+"de": "Zwölf Wochen!"
+},
+{
+"id": 602,
+"k": 10,
+"p": 1,
+"de": "Und niemand hat nach dem blauen Koffer gefragt."
+},
+{
+"id": 603,
+"k": 10,
+"p": 2,
+"de": "Da klingelt das Telefon."
+},
+{
+"id": 604,
+"k": 10,
+"p": 2,
+"de": "Ein Mann sucht seinen Koffer, und der ist blau!"
+},
+{
+"id": 605,
+"k": 10,
+"p": 3,
+"de": "am Telefon"
+},
+{
+"id": 606,
+"k": 10,
+"p": 3,
+"de": "Und was ist in Ihrem Koffer?"
+},
+{
+"id": 607,
+"k": 10,
+"p": 3,
+"de": "Bücher für Kinder und Sportsachen?"
+},
+{
+"id": 608,
+"k": 10,
+"p": 3,
+"de": "Dann ist es leider nicht Ihrer."
+},
+{
+"id": 609,
+"k": 10,
+"p": 4,
+"de": "Pippa malt den Koffer in ihr Heft."
+},
+{
+"id": 610,
+"k": 10,
+"p": 5,
+"de": "Wer hat denn im März einen Koffer verloren?"
+},
+{
+"id": 611,
+"k": 10,
+"p": 6,
+"de": "Frau Novotná, aber ihrer war schwarz."
+},
+{
+"id": 612,
+"k": 10,
+"p": 6,
+"de": "Und dann gibt es noch diesen Zettel hier."
+},
+{
+"id": 613,
+"k": 10,
+"p": 7,
+"de": "Sie legt zwei Papiere nebeneinander."
+},
+{
+"id": 614,
+"k": 10,
+"p": 7,
+"de": "Auf dem Namen liegt ihr Finger."
+},
+{
+"id": 615,
+"k": 10,
+"p": 7,
+"de": "Namen sind privat."
+},
+{
+"id": 616,
+"k": 10,
+"p": 8,
+"de": "Gegenstand: Koffer, blau"
+},
+{
+"id": 617,
+"k": 10,
+"p": 8,
+"de": "Gefunden: Montag, 3. März, 17.20 Uhr, Gleis 5"
+},
+{
+"id": 618,
+"k": 10,
+"p": 8,
+"de": "Inhalt: vier Pinsel, eine orange Mütze, eine Tasse mit einer Katze, ein Buch über alte Bilder"
+},
+{
+"id": 619,
+"k": 10,
+"p": 9,
+"de": "Gegenstand: Koffer, grün, groß"
+},
+{
+"id": 620,
+"k": 10,
+"p": 9,
+"de": "Verloren: Montag, 3. März, im Zug aus Kassel"
+},
+{
+"id": 621,
+"k": 10,
+"p": 10,
+"de": "Einer ist blau, und einer ist grün."
+},
+{
+"id": 622,
+"k": 10,
+"p": 10,
+"de": "Also sind es zwei Koffer."
+},
+{
+"id": 623,
+"k": 10,
+"p": 10,
+"de": "Oder?"
+},
+{
+"id": 624,
+"k": 10,
+"p": 11,
+"de": "Aber der Tag ist gleich."
+},
+{
+"id": 625,
+"k": 10,
+"p": 11,
+"de": "Herr Tillmann, welcher Zug kommt am Montag um 17.20 Uhr auf Gleis 5 an?"
+},
+{
+"id": 626,
+"k": 10,
+"p": 12,
+"de": "Der Zug aus Kassel."
+},
+{
+"id": 627,
+"k": 10,
+"p": 12,
+"de": "Das weiß doch jeder!"
+},
+{
+"id": 628,
+"k": 10,
+"p": 13,
+"de": "Und das Kleid auf dem Foto?"
+},
+{
+"id": 629,
+"k": 10,
+"p": 13,
+"de": "Das war auch blau und grün!"
+},
+{
+"id": 630,
+"k": 10,
+"p": 14,
+"de": "Olga sieht noch einmal die Liste an."
+},
+{
+"id": 631,
+"k": 10,
+"p": 14,
+"de": "Sie denkt an einen kalten Morgen ohne Mütze, an ein Glas Wasser, an einen neuen Pinsel und an ein Buch."
+},
+{
+"id": 632,
+"k": 10,
+"p": 14,
+"de": "Dann liest sie den Namen unter ihrem Finger und lacht leise."
+},
+{
+"id": 633,
+"k": 10,
+"p": 15,
+"de": "Da kommt Imani mit einem Tee herein, und hinter ihr kommt Cem mit dem großen Koffer."
+},
+{
+"id": 634,
+"k": 10,
+"p": 16,
+"de": "Vorsicht, hier kommt der blaue Koffer!"
+},
+{
+"id": 635,
+"k": 10,
+"p": 17,
+"de": "Das ist ja mein grüner Koffer!"
+},
+{
+"id": 636,
+"k": 10,
+"p": 18,
+"de": "Er ist blau!"
+},
+{
+"id": 637,
+"k": 10,
+"p": 19,
+"de": "Grün!"
+},
+{
+"id": 638,
+"k": 10,
+"p": 19,
+"de": "Und er gehört mir!"
+},
+{
+"id": 639,
+"k": 10,
+"p": 20,
+"de": "Olga nimmt den Bleistift von ihrem Ohr und schreibt ein neues Wort auf den Zettel: „türkis“."
+},
+{
+"id": 640,
+"k": 10,
+"p": 21,
+"de": "Er ist nicht blau und nicht grün, sondern türkis."
+},
+{
+"id": 641,
+"k": 10,
+"p": 22,
+"de": "Das tut mir sehr leid, Frau Wekesa."
+},
+{
+"id": 642,
+"k": 10,
+"p": 22,
+"de": "Ich habe nur „grün“ gesucht, weil Sie „grün“ gesagt haben."
+},
+{
+"id": 643,
+"k": 10,
+"p": 23,
+"de": "Und ich war zwölf Wochen hier und habe nichts gemerkt!"
+},
+{
+"id": 644,
+"k": 10,
+"p": 24,
+"de": "Sie öffnet den Koffer."
+},
+{
+"id": 645,
+"k": 10,
+"p": 24,
+"de": "Ganz oben liegt die Tasse mit der Katze."
+},
+{
+"id": 646,
+"k": 10,
+"p": 24,
+"de": "Endlich trinkt Imani wieder aus ihrer Lieblingstasse!"
+},
+{
+"id": 647,
+"k": 10,
+"p": 25,
+"de": "Und morgen hast du auch wieder eine Mütze!"
+},
+{
+"id": 648,
+"k": 10,
+"p": 26,
+"de": "Danke, Cem."
+},
+{
+"id": 649,
+"k": 10,
+"p": 26,
+"de": "Morgen sind es 25 Grad."
+},
+{
+"id": 650,
+"k": 10,
+"p": 27,
+"de": "Pippa schreibt „Fall gelöst!“ in ihr Heft."
+},
+{
+"id": 651,
+"k": 10,
+"p": 27,
+"de": "Dann zeigt sie nach oben auf die alte blaue Brotdose."
+},
+{
+"id": 652,
+"k": 10,
+"p": 28,
+"de": "Und wem gehört Nummer 1?"
+},
+{
+"id": 653,
+"k": 10,
+"p": 29,
+"de": "Das wissen wir noch nicht."
+}
+]

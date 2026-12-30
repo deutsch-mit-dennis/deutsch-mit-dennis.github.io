@@ -276,7 +276,7 @@ SECTIONS = [
     ('vorbereitung', 'Prüfung vorbereiten: telc B1, telc B2, DTB', 'Aufbau, Strategien und typische Fallen für jeden Prüfungsteil bei telc B1, telc B2 und DTB, mit Mini-Übungen, Redemitteln und 4-Wochen-Lernplan.'),
     ('ueben', 'Deutsch üben: Grammatik, Wörter, Sprechen, Schreiben, Hören', 'Fünf Bereiche zum Üben: Grammatik, Wörter und Verben, Sprechen, Schreiben, Hören und Diktat – mit sofortiger Rückmeldung, kostenlos, ohne Anmeldung.'),
     ('hoeren', 'Hörverstehen üben: DTZ, DTB B1 und B2 online', 'Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.'),
-    ('lesen', 'Deutsch lesen: 12 Lesebücher A1–C1 und Lesetraining', '12 kostenlose Lesebücher in 3 Reihen, A1–C1: Geschichten, Dialoge und Rätsel, mit Worterklärungen, Übungen und PDF. Dazu Lesetraining wie DTZ/DTB.'),
+    ('lesen', 'Deutsch lesen: 12 Lesebücher A1–C1 und Lesetraining', '12 kostenlose Lesebücher A1–C1 mit Übungen und PDF, 8 davon zum Anhören. Bis B1 mit Übersetzung in 8 Sprachen. Dazu Lesetraining wie im DTZ und DTB.'),
     ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–C1', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
     ('bild', 'Bildbeschreibung DTZ: Beispiele, Redemittel', 'Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.'),
     ('challenge', 'Tages-Challenge: 10 Aufgaben, jeden Tag neu', 'Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?'),
@@ -764,7 +764,7 @@ _land = lambda d: 'Nordrhein-Westfalen' if d == 'fragen-nrw' else d[7:].replace(
 LANDS = ('\n<h2>Fragen für dein Bundesland</h2>\n<p>Alle Fragen mit Antworten: <a href="/lid/fragen/">Übersicht</a></p>\n<ul>' + ''.join(f'<li><a href="/lid/{d}/">Einbürgerungstest {esc(_land(d))}</a></li>' for d in _lands) + '</ul>\n') if _lands else ''
 EXTRA['lid'] += LANDS
 WORDS = [('/a1-woerter/', 'A1-Wörter'), ('/dtz-woerter/', 'DTZ-Wörter (A2–B1)'), ('/b1-woerter/', 'B1-Wörter'), ('/b2-woerter/', 'B2-Wörter'), ('/c1-woerter/', 'C1-Wörter')]
-EXTRA['hoeren'] = '\n<h2>Hörtexte nach Niveau</h2>\n' + link_list([('/hoeren/a1/', 'Hören A1'), ('/hoeren/a2/', 'Hören A2'), ('/hoeren/alltag/', 'Hören im Alltag (DTZ)'), ('/hoeren/beruf/', 'Hören im Beruf (DTB)'), ('/diktat/', 'Diktat'), ('/lieder/alle/', 'Deutsch mit Liedern')])
+EXTRA['hoeren'] = '\n<h2>Hörtexte nach Niveau</h2>\n' + link_list([('/lesen/', 'Lesebücher zum Anhören (A1–C1)'), ('/hoeren/a1/', 'Hören A1'), ('/hoeren/a2/', 'Hören A2'), ('/hoeren/alltag/', 'Hören im Alltag (DTZ)'), ('/hoeren/beruf/', 'Hören im Beruf (DTB)'), ('/diktat/', 'Diktat'), ('/lieder/alle/', 'Deutsch mit Liedern')])
 EXTRA['hoeren'] += ('<h2>Genauer hören</h2>\n<p><b>Noch einmal genau hören (B1–B2):</b> Nach den Fragen zu einem Hörtext kannst du denselben Text noch einmal hören und sechs Lücken ausfüllen. So hörst du auch die kleinen Wörter. Das gibt es bei fünf Texten (telc B1, DTB B1 und DTB B2).</p>\n'
                     '<p><b>Telefonnotiz (DTB B1–B2):</b> <a href="/hoeren/telefonnotiz/">Einen Anruf hören und eine Notiz mit vier Feldern schreiben</a> – Wer? Rückruf unter? Worum geht es? Bis wann? – und mit der Musternotiz vergleichen.</p>\n')
 EXTRA['hoeren'] += answer_html('hoeren')
@@ -775,8 +775,40 @@ LB_SER = {'ck': ('Café Komma – Gespräche an der Theke', 'Café Komma', 'Dial
           'fb': ('Fundbüro Gleis 9 – Jedes Ding hat eine Geschichte', 'Fundbüro Gleis 9', 'Geschichten zum Mitraten aus einem Fundbüro am Bahnhof')}
 LB_DESC = {'b1': 'Arbeit, Ämter und Feste', 'b2': 'Konflikte, Beruf und Medien', 'c1': 'Gesellschaft, Biografien und Entscheidungen'}  # short theme where the subtitle repeats level and number
 def lb_ser(b): return LB_SER.get(b['id'].split('-')[0] if '-' in b['id'] else '', ('Holunderhof 7 – Geschichten aus unserer Straße', 'Holunderhof 7', 'Geschichten aus einem Haus in Essen'))
+# features per book, read from the files: nothing is promised before it is there
+LB_LANGS = {'en': 'Englisch', 'uk': 'Ukrainisch', 'ru': 'Russisch', 'ar': 'Arabisch', 'fa': 'Persisch', 'tr': 'Türkisch', 'es': 'Spanisch', 'it': 'Italienisch'}
+LB_LANG_TXT = ', '.join(list(LB_LANGS.values())[:-1]) + ' oder ' + list(LB_LANGS.values())[-1]
+LB_SEC = json.load(open(os.path.join(R, 'tools', 'lesebuch-audio.json'), encoding='utf-8'))   # seconds per chapter {"ck-b2": [265, …]}, measured with ffprobe when the MP3s are made
+def lb_mp3(b, n): return f'audio/lesebuch/{b["id"]}-k{n:02d}.mp3'
+def lb_audio(b): return all(os.path.exists(os.path.join(R, lb_mp3(b, c['n']))) for c in b['chapters'])
+def lb_tr(b): return all(os.path.exists(os.path.join(R, 'lesebuch-tr', f'{b["id"]}{s}.json')) for s in [''] + ['.' + l for l in LB_LANGS])
+def lb_voice(b): return 'KI-Stimmen' if b['id'].startswith('ck-') else 'KI-Stimme'
+def lb_kurz(b):
+    t = (f'„{b["title"]}“ ist ein kostenloses Lesebuch für Deutschlernende (Niveau {b["level"]}) aus der Reihe „{lb_ser(b)[1]}“: '
+         f'{len(b["chapters"])} Kapitel' + (', jedes mit einem Rätsel, dazu Übungen und PDF.' if b['chapters'][0].get('riddle') else ' mit Übungen und PDF.'))
+    t += (f' Online tippst du auf ein Wort und siehst Grundform und Übersetzung, auf Wunsch auch den ganzen Satz – auf {LB_LANG_TXT}.'
+          if lb_tr(b) else ' Schwierige Wörter sind auf Deutsch erklärt.')
+    return t + (f' Jedes Kapitel gibt es auch zum Anhören ({lb_voice(b)}).' if lb_audio(b) else '')
+def lb_desc(b, what):
+    theme = LB_DESC.get(b['id'], b['subtitle'])
+    if not (lb_tr(b) or lb_audio(b)):
+        return f'Kostenloses Lesebuch Deutsch {b["level"]}: {theme}. {len(b["chapters"])} {what}, Übungen, Lösungen und PDF.'
+    what = {'ck': 'Dialog-Geschichten', 'fb': 'Rätselgeschichten'}.get(b['id'].split('-')[0], 'Geschichten')
+    parts = (['Audio'] if lb_audio(b) else []) + ['Übersetzung in 8 Sprachen' if lb_tr(b) else 'Worterklärungen', 'Übungen']
+    return f'Kostenloses Lesebuch Deutsch {b["level"]}: {theme}. {len(b["chapters"])} {what} mit {", ".join(parts)} und PDF.'
+def lb_chapter(b, c):
+    ch = {'@type': 'Chapter', 'position': c['n'], 'name': c['title']}
+    if lb_audio(b):
+        sec = (LB_SEC.get(b['id']) or [0] * 99)[c['n'] - 1]
+        ch['audio'] = {'@type': 'AudioObject', 'name': f'{b["title"]}, Kapitel {c["n"]}: {c["title"]}', 'contentUrl': f'{SITE}/{lb_mp3(b, c["n"])}',
+                       'encodingFormat': 'audio/mpeg', 'inLanguage': 'de', 'isAccessibleForFree': True, **({'duration': f'PT{sec // 60}M{sec % 60}S'} if sec else {})}
+    return ch
+def lb_row(n):   # what a whole series offers, for /lesen/
+    bs = [b for b in LB if lb_ser(b)[1] == n]
+    return ((' Jedes Kapitel gibt es auch zum Anhören.' if all(lb_audio(b) for b in bs) else '')
+            + (' In den Büchern für A1–A2 und B1 tippst du auf ein Wort und siehst die Übersetzung (8 Sprachen).' if all(lb_tr(b) for b in bs if b['level'] in ('A1–A2', 'B1')) else ''))
 LB_AUTHOR = {'@type': 'Person', '@id': f'{SITE}/#dennis', 'name': 'Dennis Prudnikau', 'url': f'{SITE}/ueber-mich/'}
-EXTRA['lesen'] = (''.join(f'\n<h2>Lesebücher „{esc(n)}“</h2>\n<p>{esc(t)}: {sum(1 for b in LB if lb_ser(b)[1] == n)} Bücher mit je 10 Kapiteln. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen. Jedes Buch gibt es auch als PDF.</p>\n'
+EXTRA['lesen'] = (''.join(f'\n<h2>Lesebücher „{esc(n)}“</h2>\n<p>{esc(t)}: {sum(1 for b in LB if lb_ser(b)[1] == n)} Bücher mit je 10 Kapiteln. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen. Jedes Buch gibt es auch als PDF.{lb_row(n)}</p>\n'
                   + '<ul>' + ''.join(f'<li><a href="/lesen/buch/{b["id"]}/">{esc(b["title"])}</a> ({esc(b["level"])}) – {esc(LB_DESC.get(b["id"], b["subtitle"]))}</li>' for b in LB if lb_ser(b)[1] == n) + '</ul>\n'
                   for n, t in dict.fromkeys(lb_ser(b)[1:] for b in LB))
                   + '<p>Die Illustrationen sind KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>\n<h2>Lesetraining wie in der Prüfung</h2>\n'
@@ -789,7 +821,9 @@ def lb_para(p):   # story paragraph, dialogue line or document box {doc, lines}
     return f'<p>{esc(lb_plain(p))}</p>\n'
 def lb_html(b):
     return (f'<p>{esc(b["intro"])}</p>\n<p><a href="/#lesen/buch/{b["id"]}">Buch online lesen</a> · <a href="/material/lesebuch/{b["id"]}.pdf">PDF herunterladen</a></p>\n'
-            '<h2>Kapitel</h2>\n<ol>' + ''.join(f'<li>{esc(c["title"])}</li>' for c in b['chapters']) + '</ol>\n'
+            + ('<p><b>Mit Übersetzung lesen:</b> Öffne ein Kapitel und tippe auf ein Wort, zum Beispiel „steht“: Du siehst „stehen“ und die Übersetzung. Mit „Ganzen Satz übersetzen“ siehst du den ganzen Satz. Die Übersetzung gibt es online, nicht im PDF.</p>\n' if lb_tr(b) else '')
+            + (f'<p><b>Anhören:</b> Jedes Kapitel hat eine eigene Aufnahme ({lb_voice(b)}). Du kannst sie langsamer stellen und mitlesen.</p>\n' if lb_audio(b) else '')
+            + '<h2>Kapitel</h2>\n<ol>' + ''.join(f'<li>{esc(c["title"])}</li>' for c in b['chapters']) + '</ol>\n'
             f'<h2>Leseprobe: {esc(b["chapters"][0]["title"])}</h2>\n' + ''.join(lb_para(p) for p in b['chapters'][0]['paragraphs'][:6 if b.get('cast') else 2])
             + (('<h2>So sagt man das (Kapitel 1)</h2>\n<ul>' + ''.join(f'<li><b>{esc(q["phrase"])}</b> – {esc(q["use"])}</li>' for q in b['chapters'][0].get('phrases', [])) + '</ul>\n') if b['chapters'][0].get('phrases') else '')
             + '<h2>Weitere Lesebücher</h2>\n<ul>' + ''.join(f'<li><a href="/lesen/buch/{o["id"]}/">{esc(o["title"])}</a> ({esc(o["level"])}, {esc(lb_ser(o)[1])})</li>' for o in LB
@@ -797,15 +831,18 @@ def lb_html(b):
             + '<p>Illustrationen: KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>\n')
 # one search intent per series, so that three books of the same level do not compete with the same <title>; (title start, title start if too long, story word)
 LB_KW = {'': ('Lesebuch Deutsch {lv} kostenlos (PDF)', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen'),
-         'ck': ('Dialoge Deutsch {lv} zum Lesen (PDF)', 'Dialoge Deutsch {lv} (PDF)', 'Geschichten mit vielen Dialogen'),
+         'ck': ('Dialoge Deutsch {lv} mit Audio (PDF)', 'Dialoge Deutsch {lv} (PDF)', 'Geschichten mit vielen Dialogen'),
          'fb': ('Rätselgeschichten Deutsch {lv} (PDF)', 'Rätselgeschichten Deutsch {lv}', 'Rätselgeschichten mit Worterklärungen')}
-def lb_kw(b): return LB_KW[b['id'].split('-')[0] if '-' in b['id'] else '']
+def lb_kw(b):
+    if '-' not in b['id'] and lb_tr(b): return ('Lesebuch Deutsch {lv} mit Übersetzung', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen')
+    return LB_KW[b['id'].split('-')[0] if '-' in b['id'] else '']
 def lb_ld(b):
     return [{'@context': 'https://schema.org', '@type': 'Book', 'name': b['title'], 'alternativeHeadline': b['subtitle'], 'url': f'{SITE}/lesen/buch/{b["id"]}/',
              'inLanguage': 'de', 'isAccessibleForFree': True, 'bookFormat': 'https://schema.org/EBook', 'educationalLevel': b['level'],
-             'learningResourceType': 'Lesebuch', 'genre': 'Lesebuch für Deutschlernende', 'description': b['intro'],
+             'learningResourceType': 'Lesebuch', 'genre': 'Lesebuch für Deutschlernende', 'description': lb_kurz(b) if lb_tr(b) or lb_audio(b) else b['intro'],
+             'accessMode': ['textual', 'visual'] + (['auditory'] if lb_audio(b) else []), 'accessModeSufficient': {'@type': 'ItemList', 'itemListElement': ['textual']},
              'image': f'{SITE}/assets/lesebuch/{b["id"]}-cover.webp', 'isPartOf': {'@type': 'BookSeries', 'name': lb_ser(b)[0]},
-             'author': LB_AUTHOR, 'hasPart': [{'@type': 'Chapter', 'position': c['n'], 'name': c['title']} for c in b['chapters']],
+             'author': LB_AUTHOR, 'hasPart': [lb_chapter(b, c) for c in b['chapters']],
              'encoding': {'@type': 'MediaObject', 'encodingFormat': 'application/pdf', 'contentUrl': f'{SITE}/material/lesebuch/{b["id"]}.pdf'}}]
 def lb_og(b):
     out = os.path.join(R, 'assets', 'og', f'lesebuch-{b["id"]}.jpg')
@@ -891,8 +928,8 @@ for route, t, dsc in SECTIONS:
     urls.append(stub(route, t, dsc, f'{O}/{route}.jpg', EXTRA.get(route, ''), EXTRA_LD.get(route), faq, H1.get(route)))
 # AEO/GEO for every game and reading-book page: short answer under the H1 + author/date line (stub() via KURZ).
 # Facts only from the game/book data; "Stand" = date of the last git commit of the file the content comes from.
-def git_day(rel):
-    d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', rel], cwd=R, capture_output=True, text=True).stdout.strip()
+def git_day(*rel):
+    d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', *rel], cwd=R, capture_output=True, text=True).stdout.strip()
     return f'{d[8:10]}.{d[5:7]}.{d[:4]}' if d else ''
 
 
@@ -918,9 +955,10 @@ for g in GAMES:
                    f'(Bereich: {CAT_TXT.get(g["cat"], "Lernspiel")}). {g["desc"]} Das Spiel läuft im Browser auf Handy und Computer, ohne Anmeldung.')
         KURZ[f'spiele/{g["id"]}'] = {'text': first_words(txt), 'stand': day}
 for b in LB:
-    day = git_day(f'lesebuch/{b["id"]}.json')
+    new = lb_tr(b) or lb_audio(b)
+    day = git_day(f'lesebuch/{b["id"]}.json', *([f'lesebuch-tr/{b["id"]}.json', f'lesebuch-tr/{b["id"]}.en.json'] if lb_tr(b) else []), *([lb_mp3(b, 1)] if lb_audio(b) else []))
     if day and f'lesen/buch/{b["id"]}' not in KURZ:
-        KURZ[f'lesen/buch/{b["id"]}'] = {'stand': day, 'text': first_words(
+        KURZ[f'lesen/buch/{b["id"]}'] = {'stand': day, 'text': lb_kurz(b) if new else first_words(
             f'„{b["title"]}“ ist ein kostenloses Lesebuch für Deutschlernende auf Niveau {b["level"]} aus der Reihe „{lb_ser(b)[1]}“: '
             f'{len(b["chapters"])} Kapitel ({lb_ser(b)[2]}), mit Worterklärungen, Übungen nach jedem Kapitel und PDF. '
             + ('Jedes Kapitel hat ein Rätsel: Die Hinweise stehen im Text, und du suchst die Lösung.' if b['chapters'][0].get('riddle') else b['intro']))}
@@ -928,7 +966,7 @@ for b in LB:
     lb_og(b)
     long, short, what = lb_kw(b)
     t = next((s for s in (f'{k.format(lv=b["level"])}: {b["title"]}' for k in (long, short)) if len(s) < 60), f'{short.format(lv=b["level"])}: {b["title"]}')
-    urls.append(stub(f'lesen/buch/{b["id"]}', t, f'Kostenloses Lesebuch Deutsch {b["level"]}: {LB_DESC.get(b["id"], b["subtitle"])}. {len(b["chapters"])} {what}, Übungen, Lösungen und PDF.', f'{O}/lesebuch-{b["id"]}.jpg', lb_html(b), lb_ld(b), h1=f'{b["title"]} – Lesebuch Deutsch {b["level"]}'))
+    urls.append(stub(f'lesen/buch/{b["id"]}', t, lb_desc(b, what), f'{O}/lesebuch-{b["id"]}.jpg', lb_html(b), lb_ld(b), h1=f'{b["title"]} – Lesebuch Deutsch {b["level"]}'))
 urls.append(stub('simulation/lid', 'Einbürgerungstest online üben: 33 Fragen mit Uhr',
                  'Kostenlose Testsimulation für den Einbürgerungstest und „Leben in Deutschland“: 33 Fragen wie im echten Test, 60 Minuten, mit Auswertung und Lösungen.',
                  f'{O}/lid.jpg', '''

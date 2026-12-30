@@ -1,0 +1,2276 @@
+[
+{
+"id": 0,
+"k": 1,
+"p": 0,
+"de": "Es ist Samstag."
+},
+{
+"id": 1,
+"k": 1,
+"p": 0,
+"de": "Olena Kovalenko und ihre Tochter Mila stehen vor einem alten Haus."
+},
+{
+"id": 2,
+"k": 1,
+"p": 0,
+"de": "Die Adresse ist: Am Holunderhof 7, Essen."
+},
+{
+"id": 3,
+"k": 1,
+"p": 0,
+"de": "Hier ist ihre neue Wohnung."
+},
+{
+"id": 4,
+"k": 1,
+"p": 0,
+"de": "Olena hat drei Koffer."
+},
+{
+"id": 5,
+"k": 1,
+"p": 0,
+"de": "Mila hat einen Rucksack und einen Teddy."
+},
+{
+"id": 6,
+"k": 1,
+"p": 0,
+"de": "Im Innenhof steht ein großer Strauch."
+},
+{
+"id": 7,
+"k": 1,
+"p": 0,
+"de": "Er riecht gut."
+},
+{
+"id": 8,
+"k": 1,
+"p": 1,
+"de": "Ein Mann mit einer blauen Jacke kommt."
+},
+{
+"id": 9,
+"k": 1,
+"p": 1,
+"de": "Er singt ein Lied."
+},
+{
+"id": 10,
+"k": 1,
+"p": 1,
+"de": "„Hallo!"
+},
+{
+"id": 11,
+"k": 1,
+"p": 1,
+"de": "Ich bin Marek Nowak, der Hausmeister."
+},
+{
+"id": 12,
+"k": 1,
+"p": 1,
+"de": "Willkommen!“"
+},
+{
+"id": 13,
+"k": 1,
+"p": 1,
+"de": "Er hilft Olena mit dem Sofa."
+},
+{
+"id": 14,
+"k": 1,
+"p": 1,
+"de": "Das Sofa ist schwer."
+},
+{
+"id": 15,
+"k": 1,
+"p": 1,
+"de": "Sie tragen es zusammen in den dritten Stock."
+},
+{
+"id": 16,
+"k": 1,
+"p": 1,
+"de": "Es gibt keinen Aufzug."
+},
+{
+"id": 17,
+"k": 1,
+"p": 1,
+"de": "Marek singt nicht mehr."
+},
+{
+"id": 18,
+"k": 1,
+"p": 1,
+"de": "Er schwitzt."
+},
+{
+"id": 19,
+"k": 1,
+"p": 2,
+"de": "Oben gibt es zwei Türen: links und rechts."
+},
+{
+"id": 20,
+"k": 1,
+"p": 2,
+"de": "Olena nimmt den Schlüssel."
+},
+{
+"id": 21,
+"k": 1,
+"p": 2,
+"de": "Aber der Schlüssel passt nicht."
+},
+{
+"id": 22,
+"k": 1,
+"p": 2,
+"de": "Sie probiert es noch einmal."
+},
+{
+"id": 23,
+"k": 1,
+"p": 2,
+"de": "Nichts."
+},
+{
+"id": 24,
+"k": 1,
+"p": 2,
+"de": "Marek probiert es auch."
+},
+{
+"id": 25,
+"k": 1,
+"p": 2,
+"de": "„Komisch“, sagt er."
+},
+{
+"id": 26,
+"k": 1,
+"p": 2,
+"de": "„Das Schloss ist vielleicht kaputt."
+},
+{
+"id": 27,
+"k": 1,
+"p": 2,
+"de": "Ich hole mein Werkzeug.“"
+},
+{
+"id": 28,
+"k": 1,
+"p": 3,
+"de": "Da geht die Tür auf."
+},
+{
+"id": 29,
+"k": 1,
+"p": 3,
+"de": "Eine alte Frau mit grauen Haaren steht da."
+},
+{
+"id": 30,
+"k": 1,
+"p": 3,
+"de": "Sie trägt eine Brille und hat eine Kaffeetasse in der Hand."
+},
+{
+"id": 31,
+"k": 1,
+"p": 3,
+"de": "„Guten Tag“, sagt sie freundlich."
+},
+{
+"id": 32,
+"k": 1,
+"p": 3,
+"de": "„Ich bin Gertrud Brinkmann."
+},
+{
+"id": 33,
+"k": 1,
+"p": 3,
+"de": "Ich wohne hier."
+},
+{
+"id": 34,
+"k": 1,
+"p": 3,
+"de": "Seit fünfzig Jahren.“"
+},
+{
+"id": 35,
+"k": 1,
+"p": 4,
+"de": "Olena wird rot."
+},
+{
+"id": 36,
+"k": 1,
+"p": 4,
+"de": "Mila lacht."
+},
+{
+"id": 37,
+"k": 1,
+"p": 4,
+"de": "„Mama, das ist die falsche Tür!"
+},
+{
+"id": 38,
+"k": 1,
+"p": 4,
+"de": "Unsere Wohnung ist rechts!“"
+},
+{
+"id": 39,
+"k": 1,
+"p": 4,
+"de": "Olena geht zur rechten Tür."
+},
+{
+"id": 40,
+"k": 1,
+"p": 4,
+"de": "Der Schlüssel passt sofort."
+},
+{
+"id": 41,
+"k": 1,
+"p": 4,
+"de": "Frau Brinkmann lächelt."
+},
+{
+"id": 42,
+"k": 1,
+"p": 4,
+"de": "„Kein Problem."
+},
+{
+"id": 43,
+"k": 1,
+"p": 4,
+"de": "Kommen Sie später zu mir."
+},
+{
+"id": 44,
+"k": 1,
+"p": 4,
+"de": "Ich habe Kuchen."
+},
+{
+"id": 45,
+"k": 1,
+"p": 4,
+"de": "Wir sind jetzt Nachbarinnen."
+},
+{
+"id": 46,
+"k": 1,
+"p": 4,
+"de": "Und meine Tür kennen Sie ja schon.“"
+},
+{
+"id": 47,
+"k": 2,
+"p": 0,
+"de": "Heute will Olena einen Kuchen backen."
+},
+{
+"id": 48,
+"k": 2,
+"p": 0,
+"de": "Frau Brinkmann hat ihr ein Rezept gegeben."
+},
+{
+"id": 49,
+"k": 2,
+"p": 0,
+"de": "Olena schreibt einen Einkaufszettel: Mehl, Zucker, Eier, Milch und Quark."
+},
+{
+"id": 50,
+"k": 2,
+"p": 0,
+"de": "Was ist Quark?"
+},
+{
+"id": 51,
+"k": 2,
+"p": 0,
+"de": "Olena weiß es nicht."
+},
+{
+"id": 52,
+"k": 2,
+"p": 1,
+"de": "Mila kommt mit."
+},
+{
+"id": 53,
+"k": 2,
+"p": 1,
+"de": "Sie trägt eine große Tasche."
+},
+{
+"id": 54,
+"k": 2,
+"p": 1,
+"de": "In der Tasche sind leere Flaschen."
+},
+{
+"id": 55,
+"k": 2,
+"p": 1,
+"de": "„Was machst du mit den Flaschen?“, fragt Olena."
+},
+{
+"id": 56,
+"k": 2,
+"p": 1,
+"de": "„Das ist ein Geheimnis“, sagt Mila."
+},
+{
+"id": 57,
+"k": 2,
+"p": 2,
+"de": "Der Supermarkt ist groß und hell."
+},
+{
+"id": 58,
+"k": 2,
+"p": 2,
+"de": "Olena findet Mehl, Zucker und Eier schnell."
+},
+{
+"id": 59,
+"k": 2,
+"p": 2,
+"de": "Aber wo ist der Quark?"
+},
+{
+"id": 60,
+"k": 2,
+"p": 2,
+"de": "Sie fragt einen Verkäufer."
+},
+{
+"id": 61,
+"k": 2,
+"p": 2,
+"de": "„Quark?"
+},
+{
+"id": 62,
+"k": 2,
+"p": 2,
+"de": "Im Kühlregal, neben dem Joghurt.“"
+},
+{
+"id": 63,
+"k": 2,
+"p": 2,
+"de": "Olena findet eine weiße Packung."
+},
+{
+"id": 64,
+"k": 2,
+"p": 2,
+"de": "Quark sieht aus wie Joghurt, aber er ist fester."
+},
+{
+"id": 65,
+"k": 2,
+"p": 3,
+"de": "Wo ist Mila?"
+},
+{
+"id": 66,
+"k": 2,
+"p": 3,
+"de": "Olena sucht sie."
+},
+{
+"id": 67,
+"k": 2,
+"p": 3,
+"de": "Mila steht vor einer Maschine am Eingang."
+},
+{
+"id": 68,
+"k": 2,
+"p": 3,
+"de": "Sie steckt die Flaschen in ein Loch."
+},
+{
+"id": 69,
+"k": 2,
+"p": 3,
+"de": "Die Maschine macht „klack, klack“."
+},
+{
+"id": 70,
+"k": 2,
+"p": 3,
+"de": "Dann kommt ein kleiner Zettel heraus."
+},
+{
+"id": 71,
+"k": 2,
+"p": 3,
+"de": "„Das ist Pfand“, erklärt Mila."
+},
+{
+"id": 72,
+"k": 2,
+"p": 3,
+"de": "„Herr Mensah aus dem Erdgeschoss hat es mir gezeigt.“"
+},
+{
+"id": 73,
+"k": 2,
+"p": 4,
+"de": "An der Kasse gibt Mila der Kassiererin den Zettel."
+},
+{
+"id": 74,
+"k": 2,
+"p": 4,
+"de": "Die Frau lächelt: „Zwei Euro fünfzig.“"
+},
+{
+"id": 75,
+"k": 2,
+"p": 4,
+"de": "Mila legt schnell eine Tafel Schokolade auf das Band."
+},
+{
+"id": 76,
+"k": 2,
+"p": 4,
+"de": "„Die kostet genau zwei Euro fünfzig!“, sagt sie stolz."
+},
+{
+"id": 77,
+"k": 2,
+"p": 4,
+"de": "Olena lacht."
+},
+{
+"id": 78,
+"k": 2,
+"p": 4,
+"de": "„Und wer bezahlt die Flaschen nächste Woche?“"
+},
+{
+"id": 79,
+"k": 2,
+"p": 4,
+"de": "„Du, Mama“, sagt Mila."
+},
+{
+"id": 80,
+"k": 2,
+"p": 4,
+"de": "„Du trinkst so viel Wasser.“"
+},
+{
+"id": 81,
+"k": 3,
+"p": 0,
+"de": "Montagmorgen, sieben Uhr."
+},
+{
+"id": 82,
+"k": 3,
+"p": 0,
+"de": "Mila liegt im Bett."
+},
+{
+"id": 83,
+"k": 3,
+"p": 0,
+"de": "„Mama, mein Bauch tut weh“, sagt sie leise."
+},
+{
+"id": 84,
+"k": 3,
+"p": 0,
+"de": "Olena ist Pflegefachkraft."
+},
+{
+"id": 85,
+"k": 3,
+"p": 0,
+"de": "Sie misst Fieber: 36,8 Grad."
+},
+{
+"id": 86,
+"k": 3,
+"p": 0,
+"de": "Kein Fieber."
+},
+{
+"id": 87,
+"k": 3,
+"p": 0,
+"de": "Trotzdem ruft sie in der Praxis an."
+},
+{
+"id": 88,
+"k": 3,
+"p": 1,
+"de": "„Praxis Dr. Hoang, guten Morgen.“"
+},
+{
+"id": 89,
+"k": 3,
+"p": 1,
+"de": "– „Guten Morgen."
+},
+{
+"id": 90,
+"k": 3,
+"p": 1,
+"de": "Meine Tochter hat Bauchschmerzen."
+},
+{
+"id": 91,
+"k": 3,
+"p": 1,
+"de": "Haben Sie heute einen Termin?“"
+},
+{
+"id": 92,
+"k": 3,
+"p": 1,
+"de": "– „Kommen Sie um halb neun."
+},
+{
+"id": 93,
+"k": 3,
+"p": 1,
+"de": "Bringen Sie bitte die Versichertenkarte mit.“"
+},
+{
+"id": 94,
+"k": 3,
+"p": 2,
+"de": "Im Wartezimmer sitzen viele Leute."
+},
+{
+"id": 95,
+"k": 3,
+"p": 2,
+"de": "Ein Mann hustet."
+},
+{
+"id": 96,
+"k": 3,
+"p": 2,
+"de": "Ein Baby weint."
+},
+{
+"id": 97,
+"k": 3,
+"p": 2,
+"de": "Mila liest ein Buch über Pferde."
+},
+{
+"id": 98,
+"k": 3,
+"p": 2,
+"de": "Sie sieht nicht krank aus."
+},
+{
+"id": 99,
+"k": 3,
+"p": 2,
+"de": "Sie lacht sogar."
+},
+{
+"id": 100,
+"k": 3,
+"p": 3,
+"de": "Dann ruft die Ärztin: „Mila Kovalenko, bitte!“"
+},
+{
+"id": 101,
+"k": 3,
+"p": 3,
+"de": "Frau Dr. Hoang ist sehr freundlich."
+},
+{
+"id": 102,
+"k": 3,
+"p": 3,
+"de": "Sie untersucht Milas Bauch und drückt ein bisschen."
+},
+{
+"id": 103,
+"k": 3,
+"p": 3,
+"de": "„Tut das weh?“"
+},
+{
+"id": 104,
+"k": 3,
+"p": 3,
+"de": "– „Nein.“"
+},
+{
+"id": 105,
+"k": 3,
+"p": 3,
+"de": "– „Und hier?“"
+},
+{
+"id": 106,
+"k": 3,
+"p": 3,
+"de": "– „Nein.“"
+},
+{
+"id": 107,
+"k": 3,
+"p": 3,
+"de": "Frau Dr. Hoang sieht Olena an."
+},
+{
+"id": 108,
+"k": 3,
+"p": 3,
+"de": "Dann fragt sie Mila: „Was macht ihr diese Woche in der Schule?“"
+},
+{
+"id": 109,
+"k": 3,
+"p": 3,
+"de": "Mila schaut auf den Boden."
+},
+{
+"id": 110,
+"k": 3,
+"p": 3,
+"de": "„Am Freitag schreiben wir ein Diktat."
+},
+{
+"id": 111,
+"k": 3,
+"p": 3,
+"de": "Ich habe Angst.“"
+},
+{
+"id": 112,
+"k": 3,
+"p": 4,
+"de": "Die Ärztin lächelt."
+},
+{
+"id": 113,
+"k": 3,
+"p": 4,
+"de": "„Ich kenne diese Krankheit."
+},
+{
+"id": 114,
+"k": 3,
+"p": 4,
+"de": "Sie heißt Diktat-Bauch."
+},
+{
+"id": 115,
+"k": 3,
+"p": 4,
+"de": "Viele Kinder haben sie."
+},
+{
+"id": 116,
+"k": 3,
+"p": 4,
+"de": "Die Medizin ist einfach: jeden Tag ein bisschen üben."
+},
+{
+"id": 117,
+"k": 3,
+"p": 4,
+"de": "Und heute gehst du in die Schule.“"
+},
+{
+"id": 118,
+"k": 3,
+"p": 4,
+"de": "Olena lacht."
+},
+{
+"id": 119,
+"k": 3,
+"p": 4,
+"de": "„Wir haben im Haus eine Lehrerin!"
+},
+{
+"id": 120,
+"k": 3,
+"p": 4,
+"de": "Frau Brinkmann!“"
+},
+{
+"id": 121,
+"k": 3,
+"p": 4,
+"de": "Jeden Nachmittag übt Mila mit Frau Brinkmann."
+},
+{
+"id": 122,
+"k": 3,
+"p": 4,
+"de": "Am Freitag schreibt sie das Diktat: nur zwei Fehler."
+},
+{
+"id": 123,
+"k": 3,
+"p": 4,
+"de": "Und der Bauch?"
+},
+{
+"id": 124,
+"k": 3,
+"p": 4,
+"de": "Der tut nicht mehr weh."
+},
+{
+"id": 125,
+"k": 4,
+"p": 0,
+"de": "Heute ist Olenas erster Arbeitstag im Krankenhaus."
+},
+{
+"id": 126,
+"k": 4,
+"p": 0,
+"de": "Sie ist nervös."
+},
+{
+"id": 127,
+"k": 4,
+"p": 0,
+"de": "Die Haltestelle ist direkt an der Ecke, neben der Bäckerei „Krümel“."
+},
+{
+"id": 128,
+"k": 4,
+"p": 0,
+"de": "Der Bus 106 fährt um 6:12 Uhr."
+},
+{
+"id": 129,
+"k": 4,
+"p": 1,
+"de": "Olena braucht eine Fahrkarte."
+},
+{
+"id": 130,
+"k": 4,
+"p": 1,
+"de": "Am Automaten gibt es viele Knöpfe: Einzelticket, Viererticket, Tagesticket …"
+},
+{
+"id": 131,
+"k": 4,
+"p": 1,
+"de": "Olena drückt und drückt."
+},
+{
+"id": 132,
+"k": 4,
+"p": 1,
+"de": "Der Automat piept."
+},
+{
+"id": 133,
+"k": 4,
+"p": 1,
+"de": "Da kommt der Bus!"
+},
+{
+"id": 134,
+"k": 4,
+"p": 1,
+"de": "Schnell steigt sie ein – ohne Ticket."
+},
+{
+"id": 135,
+"k": 4,
+"p": 2,
+"de": "Der Busfahrer ist ein großer Mann mit einer ruhigen Stimme."
+},
+{
+"id": 136,
+"k": 4,
+"p": 2,
+"de": "„Guten Morgen."
+},
+{
+"id": 137,
+"k": 4,
+"p": 2,
+"de": "Kein Ticket?“"
+},
+{
+"id": 138,
+"k": 4,
+"p": 2,
+"de": "– „Nein."
+},
+{
+"id": 139,
+"k": 4,
+"p": 2,
+"de": "Der Automat … ich verstehe ihn nicht“, sagt Olena."
+},
+{
+"id": 140,
+"k": 4,
+"p": 2,
+"de": "Der Fahrer lacht leise."
+},
+{
+"id": 141,
+"k": 4,
+"p": 2,
+"de": "„Den versteht niemand."
+},
+{
+"id": 142,
+"k": 4,
+"p": 2,
+"de": "Sie können bei mir ein Ticket kaufen."
+},
+{
+"id": 143,
+"k": 4,
+"p": 2,
+"de": "Wohin fahren Sie?“"
+},
+{
+"id": 144,
+"k": 4,
+"p": 2,
+"de": "– „Zum Krankenhaus.“"
+},
+{
+"id": 145,
+"k": 4,
+"p": 2,
+"de": "Olena bezahlt."
+},
+{
+"id": 146,
+"k": 4,
+"p": 2,
+"de": "Der Fahrer sagt: „Fahren Sie jeden Tag?"
+},
+{
+"id": 147,
+"k": 4,
+"p": 2,
+"de": "Dann ist das Deutschlandticket besser."
+},
+{
+"id": 148,
+"k": 4,
+"p": 2,
+"de": "Das kaufen Sie im Internet oder mit einer App.“"
+},
+{
+"id": 149,
+"k": 4,
+"p": 3,
+"de": "Olena setzt sich nach vorne."
+},
+{
+"id": 150,
+"k": 4,
+"p": 3,
+"de": "Sie schaut auf den Bildschirm."
+},
+{
+"id": 151,
+"k": 4,
+"p": 3,
+"de": "Welche Haltestelle ist richtig?"
+},
+{
+"id": 152,
+"k": 4,
+"p": 3,
+"de": "Sie hat Angst, sie zu verpassen."
+},
+{
+"id": 153,
+"k": 4,
+"p": 3,
+"de": "Nach zwanzig Minuten sagt der Fahrer laut: „Nächste Haltestelle: Klinikum."
+},
+{
+"id": 154,
+"k": 4,
+"p": 3,
+"de": "Hier müssen Sie aussteigen.“"
+},
+{
+"id": 155,
+"k": 4,
+"p": 4,
+"de": "Olena steigt aus."
+},
+{
+"id": 156,
+"k": 4,
+"p": 4,
+"de": "„Vielen Dank!"
+},
+{
+"id": 157,
+"k": 4,
+"p": 4,
+"de": "Sie sind sehr nett!“"
+},
+{
+"id": 158,
+"k": 4,
+"p": 4,
+"de": "Der Fahrer lächelt."
+},
+{
+"id": 159,
+"k": 4,
+"p": 4,
+"de": "„Nachbarn helfen sich."
+},
+{
+"id": 160,
+"k": 4,
+"p": 4,
+"de": "Ich wohne auch im Holunderhof 7, im Erdgeschoss."
+},
+{
+"id": 161,
+"k": 4,
+"p": 4,
+"de": "Ich habe Ihr Sofa gesehen."
+},
+{
+"id": 162,
+"k": 4,
+"p": 4,
+"de": "Und Marek."
+},
+{
+"id": 163,
+"k": 4,
+"p": 4,
+"de": "Er hat sehr laut gesungen.“"
+},
+{
+"id": 164,
+"k": 4,
+"p": 4,
+"de": "Die Tür geht zu."
+},
+{
+"id": 165,
+"k": 4,
+"p": 4,
+"de": "Auf seinem Namensschild steht: Kwame Mensah."
+},
+{
+"id": 166,
+"k": 4,
+"p": 4,
+"de": "Olena lacht."
+},
+{
+"id": 167,
+"k": 4,
+"p": 4,
+"de": "In diesem Haus kennt wirklich jeder jeden."
+},
+{
+"id": 168,
+"k": 5,
+"p": 0,
+"de": "Im Flur hängt ein langes Papier: die Hausordnung."
+},
+{
+"id": 169,
+"k": 5,
+"p": 0,
+"de": "Olena liest: „Ruhezeit von 22 bis 6 Uhr.“"
+},
+{
+"id": 170,
+"k": 5,
+"p": 0,
+"de": "„Fahrräder nur im Hof.“"
+},
+{
+"id": 171,
+"k": 5,
+"p": 0,
+"de": "„Bitte den Müll richtig trennen.“"
+},
+{
+"id": 172,
+"k": 5,
+"p": 1,
+"de": "Im Hof stehen vier Mülltonnen: blau, gelb, braun und schwarz."
+},
+{
+"id": 173,
+"k": 5,
+"p": 1,
+"de": "Olena hat eine Tüte mit Müll in der Hand."
+},
+{
+"id": 174,
+"k": 5,
+"p": 1,
+"de": "Wohin damit?"
+},
+{
+"id": 175,
+"k": 5,
+"p": 1,
+"de": "Da kommt Frau Brinkmann."
+},
+{
+"id": 176,
+"k": 5,
+"p": 1,
+"de": "Sie hat ihre Brille auf der Nase und einen Plan in der Hand."
+},
+{
+"id": 177,
+"k": 5,
+"p": 2,
+"de": "„Ich erkläre es Ihnen“, sagt sie."
+},
+{
+"id": 178,
+"k": 5,
+"p": 2,
+"de": "„Die blaue Tonne ist für Papier: Zeitungen und Kartons."
+},
+{
+"id": 179,
+"k": 5,
+"p": 2,
+"de": "Die gelbe Tonne ist für Verpackungen."
+},
+{
+"id": 180,
+"k": 5,
+"p": 2,
+"de": "Die braune Tonne ist für Bioabfall: Kartoffelschalen und Apfelreste."
+},
+{
+"id": 181,
+"k": 5,
+"p": 2,
+"de": "Und die schwarze Tonne ist für den Restmüll.“"
+},
+{
+"id": 182,
+"k": 5,
+"p": 2,
+"de": "„Und Glas?“, fragt Olena."
+},
+{
+"id": 183,
+"k": 5,
+"p": 2,
+"de": "„Glas bringen wir zum Container an der Ecke."
+},
+{
+"id": 184,
+"k": 5,
+"p": 2,
+"de": "Aber nicht am Sonntag!"
+},
+{
+"id": 185,
+"k": 5,
+"p": 2,
+"de": "Das ist zu laut.“"
+},
+{
+"id": 186,
+"k": 5,
+"p": 3,
+"de": "Olena nickt."
+},
+{
+"id": 187,
+"k": 5,
+"p": 3,
+"de": "Das ist viel."
+},
+{
+"id": 188,
+"k": 5,
+"p": 3,
+"de": "Aber Mila hilft."
+},
+{
+"id": 189,
+"k": 5,
+"p": 3,
+"de": "Sie sortiert: die Bananenschale – braun."
+},
+{
+"id": 190,
+"k": 5,
+"p": 3,
+"de": "Die Milchpackung – gelb."
+},
+{
+"id": 191,
+"k": 5,
+"p": 3,
+"de": "Die Zeitung – blau."
+},
+{
+"id": 192,
+"k": 5,
+"p": 3,
+"de": "Sie ist sehr schnell."
+},
+{
+"id": 193,
+"k": 5,
+"p": 4,
+"de": "Frau Brinkmann ist zufrieden."
+},
+{
+"id": 194,
+"k": 5,
+"p": 4,
+"de": "Dann nimmt sie ihren eigenen Müll."
+},
+{
+"id": 195,
+"k": 5,
+"p": 4,
+"de": "Sie wirft einen Joghurtbecher in die blaue Tonne."
+},
+{
+"id": 196,
+"k": 5,
+"p": 4,
+"de": "„Stopp!“, ruft Mila."
+},
+{
+"id": 197,
+"k": 5,
+"p": 4,
+"de": "„Frau Brinkmann, das ist falsch!"
+},
+{
+"id": 198,
+"k": 5,
+"p": 4,
+"de": "Joghurtbecher kommen in die gelbe Tonne!“"
+},
+{
+"id": 199,
+"k": 5,
+"p": 4,
+"de": "Es ist still im Hof."
+},
+{
+"id": 200,
+"k": 5,
+"p": 4,
+"de": "Dann lacht Frau Brinkmann laut."
+},
+{
+"id": 201,
+"k": 5,
+"p": 4,
+"de": "„Fünfzig Jahre Hausordnung – und ein Kind von acht Jahren korrigiert mich!“"
+},
+{
+"id": 202,
+"k": 5,
+"p": 4,
+"de": "Sie holt den Becher wieder heraus."
+},
+{
+"id": 203,
+"k": 5,
+"p": 4,
+"de": "„Mila, ab heute bist du die Müll-Chefin vom Holunderhof.“"
+},
+{
+"id": 204,
+"k": 6,
+"p": 0,
+"de": "Es ist Oktober."
+},
+{
+"id": 205,
+"k": 6,
+"p": 0,
+"de": "Es ist kalt und es regnet oft."
+},
+{
+"id": 206,
+"k": 6,
+"p": 0,
+"de": "Olena braucht eine Winterjacke."
+},
+{
+"id": 207,
+"k": 6,
+"p": 0,
+"de": "Amina aus dem zweiten Stock kommt mit."
+},
+{
+"id": 208,
+"k": 6,
+"p": 0,
+"de": "Sie hat am Samstag frei."
+},
+{
+"id": 209,
+"k": 6,
+"p": 1,
+"de": "Im Kaufhaus gibt es viele Jacken: rote, schwarze, grüne, lange und kurze."
+},
+{
+"id": 210,
+"k": 6,
+"p": 1,
+"de": "Amina zeigt eine schwarze Jacke."
+},
+{
+"id": 211,
+"k": 6,
+"p": 1,
+"de": "„Die ist schön!“"
+},
+{
+"id": 212,
+"k": 6,
+"p": 1,
+"de": "Olena schaut auf das Preisschild."
+},
+{
+"id": 213,
+"k": 6,
+"p": 1,
+"de": "„Zu teuer.“"
+},
+{
+"id": 214,
+"k": 6,
+"p": 1,
+"de": "Dann sieht sie eine Jacke in Senfgelb."
+},
+{
+"id": 215,
+"k": 6,
+"p": 1,
+"de": "Sie ist warm, weich und im Angebot: minus 30 Prozent."
+},
+{
+"id": 216,
+"k": 6,
+"p": 2,
+"de": "„Welche Größe haben Sie?“, fragt die Verkäuferin."
+},
+{
+"id": 217,
+"k": 6,
+"p": 2,
+"de": "„M, glaube ich.“"
+},
+{
+"id": 218,
+"k": 6,
+"p": 2,
+"de": "Olena geht in die Umkleidekabine."
+},
+{
+"id": 219,
+"k": 6,
+"p": 2,
+"de": "Die Jacke in M ist zu eng."
+},
+{
+"id": 220,
+"k": 6,
+"p": 2,
+"de": "Amina bringt die Jacke in L."
+},
+{
+"id": 221,
+"k": 6,
+"p": 2,
+"de": "Die passt perfekt."
+},
+{
+"id": 222,
+"k": 6,
+"p": 3,
+"de": "An der Kasse fragt Olena: „Kann ich die Jacke umtauschen?“"
+},
+{
+"id": 223,
+"k": 6,
+"p": 3,
+"de": "– „Ja, 14 Tage lang."
+},
+{
+"id": 224,
+"k": 6,
+"p": 3,
+"de": "Aber nur mit dem Kassenbon.“"
+},
+{
+"id": 225,
+"k": 6,
+"p": 3,
+"de": "Olena legt den Bon in ihre Tasche."
+},
+{
+"id": 226,
+"k": 6,
+"p": 3,
+"de": "Sie ist glücklich."
+},
+{
+"id": 227,
+"k": 6,
+"p": 4,
+"de": "Zu Hause im Hof steht Frau Brinkmann."
+},
+{
+"id": 228,
+"k": 6,
+"p": 4,
+"de": "Sie trägt eine neue Jacke – in Senfgelb."
+},
+{
+"id": 229,
+"k": 6,
+"p": 4,
+"de": "Genau die gleiche Jacke!"
+},
+{
+"id": 230,
+"k": 6,
+"p": 4,
+"de": "Die zwei Frauen sehen sich an."
+},
+{
+"id": 231,
+"k": 6,
+"p": 4,
+"de": "Mila ruft: „Ihr seid Zwillinge!“"
+},
+{
+"id": 232,
+"k": 6,
+"p": 4,
+"de": "Frau Brinkmann lacht."
+},
+{
+"id": 233,
+"k": 6,
+"p": 4,
+"de": "„Sie haben einen sehr guten Geschmack, Frau Kovalenko.“"
+},
+{
+"id": 234,
+"k": 6,
+"p": 4,
+"de": "„Sie auch, Frau Brinkmann."
+},
+{
+"id": 235,
+"k": 6,
+"p": 4,
+"de": "Aber nächste Woche kaufe ich einen Schal."
+},
+{
+"id": 236,
+"k": 6,
+"p": 4,
+"de": "In Lila.“"
+},
+{
+"id": 237,
+"k": 7,
+"p": 0,
+"de": "Mila geht in die Klasse 3b der Grundschule am Park."
+},
+{
+"id": 238,
+"k": 7,
+"p": 0,
+"de": "Ihre Lehrerin heißt Frau Schäfer."
+},
+{
+"id": 239,
+"k": 7,
+"p": 0,
+"de": "Neben Mila sitzt Leon."
+},
+{
+"id": 240,
+"k": 7,
+"p": 0,
+"de": "Er kann sehr gut zeichnen."
+},
+{
+"id": 241,
+"k": 7,
+"p": 0,
+"de": "Mila kann sehr gut rechnen."
+},
+{
+"id": 242,
+"k": 7,
+"p": 0,
+"de": "Sie helfen sich oft."
+},
+{
+"id": 243,
+"k": 7,
+"p": 1,
+"de": "Am Montag gibt Frau Schäfer allen Kindern einen Elternbrief."
+},
+{
+"id": 244,
+"k": 7,
+"p": 1,
+"de": "Zu Hause liest Olena: „Am Freitag ist Wandertag."
+},
+{
+"id": 245,
+"k": 7,
+"p": 1,
+"de": "Bitte feste Schuhe und ein Pausenbrot mitbringen.“"
+},
+{
+"id": 246,
+"k": 7,
+"p": 2,
+"de": "„Wandertag?“, fragt Olena."
+},
+{
+"id": 247,
+"k": 7,
+"p": 2,
+"de": "Mila denkt nach."
+},
+{
+"id": 248,
+"k": 7,
+"p": 2,
+"de": "„Wand – das ist eine Wand."
+},
+{
+"id": 249,
+"k": 7,
+"p": 2,
+"de": "Wie in unserer Wohnung.“"
+},
+{
+"id": 250,
+"k": 7,
+"p": 2,
+"de": "Olena nickt."
+},
+{
+"id": 251,
+"k": 7,
+"p": 2,
+"de": "„Vielleicht malt die Klasse eine Wand an?“"
+},
+{
+"id": 252,
+"k": 7,
+"p": 2,
+"de": "Das klingt logisch."
+},
+{
+"id": 253,
+"k": 7,
+"p": 2,
+"de": "Mila nimmt ein altes T-Shirt, eine alte Hose und einen Pinsel mit."
+},
+{
+"id": 254,
+"k": 7,
+"p": 3,
+"de": "Am Freitag stehen alle Kinder vor der Schule."
+},
+{
+"id": 255,
+"k": 7,
+"p": 3,
+"de": "Sie haben Rucksäcke und Wanderschuhe."
+},
+{
+"id": 256,
+"k": 7,
+"p": 3,
+"de": "Mila hat ein altes T-Shirt voller Farbe an und einen Pinsel in der Hand."
+},
+{
+"id": 257,
+"k": 7,
+"p": 3,
+"de": "Leon schaut sie an."
+},
+{
+"id": 258,
+"k": 7,
+"p": 3,
+"de": "„Warum hast du einen Pinsel?“"
+},
+{
+"id": 259,
+"k": 7,
+"p": 3,
+"de": "– „Für die Wand“, sagt Mila."
+},
+{
+"id": 260,
+"k": 7,
+"p": 3,
+"de": "Leon lacht."
+},
+{
+"id": 261,
+"k": 7,
+"p": 3,
+"de": "„Wandern heißt: lange gehen."
+},
+{
+"id": 262,
+"k": 7,
+"p": 3,
+"de": "Im Wald!“"
+},
+{
+"id": 263,
+"k": 7,
+"p": 4,
+"de": "Mila wird rot."
+},
+{
+"id": 264,
+"k": 7,
+"p": 4,
+"de": "Aber Frau Schäfer lächelt."
+},
+{
+"id": 265,
+"k": 7,
+"p": 4,
+"de": "„Das ist gar nicht schlimm, Mila."
+},
+{
+"id": 266,
+"k": 7,
+"p": 4,
+"de": "Weißt du was?"
+},
+{
+"id": 267,
+"k": 7,
+"p": 4,
+"de": "Nächste Woche malen wir die Wand im Klassenzimmer an."
+},
+{
+"id": 268,
+"k": 7,
+"p": 4,
+"de": "Und du bist die Erste mit Pinsel!“"
+},
+{
+"id": 269,
+"k": 7,
+"p": 4,
+"de": "Dann wandert die Klasse in den Wald."
+},
+{
+"id": 270,
+"k": 7,
+"p": 4,
+"de": "Am Abend erzählt Mila: „Mama, Wandern ist schön."
+},
+{
+"id": 271,
+"k": 7,
+"p": 4,
+"de": "Aber jetzt habe ich Muskelkater.“"
+},
+{
+"id": 272,
+"k": 8,
+"p": 0,
+"de": "Olena möchte Danke sagen."
+},
+{
+"id": 273,
+"k": 8,
+"p": 0,
+"de": "Sie schreibt eine kleine Einladung und hängt sie in den Flur: „Liebe Nachbarn, am Sonntag um 15 Uhr gibt es Kaffee und Kuchen bei uns."
+},
+{
+"id": 274,
+"k": 8,
+"p": 0,
+"de": "Dritter Stock rechts."
+},
+{
+"id": 275,
+"k": 8,
+"p": 0,
+"de": "Olena und Mila.“"
+},
+{
+"id": 276,
+"k": 8,
+"p": 1,
+"de": "Am Sonntag backt Olena einen Käsekuchen – mit dem Rezept von Frau Brinkmann."
+},
+{
+"id": 277,
+"k": 8,
+"p": 1,
+"de": "Mila deckt den Tisch: sechs Tassen, sechs Teller, sechs Gabeln."
+},
+{
+"id": 278,
+"k": 8,
+"p": 1,
+"de": "Um Punkt 15 Uhr klingelt es."
+},
+{
+"id": 279,
+"k": 8,
+"p": 1,
+"de": "Natürlich ist es Frau Brinkmann."
+},
+{
+"id": 280,
+"k": 8,
+"p": 1,
+"de": "Sie ist immer pünktlich."
+},
+{
+"id": 281,
+"k": 8,
+"p": 1,
+"de": "In der Hand hat sie einen Apfelkuchen."
+},
+{
+"id": 282,
+"k": 8,
+"p": 2,
+"de": "Dann kommt Amina."
+},
+{
+"id": 283,
+"k": 8,
+"p": 2,
+"de": "Sie bringt einen Schokoladenkuchen mit."
+},
+{
+"id": 284,
+"k": 8,
+"p": 2,
+"de": "„Ein kleines Mitbringsel“, sagt sie."
+},
+{
+"id": 285,
+"k": 8,
+"p": 2,
+"de": "Fünf Minuten später kommt Kwame mit einem Bananenkuchen."
+},
+{
+"id": 286,
+"k": 8,
+"p": 2,
+"de": "Marek kommt zu spät."
+},
+{
+"id": 287,
+"k": 8,
+"p": 2,
+"de": "Er singt laut im Treppenhaus."
+},
+{
+"id": 288,
+"k": 8,
+"p": 2,
+"de": "In der Hand hat er – einen Kuchen."
+},
+{
+"id": 289,
+"k": 8,
+"p": 2,
+"de": "Einen Mohnkuchen nach dem Rezept von seiner Oma aus Schlesien."
+},
+{
+"id": 290,
+"k": 8,
+"p": 3,
+"de": "Olena zählt."
+},
+{
+"id": 291,
+"k": 8,
+"p": 3,
+"de": "Sechs Menschen – und fünf Kuchen."
+},
+{
+"id": 292,
+"k": 8,
+"p": 3,
+"de": "Mila macht große Augen."
+},
+{
+"id": 293,
+"k": 8,
+"p": 3,
+"de": "Dann klingelt es noch einmal."
+},
+{
+"id": 294,
+"k": 8,
+"p": 3,
+"de": "Deniz von der Bäckerei „Krümel“ steht vor der Tür."
+},
+{
+"id": 295,
+"k": 8,
+"p": 3,
+"de": "„Ich habe von eurer Party gehört“, sagt er."
+},
+{
+"id": 296,
+"k": 8,
+"p": 3,
+"de": "„Ich habe Kuchen mitgebracht!“"
+},
+{
+"id": 297,
+"k": 8,
+"p": 3,
+"de": "Jetzt sind es sieben Menschen und sechs Kuchen."
+},
+{
+"id": 298,
+"k": 8,
+"p": 4,
+"de": "Alle lachen."
+},
+{
+"id": 299,
+"k": 8,
+"p": 4,
+"de": "Marek sagt: „Kein Problem."
+},
+{
+"id": 300,
+"k": 8,
+"p": 4,
+"de": "Ich esse für zwei.“"
+},
+{
+"id": 301,
+"k": 8,
+"p": 4,
+"de": "Sie essen, trinken Kaffee und erzählen bis zum Abend."
+},
+{
+"id": 302,
+"k": 8,
+"p": 4,
+"de": "Dann hebt Frau Brinkmann ihre Tasse."
+},
+{
+"id": 303,
+"k": 8,
+"p": 4,
+"de": "„Liebe Olena, wir sind jetzt Nachbarinnen und Freundinnen."
+},
+{
+"id": 304,
+"k": 8,
+"p": 4,
+"de": "Ich bin Gertrud."
+},
+{
+"id": 305,
+"k": 8,
+"p": 4,
+"de": "Sagen wir du?“"
+},
+{
+"id": 306,
+"k": 8,
+"p": 4,
+"de": "Olena lächelt."
+},
+{
+"id": 307,
+"k": 8,
+"p": 4,
+"de": "„Sehr gern, Gertrud.“"
+},
+{
+"id": 308,
+"k": 8,
+"p": 4,
+"de": "Und die vielen Kuchen?"
+},
+{
+"id": 309,
+"k": 8,
+"p": 4,
+"de": "Die isst das ganze Haus noch drei Tage lang."
+},
+{
+"id": 310,
+"k": 9,
+"p": 0,
+"de": "Es ist Samstagabend."
+},
+{
+"id": 311,
+"k": 9,
+"p": 0,
+"de": "Amina schaut auf ihr Handy."
+},
+{
+"id": 312,
+"k": 9,
+"p": 0,
+"de": "„Der Wetterbericht sagt: Morgen ist es sonnig, 18 Grad."
+},
+{
+"id": 313,
+"k": 9,
+"p": 0,
+"de": "Machen wir ein Picknick im Park?“"
+},
+{
+"id": 314,
+"k": 9,
+"p": 0,
+"de": "Alle finden die Idee super."
+},
+{
+"id": 315,
+"k": 9,
+"p": 1,
+"de": "Nur Marek ist skeptisch."
+},
+{
+"id": 316,
+"k": 9,
+"p": 1,
+"de": "„Mein Knie tut weh“, sagt er."
+},
+{
+"id": 317,
+"k": 9,
+"p": 1,
+"de": "„Wenn mein Knie wehtut, dann regnet es."
+},
+{
+"id": 318,
+"k": 9,
+"p": 1,
+"de": "Immer.“"
+},
+{
+"id": 319,
+"k": 9,
+"p": 1,
+"de": "Amina lacht."
+},
+{
+"id": 320,
+"k": 9,
+"p": 1,
+"de": "„Marek, mein Handy weiß es besser als dein Knie.“"
+},
+{
+"id": 321,
+"k": 9,
+"p": 2,
+"de": "Am Sonntag scheint die Sonne."
+},
+{
+"id": 322,
+"k": 9,
+"p": 2,
+"de": "Der Himmel ist blau."
+},
+{
+"id": 323,
+"k": 9,
+"p": 2,
+"de": "Alle gehen in den kleinen Park: Olena, Mila, Amina, Gertrud, Kwame und Marek."
+},
+{
+"id": 324,
+"k": 9,
+"p": 2,
+"de": "Marek trägt einen großen Regenschirm."
+},
+{
+"id": 325,
+"k": 9,
+"p": 2,
+"de": "Amina grinst."
+},
+{
+"id": 326,
+"k": 9,
+"p": 2,
+"de": "Sie legen eine große Decke auf die Wiese."
+},
+{
+"id": 327,
+"k": 9,
+"p": 2,
+"de": "Es gibt Brot, Käse, Obst, Tee und den letzten Kuchen von Olenas Party."
+},
+{
+"id": 328,
+"k": 9,
+"p": 3,
+"de": "Um drei Uhr kommen dunkle Wolken."
+},
+{
+"id": 329,
+"k": 9,
+"p": 3,
+"de": "Es wird windig."
+},
+{
+"id": 330,
+"k": 9,
+"p": 3,
+"de": "Dann fängt es an zu regnen – sehr stark."
+},
+{
+"id": 331,
+"k": 9,
+"p": 3,
+"de": "Alle laufen schnell unter einen alten Baum."
+},
+{
+"id": 332,
+"k": 9,
+"p": 3,
+"de": "Nur Marek bleibt ruhig sitzen."
+},
+{
+"id": 333,
+"k": 9,
+"p": 3,
+"de": "Er öffnet seinen Regenschirm und isst weiter."
+},
+{
+"id": 334,
+"k": 9,
+"p": 4,
+"de": "„Okay“, sagt Amina."
+},
+{
+"id": 335,
+"k": 9,
+"p": 4,
+"de": "„Dein Knie ist besser als meine App.“"
+},
+{
+"id": 336,
+"k": 9,
+"p": 4,
+"de": "Nach zwanzig Minuten hört der Regen auf."
+},
+{
+"id": 337,
+"k": 9,
+"p": 4,
+"de": "Die Sonne kommt wieder."
+},
+{
+"id": 338,
+"k": 9,
+"p": 4,
+"de": "Am Himmel steht ein großer Regenbogen."
+},
+{
+"id": 339,
+"k": 9,
+"p": 4,
+"de": "Mila zeigt nach oben."
+},
+{
+"id": 340,
+"k": 9,
+"p": 4,
+"de": "„Schaut mal!"
+},
+{
+"id": 341,
+"k": 9,
+"p": 4,
+"de": "Rot, Orange, Gelb, Grün, Blau, Lila!“"
+},
+{
+"id": 342,
+"k": 9,
+"p": 4,
+"de": "Gertrud lächelt."
+},
+{
+"id": 343,
+"k": 9,
+"p": 4,
+"de": "„In Deutschland sagen wir: Es gibt kein schlechtes Wetter, nur falsche Kleidung.“"
+},
+{
+"id": 344,
+"k": 9,
+"p": 4,
+"de": "Marek nickt."
+},
+{
+"id": 345,
+"k": 9,
+"p": 4,
+"de": "„Und das richtige Knie.“"
+},
+{
+"id": 346,
+"k": 10,
+"p": 0,
+"de": "Heute ist der 12. Mai."
+},
+{
+"id": 347,
+"k": 10,
+"p": 0,
+"de": "Heute hat Olena Geburtstag."
+},
+{
+"id": 348,
+"k": 10,
+"p": 0,
+"de": "Sie wird 35 Jahre alt."
+},
+{
+"id": 349,
+"k": 10,
+"p": 0,
+"de": "Aber niemand sagt etwas."
+},
+{
+"id": 350,
+"k": 10,
+"p": 0,
+"de": "Mila gibt ihr am Morgen nur schnell einen Kuss und läuft zur Schule."
+},
+{
+"id": 351,
+"k": 10,
+"p": 0,
+"de": "Komisch."
+},
+{
+"id": 352,
+"k": 10,
+"p": 1,
+"de": "Im Bus sagt Kwame nur: „Guten Morgen.“"
+},
+{
+"id": 353,
+"k": 10,
+"p": 1,
+"de": "In der Bäckerei sagt Deniz nur: „Ein Brötchen, wie immer?“"
+},
+{
+"id": 354,
+"k": 10,
+"p": 1,
+"de": "Am Abend kommt Olena müde nach Hause."
+},
+{
+"id": 355,
+"k": 10,
+"p": 1,
+"de": "Im Treppenhaus ist es still."
+},
+{
+"id": 356,
+"k": 10,
+"p": 1,
+"de": "Olena ist ein bisschen traurig."
+},
+{
+"id": 357,
+"k": 10,
+"p": 1,
+"de": "Haben alle ihren Geburtstag vergessen?"
+},
+{
+"id": 358,
+"k": 10,
+"p": 2,
+"de": "Da klopft es an der Tür."
+},
+{
+"id": 359,
+"k": 10,
+"p": 2,
+"de": "Mila steht da, mit einem geheimnisvollen Gesicht."
+},
+{
+"id": 360,
+"k": 10,
+"p": 2,
+"de": "„Mama, komm schnell in den Hof!"
+},
+{
+"id": 361,
+"k": 10,
+"p": 2,
+"de": "Der Müll … da ist ein Problem!“"
+},
+{
+"id": 362,
+"k": 10,
+"p": 2,
+"de": "Olena geht nach unten."
+},
+{
+"id": 363,
+"k": 10,
+"p": 3,
+"de": "Im Hof hängen bunte Lampions im Holunderstrauch."
+},
+{
+"id": 364,
+"k": 10,
+"p": 3,
+"de": "Auf einem langen Tisch stehen Salate, Brot und eine große Torte."
+},
+{
+"id": 365,
+"k": 10,
+"p": 3,
+"de": "Alle Nachbarn sind da."
+},
+{
+"id": 366,
+"k": 10,
+"p": 3,
+"de": "„Überraschung!“, rufen sie."
+},
+{
+"id": 367,
+"k": 10,
+"p": 3,
+"de": "Dann singt Marek – zuerst „Zum Geburtstag viel Glück“ auf Deutsch, dann ein Lied auf Ukrainisch."
+},
+{
+"id": 368,
+"k": 10,
+"p": 3,
+"de": "Mila hat heimlich mit ihm geübt."
+},
+{
+"id": 369,
+"k": 10,
+"p": 4,
+"de": "Olena hat Tränen in den Augen."
+},
+{
+"id": 370,
+"k": 10,
+"p": 4,
+"de": "Gertrud gibt ihr ein kleines Päckchen."
+},
+{
+"id": 371,
+"k": 10,
+"p": 4,
+"de": "Darin ist ein Schlüsselanhänger aus Holz."
+},
+{
+"id": 372,
+"k": 10,
+"p": 4,
+"de": "Auf einer Seite steht: „Holunderhof 7“."
+},
+{
+"id": 373,
+"k": 10,
+"p": 4,
+"de": "Auf der anderen Seite steht: „Rechte Tür!“"
+},
+{
+"id": 374,
+"k": 10,
+"p": 4,
+"de": "Alle lachen laut."
+},
+{
+"id": 375,
+"k": 10,
+"p": 4,
+"de": "Olena umarmt Gertrud."
+},
+{
+"id": 376,
+"k": 10,
+"p": 4,
+"de": "„Danke."
+},
+{
+"id": 377,
+"k": 10,
+"p": 4,
+"de": "Vor ein paar Monaten war ich hier fremd."
+},
+{
+"id": 378,
+"k": 10,
+"p": 4,
+"de": "Jetzt bin ich zu Hause.“"
+}
+]

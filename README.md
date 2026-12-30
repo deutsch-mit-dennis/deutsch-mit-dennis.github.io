@@ -83,6 +83,8 @@ python tools/pdf/build_lesebuch.py fb-a1a2                        # PDF neu baue
 ```
 Ohne id werden alle Bücher neu gebaut. Bei geändertem Text danach `lesebuch/${id}.json?v=` in `lesebuch.js` erhöhen, bei neuem Cover das Vorschaubild `assets/og/lesebuch-<id>.jpg` in den Papierkorb legen und `make-share-pages.py` laufen lassen (baut es neu).
 
+**Übersetzung zum Antippen (seit 30.12.2026, nur A1–A2 und B1):** Wort oder ganzer Satz in 8 Sprachen, fertige Dateien ohne Online-Übersetzer. Code `lesebuch-tr.js`, Daten `lesebuch-tr/` (nie von Hand ändern), Quelle `tools/lesebuch-tr/` (`src/` Sätze, `lex/` Grundformen, `tr/<sprache>/` Übersetzungen). Einzelne Übersetzung verbessern: Zeile in `tr/<sprache>/<buch>.tsv` ändern, `python tools/lesebuch-tr/build.py`, dann `V` in `lesebuch-tr.js` und dessen `?v=` in `lazy.js` erhöhen, Bündel bauen. Buchtext geändert: `build.py` meldet es; dann `extract.py` und die Zeilen der geänderten Sätze neu. Prüfen: `tools/lesebuch-tr/check.py`, `tools/qa/lesebuch_tr.py`.
+
 **Neues Buch oder neue Reihe:**
 1. Quelle `<ordner>/<id>.json` + `<ordner>/bilder/<id>-cover.webp`, `<id>-k01.webp` … (Hochformat 2:3, Querformat 3:2). Neue Reihe: Präfix und Ordner in `FOLDER` (`tools/make-lesebuch.py`) und `SERIES` (`tools/pdf/build_lesebuch.py`).
 2. `lesebuch.js`: `BOOKS`, bei neuer Reihe `SERIES` (Name, ein Satz) und `SCENE`. Hörfassung nur eintragen, wenn die MP3s da sind (`AUDIO`) – sonst erscheint kein Player.

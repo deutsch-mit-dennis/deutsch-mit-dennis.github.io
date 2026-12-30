@@ -1,0 +1,5480 @@
+[
+{
+"id": 0,
+"k": 1,
+"p": 0,
+"de": "Donnerstag, kurz nach fünf."
+},
+{
+"id": 1,
+"k": 1,
+"p": 0,
+"de": "Der Sprachtreff fing erst um sechs an, aber am großen Tisch im Café Komma saß schon Lev."
+},
+{
+"id": 2,
+"k": 1,
+"p": 0,
+"de": "Vor ihm lagen ein Lebenslauf und drei Kugelschreiber."
+},
+{
+"id": 3,
+"k": 1,
+"p": 1,
+"de": "Lev, du siehst aus, als hättest du gleich eine Prüfung."
+},
+{
+"id": 4,
+"k": 1,
+"p": 2,
+"de": "leise"
+},
+{
+"id": 5,
+"k": 1,
+"p": 2,
+"de": "Fast."
+},
+{
+"id": 6,
+"k": 1,
+"p": 2,
+"de": "Am Montag habe ich ein Vorstellungsgespräch."
+},
+{
+"id": 7,
+"k": 1,
+"p": 2,
+"de": "Bei einer IT-Firma in Dorstfeld, für eine Ausbildung zum Fachinformatiker."
+},
+{
+"id": 8,
+"k": 1,
+"p": 3,
+"de": "setzt sich gerade hin"
+},
+{
+"id": 9,
+"k": 1,
+"p": 3,
+"de": "Dann üben wir jetzt."
+},
+{
+"id": 10,
+"k": 1,
+"p": 3,
+"de": "Ich bin der Personalchef."
+},
+{
+"id": 11,
+"k": 1,
+"p": 3,
+"de": "Herr Becker, warum sollten wir ausgerechnet Sie nehmen?"
+},
+{
+"id": 12,
+"k": 1,
+"p": 4,
+"de": "Äh … weil ich Computer mag?"
+},
+{
+"id": 13,
+"k": 1,
+"p": 5,
+"de": "Ich mag auch Pizza."
+},
+{
+"id": 14,
+"k": 1,
+"p": 5,
+"de": "Deshalb bin ich noch lange kein Pizzabäcker."
+},
+{
+"id": 15,
+"k": 1,
+"p": 6,
+"de": "Tarek!"
+},
+{
+"id": 16,
+"k": 1,
+"p": 6,
+"de": "Du sollst ihm helfen, nicht ihn erschrecken."
+},
+{
+"id": 17,
+"k": 1,
+"p": 6,
+"de": "Lass mich mal."
+},
+{
+"id": 18,
+"k": 1,
+"p": 6,
+"de": "Ich habe in der Bank zwanzig Jahre lang solche Gespräche geführt."
+},
+{
+"id": 19,
+"k": 1,
+"p": 7,
+"de": "Sabine setzte ihre Brille auf und lächelte freundlich."
+},
+{
+"id": 20,
+"k": 1,
+"p": 8,
+"de": "Guten Tag, Herr Becker."
+},
+{
+"id": 21,
+"k": 1,
+"p": 8,
+"de": "Schön, dass Sie da sind."
+},
+{
+"id": 22,
+"k": 1,
+"p": 8,
+"de": "Haben Sie uns gut gefunden?"
+},
+{
+"id": 23,
+"k": 1,
+"p": 9,
+"de": "Ja, danke."
+},
+{
+"id": 24,
+"k": 1,
+"p": 9,
+"de": "Mit der U-Bahn und dann zu Fuß."
+},
+{
+"id": 25,
+"k": 1,
+"p": 10,
+"de": "Sehr gut."
+},
+{
+"id": 26,
+"k": 1,
+"p": 10,
+"de": "Würden Sie bitte etwas über sich erzählen?"
+},
+{
+"id": 27,
+"k": 1,
+"p": 11,
+"de": "Ich heiße Lev Becker, bin neunzehn Jahre alt und komme aus Karaganda in Kasachstan."
+},
+{
+"id": 28,
+"k": 1,
+"p": 11,
+"de": "Seit einem Jahr wohne ich in Dortmund."
+},
+{
+"id": 29,
+"k": 1,
+"p": 11,
+"de": "Ich habe hier einen Sprachkurs gemacht, und im Café Komma kümmere ich mich um die Kasse und das WLAN."
+},
+{
+"id": 30,
+"k": 1,
+"p": 12,
+"de": "vom Fenstertisch"
+},
+{
+"id": 31,
+"k": 1,
+"p": 12,
+"de": "Falsch!"
+},
+{
+"id": 32,
+"k": 1,
+"p": 12,
+"de": "Man sagt nicht „kümmern um“."
+},
+{
+"id": 33,
+"k": 1,
+"p": 12,
+"de": "Man sagt „kümmern für“."
+},
+{
+"id": 34,
+"k": 1,
+"p": 13,
+"de": "Henryk, das stimmt leider nicht."
+},
+{
+"id": 35,
+"k": 1,
+"p": 13,
+"de": "„Sich kümmern um“ ist richtig."
+},
+{
+"id": 36,
+"k": 1,
+"p": 14,
+"de": "Hm."
+},
+{
+"id": 37,
+"k": 1,
+"p": 14,
+"de": "Früher hat man das anders gesagt."
+},
+{
+"id": 38,
+"k": 1,
+"p": 14,
+"de": "1978 bestimmt."
+},
+{
+"id": 39,
+"k": 1,
+"p": 15,
+"de": "In diesem Moment zischte Bertha, die alte Kaffeemaschine, so laut, dass alle zusammenzuckten."
+},
+{
+"id": 40,
+"k": 1,
+"p": 16,
+"de": "Sogar Bertha ist nervös."
+},
+{
+"id": 41,
+"k": 1,
+"p": 16,
+"de": "Weiter, Herr Becker."
+},
+{
+"id": 42,
+"k": 1,
+"p": 16,
+"de": "Was sind Ihre Stärken?"
+},
+{
+"id": 43,
+"k": 1,
+"p": 17,
+"de": "Ich bin geduldig."
+},
+{
+"id": 44,
+"k": 1,
+"p": 17,
+"de": "Wenn das WLAN nicht funktioniert, suche ich den Fehler, bis ich ihn finde."
+},
+{
+"id": 45,
+"k": 1,
+"p": 17,
+"de": "Letzte Woche war der Router drei Stunden kaputt, aber am Ende lief er wieder."
+},
+{
+"id": 46,
+"k": 1,
+"p": 18,
+"de": "Und Ihre Schwächen?"
+},
+{
+"id": 47,
+"k": 1,
+"p": 19,
+"de": "wird rot"
+},
+{
+"id": 48,
+"k": 1,
+"p": 19,
+"de": "Ich spreche nicht gern vor vielen Menschen."
+},
+{
+"id": 49,
+"k": 1,
+"p": 20,
+"de": "Gute Antwort."
+},
+{
+"id": 50,
+"k": 1,
+"p": 20,
+"de": "Aber sag auch, was du dagegen machst."
+},
+{
+"id": 51,
+"k": 1,
+"p": 20,
+"de": "Das ist wie bei einer Maschine: Ein Fehler ist okay, wenn man weiß, wie man ihn repariert."
+},
+{
+"id": 52,
+"k": 1,
+"p": 21,
+"de": "Ich spreche nicht gern vor vielen Menschen."
+},
+{
+"id": 53,
+"k": 1,
+"p": 21,
+"de": "Deshalb gehe ich jeden Donnerstag zum Sprachtreff."
+},
+{
+"id": 54,
+"k": 1,
+"p": 21,
+"de": "Dort übe ich, auch wenn ich nervös bin."
+},
+{
+"id": 55,
+"k": 1,
+"p": 22,
+"de": "Perfekt."
+},
+{
+"id": 56,
+"k": 1,
+"p": 22,
+"de": "Und jetzt die schwierigste Frage: Haben Sie noch Fragen an uns?"
+},
+{
+"id": 57,
+"k": 1,
+"p": 23,
+"de": "Muss ich denn Fragen haben?"
+},
+{
+"id": 58,
+"k": 1,
+"p": 24,
+"de": "Gerade kam Mariam mit einer Tasche voller Bücher herein."
+},
+{
+"id": 59,
+"k": 1,
+"p": 25,
+"de": "Unbedingt."
+},
+{
+"id": 60,
+"k": 1,
+"p": 25,
+"de": "Wer Fragen stellt, zeigt Interesse."
+},
+{
+"id": 61,
+"k": 1,
+"p": 25,
+"de": "Zum Beispiel: Wie sieht ein normaler Tag in der Ausbildung aus?"
+},
+{
+"id": 62,
+"k": 1,
+"p": 26,
+"de": "Oder: Wer hilft mir, wenn ich etwas nicht verstehe?"
+},
+{
+"id": 63,
+"k": 1,
+"p": 27,
+"de": "Sehr gut."
+},
+{
+"id": 64,
+"k": 1,
+"p": 27,
+"de": "Schreib dir die Fragen auf."
+},
+{
+"id": 65,
+"k": 1,
+"p": 28,
+"de": "Und frag nach dem Gehalt!"
+},
+{
+"id": 66,
+"k": 1,
+"p": 29,
+"de": "Aber nicht im ersten Satz, Henryk."
+},
+{
+"id": 67,
+"k": 1,
+"p": 29,
+"de": "Und jetzt noch ein Klassiker, Herr Becker: Wo sehen Sie sich in fünf Jahren?"
+},
+{
+"id": 68,
+"k": 1,
+"p": 30,
+"de": "Hier im Café?"
+},
+{
+"id": 69,
+"k": 1,
+"p": 30,
+"de": "An der Kasse?"
+},
+{
+"id": 70,
+"k": 1,
+"p": 31,
+"de": "Falsche Firma, Lev."
+},
+{
+"id": 71,
+"k": 1,
+"p": 32,
+"de": "Ach so."
+},
+{
+"id": 72,
+"k": 1,
+"p": 32,
+"de": "In fünf Jahren möchte ich als Fachinformatiker arbeiten."
+},
+{
+"id": 73,
+"k": 1,
+"p": 32,
+"de": "Vielleicht mache ich dann noch eine Weiterbildung, zum Beispiel im Bereich Netzwerke."
+},
+{
+"id": 74,
+"k": 1,
+"p": 33,
+"de": "Lev schrieb alles auf."
+},
+{
+"id": 75,
+"k": 1,
+"p": 33,
+"de": "Zum Schluss gab Sabine ihm noch drei Tipps: ein sauberes Hemd, zehn Minuten früher da sein und das Handy aus."
+},
+{
+"id": 76,
+"k": 1,
+"p": 34,
+"de": "Und wenn sie dich fragen, warum Kaffee aus einer Siebträgermaschine besser schmeckt …"
+},
+{
+"id": 77,
+"k": 1,
+"p": 35,
+"de": "… dann sage ich, dass das nichts mit der Ausbildung zu tun hat."
+},
+{
+"id": 78,
+"k": 1,
+"p": 36,
+"de": "Alle lachten."
+},
+{
+"id": 79,
+"k": 1,
+"p": 36,
+"de": "Am Montagabend kam Lev ins Café."
+},
+{
+"id": 80,
+"k": 1,
+"p": 36,
+"de": "Er sagte nichts, aber er lächelte."
+},
+{
+"id": 81,
+"k": 1,
+"p": 37,
+"de": "Und?"
+},
+{
+"id": 82,
+"k": 1,
+"p": 37,
+"de": "Erzähl schon!"
+},
+{
+"id": 83,
+"k": 1,
+"p": 38,
+"de": "Sie haben gefragt, ob ich am ersten August anfangen könnte."
+},
+{
+"id": 84,
+"k": 1,
+"p": 39,
+"de": "Bertha zischte wieder."
+},
+{
+"id": 85,
+"k": 1,
+"p": 39,
+"de": "Diesmal klang es fast wie Applaus."
+},
+{
+"id": 86,
+"k": 2,
+"p": 0,
+"de": "Freitagmorgen, halb acht."
+},
+{
+"id": 87,
+"k": 2,
+"p": 0,
+"de": "Joy kam ins Café Komma, noch bevor Sabine den Spruch des Tages an die Tafel geschrieben hatte."
+},
+{
+"id": 88,
+"k": 2,
+"p": 0,
+"de": "Unter dem Arm trug sie eine dicke Mappe."
+},
+{
+"id": 89,
+"k": 2,
+"p": 1,
+"de": "Sabine, ich brauche einen starken Kaffee und eine starke Freundin."
+},
+{
+"id": 90,
+"k": 2,
+"p": 2,
+"de": "Den Kaffee bekommst du sofort."
+},
+{
+"id": 91,
+"k": 2,
+"p": 2,
+"de": "Was ist los?"
+},
+{
+"id": 92,
+"k": 2,
+"p": 3,
+"de": "Das Krankenhaus hat mir geschrieben."
+},
+{
+"id": 93,
+"k": 2,
+"p": 3,
+"de": "Ich fange am Ersten als Pflegehelferin an!"
+},
+{
+"id": 94,
+"k": 2,
+"p": 3,
+"de": "Aber vorher brauchen sie Unterlagen."
+},
+{
+"id": 95,
+"k": 2,
+"p": 3,
+"de": "Hier ist die Liste."
+},
+{
+"id": 96,
+"k": 2,
+"p": 4,
+"de": "liest vor"
+},
+{
+"id": 97,
+"k": 2,
+"p": 4,
+"de": "Steuer-ID, Sozialversicherungsnummer, Bankverbindung, Nachweis über die Masernimpfung und ein Führungszeugnis."
+},
+{
+"id": 98,
+"k": 2,
+"p": 4,
+"de": "Na, das ist doch machbar."
+},
+{
+"id": 99,
+"k": 2,
+"p": 5,
+"de": "Machbar?"
+},
+{
+"id": 100,
+"k": 2,
+"p": 5,
+"de": "Für das Führungszeugnis muss ich ins Bürgerbüro."
+},
+{
+"id": 101,
+"k": 2,
+"p": 5,
+"de": "Ich habe online einen Termin gebucht, heute um neun."
+},
+{
+"id": 102,
+"k": 2,
+"p": 5,
+"de": "Ich war noch nie allein in einem Bürgerbüro."
+},
+{
+"id": 103,
+"k": 2,
+"p": 6,
+"de": "vom Nebentisch"
+},
+{
+"id": 104,
+"k": 2,
+"p": 6,
+"de": "Dann komme ich mit."
+},
+{
+"id": 105,
+"k": 2,
+"p": 6,
+"de": "Ich habe heute frei."
+},
+{
+"id": 106,
+"k": 2,
+"p": 6,
+"de": "Und ich habe eine Liste für deine Liste."
+},
+{
+"id": 107,
+"k": 2,
+"p": 7,
+"de": "Ana zog ein Heft aus der Tasche."
+},
+{
+"id": 108,
+"k": 2,
+"p": 7,
+"de": "Darin stand ordentlich untereinander: Pass, Aufenthaltstitel, Terminbestätigung, Geld oder Karte."
+},
+{
+"id": 109,
+"k": 2,
+"p": 8,
+"de": "Ana, du bist unglaublich."
+},
+{
+"id": 110,
+"k": 2,
+"p": 8,
+"de": "In Nigeria sagt man: Wer eine Liste hat, hat schon halb gewonnen."
+},
+{
+"id": 111,
+"k": 2,
+"p": 9,
+"de": "Sagt man das wirklich?"
+},
+{
+"id": 112,
+"k": 2,
+"p": 10,
+"de": "lacht"
+},
+{
+"id": 113,
+"k": 2,
+"p": 10,
+"de": "Nein."
+},
+{
+"id": 114,
+"k": 2,
+"p": 10,
+"de": "Aber ab heute schon."
+},
+{
+"id": 115,
+"k": 2,
+"p": 11,
+"de": "Um zehn vor neun saßen die beiden im Wartebereich."
+},
+{
+"id": 116,
+"k": 2,
+"p": 11,
+"de": "Joy hielt ihre Terminbestätigung fest wie ein Flugticket."
+},
+{
+"id": 117,
+"k": 2,
+"p": 12,
+"de": "Was mache ich, wenn ich etwas nicht verstehe?"
+},
+{
+"id": 118,
+"k": 2,
+"p": 13,
+"de": "Dann fragst du nach."
+},
+{
+"id": 119,
+"k": 2,
+"p": 13,
+"de": "„Könnten Sie das bitte noch einmal erklären?“"
+},
+{
+"id": 120,
+"k": 2,
+"p": 13,
+"de": "Das ist ganz normal."
+},
+{
+"id": 121,
+"k": 2,
+"p": 14,
+"de": "Und wenn ich es dann immer noch nicht verstehe?"
+},
+{
+"id": 122,
+"k": 2,
+"p": 15,
+"de": "Dann fragst du noch einmal."
+},
+{
+"id": 123,
+"k": 2,
+"p": 15,
+"de": "Du bist nicht die Erste, die nachfragt."
+},
+{
+"id": 124,
+"k": 2,
+"p": 16,
+"de": "In Lagos hätte ich jetzt schon drei Leute in der Schlange kennengelernt."
+},
+{
+"id": 125,
+"k": 2,
+"p": 16,
+"de": "Hier schaut jeder auf seine Nummer."
+},
+{
+"id": 126,
+"k": 2,
+"p": 17,
+"de": "Das ist der deutsche Wartebereich."
+},
+{
+"id": 127,
+"k": 2,
+"p": 17,
+"de": "Man spricht nicht, man wartet."
+},
+{
+"id": 128,
+"k": 2,
+"p": 17,
+"de": "Aber schau mal, der Mann dort hat dir gerade zugelächelt."
+},
+{
+"id": 129,
+"k": 2,
+"p": 18,
+"de": "Nein, er hat gegähnt."
+},
+{
+"id": 130,
+"k": 2,
+"p": 19,
+"de": "Endlich wurde Joys Nummer aufgerufen."
+},
+{
+"id": 131,
+"k": 2,
+"p": 19,
+"de": "Am Schreibtisch saß eine Frau mit kurzen roten Haaren."
+},
+{
+"id": 132,
+"k": 2,
+"p": 20,
+"de": "Guten Morgen, mein Name ist Hoffmeister."
+},
+{
+"id": 133,
+"k": 2,
+"p": 20,
+"de": "Was kann ich für Sie tun?"
+},
+{
+"id": 134,
+"k": 2,
+"p": 21,
+"de": "Guten Morgen."
+},
+{
+"id": 135,
+"k": 2,
+"p": 21,
+"de": "Ich hätte gern ein Führungszeugnis."
+},
+{
+"id": 136,
+"k": 2,
+"p": 21,
+"de": "Mein neuer Arbeitgeber, ein Krankenhaus, möchte es haben."
+},
+{
+"id": 137,
+"k": 2,
+"p": 22,
+"de": "Gut."
+},
+{
+"id": 138,
+"k": 2,
+"p": 22,
+"de": "Braucht Ihr Arbeitgeber ein normales oder ein erweitertes Führungszeugnis?"
+},
+{
+"id": 139,
+"k": 2,
+"p": 23,
+"de": "sieht Ana an"
+},
+{
+"id": 140,
+"k": 2,
+"p": 23,
+"de": "Äh … ein großes?"
+},
+{
+"id": 141,
+"k": 2,
+"p": 24,
+"de": "Joy suchte in der Mappe."
+},
+{
+"id": 142,
+"k": 2,
+"p": 24,
+"de": "Sie fand den Brief vom Krankenhaus, ihre Geburtsurkunde, ein Foto von ihrer Abschlussfeier in Lagos und ein Rezept für Jollof-Reis."
+},
+{
+"id": 143,
+"k": 2,
+"p": 25,
+"de": "lächelt"
+},
+{
+"id": 144,
+"k": 2,
+"p": 25,
+"de": "Das Rezept brauche ich nicht."
+},
+{
+"id": 145,
+"k": 2,
+"p": 25,
+"de": "Obwohl es interessant aussieht."
+},
+{
+"id": 146,
+"k": 2,
+"p": 26,
+"de": "Hier!"
+},
+{
+"id": 147,
+"k": 2,
+"p": 26,
+"de": "„Bitte legen Sie ein Führungszeugnis vor.“"
+},
+{
+"id": 148,
+"k": 2,
+"p": 26,
+"de": "Nur das."
+},
+{
+"id": 149,
+"k": 2,
+"p": 26,
+"de": "Kein „erweitert“."
+},
+{
+"id": 150,
+"k": 2,
+"p": 27,
+"de": "Dann reicht das normale."
+},
+{
+"id": 151,
+"k": 2,
+"p": 27,
+"de": "Für das erweiterte bräuchten Sie eine schriftliche Aufforderung vom Arbeitgeber."
+},
+{
+"id": 152,
+"k": 2,
+"p": 27,
+"de": "Darf ich bitte Ihren Pass und Ihren Aufenthaltstitel sehen?"
+},
+{
+"id": 153,
+"k": 2,
+"p": 28,
+"de": "Joy gab ihr beides."
+},
+{
+"id": 154,
+"k": 2,
+"p": 28,
+"de": "Frau Hoffmeister tippte etwas in den Computer, und Joy bezahlte die Gebühr mit Karte."
+},
+{
+"id": 155,
+"k": 2,
+"p": 29,
+"de": "Und wann bekomme ich das Zeugnis?"
+},
+{
+"id": 156,
+"k": 2,
+"p": 30,
+"de": "Es kommt mit der Post zu Ihnen nach Hause, meistens nach ein bis zwei Wochen."
+},
+{
+"id": 157,
+"k": 2,
+"p": 30,
+"de": "Dann geben Sie es selbst beim Krankenhaus ab."
+},
+{
+"id": 158,
+"k": 2,
+"p": 31,
+"de": "Und wenn es nach zwei Wochen noch nicht da ist?"
+},
+{
+"id": 159,
+"k": 2,
+"p": 32,
+"de": "Dann rufen Sie uns einfach an."
+},
+{
+"id": 160,
+"k": 2,
+"p": 32,
+"de": "Ihre Vorgangsnummer steht auf dieser Quittung."
+},
+{
+"id": 161,
+"k": 2,
+"p": 33,
+"de": "Vielen Dank."
+},
+{
+"id": 162,
+"k": 2,
+"p": 33,
+"de": "Sie haben mir sehr geholfen."
+},
+{
+"id": 163,
+"k": 2,
+"p": 34,
+"de": "Draußen auf der Straße machte Ana ein Häkchen in ihr Heft."
+},
+{
+"id": 164,
+"k": 2,
+"p": 35,
+"de": "Führungszeugnis: erledigt."
+},
+{
+"id": 165,
+"k": 2,
+"p": 35,
+"de": "Was fehlt noch?"
+},
+{
+"id": 166,
+"k": 2,
+"p": 36,
+"de": "Die Steuer-ID."
+},
+{
+"id": 167,
+"k": 2,
+"p": 36,
+"de": "Ich glaube, sie steht auf einem Brief, der nach meiner Anmeldung gekommen ist."
+},
+{
+"id": 168,
+"k": 2,
+"p": 36,
+"de": "Irgendwo in meiner Wohnung."
+},
+{
+"id": 169,
+"k": 2,
+"p": 37,
+"de": "Irgendwo?"
+},
+{
+"id": 170,
+"k": 2,
+"p": 38,
+"de": "Zwischen dem Heft mit meinen Sprichwörtern und dem zweiten Rezept für Jollof-Reis."
+},
+{
+"id": 171,
+"k": 2,
+"p": 39,
+"de": "seufzt"
+},
+{
+"id": 172,
+"k": 2,
+"p": 39,
+"de": "Ich komme heute Abend vorbei."
+},
+{
+"id": 173,
+"k": 2,
+"p": 39,
+"de": "Mit einer neuen Liste."
+},
+{
+"id": 174,
+"k": 3,
+"p": 0,
+"de": "Samstagnachmittag bei Familie Petrović."
+},
+{
+"id": 175,
+"k": 3,
+"p": 0,
+"de": "Auf dem Küchenboden stand Wasser, und die Waschmaschine machte ein Geräusch wie ein müder Traktor."
+},
+{
+"id": 176,
+"k": 3,
+"p": 0,
+"de": "Tarek kniete vor der Maschine."
+},
+{
+"id": 177,
+"k": 3,
+"p": 0,
+"de": "Ana hatte ihn um Hilfe gebeten, weil er Maschinenbau studiert."
+},
+{
+"id": 178,
+"k": 3,
+"p": 1,
+"de": "Warum weint die Waschmaschine?"
+},
+{
+"id": 179,
+"k": 3,
+"p": 2,
+"de": "Sie weint nicht, Luka."
+},
+{
+"id": 180,
+"k": 3,
+"p": 2,
+"de": "Die Pumpe funktioniert nicht."
+},
+{
+"id": 181,
+"k": 3,
+"p": 2,
+"de": "Die Pumpe ist wie das Herz der Maschine."
+},
+{
+"id": 182,
+"k": 3,
+"p": 2,
+"de": "Ohne Herz bleibt das Wasser drin."
+},
+{
+"id": 183,
+"k": 3,
+"p": 3,
+"de": "Hat sie jetzt Herzschmerzen?"
+},
+{
+"id": 184,
+"k": 3,
+"p": 4,
+"de": "Ich habe Herzschmerzen."
+},
+{
+"id": 185,
+"k": 3,
+"p": 4,
+"de": "Die Maschine ist erst vierzehn Monate alt."
+},
+{
+"id": 186,
+"k": 3,
+"p": 4,
+"de": "Tarek, kannst du sie nicht aufschrauben?"
+},
+{
+"id": 187,
+"k": 3,
+"p": 5,
+"de": "Lieber nicht."
+},
+{
+"id": 188,
+"k": 3,
+"p": 5,
+"de": "Wenn wir sie selbst aufmachen, gibt es vielleicht Ärger mit dem Händler."
+},
+{
+"id": 189,
+"k": 3,
+"p": 5,
+"de": "Ruft lieber zuerst dort an."
+},
+{
+"id": 190,
+"k": 3,
+"p": 5,
+"de": "Habt ihr den Kassenbon noch?"
+},
+{
+"id": 191,
+"k": 3,
+"p": 6,
+"de": "holt einen Ordner"
+},
+{
+"id": 192,
+"k": 3,
+"p": 6,
+"de": "Natürlich."
+},
+{
+"id": 193,
+"k": 3,
+"p": 6,
+"de": "Alles, was wir kaufen, ist in diesem Ordner."
+},
+{
+"id": 194,
+"k": 3,
+"p": 6,
+"de": "Unter W wie Waschmaschine."
+},
+{
+"id": 195,
+"k": 3,
+"p": 7,
+"de": "Meine Frau hat für alles einen Ordner."
+},
+{
+"id": 196,
+"k": 3,
+"p": 7,
+"de": "Wahrscheinlich auch für mich."
+},
+{
+"id": 197,
+"k": 3,
+"p": 8,
+"de": "Unter M wie „Muss noch den Keller aufräumen“."
+},
+{
+"id": 198,
+"k": 3,
+"p": 9,
+"de": "Sehr gut."
+},
+{
+"id": 199,
+"k": 3,
+"p": 9,
+"de": "Dann ruft ihr am besten beim Geschäft an, also beim Händler, nicht beim Hersteller."
+},
+{
+"id": 200,
+"k": 3,
+"p": 9,
+"de": "Und sagt genau, was passiert: seit wann, welches Problem, wann ihr die Maschine gekauft habt."
+},
+{
+"id": 201,
+"k": 3,
+"p": 10,
+"de": "Und wenn der Verkäufer unfreundlich ist?"
+},
+{
+"id": 202,
+"k": 3,
+"p": 11,
+"de": "Dann bleibst du freundlich."
+},
+{
+"id": 203,
+"k": 3,
+"p": 11,
+"de": "Freundlich und klar."
+},
+{
+"id": 204,
+"k": 3,
+"p": 11,
+"de": "Das ist wie beim Zahnarzt: Wer ruhig bleibt, kommt schneller dran."
+},
+{
+"id": 205,
+"k": 3,
+"p": 12,
+"de": "Ich bin beim Zahnarzt nie ruhig."
+},
+{
+"id": 206,
+"k": 3,
+"p": 13,
+"de": "Eben."
+},
+{
+"id": 207,
+"k": 3,
+"p": 13,
+"de": "Deshalb dauert es bei dir immer so lange."
+},
+{
+"id": 208,
+"k": 3,
+"p": 14,
+"de": "Marko wählte die Nummer von Elektro Brinkmann und stellte das Handy auf laut."
+},
+{
+"id": 209,
+"k": 3,
+"p": 15,
+"de": "Elektro Brinkmann, Pohl am Apparat."
+},
+{
+"id": 210,
+"k": 3,
+"p": 15,
+"de": "Was kann ich für Sie tun?"
+},
+{
+"id": 211,
+"k": 3,
+"p": 16,
+"de": "Guten Tag, Petrović hier."
+},
+{
+"id": 212,
+"k": 3,
+"p": 16,
+"de": "Wir haben vor vierzehn Monaten bei Ihnen eine Waschmaschine gekauft."
+},
+{
+"id": 213,
+"k": 3,
+"p": 16,
+"de": "Seit gestern pumpt sie das Wasser nicht mehr ab."
+},
+{
+"id": 214,
+"k": 3,
+"p": 16,
+"de": "Ich möchte sie gern reklamieren."
+},
+{
+"id": 215,
+"k": 3,
+"p": 17,
+"de": "Vierzehn Monate?"
+},
+{
+"id": 216,
+"k": 3,
+"p": 17,
+"de": "Tut mir leid, die Garantie des Herstellers gilt nur ein Jahr."
+},
+{
+"id": 217,
+"k": 3,
+"p": 18,
+"de": "flüstert"
+},
+{
+"id": 218,
+"k": 3,
+"p": 18,
+"de": "Und die Gewährleistung?"
+},
+{
+"id": 219,
+"k": 3,
+"p": 19,
+"de": "Und die Gewährleistung?"
+},
+{
+"id": 220,
+"k": 3,
+"p": 19,
+"de": "Die gilt doch zwei Jahre, oder?"
+},
+{
+"id": 221,
+"k": 3,
+"p": 20,
+"de": "Das stimmt."
+},
+{
+"id": 222,
+"k": 3,
+"p": 20,
+"de": "Aber nach dem ersten Jahr müssen Sie zeigen, dass der Fehler schon beim Kauf da war."
+},
+{
+"id": 223,
+"k": 3,
+"p": 20,
+"de": "Vielleicht haben Sie die Maschine ja falsch benutzt."
+},
+{
+"id": 224,
+"k": 3,
+"p": 21,
+"de": "laut"
+},
+{
+"id": 225,
+"k": 3,
+"p": 21,
+"de": "Papa hat seine Arbeitsschuhe darin gewaschen!"
+},
+{
+"id": 226,
+"k": 3,
+"p": 22,
+"de": "Es wurde kurz still."
+},
+{
+"id": 227,
+"k": 3,
+"p": 22,
+"de": "Tarek hustete."
+},
+{
+"id": 228,
+"k": 3,
+"p": 22,
+"de": "Ana sah Marko an."
+},
+{
+"id": 229,
+"k": 3,
+"p": 23,
+"de": "Das war … einmal."
+},
+{
+"id": 230,
+"k": 3,
+"p": 23,
+"de": "Vor einem Jahr."
+},
+{
+"id": 231,
+"k": 3,
+"p": 23,
+"de": "Und die Maschine hat danach noch hundertmal gewaschen."
+},
+{
+"id": 232,
+"k": 3,
+"p": 24,
+"de": "lacht"
+},
+{
+"id": 233,
+"k": 3,
+"p": 24,
+"de": "Ehrliche Kinder sind etwas Schönes."
+},
+{
+"id": 234,
+"k": 3,
+"p": 24,
+"de": "Hören Sie, ich schlage Ihnen etwas vor: Unser Techniker kommt am Dienstag vorbei und sieht sich die Maschine an."
+},
+{
+"id": 235,
+"k": 3,
+"p": 24,
+"de": "Wenn es ein Fehler in der Produktion ist, reparieren wir sie kostenlos."
+},
+{
+"id": 236,
+"k": 3,
+"p": 25,
+"de": "Und wenn nicht?"
+},
+{
+"id": 237,
+"k": 3,
+"p": 26,
+"de": "Dann bekommen Sie zuerst einen Kostenvoranschlag."
+},
+{
+"id": 238,
+"k": 3,
+"p": 26,
+"de": "Sie entscheiden dann, ob Sie die Reparatur möchten."
+},
+{
+"id": 239,
+"k": 3,
+"p": 27,
+"de": "flüstert"
+},
+{
+"id": 240,
+"k": 3,
+"p": 27,
+"de": "Frag nach der Uhrzeit!"
+},
+{
+"id": 241,
+"k": 3,
+"p": 28,
+"de": "Könnten Sie mir sagen, wann der Techniker ungefähr kommt?"
+},
+{
+"id": 242,
+"k": 3,
+"p": 28,
+"de": "Meine Frau arbeitet bis zwei."
+},
+{
+"id": 243,
+"k": 3,
+"p": 29,
+"de": "Zwischen drei und fünf."
+},
+{
+"id": 244,
+"k": 3,
+"p": 29,
+"de": "Passt das?"
+},
+{
+"id": 245,
+"k": 3,
+"p": 30,
+"de": "Das passt."
+},
+{
+"id": 246,
+"k": 3,
+"p": 30,
+"de": "Vielen Dank, Herr Pohl."
+},
+{
+"id": 247,
+"k": 3,
+"p": 31,
+"de": "Am Dienstag lag der Techniker eine halbe Stunde vor der Maschine."
+},
+{
+"id": 248,
+"k": 3,
+"p": 31,
+"de": "Dann stand er auf und zeigte ein kleines, kaputtes Plastikteil."
+},
+{
+"id": 249,
+"k": 3,
+"p": 32,
+"de": "am Telefon, später"
+},
+{
+"id": 250,
+"k": 3,
+"p": 32,
+"de": "Und?"
+},
+{
+"id": 251,
+"k": 3,
+"p": 32,
+"de": "Was war es?"
+},
+{
+"id": 252,
+"k": 3,
+"p": 33,
+"de": "Ein Fehler an der Pumpe."
+},
+{
+"id": 253,
+"k": 3,
+"p": 33,
+"de": "Ein Produktionsfehler."
+},
+{
+"id": 254,
+"k": 3,
+"p": 33,
+"de": "Die Reparatur ist kostenlos."
+},
+{
+"id": 255,
+"k": 3,
+"p": 34,
+"de": "Siehst du!"
+},
+{
+"id": 256,
+"k": 3,
+"p": 34,
+"de": "Das Herz war krank, nicht die Schuhe."
+},
+{
+"id": 257,
+"k": 3,
+"p": 34,
+"de": "Und wie lange dauert die Reparatur?"
+},
+{
+"id": 258,
+"k": 3,
+"p": 35,
+"de": "Der Techniker muss ein neues Teil bestellen."
+},
+{
+"id": 259,
+"k": 3,
+"p": 35,
+"de": "Nächste Woche kommt er wieder."
+},
+{
+"id": 260,
+"k": 3,
+"p": 35,
+"de": "Bis dahin waschen wir bei meiner Schwester."
+},
+{
+"id": 261,
+"k": 3,
+"p": 35,
+"de": "Luka findet das super, weil sie einen Hund hat."
+},
+{
+"id": 262,
+"k": 3,
+"p": 36,
+"de": "Dann hat die Sache ja doch etwas Gutes."
+},
+{
+"id": 263,
+"k": 3,
+"p": 37,
+"de": "Das sage ich Marko."
+},
+{
+"id": 264,
+"k": 3,
+"p": 37,
+"de": "Aber seine Arbeitsschuhe wäscht er ab jetzt trotzdem mit der Hand."
+},
+{
+"id": 265,
+"k": 4,
+"p": 0,
+"de": "Mittwochabend im Café Komma."
+},
+{
+"id": 266,
+"k": 4,
+"p": 0,
+"de": "Ana saß mit Mariam am großen Tisch."
+},
+{
+"id": 267,
+"k": 4,
+"p": 0,
+"de": "Vor ihr lag – natürlich – eine Liste."
+},
+{
+"id": 268,
+"k": 4,
+"p": 1,
+"de": "Morgen haben wir das Entwicklungsgespräch in der Kita."
+},
+{
+"id": 269,
+"k": 4,
+"p": 1,
+"de": "Ich habe zwölf Fragen aufgeschrieben."
+},
+{
+"id": 270,
+"k": 4,
+"p": 2,
+"de": "Zwölf?"
+},
+{
+"id": 271,
+"k": 4,
+"p": 2,
+"de": "Das Gespräch dauert vielleicht eine halbe Stunde."
+},
+{
+"id": 272,
+"k": 4,
+"p": 2,
+"de": "Wählt lieber die drei wichtigsten aus."
+},
+{
+"id": 273,
+"k": 4,
+"p": 3,
+"de": "Gut."
+},
+{
+"id": 274,
+"k": 4,
+"p": 3,
+"de": "Erstens: Spricht Luka genug Deutsch?"
+},
+{
+"id": 275,
+"k": 4,
+"p": 3,
+"de": "Zweitens: Ist es schlecht, dass wir zu Hause Serbisch sprechen?"
+},
+{
+"id": 276,
+"k": 4,
+"p": 3,
+"de": "Drittens: Warum hat er letzte Woche Kastanien verkauft?"
+},
+{
+"id": 277,
+"k": 4,
+"p": 4,
+"de": "Kastanien verkauft?"
+},
+{
+"id": 278,
+"k": 4,
+"p": 5,
+"de": "Er hat in der Kita ein „Café“ aufgemacht."
+},
+{
+"id": 279,
+"k": 4,
+"p": 5,
+"de": "Ein Kakao aus Sand kostet drei Kastanien."
+},
+{
+"id": 280,
+"k": 4,
+"p": 6,
+"de": "hinter dem Tresen"
+},
+{
+"id": 281,
+"k": 4,
+"p": 6,
+"de": "Der Junge hat Talent."
+},
+{
+"id": 282,
+"k": 4,
+"p": 6,
+"de": "Sabine, wir sollten ihn einstellen."
+},
+{
+"id": 283,
+"k": 4,
+"p": 7,
+"de": "lacht"
+},
+{
+"id": 284,
+"k": 4,
+"p": 7,
+"de": "Ich mache gerade meine Ausbildung zur Erzieherin."
+},
+{
+"id": 285,
+"k": 4,
+"p": 7,
+"de": "Glaub mir: Das wird kein schlimmes Gespräch."
+},
+{
+"id": 286,
+"k": 4,
+"p": 7,
+"de": "Erzieherinnen wollen mit den Eltern zusammenarbeiten."
+},
+{
+"id": 287,
+"k": 4,
+"p": 7,
+"de": "Hör gut zu, und frag nach, wenn du etwas nicht verstehst."
+},
+{
+"id": 288,
+"k": 4,
+"p": 8,
+"de": "Am nächsten Tag saßen Ana und Marko in der Kita „Sonnenblume“ auf sehr kleinen Stühlen."
+},
+{
+"id": 289,
+"k": 4,
+"p": 8,
+"de": "Markos Knie waren fast unter seinem Kinn."
+},
+{
+"id": 290,
+"k": 4,
+"p": 9,
+"de": "Schön, dass Sie beide kommen konnten."
+},
+{
+"id": 291,
+"k": 4,
+"p": 9,
+"de": "Möchten Sie lieber einen größeren Stuhl, Herr Petrović?"
+},
+{
+"id": 292,
+"k": 4,
+"p": 10,
+"de": "Nein, danke."
+},
+{
+"id": 293,
+"k": 4,
+"p": 10,
+"de": "Ich wollte schon immer wissen, wie Luka sich hier fühlt."
+},
+{
+"id": 294,
+"k": 4,
+"p": 11,
+"de": "Dann fange ich mal an."
+},
+{
+"id": 295,
+"k": 4,
+"p": 11,
+"de": "Luka ist ein aufgeweckter Junge."
+},
+{
+"id": 296,
+"k": 4,
+"p": 11,
+"de": "Er spielt gern mit anderen Kindern und stellt sehr viele Fragen."
+},
+{
+"id": 297,
+"k": 4,
+"p": 11,
+"de": "Heute Morgen wollte er wissen, warum der Mond nicht runterfällt, ob Fische Durst haben und warum ich keine Kinder in der Tasche habe wie ein Känguru."
+},
+{
+"id": 298,
+"k": 4,
+"p": 12,
+"de": "Das hat er von mir."
+},
+{
+"id": 299,
+"k": 4,
+"p": 12,
+"de": "Ich frage auch immer alles."
+},
+{
+"id": 300,
+"k": 4,
+"p": 12,
+"de": "Meistens das Navi."
+},
+{
+"id": 301,
+"k": 4,
+"p": 13,
+"de": "Frau Haverkamp, wir machen uns ein bisschen Sorgen."
+},
+{
+"id": 302,
+"k": 4,
+"p": 13,
+"de": "Wir sprechen zu Hause Serbisch."
+},
+{
+"id": 303,
+"k": 4,
+"p": 13,
+"de": "Ist das schlecht für sein Deutsch?"
+},
+{
+"id": 304,
+"k": 4,
+"p": 14,
+"de": "Im Gegenteil."
+},
+{
+"id": 305,
+"k": 4,
+"p": 14,
+"de": "Sprechen Sie ruhig weiter Serbisch mit ihm."
+},
+{
+"id": 306,
+"k": 4,
+"p": 14,
+"de": "Wenn ein Kind seine Muttersprache gut spricht, lernt es oft auch die zweite Sprache leichter."
+},
+{
+"id": 307,
+"k": 4,
+"p": 14,
+"de": "Sein Deutsch ist für sein Alter sehr gut."
+},
+{
+"id": 308,
+"k": 4,
+"p": 15,
+"de": "atmet aus"
+},
+{
+"id": 309,
+"k": 4,
+"p": 15,
+"de": "Da bin ich aber froh."
+},
+{
+"id": 310,
+"k": 4,
+"p": 16,
+"de": "Es gibt nur eine Sache, an der wir arbeiten möchten."
+},
+{
+"id": 311,
+"k": 4,
+"p": 16,
+"de": "Im Morgenkreis fällt es Luka schwer, zu warten."
+},
+{
+"id": 312,
+"k": 4,
+"p": 16,
+"de": "Er möchte immer sofort etwas sagen."
+},
+{
+"id": 313,
+"k": 4,
+"p": 17,
+"de": "Was können wir zu Hause machen?"
+},
+{
+"id": 314,
+"k": 4,
+"p": 18,
+"de": "Spielen Sie Spiele, bei denen man warten muss, bis man dran ist, zum Beispiel Brettspiele."
+},
+{
+"id": 315,
+"k": 4,
+"p": 18,
+"de": "Und wir benutzen hier einen Redestein: Nur wer den Stein hat, darf sprechen."
+},
+{
+"id": 316,
+"k": 4,
+"p": 19,
+"de": "Einen Redestein!"
+},
+{
+"id": 317,
+"k": 4,
+"p": 19,
+"de": "Den brauchen wir auch beim Abendessen."
+},
+{
+"id": 318,
+"k": 4,
+"p": 19,
+"de": "Vor allem für meine Frau."
+},
+{
+"id": 319,
+"k": 4,
+"p": 20,
+"de": "Wie bitte?"
+},
+{
+"id": 320,
+"k": 4,
+"p": 21,
+"de": "Für mich."
+},
+{
+"id": 321,
+"k": 4,
+"p": 21,
+"de": "Ich meinte: vor allem für mich."
+},
+{
+"id": 322,
+"k": 4,
+"p": 22,
+"de": "lächelt"
+},
+{
+"id": 323,
+"k": 4,
+"p": 22,
+"de": "Noch etwas zum Thema Kastanien."
+},
+{
+"id": 324,
+"k": 4,
+"p": 22,
+"de": "Luka hat ein kleines Café gebaut."
+},
+{
+"id": 325,
+"k": 4,
+"p": 22,
+"de": "Dabei hat er gezählt, gerechnet und die anderen Kinder sehr höflich bedient."
+},
+{
+"id": 326,
+"k": 4,
+"p": 22,
+"de": "„Was darf es sein?"
+},
+{
+"id": 327,
+"k": 4,
+"p": 22,
+"de": "Mit Milch oder ohne?“"
+},
+{
+"id": 328,
+"k": 4,
+"p": 22,
+"de": "Das war beeindruckend."
+},
+{
+"id": 329,
+"k": 4,
+"p": 23,
+"de": "Er ist oft mit uns im Café Komma."
+},
+{
+"id": 330,
+"k": 4,
+"p": 24,
+"de": "Das hört man."
+},
+{
+"id": 331,
+"k": 4,
+"p": 24,
+"de": "Nur eins: Er wollte die Kastanien nicht zurückgeben."
+},
+{
+"id": 332,
+"k": 4,
+"p": 24,
+"de": "Wir haben dann zusammen besprochen, dass im Kita-Café alles kostenlos ist."
+},
+{
+"id": 333,
+"k": 4,
+"p": 25,
+"de": "Und?"
+},
+{
+"id": 334,
+"k": 4,
+"p": 25,
+"de": "War er einverstanden?"
+},
+{
+"id": 335,
+"k": 4,
+"p": 26,
+"de": "Nach einer längeren Verhandlung, ja."
+},
+{
+"id": 336,
+"k": 4,
+"p": 27,
+"de": "Am Ende bekamen Ana und Marko eine Mappe mit Lukas Bildern."
+},
+{
+"id": 337,
+"k": 4,
+"p": 27,
+"de": "Auf einem Bild sah man drei Menschen auf kleinen Stühlen."
+},
+{
+"id": 338,
+"k": 4,
+"p": 28,
+"de": "Wer ist das?"
+},
+{
+"id": 339,
+"k": 4,
+"p": 29,
+"de": "Das hat Luka heute Morgen gemalt."
+},
+{
+"id": 340,
+"k": 4,
+"p": 29,
+"de": "Er hat gesagt: „Das sind Mama, Papa und Frau Haverkamp."
+},
+{
+"id": 341,
+"k": 4,
+"p": 29,
+"de": "Sie reden über mich."
+},
+{
+"id": 342,
+"k": 4,
+"p": 29,
+"de": "Ich hoffe, ich gewinne.“"
+},
+{
+"id": 343,
+"k": 4,
+"p": 30,
+"de": "Als sie aus dem Raum kamen, wartete Luka schon an der Tür."
+},
+{
+"id": 344,
+"k": 4,
+"p": 31,
+"de": "Und?"
+},
+{
+"id": 345,
+"k": 4,
+"p": 31,
+"de": "Habe ich gewonnen?"
+},
+{
+"id": 346,
+"k": 4,
+"p": 32,
+"de": "hebt ihn hoch"
+},
+{
+"id": 347,
+"k": 4,
+"p": 32,
+"de": "Du hast gewonnen."
+},
+{
+"id": 348,
+"k": 4,
+"p": 32,
+"de": "Aber heute Abend spielen wir ein Spiel."
+},
+{
+"id": 349,
+"k": 4,
+"p": 32,
+"de": "Es heißt: Warten, bis man dran ist."
+},
+{
+"id": 350,
+"k": 4,
+"p": 33,
+"de": "Warum?"
+},
+{
+"id": 351,
+"k": 5,
+"p": 0,
+"de": "Dienstag, sieben Uhr morgens."
+},
+{
+"id": 352,
+"k": 5,
+"p": 0,
+"de": "Sabine schloss das Café auf."
+},
+{
+"id": 353,
+"k": 5,
+"p": 0,
+"de": "Sie hatte dunkle Ringe unter den Augen."
+},
+{
+"id": 354,
+"k": 5,
+"p": 1,
+"de": "Guten Morgen, Chefin."
+},
+{
+"id": 355,
+"k": 5,
+"p": 1,
+"de": "Du siehst aus wie Bertha nach einer Doppelschicht."
+},
+{
+"id": 356,
+"k": 5,
+"p": 2,
+"de": "Danke, sehr charmant."
+},
+{
+"id": 357,
+"k": 5,
+"p": 2,
+"de": "Ich habe fast nicht geschlafen."
+},
+{
+"id": 358,
+"k": 5,
+"p": 2,
+"de": "Seit zwei Wochen wohnt jemand Neues im zweiten Stock."
+},
+{
+"id": 359,
+"k": 5,
+"p": 2,
+"de": "Und jede Nacht – bumm, bumm, bumm – bis halb zwei."
+},
+{
+"id": 360,
+"k": 5,
+"p": 3,
+"de": "Das ist der Bass."
+},
+{
+"id": 361,
+"k": 5,
+"p": 3,
+"de": "Tiefe Töne gehen durch Wände und Decken fast ohne Probleme."
+},
+{
+"id": 362,
+"k": 5,
+"p": 3,
+"de": "Das ist reine Physik."
+},
+{
+"id": 363,
+"k": 5,
+"p": 4,
+"de": "Mir ist egal, ob das Physik ist."
+},
+{
+"id": 364,
+"k": 5,
+"p": 4,
+"de": "Ich will schlafen."
+},
+{
+"id": 365,
+"k": 5,
+"p": 5,
+"de": "Um zehn kam Henryk zu seinem Fenstertisch."
+},
+{
+"id": 366,
+"k": 5,
+"p": 5,
+"de": "Er hörte die Geschichte und schlug mit der Hand auf den Tisch."
+},
+{
+"id": 367,
+"k": 5,
+"p": 6,
+"de": "Ganz einfach."
+},
+{
+"id": 368,
+"k": 5,
+"p": 6,
+"de": "Polizei rufen."
+},
+{
+"id": 369,
+"k": 5,
+"p": 6,
+"de": "Oder einen Brief an den Vermieter."
+},
+{
+"id": 370,
+"k": 5,
+"p": 6,
+"de": "Mit Einschreiben."
+},
+{
+"id": 371,
+"k": 5,
+"p": 7,
+"de": "Henryk, das ist wie mit einem Hammer eine Fliege fangen."
+},
+{
+"id": 372,
+"k": 5,
+"p": 7,
+"de": "Sabine kennt den Mann doch noch gar nicht."
+},
+{
+"id": 373,
+"k": 5,
+"p": 8,
+"de": "Fliegen fängt man mit Zeitung, nicht mit Hammer."
+},
+{
+"id": 374,
+"k": 5,
+"p": 9,
+"de": "öffnet ihr Heft"
+},
+{
+"id": 375,
+"k": 5,
+"p": 9,
+"de": "Ich habe ein passendes Sprichwort: „Wie man in den Wald hineinruft, so schallt es heraus.“"
+},
+{
+"id": 376,
+"k": 5,
+"p": 9,
+"de": "Wenn du freundlich bist, ist er wahrscheinlich auch freundlich."
+},
+{
+"id": 377,
+"k": 5,
+"p": 10,
+"de": "Joy hat recht."
+},
+{
+"id": 378,
+"k": 5,
+"p": 10,
+"de": "Am besten sprichst du zuerst selbst mit ihm."
+},
+{
+"id": 379,
+"k": 5,
+"p": 10,
+"de": "Und benutze Ich-Sätze."
+},
+{
+"id": 380,
+"k": 5,
+"p": 10,
+"de": "Also nicht: „Sie sind rücksichtslos!“, sondern: „Ich kann nicht schlafen, wenn die Musik so laut ist.“"
+},
+{
+"id": 381,
+"k": 5,
+"p": 11,
+"de": "Ich-Sätze."
+},
+{
+"id": 382,
+"k": 5,
+"p": 11,
+"de": "Gut."
+},
+{
+"id": 383,
+"k": 5,
+"p": 11,
+"de": "Und was bringe ich mit?"
+},
+{
+"id": 384,
+"k": 5,
+"p": 11,
+"de": "Einen Kuchen?"
+},
+{
+"id": 385,
+"k": 5,
+"p": 12,
+"de": "Kuchen ist immer eine gute Idee."
+},
+{
+"id": 386,
+"k": 5,
+"p": 12,
+"de": "Kuchen öffnet Türen."
+},
+{
+"id": 387,
+"k": 5,
+"p": 13,
+"de": "Am Abend um acht stand Sabine im Treppenhaus."
+},
+{
+"id": 388,
+"k": 5,
+"p": 13,
+"de": "In der Hand hielt sie einen Teller mit Apfelkuchen."
+},
+{
+"id": 389,
+"k": 5,
+"p": 13,
+"de": "Sie klingelte."
+},
+{
+"id": 390,
+"k": 5,
+"p": 13,
+"de": "Ein junger Mann mit großen Kopfhörern um den Hals öffnete."
+},
+{
+"id": 391,
+"k": 5,
+"p": 14,
+"de": "Hallo?"
+},
+{
+"id": 392,
+"k": 5,
+"p": 14,
+"de": "Oh …"
+},
+{
+"id": 393,
+"k": 5,
+"p": 14,
+"de": "Kuchen?"
+},
+{
+"id": 394,
+"k": 5,
+"p": 15,
+"de": "Guten Abend."
+},
+{
+"id": 395,
+"k": 5,
+"p": 15,
+"de": "Ich bin Sabine Krüger, ich wohne direkt unter Ihnen."
+},
+{
+"id": 396,
+"k": 5,
+"p": 15,
+"de": "Mir gehört auch das Café unten."
+},
+{
+"id": 397,
+"k": 5,
+"p": 15,
+"de": "Willkommen im Haus!"
+},
+{
+"id": 398,
+"k": 5,
+"p": 16,
+"de": "Danke!"
+},
+{
+"id": 399,
+"k": 5,
+"p": 16,
+"de": "Ich bin Nils, Nils Hartmann."
+},
+{
+"id": 400,
+"k": 5,
+"p": 16,
+"de": "Möchten Sie reinkommen?"
+},
+{
+"id": 401,
+"k": 5,
+"p": 17,
+"de": "Nur kurz."
+},
+{
+"id": 402,
+"k": 5,
+"p": 17,
+"de": "Ich hätte da eine Bitte."
+},
+{
+"id": 403,
+"k": 5,
+"p": 17,
+"de": "Nachts höre ich bei mir oft sehr laute Musik, vor allem den Bass."
+},
+{
+"id": 404,
+"k": 5,
+"p": 17,
+"de": "Ich kann dann nicht schlafen, und morgens um sieben muss ich das Café aufmachen."
+},
+{
+"id": 405,
+"k": 5,
+"p": 18,
+"de": "wird rot"
+},
+{
+"id": 406,
+"k": 5,
+"p": 18,
+"de": "Oh nein."
+},
+{
+"id": 407,
+"k": 5,
+"p": 18,
+"de": "Das tut mir wirklich leid."
+},
+{
+"id": 408,
+"k": 5,
+"p": 18,
+"de": "Ich wusste nicht, dass man das unten so hört."
+},
+{
+"id": 409,
+"k": 5,
+"p": 18,
+"de": "Ich studiere Musikproduktion und arbeite tagsüber beim Lieferdienst."
+},
+{
+"id": 410,
+"k": 5,
+"p": 18,
+"de": "Deshalb mache ich meine Musik meistens nachts."
+},
+{
+"id": 411,
+"k": 5,
+"p": 19,
+"de": "Das verstehe ich."
+},
+{
+"id": 412,
+"k": 5,
+"p": 19,
+"de": "Ich möchte Ihnen die Musik ja nicht verbieten."
+},
+{
+"id": 413,
+"k": 5,
+"p": 19,
+"de": "Aber nach zehn Uhr ist im Haus Nachtruhe."
+},
+{
+"id": 414,
+"k": 5,
+"p": 19,
+"de": "Das steht auch in der Hausordnung."
+},
+{
+"id": 415,
+"k": 5,
+"p": 20,
+"de": "Ehrlich gesagt habe ich die Hausordnung noch gar nicht gelesen."
+},
+{
+"id": 416,
+"k": 5,
+"p": 20,
+"de": "Was wäre denn, wenn ich nach zehn nur noch mit Kopfhörern arbeite?"
+},
+{
+"id": 417,
+"k": 5,
+"p": 21,
+"de": "Das wäre wunderbar."
+},
+{
+"id": 418,
+"k": 5,
+"p": 22,
+"de": "Und die Boxen stelle ich auf diese Schaumstoffplatten."
+},
+{
+"id": 419,
+"k": 5,
+"p": 22,
+"de": "Dann geht der Bass nicht mehr so stark in den Boden."
+},
+{
+"id": 420,
+"k": 5,
+"p": 23,
+"de": "Sie klingen wie unser Barista."
+},
+{
+"id": 421,
+"k": 5,
+"p": 23,
+"de": "Der erklärt auch alles mit Physik."
+},
+{
+"id": 422,
+"k": 5,
+"p": 24,
+"de": "Darf ich Ihnen als Entschuldigung auch etwas anbieten?"
+},
+{
+"id": 423,
+"k": 5,
+"p": 24,
+"de": "Wenn Sie mal Musik für das Café brauchen – ich kann gut Playlists machen."
+},
+{
+"id": 424,
+"k": 5,
+"p": 25,
+"de": "Für ein Café braucht man ruhige Musik."
+},
+{
+"id": 425,
+"k": 5,
+"p": 25,
+"de": "Keine Bässe."
+},
+{
+"id": 426,
+"k": 5,
+"p": 26,
+"de": "lacht"
+},
+{
+"id": 427,
+"k": 5,
+"p": 26,
+"de": "Ich kann auch ruhig."
+},
+{
+"id": 428,
+"k": 5,
+"p": 26,
+"de": "Wirklich."
+},
+{
+"id": 429,
+"k": 5,
+"p": 27,
+"de": "Drei Tage später saß Sabine morgens um sieben ganz frisch hinter dem Tresen."
+},
+{
+"id": 430,
+"k": 5,
+"p": 28,
+"de": "Und?"
+},
+{
+"id": 431,
+"k": 5,
+"p": 28,
+"de": "Hat der Kuchen funktioniert?"
+},
+{
+"id": 432,
+"k": 5,
+"p": 29,
+"de": "Der Kuchen und die Ich-Sätze."
+},
+{
+"id": 433,
+"k": 5,
+"p": 29,
+"de": "Seit Dienstag ist es nachts ganz still."
+},
+{
+"id": 434,
+"k": 5,
+"p": 29,
+"de": "Und gestern lag ein Zettel in meinem Briefkasten: „Danke für den Kuchen."
+},
+{
+"id": 435,
+"k": 5,
+"p": 29,
+"de": "Haben Sie das Rezept?"
+},
+{
+"id": 436,
+"k": 5,
+"p": 29,
+"de": "Nils, zweiter Stock.“"
+},
+{
+"id": 437,
+"k": 5,
+"p": 30,
+"de": "Ich sage trotzdem: Ein Einschreiben ist sicherer."
+},
+{
+"id": 438,
+"k": 5,
+"p": 31,
+"de": "Ein Einschreiben schmeckt aber nicht so gut wie Apfelkuchen."
+},
+{
+"id": 439,
+"k": 5,
+"p": 32,
+"de": "In diesem Moment kam leise Musik aus den Lautsprechern des Cafés: Gitarre, Klavier, ein bisschen Regen."
+},
+{
+"id": 440,
+"k": 5,
+"p": 32,
+"de": "Ganz ruhig."
+},
+{
+"id": 441,
+"k": 5,
+"p": 32,
+"de": "Sabine lächelte."
+},
+{
+"id": 442,
+"k": 5,
+"p": 32,
+"de": "Die Playlist hieß „Für das Komma – zum Durchatmen“."
+},
+{
+"id": 443,
+"k": 6,
+"p": 0,
+"de": "Montag, Viertel vor sechs."
+},
+{
+"id": 444,
+"k": 6,
+"p": 0,
+"de": "Das Krankenhaus am Rabenhof war noch ruhig."
+},
+{
+"id": 445,
+"k": 6,
+"p": 0,
+"de": "Joy stand in ihrer neuen weißen Dienstkleidung vor dem Stationszimmer der Station 3."
+},
+{
+"id": 446,
+"k": 6,
+"p": 0,
+"de": "Den gelben Schal hatte sie in die Tasche gesteckt – nur eine kleine gelbe Ecke schaute heraus."
+},
+{
+"id": 447,
+"k": 6,
+"p": 1,
+"de": "Sie müssen Frau Okafor sein."
+},
+{
+"id": 448,
+"k": 6,
+"p": 1,
+"de": "Ich bin Birgit Sander, Ihre Mentorin."
+},
+{
+"id": 449,
+"k": 6,
+"p": 1,
+"de": "Hier auf Station duzen wir uns übrigens."
+},
+{
+"id": 450,
+"k": 6,
+"p": 1,
+"de": "Ist das okay?"
+},
+{
+"id": 451,
+"k": 6,
+"p": 2,
+"de": "Sehr gern."
+},
+{
+"id": 452,
+"k": 6,
+"p": 2,
+"de": "Ich bin Joy."
+},
+{
+"id": 453,
+"k": 6,
+"p": 3,
+"de": "Gut, Joy."
+},
+{
+"id": 454,
+"k": 6,
+"p": 3,
+"de": "Zuerst kommt die Übergabe."
+},
+{
+"id": 455,
+"k": 6,
+"p": 3,
+"de": "Hör einfach zu und schreib mit, was du nicht verstehst."
+},
+{
+"id": 456,
+"k": 6,
+"p": 4,
+"de": "Im Stationszimmer sprach ein müder Pfleger vom Nachtdienst sehr schnell."
+},
+{
+"id": 457,
+"k": 6,
+"p": 4,
+"de": "Joy schrieb mit: „Zimmer 12, Herr Paulsen, Hüfte, heute OP, nüchtern.“"
+},
+{
+"id": 458,
+"k": 6,
+"p": 4,
+"de": "Sie runzelte die Stirn."
+},
+{
+"id": 459,
+"k": 6,
+"p": 5,
+"de": "leise"
+},
+{
+"id": 460,
+"k": 6,
+"p": 5,
+"de": "Birgit, warum schreiben wir auf, dass Herr Paulsen nicht betrunken ist?"
+},
+{
+"id": 461,
+"k": 6,
+"p": 5,
+"de": "Ist das hier normal?"
+},
+{
+"id": 462,
+"k": 6,
+"p": 6,
+"de": "lacht"
+},
+{
+"id": 463,
+"k": 6,
+"p": 6,
+"de": "Nein, nein!"
+},
+{
+"id": 464,
+"k": 6,
+"p": 6,
+"de": "Nüchtern heißt im Krankenhaus: Er darf vor der Operation nichts essen."
+},
+{
+"id": 465,
+"k": 6,
+"p": 6,
+"de": "Er bekommt also kein Frühstück."
+},
+{
+"id": 466,
+"k": 6,
+"p": 7,
+"de": "Ah!"
+},
+{
+"id": 467,
+"k": 6,
+"p": 7,
+"de": "Das schreibe ich sofort in mein Heft."
+},
+{
+"id": 468,
+"k": 6,
+"p": 7,
+"de": "Neben die Sprichwörter."
+},
+{
+"id": 469,
+"k": 6,
+"p": 8,
+"de": "Eine Sache noch, ganz ehrlich."
+},
+{
+"id": 470,
+"k": 6,
+"p": 8,
+"de": "In deiner Akte steht, dass du in Nigeria Pflegefachkraft warst."
+},
+{
+"id": 471,
+"k": 6,
+"p": 8,
+"de": "Du weißt also schon viel."
+},
+{
+"id": 472,
+"k": 6,
+"p": 8,
+"de": "Aber solange deine Anerkennung noch nicht da ist, arbeitest du als Pflegehelferin."
+},
+{
+"id": 473,
+"k": 6,
+"p": 8,
+"de": "Manche Aufgaben darfst du noch nicht allein machen."
+},
+{
+"id": 474,
+"k": 6,
+"p": 9,
+"de": "Ich weiß."
+},
+{
+"id": 475,
+"k": 6,
+"p": 9,
+"de": "Das ist manchmal schwer."
+},
+{
+"id": 476,
+"k": 6,
+"p": 9,
+"de": "Aber ich lerne lieber hier als zu Hause auf dem Sofa."
+},
+{
+"id": 477,
+"k": 6,
+"p": 10,
+"de": "Das ist die richtige Einstellung."
+},
+{
+"id": 478,
+"k": 6,
+"p": 10,
+"de": "Komm, wir fangen in Zimmer 12 an."
+},
+{
+"id": 479,
+"k": 6,
+"p": 11,
+"de": "Herr Paulsen saß aufrecht im Bett und hatte einen großen grauen Schnurrbart."
+},
+{
+"id": 480,
+"k": 6,
+"p": 12,
+"de": "Guten Morgen, die Damen!"
+},
+{
+"id": 481,
+"k": 6,
+"p": 12,
+"de": "Endlich!"
+},
+{
+"id": 482,
+"k": 6,
+"p": 12,
+"de": "Ich hätte gern zwei Brötchen mit Marmelade und einen starken Kaffee."
+},
+{
+"id": 483,
+"k": 6,
+"p": 13,
+"de": "Guten Morgen, Herr Paulsen."
+},
+{
+"id": 484,
+"k": 6,
+"p": 13,
+"de": "Es tut mir leid, aber Sie sind heute nüchtern."
+},
+{
+"id": 485,
+"k": 6,
+"p": 14,
+"de": "Nüchtern?"
+},
+{
+"id": 486,
+"k": 6,
+"p": 14,
+"de": "Ich habe seit 1987 keinen Alkohol getrunken, junge Frau!"
+},
+{
+"id": 487,
+"k": 6,
+"p": 15,
+"de": "Birgit hustete, und Joy musste sich auf die Lippe beißen, um nicht laut zu lachen."
+},
+{
+"id": 488,
+"k": 6,
+"p": 16,
+"de": "Ich meine: Sie bekommen heute leider kein Frühstück, weil Sie um zehn Uhr operiert werden."
+},
+{
+"id": 489,
+"k": 6,
+"p": 16,
+"de": "Nach der Operation bringe ich Ihnen gern etwas."
+},
+{
+"id": 490,
+"k": 6,
+"p": 17,
+"de": "Versprochen?"
+},
+{
+"id": 491,
+"k": 6,
+"p": 18,
+"de": "Versprochen."
+},
+{
+"id": 492,
+"k": 6,
+"p": 18,
+"de": "Und wenn Sie etwas brauchen, drücken Sie bitte diese Klingel."
+},
+{
+"id": 493,
+"k": 6,
+"p": 19,
+"de": "Den ganzen Vormittag lief Joy hinter Birgit her: Betten machen, Blutdruck messen, Essen verteilen, Patienten waschen, alles dokumentieren."
+},
+{
+"id": 494,
+"k": 6,
+"p": 19,
+"de": "Um elf merkte sie, dass sie noch nichts getrunken hatte."
+},
+{
+"id": 495,
+"k": 6,
+"p": 20,
+"de": "Pause, Joy."
+},
+{
+"id": 496,
+"k": 6,
+"p": 20,
+"de": "Zehn Minuten."
+},
+{
+"id": 497,
+"k": 6,
+"p": 20,
+"de": "Pflegekräfte, die nichts trinken, werden selbst zu Patienten."
+},
+{
+"id": 498,
+"k": 6,
+"p": 21,
+"de": "Das ist ein gutes Sprichwort."
+},
+{
+"id": 499,
+"k": 6,
+"p": 22,
+"de": "Das ist kein Sprichwort."
+},
+{
+"id": 500,
+"k": 6,
+"p": 22,
+"de": "Das ist Erfahrung."
+},
+{
+"id": 501,
+"k": 6,
+"p": 23,
+"de": "Kurz nach eins kam Herr Paulsen aus dem Aufwachraum zurück."
+},
+{
+"id": 502,
+"k": 6,
+"p": 23,
+"de": "Er war noch müde, aber er erkannte Joy sofort."
+},
+{
+"id": 503,
+"k": 6,
+"p": 24,
+"de": "Die junge Frau mit dem gelben Schal."
+},
+{
+"id": 504,
+"k": 6,
+"p": 24,
+"de": "Wo bleibt mein Frühstück?"
+},
+{
+"id": 505,
+"k": 6,
+"p": 25,
+"de": "Es ist schon nach eins, Herr Paulsen."
+},
+{
+"id": 506,
+"k": 6,
+"p": 25,
+"de": "Aber ich habe Ihnen einen Tee und einen Zwieback mitgebracht."
+},
+{
+"id": 507,
+"k": 6,
+"p": 25,
+"de": "Mehr dürfen Sie jetzt noch nicht."
+},
+{
+"id": 508,
+"k": 6,
+"p": 26,
+"de": "Zwieback."
+},
+{
+"id": 509,
+"k": 6,
+"p": 26,
+"de": "Das ist kein Frühstück, das ist eine Strafe."
+},
+{
+"id": 510,
+"k": 6,
+"p": 27,
+"de": "In Lagos sagen wir: Wer Geduld hat, isst am Ende das größte Stück."
+},
+{
+"id": 511,
+"k": 6,
+"p": 28,
+"de": "Sagen Sie das wirklich in Lagos?"
+},
+{
+"id": 512,
+"k": 6,
+"p": 29,
+"de": "zwinkert"
+},
+{
+"id": 513,
+"k": 6,
+"p": 29,
+"de": "Ab heute schon."
+},
+{
+"id": 514,
+"k": 6,
+"p": 30,
+"de": "Um halb drei war Joys erster Dienst vorbei."
+},
+{
+"id": 515,
+"k": 6,
+"p": 30,
+"de": "Sie nahm den gelben Schal aus der Tasche und band ihn wieder um."
+},
+{
+"id": 516,
+"k": 6,
+"p": 31,
+"de": "Und?"
+},
+{
+"id": 517,
+"k": 6,
+"p": 31,
+"de": "Wie war dein erster Tag?"
+},
+{
+"id": 518,
+"k": 6,
+"p": 32,
+"de": "Anstrengend."
+},
+{
+"id": 519,
+"k": 6,
+"p": 32,
+"de": "Und schön."
+},
+{
+"id": 520,
+"k": 6,
+"p": 32,
+"de": "Meine Füße tun weh, aber ich habe heute sieben neue Wörter gelernt."
+},
+{
+"id": 521,
+"k": 6,
+"p": 33,
+"de": "Welches war das wichtigste?"
+},
+{
+"id": 522,
+"k": 6,
+"p": 34,
+"de": "lacht"
+},
+{
+"id": 523,
+"k": 6,
+"p": 34,
+"de": "Nüchtern."
+},
+{
+"id": 524,
+"k": 6,
+"p": 34,
+"de": "Das vergesse ich nie wieder."
+},
+{
+"id": 525,
+"k": 7,
+"p": 0,
+"de": "Sonntagabend, kurz vor sieben."
+},
+{
+"id": 526,
+"k": 7,
+"p": 0,
+"de": "Das Café Komma war schon geschlossen."
+},
+{
+"id": 527,
+"k": 7,
+"p": 0,
+"de": "Sabine zählte die Kasse, Lev prüfte den Router, Tarek putzte Bertha, und Henryk las am Fenstertisch Zeitung."
+},
+{
+"id": 528,
+"k": 7,
+"p": 0,
+"de": "Da klingelte das Telefon."
+},
+{
+"id": 529,
+"k": 7,
+"p": 1,
+"de": "Café Komma, Becker, guten Abend."
+},
+{
+"id": 530,
+"k": 7,
+"p": 2,
+"de": "sehr heiser"
+},
+{
+"id": 531,
+"k": 7,
+"p": 2,
+"de": "Lev?"
+},
+{
+"id": 532,
+"k": 7,
+"p": 2,
+"de": "Hier ist Joy."
+},
+{
+"id": 533,
+"k": 7,
+"p": 2,
+"de": "Ist Sabine noch da?"
+},
+{
+"id": 534,
+"k": 7,
+"p": 2,
+"de": "Ich brauche Hilfe."
+},
+{
+"id": 535,
+"k": 7,
+"p": 3,
+"de": "Ich stelle dich auf laut."
+},
+{
+"id": 536,
+"k": 7,
+"p": 3,
+"de": "Sabine, Henryk und Tarek sind auch hier."
+},
+{
+"id": 537,
+"k": 7,
+"p": 4,
+"de": "Ich habe Fieber, fast neununddreißig, und mein Hals tut weh."
+},
+{
+"id": 538,
+"k": 7,
+"p": 4,
+"de": "Morgen um Viertel vor sechs habe ich Frühdienst."
+},
+{
+"id": 539,
+"k": 7,
+"p": 4,
+"de": "Ich arbeite erst seit drei Wochen im Krankenhaus und bin noch in der Probezeit."
+},
+{
+"id": 540,
+"k": 7,
+"p": 4,
+"de": "Darf ich überhaupt krank sein?"
+},
+{
+"id": 541,
+"k": 7,
+"p": 5,
+"de": "Joy, krank ist krank."
+},
+{
+"id": 542,
+"k": 7,
+"p": 5,
+"de": "Niemand kann dir verbieten, Fieber zu haben."
+},
+{
+"id": 543,
+"k": 7,
+"p": 5,
+"de": "Wichtig ist nur, dass du dich richtig krankmeldest."
+},
+{
+"id": 544,
+"k": 7,
+"p": 6,
+"de": "Und was ist richtig?"
+},
+{
+"id": 545,
+"k": 7,
+"p": 7,
+"de": "Ganz einfach."
+},
+{
+"id": 546,
+"k": 7,
+"p": 7,
+"de": "Du gehst zum Arzt, bekommst den gelben Schein und bringst ihn persönlich zum Chef."
+},
+{
+"id": 547,
+"k": 7,
+"p": 7,
+"de": "So war es immer."
+},
+{
+"id": 548,
+"k": 7,
+"p": 8,
+"de": "Henryk, das ist nicht mehr ganz aktuell."
+},
+{
+"id": 549,
+"k": 7,
+"p": 8,
+"de": "Seit 2023 gibt es die elektronische Krankmeldung."
+},
+{
+"id": 550,
+"k": 7,
+"p": 8,
+"de": "Der Arbeitgeber holt sie sich dann bei der Krankenkasse."
+},
+{
+"id": 551,
+"k": 7,
+"p": 9,
+"de": "Und woher weiß der Chef dann, dass Joy krank ist?"
+},
+{
+"id": 552,
+"k": 7,
+"p": 9,
+"de": "Durch Gedankenlesen?"
+},
+{
+"id": 553,
+"k": 7,
+"p": 10,
+"de": "Durch Joy."
+},
+{
+"id": 554,
+"k": 7,
+"p": 10,
+"de": "Das ist der wichtigste Punkt: Man muss sich trotzdem sofort beim Arbeitgeber melden."
+},
+{
+"id": 555,
+"k": 7,
+"p": 10,
+"de": "Am besten vor Dienstbeginn."
+},
+{
+"id": 556,
+"k": 7,
+"p": 11,
+"de": "Genau."
+},
+{
+"id": 557,
+"k": 7,
+"p": 11,
+"de": "Ich sage dir das als Chefin: Am schlimmsten ist es, wenn jemand einfach nicht kommt."
+},
+{
+"id": 558,
+"k": 7,
+"p": 11,
+"de": "Dann mache ich mir Sorgen, und der ganze Dienstplan ist durcheinander."
+},
+{
+"id": 559,
+"k": 7,
+"p": 12,
+"de": "Also rufe ich morgen früh auf Station an."
+},
+{
+"id": 560,
+"k": 7,
+"p": 12,
+"de": "Und dann?"
+},
+{
+"id": 561,
+"k": 7,
+"p": 13,
+"de": "Dann gehst du zum Arzt."
+},
+{
+"id": 562,
+"k": 7,
+"p": 13,
+"de": "Eine Arbeitsunfähigkeitsbescheinigung brauchst du spätestens, wenn du länger als drei Tage krank bist."
+},
+{
+"id": 563,
+"k": 7,
+"p": 13,
+"de": "Aber manche Arbeitgeber wollen sie schon ab dem ersten Tag."
+},
+{
+"id": 564,
+"k": 7,
+"p": 13,
+"de": "Schau mal in deinen Arbeitsvertrag."
+},
+{
+"id": 565,
+"k": 7,
+"p": 14,
+"de": "Moment, ich hole ihn …"
+},
+{
+"id": 566,
+"k": 7,
+"p": 14,
+"de": "Hier steht es: „ab dem ersten Krankheitstag“."
+},
+{
+"id": 567,
+"k": 7,
+"p": 15,
+"de": "Dann musst du morgen zum Arzt."
+},
+{
+"id": 568,
+"k": 7,
+"p": 16,
+"de": "Ich kann kaum stehen."
+},
+{
+"id": 569,
+"k": 7,
+"p": 16,
+"de": "Soll ich mit Fieber zwei Stunden im Wartezimmer sitzen?"
+},
+{
+"id": 570,
+"k": 7,
+"p": 17,
+"de": "Frag doch in deiner Hausarztpraxis, ob eine Krankschreibung am Telefon möglich ist."
+},
+{
+"id": 571,
+"k": 7,
+"p": 17,
+"de": "Das geht bei leichteren Krankheiten, wenn die Praxis dich schon kennt."
+},
+{
+"id": 572,
+"k": 7,
+"p": 17,
+"de": "Die Ärztin entscheidet dann."
+},
+{
+"id": 573,
+"k": 7,
+"p": 18,
+"de": "Die Praxis kennt mich."
+},
+{
+"id": 574,
+"k": 7,
+"p": 18,
+"de": "Ich war im Herbst wegen einer Impfung dort."
+},
+{
+"id": 575,
+"k": 7,
+"p": 19,
+"de": "brummt"
+},
+{
+"id": 576,
+"k": 7,
+"p": 19,
+"de": "Elektronisch, telefonisch …"
+},
+{
+"id": 577,
+"k": 7,
+"p": 19,
+"de": "Früher hatte man wenigstens etwas in der Hand."
+},
+{
+"id": 578,
+"k": 7,
+"p": 20,
+"de": "Henryk, du kannst mir ja einen gelben Schein malen."
+},
+{
+"id": 579,
+"k": 7,
+"p": 20,
+"de": "Für mein Heft."
+},
+{
+"id": 580,
+"k": 7,
+"p": 21,
+"de": "Am Montag um halb sechs rief Joy auf Station 3 an."
+},
+{
+"id": 581,
+"k": 7,
+"p": 21,
+"de": "Ihre Stimme klang wie Bertha an einem schlechten Tag."
+},
+{
+"id": 582,
+"k": 7,
+"p": 22,
+"de": "Station 3, Sander."
+},
+{
+"id": 583,
+"k": 7,
+"p": 23,
+"de": "Guten Morgen, Birgit, hier ist Joy."
+},
+{
+"id": 584,
+"k": 7,
+"p": 23,
+"de": "Ich muss mich leider krankmelden."
+},
+{
+"id": 585,
+"k": 7,
+"p": 23,
+"de": "Ich habe hohes Fieber und Halsschmerzen."
+},
+{
+"id": 586,
+"k": 7,
+"p": 23,
+"de": "Es tut mir sehr leid, dass ich so kurzfristig absage."
+},
+{
+"id": 587,
+"k": 7,
+"p": 24,
+"de": "Oh je, du bist ja ganz heiser."
+},
+{
+"id": 588,
+"k": 7,
+"p": 24,
+"de": "Danke, dass du so früh anrufst."
+},
+{
+"id": 589,
+"k": 7,
+"p": 24,
+"de": "Gehst du zum Arzt?"
+},
+{
+"id": 590,
+"k": 7,
+"p": 25,
+"de": "Ja, ich rufe um acht in der Praxis an."
+},
+{
+"id": 591,
+"k": 7,
+"p": 26,
+"de": "Gut."
+},
+{
+"id": 592,
+"k": 7,
+"p": 26,
+"de": "Sag mir bitte Bescheid, wie lange du krankgeschrieben bist."
+},
+{
+"id": 593,
+"k": 7,
+"p": 26,
+"de": "Dann kann ich den Dienstplan ändern."
+},
+{
+"id": 594,
+"k": 7,
+"p": 26,
+"de": "Und jetzt: Tee, Bett, Ruhe."
+},
+{
+"id": 595,
+"k": 7,
+"p": 26,
+"de": "Gute Besserung!"
+},
+{
+"id": 596,
+"k": 7,
+"p": 27,
+"de": "Um neun rief die Ärztin zurück, stellte viele Fragen und schrieb Joy für drei Tage krank."
+},
+{
+"id": 597,
+"k": 7,
+"p": 27,
+"de": "Joy schickte Birgit eine kurze Nachricht und schlief sofort wieder ein."
+},
+{
+"id": 598,
+"k": 7,
+"p": 28,
+"de": "Am Nachmittag klingelte es."
+},
+{
+"id": 599,
+"k": 7,
+"p": 28,
+"de": "Vor der Tür stand niemand, aber auf der Fußmatte stand eine Thermoskanne mit Hühnersuppe."
+},
+{
+"id": 600,
+"k": 7,
+"p": 28,
+"de": "Daran klebte ein Zettel in Henryks Schrift: „Gute Besserung, Joy!"
+},
+{
+"id": 601,
+"k": 7,
+"p": 28,
+"de": "P."
+},
+{
+"id": 602,
+"k": 7,
+"p": 28,
+"de": "S."
+},
+{
+"id": 603,
+"k": 7,
+"p": 28,
+"de": "Vor dem Namen steht ein Komma."
+},
+{
+"id": 604,
+"k": 7,
+"p": 28,
+"de": "Das weiß ich ganz sicher.“"
+},
+{
+"id": 605,
+"k": 7,
+"p": 29,
+"de": "Joy lachte, bis sie husten musste."
+},
+{
+"id": 606,
+"k": 7,
+"p": 29,
+"de": "Diesmal hatte Henryk wirklich recht."
+},
+{
+"id": 607,
+"k": 7,
+"p": 29,
+"de": "Dann schrieb sie ein neues Sprichwort in ihr Heft: „Wer krank ist, ruft an – und isst Suppe.“"
+},
+{
+"id": 608,
+"k": 8,
+"p": 0,
+"de": "Ein grauer Mittwochnachmittag."
+},
+{
+"id": 609,
+"k": 8,
+"p": 0,
+"de": "Auf dem Fenstertisch lag diesmal kein Schachbrett, sondern ein nagelneues Smartphone."
+},
+{
+"id": 610,
+"k": 8,
+"p": 0,
+"de": "Henryk sah es an, als wäre es eine gefährliche Schachfigur."
+},
+{
+"id": 611,
+"k": 8,
+"p": 1,
+"de": "Ein Geschenk von meiner Tochter."
+},
+{
+"id": 612,
+"k": 8,
+"p": 1,
+"de": "Zum Geburtstag."
+},
+{
+"id": 613,
+"k": 8,
+"p": 1,
+"de": "Sie sagt, ich soll endlich erreichbar sein."
+},
+{
+"id": 614,
+"k": 8,
+"p": 2,
+"de": "Soll ich dir helfen, es einzurichten?"
+},
+{
+"id": 615,
+"k": 8,
+"p": 3,
+"de": "Mein altes Handy war besser."
+},
+{
+"id": 616,
+"k": 8,
+"p": 3,
+"de": "Es hatte Tasten."
+},
+{
+"id": 617,
+"k": 8,
+"p": 3,
+"de": "Wenn man auf eine Taste drückt, passiert etwas."
+},
+{
+"id": 618,
+"k": 8,
+"p": 3,
+"de": "Bei diesem hier wische ich einmal, und plötzlich bestelle ich Schuhe."
+},
+{
+"id": 619,
+"k": 8,
+"p": 4,
+"de": "Hast du wirklich Schuhe bestellt?"
+},
+{
+"id": 620,
+"k": 8,
+"p": 5,
+"de": "Fast."
+},
+{
+"id": 621,
+"k": 8,
+"p": 5,
+"de": "Lev, erklär mir alles langsam."
+},
+{
+"id": 622,
+"k": 8,
+"p": 5,
+"de": "Ganz langsam."
+},
+{
+"id": 623,
+"k": 8,
+"p": 5,
+"de": "Ich bin einundsiebzig."
+},
+{
+"id": 624,
+"k": 8,
+"p": 6,
+"de": "Okay."
+},
+{
+"id": 625,
+"k": 8,
+"p": 6,
+"de": "Zuerst brauchst du eine PIN."
+},
+{
+"id": 626,
+"k": 8,
+"p": 6,
+"de": "Nimm eine Zahl, die du dir gut merken kannst."
+},
+{
+"id": 627,
+"k": 8,
+"p": 6,
+"de": "Aber nicht dein Geburtsdatum."
+},
+{
+"id": 628,
+"k": 8,
+"p": 7,
+"de": "Dann nehme ich 1978."
+},
+{
+"id": 629,
+"k": 8,
+"p": 7,
+"de": "Das Jahr, in dem ich nach Dortmund gekommen bin."
+},
+{
+"id": 630,
+"k": 8,
+"p": 8,
+"de": "Super."
+},
+{
+"id": 631,
+"k": 8,
+"p": 8,
+"de": "Und jetzt weiß es das ganze Café."
+},
+{
+"id": 632,
+"k": 8,
+"p": 9,
+"de": "Verflixt."
+},
+{
+"id": 633,
+"k": 8,
+"p": 9,
+"de": "Dann eine andere."
+},
+{
+"id": 634,
+"k": 8,
+"p": 9,
+"de": "Alle bitte wegschauen!"
+},
+{
+"id": 635,
+"k": 8,
+"p": 10,
+"de": "Sabine drehte sich zur Kaffeemaschine um."
+},
+{
+"id": 636,
+"k": 8,
+"p": 10,
+"de": "Bertha zischte, als ob sie auch nicht hinsehen wollte."
+},
+{
+"id": 637,
+"k": 8,
+"p": 11,
+"de": "Jetzt schreiben wir deiner Enkelin eine Nachricht."
+},
+{
+"id": 638,
+"k": 8,
+"p": 11,
+"de": "Hier tippst du, und hier ist das Mikrofon."
+},
+{
+"id": 639,
+"k": 8,
+"p": 11,
+"de": "Du kannst die Nachricht auch diktieren."
+},
+{
+"id": 640,
+"k": 8,
+"p": 12,
+"de": "sehr laut"
+},
+{
+"id": 641,
+"k": 8,
+"p": 12,
+"de": "Liebe Zosia."
+},
+{
+"id": 642,
+"k": 8,
+"p": 12,
+"de": "Hier ist dein Opa."
+},
+{
+"id": 643,
+"k": 8,
+"p": 12,
+"de": "Ich habe jetzt ein Smartphone."
+},
+{
+"id": 644,
+"k": 8,
+"p": 12,
+"de": "Punkt."
+},
+{
+"id": 645,
+"k": 8,
+"p": 13,
+"de": "Du musst nicht schreien."
+},
+{
+"id": 646,
+"k": 8,
+"p": 13,
+"de": "Das Handy hört sehr gut."
+},
+{
+"id": 647,
+"k": 8,
+"p": 14,
+"de": "Besser als ich jedenfalls."
+},
+{
+"id": 648,
+"k": 8,
+"p": 14,
+"de": "Und was steht jetzt da?"
+},
+{
+"id": 649,
+"k": 8,
+"p": 15,
+"de": "liest vor"
+},
+{
+"id": 650,
+"k": 8,
+"p": 15,
+"de": "„Liebe Sonja."
+},
+{
+"id": 651,
+"k": 8,
+"p": 15,
+"de": "Hier ist dein Opa."
+},
+{
+"id": 652,
+"k": 8,
+"p": 15,
+"de": "Ich habe jetzt einen Smoothie."
+},
+{
+"id": 653,
+"k": 8,
+"p": 15,
+"de": "Punkt.“"
+},
+{
+"id": 654,
+"k": 8,
+"p": 16,
+"de": "Siehst du!"
+},
+{
+"id": 655,
+"k": 8,
+"p": 16,
+"de": "Die Maschine korrigiert mich."
+},
+{
+"id": 656,
+"k": 8,
+"p": 16,
+"de": "Und sie liegt falsch!"
+},
+{
+"id": 657,
+"k": 8,
+"p": 17,
+"de": "Jetzt weißt du endlich, wie sich die Leute fühlen, die du korrigierst."
+},
+{
+"id": 658,
+"k": 8,
+"p": 18,
+"de": "Ich liege nie falsch."
+},
+{
+"id": 659,
+"k": 8,
+"p": 18,
+"de": "Fast nie."
+},
+{
+"id": 660,
+"k": 8,
+"p": 18,
+"de": "Na gut, manchmal."
+},
+{
+"id": 661,
+"k": 8,
+"p": 19,
+"de": "Lev zeigte ihm, wie man Text löscht und selbst tippt."
+},
+{
+"id": 662,
+"k": 8,
+"p": 19,
+"de": "Henryk schrieb mit einem Finger, sehr langsam, aber ohne Fehler."
+},
+{
+"id": 663,
+"k": 8,
+"p": 19,
+"de": "Dann drückte er auf „Senden“."
+},
+{
+"id": 664,
+"k": 8,
+"p": 19,
+"de": "Zwei Minuten später machte das Handy „pling“."
+},
+{
+"id": 665,
+"k": 8,
+"p": 20,
+"de": "Was war das?"
+},
+{
+"id": 666,
+"k": 8,
+"p": 20,
+"de": "Ist es kaputt?"
+},
+{
+"id": 667,
+"k": 8,
+"p": 21,
+"de": "Nein, das ist eine Antwort von Zosia."
+},
+{
+"id": 668,
+"k": 8,
+"p": 21,
+"de": "Sie fragt, ob sie dich anrufen darf."
+},
+{
+"id": 669,
+"k": 8,
+"p": 21,
+"de": "Mit Video."
+},
+{
+"id": 670,
+"k": 8,
+"p": 22,
+"de": "Mit Video?"
+},
+{
+"id": 671,
+"k": 8,
+"p": 22,
+"de": "Ich bin nicht rasiert!"
+},
+{
+"id": 672,
+"k": 8,
+"p": 23,
+"de": "vom Tresen"
+},
+{
+"id": 673,
+"k": 8,
+"p": 23,
+"de": "Henryk, sie ist deine Enkelin, nicht die Lokalzeitung."
+},
+{
+"id": 674,
+"k": 8,
+"p": 24,
+"de": "Das Handy klingelte."
+},
+{
+"id": 675,
+"k": 8,
+"p": 24,
+"de": "Lev drückte auf den grünen Knopf, und auf dem Bildschirm erschien eine junge Frau mit roten Haaren."
+},
+{
+"id": 676,
+"k": 8,
+"p": 24,
+"de": "Zosia studierte Architektur in Krakau und saß in einem Zimmer voller Bücher."
+},
+{
+"id": 677,
+"k": 8,
+"p": 25,
+"de": "Opa!"
+},
+{
+"id": 678,
+"k": 8,
+"p": 25,
+"de": "Du hast wirklich ein Smartphone!"
+},
+{
+"id": 679,
+"k": 8,
+"p": 26,
+"de": "Zosia!"
+},
+{
+"id": 680,
+"k": 8,
+"p": 26,
+"de": "Ich sehe dich!"
+},
+{
+"id": 681,
+"k": 8,
+"p": 26,
+"de": "Siehst du mich auch?"
+},
+{
+"id": 682,
+"k": 8,
+"p": 27,
+"de": "Ich sehe vor allem dein Ohr, Opa."
+},
+{
+"id": 683,
+"k": 8,
+"p": 27,
+"de": "Halt das Handy weiter weg."
+},
+{
+"id": 684,
+"k": 8,
+"p": 28,
+"de": "Lev schob Henryks Hand vorsichtig nach vorn."
+},
+{
+"id": 685,
+"k": 8,
+"p": 28,
+"de": "Jetzt sah Zosia das ganze Gesicht – und dahinter das halbe Café, das neugierig winkte."
+},
+{
+"id": 686,
+"k": 8,
+"p": 29,
+"de": "Hallo, Café Komma!"
+},
+{
+"id": 687,
+"k": 8,
+"p": 29,
+"de": "Opa erzählt am Telefon immer von euch."
+},
+{
+"id": 688,
+"k": 8,
+"p": 29,
+"de": "Bist du Lev?"
+},
+{
+"id": 689,
+"k": 8,
+"p": 29,
+"de": "Der mit dem WLAN?"
+},
+{
+"id": 690,
+"k": 8,
+"p": 30,
+"de": "wird rot"
+},
+{
+"id": 691,
+"k": 8,
+"p": 30,
+"de": "Äh … ja."
+},
+{
+"id": 692,
+"k": 8,
+"p": 30,
+"de": "Der mit dem WLAN."
+},
+{
+"id": 693,
+"k": 8,
+"p": 31,
+"de": "Opa, ich habe eine Idee."
+},
+{
+"id": 694,
+"k": 8,
+"p": 31,
+"de": "Wir könnten jeden Abend online Schach spielen."
+},
+{
+"id": 695,
+"k": 8,
+"p": 31,
+"de": "Lev kann dir die App installieren."
+},
+{
+"id": 696,
+"k": 8,
+"p": 32,
+"de": "Online?"
+},
+{
+"id": 697,
+"k": 8,
+"p": 32,
+"de": "Gegen dich?"
+},
+{
+"id": 698,
+"k": 8,
+"p": 32,
+"de": "Du hast als Kind immer verloren."
+},
+{
+"id": 699,
+"k": 8,
+"p": 33,
+"de": "Da war ich sechs."
+},
+{
+"id": 700,
+"k": 8,
+"p": 33,
+"de": "Jetzt bin ich dreiundzwanzig."
+},
+{
+"id": 701,
+"k": 8,
+"p": 33,
+"de": "Hast du Angst?"
+},
+{
+"id": 702,
+"k": 8,
+"p": 34,
+"de": "Angst?"
+},
+{
+"id": 703,
+"k": 8,
+"p": 34,
+"de": "Ein Wójcik hat keine Angst."
+},
+{
+"id": 704,
+"k": 8,
+"p": 34,
+"de": "Lev, die App."
+},
+{
+"id": 705,
+"k": 8,
+"p": 34,
+"de": "Sofort!"
+},
+{
+"id": 706,
+"k": 8,
+"p": 35,
+"de": "An diesem Abend saß Henryk bis neun am Fenstertisch."
+},
+{
+"id": 707,
+"k": 8,
+"p": 35,
+"de": "Sabine musste dreimal das Licht aus- und wieder anschalten, bis er endlich nach Hause ging."
+},
+{
+"id": 708,
+"k": 8,
+"p": 36,
+"de": "Und?"
+},
+{
+"id": 709,
+"k": 8,
+"p": 36,
+"de": "Wer hat gewonnen?"
+},
+{
+"id": 710,
+"k": 8,
+"p": 37,
+"de": "Zwei zu eins für Zosia."
+},
+{
+"id": 711,
+"k": 8,
+"p": 37,
+"de": "Aber morgen trainiere ich."
+},
+{
+"id": 712,
+"k": 8,
+"p": 37,
+"de": "Lev, wie macht man das Handy leise?"
+},
+{
+"id": 713,
+"k": 8,
+"p": 37,
+"de": "Sonst macht es die ganze Nacht „pling“."
+},
+{
+"id": 714,
+"k": 8,
+"p": 38,
+"de": "Warum denn die ganze Nacht?"
+},
+{
+"id": 715,
+"k": 8,
+"p": 39,
+"de": "Zosia hat mir schon vier Herzen geschickt."
+},
+{
+"id": 716,
+"k": 8,
+"p": 39,
+"de": "Und ich habe ihr diese kleinen gelben Gesichter zurückgeschickt."
+},
+{
+"id": 717,
+"k": 8,
+"p": 39,
+"de": "Zweiundvierzig Stück."
+},
+{
+"id": 718,
+"k": 9,
+"p": 0,
+"de": "Donnerstag, halb acht."
+},
+{
+"id": 719,
+"k": 9,
+"p": 0,
+"de": "Der Sprachtreff war eigentlich vorbei, aber niemand ging nach Hause."
+},
+{
+"id": 720,
+"k": 9,
+"p": 0,
+"de": "Auf dem großen Tisch lag ein riesiges Blatt Papier."
+},
+{
+"id": 721,
+"k": 9,
+"p": 0,
+"de": "Oben hatte Mariam geschrieben: „Straßenfest Rabenstraße – Ideen“."
+},
+{
+"id": 722,
+"k": 9,
+"p": 1,
+"de": "Also: Im Juni feiern wir ein Fest für die ganze Straße."
+},
+{
+"id": 723,
+"k": 9,
+"p": 1,
+"de": "Jeder darf Vorschläge machen."
+},
+{
+"id": 724,
+"k": 9,
+"p": 1,
+"de": "Aber bitte einer nach dem anderen."
+},
+{
+"id": 725,
+"k": 9,
+"p": 2,
+"de": "Wie im Morgenkreis!"
+},
+{
+"id": 726,
+"k": 9,
+"p": 2,
+"de": "Brauchen wir einen Redestein?"
+},
+{
+"id": 727,
+"k": 9,
+"p": 3,
+"de": "Gute Idee, Luka."
+},
+{
+"id": 728,
+"k": 9,
+"p": 3,
+"de": "Hier ist eine Kaffeetasse."
+},
+{
+"id": 729,
+"k": 9,
+"p": 3,
+"de": "Wer die Tasse hat, darf sprechen."
+},
+{
+"id": 730,
+"k": 9,
+"p": 4,
+"de": "nimmt die Tasse"
+},
+{
+"id": 731,
+"k": 9,
+"p": 4,
+"de": "Ich schlage ein Schachturnier vor."
+},
+{
+"id": 732,
+"k": 9,
+"p": 4,
+"de": "Zwanzig Bretter auf der Straße."
+},
+{
+"id": 733,
+"k": 9,
+"p": 4,
+"de": "Ruhig, intelligent, elegant."
+},
+{
+"id": 734,
+"k": 9,
+"p": 5,
+"de": "Und Musik!"
+},
+{
+"id": 735,
+"k": 9,
+"p": 5,
+"de": "Ich könnte auflegen."
+},
+{
+"id": 736,
+"k": 9,
+"p": 5,
+"de": "Ich habe zwei große Boxen."
+},
+{
+"id": 737,
+"k": 9,
+"p": 6,
+"de": "Musik und Schach?"
+},
+{
+"id": 738,
+"k": 9,
+"p": 6,
+"de": "Unmöglich."
+},
+{
+"id": 739,
+"k": 9,
+"p": 6,
+"de": "Beim Schach braucht man Ruhe."
+},
+{
+"id": 740,
+"k": 9,
+"p": 7,
+"de": "Nils, du hast die Tasse nicht."
+},
+{
+"id": 741,
+"k": 9,
+"p": 8,
+"de": "Oh, Entschuldigung."
+},
+{
+"id": 742,
+"k": 9,
+"p": 8,
+"de": "Darf ich die Tasse haben? …"
+},
+{
+"id": 743,
+"k": 9,
+"p": 8,
+"de": "Danke."
+},
+{
+"id": 744,
+"k": 9,
+"p": 8,
+"de": "Ich meine ja nur: vielleicht nicht gleichzeitig?"
+},
+{
+"id": 745,
+"k": 9,
+"p": 9,
+"de": "greift nach der Tasse"
+},
+{
+"id": 746,
+"k": 9,
+"p": 9,
+"de": "Ich will eine Hüpfburg!"
+},
+{
+"id": 747,
+"k": 9,
+"p": 9,
+"de": "Eine riesige!"
+},
+{
+"id": 748,
+"k": 9,
+"p": 9,
+"de": "Wie ein Dinosaurier!"
+},
+{
+"id": 749,
+"k": 9,
+"p": 10,
+"de": "Luka, eine Hüpfburg kostet Geld."
+},
+{
+"id": 750,
+"k": 9,
+"p": 10,
+"de": "Viel Geld."
+},
+{
+"id": 751,
+"k": 9,
+"p": 11,
+"de": "Wie viel?"
+},
+{
+"id": 752,
+"k": 9,
+"p": 11,
+"de": "Hundert Kastanien?"
+},
+{
+"id": 753,
+"k": 9,
+"p": 12,
+"de": "Ich kann grillen. Ćevapi für die ganze Straße."
+},
+{
+"id": 754,
+"k": 9,
+"p": 13,
+"de": "Und bitte auch etwas Vegetarisches!"
+},
+{
+"id": 755,
+"k": 9,
+"p": 13,
+"de": "Ich mache Jollof-Reis."
+},
+{
+"id": 756,
+"k": 9,
+"p": 13,
+"de": "Endlich brauche ich mein Rezept."
+},
+{
+"id": 757,
+"k": 9,
+"p": 14,
+"de": "Und ich mache Eiskaffee."
+},
+{
+"id": 758,
+"k": 9,
+"p": 14,
+"de": "Mit Bertha."
+},
+{
+"id": 759,
+"k": 9,
+"p": 15,
+"de": "Bertha bleibt drinnen."
+},
+{
+"id": 760,
+"k": 9,
+"p": 15,
+"de": "Sie verträgt keine Sonne."
+},
+{
+"id": 761,
+"k": 9,
+"p": 16,
+"de": "Nach einer halben Stunde war das Papier voll: Schach, Musik, Grill, Jollof-Reis, Eiskaffee, Hüpfburg, Flohmarkt, Kinderschminken."
+},
+{
+"id": 762,
+"k": 9,
+"p": 16,
+"de": "Lev fotografierte alles mit dem Handy."
+},
+{
+"id": 763,
+"k": 9,
+"p": 17,
+"de": "Wunderbar."
+},
+{
+"id": 764,
+"k": 9,
+"p": 17,
+"de": "Jetzt kommt der schwierige Teil."
+},
+{
+"id": 765,
+"k": 9,
+"p": 17,
+"de": "Wir können nicht alles machen."
+},
+{
+"id": 766,
+"k": 9,
+"p": 17,
+"de": "Wir brauchen Kompromisse."
+},
+{
+"id": 767,
+"k": 9,
+"p": 17,
+"de": "Erstens: Schach und Musik."
+},
+{
+"id": 768,
+"k": 9,
+"p": 18,
+"de": "Ich bleibe dabei: Schach braucht Ruhe."
+},
+{
+"id": 769,
+"k": 9,
+"p": 19,
+"de": "Und ein Fest braucht Musik."
+},
+{
+"id": 770,
+"k": 9,
+"p": 20,
+"de": "leise"
+},
+{
+"id": 771,
+"k": 9,
+"p": 20,
+"de": "Was wäre, wenn wir den Tag teilen?"
+},
+{
+"id": 772,
+"k": 9,
+"p": 21,
+"de": "Alle schauten Lev an."
+},
+{
+"id": 773,
+"k": 9,
+"p": 21,
+"de": "Er wurde rot, aber er sprach weiter."
+},
+{
+"id": 774,
+"k": 9,
+"p": 22,
+"de": "Von zehn bis eins spielen wir Schach."
+},
+{
+"id": 775,
+"k": 9,
+"p": 22,
+"de": "Ab drei legt Nils Musik auf."
+},
+{
+"id": 776,
+"k": 9,
+"p": 22,
+"de": "Dazwischen essen alle zusammen."
+},
+{
+"id": 777,
+"k": 9,
+"p": 23,
+"de": "Hm."
+},
+{
+"id": 778,
+"k": 9,
+"p": 23,
+"de": "Der Junge denkt logisch."
+},
+{
+"id": 779,
+"k": 9,
+"p": 23,
+"de": "Wie ein Schachspieler."
+},
+{
+"id": 780,
+"k": 9,
+"p": 23,
+"de": "Einverstanden."
+},
+{
+"id": 781,
+"k": 9,
+"p": 24,
+"de": "Einverstanden."
+},
+{
+"id": 782,
+"k": 9,
+"p": 24,
+"de": "Und um zehn Uhr abends ist Schluss."
+},
+{
+"id": 783,
+"k": 9,
+"p": 24,
+"de": "Das habe ich inzwischen gelernt."
+},
+{
+"id": 784,
+"k": 9,
+"p": 25,
+"de": "lacht"
+},
+{
+"id": 785,
+"k": 9,
+"p": 25,
+"de": "Und das hast du sehr gut gelernt."
+},
+{
+"id": 786,
+"k": 9,
+"p": 26,
+"de": "Zweitens: die Hüpfburg."
+},
+{
+"id": 787,
+"k": 9,
+"p": 27,
+"de": "Ich habe schon nachgesehen."
+},
+{
+"id": 788,
+"k": 9,
+"p": 27,
+"de": "Eine Hüpfburg für einen Tag zu mieten ist sehr teuer."
+},
+{
+"id": 789,
+"k": 9,
+"p": 27,
+"de": "Dafür reicht unser Geld nicht."
+},
+{
+"id": 790,
+"k": 9,
+"p": 28,
+"de": "Wie wäre es mit Spielen, die nichts kosten?"
+},
+{
+"id": 791,
+"k": 9,
+"p": 28,
+"de": "Sackhüpfen, Eierlaufen, mit Kreide auf die Straße malen."
+},
+{
+"id": 792,
+"k": 9,
+"p": 28,
+"de": "In Lagos haben wir als Kinder den ganzen Tag ohne Geld gespielt."
+},
+{
+"id": 793,
+"k": 9,
+"p": 29,
+"de": "Auch mit Dinosauriern?"
+},
+{
+"id": 794,
+"k": 9,
+"p": 30,
+"de": "Du darfst einen Dinosaurier auf die Straße malen."
+},
+{
+"id": 795,
+"k": 9,
+"p": 30,
+"de": "So groß, wie du willst."
+},
+{
+"id": 796,
+"k": 9,
+"p": 31,
+"de": "So groß wie die ganze Straße?"
+},
+{
+"id": 797,
+"k": 9,
+"p": 32,
+"de": "Fast."
+},
+{
+"id": 798,
+"k": 9,
+"p": 32,
+"de": "Abgemacht?"
+},
+{
+"id": 799,
+"k": 9,
+"p": 33,
+"de": "Abgemacht!"
+},
+{
+"id": 800,
+"k": 9,
+"p": 34,
+"de": "Drittens: Wann feiern wir?"
+},
+{
+"id": 801,
+"k": 9,
+"p": 34,
+"de": "Wie wäre es mit dem zweiten Samstag im Juni?"
+},
+{
+"id": 802,
+"k": 9,
+"p": 35,
+"de": "Da bin ich mit dem LKW in Italien."
+},
+{
+"id": 803,
+"k": 9,
+"p": 36,
+"de": "Und am dritten Samstag?"
+},
+{
+"id": 804,
+"k": 9,
+"p": 37,
+"de": "Da besucht mich Zosia aus Krakau."
+},
+{
+"id": 805,
+"k": 9,
+"p": 38,
+"de": "Perfekt!"
+},
+{
+"id": 806,
+"k": 9,
+"p": 38,
+"de": "Dann spielt sie beim Turnier mit."
+},
+{
+"id": 807,
+"k": 9,
+"p": 38,
+"de": "Live, nicht online."
+},
+{
+"id": 808,
+"k": 9,
+"p": 39,
+"de": "Dann verliere ich vor der ganzen Straße."
+},
+{
+"id": 809,
+"k": 9,
+"p": 39,
+"de": "Na gut."
+},
+{
+"id": 810,
+"k": 9,
+"p": 39,
+"de": "Der dritte Samstag."
+},
+{
+"id": 811,
+"k": 9,
+"p": 40,
+"de": "Noch etwas Wichtiges: Wir dürfen nicht einfach die Straße zumachen."
+},
+{
+"id": 812,
+"k": 9,
+"p": 40,
+"de": "Für ein Straßenfest brauchen wir eine Genehmigung von der Stadt."
+},
+{
+"id": 813,
+"k": 9,
+"p": 40,
+"de": "Das kann einige Wochen dauern."
+},
+{
+"id": 814,
+"k": 9,
+"p": 40,
+"de": "Deshalb stelle ich den Antrag gleich morgen."
+},
+{
+"id": 815,
+"k": 9,
+"p": 41,
+"de": "Siehst du!"
+},
+{
+"id": 816,
+"k": 9,
+"p": 41,
+"de": "Ohne Papier geht in Deutschland nichts."
+},
+{
+"id": 817,
+"k": 9,
+"p": 41,
+"de": "Nicht einmal Sackhüpfen."
+},
+{
+"id": 818,
+"k": 9,
+"p": 42,
+"de": "Lev, könntest du ein Plakat machen?"
+},
+{
+"id": 819,
+"k": 9,
+"p": 43,
+"de": "Klar."
+},
+{
+"id": 820,
+"k": 9,
+"p": 43,
+"de": "Mit QR-Code."
+},
+{
+"id": 821,
+"k": 9,
+"p": 44,
+"de": "Mit was?"
+},
+{
+"id": 822,
+"k": 9,
+"p": 45,
+"de": "Das erkläre ich dir am Mittwoch."
+},
+{
+"id": 823,
+"k": 9,
+"p": 45,
+"de": "Mit deinem Smartphone."
+},
+{
+"id": 824,
+"k": 9,
+"p": 46,
+"de": "Zum Schluss schrieb Mariam mit großen Buchstaben quer über das Papier: „Ein Fest für alle – mit Komma, ohne Punkt.“"
+},
+{
+"id": 825,
+"k": 10,
+"p": 0,
+"de": "Samstag, halb acht."
+},
+{
+"id": 826,
+"k": 10,
+"p": 0,
+"de": "Das Café Komma machte eigentlich erst um neun auf, aber heute brannte schon Licht."
+},
+{
+"id": 827,
+"k": 10,
+"p": 0,
+"de": "Ana saß am großen Tisch und hielt eine Tasse Tee mit beiden Händen."
+},
+{
+"id": 828,
+"k": 10,
+"p": 1,
+"de": "Du hast seit zehn Minuten nichts getrunken."
+},
+{
+"id": 829,
+"k": 10,
+"p": 1,
+"de": "Der Tee ist kalt."
+},
+{
+"id": 830,
+"k": 10,
+"p": 2,
+"de": "Ich kann nichts trinken."
+},
+{
+"id": 831,
+"k": 10,
+"p": 2,
+"de": "Ich kann nichts essen."
+},
+{
+"id": 832,
+"k": 10,
+"p": 2,
+"de": "Um neun beginnt der Deutsch-Test, und ich habe alles vergessen."
+},
+{
+"id": 833,
+"k": 10,
+"p": 2,
+"de": "Alles!"
+},
+{
+"id": 834,
+"k": 10,
+"p": 2,
+"de": "Wie heißt „der, die, das“ auf Deutsch?"
+},
+{
+"id": 835,
+"k": 10,
+"p": 3,
+"de": "„Der, die, das.“"
+},
+{
+"id": 836,
+"k": 10,
+"p": 4,
+"de": "Siehst du?"
+},
+{
+"id": 837,
+"k": 10,
+"p": 4,
+"de": "Ich bin verloren."
+},
+{
+"id": 838,
+"k": 10,
+"p": 5,
+"de": "Die Tür ging auf."
+},
+{
+"id": 839,
+"k": 10,
+"p": 5,
+"de": "Mariam, Joy und Henryk kamen herein."
+},
+{
+"id": 840,
+"k": 10,
+"p": 5,
+"de": "Joy trug ihren gelben Schal wie eine Fahne."
+},
+{
+"id": 841,
+"k": 10,
+"p": 6,
+"de": "Guten Morgen, Prüfungsheldin!"
+},
+{
+"id": 842,
+"k": 10,
+"p": 6,
+"de": "Wir sind dein Fanclub."
+},
+{
+"id": 843,
+"k": 10,
+"p": 7,
+"de": "Ana, das ist ganz normale Prüfungsangst."
+},
+{
+"id": 844,
+"k": 10,
+"p": 7,
+"de": "Du hast monatelang geübt."
+},
+{
+"id": 845,
+"k": 10,
+"p": 7,
+"de": "Du hast Briefe geschrieben, Hörtexte gehört und jeden Donnerstag gesprochen."
+},
+{
+"id": 846,
+"k": 10,
+"p": 7,
+"de": "Das Wissen ist noch da."
+},
+{
+"id": 847,
+"k": 10,
+"p": 7,
+"de": "Es versteckt sich nur hinter der Aufregung."
+},
+{
+"id": 848,
+"k": 10,
+"p": 8,
+"de": "Und wenn ich im mündlichen Teil nichts sage?"
+},
+{
+"id": 849,
+"k": 10,
+"p": 8,
+"de": "Wenn mein Kopf ganz leer ist?"
+},
+{
+"id": 850,
+"k": 10,
+"p": 9,
+"de": "Dann sagst du genau das: „Einen Moment bitte, ich muss kurz nachdenken.“"
+},
+{
+"id": 851,
+"k": 10,
+"p": 9,
+"de": "Das ist erlaubt."
+},
+{
+"id": 852,
+"k": 10,
+"p": 9,
+"de": "Die Prüfenden sind keine Monster."
+},
+{
+"id": 853,
+"k": 10,
+"p": 10,
+"de": "Ana, ich drücke dir die Finger!"
+},
+{
+"id": 854,
+"k": 10,
+"p": 11,
+"de": "Henryk, auf Deutsch sagt man: Ich drücke dir die Daumen."
+},
+{
+"id": 855,
+"k": 10,
+"p": 12,
+"de": "Finger, Daumen – der Daumen ist auch ein Finger."
+},
+{
+"id": 856,
+"k": 10,
+"p": 12,
+"de": "Ich habe also recht."
+},
+{
+"id": 857,
+"k": 10,
+"p": 13,
+"de": "schreibt ins Heft"
+},
+{
+"id": 858,
+"k": 10,
+"p": 13,
+"de": "Den Satz nehme ich."
+},
+{
+"id": 859,
+"k": 10,
+"p": 13,
+"de": "„Der Daumen ist auch ein Finger.“"
+},
+{
+"id": 860,
+"k": 10,
+"p": 13,
+"de": "Ein Sprichwort von Henryk Wójcik."
+},
+{
+"id": 861,
+"k": 10,
+"p": 14,
+"de": "Und ein Tipp vom Ingenieur: Wenn dein Kopf überhitzt, dreimal tief atmen."
+},
+{
+"id": 862,
+"k": 10,
+"p": 14,
+"de": "Dann läuft der Motor wieder."
+},
+{
+"id": 863,
+"k": 10,
+"p": 15,
+"de": "Um zwanzig vor neun stand Ana auf."
+},
+{
+"id": 864,
+"k": 10,
+"p": 15,
+"de": "In ihrer Jackentasche lag ein kleiner, glatter Stein."
+},
+{
+"id": 865,
+"k": 10,
+"p": 15,
+"de": "Luka hatte ihn ihr am Morgen gegeben."
+},
+{
+"id": 866,
+"k": 10,
+"p": 16,
+"de": "Er hat gesagt: „Mama, das ist ein Redestein."
+},
+{
+"id": 867,
+"k": 10,
+"p": 16,
+"de": "Mit dem Stein darfst du sprechen.“"
+},
+{
+"id": 868,
+"k": 10,
+"p": 17,
+"de": "Dann hast du ja alles, was du brauchst."
+},
+{
+"id": 869,
+"k": 10,
+"p": 17,
+"de": "Los!"
+},
+{
+"id": 870,
+"k": 10,
+"p": 18,
+"de": "Sechs Wochen später, Donnerstag, Sprachtreff."
+},
+{
+"id": 871,
+"k": 10,
+"p": 18,
+"de": "Ana kam zu spät – und Ana kam nie zu spät."
+},
+{
+"id": 872,
+"k": 10,
+"p": 18,
+"de": "In der Hand hielt sie einen großen weißen Umschlag."
+},
+{
+"id": 873,
+"k": 10,
+"p": 19,
+"de": "Er ist heute gekommen."
+},
+{
+"id": 874,
+"k": 10,
+"p": 19,
+"de": "Allein konnte ich ihn nicht aufmachen."
+},
+{
+"id": 875,
+"k": 10,
+"p": 19,
+"de": "Bitte seid ganz still."
+},
+{
+"id": 876,
+"k": 10,
+"p": 20,
+"de": "Sogar Bertha war still."
+},
+{
+"id": 877,
+"k": 10,
+"p": 20,
+"de": "Ana öffnete den Umschlag, las und las noch einmal."
+},
+{
+"id": 878,
+"k": 10,
+"p": 21,
+"de": "Mama, warum sagst du nichts?"
+},
+{
+"id": 879,
+"k": 10,
+"p": 21,
+"de": "Du hast doch den Stein."
+},
+{
+"id": 880,
+"k": 10,
+"p": 22,
+"de": "leise"
+},
+{
+"id": 881,
+"k": 10,
+"p": 22,
+"de": "B1."
+},
+{
+"id": 882,
+"k": 10,
+"p": 22,
+"de": "Ich habe B1."
+},
+{
+"id": 883,
+"k": 10,
+"p": 22,
+"de": "Ich habe bestanden."
+},
+{
+"id": 884,
+"k": 10,
+"p": 23,
+"de": "Dann sprang Joy auf, Marko hob Luka hoch, Henryk klatschte, und Bertha zischte so laut, dass alle lachen mussten."
+},
+{
+"id": 885,
+"k": 10,
+"p": 24,
+"de": "Das muss gefeiert werden."
+},
+{
+"id": 886,
+"k": 10,
+"p": 24,
+"de": "Heute gibt es Kuchen auf Kosten des Hauses."
+},
+{
+"id": 887,
+"k": 10,
+"p": 25,
+"de": "Auf wessen Kosten?"
+},
+{
+"id": 888,
+"k": 10,
+"p": 26,
+"de": "Auf Kosten von …"
+},
+{
+"id": 889,
+"k": 10,
+"p": 26,
+"de": "Bertha."
+},
+{
+"id": 890,
+"k": 10,
+"p": 27,
+"de": "Sabine holte den Apfelkuchen, und Ana erzählte: vom Brief, den sie schreiben musste, und von ihrer Prüfungspartnerin, mit der sie etwas planen sollte."
+},
+{
+"id": 891,
+"k": 10,
+"p": 28,
+"de": "Und weißt du, was ich gemacht habe?"
+},
+{
+"id": 892,
+"k": 10,
+"p": 28,
+"de": "Ich habe einen Vorschlag gemacht und gefragt: „Was hältst du davon?“"
+},
+{
+"id": 893,
+"k": 10,
+"p": 28,
+"de": "Genau wie beim Straßenfest."
+},
+{
+"id": 894,
+"k": 10,
+"p": 29,
+"de": "Herzlichen Glückwunsch zur bestandenen Prüfung, Ana!"
+},
+{
+"id": 895,
+"k": 10,
+"p": 29,
+"de": "Siehst du: Das Leben ist die beste Prüfungsvorbereitung."
+},
+{
+"id": 896,
+"k": 10,
+"p": 30,
+"de": "Und Lev hat heute auch etwas geschafft."
+},
+{
+"id": 897,
+"k": 10,
+"p": 30,
+"de": "Erzähl, Lev!"
+},
+{
+"id": 898,
+"k": 10,
+"p": 31,
+"de": "Ich habe in der Berufsschule ein Referat gehalten."
+},
+{
+"id": 899,
+"k": 10,
+"p": 31,
+"de": "Vor fünfundzwanzig Leuten."
+},
+{
+"id": 900,
+"k": 10,
+"p": 31,
+"de": "In der Mitte war mein Kopf leer."
+},
+{
+"id": 901,
+"k": 10,
+"p": 31,
+"de": "Da habe ich gesagt: „Einen Moment bitte, ich muss kurz nachdenken.“"
+},
+{
+"id": 902,
+"k": 10,
+"p": 31,
+"de": "Und dann ging es weiter."
+},
+{
+"id": 903,
+"k": 10,
+"p": 32,
+"de": "Mama, bist du jetzt fertig mit Deutsch?"
+},
+{
+"id": 904,
+"k": 10,
+"p": 33,
+"de": "Nein, mein Schatz."
+},
+{
+"id": 905,
+"k": 10,
+"p": 33,
+"de": "Mit Deutsch ist man nie fertig."
+},
+{
+"id": 906,
+"k": 10,
+"p": 33,
+"de": "Vielleicht mache ich nächstes Jahr B2."
+},
+{
+"id": 907,
+"k": 10,
+"p": 34,
+"de": "Warum?"
+},
+{
+"id": 908,
+"k": 10,
+"p": 35,
+"de": "Weil ich dann in der Praxis mehr Verantwortung übernehmen kann."
+},
+{
+"id": 909,
+"k": 10,
+"p": 35,
+"de": "Und weil es mir Spaß macht."
+},
+{
+"id": 910,
+"k": 10,
+"p": 36,
+"de": "Am Ende des Abends nahm Sabine die Kreide und schrieb einen neuen Spruch des Tages an die Tafel: „Ana: B1."
+},
+{
+"id": 911,
+"k": 10,
+"p": 36,
+"de": "Kein Punkt – ein Komma."
+},
+{
+"id": 912,
+"k": 10,
+"p": 36,
+"de": "Es geht weiter.“"
+}
+]

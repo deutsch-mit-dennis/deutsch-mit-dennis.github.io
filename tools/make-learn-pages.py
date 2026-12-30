@@ -344,7 +344,7 @@ def books_html(sid):
     bs = [_book(p + SET_BOOKS[sid]) for p in ("", "ck-", "fb-")] if sid in SET_BOOKS else []
     if not bs:
         return ""
-    return (f'<p>Ganze Geschichten zum Lesen ({e(bs[0]["level"])}), mit Übungen, Lösungen und PDF: '
+    return (f'<p>Ganze Geschichten zum Lesen ({e(bs[0]["level"])}){", online mit Übersetzung zum Antippen" if sid != "beruf" else ""}, mit Übungen, Lösungen und PDF: '
             + " · ".join(f'<a href="/lesen/buch/{b["id"]}/">{e(b["title"])}</a>' for b in bs) + "</p>\n")
 # hand-written title/description/teaches where the generic pattern misses how people search (2026-12-09)
 G_SEO = {

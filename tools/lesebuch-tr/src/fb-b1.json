@@ -1,0 +1,4712 @@
+[
+{
+"id": 0,
+"k": 1,
+"p": 0,
+"de": "Am Hauptbahnhof Lauterfurt gab es neun Gleise, aber von Gleis 9 fuhr seit vielen Jahren kein Zug mehr."
+},
+{
+"id": 1,
+"k": 1,
+"p": 0,
+"de": "Ganz am Ende des Bahnsteigs stand ein kleines Haus aus Backstein mit einer grünen Tür: das Fundbüro."
+},
+{
+"id": 2,
+"k": 1,
+"p": 0,
+"de": "Hier arbeitete Olga Baranowa mit ihrem Team."
+},
+{
+"id": 3,
+"k": 1,
+"p": 1,
+"de": "An einem Donnerstag im September kam ein Mann herein."
+},
+{
+"id": 4,
+"k": 1,
+"p": 1,
+"de": "Er hatte Holzstaub auf den Schuhen und war außer Atem."
+},
+{
+"id": 5,
+"k": 1,
+"p": 2,
+"de": "Guten Tag, Zeller ist mein Name."
+},
+{
+"id": 6,
+"k": 1,
+"p": 2,
+"de": "Ich habe drei Leute nach dem Weg gefragt."
+},
+{
+"id": 7,
+"k": 1,
+"p": 2,
+"de": "Alle haben gesagt: „Folgen Sie dem Gleis, auf dem nichts fährt.“"
+},
+{
+"id": 8,
+"k": 1,
+"p": 3,
+"de": "Das stimmt leider."
+},
+{
+"id": 9,
+"k": 1,
+"p": 3,
+"de": "Was suchen Sie denn?"
+},
+{
+"id": 10,
+"k": 1,
+"p": 4,
+"de": "Meinen Wollmantel."
+},
+{
+"id": 11,
+"k": 1,
+"p": 4,
+"de": "Grau, bis zum Knie."
+},
+{
+"id": 12,
+"k": 1,
+"p": 4,
+"de": "Ich habe ihn am Dienstagabend in der S-Bahn liegen lassen."
+},
+{
+"id": 13,
+"k": 1,
+"p": 5,
+"de": "Könnten Sie ihn bitte genauer beschreiben?"
+},
+{
+"id": 14,
+"k": 1,
+"p": 5,
+"de": "Das ist unsere Hausregel: erst beschreiben, dann sehen."
+},
+{
+"id": 15,
+"k": 1,
+"p": 6,
+"de": "Gern."
+},
+{
+"id": 16,
+"k": 1,
+"p": 6,
+"de": "Der zweite Knopf von oben fehlt."
+},
+{
+"id": 17,
+"k": 1,
+"p": 6,
+"de": "Und links im Futter ist ein Loch."
+},
+{
+"id": 18,
+"k": 1,
+"p": 6,
+"de": "Ich bin Schreiner, ich bleibe überall hängen."
+},
+{
+"id": 19,
+"k": 1,
+"p": 7,
+"de": "Herr Tillmann, der früher Zugbegleiter gewesen war, verglich jedes Wort mit seinem Zettel."
+},
+{
+"id": 20,
+"k": 1,
+"p": 8,
+"de": "Nummer: 0914"
+},
+{
+"id": 21,
+"k": 1,
+"p": 8,
+"de": "Gegenstand: Wollmantel, grau"
+},
+{
+"id": 22,
+"k": 1,
+"p": 8,
+"de": "Gefunden: Dienstag, 9. September, 22.40 Uhr, S-Bahn nach Seefeld"
+},
+{
+"id": 23,
+"k": 1,
+"p": 8,
+"de": "Besonderes: ein Knopf fehlt, Loch im Futter"
+},
+{
+"id": 24,
+"k": 1,
+"p": 8,
+"de": "Inhalt: Handschuhe, Flyer der Tanzschule „Takt“, ein Ring"
+},
+{
+"id": 25,
+"k": 1,
+"p": 8,
+"de": "Angenommen von: Tillmann"
+},
+{
+"id": 26,
+"k": 1,
+"p": 9,
+"de": "Das passt genau."
+},
+{
+"id": 27,
+"k": 1,
+"p": 9,
+"de": "Und was war in den Taschen?"
+},
+{
+"id": 28,
+"k": 1,
+"p": 10,
+"de": "Meine Handschuhe und ein Flyer von der Tanzschule."
+},
+{
+"id": 29,
+"k": 1,
+"p": 10,
+"de": "Ich war am Dienstag zum ersten Mal dort."
+},
+{
+"id": 30,
+"k": 1,
+"p": 10,
+"de": "Mein Mantel hing den ganzen Abend in der Garderobe, zwischen dreißig anderen."
+},
+{
+"id": 31,
+"k": 1,
+"p": 11,
+"de": "Sonst nichts?"
+},
+{
+"id": 32,
+"k": 1,
+"p": 12,
+"de": "Nein."
+},
+{
+"id": 33,
+"k": 1,
+"p": 12,
+"de": "Warum fragen Sie?"
+},
+{
+"id": 34,
+"k": 1,
+"p": 13,
+"de": "Imani, die neben ihrem Studium im Fundbüro arbeitete, holte eine kleine Schachtel."
+},
+{
+"id": 35,
+"k": 1,
+"p": 13,
+"de": "Darin lag ein schmaler silberner Ring."
+},
+{
+"id": 36,
+"k": 1,
+"p": 14,
+"de": "Der hat in der kleinen Innentasche gesteckt."
+},
+{
+"id": 37,
+"k": 1,
+"p": 15,
+"de": "Innentasche?"
+},
+{
+"id": 38,
+"k": 1,
+"p": 15,
+"de": "Ich habe den Mantel seit acht Jahren."
+},
+{
+"id": 39,
+"k": 1,
+"p": 15,
+"de": "Da gibt es keine Innentasche!"
+},
+{
+"id": 40,
+"k": 1,
+"p": 16,
+"de": "zeigt sie ihm"
+},
+{
+"id": 41,
+"k": 1,
+"p": 16,
+"de": "Doch."
+},
+{
+"id": 42,
+"k": 1,
+"p": 16,
+"de": "Hier, gut versteckt."
+},
+{
+"id": 43,
+"k": 1,
+"p": 17,
+"de": "Vielleicht war der Ring ein Geschenk, und Sie haben es vergessen?"
+},
+{
+"id": 44,
+"k": 1,
+"p": 18,
+"de": "So etwas vergisst man nicht."
+},
+{
+"id": 45,
+"k": 1,
+"p": 19,
+"de": "Er probierte den Ring an, aber der passte nicht einmal auf seinen kleinen Finger."
+},
+{
+"id": 46,
+"k": 1,
+"p": 19,
+"de": "Olga hielt ihn ins Licht."
+},
+{
+"id": 47,
+"k": 1,
+"p": 19,
+"de": "Innen standen winzige Buchstaben."
+},
+{
+"id": 48,
+"k": 1,
+"p": 20,
+"de": "Gravur innen: L., ja?"
+},
+{
+"id": 49,
+"k": 1,
+"p": 20,
+"de": "9.9. – S."
+},
+{
+"id": 50,
+"k": 1,
+"p": 21,
+"de": "Wie heißen Sie mit Vornamen, Herr Zeller?"
+},
+{
+"id": 51,
+"k": 1,
+"p": 22,
+"de": "Rudi."
+},
+{
+"id": 52,
+"k": 1,
+"p": 22,
+"de": "Und ich lebe allein, ohne L. und ohne S."
+},
+{
+"id": 53,
+"k": 1,
+"p": 22,
+"de": "Nur mit einem Vogel."
+},
+{
+"id": 54,
+"k": 1,
+"p": 23,
+"de": "Frau Wekesa, haben Sie den Ring vielleicht beim Prüfen verloren?"
+},
+{
+"id": 55,
+"k": 1,
+"p": 24,
+"de": "Wir haben den Mantel zu zweit geprüft, Herr Tillmann, Sie und ich."
+},
+{
+"id": 56,
+"k": 1,
+"p": 24,
+"de": "Der Ring war schon da."
+},
+{
+"id": 57,
+"k": 1,
+"p": 24,
+"de": "Und ich trage nur Ohrringe."
+},
+{
+"id": 58,
+"k": 1,
+"p": 25,
+"de": "„Dinge lügen nicht“, sagte Olga."
+},
+{
+"id": 59,
+"k": 1,
+"p": 25,
+"de": "„Sie reden nur leise.“"
+},
+{
+"id": 60,
+"k": 1,
+"p": 25,
+"de": "Dann strich sie langsam über die kleine Tasche, die der Besitzer acht Jahre lang nicht bemerkt hatte."
+},
+{
+"id": 61,
+"k": 1,
+"p": 26,
+"de": "Ich glaube, in der Garderobe hing noch ein grauer Mantel."
+},
+{
+"id": 62,
+"k": 1,
+"p": 26,
+"de": "Jemand wollte den Ring heimlich in diese Tasche stecken."
+},
+{
+"id": 63,
+"k": 1,
+"p": 26,
+"de": "Aber er hat Ihren Mantel erwischt."
+},
+{
+"id": 64,
+"k": 1,
+"p": 27,
+"de": "Dann wartet S. jetzt auf eine Antwort."
+},
+{
+"id": 65,
+"k": 1,
+"p": 27,
+"de": "Und L. kennt die Frage gar nicht."
+},
+{
+"id": 66,
+"k": 1,
+"p": 28,
+"de": "Das ist ja furchtbar!"
+},
+{
+"id": 67,
+"k": 1,
+"p": 29,
+"de": "Herr Zeller unterschrieb, zahlte fünf Euro Gebühr und bekam seinen Mantel."
+},
+{
+"id": 68,
+"k": 1,
+"p": 29,
+"de": "Der Ring blieb da und bekam eine eigene Nummer."
+},
+{
+"id": 69,
+"k": 1,
+"p": 29,
+"de": "Auf dem Aushang stand nur: „Ring, Metall, mit Gravur“."
+},
+{
+"id": 70,
+"k": 1,
+"p": 29,
+"de": "Mehr wollte Olga nicht verraten."
+},
+{
+"id": 71,
+"k": 1,
+"p": 30,
+"de": "an der Tür"
+},
+{
+"id": 72,
+"k": 1,
+"p": 30,
+"de": "Schade."
+},
+{
+"id": 73,
+"k": 1,
+"p": 30,
+"de": "Es hätte mir gefallen, wenn mich jemand gefragt hätte."
+},
+{
+"id": 74,
+"k": 1,
+"p": 30,
+"de": "Darf ich ab und zu vorbeikommen und hören, ob es Neues gibt?"
+},
+{
+"id": 75,
+"k": 1,
+"p": 31,
+"de": "Sehr gern."
+},
+{
+"id": 76,
+"k": 1,
+"p": 31,
+"de": "Den Weg kennen Sie ja jetzt."
+},
+{
+"id": 77,
+"k": 1,
+"p": 32,
+"de": "Draußen saß die dicke Bahnhofstaube, die alle „Herr Direktor“ nannten."
+},
+{
+"id": 78,
+"k": 1,
+"p": 32,
+"de": "Sie sah dem Mantel nach, als müsste sie ihn noch einmal prüfen."
+},
+{
+"id": 79,
+"k": 2,
+"p": 0,
+"de": "Am ersten Montag im Oktober brachte eine Zugbegleiterin kurz vor zehn eine dunkelrote Mappe ins Fundbüro."
+},
+{
+"id": 80,
+"k": 2,
+"p": 0,
+"de": "Sie hatte sie im Zug aus Marnitz gefunden."
+},
+{
+"id": 81,
+"k": 2,
+"p": 0,
+"de": "Olga und ihr junger Kollege Cem öffneten die Mappe zu zweit, denn so verlangte es die Hausregel."
+},
+{
+"id": 82,
+"k": 2,
+"p": 1,
+"de": "Standesamt Lauterfurt"
+},
+{
+"id": 83,
+"k": 2,
+"p": 1,
+"de": "Montag, 6. Oktober, 11.20 Uhr, Zimmer 4"
+},
+{
+"id": 84,
+"k": 2,
+"p": 1,
+"de": "Thema: Anmeldung der Eheschließung"
+},
+{
+"id": 85,
+"k": 2,
+"p": 1,
+"de": "Für: Alma und Jorin"
+},
+{
+"id": 86,
+"k": 2,
+"p": 1,
+"de": "Bitte alle Papiere im Original mitbringen!"
+},
+{
+"id": 87,
+"k": 2,
+"p": 2,
+"de": "Heute!"
+},
+{
+"id": 88,
+"k": 2,
+"p": 2,
+"de": "In nicht einmal anderthalb Stunden!"
+},
+{
+"id": 89,
+"k": 2,
+"p": 2,
+"de": "Olga, das ist ein Notfall!"
+},
+{
+"id": 90,
+"k": 2,
+"p": 3,
+"de": "Ruhig, Cem."
+},
+{
+"id": 91,
+"k": 2,
+"p": 3,
+"de": "Erst denken, dann rennen."
+},
+{
+"id": 92,
+"k": 2,
+"p": 4,
+"de": "Zu spät."
+},
+{
+"id": 93,
+"k": 2,
+"p": 4,
+"de": "Ich lasse sie ausrufen."
+},
+{
+"id": 94,
+"k": 2,
+"p": 5,
+"de": "Kurz darauf hallte es durch den ganzen Bahnhof: „Alma und Jorin, bitte kommen Sie zum Fundbüro am Gleis 9!“"
+},
+{
+"id": 95,
+"k": 2,
+"p": 5,
+"de": "Sie warteten zehn Minuten."
+},
+{
+"id": 96,
+"k": 2,
+"p": 5,
+"de": "Es kam nur Herr Direktor, die Taube."
+},
+{
+"id": 97,
+"k": 2,
+"p": 6,
+"de": "Olga griff zum Telefon und rief beim Standesamt an."
+},
+{
+"id": 98,
+"k": 2,
+"p": 7,
+"de": "am Telefon"
+},
+{
+"id": 99,
+"k": 2,
+"p": 7,
+"de": "Guten Tag, hier ist Baranowa vom Fundbüro Gleis 9."
+},
+{
+"id": 100,
+"k": 2,
+"p": 7,
+"de": "Es geht um den Termin um 11.20 Uhr."
+},
+{
+"id": 101,
+"k": 2,
+"p": 7,
+"de": "Wir haben hier Papiere, die bei Ihnen gebraucht werden. …"
+},
+{
+"id": 102,
+"k": 2,
+"p": 7,
+"de": "Nein, was darin steht, darf ich am Telefon leider nicht sagen. …"
+},
+{
+"id": 103,
+"k": 2,
+"p": 7,
+"de": "Ach so?"
+},
+{
+"id": 104,
+"k": 2,
+"p": 7,
+"de": "Vielen Dank."
+},
+{
+"id": 105,
+"k": 2,
+"p": 8,
+"de": "Und?"
+},
+{
+"id": 106,
+"k": 2,
+"p": 9,
+"de": "Das Paar sitzt schon seit neun Uhr im Flur und wartet."
+},
+{
+"id": 107,
+"k": 2,
+"p": 10,
+"de": "In der Mappe gab es jedes Papier zweimal: einmal als Original in einer fremden Sprache und einmal auf Deutsch."
+},
+{
+"id": 108,
+"k": 2,
+"p": 10,
+"de": "Auf jedem deutschen Blatt war derselbe runde Stempel."
+},
+{
+"id": 109,
+"k": 2,
+"p": 10,
+"de": "Dazwischen steckten ein Fahrschein für eine Person, Ankunft heute um 9.35 Uhr, und noch ein Blatt."
+},
+{
+"id": 110,
+"k": 2,
+"p": 11,
+"de": "4 Urkunden, zusammen 9 Seiten"
+},
+{
+"id": 111,
+"k": 2,
+"p": 11,
+"de": "Lieferung: 6. Oktober, persönlich"
+},
+{
+"id": 112,
+"k": 2,
+"p": 11,
+"de": "Noch nicht bezahlt"
+},
+{
+"id": 113,
+"k": 2,
+"p": 12,
+"de": "Ein Stempel!"
+},
+{
+"id": 114,
+"k": 2,
+"p": 12,
+"de": "Dann hat ein Beamter vom Amt die Mappe verloren."
+},
+{
+"id": 115,
+"k": 2,
+"p": 13,
+"de": "Und auf den Originalen fehlt dieser Stempel?"
+},
+{
+"id": 116,
+"k": 2,
+"p": 13,
+"de": "Außerdem: Bringt ein Amt seine Rechnung persönlich mit dem Zug?"
+},
+{
+"id": 117,
+"k": 2,
+"p": 14,
+"de": "Die Tür ging auf."
+},
+{
+"id": 118,
+"k": 2,
+"p": 14,
+"de": "Linh Tran vom Kiosk „Zwischenhalt“ brachte Kaffee."
+},
+{
+"id": 119,
+"k": 2,
+"p": 15,
+"de": "Ihr seht aus wie meine Straßenbahnfahrerin."
+},
+{
+"id": 120,
+"k": 2,
+"p": 15,
+"de": "Anfang September hat sie morgens noch gesungen."
+},
+{
+"id": 121,
+"k": 2,
+"p": 15,
+"de": "Jetzt trinkt sie nur noch schwarzen Kaffee und sagt kein Wort."
+},
+{
+"id": 122,
+"k": 2,
+"p": 16,
+"de": "Linh, wir haben hier einen Notfall."
+},
+{
+"id": 123,
+"k": 2,
+"p": 16,
+"de": "War heute Morgen jemand nervös?"
+},
+{
+"id": 124,
+"k": 2,
+"p": 17,
+"de": "Alle, es ist Montag."
+},
+{
+"id": 125,
+"k": 2,
+"p": 17,
+"de": "Aber einer war lustig: ein Herr im grauen Anzug."
+},
+{
+"id": 126,
+"k": 2,
+"p": 17,
+"de": "Er hat beim Telefonieren ständig zwischen zwei Sprachen gewechselt, mitten im Satz."
+},
+{
+"id": 127,
+"k": 2,
+"p": 18,
+"de": "Olga legte die Rechnung neben die beiden Fassungen und schob sie langsam zusammen."
+},
+{
+"id": 128,
+"k": 2,
+"p": 18,
+"de": "Cem sah auf die Uhr."
+},
+{
+"id": 129,
+"k": 2,
+"p": 18,
+"de": "Es war 10.50 Uhr."
+},
+{
+"id": 130,
+"k": 2,
+"p": 19,
+"de": "Fünf Minuten später stand der Herr im grauen Anzug am Tresen."
+},
+{
+"id": 131,
+"k": 2,
+"p": 20,
+"de": "Moreno, guten Tag!"
+},
+{
+"id": 132,
+"k": 2,
+"p": 20,
+"de": "Ich bin vereidigter Übersetzer."
+},
+{
+"id": 133,
+"k": 2,
+"p": 20,
+"de": "Ich habe eine dunkelrote Mappe verloren, mit vier Urkunden."
+},
+{
+"id": 134,
+"k": 2,
+"p": 20,
+"de": "In einer halben Stunde ist der Termin!"
+},
+{
+"id": 135,
+"k": 2,
+"p": 21,
+"de": "Können Sie mir noch etwas nennen, was nur Sie wissen?"
+},
+{
+"id": 136,
+"k": 2,
+"p": 22,
+"de": "Meine Rechnung liegt darin."
+},
+{
+"id": 137,
+"k": 2,
+"p": 22,
+"de": "Neun Seiten, noch nicht bezahlt."
+},
+{
+"id": 138,
+"k": 2,
+"p": 22,
+"de": "Ach, das Geld ist jetzt egal!"
+},
+{
+"id": 139,
+"k": 2,
+"p": 22,
+"de": "Ich habe eine Stunde lang auf allen anderen Gleisen gesucht."
+},
+{
+"id": 140,
+"k": 2,
+"p": 22,
+"de": "Auf Gleis 9 fährt doch gar nichts!"
+},
+{
+"id": 141,
+"k": 2,
+"p": 23,
+"de": "Geben Sie mir die Mappe."
+},
+{
+"id": 142,
+"k": 2,
+"p": 23,
+"de": "Mein Fahrrad steht draußen."
+},
+{
+"id": 143,
+"k": 2,
+"p": 24,
+"de": "Moment."
+},
+{
+"id": 144,
+"k": 2,
+"p": 24,
+"de": "Zuerst die Unterschrift, dann das Rennen."
+},
+{
+"id": 145,
+"k": 2,
+"p": 25,
+"de": "Herr Moreno nahm ein Taxi, Cem nahm sein Rennrad."
+},
+{
+"id": 146,
+"k": 2,
+"p": 25,
+"de": "Um 11.18 Uhr kamen beide gleichzeitig vor dem Standesamt an."
+},
+{
+"id": 147,
+"k": 2,
+"p": 25,
+"de": "Zwei Minuten später saßen Alma und Jorin in Zimmer 4 und hielten sich an den Händen."
+},
+{
+"id": 148,
+"k": 2,
+"p": 26,
+"de": "Eine Stunde später klingelte im Fundbüro das Telefon."
+},
+{
+"id": 149,
+"k": 2,
+"p": 27,
+"de": "am Telefon"
+},
+{
+"id": 150,
+"k": 2,
+"p": 27,
+"de": "Es hat alles geklappt!"
+},
+{
+"id": 151,
+"k": 2,
+"p": 27,
+"de": "Im März wird geheiratet."
+},
+{
+"id": 152,
+"k": 2,
+"p": 27,
+"de": "Die Rechnung habe ich gestrichen."
+},
+{
+"id": 153,
+"k": 2,
+"p": 27,
+"de": "Sagen wir, sie ist verloren gegangen."
+},
+{
+"id": 154,
+"k": 2,
+"p": 28,
+"de": "Dann schreibe ich dafür keinen Fundzettel."
+},
+{
+"id": 155,
+"k": 3,
+"p": 0,
+"de": "An einem Morgen Mitte Oktober brachte ein Zugbegleiter einen Stoffbeutel ins Fundbüro."
+},
+{
+"id": 156,
+"k": 3,
+"p": 0,
+"de": "Darauf war ein Logo: ein Zahnrad mit einem kleinen Blitz."
+},
+{
+"id": 157,
+"k": 3,
+"p": 0,
+"de": "Olga prüfte den Inhalt zusammen mit Ruth Feldkamp, die sich um Computer und Datenschutz kümmerte."
+},
+{
+"id": 158,
+"k": 3,
+"p": 1,
+"de": "Nummer: 1022"
+},
+{
+"id": 159,
+"k": 3,
+"p": 1,
+"de": "Gegenstand: Stoffbeutel mit Firmenlogo"
+},
+{
+"id": 160,
+"k": 3,
+"p": 1,
+"de": "Gefunden: Mittwoch, 6.50 Uhr, S-Bahn aus Seefeld"
+},
+{
+"id": 161,
+"k": 3,
+"p": 1,
+"de": "Inhalt: ein Sicherheitsschuh, Größe 43; eine Schlüsselkarte ohne Foto; ein Aushang, gefaltet"
+},
+{
+"id": 162,
+"k": 3,
+"p": 1,
+"de": "Angenommen von: Baranowa"
+},
+{
+"id": 163,
+"k": 3,
+"p": 2,
+"de": "An alle im Betrieb!"
+},
+{
+"id": 164,
+"k": 3,
+"p": 2,
+"de": "Verlorene Karten bitte sofort melden."
+},
+{
+"id": 165,
+"k": 3,
+"p": 2,
+"de": "Telefonnummer auf der Rückseite"
+},
+{
+"id": 166,
+"k": 3,
+"p": 3,
+"de": "Um zehn nach acht kam ein junger Mann herein."
+},
+{
+"id": 167,
+"k": 3,
+"p": 3,
+"de": "Er blieb so nah an der Tür stehen, als wollte er gleich wieder gehen."
+},
+{
+"id": 168,
+"k": 3,
+"p": 4,
+"de": "Guten Morgen."
+},
+{
+"id": 169,
+"k": 3,
+"p": 4,
+"de": "Ich möchte nur etwas fragen."
+},
+{
+"id": 170,
+"k": 3,
+"p": 4,
+"de": "Nicht für mich, für einen Freund."
+},
+{
+"id": 171,
+"k": 3,
+"p": 5,
+"de": "Guten Morgen."
+},
+{
+"id": 172,
+"k": 3,
+"p": 5,
+"de": "Was hat Ihr Freund denn verloren?"
+},
+{
+"id": 173,
+"k": 3,
+"p": 6,
+"de": "Einen Beutel, vielleicht."
+},
+{
+"id": 174,
+"k": 3,
+"p": 6,
+"de": "Mit einem Schuh."
+},
+{
+"id": 175,
+"k": 3,
+"p": 7,
+"de": "Einen Beutel mit einem Schuh haben wir heute bekommen, ja."
+},
+{
+"id": 176,
+"k": 3,
+"p": 8,
+"de": "Super!"
+},
+{
+"id": 177,
+"k": 3,
+"p": 8,
+"de": "Also … gut für ihn."
+},
+{
+"id": 178,
+"k": 3,
+"p": 8,
+"de": "Und war nur der linke Schuh drin, oder auch noch etwas anderes?"
+},
+{
+"id": 179,
+"k": 3,
+"p": 9,
+"de": "Interessant."
+},
+{
+"id": 180,
+"k": 3,
+"p": 9,
+"de": "Meine Kollegin hat gar nicht „links“ gesagt."
+},
+{
+"id": 181,
+"k": 3,
+"p": 10,
+"de": "wird rot"
+},
+{
+"id": 182,
+"k": 3,
+"p": 10,
+"de": "Das war geraten."
+},
+{
+"id": 183,
+"k": 3,
+"p": 10,
+"de": "Die Chance war fünfzig Prozent."
+},
+{
+"id": 184,
+"k": 3,
+"p": 11,
+"de": "Olga sah in den Beutel."
+},
+{
+"id": 185,
+"k": 3,
+"p": 11,
+"de": "Es war tatsächlich der linke."
+},
+{
+"id": 186,
+"k": 3,
+"p": 11,
+"de": "Dann sah sie auf Janniks Füße."
+},
+{
+"id": 187,
+"k": 3,
+"p": 11,
+"de": "Am rechten Fuß trug er einen neuen, schweren Arbeitsschuh, am linken einen alten Turnschuh."
+},
+{
+"id": 188,
+"k": 3,
+"p": 11,
+"de": "Alle paar Sekunden schaute er zur Uhr."
+},
+{
+"id": 189,
+"k": 3,
+"p": 12,
+"de": "Arbeitet Ihr Freund schon lange in dieser Firma?"
+},
+{
+"id": 190,
+"k": 3,
+"p": 13,
+"de": "Nein, er ist Azubi in der dritten Woche."
+},
+{
+"id": 191,
+"k": 3,
+"p": 13,
+"de": "Er ist noch in der Probezeit."
+},
+{
+"id": 192,
+"k": 3,
+"p": 14,
+"de": "Und warum kommt er nicht selbst?"
+},
+{
+"id": 193,
+"k": 3,
+"p": 15,
+"de": "Er muss arbeiten."
+},
+{
+"id": 194,
+"k": 3,
+"p": 15,
+"de": "Ich eigentlich auch, in zwanzig Minuten."
+},
+{
+"id": 195,
+"k": 3,
+"p": 16,
+"de": "Gehört der Beutel vielleicht doch Ihnen?"
+},
+{
+"id": 196,
+"k": 3,
+"p": 17,
+"de": "Nein!"
+},
+{
+"id": 197,
+"k": 3,
+"p": 17,
+"de": "Der gehört mir nicht!"
+},
+{
+"id": 198,
+"k": 3,
+"p": 17,
+"de": "Rufen Sie eigentlich bei Firmen an, wenn Sie so etwas finden?"
+},
+{
+"id": 199,
+"k": 3,
+"p": 18,
+"de": "Wenn es nicht anders geht."
+},
+{
+"id": 200,
+"k": 3,
+"p": 19,
+"de": "Und dann erfährt die Chefin alles?"
+},
+{
+"id": 201,
+"k": 3,
+"p": 20,
+"de": "Olga nahm die Karte und legte sie neben den Aushang."
+},
+{
+"id": 202,
+"k": 3,
+"p": 20,
+"de": "Der junge Mann las den einen Satz, der darauf stand."
+},
+{
+"id": 203,
+"k": 3,
+"p": 20,
+"de": "Er musste ihn schon kennen, denn er schaute sofort weg."
+},
+{
+"id": 204,
+"k": 3,
+"p": 21,
+"de": "Wissen Sie, eine Karte kann jeder verlieren."
+},
+{
+"id": 205,
+"k": 3,
+"p": 21,
+"de": "Das ist kein Verbrechen."
+},
+{
+"id": 206,
+"k": 3,
+"p": 21,
+"de": "Aber wenn Sie nichts sagen, kann ein Fremder damit in den Betrieb gehen."
+},
+{
+"id": 207,
+"k": 3,
+"p": 22,
+"de": "Und wenn ich dann meine Stelle verliere?"
+},
+{
+"id": 208,
+"k": 3,
+"p": 23,
+"de": "Sie sollten selbst anrufen, und zwar jetzt."
+},
+{
+"id": 209,
+"k": 3,
+"p": 23,
+"de": "Kurz, ehrlich und ohne Ausreden."
+},
+{
+"id": 210,
+"k": 3,
+"p": 24,
+"de": "Jannik setzte sich auf den alten Bürodrehstuhl, der sofort nach links rollte."
+},
+{
+"id": 211,
+"k": 3,
+"p": 24,
+"de": "Dann holte er sein Handy heraus."
+},
+{
+"id": 212,
+"k": 3,
+"p": 25,
+"de": "am Telefon"
+},
+{
+"id": 213,
+"k": 3,
+"p": 25,
+"de": "Guten Morgen, Frau Rehberg, hier ist Jannik."
+},
+{
+"id": 214,
+"k": 3,
+"p": 25,
+"de": "Ich habe gestern Abend meine Karte in der S-Bahn verloren."
+},
+{
+"id": 215,
+"k": 3,
+"p": 25,
+"de": "Es tut mir leid, dass ich mich erst jetzt melde."
+},
+{
+"id": 216,
+"k": 3,
+"p": 25,
+"de": "Die Karte ist im Fundbüro am Gleis 9. …"
+},
+{
+"id": 217,
+"k": 3,
+"p": 25,
+"de": "Sie kommen her?"
+},
+{
+"id": 218,
+"k": 3,
+"p": 25,
+"de": "Jetzt?"
+},
+{
+"id": 219,
+"k": 3,
+"p": 26,
+"de": "Warum hatten Sie eigentlich nur den linken Schuh dabei?"
+},
+{
+"id": 220,
+"k": 3,
+"p": 27,
+"de": "Er drückt."
+},
+{
+"id": 221,
+"k": 3,
+"p": 27,
+"de": "Ich wollte ihn zu Hause weicher machen."
+},
+{
+"id": 222,
+"k": 3,
+"p": 27,
+"de": "Der rechte ist sehr nett."
+},
+{
+"id": 223,
+"k": 3,
+"p": 28,
+"de": "Zwanzig Minuten später stand eine Frau mit dem gleichen Logo auf der Jacke am Tresen."
+},
+{
+"id": 224,
+"k": 3,
+"p": 28,
+"de": "Jannik wurde ganz klein."
+},
+{
+"id": 225,
+"k": 3,
+"p": 29,
+"de": "Danke für den Anruf, Jannik."
+},
+{
+"id": 226,
+"k": 3,
+"p": 29,
+"de": "Genau so macht man das."
+},
+{
+"id": 227,
+"k": 3,
+"p": 30,
+"de": "Sie sind nicht böse?"
+},
+{
+"id": 228,
+"k": 3,
+"p": 31,
+"de": "Böse wäre ich, wenn du nichts gesagt hättest."
+},
+{
+"id": 229,
+"k": 3,
+"p": 32,
+"de": "Dann beugte sie sich über den Tresen und sprach plötzlich sehr leise."
+},
+{
+"id": 230,
+"k": 3,
+"p": 33,
+"de": "Wenn ich schon hier bin: Wurde letzte Woche vielleicht noch eine zweite Karte abgegeben?"
+},
+{
+"id": 231,
+"k": 3,
+"p": 34,
+"de": "Für einen Freund?"
+},
+{
+"id": 232,
+"k": 3,
+"p": 35,
+"de": "lacht"
+},
+{
+"id": 233,
+"k": 3,
+"p": 35,
+"de": "Nein."
+},
+{
+"id": 234,
+"k": 3,
+"p": 35,
+"de": "Für mich."
+},
+{
+"id": 235,
+"k": 3,
+"p": 35,
+"de": "Ich rufe gleich im Betrieb an."
+},
+{
+"id": 236,
+"k": 4,
+"p": 0,
+"de": "Ende Oktober regnete es drei Tage lang."
+},
+{
+"id": 237,
+"k": 4,
+"p": 0,
+"de": "Als Herr Tillmann morgens die grüne Tür aufschließen wollte, blieb er stehen."
+},
+{
+"id": 238,
+"k": 4,
+"p": 0,
+"de": "Drei Meter vor dem Haus lag ein Brief in einer Pfütze, direkt neben der Säule, an der bis vor einem Monat der Briefkasten gehangen hatte."
+},
+{
+"id": 239,
+"k": 4,
+"p": 1,
+"de": "Guten Morgen allerseits."
+},
+{
+"id": 240,
+"k": 4,
+"p": 1,
+"de": "Wir haben einen Patienten."
+},
+{
+"id": 241,
+"k": 4,
+"p": 2,
+"de": "Geben Sie ihn mir, aber bitte nicht drücken!"
+},
+{
+"id": 242,
+"k": 4,
+"p": 2,
+"de": "Nasses Papier reißt schon, wenn man es böse ansieht."
+},
+{
+"id": 243,
+"k": 4,
+"p": 3,
+"de": "Imani legte den Brief auf ein trockenes Tuch."
+},
+{
+"id": 244,
+"k": 4,
+"p": 3,
+"de": "Die Tinte war verlaufen."
+},
+{
+"id": 245,
+"k": 4,
+"p": 3,
+"de": "Nur einzelne Teile der Adresse waren noch lesbar."
+},
+{
+"id": 246,
+"k": 4,
+"p": 4,
+"de": "Fu … bür …"
+},
+{
+"id": 247,
+"k": 4,
+"p": 4,
+"de": "… leis 9"
+},
+{
+"id": 248,
+"k": 4,
+"p": 4,
+"de": "Laut … furt"
+},
+{
+"id": 249,
+"k": 4,
+"p": 4,
+"de": "Briefmarke mit einer Blume, kein Poststempel"
+},
+{
+"id": 250,
+"k": 4,
+"p": 4,
+"de": "Absender nicht lesbar"
+},
+{
+"id": 251,
+"k": 4,
+"p": 5,
+"de": "Schauen wir doch einfach hinein."
+},
+{
+"id": 252,
+"k": 4,
+"p": 6,
+"de": "Nein, Cem."
+},
+{
+"id": 253,
+"k": 4,
+"p": 6,
+"de": "Der Brief ist verschlossen, und fremde Briefe öffnet man nicht."
+},
+{
+"id": 254,
+"k": 4,
+"p": 6,
+"de": "Das Briefgeheimnis gilt auch bei Regen."
+},
+{
+"id": 255,
+"k": 4,
+"p": 7,
+"de": "Normalerweise werfen wir so einen Brief in den nächsten Postkasten."
+},
+{
+"id": 256,
+"k": 4,
+"p": 7,
+"de": "Aber mit dieser Adresse kommt er nirgends an."
+},
+{
+"id": 257,
+"k": 4,
+"p": 8,
+"de": "Ich hab’s!"
+},
+{
+"id": 258,
+"k": 4,
+"p": 8,
+"de": "Da steht „Fuß“!"
+},
+{
+"id": 259,
+"k": 4,
+"p": 8,
+"de": "Das ist eine Fußpflege, und sie heißt „Fußbürste“."
+},
+{
+"id": 260,
+"k": 4,
+"p": 8,
+"de": "Und darunter steht „Kreis 9“."
+},
+{
+"id": 261,
+"k": 4,
+"p": 9,
+"de": "Gibt es in Lauterfurt einen Kreis 9?"
+},
+{
+"id": 262,
+"k": 4,
+"p": 10,
+"de": "Vielleicht einen sehr kleinen."
+},
+{
+"id": 263,
+"k": 4,
+"p": 11,
+"de": "In diesem Moment kam Linh mit dem Kaffee."
+},
+{
+"id": 264,
+"k": 4,
+"p": 11,
+"de": "Sie betrachtete den Brief neugierig."
+},
+{
+"id": 265,
+"k": 4,
+"p": 12,
+"de": "Könnte der für mich sein?"
+},
+{
+"id": 266,
+"k": 4,
+"p": 12,
+"de": "Mein Kiosk steht auch auf Gleis 9."
+},
+{
+"id": 267,
+"k": 4,
+"p": 13,
+"de": "Apropos, Linh: Hat dich im September jemand etwas gefragt?"
+},
+{
+"id": 268,
+"k": 4,
+"p": 13,
+"de": "Etwas Wichtiges, worauf man mit Ja antwortet?"
+},
+{
+"id": 269,
+"k": 4,
+"p": 14,
+"de": "Mich hat niemand etwas gefragt."
+},
+{
+"id": 270,
+"k": 4,
+"p": 14,
+"de": "Nur, ob ich Wechselgeld habe."
+},
+{
+"id": 271,
+"k": 4,
+"p": 15,
+"de": "Enttäuscht rührte Cem in seinem Kaffee."
+},
+{
+"id": 272,
+"k": 4,
+"p": 15,
+"de": "Im Lager lag noch immer der Ring aus dem grauen Mantel, und Cem war sicher gewesen, dass das L. für Linh stand."
+},
+{
+"id": 273,
+"k": 4,
+"p": 15,
+"de": "Imani arbeitete inzwischen weiter."
+},
+{
+"id": 274,
+"k": 4,
+"p": 15,
+"de": "Sie hatte zwei kleine Fenster in ein Blatt Papier geschnitten und schob es nun langsam über die Adresse, sodass man die Lücken genau messen konnte."
+},
+{
+"id": 275,
+"k": 4,
+"p": 16,
+"de": "Seht ihr?"
+},
+{
+"id": 276,
+"k": 4,
+"p": 16,
+"de": "Nach „Fu“ ist Platz für genau zwei Buchstaben."
+},
+{
+"id": 277,
+"k": 4,
+"p": 16,
+"de": "Ein einzelnes ß ist zu schmal."
+},
+{
+"id": 278,
+"k": 4,
+"p": 16,
+"de": "Und ganz hinten fehlt nur noch einer."
+},
+{
+"id": 279,
+"k": 4,
+"p": 17,
+"de": "Und mein Kreis?"
+},
+{
+"id": 280,
+"k": 4,
+"p": 18,
+"de": "Vor „leis“ fehlt auch nur ein Buchstabe."
+},
+{
+"id": 281,
+"k": 4,
+"p": 18,
+"de": "Und das L ist eindeutig ein L."
+},
+{
+"id": 282,
+"k": 4,
+"p": 19,
+"de": "Die Marke hat keinen Stempel."
+},
+{
+"id": 283,
+"k": 4,
+"p": 19,
+"de": "Also ist dieser Brief nie mit der Post gefahren."
+},
+{
+"id": 284,
+"k": 4,
+"p": 19,
+"de": "Jemand hat ihn selbst hierhergebracht."
+},
+{
+"id": 285,
+"k": 4,
+"p": 20,
+"de": "Alle sahen auf das nasse Papier."
+},
+{
+"id": 286,
+"k": 4,
+"p": 20,
+"de": "Dann sahen sie durch die offene Tür zur Säule, an der nur noch vier Schrauben steckten."
+},
+{
+"id": 287,
+"k": 4,
+"p": 21,
+"de": "Es fehlen ein N und ein D."
+},
+{
+"id": 288,
+"k": 4,
+"p": 21,
+"de": "„Fundbüro, Gleis 9, Lauterfurt.“"
+},
+{
+"id": 289,
+"k": 4,
+"p": 22,
+"de": "Cem, jetzt darfst du ihn öffnen."
+},
+{
+"id": 290,
+"k": 4,
+"p": 22,
+"de": "Er gehört uns."
+},
+{
+"id": 291,
+"k": 4,
+"p": 23,
+"de": "Sehr geehrte Damen und Herren,"
+},
+{
+"id": 292,
+"k": 4,
+"p": 23,
+"de": "hiermit möchte ich mich beschweren."
+},
+{
+"id": 293,
+"k": 4,
+"p": 23,
+"de": "Sie haben keinen Briefkasten mehr, obwohl an Ihrer Tür steht: „Post bitte in den Briefkasten“."
+},
+{
+"id": 294,
+"k": 4,
+"p": 23,
+"de": "Ich bitte Sie, das bald zu ändern."
+},
+{
+"id": 295,
+"k": 4,
+"p": 23,
+"de": "Mit freundlichen Grüßen"
+},
+{
+"id": 296,
+"k": 4,
+"p": 23,
+"de": "Gerda Lohmeyer"
+},
+{
+"id": 297,
+"k": 4,
+"p": 23,
+"de": "P."
+},
+{
+"id": 298,
+"k": 4,
+"p": 23,
+"de": "S.: Vor Jahren haben Sie mein Akkordeon gefunden."
+},
+{
+"id": 299,
+"k": 4,
+"p": 23,
+"de": "Dafür danke ich Ihnen jeden Sonntag, wenn ich spiele."
+},
+{
+"id": 300,
+"k": 4,
+"p": 24,
+"de": "Moment."
+},
+{
+"id": 301,
+"k": 4,
+"p": 24,
+"de": "Sie beschwert sich in einem Brief, dass man bei euch keinen Brief einwerfen kann?"
+},
+{
+"id": 302,
+"k": 4,
+"p": 25,
+"de": "Sie war wohl gestern Abend selbst hier."
+},
+{
+"id": 303,
+"k": 4,
+"p": 25,
+"de": "Und weil der Kasten fehlte, hat sie den Brief einfach an die Säule geklemmt."
+},
+{
+"id": 304,
+"k": 4,
+"p": 26,
+"de": "hustet"
+},
+{
+"id": 305,
+"k": 4,
+"p": 26,
+"de": "Ich wollte den Briefkasten nur neu streichen."
+},
+{
+"id": 306,
+"k": 4,
+"p": 26,
+"de": "Die Farbe ist seit drei Wochen trocken."
+},
+{
+"id": 307,
+"k": 4,
+"p": 27,
+"de": "Noch im Regen schraubte Herr Tillmann den Briefkasten wieder an."
+},
+{
+"id": 308,
+"k": 4,
+"p": 27,
+"de": "Danach schrieb er eine lange Antwort an Frau Lohmeyer."
+},
+{
+"id": 309,
+"k": 4,
+"p": 28,
+"de": "Sie schreiben mit Bleistift?"
+},
+{
+"id": 310,
+"k": 4,
+"p": 29,
+"de": "Selbstverständlich, Frau Wekesa."
+},
+{
+"id": 311,
+"k": 4,
+"p": 29,
+"de": "Bleistift ist wasserfest."
+},
+{
+"id": 312,
+"k": 5,
+"p": 0,
+"de": "An einem Samstag im November kam Herr Wiesner schon zum dritten Mal ins Fundbüro."
+},
+{
+"id": 313,
+"k": 5,
+"p": 0,
+"de": "Vor vier Wochen hatte er im Zug eine alte Filmkamera gefunden und abgegeben."
+},
+{
+"id": 314,
+"k": 5,
+"p": 0,
+"de": "Seitdem fragte er nach ihr wie nach einer Tante im Krankenhaus."
+},
+{
+"id": 315,
+"k": 5,
+"p": 1,
+"de": "Guten Morgen!"
+},
+{
+"id": 316,
+"k": 5,
+"p": 1,
+"de": "Hat sich schon jemand gemeldet?"
+},
+{
+"id": 317,
+"k": 5,
+"p": 2,
+"de": "Guten Morgen, Herr Wiesner."
+},
+{
+"id": 318,
+"k": 5,
+"p": 2,
+"de": "Nein, bis jetzt nicht."
+},
+{
+"id": 319,
+"k": 5,
+"p": 3,
+"de": "Sehr gut!"
+},
+{
+"id": 320,
+"k": 5,
+"p": 3,
+"de": "Ich meine: Wie schade."
+},
+{
+"id": 321,
+"k": 5,
+"p": 3,
+"de": "Dann gehört sie bald mir."
+},
+{
+"id": 322,
+"k": 5,
+"p": 3,
+"de": "Im Internet steht nämlich, dass der Finder nach sechs Monaten alles behalten darf."
+},
+{
+"id": 323,
+"k": 5,
+"p": 4,
+"de": "Da muss ich Ihnen leider widersprechen."
+},
+{
+"id": 324,
+"k": 5,
+"p": 4,
+"de": "Schauen Sie bitte mal hier."
+},
+{
+"id": 325,
+"k": 5,
+"p": 5,
+"de": "Was gilt bei Funden in Bahnhof und Zug?"
+},
+{
+"id": 326,
+"k": 5,
+"p": 5,
+"de": "Bitte geben Sie alles sofort bei uns ab."
+},
+{
+"id": 327,
+"k": 5,
+"p": 5,
+"de": "Die Sechs-Monate-Regel gilt hier nicht: Der Finder wird nicht Eigentümer."
+},
+{
+"id": 328,
+"k": 5,
+"p": 5,
+"de": "Finderlohn: nur ab 50 Euro Wert, 2,5 Prozent bis 500 Euro"
+},
+{
+"id": 329,
+"k": 5,
+"p": 6,
+"de": "Aber niemand kennt sie so gut wie ich!"
+},
+{
+"id": 330,
+"k": 5,
+"p": 6,
+"de": "Schwarz, drei Linsen, ein Griff aus Leder und unten links ein Kratzer."
+},
+{
+"id": 331,
+"k": 5,
+"p": 7,
+"de": "Das stimmt alles."
+},
+{
+"id": 332,
+"k": 5,
+"p": 7,
+"de": "Sie haben sie ja auch selbst hergebracht."
+},
+{
+"id": 333,
+"k": 5,
+"p": 8,
+"de": "Und wer vier Wochen lang nicht fragt, will sie nicht mehr."
+},
+{
+"id": 334,
+"k": 5,
+"p": 8,
+"de": "Deshalb bekommt sie am Ende sicher das Fundbüro!"
+},
+{
+"id": 335,
+"k": 5,
+"p": 9,
+"de": "Oder die Person sucht am falschen Ort."
+},
+{
+"id": 336,
+"k": 5,
+"p": 10,
+"de": "Imani, die Restaurierung studierte, nahm eine Lupe und öffnete vorsichtig das Fach für den Film."
+},
+{
+"id": 337,
+"k": 5,
+"p": 11,
+"de": "Interessant."
+},
+{
+"id": 338,
+"k": 5,
+"p": 11,
+"de": "Die Kamera ist sicher fünfzig Jahre alt, aber innen ist alles sauber und frisch repariert."
+},
+{
+"id": 339,
+"k": 5,
+"p": 11,
+"de": "Und der Film ist neu."
+},
+{
+"id": 340,
+"k": 5,
+"p": 12,
+"de": "Dann ist sie ja noch mehr wert!"
+},
+{
+"id": 341,
+"k": 5,
+"p": 13,
+"de": "Vor allem bedeutet es, dass jemand sie noch benutzt."
+},
+{
+"id": 342,
+"k": 5,
+"p": 13,
+"de": "Und hier klebt etwas, leider nur eine Hälfte."
+},
+{
+"id": 343,
+"k": 5,
+"p": 14,
+"de": "… werkstatt Lichtblick"
+},
+{
+"id": 344,
+"k": 5,
+"p": 14,
+"de": "Auftrag 2217"
+},
+{
+"id": 345,
+"k": 5,
+"p": 14,
+"de": "Verschluss repar…"
+},
+{
+"id": 346,
+"k": 5,
+"p": 15,
+"de": "Olga suchte die Nummer der Werkstatt heraus und rief an."
+},
+{
+"id": 347,
+"k": 5,
+"p": 16,
+"de": "am Telefon"
+},
+{
+"id": 348,
+"k": 5,
+"p": 16,
+"de": "Es geht um den Auftrag 2217. …"
+},
+{
+"id": 349,
+"k": 5,
+"p": 16,
+"de": "Nein, den Namen müssen Sie mir nicht nennen."
+},
+{
+"id": 350,
+"k": 5,
+"p": 16,
+"de": "Könnten Sie die Kundin bitte anrufen und zu uns schicken? …"
+},
+{
+"id": 351,
+"k": 5,
+"p": 16,
+"de": "Danke!"
+},
+{
+"id": 352,
+"k": 5,
+"p": 17,
+"de": "Herr Wiesner setzte sich auf den alten Drehstuhl, der langsam mit ihm nach links rollte."
+},
+{
+"id": 353,
+"k": 5,
+"p": 17,
+"de": "Dabei las er den Aushang noch einmal, diesmal bis zum Ende."
+},
+{
+"id": 354,
+"k": 5,
+"p": 18,
+"de": "Schon eine Stunde später kam eine ältere Dame mit einem großen Rucksack."
+},
+{
+"id": 355,
+"k": 5,
+"p": 19,
+"de": "Ingwersen, guten Tag!"
+},
+{
+"id": 356,
+"k": 5,
+"p": 19,
+"de": "Meine Kamera hat einen Kratzer unten links, und innen klebt ein halber Aufkleber."
+},
+{
+"id": 357,
+"k": 5,
+"p": 19,
+"de": "Die andere Hälfte ist hier, auf meiner Rechnung."
+},
+{
+"id": 358,
+"k": 5,
+"p": 20,
+"de": "Das passt perfekt."
+},
+{
+"id": 359,
+"k": 5,
+"p": 20,
+"de": "Warum haben Sie denn nicht früher gefragt?"
+},
+{
+"id": 360,
+"k": 5,
+"p": 21,
+"de": "Ich habe dreimal gefragt, aber beim Busunternehmen!"
+},
+{
+"id": 361,
+"k": 5,
+"p": 21,
+"de": "Ich war sicher, dass ich sie im Bus vergessen hatte."
+},
+{
+"id": 362,
+"k": 5,
+"p": 22,
+"de": "Die Kamera ist etwa 300 Euro wert."
+},
+{
+"id": 363,
+"k": 5,
+"p": 22,
+"de": "Herr Wiesner, Sie bekommen also von Frau Ingwersen 7,50 Euro Finderlohn."
+},
+{
+"id": 364,
+"k": 5,
+"p": 23,
+"de": "7,50 Euro?"
+},
+{
+"id": 365,
+"k": 5,
+"p": 23,
+"de": "Dafür habe ich sie dreimal besucht?"
+},
+{
+"id": 366,
+"k": 5,
+"p": 24,
+"de": "Er war ein bisschen beleidigt."
+},
+{
+"id": 367,
+"k": 5,
+"p": 24,
+"de": "Frau Ingwersen merkte es."
+},
+{
+"id": 368,
+"k": 5,
+"p": 25,
+"de": "Ich filme seit vierzig Jahren Züge."
+},
+{
+"id": 369,
+"k": 5,
+"p": 25,
+"de": "Möchten Sie einmal durchsehen?"
+},
+{
+"id": 370,
+"k": 5,
+"p": 25,
+"de": "Auf Gleis 8 steht gerade ein besonders schöner."
+},
+{
+"id": 371,
+"k": 5,
+"p": 26,
+"de": "Herr Wiesner sah lange durch die Kamera und sagte kein Wort."
+},
+{
+"id": 372,
+"k": 5,
+"p": 26,
+"de": "Eine Woche später zeigte er dem Team stolz seine eigene."
+},
+{
+"id": 373,
+"k": 5,
+"p": 26,
+"de": "Er hatte sie auf dem Flohmarkt gekauft, für genau 7,50 Euro."
+},
+{
+"id": 374,
+"k": 5,
+"p": 27,
+"de": "Als an jenem Samstag alle gegangen waren, hatte Imani noch die Lupe in der Hand."
+},
+{
+"id": 375,
+"k": 5,
+"p": 27,
+"de": "Ganz oben im Regal stand seit 1976 die Nummer 1, eine blaue Brotdose mit den Buchstaben A."
+},
+{
+"id": 376,
+"k": 5,
+"p": 27,
+"de": "M."
+},
+{
+"id": 377,
+"k": 5,
+"p": 27,
+"de": "Niemand hatte sie je abgeholt."
+},
+{
+"id": 378,
+"k": 5,
+"p": 28,
+"de": "Olga, die Buchstaben sind mit einem Nagel geritzt."
+},
+{
+"id": 379,
+"k": 5,
+"p": 28,
+"de": "Ganz sorgfältig."
+},
+{
+"id": 380,
+"k": 5,
+"p": 28,
+"de": "Das war jemand, der viel Zeit hatte."
+},
+{
+"id": 381,
+"k": 6,
+"p": 0,
+"de": "Seit gestern stand auf Gleis 9 ein alter Kinderwagen."
+},
+{
+"id": 382,
+"k": 6,
+"p": 0,
+"de": "Er war mit einer Wolldecke zugedeckt, und niemand holte ihn ab."
+},
+{
+"id": 383,
+"k": 6,
+"p": 0,
+"de": "Am Nachmittag schoben Olga und Cem ihn vor das Fundbüro."
+},
+{
+"id": 384,
+"k": 6,
+"p": 0,
+"de": "Cem hob ganz langsam die Decke, als würde darunter jemand schlafen."
+},
+{
+"id": 385,
+"k": 6,
+"p": 0,
+"de": "Dort schliefen zwanzig Kartoffeln."
+},
+{
+"id": 386,
+"k": 6,
+"p": 1,
+"de": "Schreibst du bitte den Fundzettel?"
+},
+{
+"id": 387,
+"k": 6,
+"p": 2,
+"de": "Sofort."
+},
+{
+"id": 388,
+"k": 6,
+"p": 2,
+"de": "Hier liegt auch eine Liste, mit der Hand geschrieben."
+},
+{
+"id": 389,
+"k": 6,
+"p": 2,
+"de": "Oh nein."
+},
+{
+"id": 390,
+"k": 6,
+"p": 2,
+"de": "Olga, das ist ernst!"
+},
+{
+"id": 391,
+"k": 6,
+"p": 3,
+"de": "Gegenstand: Kinderwagen, dunkelblau, mit Fahrradklingel"
+},
+{
+"id": 392,
+"k": 6,
+"p": 3,
+"de": "Gefunden: Donnerstag, 16 Uhr, Gleis 9"
+},
+{
+"id": 393,
+"k": 6,
+"p": 3,
+"de": "Inhalt: Kartoffeln, Handschuhe, kleine Tüten, eine Liste"
+},
+{
+"id": 394,
+"k": 6,
+"p": 3,
+"de": "Text der Liste: „Bett 4: Wasser."
+},
+{
+"id": 395,
+"k": 6,
+"p": 3,
+"de": "Bett 7: sehr trocken."
+},
+{
+"id": 396,
+"k": 6,
+"p": 3,
+"de": "Bett 9: alles rausnehmen!“"
+},
+{
+"id": 397,
+"k": 6,
+"p": 3,
+"de": "Angenommen von: Arslan"
+},
+{
+"id": 398,
+"k": 6,
+"p": 4,
+"de": "Der Wagen kommt aus einem Krankenhaus!"
+},
+{
+"id": 399,
+"k": 6,
+"p": 5,
+"de": "Mit Kartoffeln?"
+},
+{
+"id": 400,
+"k": 6,
+"p": 6,
+"de": "Die sind für die Küche."
+},
+{
+"id": 401,
+"k": 6,
+"p": 6,
+"de": "Aber hör doch mal: „Bett 9: alles rausnehmen!“"
+},
+{
+"id": 402,
+"k": 6,
+"p": 6,
+"de": "Alles, Olga!"
+},
+{
+"id": 403,
+"k": 6,
+"p": 7,
+"de": "Was denn alles?"
+},
+{
+"id": 404,
+"k": 6,
+"p": 8,
+"de": "Das will ich gar nicht wissen."
+},
+{
+"id": 405,
+"k": 6,
+"p": 8,
+"de": "Und Bett 7 ist ganz trocken!"
+},
+{
+"id": 406,
+"k": 6,
+"p": 8,
+"de": "Ich rufe sofort im Klinikum an."
+},
+{
+"id": 407,
+"k": 6,
+"p": 9,
+"de": "Während er wählte, kam Pippa vorbei, die neunjährige Tochter von Linh Tran vom Kiosk."
+},
+{
+"id": 408,
+"k": 6,
+"p": 9,
+"de": "Sie stellte ihren Schulrucksack ab und holte ihr Detektivheft heraus."
+},
+{
+"id": 409,
+"k": 6,
+"p": 10,
+"de": "am Telefon"
+},
+{
+"id": 410,
+"k": 6,
+"p": 10,
+"de": "Guten Tag, Arslan, Fundbüro Gleis 9."
+},
+{
+"id": 411,
+"k": 6,
+"p": 10,
+"de": "Vermissen Sie einen Kinderwagen? …"
+},
+{
+"id": 412,
+"k": 6,
+"p": 10,
+"de": "Mit Kartoffeln. …"
+},
+{
+"id": 413,
+"k": 6,
+"p": 10,
+"de": "Nein, das ist kein Scherz!"
+},
+{
+"id": 414,
+"k": 6,
+"p": 10,
+"de": "Wer gießt denn bei Ihnen … äh, wer gibt den Leuten Wasser? …"
+},
+{
+"id": 415,
+"k": 6,
+"p": 10,
+"de": "Hallo?"
+},
+{
+"id": 416,
+"k": 6,
+"p": 11,
+"de": "Hat jemand aufgelegt?"
+},
+{
+"id": 417,
+"k": 6,
+"p": 12,
+"de": "Ja."
+},
+{
+"id": 418,
+"k": 6,
+"p": 12,
+"de": "Aber vorher hat sie gesagt, dass sie dort ganz andere Bettnummern haben."
+},
+{
+"id": 419,
+"k": 6,
+"p": 13,
+"de": "Pippa ging einmal um den Wagen herum und schrieb etwas auf."
+},
+{
+"id": 420,
+"k": 6,
+"p": 13,
+"de": "Dann schüttelte sie eine der kleinen Tüten."
+},
+{
+"id": 421,
+"k": 6,
+"p": 13,
+"de": "Es klang, als wäre feiner Sand darin."
+},
+{
+"id": 422,
+"k": 6,
+"p": 14,
+"de": "Warum ist an den Rädern so viel Erde?"
+},
+{
+"id": 423,
+"k": 6,
+"p": 15,
+"de": "Krankenhäuser haben auch einen Park."
+},
+{
+"id": 424,
+"k": 6,
+"p": 16,
+"de": "Und die Klingel?"
+},
+{
+"id": 425,
+"k": 6,
+"p": 17,
+"de": "Für die langen Flure."
+},
+{
+"id": 426,
+"k": 6,
+"p": 17,
+"de": "Vielleicht ist es auch ein Hotel."
+},
+{
+"id": 427,
+"k": 6,
+"p": 17,
+"de": "Hotels haben sehr viele Betten."
+},
+{
+"id": 428,
+"k": 6,
+"p": 18,
+"de": "Cem, die Schrift ist aber schwer."
+},
+{
+"id": 429,
+"k": 6,
+"p": 18,
+"de": "Bist du sicher?"
+},
+{
+"id": 430,
+"k": 6,
+"p": 19,
+"de": "Natürlich."
+},
+{
+"id": 431,
+"k": 6,
+"p": 19,
+"de": "Ich habe jedes Wort genau abgeschrieben."
+},
+{
+"id": 432,
+"k": 6,
+"p": 20,
+"de": "Olga hängte inzwischen einen Aushang an die Säule, gleich neben ein buntes Plakat: „Tanzschule Takt – Tanzabend jeden zweiten Dienstag“."
+},
+{
+"id": 433,
+"k": 6,
+"p": 20,
+"de": "Als sie zurückkam, hielt Pippa das Original dicht vor die Augen."
+},
+{
+"id": 434,
+"k": 6,
+"p": 20,
+"de": "Dann nahm sie einen der Handschuhe."
+},
+{
+"id": 435,
+"k": 6,
+"p": 20,
+"de": "Er war aus dickem Stoff, und an den Fingern klebte etwas Grünes."
+},
+{
+"id": 436,
+"k": 6,
+"p": 21,
+"de": "Cem, da steht nicht „Bett“."
+},
+{
+"id": 437,
+"k": 6,
+"p": 21,
+"de": "Da steht „Beet“!"
+},
+{
+"id": 438,
+"k": 6,
+"p": 21,
+"de": "Mit zwei E."
+},
+{
+"id": 439,
+"k": 6,
+"p": 22,
+"de": "Beet?"
+},
+{
+"id": 440,
+"k": 6,
+"p": 22,
+"de": "Wie … im Garten?"
+},
+{
+"id": 441,
+"k": 6,
+"p": 23,
+"de": "Bett ist kurz, Beet ist lang."
+},
+{
+"id": 442,
+"k": 6,
+"p": 23,
+"de": "Lies es noch einmal, aber langsam."
+},
+{
+"id": 443,
+"k": 6,
+"p": 24,
+"de": "Beet 4: Wasser"
+},
+{
+"id": 444,
+"k": 6,
+"p": 24,
+"de": "Beet 7: sehr trocken"
+},
+{
+"id": 445,
+"k": 6,
+"p": 24,
+"de": "Beet 9: alles rausnehmen!"
+},
+{
+"id": 446,
+"k": 6,
+"p": 24,
+"de": "Samen nicht nass werden lassen"
+},
+{
+"id": 447,
+"k": 6,
+"p": 25,
+"de": "Dann hat im Krankenhaus gar niemand Durst?"
+},
+{
+"id": 448,
+"k": 6,
+"p": 26,
+"de": "Nur der Salat."
+},
+{
+"id": 449,
+"k": 6,
+"p": 27,
+"de": "Cem sagte lange nichts."
+},
+{
+"id": 450,
+"k": 6,
+"p": 27,
+"de": "In diesem Moment kam eine Frau in Gummistiefeln über den Bahnsteig gelaufen."
+},
+{
+"id": 451,
+"k": 6,
+"p": 28,
+"de": "Da ist er ja!"
+},
+{
+"id": 452,
+"k": 6,
+"p": 28,
+"de": "Guten Tag, Okonkwo."
+},
+{
+"id": 453,
+"k": 6,
+"p": 28,
+"de": "Der Wagen gehört unserem Gemeinschaftsgarten hinter dem Bahnhof."
+},
+{
+"id": 454,
+"k": 6,
+"p": 28,
+"de": "Ich wollte ihn gestern nur kurz abstellen, und dann kam mein Zug."
+},
+{
+"id": 455,
+"k": 6,
+"p": 29,
+"de": "Können Sie uns sagen, was unter der Decke liegt?"
+},
+{
+"id": 456,
+"k": 6,
+"p": 30,
+"de": "Kartoffeln, Handschuhe, Samen und meine Liste für das Gewächshaus."
+},
+{
+"id": 457,
+"k": 6,
+"p": 30,
+"de": "Haben Sie sie gelesen?"
+},
+{
+"id": 458,
+"k": 6,
+"p": 31,
+"de": "Cem schon."
+},
+{
+"id": 459,
+"k": 6,
+"p": 31,
+"de": "Er hat sich große Sorgen um Bett 7 gemacht."
+},
+{
+"id": 460,
+"k": 6,
+"p": 32,
+"de": "Frau Okonkwo lachte, bis sie sich am Wagen festhalten musste."
+},
+{
+"id": 461,
+"k": 6,
+"p": 32,
+"de": "Am nächsten Tag brachte sie einen großen Topf Suppe: Kartoffeln und Lauch, alles frisch aus „Bett 9“."
+},
+{
+"id": 462,
+"k": 6,
+"p": 33,
+"de": "Schmeckt wunderbar."
+},
+{
+"id": 463,
+"k": 6,
+"p": 33,
+"de": "Und jetzt entschuldigt mich, ich bin müde."
+},
+{
+"id": 464,
+"k": 6,
+"p": 33,
+"de": "Ich gehe nach Hause in mein Beet."
+},
+{
+"id": 465,
+"k": 7,
+"p": 0,
+"de": "An einem Freitag im November saß jemand auf dem Tresen, der dort nicht hingehörte: ein Bär."
+},
+{
+"id": 466,
+"k": 7,
+"p": 0,
+"de": "Genauer gesagt war es nur der Kopf, aus braunem Plüsch und größer als ein Autoreifen."
+},
+{
+"id": 467,
+"k": 7,
+"p": 0,
+"de": "Eine Reisende hatte ihn im Zug auf einem Fensterplatz gefunden."
+},
+{
+"id": 468,
+"k": 7,
+"p": 1,
+"de": "Der hat bestimmt einem Kind gehört!"
+},
+{
+"id": 469,
+"k": 7,
+"p": 1,
+"de": "Für Karneval."
+},
+{
+"id": 470,
+"k": 7,
+"p": 2,
+"de": "Probier ihn mal vorsichtig auf."
+},
+{
+"id": 471,
+"k": 7,
+"p": 3,
+"de": "Pippa verschwand bis zum Bauch in dem Kopf."
+},
+{
+"id": 472,
+"k": 7,
+"p": 4,
+"de": "dumpf"
+},
+{
+"id": 473,
+"k": 7,
+"p": 4,
+"de": "Hier ist es riesig!"
+},
+{
+"id": 474,
+"k": 7,
+"p": 4,
+"de": "Und ganz oben ist ein kleiner Lüfter mit einer Batterie."
+},
+{
+"id": 475,
+"k": 7,
+"p": 4,
+"de": "Und ein Zettel!"
+},
+{
+"id": 476,
+"k": 7,
+"p": 5,
+"de": "Pause nach 20 Min.!"
+},
+{
+"id": 477,
+"k": 7,
+"p": 5,
+"de": "Viel Wasser trinken!"
+},
+{
+"id": 478,
+"k": 7,
+"p": 5,
+"de": "Schweißband waschen!"
+},
+{
+"id": 479,
+"k": 7,
+"p": 6,
+"de": "Ein Kostüm mit Lüftung."
+},
+{
+"id": 480,
+"k": 7,
+"p": 6,
+"de": "So gut war mein Zug früher nicht."
+},
+{
+"id": 481,
+"k": 7,
+"p": 7,
+"de": "Und teuer war es auch, schaut euch die Nähte an."
+},
+{
+"id": 482,
+"k": 7,
+"p": 7,
+"de": "Das ist für einen Erwachsenen gemacht, und nicht nur für einen einzigen Tag."
+},
+{
+"id": 483,
+"k": 7,
+"p": 8,
+"de": "In einem Fach steckt noch ein Besucherausweis."
+},
+{
+"id": 484,
+"k": 7,
+"p": 8,
+"de": "„Jobmesse, Stadthalle“."
+},
+{
+"id": 485,
+"k": 7,
+"p": 8,
+"de": "Kein Name, nur ein Wort: „Öffentlichkeitsarbeit“."
+},
+{
+"id": 486,
+"k": 7,
+"p": 9,
+"de": "Kurz nach vier öffnete sich langsam die grüne Tür."
+},
+{
+"id": 487,
+"k": 7,
+"p": 9,
+"de": "Ein Mann im blauen Hemd sah zuerst nach links, dann nach rechts, und erst dann herein."
+},
+{
+"id": 488,
+"k": 7,
+"p": 9,
+"de": "Er stellte sich als Herr Ebner vor und füllte sehr langsam ein Formular aus."
+},
+{
+"id": 489,
+"k": 7,
+"p": 10,
+"de": "Was haben Sie verloren?"
+},
+{
+"id": 490,
+"k": 7,
+"p": 10,
+"de": "Berufliche Unterlagen"
+},
+{
+"id": 491,
+"k": 7,
+"p": 10,
+"de": "Größe: etwas größer"
+},
+{
+"id": 492,
+"k": 7,
+"p": 10,
+"de": "Farbe: braun"
+},
+{
+"id": 493,
+"k": 7,
+"p": 10,
+"de": "Material: weich"
+},
+{
+"id": 494,
+"k": 7,
+"p": 11,
+"de": "Weiche Unterlagen."
+},
+{
+"id": 495,
+"k": 7,
+"p": 11,
+"de": "Das hatten wir noch nie."
+},
+{
+"id": 496,
+"k": 7,
+"p": 11,
+"de": "Nicht einmal im Karneval."
+},
+{
+"id": 497,
+"k": 7,
+"p": 12,
+"de": "Wie groß sind sie denn ungefähr?"
+},
+{
+"id": 498,
+"k": 7,
+"p": 13,
+"de": "Etwa so."
+},
+{
+"id": 499,
+"k": 7,
+"p": 14,
+"de": "Er zeigte mit beiden Armen einen großen Kreis."
+},
+{
+"id": 500,
+"k": 7,
+"p": 14,
+"de": "Dabei wurde er rot."
+},
+{
+"id": 501,
+"k": 7,
+"p": 15,
+"de": "Und was machen Sie beruflich, wenn ich fragen darf?"
+},
+{
+"id": 502,
+"k": 7,
+"p": 16,
+"de": "Ich bin auf der Messe."
+},
+{
+"id": 503,
+"k": 7,
+"p": 16,
+"de": "Für eine Heizungsfirma."
+},
+{
+"id": 504,
+"k": 7,
+"p": 16,
+"de": "In der …"
+},
+{
+"id": 505,
+"k": 7,
+"p": 16,
+"de": "Öffentlichkeitsarbeit."
+},
+{
+"id": 506,
+"k": 7,
+"p": 16,
+"de": "Ich mache dort sozusagen Werbung."
+},
+{
+"id": 507,
+"k": 7,
+"p": 16,
+"de": "Aber ohne zu sprechen."
+},
+{
+"id": 508,
+"k": 7,
+"p": 17,
+"de": "Schreiben Sie Texte?"
+},
+{
+"id": 509,
+"k": 7,
+"p": 18,
+"de": "Meine Familie glaubt das."
+},
+{
+"id": 510,
+"k": 7,
+"p": 18,
+"de": "Ich habe zu Hause gesagt, dass ich im Büro arbeite."
+},
+{
+"id": 511,
+"k": 7,
+"p": 18,
+"de": "Das klang irgendwie besser."
+},
+{
+"id": 512,
+"k": 7,
+"p": 19,
+"de": "Imani beugte sich über den Tresen."
+},
+{
+"id": 513,
+"k": 7,
+"p": 19,
+"de": "Unten an seiner dunklen Hose, dort, wo der Stoff den Schuh berührte, hingen viele kleine braune Haare."
+},
+{
+"id": 514,
+"k": 7,
+"p": 19,
+"de": "Einen Hund hatte Herr Ebner nicht dabei."
+},
+{
+"id": 515,
+"k": 7,
+"p": 20,
+"de": "Imani legte eine Decke über den Bärenkopf und schickte Herrn Tillmann mit Pippa zur Kaffeeecke."
+},
+{
+"id": 516,
+"k": 7,
+"p": 21,
+"de": "leise"
+},
+{
+"id": 517,
+"k": 7,
+"p": 21,
+"de": "Herr Ebner, Sie müssen hier nichts erklären."
+},
+{
+"id": 518,
+"k": 7,
+"p": 21,
+"de": "Nennen Sie mir nur eine Sache, die ein Fremder nicht wissen kann."
+},
+{
+"id": 519,
+"k": 7,
+"p": 22,
+"de": "Der Lüfter ist oben links ein bisschen locker."
+},
+{
+"id": 520,
+"k": 7,
+"p": 22,
+"de": "Ohne ihn würde ich in dem Kostüm keine fünf Minuten durchhalten."
+},
+{
+"id": 521,
+"k": 7,
+"p": 22,
+"de": "Gestern war ich so müde, dass ich den Kopf im Zug neben mich gesetzt habe."
+},
+{
+"id": 522,
+"k": 7,
+"p": 22,
+"de": "Und dann bin ich ohne ihn ausgestiegen."
+},
+{
+"id": 523,
+"k": 7,
+"p": 23,
+"de": "Dann ist alles klar."
+},
+{
+"id": 524,
+"k": 7,
+"p": 23,
+"de": "Bitte unterschreiben Sie hier."
+},
+{
+"id": 525,
+"k": 7,
+"p": 23,
+"de": "Ich packe Ihnen die Unterlagen in eine neutrale Kiste."
+},
+{
+"id": 526,
+"k": 7,
+"p": 24,
+"de": "Die Kiste war wirklich neutral."
+},
+{
+"id": 527,
+"k": 7,
+"p": 24,
+"de": "Leider schauten oben zwei runde Ohren heraus."
+},
+{
+"id": 528,
+"k": 7,
+"p": 24,
+"de": "Und leider stand in der Tür inzwischen ein Mädchen mit einer Sporttasche."
+},
+{
+"id": 529,
+"k": 7,
+"p": 25,
+"de": "Hallo, Papa!"
+},
+{
+"id": 530,
+"k": 7,
+"p": 25,
+"de": "Ist Bruno wieder da?"
+},
+{
+"id": 531,
+"k": 7,
+"p": 26,
+"de": "Rieke!"
+},
+{
+"id": 532,
+"k": 7,
+"p": 26,
+"de": "Das ist … also, das sind meine …"
+},
+{
+"id": 533,
+"k": 7,
+"p": 27,
+"de": "Papa, ich weiß es seit einem Jahr."
+},
+{
+"id": 534,
+"k": 7,
+"p": 27,
+"de": "Wenn du kochst, winkst du genau wie der Bär auf der Messe."
+},
+{
+"id": 535,
+"k": 7,
+"p": 28,
+"de": "Und es ist dir nicht peinlich?"
+},
+{
+"id": 536,
+"k": 7,
+"p": 29,
+"de": "Peinlich?"
+},
+{
+"id": 537,
+"k": 7,
+"p": 29,
+"de": "Alle in meiner Klasse wollen ein Foto mit dir!"
+},
+{
+"id": 538,
+"k": 7,
+"p": 30,
+"de": "Herr Ebner sagte nichts."
+},
+{
+"id": 539,
+"k": 7,
+"p": 30,
+"de": "Dann nahm er den Kopf aus der Kiste, setzte ihn auf und winkte."
+},
+{
+"id": 540,
+"k": 7,
+"p": 30,
+"de": "Pippa winkte zurück."
+},
+{
+"id": 541,
+"k": 7,
+"p": 30,
+"de": "Sogar Herr Tillmann kam aus der Kaffeeecke und hob kurz die Hand."
+},
+{
+"id": 542,
+"k": 7,
+"p": 31,
+"de": "Auf Wiedersehen, Herr Bruno."
+},
+{
+"id": 543,
+"k": 7,
+"p": 31,
+"de": "Und denken Sie an Ihre Pause."
+},
+{
+"id": 544,
+"k": 8,
+"p": 0,
+"de": "Es war Dienstag, die Sonne schien, und auf dem Tresen lag ein dunkelblauer Regenschirm."
+},
+{
+"id": 545,
+"k": 8,
+"p": 0,
+"de": "Olga musste keinen neuen Anhänger schreiben."
+},
+{
+"id": 546,
+"k": 8,
+"p": 0,
+"de": "Sie kannte ihn schon."
+},
+{
+"id": 547,
+"k": 8,
+"p": 1,
+"de": "Der Schirm lag wieder auf der Bank neben meinem Kiosk."
+},
+{
+"id": 548,
+"k": 8,
+"p": 1,
+"de": "Ordentlich gefaltet, wie immer."
+},
+{
+"id": 549,
+"k": 8,
+"p": 2,
+"de": "Zum vierten Mal hintereinander, und jedes Mal an einem Dienstag."
+},
+{
+"id": 550,
+"k": 8,
+"p": 2,
+"de": "Olga, zeig mir doch mal die alten Meldungen von diesem Herrn Bekele."
+},
+{
+"id": 551,
+"k": 8,
+"p": 3,
+"de": "28. Oktober"
+},
+{
+"id": 552,
+"k": 8,
+"p": 3,
+"de": "Ich habe meinen Schirm verloren."
+},
+{
+"id": 553,
+"k": 8,
+"p": 3,
+"de": "Er ist blau."
+},
+{
+"id": 554,
+"k": 8,
+"p": 4,
+"de": "4. November"
+},
+{
+"id": 555,
+"k": 8,
+"p": 4,
+"de": "Ich habe heute im Zug aus Marnitz meinen Schirm vergessen."
+},
+{
+"id": 556,
+"k": 8,
+"p": 4,
+"de": "Er ist dunkelblau und hat einen schwarzen Griff."
+},
+{
+"id": 557,
+"k": 8,
+"p": 4,
+"de": "Er lag im zweiten Wagen unter dem Sitz."
+},
+{
+"id": 558,
+"k": 8,
+"p": 5,
+"de": "11. November"
+},
+{
+"id": 559,
+"k": 8,
+"p": 5,
+"de": "Als ich heute um 7.52 Uhr in Marnitz eingestiegen bin, hatte ich meinen dunkelblauen Schirm noch bei mir."
+},
+{
+"id": 560,
+"k": 8,
+"p": 5,
+"de": "Er ist ungefähr 90 Zentimeter lang und hat einen gebogenen Griff."
+},
+{
+"id": 561,
+"k": 8,
+"p": 5,
+"de": "Ich saß in Wagen 3 am Fenster."
+},
+{
+"id": 562,
+"k": 8,
+"p": 5,
+"de": "Könnten Sie mir bitte mitteilen, ob er abgegeben wurde?"
+},
+{
+"id": 563,
+"k": 8,
+"p": 6,
+"de": "Jede Woche wird der Text länger."
+},
+{
+"id": 564,
+"k": 8,
+"p": 6,
+"de": "Und der Schirm soll im Zug liegen, obwohl Linh ihn immer auf der Bank findet."
+},
+{
+"id": 565,
+"k": 8,
+"p": 7,
+"de": "Vielleicht ist er einfach vergesslich."
+},
+{
+"id": 566,
+"k": 8,
+"p": 8,
+"de": "Jemand, der die Nummer des Wagens und die Uhrzeit weiß?"
+},
+{
+"id": 567,
+"k": 8,
+"p": 8,
+"de": "So ein Gedächtnis hätte ich gern."
+},
+{
+"id": 568,
+"k": 8,
+"p": 9,
+"de": "Pünktlich um neun kam Herr Bekele herein."
+},
+{
+"id": 569,
+"k": 8,
+"p": 9,
+"de": "Er trug eine Brille und hatte ein dickes Heft unter dem Arm."
+},
+{
+"id": 570,
+"k": 8,
+"p": 9,
+"de": "Den Schirm auf dem Tresen sah er nicht einmal an."
+},
+{
+"id": 571,
+"k": 8,
+"p": 10,
+"de": "Guten Morgen!"
+},
+{
+"id": 572,
+"k": 8,
+"p": 10,
+"de": "Ich möchte einen Verlust melden."
+},
+{
+"id": 573,
+"k": 8,
+"p": 10,
+"de": "Bitte fragen Sie heute so streng wie möglich."
+},
+{
+"id": 574,
+"k": 8,
+"p": 11,
+"de": "So streng wie möglich?"
+},
+{
+"id": 575,
+"k": 8,
+"p": 12,
+"de": "Ja, bitte."
+},
+{
+"id": 576,
+"k": 8,
+"p": 12,
+"de": "Letzte Woche waren Sie viel zu nett."
+},
+{
+"id": 577,
+"k": 8,
+"p": 13,
+"de": "Gut."
+},
+{
+"id": 578,
+"k": 8,
+"p": 13,
+"de": "Wo genau haben Sie den Schirm zuletzt gesehen?"
+},
+{
+"id": 579,
+"k": 8,
+"p": 14,
+"de": "Zuletzt habe ich ihn gesehen, als ich … nein, Moment."
+},
+{
+"id": 580,
+"k": 8,
+"p": 14,
+"de": "Als ich ausgestiegen bin."
+},
+{
+"id": 581,
+"k": 8,
+"p": 15,
+"de": "Er schlug das Heft auf und notierte etwas."
+},
+{
+"id": 582,
+"k": 8,
+"p": 15,
+"de": "Olga konnte kurz hineinsehen: lange Listen mit Wörtern, viele Pfeile und ganz unten in roter Schrift ein Datum: 29. November."
+},
+{
+"id": 583,
+"k": 8,
+"p": 16,
+"de": "Beschreiben Sie bitte auch eine Person, die in Ihrer Nähe war."
+},
+{
+"id": 584,
+"k": 8,
+"p": 17,
+"de": "freut sich"
+},
+{
+"id": 585,
+"k": 8,
+"p": 17,
+"de": "Sehr gute Frage!"
+},
+{
+"id": 586,
+"k": 8,
+"p": 17,
+"de": "Da war ein Mann, den ich aus meiner Tanzschule kenne."
+},
+{
+"id": 587,
+"k": 8,
+"p": 17,
+"de": "Er ist groß, Ende dreißig und trägt einen grauen Wollmantel, der bis zum Knie geht."
+},
+{
+"id": 588,
+"k": 8,
+"p": 18,
+"de": "Grau, bis zum Knie?"
+},
+{
+"id": 589,
+"k": 8,
+"p": 18,
+"de": "Genau so einen Mantel hatten wir im September hier."
+},
+{
+"id": 590,
+"k": 8,
+"p": 19,
+"de": "Dann gibt es den gleichen wohl zweimal."
+},
+{
+"id": 591,
+"k": 8,
+"p": 19,
+"de": "War mein Satz richtig?"
+},
+{
+"id": 592,
+"k": 8,
+"p": 20,
+"de": "Olga sah Ruth an, und Ruth sah auf das Heft."
+},
+{
+"id": 593,
+"k": 8,
+"p": 20,
+"de": "Draußen schien die Sonne auf die leere Bank."
+},
+{
+"id": 594,
+"k": 8,
+"p": 21,
+"de": "Perfekt."
+},
+{
+"id": 595,
+"k": 8,
+"p": 21,
+"de": "Sie machen bald eine Deutschprüfung, stimmt’s?"
+},
+{
+"id": 596,
+"k": 8,
+"p": 22,
+"de": "leise"
+},
+{
+"id": 597,
+"k": 8,
+"p": 22,
+"de": "Am 29. November."
+},
+{
+"id": 598,
+"k": 8,
+"p": 22,
+"de": "Ich bin Ingenieur und kann Brücken berechnen."
+},
+{
+"id": 599,
+"k": 8,
+"p": 22,
+"de": "Aber Gegenstände beschreiben und Probleme lösen, und das alles auf Deutsch?"
+},
+{
+"id": 600,
+"k": 8,
+"p": 22,
+"de": "Wo übt man das?"
+},
+{
+"id": 601,
+"k": 8,
+"p": 22,
+"de": "Es tut mir leid."
+},
+{
+"id": 602,
+"k": 8,
+"p": 22,
+"de": "Bin ich Ihnen auf die Nerven gegangen?"
+},
+{
+"id": 603,
+"k": 8,
+"p": 23,
+"de": "Überhaupt nicht."
+},
+{
+"id": 604,
+"k": 8,
+"p": 23,
+"de": "Aber das nächste Mal sagen Sie es uns bitte."
+},
+{
+"id": 605,
+"k": 8,
+"p": 23,
+"de": "Dann üben wir richtig."
+},
+{
+"id": 606,
+"k": 8,
+"p": 24,
+"de": "Von da an spielte das ganze Team mit."
+},
+{
+"id": 607,
+"k": 8,
+"p": 24,
+"de": "Ruth wurde die strengste Prüferin des Bahnhofs."
+},
+{
+"id": 608,
+"k": 8,
+"p": 24,
+"de": "Linh meldete sich als Zeugin, und Cem verlor zur Übung seinen Fahrradhelm, leider wirklich."
+},
+{
+"id": 609,
+"k": 8,
+"p": 25,
+"de": "Am Dienstag nach der Prüfung lief Herr Bekele fast über den Bahnsteig."
+},
+{
+"id": 610,
+"k": 8,
+"p": 26,
+"de": "Stellen Sie sich vor: Ich musste einen Regenschirm beschreiben!"
+},
+{
+"id": 611,
+"k": 8,
+"p": 26,
+"de": "Ich habe zehn Minuten geredet."
+},
+{
+"id": 612,
+"k": 8,
+"p": 26,
+"de": "Sie mussten mich stoppen!"
+},
+{
+"id": 613,
+"k": 8,
+"p": 27,
+"de": "Er umarmte Linh, schüttelte Olga und Ruth lange die Hand und lief glücklich zu seinem Zug."
+},
+{
+"id": 614,
+"k": 8,
+"p": 27,
+"de": "Auf dem Tresen blieb ein dunkelblauer Schirm liegen."
+},
+{
+"id": 615,
+"k": 8,
+"p": 28,
+"de": "Ist das jetzt wieder eine Übung?"
+},
+{
+"id": 616,
+"k": 8,
+"p": 29,
+"de": "Nein."
+},
+{
+"id": 617,
+"k": 8,
+"p": 29,
+"de": "Diesmal hat er ihn wirklich vergessen."
+},
+{
+"id": 618,
+"k": 9,
+"p": 0,
+"de": "Anfang Dezember brachte eine ältere Dame eine rote Geldbörse ins Fundbüro."
+},
+{
+"id": 619,
+"k": 9,
+"p": 0,
+"de": "Olga und Cem zählten zu zweit: 62,40 Euro."
+},
+{
+"id": 620,
+"k": 9,
+"p": 0,
+"de": "Daneben lagen drei Kundenkarten."
+},
+{
+"id": 621,
+"k": 9,
+"p": 1,
+"de": "„Ines“, „Milan“, „Fabian“."
+},
+{
+"id": 622,
+"k": 9,
+"p": 1,
+"de": "Drei verschiedene Leute."
+},
+{
+"id": 623,
+"k": 9,
+"p": 1,
+"de": "Olga, das ist ein Dieb!"
+},
+{
+"id": 624,
+"k": 9,
+"p": 2,
+"de": "Ein Dieb, der das Geld in der Börse lässt?"
+},
+{
+"id": 625,
+"k": 9,
+"p": 3,
+"de": "Ein sehr dummer Dieb."
+},
+{
+"id": 626,
+"k": 9,
+"p": 3,
+"de": "Oder ein sehr müder."
+},
+{
+"id": 627,
+"k": 9,
+"p": 4,
+"de": "Lies erst einmal weiter."
+},
+{
+"id": 628,
+"k": 9,
+"p": 4,
+"de": "Da steckt noch ein Zettel."
+},
+{
+"id": 629,
+"k": 9,
+"p": 5,
+"de": "Hafermilch!!"
+},
+{
+"id": 630,
+"k": 9,
+"p": 5,
+"de": "Putzmittel – wer ist dran?"
+},
+{
+"id": 631,
+"k": 9,
+"p": 5,
+"de": "Nicht schon wieder die teuren Nudeln!"
+},
+{
+"id": 632,
+"k": 9,
+"p": 5,
+"de": "Doch!"
+},
+{
+"id": 633,
+"k": 9,
+"p": 6,
+"de": "Cem holte erst einmal Kaffee."
+},
+{
+"id": 634,
+"k": 9,
+"p": 6,
+"de": "Vor ihm am Kiosk stand ein großer Mann im grauen Mantel und kaufte eine Tafel Schokolade."
+},
+{
+"id": 635,
+"k": 9,
+"p": 6,
+"de": "„Für meine Freundin“, sagte er zu Linh."
+},
+{
+"id": 636,
+"k": 9,
+"p": 6,
+"de": "„Sie ist seit Wochen so still.“"
+},
+{
+"id": 637,
+"k": 9,
+"p": 6,
+"de": "Als Cem zurückkam, hatte Olga noch ein Papier gefunden."
+},
+{
+"id": 638,
+"k": 9,
+"p": 7,
+"de": "Woche 47: I."
+},
+{
+"id": 639,
+"k": 9,
+"p": 7,
+"de": "20 Euro, M."
+},
+{
+"id": 640,
+"k": 9,
+"p": 7,
+"de": "20 Euro, F."
+},
+{
+"id": 641,
+"k": 9,
+"p": 7,
+"de": "20 Euro"
+},
+{
+"id": 642,
+"k": 9,
+"p": 7,
+"de": "Woche 48: I."
+},
+{
+"id": 643,
+"k": 9,
+"p": 7,
+"de": "20 Euro, M."
+},
+{
+"id": 644,
+"k": 9,
+"p": 7,
+"de": "20 Euro, F."
+},
+{
+"id": 645,
+"k": 9,
+"p": 7,
+"de": "20 Euro"
+},
+{
+"id": 646,
+"k": 9,
+"p": 7,
+"de": "Woche 49: I."
+},
+{
+"id": 647,
+"k": 9,
+"p": 7,
+"de": "20 Euro, M."
+},
+{
+"id": 648,
+"k": 9,
+"p": 7,
+"de": "20 Euro, F. morgen!!"
+},
+{
+"id": 649,
+"k": 9,
+"p": 8,
+"de": "Also eine Familie."
+},
+{
+"id": 650,
+"k": 9,
+"p": 8,
+"de": "Vater, Mutter und ein Kind."
+},
+{
+"id": 651,
+"k": 9,
+"p": 9,
+"de": "Zahlt bei euch zu Hause das Kind jede Woche zwanzig Euro in die Kasse?"
+},
+{
+"id": 652,
+"k": 9,
+"p": 10,
+"de": "Nein."
+},
+{
+"id": 653,
+"k": 9,
+"p": 10,
+"de": "Bei uns bekommt das Kind Geld."
+},
+{
+"id": 654,
+"k": 9,
+"p": 10,
+"de": "Auch noch mit 29."
+},
+{
+"id": 655,
+"k": 9,
+"p": 11,
+"de": "Und schau mal hier: Jemand hat einen Schlüssel gezeichnet."
+},
+{
+"id": 656,
+"k": 9,
+"p": 11,
+"de": "Darunter steht: „Der Ersatzschlüssel liegt jetzt bei Frau Kurz im ersten Stock."
+},
+{
+"id": 657,
+"k": 9,
+"p": 11,
+"de": "Bitte sperrt euch nicht wieder alle drei aus!“"
+},
+{
+"id": 658,
+"k": 9,
+"p": 12,
+"de": "Drei Leute, eine Tür."
+},
+{
+"id": 659,
+"k": 9,
+"p": 12,
+"de": "Und einer kauft heimlich teure Nudeln."
+},
+{
+"id": 660,
+"k": 9,
+"p": 12,
+"de": "Das klingt fast wie bei meiner Schwester."
+},
+{
+"id": 661,
+"k": 9,
+"p": 13,
+"de": "Sieh dir noch einmal die Kasse an."
+},
+{
+"id": 662,
+"k": 9,
+"p": 13,
+"de": "In welcher Familie zahlen alle genau gleich viel?"
+},
+{
+"id": 663,
+"k": 9,
+"p": 14,
+"de": "Cem schrieb die drei Namen auf ein Blatt und zog einen großen Kreis darum."
+},
+{
+"id": 664,
+"k": 9,
+"p": 14,
+"de": "Im selben Moment klingelte die Messingglocke auf dem Tresen."
+},
+{
+"id": 665,
+"k": 9,
+"p": 15,
+"de": "Hallo!"
+},
+{
+"id": 666,
+"k": 9,
+"p": 15,
+"de": "Ich suche eine rote Geldbörse."
+},
+{
+"id": 667,
+"k": 9,
+"p": 15,
+"de": "Sie gehört eigentlich nicht mir, sondern unserer WG."
+},
+{
+"id": 668,
+"k": 9,
+"p": 15,
+"de": "Verloren hat sie Fabian."
+},
+{
+"id": 669,
+"k": 9,
+"p": 16,
+"de": "Können Sie mir sagen, was darin ist?"
+},
+{
+"id": 670,
+"k": 9,
+"p": 17,
+"de": "Unser Haushaltsgeld, drei Karten und ein Einkaufszettel mit viel Streit."
+},
+{
+"id": 671,
+"k": 9,
+"p": 18,
+"de": "Bevor Olga antworten konnte, ging die Tür wieder auf."
+},
+{
+"id": 672,
+"k": 9,
+"p": 19,
+"de": "Guten Tag, ist hier eine rote Geldbörse …"
+},
+{
+"id": 673,
+"k": 9,
+"p": 19,
+"de": "Oh."
+},
+{
+"id": 674,
+"k": 9,
+"p": 19,
+"de": "Ines."
+},
+{
+"id": 675,
+"k": 9,
+"p": 20,
+"de": "Milan!"
+},
+{
+"id": 676,
+"k": 9,
+"p": 20,
+"de": "Fabian hat sie verloren, oder?"
+},
+{
+"id": 677,
+"k": 9,
+"p": 21,
+"de": "Nein, ich dachte, du hättest sie verloren!"
+},
+{
+"id": 678,
+"k": 9,
+"p": 22,
+"de": "Fünf Minuten später kam der Dritte, ganz außer Atem."
+},
+{
+"id": 679,
+"k": 9,
+"p": 23,
+"de": "Milan hat unsere Geldbörse …"
+},
+{
+"id": 680,
+"k": 9,
+"p": 23,
+"de": "Ach, ihr seid schon alle da."
+},
+{
+"id": 681,
+"k": 9,
+"p": 24,
+"de": "Mir ist egal, wer sie verloren hat."
+},
+{
+"id": 682,
+"k": 9,
+"p": 24,
+"de": "Mir ist nur wichtig, dass Sie zusammen unterschreiben."
+},
+{
+"id": 683,
+"k": 9,
+"p": 24,
+"de": "Alle drei."
+},
+{
+"id": 684,
+"k": 9,
+"p": 25,
+"de": "Und die Finderin bekommt 1,56 Euro Finderlohn."
+},
+{
+"id": 685,
+"k": 9,
+"p": 25,
+"de": "Sie sitzt noch in der Kaffeeecke."
+},
+{
+"id": 686,
+"k": 9,
+"p": 26,
+"de": "Das sind genau 52 Cent pro Person."
+},
+{
+"id": 687,
+"k": 9,
+"p": 26,
+"de": "Das können Sie in Ihre Tabelle schreiben."
+},
+{
+"id": 688,
+"k": 9,
+"p": 27,
+"de": "Die ältere Dame wollte aber kein Geld."
+},
+{
+"id": 689,
+"k": 9,
+"p": 27,
+"de": "Sie hatte den Einkaufszettel auch gesehen und nur eine einzige Frage: Wer kaufte immer die teuren Nudeln?"
+},
+{
+"id": 690,
+"k": 9,
+"p": 27,
+"de": "Es wurde sehr still."
+},
+{
+"id": 691,
+"k": 9,
+"p": 27,
+"de": "Ines sah Fabian an, und Fabian sah zur Decke."
+},
+{
+"id": 692,
+"k": 9,
+"p": 28,
+"de": "leise"
+},
+{
+"id": 693,
+"k": 9,
+"p": 28,
+"de": "Ich."
+},
+{
+"id": 694,
+"k": 9,
+"p": 28,
+"de": "Sie schmecken einfach besser."
+},
+{
+"id": 695,
+"k": 9,
+"p": 28,
+"de": "Es tut mir leid."
+},
+{
+"id": 696,
+"k": 9,
+"p": 29,
+"de": "Ich fände es schön, wenn du das vorher absprichst."
+},
+{
+"id": 697,
+"k": 9,
+"p": 30,
+"de": "Und ich fände es schön, wenn du heute kochst."
+},
+{
+"id": 698,
+"k": 9,
+"p": 30,
+"de": "Die Vorräte reichen für ein Jahr."
+},
+{
+"id": 699,
+"k": 9,
+"p": 31,
+"de": "Einverstanden."
+},
+{
+"id": 700,
+"k": 9,
+"p": 31,
+"de": "Und Sie hier sind alle herzlich eingeladen!"
+},
+{
+"id": 701,
+"k": 9,
+"p": 32,
+"de": "Am Abend aßen sechs Leute in einer kleinen Küche die besten Nudeln von Lauterfurt."
+},
+{
+"id": 702,
+"k": 9,
+"p": 32,
+"de": "Cem bekam zum Dank die Aufgabe, abzuwaschen."
+},
+{
+"id": 703,
+"k": 9,
+"p": 32,
+"de": "Er war dran, das stand jetzt auf dem Zettel."
+},
+{
+"id": 704,
+"k": 10,
+"p": 0,
+"de": "Am Dienstag, dem 9. Dezember, hing neben der grünen Tür ein neues Papier."
+},
+{
+"id": 705,
+"k": 10,
+"p": 0,
+"de": "Rund drei Monate lang hatte der Ring im Lager gelegen, und niemand hatte nach ihm gefragt."
+},
+{
+"id": 706,
+"k": 10,
+"p": 1,
+"de": "Ring, Metall, mit Gravur"
+},
+{
+"id": 707,
+"k": 10,
+"p": 1,
+"de": "Gefunden: 9. September, abends, S-Bahn"
+},
+{
+"id": 708,
+"k": 10,
+"p": 1,
+"de": "Frist: 4 Wochen"
+},
+{
+"id": 709,
+"k": 10,
+"p": 1,
+"de": "Danach wird der Ring versteigert."
+},
+{
+"id": 710,
+"k": 10,
+"p": 2,
+"de": "Versteigert?"
+},
+{
+"id": 711,
+"k": 10,
+"p": 2,
+"de": "Das dürfen Sie nicht!"
+},
+{
+"id": 712,
+"k": 10,
+"p": 2,
+"de": "Da wartet doch jemand auf eine Antwort!"
+},
+{
+"id": 713,
+"k": 10,
+"p": 3,
+"de": "Deshalb denken wir heute noch einmal alle nach."
+},
+{
+"id": 714,
+"k": 10,
+"p": 3,
+"de": "„L., ja?"
+},
+{
+"id": 715,
+"k": 10,
+"p": 3,
+"de": "9.9. – S.“"
+},
+{
+"id": 716,
+"k": 10,
+"p": 3,
+"de": "Was wissen wir?"
+},
+{
+"id": 717,
+"k": 10,
+"p": 4,
+"de": "Am 9. September war Tanzabend."
+},
+{
+"id": 718,
+"k": 10,
+"p": 4,
+"de": "Mein Mantel hing den ganzen Abend in der Garderobe."
+},
+{
+"id": 719,
+"k": 10,
+"p": 5,
+"de": "Und von Herrn Bekele wissen wir, dass dort noch ein Mann genau den gleichen Mantel trägt."
+},
+{
+"id": 720,
+"k": 10,
+"p": 5,
+"de": "Aber Cem sucht seit Wochen einen Mann mit S., der eine Frau mit L. fragen wollte."
+},
+{
+"id": 721,
+"k": 10,
+"p": 6,
+"de": "Ich bin es nicht."
+},
+{
+"id": 722,
+"k": 10,
+"p": 6,
+"de": "Und Lotte aus der Tanzschule ist seit dreißig Jahren verheiratet."
+},
+{
+"id": 723,
+"k": 10,
+"p": 7,
+"de": "Linh legte eine Karte auf den Tresen."
+},
+{
+"id": 724,
+"k": 10,
+"p": 7,
+"de": "Der nette Mann mit der Schokolade hatte sie am Kiosk geschrieben und Linh gebeten, den Text zu prüfen."
+},
+{
+"id": 725,
+"k": 10,
+"p": 7,
+"de": "Sie durfte die Karte auch Olga zeigen, denn der Mann wusste nicht mehr weiter."
+},
+{
+"id": 726,
+"k": 10,
+"p": 8,
+"de": "Du bist so still seit dem Morgen nach dem Tanzen."
+},
+{
+"id": 727,
+"k": 10,
+"p": 8,
+"de": "Du hast gefragt, ob ich gefunden habe, was in meiner Manteltasche war."
+},
+{
+"id": 728,
+"k": 10,
+"p": 8,
+"de": "Ich habe gesagt: „Ja, danke, war lecker!“"
+},
+{
+"id": 729,
+"k": 10,
+"p": 8,
+"de": "War das falsch?"
+},
+{
+"id": 730,
+"k": 10,
+"p": 8,
+"de": "Die nächste Schokolade teilen wir."
+},
+{
+"id": 731,
+"k": 10,
+"p": 8,
+"de": "Dein Leo"
+},
+{
+"id": 732,
+"k": 10,
+"p": 9,
+"de": "Schokolade in der Manteltasche?"
+},
+{
+"id": 733,
+"k": 10,
+"p": 9,
+"de": "In meiner war keine."
+},
+{
+"id": 734,
+"k": 10,
+"p": 9,
+"de": "Welche Farbe hat sein Mantel?"
+},
+{
+"id": 735,
+"k": 10,
+"p": 10,
+"de": "Grau."
+},
+{
+"id": 736,
+"k": 10,
+"p": 10,
+"de": "Er steht gerade draußen am Kiosk und wartet auf seine Freundin."
+},
+{
+"id": 737,
+"k": 10,
+"p": 10,
+"de": "Sie fährt Straßenbahn und trinkt seit September nur noch schwarzen Kaffee."
+},
+{
+"id": 738,
+"k": 10,
+"p": 11,
+"de": "Die Fahrerin, die früher gesungen hat?"
+},
+{
+"id": 739,
+"k": 10,
+"p": 12,
+"de": "Ja, Selma."
+},
+{
+"id": 740,
+"k": 10,
+"p": 12,
+"de": "Komisch, sie steht schon seit zehn Minuten vor eurer Bekanntmachung."
+},
+{
+"id": 741,
+"k": 10,
+"p": 12,
+"de": "Leo hat sie noch gar nicht gesehen."
+},
+{
+"id": 742,
+"k": 10,
+"p": 13,
+"de": "Olga nahm den Ring aus der Schachtel und las noch einmal die Gravur."
+},
+{
+"id": 743,
+"k": 10,
+"p": 13,
+"de": "Drei Monate lang hatten sie alle dieselbe Geschichte im Kopf gehabt: ein Mann, eine Frau, eine Frage."
+},
+{
+"id": 744,
+"k": 10,
+"p": 13,
+"de": "„Dinge lügen nicht“, murmelte sie."
+},
+{
+"id": 745,
+"k": 10,
+"p": 13,
+"de": "„Sie reden nur leise.“"
+},
+{
+"id": 746,
+"k": 10,
+"p": 14,
+"de": "Da ging die Tür auf."
+},
+{
+"id": 747,
+"k": 10,
+"p": 14,
+"de": "Eine Frau in Uniform kam herein, blass und sehr entschlossen."
+},
+{
+"id": 748,
+"k": 10,
+"p": 15,
+"de": "Guten Tag, Wendt."
+},
+{
+"id": 749,
+"k": 10,
+"p": 15,
+"de": "Der Ring ist aus Silber."
+},
+{
+"id": 750,
+"k": 10,
+"p": 15,
+"de": "Innen steht: „L., ja?"
+},
+{
+"id": 751,
+"k": 10,
+"p": 15,
+"de": "9.9. – S.“"
+},
+{
+"id": 752,
+"k": 10,
+"p": 15,
+"de": "Ich habe ihn in der Garderobe in Leos Mantel gesteckt."
+},
+{
+"id": 753,
+"k": 10,
+"p": 15,
+"de": "Das dachte ich jedenfalls."
+},
+{
+"id": 754,
+"k": 10,
+"p": 16,
+"de": "Es war meiner."
+},
+{
+"id": 755,
+"k": 10,
+"p": 16,
+"de": "Es tut mir so leid!"
+},
+{
+"id": 756,
+"k": 10,
+"p": 17,
+"de": "Und am nächsten Morgen sagt Leo zu mir: „Ja, danke, war lecker!“"
+},
+{
+"id": 757,
+"k": 10,
+"p": 17,
+"de": "Ich dachte, das ist ein freundliches Nein."
+},
+{
+"id": 758,
+"k": 10,
+"p": 17,
+"de": "Und nach dem Ring zu fragen, war mir zu peinlich."
+},
+{
+"id": 759,
+"k": 10,
+"p": 18,
+"de": "Hinter ihr stand plötzlich Leo in der Tür."
+},
+{
+"id": 760,
+"k": 10,
+"p": 18,
+"de": "Er sah den Ring, dann Selma."
+},
+{
+"id": 761,
+"k": 10,
+"p": 19,
+"de": "Moment."
+},
+{
+"id": 762,
+"k": 10,
+"p": 19,
+"de": "Du hast den Ring gemeint?"
+},
+{
+"id": 763,
+"k": 10,
+"p": 20,
+"de": "Und du hast die Schokolade gemeint?"
+},
+{
+"id": 764,
+"k": 10,
+"p": 21,
+"de": "In meiner Tasche war nur Schokolade!"
+},
+{
+"id": 765,
+"k": 10,
+"p": 21,
+"de": "Die hatte ich selbst dort vergessen."
+},
+{
+"id": 766,
+"k": 10,
+"p": 21,
+"de": "Seit drei Monaten denke ich, du bist böse, weil ich sie allein gegessen habe!"
+},
+{
+"id": 767,
+"k": 10,
+"p": 22,
+"de": "Selma lachte und weinte gleichzeitig."
+},
+{
+"id": 768,
+"k": 10,
+"p": 22,
+"de": "Dann holte sie tief Luft."
+},
+{
+"id": 769,
+"k": 10,
+"p": 23,
+"de": "Also noch einmal, diesmal laut: Leo, willst du mich heiraten?"
+},
+{
+"id": 770,
+"k": 10,
+"p": 24,
+"de": "Ja!"
+},
+{
+"id": 771,
+"k": 10,
+"p": 25,
+"de": "Er rief es so laut, dass Herr Direktor, die Taube, erschrocken vom Regal flog."
+},
+{
+"id": 772,
+"k": 10,
+"p": 25,
+"de": "Man hörte es auf dem ganzen Gleis, auf dem nichts fuhr."
+},
+{
+"id": 773,
+"k": 10,
+"p": 25,
+"de": "Selma steckte ihm den Ring an, und er passte."
+},
+{
+"id": 774,
+"k": 10,
+"p": 26,
+"de": "Herr Zeller, ohne Ihren Mantel gäbe es diese Geschichte nicht."
+},
+{
+"id": 775,
+"k": 10,
+"p": 26,
+"de": "Möchten Sie unser Trauzeuge sein?"
+},
+{
+"id": 776,
+"k": 10,
+"p": 27,
+"de": "sehr leise"
+},
+{
+"id": 777,
+"k": 10,
+"p": 27,
+"de": "Jetzt hat mich doch noch jemand gefragt."
+},
+{
+"id": 778,
+"k": 10,
+"p": 27,
+"de": "Ja!"
+},
+{
+"id": 779,
+"k": 10,
+"p": 28,
+"de": "Olga nähte in beide Mäntel ein kleines Band, ein rotes und ein blaues."
+},
+{
+"id": 780,
+"k": 10,
+"p": 28,
+"de": "Als alle gegangen waren, fand sie im Lager ein altes Foto vom Tag der Eröffnung."
+},
+{
+"id": 781,
+"k": 10,
+"p": 28,
+"de": "Das Regal war noch leer, die Tür noch geschlossen."
+},
+{
+"id": 782,
+"k": 10,
+"p": 28,
+"de": "Nur ganz oben stand schon die blaue Brotdose, Nummer 1, die niemand je abgeholt hatte."
+},
+{
+"id": 783,
+"k": 10,
+"p": 29,
+"de": "Vor dem ersten Kunden?"
+},
+{
+"id": 784,
+"k": 10,
+"p": 29,
+"de": "Du redest wirklich sehr leise."
+}
+]
