@@ -178,7 +178,7 @@ window.DMLazy = (() => {
   ],
   "berufe": [
     "berufe-data.js?v=20261126b",
-    "berufe.js?v=20261227n"
+    "berufe.js?v=20261230t"
   ]
 };
   const NEED = { spiele: ['lidk', 'chal', 'spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen', 'vdata', 'odata', 'lidk'], lektion: ['pdata', 'vdata'], wortschatz: ['vdata'], wort: ['vdata'], orientierungskurs: ['vdata', 'lidk'], challenge: ['chal', 'vdata', 'lidk'], fehler: ['lidk'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], 'beruf-b2': ['beruf2'], laute: ['laute'], lid: ['lidk', 'lidx', 'lidt'], simulation: ['lidk', 'lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidk', 'lidx', 'muster', 'lidt', 'sim'], ueben: ['muster', 'schreibplus'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], 'c1-woerter': ['wc1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'], satzpuzzle: ['mini'] };

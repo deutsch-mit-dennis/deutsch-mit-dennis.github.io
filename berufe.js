@@ -149,10 +149,10 @@
     const embed = () => {
       box.innerHTML = `<div class="dm-player"><iframe src="https://www.youtube-nocookie.com/embed/${VIDEO}?rel=0&autoplay=1" title="Berufe A1 – Video von Deutsch mit Dennis" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
     };
-    if (DM.store && DM.store.ytConsent) { embed(); return; }
+    if (DM.consentOk('yt')) { embed(); return; }
     box.innerHTML = `<div class="dm-consent"><p><b>Das Video wird von YouTube geladen.</b> Wenn du es hier ansiehst, überträgt dein Browser Daten an YouTube (Google). Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
       <div class="dm-row"><button type="button" class="dm-btn" id="bf-consent">Video hier anzeigen</button><a class="dm-btn dm-btn-quiet" href="https://www.youtube.com/watch?v=${VIDEO}" target="_blank" rel="noopener noreferrer">Auf YouTube öffnen ↗</a></div></div>`;
-    $('#bf-consent').onclick = () => { try { DM.store.ytConsent = true; DM.save && DM.save(); } catch {} embed(); };
+    $('#bf-consent').onclick = () => { try { DM.store.ytConsent = Date.now(); DM.save && DM.save(); } catch {} embed(); };
     $('#bf-consent').focus();
   }
 

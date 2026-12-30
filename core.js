@@ -426,10 +426,10 @@ function lidTranslation(m){const i=lidModules.indexOf(m);return lidState.lang===
 function lidImage(m){const imgs={park:['assets/sprechen/park.webp','Erwachsene und ein Kind verbringen Zeit im Park.','KI-erstellte Alltagsszene: gemeinsam leben.'],arzt:['assets/sprechen/arzt.webp','Ein Patient spricht mit einer Ärztin.','KI-erstellte Alltagsszene: medizinische Versorgung.'],markt:['assets/sprechen/markt.webp','Zwei Menschen unterhalten sich am Marktstand.','KI-erstellte Alltagsszene: Begegnung auf dem Markt.'],adler:['assets/lid/grundrechte.webp','Menschen vor dem Reichstagsgebäude, davor ein Gesetzbuch mit Paragrafenzeichen und eine Waage.','Illustration: Grundgesetz und Rechtsstaat.'],karte:['assets/lid/nrw.webp','Karte von Nordrhein-Westfalen mit dem Rhein, dem Kölner Dom, einem Förderturm aus dem Ruhrgebiet und dem Landtag in Düsseldorf.','Illustration: Nordrhein-Westfalen.']};if(!m.img)return '';let x=imgs[m.img];return `<figure class="lid-figure ${['adler','karte'].includes(m.img)?'lid-diagram':''}"><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption>${x[2]}</figcaption></figure>`;}
 function lidLesson(m,open=false){open=open||lidState.hint;return `<details class="lid-hint" id="lid-hint" ${open?'open':''}><summary><span class="lid-hint-ico" aria-hidden="true">💡</span><span><b>Kurz erklärt</b><small>${open?'Hier ist die Erklärung zum Nachlesen.':'Probier es zuerst selbst. Brauchst du Hilfe? Dann klapp die Erklärung auf.'}</small></span></summary><aside class="lid-notebook"><span class="step-label">Kurz erklärt</span><h2>${m.title}</h2>${lidImage(m)}<ol class="lid-facts">${m.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ol>${lidLangControl()}${lidTranslation(m)}<p class="oral-note">Die Übersetzung erklärt die Kernbegriffe. Die Übungsfragen bleiben auf Deutsch.</p><a href="${lidPDF}#page=${m.page}" target="_blank" rel="noopener">Passende Katalogseiten öffnen (PDF) ↗</a></aside></details>`;}
 function lidBindHint(){const d=document.querySelector('#lid-hint');if(d)d.addEventListener('toggle',()=>{lidState.hint=d.open;});}
-function lidYtOk(){try{return !!(window.DM&&DM.store&&DM.store.ytConsent);}catch(e){return false;}}
+function lidYtOk(){try{return !!(window.DM&&DM.consentOk('yt'));}catch(e){return false;}}
 function lidYtFrame(id,i,auto){return `<div class="video-player"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0${auto?'&autoplay=1':''}" title="Orientierungskurs – Video ${i+1}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;}
 function lidVideo(){const videos=[['5EcgHJ2-7OQ','https://www.youtube.com/watch?v=5EcgHJ2-7OQ'],['2xV67QRP8B8','https://youtu.be/2xV67QRP8B8'],['6wdCdGV1nWE','https://youtu.be/6wdCdGV1nWE']];const ok=lidYtOk();return `<section class="lid-course-video panel" aria-labelledby="lid-video-heading"><span class="step-label">Ansehen & verstehen</span><h2 id="lid-video-heading">Videos zum Orientierungskurs</h2>${videos.map(([id,url],i)=>`<article class="lid-video-item" data-yt="${id}" data-i="${i}"><h3>Orientierungskurs · Video ${i+1}</h3>${ok?lidYtFrame(id,i,false):`<div class="dm-consent" style="background-image:linear-gradient(rgba(10,20,40,.78),rgba(10,20,40,.78)),url(assets/yt/${id}.jpg);background-size:cover;background-position:center"><p><b>Das Video wird von YouTube geladen.</b> Wenn du es hier ansiehst, überträgt dein Browser Daten an YouTube (Google). Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p><div class="dm-row"><button type="button" class="btn" data-lid-yt>Videos hier anzeigen</button></div></div>`}<div class="video-actions"><a class="btn" href="${url}" target="_blank" rel="noopener noreferrer">Video ${i+1} auf YouTube öffnen ↗</a></div></article>`).join('')}<p class="muted">Falls ein Video hier nicht abgespielt wird, öffne es direkt auf YouTube.</p></section>`;}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lid-yt]');if(!b)return;try{if(window.DM&&DM.store){DM.store.ytConsent=true;if(DM.save)DM.save();}}catch(err){}const clicked=b.closest('.lid-video-item');document.querySelectorAll('.lid-video-item[data-yt]').forEach(a=>{const c=a.querySelector('.dm-consent');if(c)c.outerHTML=lidYtFrame(a.dataset.yt,Number(a.dataset.i),a===clicked);});});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lid-yt]');if(!b)return;try{if(window.DM&&DM.store){DM.store.ytConsent=Date.now();if(DM.save)DM.save();}}catch(err){}const clicked=b.closest('.lid-video-item');document.querySelectorAll('.lid-video-item[data-yt]').forEach(a=>{const c=a.querySelector('.dm-consent');if(c)c.outerHTML=lidYtFrame(a.dataset.yt,Number(a.dataset.i),a===clicked);});});
 
 // LiD Kahoot quizzes (own practice questions, not official BAMF questions)
 const lidKahoots=[{uuid:'9cf65ffa-6cf3-4e72-a097-13b5c58bd60f',title:'Grundgesetz & Grundrechte',alt:'Titelbild des Kahoot-Quiz „LiD – Grundgesetz & Grundrechte“ mit Dennis und Zeichnungen zu Gericht, Presse und Grundgesetz'},{uuid:'88425f23-76b6-4046-8d71-ede4ce25bdd7',title:'Staat, Wahlen & Parteien',alt:'Titelbild des Kahoot-Quiz „LiD – Staat, Wahlen & Parteien“ mit Dennis und Zeichnungen zu Wahlen, Bundestag und Bundesländern'},{uuid:'5f81c56f-37c5-43f3-b75c-21c25c401555',title:'Mensch & Gesellschaft',alt:'Titelbild des Kahoot-Quiz „LiD – Mensch & Gesellschaft“ mit Dennis und Zeichnungen zu Familie, Schule, Arbeit und Ehrenamt'}];
@@ -5857,7 +5857,7 @@ window.DMLazy = (() => {
   ],
   "berufe": [
     "berufe-data.js?v=20261126b",
-    "berufe.js?v=20261227n"
+    "berufe.js?v=20261230t"
   ]
 };
   const NEED = { spiele: ['lidk', 'chal', 'spiele'], hoeren: ['hoeren'], lesen: ['lesen'], pruefung: ['hoeren', 'lesen', 'sim'], training: ['hoeren', 'lesen', 'vdata', 'odata', 'lidk'], lektion: ['pdata', 'vdata'], wortschatz: ['vdata'], wort: ['vdata'], orientierungskurs: ['vdata', 'lidk'], challenge: ['chal', 'vdata', 'lidk'], fehler: ['lidk'], bild: ['bild'], 'erste-schritte': ['erste'], niveau: ['erste', 'hoeren', 'lesen'], grammatik: ['grammatik'], 'beruf-b2': ['beruf2'], laute: ['laute'], lid: ['lidk', 'lidx', 'lidt'], simulation: ['lidk', 'lidx', 'muster', 'lidt', 'sim'], vorbereitung: ['lidk', 'lidx', 'muster', 'lidt', 'sim'], ueben: ['muster', 'schreibplus'], pruefungsinfo: ['fakten'], 'b2-30-tage': ['b230'], 'b1-30-tage': ['b130'], 'b2-woerter': ['wb2', 'wcore'], 'b1-woerter': ['wb1', 'wcore'], 'dtz-woerter': ['wdtz', 'wcore'], 'a1-woerter': ['wa1', 'wcore'], 'c1-woerter': ['wc1', 'wcore'], sprachbausteine: ['b2t'], 'telc-b2-sprechen': ['b2t'], witz: ['witz'], mikula: ['mikula'], 'mikula-buch': ['mikulab'], 'dtz-30-tage': ['d30'], lieder: ['lieder'], diktat: ['diktat'], verben: ['verben'], suche: ['suche'], berufe: ['berufe'], satzpuzzle: ['mini'] };
@@ -6975,9 +6975,13 @@ try {
   if (typeof mem !== 'object' || Array.isArray(mem)) mem = {};
   ['visited', 'done', 'drafts'].forEach(g => { if (mem[g] && typeof mem[g] !== 'object') mem[g] = {}; });
   mem.visited ||= {}; mem.done ||= {}; mem.drafts ||= {};
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* privater Modus: nur für diese Sitzung */ } };
+  // Consent for YouTube/Suno = time of the tap (old value true counts as 1). The revoke buttons on /datenschutz/ store their time in
+  // dmd.ytOff / dmd.sunoOff: an older consent is dropped here, also from the memory of a page that was still open (other tab, back button).
+  const consentOk = k => { try { if (mem[k + 'Consent'] && +mem[k + 'Consent'] <= (+localStorage.getItem(`dmd.${k}Off`) || 0)) delete mem[k + 'Consent']; } catch { /* storage blocked */ } return !!mem[k + 'Consent']; };
+  const save = () => { consentOk('yt'); consentOk('suno'); try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* privater Modus: nur für diese Sitzung */ } };
   DM.store = mem;
   DM.save = save;
+  DM.consentOk = consentOk;
   DM.routes ||= {};
 
   /* ---------- Sprachausgabe (Vorlesen) ---------- */
@@ -7111,10 +7115,10 @@ try {
   }
   const isRussian = t => /[А-Яа-яЁё]/.test(t);
   const fmtDate = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }); };
-  const ytConsent = () => !!mem.ytConsent;
+  const ytConsent = () => consentOk('yt');
   /* Vorschaubilder liegen auf dieser Website (assets/yt, täglich synchronisiert) – kein Abruf bei YouTube nötig */
   const vthumb = v => `<img src="${v.thumb || `assets/yt/${v.id}.jpg`}" alt="" loading="lazy" width="640" height="360" onerror="this.parentNode.classList.add('is-empty');this.remove()"><span class="dm-vthumb-ph" aria-hidden="true"><b>${x(v.title.split(/[|:–]/)[0].trim().slice(0, 60))}</b></span><span class="dm-vplay" aria-hidden="true">▶</span>`;
-  function giveYtConsent() { mem.ytConsent = true; save(); }
+  function giveYtConsent() { mem.ytConsent = Date.now(); save(); }
   function videoCard(v, { big = false } = {}) {
     const thumb = vthumb(v);
     return `<button type="button" class="dm-vcard dm-cat-${v.category}" data-play="${v.id}" data-title="${x(v.title)}">
@@ -8000,9 +8004,9 @@ try {
   // (value = time of the tap; the revoke button on /datenschutz/ stores its own time in dmd.sunoOff, so older taps in every open tab stop counting).
   let sunoPageOk = false;   // fallback when sessionStorage is blocked: allowed for this page view only
   const sunoSession = () => { try { return sunoPageOk || +sessionStorage.getItem('dmd.sunoSession') > (+localStorage.getItem('dmd.sunoOff') || 0); } catch (e) { return sunoPageOk; } };
-  const sunoConsent = () => !!mem.sunoConsent || sunoSession();
+  const sunoConsent = () => consentOk('suno') || sunoSession();
   // store consent permanently only where the consent box was shown (not after the session-only start-page tap)
-  const sunoKeep = () => { if (!sunoSession()) { mem.sunoConsent = true; save(); } };
+  const sunoKeep = () => { if (!sunoSession()) { mem.sunoConsent = Date.now(); save(); } };
   function songOfDay(lv) { const songs = (DM.songs || []).filter(sg => sg.suno), want = lv || (mem.level === 'A0' ? 'A1' : mem.level), fit = songs.filter(sg => sg.level === want), all = fit.length ? fit : songs; if (!all.length) return null; const d = new Date(); return all[(d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % all.length]; }
   function songStage(isHub, lv) {
     const all = DM.songs || [], sod = songOfDay(lv);
@@ -8071,7 +8075,7 @@ try {
         </section>
       </div>
       <div class="dm-row dm-next">${next ? `<a class="dm-btn" href="#lieder/${next.id}">Nächstes Lied: „${x(next.title)}“</a>` : ''}${prev ? `<a class="dm-btn dm-btn-quiet" href="#lieder/${prev.id}">Vorheriges Lied</a>` : ''}<a class="dm-btn dm-btn-quiet" href="#lieder/${sg.level}">Alle Lieder ${sg.level}</a></div>`);
-    $('#dm-suno-ok') && ($('#dm-suno-ok').onclick = () => { mem.sunoConsent = true; save(); songPage(id); });
+    $('#dm-suno-ok') && ($('#dm-suno-ok').onclick = () => { mem.sunoConsent = Date.now(); save(); songPage(id); });
     // marks one input: 'good', 'case' (only capital/small letters differ) or 'bad'; returns the result
     const mark = (inp, ...answers) => {
       const rs = answers.map(a => songCmp(inp.value, a)), r = rs.includes('good') ? 'good' : rs.includes('case') ? 'case' : 'bad';

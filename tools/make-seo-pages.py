@@ -782,7 +782,7 @@ function dmRevoke(btnId, statusId, flag, label) {
       var raw = localStorage.getItem("dmd.v1");
       var o = raw ? JSON.parse(raw) : {};
       if (o && typeof o === "object") { delete o[flag]; localStorage.setItem("dmd.v1", JSON.stringify(o)); }
-      if (flag === "sunoConsent") { sessionStorage.removeItem("dmd.sunoSession"); localStorage.setItem("dmd.sunoOff", Date.now()); }   // tap on "Musik hören" (session only), also in other tabs
+      localStorage.setItem("dmd." + flag.replace("Consent", "Off"), Date.now());   // consentOk() in site.js: older taps stop counting, also in pages that are still open
       st.textContent = "Erledigt. Deine " + label + "-Einwilligung wurde widerrufen.";
     } catch (e) { st.textContent = "Das ging leider nicht (Browser-Speicher gesperrt). Bitte lösche die Website-Daten in deinen Browser-Einstellungen."; }
   };
