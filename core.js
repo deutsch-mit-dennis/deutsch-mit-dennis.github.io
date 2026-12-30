@@ -5726,8 +5726,8 @@ window.DMLazy = (() => {
     "lesen-data.js?v=20261216a",
     "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
-    "lesebuch-tr.js?v=20261230c",
-    "lesebuch.js?v=20261230c"
+    "lesebuch-tr.js?v=20261230d",
+    "lesebuch.js?v=20261230d"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
@@ -5849,7 +5849,7 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261227q",
-    "ui-i18n-rows.js?v=20261230c"
+    "ui-i18n-rows.js?v=20261230d"
   ],
   "mini": [
     "mini-data.js?v=20261227k",

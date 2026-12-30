@@ -8,7 +8,7 @@
    Chosen language: DM.store.lesebuch.lang (own choice, otherwise the language of the site). */
 (function () {
   'use strict';
-  const DM = window.DM, x = DM.esc, V = '20261230c';
+  const DM = window.DM, x = DM.esc, V = '20261230d';
   const BOOKS = ['a1a2', 'b1', 'ck-a1a2', 'ck-b1', 'fb-a1a2', 'fb-b1'];
   const LANGS = { en: 'English', uk: 'Українська', ru: 'Русский', ar: 'العربية', fa: 'فارسی', tr: 'Türkçe', es: 'Español', it: 'Italiano' };
   const RTL = { ar: 1, fa: 1 };
@@ -22,7 +22,7 @@
 .lb-s-on{background:color-mix(in srgb,var(--dm-tinte) 10%,transparent)}
 .lb-w.lb-w-on{background:var(--dm-tinte);color:#fff}
 @media (hover:hover){.lb-w:hover{background:color-mix(in srgb,var(--dm-tinte) 18%,transparent)}.lb-w.lb-w-on:hover{background:var(--dm-tinte)}}
-.lb-trp{position:fixed;left:0;right:0;bottom:0;z-index:1110;box-sizing:border-box;max-width:680px;max-height:58vh;margin:0 auto;overflow:auto;padding:10px 14px 0;border:2px solid var(--dm-tinte);border-bottom:0;border-radius:16px 16px 0 0;background:var(--dm-surface);color:var(--dm-ink);box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.lb-trp{position:fixed;left:0;right:0;bottom:0;z-index:1110;box-sizing:border-box;max-width:680px;max-height:66vh;margin:0 auto;overflow:auto;padding:10px 14px 0;border:2px solid var(--dm-tinte);border-bottom:0;border-radius:16px 16px 0 0;background:var(--dm-surface);color:var(--dm-ink);box-shadow:0 -6px 24px rgba(0,0,0,.18)}
 .lb-trp[hidden]{display:none}
 .lb-trp-top{display:flex;align-items:flex-start;gap:8px}
 .lb-trp-w{flex:1;min-width:0;margin:0;padding-top:8px;font-size:1.1rem;line-height:1.4;overflow-wrap:anywhere}
@@ -37,8 +37,9 @@
 .lb-trp-row{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--dm-surface)}
 .lb-trp-de span{white-space:nowrap}
 .lb-trp-row .dm-btn{min-height:44px;margin:0}
+@media (max-width:480px){.lb-trp-row{flex-wrap:nowrap}.lb-trp-row .dm-btn{flex:none;white-space:nowrap;padding-left:12px;padding-right:12px}.lb-trp-row select{flex:1 1 0}}
 .lb-trp button:focus-visible,.lb-w:focus-visible{outline:3px solid var(--dm-tinte);outline-offset:2px}
-.lb-page.lb-tr-open{padding-bottom:58vh}
+.lb-page.lb-tr-open{padding-bottom:66vh}
 body.lb-tr-on #site-helper,body.lb-tr-on .lw{display:none}
 `;
   const cache = {};
@@ -120,7 +121,7 @@ body.lb-tr-on #site-helper,body.lb-tr-on .lw{display:none}
       body = `<span lang="de"><b>${x(form)}</b>${lem && lem !== form ? ` → ${x(lem)}` : ''}</span>${n < 0 ? '<span> (Name oder Zahl)</span>' : `<span dir="${RTL[l] ? 'rtl' : 'ltr'}" lang="${l}">${x(tr.w[n])}</span>`}`;
     }
     const all = units(), at = all.indexOf(u);
-    p.innerHTML = top(body) + (tr && S.sent ? `<p class="lb-trp-de" lang="de">${sentence(u, i)}</p><p class="lb-trp-t" dir="${RTL[l] ? 'rtl' : 'ltr'}" lang="${l}" role="status">${x(tr.s[u])}</p>` : '')
+    p.innerHTML = top(body) + (tr && S.sent ? `<p class="lb-trp-t" dir="${RTL[l] ? 'rtl' : 'ltr'}" lang="${l}" role="status">${x(tr.s[u])}</p><p class="lb-trp-de" lang="de">${sentence(u, i)}</p>` : '')
       + `<div class="lb-trp-row">${tr ? (S.sent ? `<button type="button" class="dm-btn dm-btn-quiet" data-a="prev" aria-label="Satz zurück"${at < 1 ? ' disabled' : ''}>←</button><button type="button" class="dm-btn" data-a="next"${at >= all.length - 1 ? ' disabled' : ''}>Nächster Satz →</button>` : '<button type="button" class="dm-btn" data-a="sent">Ganzen Satz übersetzen</button>') : ''}${pick}</div>`;
     p.hidden = false; document.body.classList.add('lb-tr-on'); S.main.classList.add('lb-tr-open');
     if (key) { const b = p.querySelector(key); (b && !b.disabled ? b : p.querySelector('.lb-trp-x')).focus({ preventScroll: true }); }

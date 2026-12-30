@@ -61,6 +61,14 @@ with sync_playwright() as pw:
                     pg.wait_for_timeout(450)
                     q = pg.evaluate("e=>{const t=document.getElementById(e.getAttribute('aria-controls')).getBoundingClientRect(),p=document.getElementById('lb-trp').getBoundingClientRect(),w=document.querySelector('.lb-w-on').getBoundingClientRect(),b=document.querySelector('.lb-trp-row').getBoundingClientRect();return [Math.round(t.top),Math.round(t.bottom),Math.round(p.top),Math.round(w.top),Math.round(b.bottom-innerHeight)]}", f.element_handle())
                     check(q[0] >= 60 and q[1] <= q[2] and q[4] <= 1, f'{width}x{h} {b}/{n} {mode} {j}: Erklärung verdeckt {q}')
+        for b, n, h in (('fb-b1', 1, 568), ('b1', 4, 640), ('ck-b1', 6, 740)):   # sentence by sentence: the whole translation is above the row of buttons
+            pg.set_viewport_size({'width': width, 'height': h}); pg.goto(BASE + '#lesen'); pg.goto(f'{BASE}#lesen/buch/{b}/{n}'); pg.wait_for_selector('.lb-w'); pg.select_option('#lb-tr-l', langs[-1])
+            pg.click('.lb-trgo'); pg.wait_for_selector('.lb-trp-t'); k = 0
+            while True:
+                q = pg.evaluate("[document.querySelector('.lb-trp-t').getBoundingClientRect().bottom-document.querySelector('.lb-trp-row').getBoundingClientRect().top,document.querySelector('[data-a=next]').disabled,document.querySelector('.lb-trp-row').offsetHeight,document.querySelector('.lb-trp-row select').offsetWidth]")
+                check(q[0] <= 1 and q[2] < 80 and q[3] >= 60, f'{width}x{h} {b}/{n} Satz {k}: Übersetzung verdeckt {q}'); k += 1
+                if q[1]: break
+                t = pg.inner_text('.lb-trp-de'); pg.click('[data-a=next]'); pg.wait_for_function("x=>document.querySelector('.lb-trp-de').innerText!==x", arg=t)
         pg.set_viewport_size({'width': width, 'height': 780})
         pg.goto(f'{BASE}#lesen/buch/b2/1'); pg.wait_for_selector('.lb-text'); check(not pg.query_selector('.lb-trbar'), 'B2 hat eine Übersetzungsleiste')
         check(not err, f'{width}: JS {err[:3]}'); pg.close()
