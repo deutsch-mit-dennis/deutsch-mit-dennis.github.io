@@ -59,7 +59,7 @@ main :where(p a,.lid-src a,li>a:first-child){padding:10px 0}main :where(li:has(>
 <p><button type="button" class="btn ghost" id="dm-yt-revoke">YouTube-Einwilligung widerrufen</button> <span id="dm-yt-status" role="status"></span></p>
 <p>Die Vorschaubilder der Videos liegen auf dieser Website selbst. Beim Anzeigen der Bilder werden keine Daten an YouTube übertragen.</p>
 <h2>5. Lieder (Suno)</h2>
-<p>Die Lieder im Bereich „Deutsch mit Liedern“ werden erst geladen, wenn du auf „Musik hören“, „Lied hier abspielen“ oder „Playlist starten“ klickst. Dann werden Daten (zum Beispiel deine IP-Adresse) an Suno, Inc. (USA) übertragen; dabei können Daten in den USA verarbeitet werden. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit mit dem Knopf unten widerrufen. Mehr: <a href="https://suno.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Suno</a>.</p>
+<p>Die Lieder im Bereich „Deutsch mit Liedern“ werden erst geladen, wenn du auf „Musik hören“, „Lied hier abspielen“ oder „Playlist starten“ klickst. Dann werden Daten (zum Beispiel deine IP-Adresse) an Suno, Inc. (USA) übertragen; dabei können Daten in den USA verarbeitet werden. Danach laden weitere Lieder ohne neue Frage: nach „Musik hören“, bis du den Tab schließt, sonst bis zum Widerruf. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit mit dem Knopf unten widerrufen. Mehr: <a href="https://suno.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Suno</a>.</p>
 <p><button type="button" class="btn ghost" id="dm-suno-revoke">Suno-Einwilligung widerrufen</button> <span id="dm-suno-status" role="status"></span></p>
 <h2>6. Schreib-Check (LanguageTool)</h2>
 <p>Wenn du bei einem Schreibfeld auf „Text prüfen“ klickst, wird der Text aus diesem Feld zur Rechtschreib- und Grammatikprüfung an LanguageTool übertragen (LanguageTooler GmbH, Boschstraße 23a, 22761 Hamburg, Deutschland). Dabei wird auch deine IP-Adresse übermittelt. Ohne Klick wird nichts übertragen. Für die Verarbeitung beim Anbieter gelten dessen Datenschutzbestimmungen. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Schreib bitte keine sensiblen persönlichen Daten in die Übungsfelder. Mehr: <a href="https://languagetool.org/legal/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von LanguageTool</a>.</p>
@@ -102,6 +102,7 @@ function dmRevoke(btnId, statusId, flag, label) {
       var raw = localStorage.getItem("dmd.v1");
       var o = raw ? JSON.parse(raw) : {};
       if (o && typeof o === "object") { delete o[flag]; localStorage.setItem("dmd.v1", JSON.stringify(o)); }
+      if (flag === "sunoConsent") { sessionStorage.removeItem("dmd.sunoSession"); localStorage.setItem("dmd.sunoOff", Date.now()); }   // tap on "Musik hören" (session only), also in other tabs
       st.textContent = "Erledigt. Deine " + label + "-Einwilligung wurde widerrufen.";
     } catch (e) { st.textContent = "Das ging leider nicht (Browser-Speicher gesperrt). Bitte lösche die Website-Daten in deinen Browser-Einstellungen."; }
   };
