@@ -19,6 +19,8 @@ SERIES = {   # id prefix ('' = no prefix) -> series line on the cover, sentence 
            'Nach jedem Text finden Sie unter „So sagt man das“ nützliche Sätze für Ihren Alltag. '),
     'fb': ('Fundbüro Gleis 9 – Jedes Ding hat eine Geschichte', 'In jedem Kapitel wartet ein Rätsel: Lesen Sie bis zum Kasten „Raten Sie mit!“, überlegen Sie '
            'und lesen Sie erst dann weiter. Alle Hinweise stehen im Text. Nach jedem Text finden Sie unter „So sagt man das“ nützliche Sätze für Ihren Alltag. '),
+    'fe': ('Neue Nachricht von Fehroog – Geschichten zum Mitlesen und Zurückschreiben', 'Alle zehn Kapitel gehören zu einer Geschichte. Sie lesen Chats, Zettel, E-Mails und Briefe '
+           'und schreiben in den Übungen selbst zurück. In fünf Kapiteln wartet ein Rätsel im Kasten „Raten Sie mit!“: Überlegen Sie und lesen Sie erst dann weiter. Nach jedem Text finden Sie unter „So sagt man das“ nützliche Sätze für Ihren Alltag. '),
 }
 prefix = lambda i: i.split('-')[0] if '-' in i else ''
 IDS = [(p + '-' if p else '') + lv for p in SERIES for lv in ('a1a2', 'b1', 'b2', 'c1')]

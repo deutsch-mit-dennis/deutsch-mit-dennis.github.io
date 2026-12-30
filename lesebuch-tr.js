@@ -12,8 +12,8 @@
    Keyboard: the text is one tab stop, arrow keys go to the next word / sentence, Enter translates. */
 (function () {
   'use strict';
-  const DM = window.DM, x = DM.esc, V = '20261230e';
-  const BOOKS = /*books*/['a1a2', 'b1', 'ck-a1a2', 'ck-b1', 'fb-a1a2', 'fb-b1']/*end*/;   // written by tools/lesebuch-tr/build.py
+  const DM = window.DM, x = DM.esc, V = '20261230g';
+  const BOOKS = /*books*/['a1a2', 'b1', 'ck-a1a2', 'ck-b1', 'fb-a1a2', 'fb-b1', 'fe-a1a2', 'fe-b1', 'fe-b2', 'fe-c1']/*end*/;   // written by tools/lesebuch-tr/build.py
   const LANGS = { en: 'English', uk: 'Українська', ru: 'Русский', ar: 'العربية', fa: 'فارسی', tr: 'Türkçe', es: 'Español', it: 'Italiano' };
   /* second line of the note above the text; the first line is always German */
   const HINT = {
@@ -27,6 +27,8 @@
     ar: 'الترجمة لا تظهر الآن. تحقّق من الإنترنت ثم اضغط مرة أخرى.', fa: 'ترجمه الان باز نمی‌شود. اینترنتت را بررسی کن و دوباره بزن.', tr: 'Çeviri yüklenmiyor. İnternetini kontrol et ve tekrar dokun.',
     es: 'La traducción no se carga. Comprueba tu conexión a internet y toca otra vez.', it: 'La traduzione non si carica. Controlla la connessione a internet e tocca di nuovo.'
   };
+  const WAITING = { de: 'Einen Moment …', en: 'One moment …', uk: 'Хвилинку …', ru: 'Минутку …', ar: 'لحظة …', fa: 'یک لحظه …', tr: 'Bir saniye …', es: 'Un momento …', it: 'Un momento …' };
+  const MINE = { en: 'My language:', uk: 'Моя мова:', ru: 'Мой язык:', ar: 'لغتي:', fa: 'زبان من:', tr: 'Dilim:', es: 'Mi idioma:', it: 'La mia lingua:' };
   const dir = l => (l === 'ar' || l === 'fa' ? 'rtl' : 'ltr');
   const WORD = /[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu;
   const css = `
@@ -143,7 +145,7 @@ body.lb-tr-on #site-helper,body.lb-tr-on .lw{display:none}
   /* a sentence in direct speech can end in the next unit: no single quotation mark in the translation */
   const quotes = t => t.replace(/^["“„«]([^"“”„«»]*)$/, '$1').replace(/^([^"“”„«»]*)["”“»]([.,!?؟،]*)$/, '$1$2');
 
-  const WAIT = '<p class="lb-trp-w">Einen Moment …</p>';
+  const wait = () => { const l = lang() || 'de'; return `<p class="lb-trp-w" lang="${l}" dir="${dir(l)}">${WAITING[l]}</p>`; };
   const explain = fn => { const t = fn && document.getElementById(fn.dataset.tip); return t ? `<p class="lb-trp-e" lang="de">${x(t.textContent)}</p>` : ''; };
   const offline = () => { const l = lang() || 'de'; return `<p class="lb-trp-s" dir="${dir(l)}" lang="${l}">${OFF[l]}</p>`; };
   function put(html, is) {
@@ -158,16 +160,17 @@ body.lb-tr-on #site-helper,body.lb-tr-on .lw{display:none}
     mark(u, i); stop(w);
     let tr = null, err = false;
     if (l && !pick) {
-      const slow = setTimeout(() => { if (S === me && S.w === w && S.u != null) put(WAIT, 'wait'); }, 400);
+      const slow = setTimeout(() => { if (S === me && S.w === w && S.u != null) put(wait(), 'wait'); }, 400);
       try { tr = await get(`${S.id}.${l}`); } catch (e) { err = true; }
       clearTimeout(slow);
     }
     if (S !== me || S.w !== w || S.u !== u) return;
     const n = S.words[u][i], form = w.textContent, lem = n < 0 ? '' : S.map.lem[n], expl = explain(w.closest('.lb-fn'));
-    if (!l || pick) put(`<p class="lb-trp-w">Meine Sprache:</p>${pick ? '' : expl}<div class="lb-trp-l">${Object.keys(LANGS).map(k => `<button type="button" data-tl="${k}" lang="${k}"${pick ? ` aria-pressed="${k === l}"` : ''}>${LANGS[k]}</button>`).join('')}</div>`, 'ok');
+    if (!l || pick) put(`<p class="lb-trp-w" lang="${l || 'de'}" dir="${dir(l)}">${MINE[l] || 'Meine Sprache:'}</p>${pick ? '' : expl}<div class="lb-trp-l">${Object.keys(LANGS).map(k => `<button type="button" data-tl="${k}" lang="${k}"${pick ? ` aria-pressed="${k === l}"` : ''}>${LANGS[k]}</button>`).join('')}</div>`, 'ok');
     else {
-      const noun = lem.endsWith(' ' + form), same = noun || lem.toLowerCase() === form.toLowerCase();   // "Dann" at the start of a sentence: no "→ dann"
-      const head = `<p class="lb-trp-w" lang="de"><b>${x(noun ? lem : form)}</b>${lem && !same ? ` → ${x(lem)}` : n < 0 && !/^\d/.test(form) ? ' (Name)' : ''}</p>`;
+      const noun = lem.endsWith(' ' + form), note = lem.replace(/ \([^)]*\)$/, ''), sense = note !== lem && (note === form || note.endsWith(' ' + form)),   // "Frau (Anrede)": only the entry, not "Frau → Frau (Anrede)"
+        same = noun || sense || lem.toLowerCase() === form.toLowerCase();   // "Dann" at the start of a sentence: no "→ dann"
+      const head = `<p class="lb-trp-w" lang="de"><b>${x(noun || sense ? lem : form)}</b>${lem && !same ? ` → ${x(lem)}` : n < 0 && !/^\d/.test(form) ? ' (Name)' : ''}</p>`;
       if (err) put(head + expl + offline(), 'err');
       else put(`${head}${n < 0 ? '' : `<p class="lb-trp-t" dir="${dir(l)}" lang="${l}">${x(tr.w[n])}</p>`}${expl}<p class="lb-trp-s" dir="${dir(l)}" lang="${l}">${x(quotes(tr.s[u]))}</p>`, 'ok');
     }
@@ -192,7 +195,7 @@ body.lb-tr-on #site-helper,body.lb-tr-on .lw{display:none}
     if (b.dataset.a === 'close') close();
     else if (!S.w) return;
     else if (b.dataset.a === 'lang') show(S.w, true);
-    else { mem().lang = b.dataset.tl; DM.save(); if (S.kb) S.stop.focus({ preventScroll: true }); show(S.w); }
+    else { mem().lang = b.dataset.tl; DM.save(); const h = S.main.querySelector('.lb-trbar'); if (h) h.outerHTML = bar(S.id); if (S.kb) S.stop.focus({ preventScroll: true }); show(S.w); }
   }
 
   /* word under the finger; a tap between two words or lines takes the nearest word (up to 24 px) */
@@ -215,7 +218,7 @@ body.lb-tr-on #site-helper,body.lb-tr-on .lw{display:none}
     const p = t.closest('.lb-text p') || t.closest('.lb-text'), q = p.getBoundingClientRect(), key = !ev.detail && fn;
     const c = key ? fn.getBoundingClientRect() : { left: ev.clientX, top: ev.clientY };
     S.tap = { p, x: c.left - q.left, y: c.top - q.top, fn, key }; S.at = Date.now(); S.kb = !ev.detail;
-    put(WAIT + explain(fn), 'wait'); load();
+    put(wait() + explain(fn), 'wait'); load();
   }
   function answer() {
     const t = S.tap; if (!t) return; S.tap = null;

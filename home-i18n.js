@@ -85,7 +85,7 @@
       tile_exam: "Prüfung",
       tile_exam_s: "DTZ · telc · Beruf · Einbürgerung",
       tile_read: "Lesen",
-      tile_read_s: "12 Bücher mit Geschichten",
+      tile_read_s: "16 Bücher mit Geschichten",
       trust: "Dennis – Deutschlehrer, DTZ- und telc-Prüfer",
       trust_l: "Über mich",
       pkg_l: "Übungsbücher und PDF-Lernpakete",

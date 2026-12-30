@@ -740,7 +740,7 @@
       const words = (((DM.woerter || {}).c1 || {}).themes || []).reduce((n, t) => n + t.words.length, 0);
       DM.page(`${DM.crumbs([["Niveau C1"]])}
       <div class="dm-head"><h1>C1: Lesen, Lieder, Wörter</h1><p class="dm-lead">Für C1 gibt es hier keinen Kurs und keine Probeprüfung, aber Material zum Weiterlernen.</p></div>
-      <ul class="es-links">${tile("/lesen/", "📚", `${books} Lesebücher mit Übungen`, "Holunderhof 7 · Café Komma · Fundbüro Gleis 9")}${tile("#lieder/C1", "🎵", `${songs} Lieder mit Text und Aufgaben`, "Mit Lösungen und PDF")}${tile("#c1-woerter", "🗂️", `${words} Wörter und Wendungen`, "Karteikarten · auch Redemittel aus dem Lesebuch")}${tile("#grammatik", "🧩", "Grammatik C1 und B2", "Regeln, Beispiele, Übungen")}${tile("#ueben/schreiben/B2/amtsdeutsch", "📄", "Amtsdeutsch und Klartext", "Behördensprache verstehen und selbst schreiben")}</ul>`);
+      <ul class="es-links">${tile("/lesen/", "📚", `${books} Lesebücher mit Übungen`, "Holunderhof 7 · Café Komma · Fundbüro Gleis 9 · Fehroog")}${tile("#lieder/C1", "🎵", `${songs} Lieder mit Text und Aufgaben`, "Mit Lösungen und PDF")}${tile("#c1-woerter", "🗂️", `${words} Wörter und Wendungen`, "Karteikarten · auch Redemittel aus dem Lesebuch")}${tile("#grammatik", "🧩", "Grammatik C1 und B2", "Regeln, Beispiele, Übungen")}${tile("#ueben/schreiben/B2/amtsdeutsch", "📄", "Amtsdeutsch und Klartext", "Behördensprache verstehen und selbst schreiben")}</ul>`);
     });
   }
   function levelPage(lv) {

@@ -391,7 +391,7 @@
     ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
     ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
     ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Beruf · Einbürgerung'],
-    ['read', '/lesen/', 'buecher', 'Lesen', '12 Bücher mit Geschichten']
+    ['read', '/lesen/', 'buecher', 'Lesen', '16 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
   function homeStand() {

@@ -276,7 +276,7 @@ SECTIONS = [
     ('vorbereitung', 'Prüfung vorbereiten: telc B1, telc B2, DTB', 'Aufbau, Strategien und typische Fallen für jeden Prüfungsteil bei telc B1, telc B2 und DTB, mit Mini-Übungen, Redemitteln und 4-Wochen-Lernplan.'),
     ('ueben', 'Deutsch üben: Grammatik, Wörter, Sprechen, Schreiben, Hören', 'Fünf Bereiche zum Üben: Grammatik, Wörter und Verben, Sprechen, Schreiben, Hören und Diktat – mit sofortiger Rückmeldung, kostenlos, ohne Anmeldung.'),
     ('hoeren', 'Hörverstehen üben: DTZ, DTB B1 und B2 online', 'Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.'),
-    ('lesen', 'Deutsch lesen: 12 Lesebücher A1–C1 und Lesetraining', '12 kostenlose Lesebücher A1–C1 mit Übungen und PDF, 8 davon zum Anhören. Bis B1 mit Übersetzung in 8 Sprachen. Dazu Lesetraining wie im DTZ und DTB.'),
+    ('lesen', 'Deutsch lesen: 16 Lesebücher A1–C1 und Lesetraining', '16 kostenlose Lesebücher A1–C1 mit Übungen und PDF, 10 mit Übersetzung in 8 Sprachen, 8 zum Anhören. Dazu Lesetraining wie im DTZ und DTB.'),
     ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–C1', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
     ('bild', 'Bildbeschreibung DTZ: Beispiele, Redemittel', 'Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.'),
     ('challenge', 'Tages-Challenge: 10 Aufgaben, jeden Tag neu', 'Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?'),
@@ -770,9 +770,10 @@ EXTRA['hoeren'] += ('<h2>Genauer hören</h2>\n<p><b>Noch einmal genau hören (B1
 EXTRA['hoeren'] += answer_html('hoeren')
 EXTRA['lesen'] = '\n<h2>Lesetexte nach Niveau</h2>\n' + link_list([('/lesen/schilder/', 'Schilder verstehen (A0–A1)'), ('/lesen/a1/', 'Lesen A1'), ('/lesen/a2/', 'Lesen A2'), ('/lesen/alltag/', 'Lesen im Alltag (DTZ)'), ('/lesen/beruf/', 'Lesen im Beruf (DTB)')])
 # reading books, one row per series in LB_SER (lesebuch/<id>.json, tools/make-lesebuch.py): /lesen/ lists them, /lesen/buch/<id>/ per book
-LB = [json.load(open(os.path.join(R, 'lesebuch', i + '.json'), encoding='utf-8')) for i in (p + lv for p in ('', 'ck-', 'fb-') for lv in ('a1a2', 'b1', 'b2', 'c1')) if os.path.exists(os.path.join(R, 'lesebuch', i + '.json'))]
+LB = [json.load(open(os.path.join(R, 'lesebuch', i + '.json'), encoding='utf-8')) for i in (p + lv for p in ('', 'ck-', 'fb-', 'fe-') for lv in ('a1a2', 'b1', 'b2', 'c1')) if os.path.exists(os.path.join(R, 'lesebuch', i + '.json'))]
 LB_SER = {'ck': ('Café Komma – Gespräche an der Theke', 'Café Komma', 'Dialoge aus einem Café in Dortmund'),
-          'fb': ('Fundbüro Gleis 9 – Jedes Ding hat eine Geschichte', 'Fundbüro Gleis 9', 'Geschichten zum Mitraten aus einem Fundbüro am Bahnhof')}
+          'fb': ('Fundbüro Gleis 9 – Jedes Ding hat eine Geschichte', 'Fundbüro Gleis 9', 'Geschichten zum Mitraten aus einem Fundbüro am Bahnhof'),
+          'fe': ('Neue Nachricht von Fehroog – Geschichten zum Mitlesen und Zurückschreiben', 'Neue Nachricht von Fehroog', 'Geschichten von einer kleinen Nordseeinsel, erzählt mit Chats, Zetteln, E-Mails und Briefen')}
 LB_DESC = {'b1': 'Arbeit, Ämter und Feste', 'b2': 'Konflikte, Beruf und Medien', 'c1': 'Gesellschaft, Biografien und Entscheidungen'}  # short theme where the subtitle repeats level and number
 def lb_ser(b): return LB_SER.get(b['id'].split('-')[0] if '-' in b['id'] else '', ('Holunderhof 7 – Geschichten aus unserer Straße', 'Holunderhof 7', 'Geschichten aus einem Haus in Essen'))
 # features per book, read from the files: nothing is promised before it is there
@@ -785,7 +786,7 @@ def lb_tr(b): return all(os.path.exists(os.path.join(R, 'lesebuch-tr', f'{b["id"
 def lb_voice(b): return 'KI-Stimmen' if b['id'].startswith('ck-') else 'KI-Stimme'
 def lb_kurz(b):
     t = (f'„{b["title"]}“ ist ein kostenloses Lesebuch für Deutschlernende (Niveau {b["level"]}) aus der Reihe „{lb_ser(b)[1]}“: '
-         f'{len(b["chapters"])} Kapitel' + (', jedes mit einem Rätsel, dazu Übungen und PDF.' if b['chapters'][0].get('riddle') else ' mit Übungen und PDF.'))
+         f'{len(b["chapters"])} Kapitel' + (', jedes mit einem Rätsel, dazu Übungen und PDF.' if all(c.get('riddle') for c in b['chapters']) else ', die zusammen eine Geschichte ergeben, mit Übungen und PDF.' if b['id'].startswith('fe-') else ' mit Übungen und PDF.'))
     t += (f' Online tippst du auf ein Wort und siehst Grundform und Übersetzung, auf Wunsch auch den ganzen Satz – auf {LB_LANG_TXT}.'
           if lb_tr(b) else ' Schwierige Wörter sind auf Deutsch erklärt.')
     return t + (f' Jedes Kapitel gibt es auch zum Anhören ({lb_voice(b)}).' if lb_audio(b) else '')
@@ -793,7 +794,7 @@ def lb_desc(b, what):
     theme = LB_DESC.get(b['id'], b['subtitle'])
     if not (lb_tr(b) or lb_audio(b)):
         return f'Kostenloses Lesebuch Deutsch {b["level"]}: {theme}. {len(b["chapters"])} {what}, Übungen, Lösungen und PDF.'
-    what = {'ck': 'Dialog-Geschichten', 'fb': 'Rätselgeschichten'}.get(b['id'].split('-')[0], 'Geschichten')
+    what = {'ck': 'Dialog-Geschichten', 'fb': 'Rätselgeschichten', 'fe': 'Kapitel'}.get(b['id'].split('-')[0], 'Geschichten')
     parts = (['Audio'] if lb_audio(b) else []) + ['Übersetzung in 8 Sprachen' if lb_tr(b) else 'Worterklärungen', 'Übungen']
     return f'Kostenloses Lesebuch Deutsch {b["level"]}: {theme}. {len(b["chapters"])} {what} mit {", ".join(parts)} und PDF.'
 def lb_chapter(b, c):
@@ -806,14 +807,14 @@ def lb_chapter(b, c):
 def lb_row(n):   # what a whole series offers, for /lesen/
     bs = [b for b in LB if lb_ser(b)[1] == n]
     return ((' Jedes Kapitel gibt es auch zum Anhören.' if all(lb_audio(b) for b in bs) else '')
-            + (' In den Büchern für A1–A2 und B1 tippst du auf ein Wort und siehst die Übersetzung (8 Sprachen).' if all(lb_tr(b) for b in bs if b['level'] in ('A1–A2', 'B1')) else ''))
+            + (' In allen Büchern tippst du auf ein Wort und siehst die Übersetzung (8 Sprachen).' if all(lb_tr(b) for b in bs) else ' In den Büchern für A1–A2 und B1 tippst du auf ein Wort und siehst die Übersetzung (8 Sprachen).' if all(lb_tr(b) for b in bs if b['level'] in ('A1–A2', 'B1')) else ''))
 LB_AUTHOR = {'@type': 'Person', '@id': f'{SITE}/#dennis', 'name': 'Dennis Prudnikau', 'url': f'{SITE}/ueber-mich/'}
 EXTRA['lesen'] = (''.join(f'\n<h2>Lesebücher „{esc(n)}“</h2>\n<p>{esc(t)}: {sum(1 for b in LB if lb_ser(b)[1] == n)} Bücher mit je 10 Kapiteln. Schwierige Wörter sind erklärt, nach jedem Kapitel gibt es Übungen. Jedes Buch gibt es auch als PDF.{lb_row(n)}</p>\n'
                   + '<ul>' + ''.join(f'<li><a href="/lesen/buch/{b["id"]}/">{esc(b["title"])}</a> ({esc(b["level"])}) – {esc(LB_DESC.get(b["id"], b["subtitle"]))}</li>' for b in LB if lb_ser(b)[1] == n) + '</ul>\n'
                   for n, t in dict.fromkeys(lb_ser(b)[1:] for b in LB))
                   + '<p>Die Illustrationen sind KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>\n<h2>Lesetraining wie in der Prüfung</h2>\n'
                   + EXTRA['lesen'].split('</h2>\n', 1)[1])
-EXTRA_LD['lesen'] = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Lesebücher Deutsch: Holunderhof 7, Café Komma und Fundbüro Gleis 9', 'itemListElement': [
+EXTRA_LD['lesen'] = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Lesebücher Deutsch: Holunderhof 7, Café Komma, Fundbüro Gleis 9 und Neue Nachricht von Fehroog', 'itemListElement': [
     {'@type': 'ListItem', 'position': n + 1, 'url': f'{SITE}/lesen/buch/{b["id"]}/', 'name': f'{b["title"]} ({b["level"]})'} for n, b in enumerate(LB)]}]
 def lb_plain(t): return re.sub(r'\[\[([^|\]]+)\|[^\]]+\]\]', r'\1', t)
 def lb_para(p):   # story paragraph, dialogue line or document box {doc, lines}

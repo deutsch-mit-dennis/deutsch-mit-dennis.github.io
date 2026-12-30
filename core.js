@@ -5726,12 +5726,12 @@ window.DMLazy = (() => {
     "lesen-data.js?v=20261216a",
     "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
-    "lesebuch-tr.js?v=20261230i",
-    "lesebuch.js?v=20261230h"
+    "lesebuch-tr.js?v=20261230w",
+    "lesebuch.js?v=20261230w"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
-    "erste-schritte.js?v=20261227v"
+    "erste-schritte.js?v=20261230w"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -5848,8 +5848,8 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261230s",
-    "ui-i18n-rows.js?v=20261230s"
+    "home-i18n-more.js?v=20261230w",
+    "ui-i18n-rows.js?v=20261230w"
   ],
   "mini": [
     "mini-data.js?v=20261227k",
@@ -6193,7 +6193,7 @@ try {
       tile_exam: "Prüfung",
       tile_exam_s: "DTZ · telc · Beruf · Einbürgerung",
       tile_read: "Lesen",
-      tile_read_s: "12 Bücher mit Geschichten",
+      tile_read_s: "16 Bücher mit Geschichten",
       trust: "Dennis – Deutschlehrer, DTZ- und telc-Prüfer",
       trust_l: "Über mich",
       pkg_l: "Übungsbücher und PDF-Lernpakete",
@@ -7342,7 +7342,7 @@ try {
     ['practice', '/ueben/', 'klemmbrett', 'Üben', 'Grammatik, Diktat, Schreiben'],
     ['play', '/spiele/', 'spiel', 'Spielen', 'Lino, Mikula und mehr'],
     ['exam', '/pruefung/', 'pokal', 'Prüfung', 'DTZ · telc · Beruf · Einbürgerung'],
-    ['read', '/lesen/', 'buecher', 'Lesen', '12 Bücher mit Geschichten']
+    ['read', '/lesen/', 'buecher', 'Lesen', '16 Bücher mit Geschichten']
   ];
   // "Stand: dd.mm.yyyy" for the author line, taken from the dateModified in the page's own JSON-LD (never hard-coded, so it cannot go stale)
   function homeStand() {

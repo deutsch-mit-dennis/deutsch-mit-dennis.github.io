@@ -1,4 +1,4 @@
-﻿/* Reading books "Holunderhof 7", "Café Komma", "Fundbüro Gleis 9" (#lesen, #lesen/buch/<id>, #lesen/buch/<id>/<n>, #lesen/buch/<id>/loesungen).
+﻿/* Reading books "Holunderhof 7", "Café Komma", "Fundbüro Gleis 9", "Neue Nachricht von Fehroog" (#lesen, #lesen/buch/<id>, #lesen/buch/<id>/<n>, #lesen/buch/<id>/loesungen).
    Loaded lazily with the "lesen" group (lazy.js). Book data: lesebuch/<id>.json (fetched only on the book pages),
    pictures: assets/lesebuch/ (tools/make-lesebuch.py), PDFs: material/lesebuch/<id>.pdf (tools/pdf/build_lesebuch.py).
    Footnote markup in the text: [[Wort|Erklärung]]. Progress: DM.store.lesebuch = { <id>: last chapter }.
@@ -22,20 +22,25 @@
     { id: 'fb-a1a2', series: 'fb', level: 'A1–A2', title: 'Wem gehört der Koffer?', sub: 'Dinge, Farben, Uhrzeiten und Wege' },
     { id: 'fb-b1', series: 'fb', level: 'B1', title: 'Der Ring in der Manteltasche', sub: 'Arbeit, Ämter und Missverständnisse' },
     { id: 'fb-b2', series: 'fb', level: 'B2', title: 'Das Handy, das nicht schweigt', sub: 'Datenschutz, Konflikte und Verantwortung' },
-    { id: 'fb-c1', series: 'fb', level: 'C1', title: 'Was niemand abholt', sub: 'Erinnerung, Herkunft und ein Fundbüro vor dem Ende' }
+    { id: 'fb-c1', series: 'fb', level: 'C1', title: 'Was niemand abholt', sub: 'Erinnerung, Herkunft und ein Fundbüro vor dem Ende' },
+    { id: 'fe-a1a2', series: 'fe', level: 'A1–A2', title: 'Wer ist Frieda?', sub: 'Zettel, Termine und kurze Nachrichten' },
+    { id: 'fe-b1', series: 'fe', level: 'B1', title: 'Die ganze Insel liest mit', sub: 'Gruppenchat, Bewerbung und Missverständnisse' },
+    { id: 'fe-b2', series: 'fe', level: 'B2', title: 'Dieses Haus gibt es nicht', sub: 'Beschwerden, Betrug und klare Antworten' },
+    { id: 'fe-c1', series: 'fe', level: 'C1', title: 'In Ihrem Namen', sub: 'Briefe, Untertöne und ein langes Schweigen' }
   ];
   /* series: books without "series" belong to Holunderhof 7; audio only where MP3s exist (AUDIO) */
   const SERIES = [
     { key: 'hh', name: 'Holunderhof 7', lead: 'Geschichten aus einem Haus in Essen.' },
     { key: 'ck', name: 'Café Komma', lead: 'Viele Dialoge: Gespräche in einem Café in Dortmund.' },
-    { key: 'fb', name: 'Fundbüro Gleis 9', lead: 'Geschichten zum Mitraten: Wem gehört das?', w: [800, 540] }  /* w: height of chapter pictures (1200 wide) and small covers (360 wide) */
+    { key: 'fb', name: 'Fundbüro Gleis 9', lead: 'Geschichten zum Mitraten: Wem gehört das?', w: [800, 540] },
+    { key: 'fe', name: 'Neue Nachricht von Fehroog', lead: 'Eine kleine Insel, viele Nachrichten: Lies mit und schreib zurück.', w: [800, 540] }  /* w: height of chapter pictures (1200 wide) and small covers (360 wide) */
   ];
   const ser = b => b.series || 'hh';
   const serOf = b => SERIES.find(s => s.key === ser(b));
   const size = b => serOf(b).w || [805, 537];
   const AUDIO = { a1a2: 1, b1: 1, b2: 1, c1: 1, 'ck-a1a2': 'ck', 'ck-b1': 'ck', 'ck-b2': 'gm', 'ck-c1': 'gm' };  /* 1 = one ElevenLabs voice, 'ck' = several ElevenLabs voices, 'gm' = several Gemini voices (AI Studio) */
   const AUDIO_NOTE = { 1: 'KI-Stimme (ElevenLabs)', ck: 'KI-Stimmen (ElevenLabs), jede Hauptfigur mit eigener Stimme', gm: 'KI-Stimmen (Gemini), jede Hauptfigur mit eigener Stimme' };
-  const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma', fb: 'eine Szene aus dem Fundbüro auf Gleis 9' };
+  const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma', fb: 'eine Szene aus dem Fundbüro auf Gleis 9', fe: 'eine Szene von der Insel Fehroog' };
   const meta = id => BOOKS.find(b => b.id === id);
   const cache = {};
   const load = id => cache[id] || (cache[id] = fetch(`lesebuch/${id}.json?v=20261227v`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete cache[id]; throw e; }));

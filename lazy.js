@@ -47,12 +47,12 @@ window.DMLazy = (() => {
     "lesen-data.js?v=20261216a",
     "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
-    "lesebuch-tr.js?v=20261230i",
-    "lesebuch.js?v=20261230h"
+    "lesebuch-tr.js?v=20261230w",
+    "lesebuch.js?v=20261230w"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261227k",
-    "erste-schritte.js?v=20261227v"
+    "erste-schritte.js?v=20261230w"
   ],
   "bild": [
     "bild-data.js?v=20261008e",
@@ -169,8 +169,8 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261230s",
-    "ui-i18n-rows.js?v=20261230s"
+    "home-i18n-more.js?v=20261230w",
+    "ui-i18n-rows.js?v=20261230w"
   ],
   "mini": [
     "mini-data.js?v=20261227k",

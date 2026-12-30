@@ -214,7 +214,7 @@ das Bett	кровать
 das Bild	картина, снимок
 das Bilderbuch	книжка с картинками
 das Blatt (Papier)	лист
-das Boot	лодка
+das Boot	лодка, катер
 das Brett (Schach)	доска
 das Brettspiel	настольная игра
 das Briefgeheimnis	тайна переписки
@@ -421,7 +421,7 @@ das Training	тренировка
 das Treffen	встреча
 das Treppenhaus	лестничная клетка, подъезд
 das Trinkgeld	чаевые
-das Tuch	платок, тряпочка
+das Tuch	платок, тряпочка, покрывало
 das Turnen	физкультура, гимнастика
 das Turnier	турнир
 das Ufer	берег
@@ -1208,7 +1208,7 @@ die Manteltasche	карман пальто
 die Mappe	папка
 die Marke (Post)	почтовая марка
 die Marmelade	варенье, джем
-die Maschine	машина, аппарат
+die Maschine	машина, аппарат, двигатель
 die Masernimpfung	прививка от кори
 die Medizin	лекарство, медицина
 die Meldung	заявление, сообщение
@@ -2593,7 +2593,7 @@ faul	ленивый
 der Mehlsack	мешок муки
 der Onkel	дядя
 fischen	ловить рыбу
-das Hafenbecken	портовый бассейн
+das Hafenbecken	акватория порта (вода у причалов)
 die Stange	шест
 fallen lassen	ронять
 auf einmal (gleichzeitig)	сразу, одновременно
@@ -2601,7 +2601,7 @@ das Rosinenbrötchen	булочка с изюмом
 sich bewerben um	подавать заявку на (работу)
 die Kindheit	детство
 liefern	доставлять
-der Postausgang	папка отправленных
+der Postausgang	папка «Отправленные»
 der Ansprechpartner	контактное лицо
 der Winterfahrplan	зимнее расписание
 achten auf	обращать внимание на
@@ -2645,7 +2645,7 @@ mit Hochdruck (sehr intensiv)	изо всех сил, очень интенси�
 danken	благодарить
 der Haken (Zeichen)	галочка
 beantworten	отвечать (на вопрос)
-am wichtigsten (wichtig)	самый важный
+am wichtigsten (wichtig)	важнее всего
 der Mittwochmittag	полдень среды
 enthalten	содержать
 an Land	на берег
@@ -2765,7 +2765,7 @@ zwölfte	двенадцатый
 spitzen	затачивать
 der Donnerstagmorgen	утро четверга
 stattdessen	вместо этого
-das Ersatzboot	замещающее судно
+das Ersatzboot	подменный катер
 hin	туда
 bügeln	гладить (утюгом)
 sich vorbereiten	готовиться
@@ -2848,7 +2848,7 @@ das Portal	портал, сайт
 gesamt	весь, полный
 der Betrag	сумма
 ausschlafen	отсыпаться
-um + das	на сердце (um + das)
+um + das	вокруг; на (um + das; ums Herz — на сердце)
 die Zahlung	платёж
 empfangen (Geld)	получать (деньги)
 richtig (wirklich)	по-настоящему
@@ -3286,7 +3286,7 @@ die Notiz	заметка
 die Schublade	выдвижной ящик
 doch (aber)	однако
 bleiben lassen	оставить, не делать
-anfragen	осторожно спрашивать
+anfragen	спрашивать, запрашивать
 der Hausbesuch	визит на дом
 dreizehn	тринадцать
 die Witwe	вдова
@@ -3371,7 +3371,7 @@ stehen zu (denken über)	относиться к
 reiben	тереть
 die Innenseite	внутренняя сторона
 der Stapellauf	спуск на воду
-der Kutter	катер
+der Kutter	катер, рыболовное судно
 zerbrechen	разбиваться
 der/die Alte	старик
 austrinken	выпивать до дна
@@ -3394,7 +3394,7 @@ eintreten	входить
 nichts zur Sache tun	не иметь отношения к делу
 die Überfahrt	переправа
 nur so	просто так
-aufschieben (Tor)	раздвигать, открывать (ворота)
+aufschieben (Tor)	сдвигать, открывать (ворота)
 mit anpacken	помогать, взяться вместе
 schlicht	простой, скромный
 ungefragt	без вопросов, по своей воле
@@ -3450,7 +3450,7 @@ die Narbe	шрам
 hinausgehen	выходить (наружу)
 auf und ab	взад и вперёд
 der Akku	аккумулятор, батарея
-entsetzt	возмущённый, в ужасе
+entsetzt	в ужасе, потрясённый
 uralt	древний
 festfrieren	примерзать
 überprüfen	проверять
@@ -3522,7 +3522,7 @@ die Quelle	источник
 die Bierkiste	ящик из-под пива
 das Urteil	приговор
 treten	подойти, ступить
-das Pult	кафедра, пульт
+das Pult	трибуна, кафедра
 die Leine	трос, швартов
 festmachen	привязывать, швартовать
 auftauchen	появляться
@@ -3635,7 +3635,7 @@ sich bedienen an (nehmen)	пользоваться (чужим)
 das Eigentum	собственность
 der Schreiber	писец
 der Fälscher	фальсификатор
-gegebenenfalls	при случае
+gegebenenfalls	при необходимости, если уместно
 die Fälscherin	фальсификаторша
 die Betreffende	упомянутая особа
 hineinpassen	помещаться внутрь
@@ -3662,7 +3662,7 @@ brillant	блестящий
 sich vorlesen	читать себе вслух
 der Beifall	аплодисменты
 der Grat	гребень, узкая грань
-die Einfühlung	сочувствие, умение чувствовать другого
+die Einfühlung	эмпатия, умение чувствовать другого
 die Erfindung	выдумка
 bestehen in	состоять в
 die Tätigkeit	деятельность
@@ -3728,7 +3728,7 @@ quietschen	скрипеть
 rucken	дёргаться
 breit	широкий
 abgehen (Post)	уходить, отправляться (о почте)
-gerade noch	едва успев
+gerade noch	ещё как раз, в последний момент
 rechtzeitig	вовремя
 sich ausdenken	придумывать
 hämmern	стучать молотком

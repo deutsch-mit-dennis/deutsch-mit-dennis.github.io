@@ -317,9 +317,9 @@ def t_lesebuch(run):
     pg, prob, n_ex = run.page(), [], 0
     want = lambda ok, msg: None if ok else prob.append(msg)
     go(pg, "#lesen", 1500)
-    want(pg.locator(".lb-book").count() == 12, "Regal: nicht 12 Bücher")
+    want(pg.locator(".lb-book").count() == 16, "Regal: nicht 16 Bücher")
     pg.click('.lb-lv button[data-lv="B1"]')
-    want(pg.locator(".lb-book").count() == 3 and pg.locator(".lb-ser").count() == 3, "Niveau-Filter B1: nicht 3 Bücher in 3 Reihen")
+    want(pg.locator(".lb-book").count() == 4 and pg.locator(".lb-ser").count() == 4, "Niveau-Filter B1: nicht 4 Bücher in 4 Reihen")
     for bid, n in (("fb-a1a2", 2), ("fb-b1", 5), ("fb-b2", 3), ("fb-c1", 10)):
         d = json.load(open(os.path.join(R, "lesebuch", bid + ".json"), encoding="utf-8"))
         c = next(c for c in d["chapters"] if c["n"] == n); r = c["riddle"]; tag = f"{bid} Kap. {n}: "
