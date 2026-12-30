@@ -821,7 +821,7 @@ def lb_para(p):   # story paragraph, dialogue line or document box {doc, lines}
     return f'<p>{esc(lb_plain(p))}</p>\n'
 def lb_html(b):
     return (f'<p>{esc(b["intro"])}</p>\n<p><a href="/#lesen/buch/{b["id"]}">Buch online lesen</a> · <a href="/material/lesebuch/{b["id"]}.pdf">PDF herunterladen</a></p>\n'
-            + ('<p><b>Mit Übersetzung lesen:</b> Öffne ein Kapitel und tippe auf ein Wort, zum Beispiel „steht“: Du siehst „stehen“ und die Übersetzung. Mit „Ganzen Satz übersetzen“ siehst du den ganzen Satz. Die Übersetzung gibt es online, nicht im PDF.</p>\n' if lb_tr(b) else '')
+            + ('<p><b>Mit Übersetzung lesen:</b> Öffne ein Kapitel und tippe auf ein Wort, zum Beispiel „steht“: Du siehst „stehen“ und die Übersetzung. Mit „Ganzen Satz übersetzen“ siehst du den ganzen Satz. Die Übersetzung gibt es online, nicht im PDF. Sie ist mit KI erstellt und geprüft.</p>\n' if lb_tr(b) else '')
             + (f'<p><b>Anhören:</b> Jedes Kapitel hat eine eigene Aufnahme ({lb_voice(b)}). Du kannst sie langsamer stellen und mitlesen.</p>\n' if lb_audio(b) else '')
             + '<h2>Kapitel</h2>\n<ol>' + ''.join(f'<li>{esc(c["title"])}</li>' for c in b['chapters']) + '</ol>\n'
             f'<h2>Leseprobe: {esc(b["chapters"][0]["title"])}</h2>\n' + ''.join(lb_para(p) for p in b['chapters'][0]['paragraphs'][:6 if b.get('cast') else 2])
@@ -831,7 +831,7 @@ def lb_html(b):
             + '<p>Illustrationen: KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>\n')
 # one search intent per series, so that three books of the same level do not compete with the same <title>; (title start, title start if too long, story word)
 LB_KW = {'': ('Lesebuch Deutsch {lv} kostenlos (PDF)', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen'),
-         'ck': ('Dialoge Deutsch {lv} mit Audio (PDF)', 'Dialoge Deutsch {lv} (PDF)', 'Geschichten mit vielen Dialogen'),
+         'ck': ('Dialoge Deutsch {lv} mit Audio und PDF', 'Dialoge Deutsch {lv} (PDF)', 'Geschichten mit vielen Dialogen'),
          'fb': ('Rätselgeschichten Deutsch {lv} (PDF)', 'Rätselgeschichten Deutsch {lv}', 'Rätselgeschichten mit Worterklärungen')}
 def lb_kw(b):
     if '-' not in b['id'] and lb_tr(b): return ('Lesebuch Deutsch {lv} mit Übersetzung', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen')

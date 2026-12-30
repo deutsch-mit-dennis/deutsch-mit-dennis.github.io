@@ -6,16 +6,16 @@ Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB 
 
 Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://deutsch-mit-dennis.de/llms-full.txt). Autor und Ansprechpartner: [Über mich](https://deutsch-mit-dennis.de/ueber-mich/).
 
-## Zahlen auf einen Blick (Stand 25.12.2026)
+## Zahlen auf einen Blick (Stand 30.12.2026)
 - 94 eigene Lieder A1–C1
 - 33 kostenlose Lernspiele
 - 1315 Karteikarten A1–C1 im Spiel „Wörter wischen“
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
 - 16 Probeprüfungen (DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5), dazu die LiD-Simulation
-- 12 Lesebücher in 3 Reihen: „Holunderhof 7“, „Café Komma“ und „Fundbüro Gleis 9“ (je A1–A2, B1, B2, C1)
+- 12 Lesebücher in 3 Reihen: „Holunderhof 7“, „Café Komma“ und „Fundbüro Gleis 9“ (je A1–A2, B1, B2, C1); 8 davon mit Audio (Holunderhof 7 und Café Komma), 6 mit Übersetzung zum Antippen in 8 Sprachen (A1–A2 und B1)
 - 39 Antwortseiten zu häufigen Fragen
 
-Zuletzt aktualisiert: 27.12.2026
+Zuletzt aktualisiert: 30.12.2026
 
 <!-- fakten:start (tools/llms_facts.py, from pruefung-fakten.js) -->
 ## Wichtigste Prüfungsfakten (Stand, Quelle)
@@ -37,7 +37,7 @@ Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1,
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 33 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland, Vokabeln mit „Wörter wischen“), darunter drei Spiele mit Geschichte; dazu [Kahoot-Quiz](https://deutsch-mit-dennis.de/kahoot/)
 - [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, telc B1/B2 und DTB B1/B2 – ein Knopf für den nächsten Modelltest, „Üben ohne Uhr“ nach Prüfungsteil, dazu alle Modelltests, Infos und PDFs; eigene Aufgaben im Stil der Prüfung
   - [Leben in Deutschland / Einbürgerungstest](https://deutsch-mit-dennis.de/lid/): eigener Bereich unter Prüfung mit allen 310 Fragen je Bundesland (300 allgemeine + 10 zum Bundesland), Lernmodus und Testsimulation mit 33 Fragen und Uhr
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 12 Lesebücher in 3 Reihen (Holunderhof 7, Café Komma mit vielen Dialogen, Fundbüro Gleis 9 mit Rätseln zum Mitraten) zum Lesen und Lernen (A1–C1) und Lesetraining wie im DTZ und DTB
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 12 Lesebücher in 3 Reihen (Holunderhof 7, Café Komma mit vielen Dialogen, Fundbüro Gleis 9 mit Rätseln zum Mitraten), A1–C1. In den Büchern für A1–A2 und B1 zeigt ein Tipp auf ein Wort Grundform und Übersetzung, auf Wunsch den ganzen Satz (Englisch, Ukrainisch, Russisch, Arabisch, Persisch, Türkisch, Spanisch, Italienisch); Holunderhof 7 und Café Komma auch zum Anhören. Dazu Lesetraining wie im DTZ und DTB
 Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät.
 
 ## Niveaus A0–B2
@@ -81,26 +81,26 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Rechtschreibung: das oder dass, groß oder klein, ss oder ß](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): Regel mit Probe und Übungen (B1)
 - [Indirekte Fragen: höflich fragen](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/), [obwohl, trotzdem, deshalb](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/), [Lange Wörter (Komposita)](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): neue Grammatik-Themen B1 und A2 mit je 18 Übungen
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 12 Lesebücher in 3 Reihen und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 12 Lesebücher (8 mit Audio, 6 mit Übersetzung) und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
 - [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute und Wortakzent üben, mit Hörquiz, „Hör und schreib das Wort“ und Nachsprechen
 
 ## Lesebücher „Holunderhof 7“ (kostenlos, je 10 Kapitel, Worterklärungen, Übungen, Lösungen, PDF)
-Geschichten aus einem erfundenen Mietshaus in Essen, online und als PDF.
+Geschichten aus einem erfundenen Mietshaus in Essen, online, als PDF und zum Anhören (KI-Stimme). A1–A2 und B1 online mit Übersetzung in 8 Sprachen; das PDF ist nur auf Deutsch.
 - [Neu im Holunderhof (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/a1a2/): erste Schritte im deutschen Alltag
 - [Alltag im Holunderhof (B1)](https://deutsch-mit-dennis.de/lesen/buch/b1/): Arbeit, Ämter und Feste
 - [Stürmische Zeiten im Holunderhof (B2)](https://deutsch-mit-dennis.de/lesen/buch/b2/): Konflikte, Beruf und Medien
 - [Lebenswege am Holunderhof (C1)](https://deutsch-mit-dennis.de/lesen/buch/c1/): Gesellschaft, Biografien und Entscheidungen
 
 ## Lesebücher „Café Komma“ (kostenlos, je 10 Kapitel, ca. 70 % Dialoge, Redemittel „So sagt man das“, Übungen, Lösungen, PDF)
-Geschichten aus einem erfundenen Café in Dortmund, online und als PDF.
+Geschichten aus einem erfundenen Café in Dortmund, online, als PDF und zum Anhören (KI-Stimmen). A1–A2 und B1 online mit Übersetzung in 8 Sprachen; das PDF ist nur auf Deutsch.
 - [Ein Kaffee, bitte! (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/ck-a1a2/): erste Gespräche im neuen Alltag
 - [Stammgäste (B1)](https://deutsch-mit-dennis.de/lesen/buch/ck-b1/): Arbeit, Ämter und Nachbarn
 - [Krach im Café Komma (B2)](https://deutsch-mit-dennis.de/lesen/buch/ck-b2/): Konflikte, Verhandlungen, Meinungen
 - [Letzte Runde? (C1)](https://deutsch-mit-dennis.de/lesen/buch/ck-c1/): Debatten, Lebenswege und eine große Entscheidung
 
 ## Lesebücher „Fundbüro Gleis 9“ (kostenlos, je 10 Kapitel mit einem Rätsel zum Mitraten, Worterklärungen, Übungen, Lösungen, PDF)
-Geschichten aus einem erfundenen Fundbüro am Bahnhof: Erzählung, Dialoge und kurze Dokumente; die Hinweise zur Lösung stehen im Text. Keine Krimis, sondern Alltagsrätsel (Wem gehört das?). Ein Kapitel hat im Schnitt rund 400 (A1–A2), 550 (B1), 700 (B2) oder 900 (C1) Wörter.
+Geschichten aus einem erfundenen Fundbüro am Bahnhof: Erzählung, Dialoge und kurze Dokumente; die Hinweise zur Lösung stehen im Text. Keine Krimis, sondern Alltagsrätsel (Wem gehört das?). Ein Kapitel hat im Schnitt rund 400 (A1–A2), 550 (B1), 700 (B2) oder 900 (C1) Wörter. A1–A2 und B1 online mit Übersetzung in 8 Sprachen. Kein Audio.
 - [Wem gehört der Koffer? (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/fb-a1a2/): Dinge, Farben, Uhrzeiten und Wege
 - [Der Ring in der Manteltasche (B1)](https://deutsch-mit-dennis.de/lesen/buch/fb-b1/): Arbeit, Ämter und Missverständnisse
 - [Das Handy, das nicht schweigt (B2)](https://deutsch-mit-dennis.de/lesen/buch/fb-b2/): Datenschutz, Konflikte und Verantwortung
@@ -806,19 +806,19 @@ Automatisch aus der Sitemap erzeugt (742 Seiten, dazu 180 Arbeitsblätter als PD
 - [Lesetexte A2: Briefe, E-Mails, Pläne mit Lösungen](https://deutsch-mit-dennis.de/lesen/a2/): 10 Lesetexte Deutsch A2 kostenlos mit Fragen und Lösungen: Einladung zu einem Gespräch, Der Wasserhahn tropft, Regeln im Haus, Einladung zum…
 - [Lesetexte A2–B1 im Alltag mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lesen/alltag/): 11 Lesetexte Deutsch A2–B1 kostenlos mit Fragen und Lösungen: Aushang im Treppenhaus, Nachricht von der Kita, Neue Öffnungszeiten im Bürgerbüro…
 - [Lesetexte B1–B2 im Beruf mit Lösungen – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lesen/beruf/): 10 Lesetexte Deutsch B1–B2 kostenlos mit Fragen und Lösungen: Neue Regelung zum mobilen Arbeiten, Eine Reklamation, Weiterbildung im Betrieb, Protokoll…
-- [Lesebuch Deutsch A1–A2 kostenlos (PDF): Neu im Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Erste Schritte im deutschen Alltag. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Lesebuch Deutsch B1 kostenlos (PDF): Alltag im Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Feste. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Lesebuch Deutsch B2: Stürmische Zeiten im Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/b2/): Kostenloses Lesebuch Deutsch B2: Konflikte, Beruf und Medien. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Lesebuch Deutsch C1: Lebenswege am Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/c1/): Kostenloses Lesebuch Deutsch C1: Gesellschaft, Biografien und Entscheidungen. 10 Geschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Dialoge Deutsch A1–A2 zum Lesen (PDF): Ein Kaffee, bitte!](https://deutsch-mit-dennis.de/lesen/buch/ck-a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Erste Gespräche im neuen Alltag. 10 Geschichten mit vielen Dialogen, Übungen, Lösungen und PDF.
-- [Dialoge Deutsch B1 zum Lesen (PDF): Stammgäste](https://deutsch-mit-dennis.de/lesen/buch/ck-b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Nachbarn. 10 Geschichten mit vielen Dialogen, Übungen, Lösungen und PDF.
-- [Dialoge Deutsch B2 zum Lesen (PDF): Krach im Café Komma](https://deutsch-mit-dennis.de/lesen/buch/ck-b2/): Kostenloses Lesebuch Deutsch B2: Konflikte, Verhandlungen, Meinungen. 10 Geschichten mit vielen Dialogen, Übungen, Lösungen und PDF.
-- [Dialoge Deutsch C1 zum Lesen (PDF): Letzte Runde?](https://deutsch-mit-dennis.de/lesen/buch/ck-c1/): Kostenloses Lesebuch Deutsch C1: Debatten, Lebenswege und eine große Entscheidung. 10 Geschichten mit vielen Dialogen, Übungen, Lösungen und PDF.
-- [Rätselgeschichten Deutsch A1–A2: Wem gehört der Koffer?](https://deutsch-mit-dennis.de/lesen/buch/fb-a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Dinge, Farben, Uhrzeiten und Wege. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Rätselgeschichten Deutsch B1: Der Ring in der Manteltasche](https://deutsch-mit-dennis.de/lesen/buch/fb-b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Missverständnisse. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
+- [Lesebuch Deutsch A1–A2 mit Übersetzung: Neu im Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Erste Schritte im deutschen Alltag. 10 Geschichten mit Audio, Übersetzung in 8 Sprachen, Übungen und PDF.
+- [Lesebuch Deutsch B1 mit Übersetzung: Alltag im Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Feste. 10 Geschichten mit Audio, Übersetzung in 8 Sprachen, Übungen und PDF.
+- [Lesebuch Deutsch B2: Stürmische Zeiten im Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/b2/): Kostenloses Lesebuch Deutsch B2: Konflikte, Beruf und Medien. 10 Geschichten mit Audio, Worterklärungen, Übungen und PDF.
+- [Lesebuch Deutsch C1: Lebenswege am Holunderhof](https://deutsch-mit-dennis.de/lesen/buch/c1/): Kostenloses Lesebuch Deutsch C1: Gesellschaft, Biografien und Entscheidungen. 10 Geschichten mit Audio, Worterklärungen, Übungen und PDF.
+- [Dialoge Deutsch A1–A2 mit Audio (PDF): Ein Kaffee, bitte!](https://deutsch-mit-dennis.de/lesen/buch/ck-a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Erste Gespräche im neuen Alltag. 10 Dialog-Geschichten mit Audio, Übersetzung in 8 Sprachen, Übungen und PDF.
+- [Dialoge Deutsch B1 mit Audio (PDF): Stammgäste](https://deutsch-mit-dennis.de/lesen/buch/ck-b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Nachbarn. 10 Dialog-Geschichten mit Audio, Übersetzung in 8 Sprachen, Übungen und PDF.
+- [Dialoge Deutsch B2 mit Audio (PDF): Krach im Café Komma](https://deutsch-mit-dennis.de/lesen/buch/ck-b2/): Kostenloses Lesebuch Deutsch B2: Konflikte, Verhandlungen, Meinungen. 10 Dialog-Geschichten mit Audio, Worterklärungen, Übungen und PDF.
+- [Dialoge Deutsch C1 mit Audio (PDF): Letzte Runde?](https://deutsch-mit-dennis.de/lesen/buch/ck-c1/): Kostenloses Lesebuch Deutsch C1: Debatten, Lebenswege und eine große Entscheidung. 10 Dialog-Geschichten mit Audio, Worterklärungen, Übungen und PDF.
+- [Rätselgeschichten Deutsch A1–A2: Wem gehört der Koffer?](https://deutsch-mit-dennis.de/lesen/buch/fb-a1a2/): Kostenloses Lesebuch Deutsch A1–A2: Dinge, Farben, Uhrzeiten und Wege. 10 Rätselgeschichten mit Übersetzung in 8 Sprachen, Übungen und PDF.
+- [Rätselgeschichten Deutsch B1: Der Ring in der Manteltasche](https://deutsch-mit-dennis.de/lesen/buch/fb-b1/): Kostenloses Lesebuch Deutsch B1: Arbeit, Ämter und Missverständnisse. 10 Rätselgeschichten mit Übersetzung in 8 Sprachen, Übungen und PDF.
 - [Rätselgeschichten Deutsch B2: Das Handy, das nicht schweigt](https://deutsch-mit-dennis.de/lesen/buch/fb-b2/): Kostenloses Lesebuch Deutsch B2: Datenschutz, Konflikte und Verantwortung. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
 - [Rätselgeschichten Deutsch C1 (PDF): Was niemand abholt](https://deutsch-mit-dennis.de/lesen/buch/fb-c1/): Kostenloses Lesebuch Deutsch C1: Erinnerung, Herkunft und ein Fundbüro vor dem Ende. 10 Rätselgeschichten mit Worterklärungen, Übungen, Lösungen und PDF.
-- [Deutsch lesen: 12 Lesebücher A1–C1 und Lesetraining](https://deutsch-mit-dennis.de/lesen/): 12 kostenlose Lesebücher in 3 Reihen, A1–C1: Geschichten, Dialoge und Rätsel, mit Worterklärungen, Übungen und PDF. Dazu Lesetraining wie DTZ/DTB.
+- [Deutsch lesen: 12 Lesebücher A1–C1 und Lesetraining](https://deutsch-mit-dennis.de/lesen/): 12 kostenlose Lesebücher A1–C1 mit Übungen und PDF, 8 davon zum Anhören. Bis B1 mit Übersetzung in 8 Sprachen. Dazu Lesetraining wie im DTZ und DTB.
 - [Schilder auf Deutsch verstehen: 10 Schilder mit Bildern](https://deutsch-mit-dennis.de/lesen/schilder/): Ziehen, Außer Betrieb, Nur Barzahlung: 10 wichtige Schilder auf Deutsch mit Bildern, einfacher Erklärung und 8 Übersetzungen. Kostenlos üben (A1).
 
 ### Leben in Deutschland (Einbürgerungstest)

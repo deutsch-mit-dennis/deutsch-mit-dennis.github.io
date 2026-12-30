@@ -49,6 +49,19 @@ with sync_playwright() as pw:
             check(pg.evaluate("document.activeElement.dataset.a") == 'next', f'{width} {l}: Fokus {pg.evaluate("document.activeElement.outerHTML")[:80]}')
             check(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{width} {l}: Überlauf mit Fenster')
             pg.goto(BASE + '#lesen'); pg.wait_for_timeout(300); check(pg.is_hidden('#lb-trp'), f'{width}: Fenster bleibt offen')
+        for b, n, h in (('ck-b1', 7, 740), ('a1a2', 4, 568), ('fb-b1', 4, 640)):   # word with explanation: panel must not cover it (word and sentence mode)
+            pg.set_viewport_size({'width': width, 'height': h}); pg.goto(BASE + '#lesen'); pg.goto(f'{BASE}#lesen/buch/{b}/{n}'); pg.wait_for_selector('.lb-fn .lb-w')
+            for mode in ('Wort', 'Satz'):
+                for j in range(pg.locator('.lb-fn:has(.lb-w)').count()):
+                    f = pg.locator('.lb-fn:has(.lb-w)').nth(j)
+                    if f.get_attribute('aria-expanded') == 'true': pg.keyboard.press('Escape'); f.evaluate('e=>e.click()')
+                    pg.keyboard.press('Escape'); f.evaluate("e=>e.scrollIntoView({block:'center'})"); f.locator('.lb-w').first.click()
+                    pg.wait_for_selector('#lb-trp:not([hidden]) .lb-trp-row')
+                    if mode == 'Satz' and pg.query_selector('[data-a=sent]'): pg.click('[data-a=sent]'); pg.wait_for_selector('.lb-trp-t'); continue
+                    pg.wait_for_timeout(450)
+                    q = pg.evaluate("e=>{const t=document.getElementById(e.getAttribute('aria-controls')).getBoundingClientRect(),p=document.getElementById('lb-trp').getBoundingClientRect(),w=document.querySelector('.lb-w-on').getBoundingClientRect(),b=document.querySelector('.lb-trp-row').getBoundingClientRect();return [Math.round(t.top),Math.round(t.bottom),Math.round(p.top),Math.round(w.top),Math.round(b.bottom-innerHeight)]}", f.element_handle())
+                    check(q[0] >= 60 and q[1] <= q[2] and q[4] <= 1, f'{width}x{h} {b}/{n} {mode} {j}: Erklärung verdeckt {q}')
+        pg.set_viewport_size({'width': width, 'height': 780})
         pg.goto(f'{BASE}#lesen/buch/b2/1'); pg.wait_for_selector('.lb-text'); check(not pg.query_selector('.lb-trbar'), 'B2 hat eine Übersetzungsleiste')
         check(not err, f'{width}: JS {err[:3]}'); pg.close()
     br.close()

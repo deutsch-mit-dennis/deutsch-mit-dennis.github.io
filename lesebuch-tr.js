@@ -8,7 +8,7 @@
    Chosen language: DM.store.lesebuch.lang (own choice, otherwise the language of the site). */
 (function () {
   'use strict';
-  const DM = window.DM, x = DM.esc, V = '20261230b';
+  const DM = window.DM, x = DM.esc, V = '20261230c';
   const BOOKS = ['a1a2', 'b1', 'ck-a1a2', 'ck-b1', 'fb-a1a2', 'fb-b1'];
   const LANGS = { en: 'English', uk: 'Українська', ru: 'Русский', ar: 'العربية', fa: 'فارسی', tr: 'Türkçe', es: 'Español', it: 'Italiano' };
   const RTL = { ar: 1, fa: 1 };
@@ -22,7 +22,7 @@
 .lb-s-on{background:color-mix(in srgb,var(--dm-tinte) 10%,transparent)}
 .lb-w.lb-w-on{background:var(--dm-tinte);color:#fff}
 @media (hover:hover){.lb-w:hover{background:color-mix(in srgb,var(--dm-tinte) 18%,transparent)}.lb-w.lb-w-on:hover{background:var(--dm-tinte)}}
-.lb-trp{position:fixed;left:0;right:0;bottom:0;z-index:1110;box-sizing:border-box;max-width:680px;max-height:58vh;margin:0 auto;overflow:auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));border:2px solid var(--dm-tinte);border-bottom:0;border-radius:16px 16px 0 0;background:var(--dm-surface);color:var(--dm-ink);box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.lb-trp{position:fixed;left:0;right:0;bottom:0;z-index:1110;box-sizing:border-box;max-width:680px;max-height:58vh;margin:0 auto;overflow:auto;padding:10px 14px 0;border:2px solid var(--dm-tinte);border-bottom:0;border-radius:16px 16px 0 0;background:var(--dm-surface);color:var(--dm-ink);box-shadow:0 -6px 24px rgba(0,0,0,.18)}
 .lb-trp[hidden]{display:none}
 .lb-trp-top{display:flex;align-items:flex-start;gap:8px}
 .lb-trp-w{flex:1;min-width:0;margin:0;padding-top:8px;font-size:1.1rem;line-height:1.4;overflow-wrap:anywhere}
@@ -34,7 +34,8 @@
 .lb-trp-de button{display:inline;margin:0;padding:3px 1px;border:0;border-bottom:2px dotted var(--dm-tinte);background:none;color:inherit;font:inherit;cursor:pointer}
 .lb-trp-de button[aria-pressed=true]{background:var(--dm-tinte);color:#fff;border-radius:3px}
 .lb-trp-t{margin:4px 0 8px;line-height:1.5}
-.lb-trp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.lb-trp-row{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--dm-surface)}
+.lb-trp-de span{white-space:nowrap}
 .lb-trp-row .dm-btn{min-height:44px;margin:0}
 .lb-trp button:focus-visible,.lb-w:focus-visible{outline:3px solid var(--dm-tinte);outline-offset:2px}
 .lb-page.lb-tr-open{padding-bottom:58vh}
@@ -96,9 +97,8 @@ body.lb-tr-on #site-helper,body.lb-tr-on .lw{display:none}
   const wordsOf = u => S.words[u] || [];
 
   function sentence(u, i) {
-    let k = 0; const de = S.map.de[u]; let out = '', last = 0;
-    for (const m of de.matchAll(WORD)) { out += x(de.slice(last, m.index)) + `<button type="button" data-w="${k}" aria-pressed="${k === i}">${x(m[0])}</button>`; last = m.index + m[0].length; k++; }
-    return out + x(de.slice(last));
+    let k = 0;   // a word stays on one line with its quotation marks, commas and full stops
+    return S.map.de[u].split(' ').map(t => { let out = '', last = 0; for (const m of t.matchAll(WORD)) { out += x(t.slice(last, m.index)) + `<button type="button" data-w="${k}" aria-pressed="${k === i}">${x(m[0])}</button>`; last = m.index + m[0].length; k++; } return `<span>${out}${x(t.slice(last))}</span>`; }).join(' ');
   }
   async function show(u, i, scroll) {
     const me = S, p = panel(), l = lang(); S.u = u; S.i = i;
@@ -125,10 +125,14 @@ body.lb-tr-on #site-helper,body.lb-tr-on .lw{display:none}
     p.hidden = false; document.body.classList.add('lb-tr-on'); S.main.classList.add('lb-tr-open');
     if (key) { const b = p.querySelector(key); (b && !b.disabled ? b : p.querySelector('.lb-trp-x')).focus({ preventScroll: true }); }
     else if (scroll === 'focus') (p.querySelector(tr ? '[data-a="next"]:not([disabled])' : 'select') || p.querySelector('.lb-trp-x')).focus({ preventScroll: true });
-    if (el) {   // keep the sentence visible above the panel
-      const ws = S.main.querySelectorAll('.lb-s-on'), r = { top: ws[0].getBoundingClientRect().top, bottom: ws[ws.length - 1].getBoundingClientRect().bottom }, limit = innerHeight - p.offsetHeight - 16;
+    if (el) requestAnimationFrame(() => {   // keep the sentence visible above the panel, and the German explanation of a marked word (opened by the same tap in lesebuch.js)
+      if (S !== me || S.u !== u || p.hidden) return;
+      const ws = S.main.querySelectorAll('.lb-s-on'); if (!ws.length) return;
+      const r = { top: ws[0].getBoundingClientRect().top, bottom: ws[ws.length - 1].getBoundingClientRect().bottom }, limit = innerHeight - p.offsetHeight - 16;
+      const fn = i != null && el.closest('.lb-fn[aria-expanded=true]'), tip = fn && document.getElementById(fn.getAttribute('aria-controls'));
+      if (tip) { const t = tip.getBoundingClientRect(); r.bottom = Math.max(r.bottom, t.bottom); if (r.bottom - r.top > limit - 80) { r.top = Math.max(r.top, Math.min(el.getBoundingClientRect().top, t.bottom - limit + 80)); r.bottom = t.bottom; } }
       if (r.bottom > limit || r.top < 80) scrollBy({ top: r.bottom > limit ? r.bottom - limit + 8 : r.top - 140, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-    }
+    });
   }
   function onPanel(ev) {
     const b = ev.target.closest('button'); if (!b || !S) return;

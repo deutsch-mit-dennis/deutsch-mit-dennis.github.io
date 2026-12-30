@@ -106,7 +106,7 @@ def join(files, out):
     for i, f in enumerate(files):
         inp += ['-i', str(f)]
         flt += f'[{i}:a]aresample=44100,aformat=channel_layouts=mono,apad=pad_dur={GAP_MS / 1000}[a{i}];'
-    flt += ''.join(f'[a{i}]' for i in range(len(files))) + f'concat=n={len(files)}:v=0:a=1,loudnorm=I=-16:TP=-2,aresample=44100,alimiter=limit=0.7:level=false:attack=1[o]'
+    flt += ''.join(f'[a{i}]' for i in range(len(files))) + f'concat=n={len(files)}:v=0:a=1,loudnorm=I=-16:TP=-2,aresample=44100,alimiter=limit=0.7:level=false:attack=5,aresample=192000,alimiter=limit=0.7:level=false:attack=1,aresample=44100[o]'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', flt, '-map', '[o]',
                     '-c:a', 'libmp3lame', '-b:a', '64k', '-ar', '44100', '-ac', '1', str(out)], check=True)
 
