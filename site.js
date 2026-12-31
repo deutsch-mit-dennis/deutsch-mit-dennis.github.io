@@ -1855,7 +1855,7 @@
          <a class="dm-btn dm-btn-big dm-btn-two" href="${x(k.buy)}" target="_blank" rel="noopener"><span>Jetzt kaufen</span><small>PDF bei Digistore24</small></a>
          <p class="dm-shop-mail">Du bekommst den Link per E-Mail. Es kommt kein Paket mit der Post.</p>
          <p class="dm-small">Sichere Bezahlung über Digistore24 (PayPal, Kreditkarte, SEPA-Lastschrift u. a.).</p>`
-      : `<p class="dm-pkg-bigprice">${k.price ? `${x(k.price)}<small>Endpreis inkl. MwSt. · einmalige Zahlung · Kauf in Kürze möglich</small>` : 'Bald erhältlich'}</p>
+      : `<p class="dm-shop-kind">${DM.kindBadge('pdf')}</p><p><span class="dm-pkg-lock">🔒 Bald erhältlich</span></p>${k.price ? `<p class="dm-pkg-bigprice">${x(k.price)}<small>Endpreis inkl. MwSt. · einmalige Zahlung · Kauf in Kürze möglich</small></p>` : ''}
          <a class="dm-btn" href="mailto:${T.email}?subject=${encodeURIComponent('Lernpaket: ' + k.title)}&body=${encodeURIComponent('Hallo Dennis,\nbitte gib mir Bescheid, wenn dieses Lernpaket erhältlich ist.\n')}">Benachrichtigen, wenn verfügbar</a>`;
     page(`${crumbs([['Shop', '#lernpakete'], [k.title]])}
       <div class="dm-pkg-detail">

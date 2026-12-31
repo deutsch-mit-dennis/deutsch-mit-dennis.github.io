@@ -525,7 +525,7 @@ main>.dm-page{animation:dm-fade .35s ease both}
 .dm-pkg h2{font-size:21px;line-height:1.25;margin:4px 0 0}
 .dm-pkg-top{display:flex;justify-content:space-between;align-items:center}
 .dm-pkg-icon{font-size:30px}
-.dm-pkg-lock{font-size:13px;font-weight:700;color:var(--dm-muted);background:#EEF0F5;padding:4px 10px;border-radius:99px}
+.dm-pkg-lock{display:inline-block;font-size:13px;font-weight:700;color:var(--dm-muted);background:#EEF0F5;padding:4px 10px;border-radius:99px}
 .dm-pkg-meta{margin:0;color:var(--dm-tinte);font-weight:700;font-size:14px}
 .dm-pkg p{margin:4px 0}
 .dm-pkg-list{margin:4px 0 8px;padding-left:20px;color:var(--dm-muted)}.dm-pkg-list li{margin:3px 0}

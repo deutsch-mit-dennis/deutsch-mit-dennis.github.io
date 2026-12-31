@@ -49,6 +49,8 @@ def card(title, sub, out, pic=None, kicker='Deutsch mit Dennis'):
     y = 70
     d.text((64, y), kicker.upper(), font=B(26), fill=(29, 122, 69)); y += 52
     ft = B(64 if len(title) < 40 else 54)
+    if ' – ' in title and len(wrap(d, title, ft, textw)) > 5:
+        title = title.rsplit(' – ', 1)[0]  # too long for the picture: the text would run into the logo
     for ln in wrap(d, title, ft, textw):
         d.text((64, y), ln, font=ft, fill=INK); y += int(ft.size * 1.12)
     y += 16
@@ -868,7 +870,7 @@ EXTRA['ueben'] = ('\n<h2>Grammatik</h2>\n' + link_list([('/grammatik/', 'Grammat
 # /pruefung/ block 2 "Üben ohne Uhr" (site.js exam page): one short crawlable list, no extra text – first, before
 # block 3 (all model tests, answers), same order as the live page
 EXTRA['pruefung'] = '\n<h2>Üben ohne Uhr</h2>\n' + link_list([('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/bild/', 'Bild beschreiben (DTZ)'), ('/telc-b2-sprechen/', 'Sprechen telc B2'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/beruf-b2/', 'Deutsch im Beruf B2')]) + EXTRA['pruefung']
-EXTRA['lernpakete'] = '\n<h2>PDF-Dateien</h2>\n<p>Lernpakete als PDF-Datei: Du kaufst bei Digistore24 und bekommst den Link per E-Mail.</p>\n<ul>' + ''.join(f'<li><a href="/lernpakete/{k["id"]}/">{esc(k["title"])}</a> ({esc(k["level"])}, {k["pages"]} Seiten PDF{", " + esc(k["price"]) if k.get("price") else ""}) – {esc(k["desc"])}</li>\n' for k in P) + '</ul>\n'
+EXTRA['lernpakete'] = '\n<h2>PDF-Dateien</h2>\n<p>Lernpakete als PDF-Datei: Du kaufst bei Digistore24 und bekommst den Link per E-Mail.</p>\n<ul>' + ''.join(f'<li><a href="/lernpakete/{k["id"]}/">{esc(k["title"])}</a> ({esc(k["level"])}, {k["pages"]} Seiten PDF{", " + esc(k["price"]) if k.get("price") else ""}{"" if k.get("buy") else ", bald erhältlich"}) – {esc(k["desc"])}</li>\n' for k in P) + '</ul>\n'
 
 # printed books: one line per book (language editions together), without shop links
 def _book_list():
@@ -892,9 +894,9 @@ EXTRA['lernpakete'] += '<h2>Gedruckte Bücher (bei Amazon)</h2>\n<p>Gedruckte B�
 
 
 def pack_buy(k):
-    """Static buy button (+ sample link) from site-data.js; only when buy AND price exist (nothing invented)."""
+    """Static buy button (+ sample link) from site-data.js; only when buy AND price exist (nothing invented); before the sale starts: "Bald erhältlich" + sample."""
     if not (k.get('buy') and k.get('price')):
-        return ''
+        return '<!--cta--><p class="pkg-cta"><b>Bald erhältlich.</b>' + (f' <a class="btn ghost" href="/{esc(k["preview"])}">Leseprobe (PDF)</a>' if k.get('preview') else '') + '</p><!--/cta-->\n'
     out = f'<!--cta--><p class="pkg-cta"><a class="btn" href="{esc(k["buy"])}" rel="nofollow noopener">Jetzt kaufen – {esc(k["price"])}</a>'
     if k.get('preview'):
         out += f' <a class="btn ghost" href="/{esc(k["preview"])}">Leseprobe (PDF)</a>'
@@ -930,6 +932,12 @@ PACK_DESC = {
     'lehrer-briefe-dtb-b2': 'E-Mails im Beruf B2 unterrichten: Beschwerden beantworten, interne E-Mails, Stellungnahmen. 5 Einheiten, Kopiervorlagen, 16 Aufgaben mit Musterlösung.',
     'lehrer-sprechen-dtz': 'Sprechen für den DTZ unterrichten: 5 Einheiten à 90 Minuten mit Karten zum Ausschneiden, Rollenspielen, Musterlösungen und Musterdialogen. Als PDF.',
     'lehrer-hoeren-lesen-dtz': 'Hören und Lesen für den DTZ unterrichten: 5 Einheiten à 90 Minuten, 16 Hörtexte zum Vorlesen, Lesetexte und 12 Strategiekarten. Mit allen Lösungen.',
+    'dtz-wiederholer': 'DTZ wiederholen und von A2 zu B1 kommen: Standort-Check, 6-Wochen-Plan mit 3 Wegen, Texte verbessern und Sprechen üben. PDF mit allen Lösungen.',
+    'dtz-grammatik': 'Grammatik für den DTZ als PDF: Selbsttest, 15 Themen mit 300 Aufgaben, 12 Lückenbriefe im Stil von Lesen Teil 5 und ein Abschlusstest. Mit Lösungen.',
+    'dtz-andere-woerter': 'DTZ Hören und Lesen üben: gleiche Bedeutung mit anderen Wörtern erkennen. 120 Satzpaare, 226 Aufgaben mit Lösungen und 6 typische Fallen. Als PDF.',
+    'lehrer-bewerten-dtz': 'Leistungen für den DTZ einschätzen: 12 erfundene Lernertexte und 10 Gespräche mit Kommentar, Grenzfälle A2/B1, Bögen und Satzbausteine. Als PDF.',
+    'lehrer-lernstand-dtz': 'Lernstand im DTZ-Kurs prüfen: 3 Kurztests à 45 Minuten mit Lösungen, Kursübersicht, Fördermatrix und 12 Förderblöcken à 20 Minuten. PDF für Lehrkräfte.',
+    'lehrer-drei-niveaus-dtz': '8 DTZ-Stunden für gemischte Kurse: gleiches Thema, Arbeitsblätter in drei Stufen und eine gemeinsame Aufgabe. Mit Lösungen. PDF für Lehrkräfte.',
 }
 assert all(len(v) <= 154 for v in PACK_DESC.values()), [k for k, v in PACK_DESC.items() if len(v) > 154]
 

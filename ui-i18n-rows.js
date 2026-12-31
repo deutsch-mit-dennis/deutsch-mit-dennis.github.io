@@ -527,6 +527,9 @@
     "Mehr Infos|More info|Докладніше|Подробнее|مزيد من المعلومات|اطلاعات بیشتر|Daha fazla bilgi|Más información|Maggiori informazioni",
     "Wähle deine Sprache:|Choose your language:|Обери свою мову:|Выбери свой язык:|اختر لغتك:|زبان خودت را انتخاب کن:|Dilini seç:|Elige tu idioma:|Scegli la tua lingua:",
     "Alle PDFs und Bücher|All PDFs and books|Усі PDF і книги|Все PDF и книги|كل ملفات PDF والكتب|همهٔ فایل‌های PDF و کتاب‌ها|Tüm PDF’ler ve kitaplar|Todos los PDF y libros|Tutti i PDF e i libri",
+    "Bald erhältlich|Coming soon|Незабаром у продажу|Скоро в продаже|متوفر قريبًا|به‌زودی|Yakında|Disponible próximamente|Disponibile a breve",
+    "Details ansehen|See details|Переглянути деталі|Посмотреть подробности|عرض التفاصيل|دیدن جزئیات|Ayrıntılara bak|Ver detalles|Vedi i dettagli",
+    "Benachrichtigen, wenn verfügbar|Tell me when it is available|Повідомити, коли з’явиться|Сообщить, когда появится|أخبرني عند توفره|وقتی آماده شد خبرم کن|Çıkınca haber ver|Avisarme cuando esté disponible|Avvisami quando è disponibile",
   ];
   if (DM.uiRowsReady) DM.uiRowsReady();
 })();
