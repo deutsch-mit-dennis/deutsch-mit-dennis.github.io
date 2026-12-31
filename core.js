@@ -5720,7 +5720,7 @@ window.DMLazy = (() => {
     "spiele/lino.js?v=20261223a"
   ],
   "hoeren": [
-    "hoeren-data.js?v=20261230y",
+    "hoeren-data.js?v=20261231a",
     "hoeren-extra.js?v=20261225s"
   ],
   "lesen": [
