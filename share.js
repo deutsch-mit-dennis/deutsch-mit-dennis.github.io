@@ -217,9 +217,9 @@
         : opts.whole || !location.hash.replace(/^#\/?/, "")
           ? "Deutsch lernen mit Dennis"
           : document.title,
-      one = /^#\/?lernpakete\/[^/]/i.test(location.hash),
+      one = /^#\/?lernpakete\/(?!pdf$|buecher$)[^/]/i.test(location.hash),
       text = !opts.whole && isPackage()
-        ? (one ? (opts.section ? "„" + opts.section + "“ – " : "") + "Lernpaket (PDF) von Deutsch mit Dennis:" : "Lernpakete von Deutsch mit Dennis:")
+        ? (one ? (opts.section ? "„" + opts.section + "“ – " : "") + "Lernpaket (PDF) von Deutsch mit Dennis:" : "PDF-Dateien und gedruckte Bücher von Deutsch mit Dennis:")
         : opts.section ? "„" + opts.section + "“ – kostenlos Deutsch üben mit Dennis:" : TEXT;
     const coarse = window.matchMedia && matchMedia("(pointer:coarse)").matches;
     if (navigator.share && coarse) {

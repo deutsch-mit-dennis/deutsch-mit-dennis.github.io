@@ -5849,8 +5849,8 @@ window.DMLazy = (() => {
     "challenge-data.js?v=20261218p"
   ],
   "i18n": [
-    "home-i18n-more.js?v=20261230y",
-    "ui-i18n-rows.js?v=20261230y"
+    "home-i18n-more.js?v=20261231s",
+    "ui-i18n-rows.js?v=20261231s"
   ],
   "mini": [
     "mini-data.js?v=20261227k",
@@ -6197,7 +6197,9 @@ try {
       tile_read_s: "16 Bücher mit Geschichten",
       trust: "Dennis – Deutschlehrer, DTZ- und telc-Prüfer",
       trust_l: "Über mich",
-      pkg_l: "Übungsbücher und PDF-Lernpakete",
+      pkg_l: "Lernmaterial kaufen",
+      pkg_pdf: "PDF-Dateien",
+      pkg_book: "Gedruckte Bücher",
       change_lv: "Niveau ändern",
       errors_l: "Meine Fehler wiederholen",
       errors_n: "{n} Fehler wiederholen",
@@ -6278,6 +6280,7 @@ try {
     } catch (_) {}
     apply(document);
     more();
+    document.dispatchEvent(new CustomEvent("dm:lang")); // site.js: shop page puts the matching book edition first
   }
 
   /* Greeting of Dennis in seven languages (text for the #hallo page and for the voice recording). Please have native speakers check. */
@@ -7158,11 +7161,11 @@ try {
 
   /* ---------- Bausteine ---------- */
   const art3d = (n, anim = 'float') => `<img class="dm-3d dm-3d-${anim}" src="assets/3d/${n}.webp" alt="" width="192" height="192" aria-hidden="true">`;
-  const HEAD_ART = { lernweg: ['kompass', 'swing'], wegweiser: ['kompass', 'swing'], lernen: ['buecher', 'float'], ueben: ['idee', 'glow'], 'ueben/sprechen': ['sprechblase', 'bounce'], 'ueben/schreiben': ['schreiben', 'swing'], schreiben: ['memo', 'swing'], hoeren: ['kopfhoerer', 'float'], lesen: ['buecher', 'float'], lieder: ['mikrofon', 'float'], spiele: ['spiel', 'bounce'], kahoot: ['spiel', 'bounce'], pruefung: ['pokal', 'glow'], training: ['pokal', 'glow'], videos: ['video', 'swing'], material: ['blatt', 'float'], niveau: ['buecher', 'float'], 'erste-schritte': ['sprechblase', 'bounce'], lernpakete: ['paket', 'bounce'], pinnwand: ['pin', 'swing'], quellen: ['register', 'float'] };
+  const HEAD_ART = { lernweg: ['kompass', 'swing'], wegweiser: ['kompass', 'swing'], lernen: ['buecher', 'float'], ueben: ['idee', 'glow'], 'ueben/sprechen': ['sprechblase', 'bounce'], 'ueben/schreiben': ['schreiben', 'swing'], schreiben: ['memo', 'swing'], hoeren: ['kopfhoerer', 'float'], lesen: ['buecher', 'float'], lieder: ['mikrofon', 'float'], spiele: ['spiel', 'bounce'], kahoot: ['spiel', 'bounce'], pruefung: ['pokal', 'glow'], training: ['pokal', 'glow'], videos: ['video', 'swing'], material: ['blatt', 'float'], niveau: ['buecher', 'float'], 'erste-schritte': ['sprechblase', 'bounce'], pinnwand: ['pin', 'swing'], quellen: ['register', 'float'] };
   function decorateHead() {
     const h = location.hash.slice(1).split('/'), key = HEAD_ART[h[0] + '/' + h[1]] ? h[0] + '/' + h[1] : h[0];
     let a = HEAD_ART[key]; if (h[0] === 'lieder' && h[1] && !['A1', 'A2', 'B1', 'B2', 'C1'].includes(h[1])) a = ['noten', 'float'];
-    if (h[0] === 'hoeren' && h[1]) a = ['ohr', 'float']; if (h[0] === 'lernpakete' && h[1]) a = null;
+    if (h[0] === 'hoeren' && h[1]) a = ['ohr', 'float'];
     const head = mainEl.querySelector('.dm-head'); if (!a || !head || head.querySelector('.dm-3d')) return;
     head.querySelector('.dm-head-emoji')?.remove();
     if (head.classList.contains('dm-head-row')) { const h1 = head.querySelector('h1'); if (h1) { h1.classList.add('dm-h1-3d'); h1.insertAdjacentHTML('afterbegin', art3d(a[0], a[1]).replace('dm-3d ', 'dm-3d dm-3d-inline ')); } return; }
@@ -7366,7 +7369,7 @@ try {
     ${langRow()}
     <a class="dm-htrust" href="#ueber-mich" data-i18n-dir><img src="assets/dennis-112.webp" alt="Dennis Prudnikau" width="56" height="56" loading="lazy"><span><span data-i18n="trust">Dennis – Deutschlehrer, DTZ- und telc-Prüfer</span> · <b><span data-i18n="trust_l">Über mich</span> →</b></span></a>
     <p class="small dm-byline">Von <a href="#ueber-mich">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer${homeStand()}</p>
-    <p class="dm-hpkg" data-i18n-dir><a href="#lernpakete"><span aria-hidden="true">📘</span>&nbsp;<span data-i18n="pkg_l">Übungsbücher und PDF-Lernpakete</span></a></p>
+    <div class="dm-hpkg" data-i18n-dir><p id="dm-hpkg-h"><span data-i18n="pkg_l">Lernmaterial kaufen</span>:</p><p class="dm-hpkg-b" role="group" aria-labelledby="dm-hpkg-h"><a class="dm-k-pdf" href="#lernpakete/pdf">${kindIcon('pdf')}<span data-i18n="pkg_pdf">PDF-Dateien</span></a><a class="dm-k-book" href="#lernpakete/buecher">${kindIcon('book')}<span data-i18n="pkg_book">Gedruckte Bücher</span></a></p></div>
     <p class="dm-social" aria-label="Dennis in den sozialen Netzwerken"><a class="dm-soc dm-soc-yt" href="https://www.youtube.com/@deutsch-mit-Dennis" target="_blank" rel="noopener noreferrer" aria-label="YouTube – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg><span>YouTube</span></a><a class="dm-soc dm-soc-ig" href="https://www.instagram.com/deutsch_mit_dennis/" target="_blank" rel="noopener noreferrer" aria-label="Instagram – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="dm-soc dm-soc-tt" href="https://www.tiktok.com/@deutsch_mit_dennis" target="_blank" rel="noopener noreferrer" aria-label="TikTok – Kanal öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M16.6 2h-3.2v13.2a2.8 2.8 0 1 1-2-2.7V9.2a6 6 0 1 0 5.2 5.9V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8a4.3 4.3 0 0 1-4.3-4.8z"/></svg><span>TikTok</span></a></p>`, 'dm-home');
     wireHome();
   }
@@ -8596,11 +8599,11 @@ try {
     const de = siteHelpText.de.answers, en = siteHelpText.en.answers;
     siteHelpText.de.titles[1] = 'Navigation'; siteHelpText.de.titles[5] = 'Audio & Vorlesen'; siteHelpText.en.titles[1] = 'Navigation'; siteHelpText.en.titles[5] = 'Audio & read aloud';
     de[0] = 'Du lernst ohne Anmeldung. Unter „Mein Lernweg“ findest du Wege für Anfänger, für mehr Sprechen, für besseres Schreiben, für den DTZ und für B2 Beruf. Der „Wegweiser“ hilft dir beim Auswählen.';
-    de[1] = 'Oben findest du das Menü: Musik hören, Lernen, Üben, Spielen, Prüfung, Lesen, Videos, Materialien und Lernpakete. Auf dem Handy öffnest du es mit „Menü ☰“. Mit 🌐 wählst du deine Sprache. Jede Lektion hat sieben Lernschritte mit „Weiter“ und „Zurück“.';
+    de[1] = 'Oben findest du das Menü: Musik hören, Lernen, Üben, Spielen, Prüfung, Lesen, Videos, Materialien und Shop. Im Shop findest du PDF-Dateien und gedruckte Bücher. Auf dem Handy öffnest du es mit „Menü ☰“. Mit 🌐 wählst du deine Sprache. Jede Lektion hat sieben Lernschritte mit „Weiter“ und „Zurück“.';
     de[5] = 'Starte ein Hörbeispiel mit der Wiedergabetaste. Die Texte unter „Hören“ sind mit KI-Stimmen aufgenommen. Andere Texte liest zum Teil die Stimme deines Geräts. Wenn nichts zu hören ist, prüfe die Lautstärke deines Geräts.';
     de[8] = 'Unter „Videos“ siehst du alle Videos von Dennis. Neue Videos erscheinen automatisch. Wenn der Player nicht funktioniert, öffne das Video direkt auf YouTube.';
     en[0] = 'No account is needed. “Mein Lernweg” offers paths for beginners, for speaking more, for better writing, for the DTZ and for B2 at work. The “Wegweiser” helps you choose.';
-    en[1] = 'Use the menu at the top: Musik hören, Lernen, Üben, Spielen, Prüfung, Lesen, Videos, Materialien and Lernpakete. On phones, open it with “Menü ☰”. Choose your language with 🌐. Each lesson has seven steps with “Weiter” and “Zurück”.';
+    en[1] = 'Use the menu at the top: Musik hören, Lernen, Üben, Spielen, Prüfung, Lesen, Videos, Materialien and Shop. The shop has PDF files and printed books. On phones, open it with “Menü ☰”. Choose your language with 🌐. Each lesson has seven steps with “Weiter” and “Zurück”.';
     en[5] = 'Press play to start an audio example. The texts under “Hören” are recorded with AI voices. Some other texts are read by your device voice. If you hear nothing, check your device volume.';
     en[8] = 'All of Dennis’ videos are under “Videos”. New videos appear automatically. If the player does not work, open the video directly on YouTube.';
   } catch { /* Hilfe nicht geladen */ }
@@ -8676,56 +8679,99 @@ try {
   }
 
 
-  /* ---------- Bücher bei Amazon ---------- */
+  /* ---------- Shop (#lernpakete): PDF files (Digistore24, by e-mail) and printed books (Amazon, by post) ----------
+     One label for both kinds everywhere (cards, buy box, result screens): icon + words + colour, never colour alone. */
+  const KIND = {
+    pdf: ['PDF-Datei', 'per E-Mail', '<path d="M10 3h20l10 10v32H10z" fill="#fff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M30 3v10h10" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="5" y="20" width="34" height="16" rx="3" fill="currentColor"/><path d="M11 32v-8h3a2.5 2.5 0 0 1 0 5h-3M19.5 24v8h1.8a4 4 0 0 0 0-8zM29 32v-8h5M29 28h4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'],
+    book: ['Gedrucktes Buch', 'mit der Post', '<path d="M8 8a5 5 0 0 1 5-5h27v32H13a5 5 0 0 0-5 5z" fill="currentColor"/><path d="M8 40a5 5 0 0 1 5-5h27v10H13a5 5 0 0 1-5-5z" fill="#fff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 12h15M17 19h15" stroke="#fff" stroke-width="3" stroke-linecap="round"/>']
+  };
+  const kindIcon = k => `<svg class="dm-kind-i" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">${KIND[k][2]}</svg>`;
+  DM.kindBadge = k => `<span class="dm-kind dm-k-${k}">${kindIcon(k)}<span class="dm-kind-t"><b>${KIND[k][0]}</b> <span>${KIND[k][1]}</span></span></span>`;
+
+  const AZ_REL = 'target="_blank" rel="sponsored nofollow noopener"';
+  const az = u => x(DM.amazonUrl ? DM.amazonUrl(u) : u);      // adds the partner tag (affiliate.js)
+  const azStar = () => (DM.amazonTag ? '*' : '');             // asterisk marks paid links only once a tag is set
+  const BOOK_LANG = { uk: ['Українська', 'Ukrainisch'], ru: ['Русский', 'Russisch'], ar: ['العربية', 'Arabisch'], fa: ['فارسی', 'Persisch'], tr: ['Türkçe', 'Türkisch'], en: ['English', 'Englisch'], es: ['Español', 'Spanisch'], it: ['Italiano', 'Italienisch'], de: ['Deutsch', ''] };
+  // the same book in several languages = one card: DM.books ids <book>-<language> (new editions join by themselves)
+  function bookCards() {
+    const groups = new Map(), lang = hi() ? hi().get() : 'de';
+    (DM.books || []).filter(b => b.amazon).forEach(b => {
+      const m = /^(.+)-(uk|ru|ar|fa|tr|en|es|it|de)$/.exec(b.id), g = m ? m[1] : b.id;
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push({ b, l: m ? m[2] : '' });
+    });
+    const ed = e => 'Deutsch' + (BOOK_LANG[e.l][1] ? '–' + BOOK_LANG[e.l][1] : '');
+    return [...groups.values()].map(list => {
+      const mine = list.find(e => e.l && e.l === lang), all = mine ? [mine, ...list.filter(e => e !== mine)] : list, { b, l } = all[0];
+      const multi = !!l, num = all.map(e => e.b.pages), lo = Math.min(...num), hi2 = Math.max(...num), prices = new Set(all.map(e => e.b.price));
+      const pages = mine || lo === hi2 ? b.pages : `${lo}–${hi2}`;
+      const title = multi ? b.title.replace(/ \(Deutsch – [^)]+\)$/, '').replace(/ – Deutsch[–-]\S+$/, '').replace(/ – \S+$/, '') : b.title;
+      const cover = `<img src="${b.img}" alt="" width="560" height="792" loading="lazy">`;
+      const buy = multi
+        ? `<p class="dm-shop-lab"><b><span>Buch bei Amazon kaufen${azStar()}</span></b><span>Wähle deine Sprache:</span></p>
+          <div class="dm-shop-langs" data-no-i18n>${all.map(e => `<a class="dm-btn dm-btn-book${e === mine ? '' : ' dm-btn-line'}" href="${az(e.b.amazon)}" ${AZ_REL} aria-label="${BOOK_LANG[e.l][0]}${azStar()} – Buch bei Amazon kaufen: ${ed(e)} (Werbelink)"><bdi lang="${e.l}">${BOOK_LANG[e.l][0]}${azStar()}</bdi>${prices.size > 1 ? ` · ${x(e.b.price)}` : ''}</a>`).join('')}</div>`
+        : `<a class="dm-btn dm-btn-book" href="${az(b.amazon)}" ${AZ_REL}><span>Buch bei Amazon kaufen${azStar()}</span></a>`;
+      return `<article class="dm-card dm-pkg dm-pkg-row dm-k-book">
+        ${multi && !mine ? `<div class="dm-shop-cover">${cover}</div>` : `<a class="dm-shop-cover" href="${az(b.amazon)}" ${AZ_REL} tabindex="-1" aria-hidden="true">${cover}</a>`}
+        <div class="dm-pkg-body"><p class="dm-shop-kind">${DM.kindBadge('book')}</p>
+          <h3 class="dm-shop-t">${x(title)}</h3><p class="dm-pkg-meta">${x(b.level)} · ${pages} Seiten</p>
+          <div class="dm-pkg-buy">${prices.size > 1 ? '' : `<span class="dm-pkg-price">${x(b.price)}</span>`}${buy}</div>
+          <details class="dm-shop-more"><summary><span>Mehr Infos</span></summary><p class="dm-small">${multi ? `<b>Ausgabe ${ed(all[0])}:</b> ` : ''}${x(b.desc)}</p></details></div></article>`;
+    }).join('');
+  }
   function booksBlock() {
-    const B = (DM.books || []).filter(b => b.amazon);
-    if (!B.length) return '';
-    const az = u => (DM.amazonUrl ? DM.amazonUrl(u) : u);   // adds the partner tag (affiliate.js)
-    const star = DM.amazonTag ? '*' : '';                    // asterisk marks paid links only once a tag is set
-    const tips = DM.bookTips || [];
-    const cats = [...new Set(tips.map(t => t.cat))];
-    const tipsHtml = cats.length ? `<h3 class="dm-books-tips-h">Bücher anderer Verlage, die ich empfehle</h3>${cats.map(c => `<h4>${x(c)}</h4>
-      <div class="dm-books-grid">${tips.filter(t => t.cat === c).map(t => `<article class="dm-card"><p class="dm-pkg-meta">${x(t.publisher)}</p><h3>${x(t.title)}</h3><p class="dm-small">${x(t.why)}</p>
-        <p><a class="dm-btn dm-btn-quiet" href="${x(az(t.amazon))}" target="_blank" rel="sponsored nofollow noopener">Bei Amazon ansehen${star}</a></p></article>`).join('')}</div>`).join('')}` : '';
-    const card = b => `<article class="dm-card dm-book">
-        <a class="dm-book-cover" href="${x(az(b.amazon))}" target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-hidden="true"><img src="${b.img}" alt="" width="560" height="792" loading="lazy"></a>
-        <div class="dm-book-body"><p class="dm-pkg-meta">Taschenbuch · ${x(b.level)} · ${x(b.target)} · ${b.pages} Seiten</p>
-          <h3>${x(b.title)}</h3><p class="dm-small">${x(b.desc)}</p>
-          <p class="dm-book-buy"><span class="dm-pkg-price">${x(b.price)}</span><a class="dm-btn" href="${x(az(b.amazon))}" target="_blank" rel="sponsored nofollow noopener">Bei Amazon kaufen${star}</a></p></div></article>`;
-    return `<section class="dm-section dm-books" id="buecher" aria-labelledby="books-h">
-      <h2 id="books-h">Lieber auf Papier? Meine Übungsbücher</h2>
-      <p class="dm-small">Für alle, die gern mit Stift und Papier üben: dieselbe Art von Prüfungstraining als gedrucktes Taschenbuch, mit Platz zum Schreiben und allen Lösungen. Kauf und Versand über Amazon. Alle Übungen auf dieser Website bleiben kostenlos.</p>
-      <div class="dm-books-grid">${B.map(card).join('')}</div>
+    const cards = bookCards(); if (!cards) return '';
+    const tips = DM.bookTips || [], cats = [...new Set(tips.map(t => t.cat))];
+    const tipsHtml = tips.length ? `<details class="dm-shop-tips"><summary><span>Bücher von anderen Verlagen (${tips.length})</span></summary>${cats.map(c => `<h3 class="dm-shop-h">${x(c)}</h3>
+      <div class="dm-books-grid">${tips.filter(t => t.cat === c).map(t => `<article class="dm-card dm-k-book"><p class="dm-shop-kind">${DM.kindBadge('book')}</p><h4 class="dm-shop-t">${x(t.title)}</h4><p class="dm-pkg-meta">${x(t.publisher)}</p><p class="dm-small">${x(t.why)}</p>
+        <a class="dm-btn dm-btn-book" href="${az(t.amazon)}" ${AZ_REL}><span>Buch bei Amazon kaufen${azStar()}</span></a></article>`).join('')}</div>`).join('')}</details>` : '';
+    return `<section class="dm-shop-sec" id="buecher" aria-labelledby="books-h">
+      <h2 id="books-h">Gedruckte Bücher</h2>
+      <div class="dm-pkg-grid" id="dm-shop-books">${cards}</div>
       ${tipsHtml}
       ${DM.amazonNote ? `<p class="dm-small">${x(DM.amazonNote)} Bei meinen eigenen Büchern verdiene ich außerdem am Verkauf (Tantieme von Amazon).</p>` : ''}</section>`;
   }
+  // a new language in the 🌐 menu puts the matching edition of each book first (event from home-i18n.js)
+  document.addEventListener('dm:lang', () => { const g = document.getElementById('dm-shop-books'); if (g) g.innerHTML = bookCards(); });
 
-  /* ---------- Lernpakete (Kauf später über Digistore24) ---------- */
-  function packages() {
+  // translations arrive a moment later and push the page down: aim again, unless the visitor scrolls or taps
+  function shopJump(id) {
+    let off = false; const at = location.hash, stop = () => { off = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, stop, { passive: true, once: true, capture: true }));
+    [0, 350, 1000].forEach(ms => setTimeout(() => { if (!off && location.hash === at) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' }); }, ms));
+  }
+  function packages(jump) {
     const P = DM.packages || [];
-    const card = k => `<article class="dm-card dm-pkg dm-pkg-row" id="paket-${k.id}">
+    const card = k => `<article class="dm-card dm-pkg dm-pkg-row dm-k-pdf" id="paket-${k.id}">
       ${k.img ? `<a class="dm-pkg-thumb" href="/lernpakete/${k.id}/" tabindex="-1" aria-hidden="true"><img src="${k.img}" alt="" loading="lazy" width="800" height="800"></a>` : ''}
-      <div class="dm-pkg-body">
-        <p class="dm-pkg-meta">${x(k.level)} · ${x(k.target)} · ${k.pages} Seiten PDF</p>
-        <h2><a href="/lernpakete/${k.id}/">${x(k.title)}</a></h2>
-        <p class="dm-pkg-short">${x(k.contents.slice(0, 2).join(' · '))}</p>
+      <div class="dm-pkg-body"><p class="dm-shop-kind">${DM.kindBadge('pdf')}</p>
+        <h4 class="dm-shop-t"><a href="/lernpakete/${k.id}/">${x(k.title)}</a></h4>
+        <p class="dm-pkg-meta">${x(k.level)} · ${k.pages} Seiten</p>
         <div class="dm-pkg-buy">
           ${k.buy && k.price ? `<span class="dm-pkg-price">${x(k.price)}</span>${k.save ? `<small class="dm-pkg-save">${x(k.save.replace(/ gegenüber.*$/, ''))}</small>` : ''}` : '<span class="dm-pkg-lock">🔒 Bald erhältlich</span>'}
-          <a class="dm-btn" href="/lernpakete/${k.id}/">${k.buy ? 'Details und Kauf' : 'Details ansehen'}</a>
-          ${k.preview ? `<a class="dm-pkg-probe" href="${x(k.preview)}" target="_blank" rel="noopener">Leseprobe (PDF)</a>` : ''}
+          <a class="dm-btn" href="/lernpakete/${k.id}/" aria-label="${k.buy ? 'Infos und kaufen' : 'Details ansehen'}: ${x(k.title)}"><span>${k.buy ? 'Infos und kaufen' : 'Details ansehen'}</span></a>
+          ${k.preview ? `<a class="dm-pkg-probe" href="${x(k.preview)}" target="_blank" rel="noopener"><span>Leseprobe (PDF)</span></a>` : ''}
         </div>
       </div></article>`;
-    page(`${crumbs([['Lernpakete']])}
-      <div class="dm-head"><h1>Lernpakete</h1><p class="dm-lead">Übungsbücher bei Amazon und PDF-Pakete zum Selbstlernen – alle mit Lösungen. Die Übungen auf der Website bleiben kostenlos.</p></div>
-      ${booksBlock()}
-      <h2 class="dm-pkg-digi-h">Lernpakete als PDF</h2>
-      <nav class="dm-tabs dm-tabs-small dm-pkg-jump" aria-label="Zielgruppe"><a href="#lernpakete" data-jump="pk-lernende"><b>Für Lernende</b><small>${P.filter(k => k.group !== 'lehrende').length} Pakete</small></a><a href="#lernpakete" data-jump="pk-lehrende"><b>Für Lehrkräfte</b><small>${P.filter(k => k.group === 'lehrende').length} Pakete</small></a></nav>
-      <section class="dm-pkg-sec" id="pk-lernende"><h2>Für Lernende</h2><p class="dm-small">Selbstlernmaterial für DTZ, B2 Beruf und den Test „Leben in Deutschland“ – mit Musterlösungen.</p><div class="dm-pkg-grid">${P.filter(k => k.group !== 'lehrende').map(card).join('')}</div></section>
-      <section class="dm-pkg-sec" id="pk-lehrende"><h2>Für Lehrkräfte</h2><p class="dm-small">Fertige Unterrichtsstunden für Integrationskurs und DaZ – mit Lehrerblatt, Kahoot-Quiz und Kopiervorlagen.</p><div class="dm-pkg-grid">${P.filter(k => k.group === 'lehrende').map(card).join('')}</div></section>
-      <section class="dm-card dm-pkg-info"><h2>So funktioniert der Kauf</h2>
-        <ol><li>Du wählst ein Paket und klickst auf „Kaufen“.</li><li>Die Bezahlung läuft sicher über <b>Digistore24</b>.</li><li>Direkt nach dem Kauf bekommst du den Download-Link per E-Mail.</li></ol>
-        <p class="dm-small">Selbstlernmaterial und Unterrichtsmaterial ohne individuelle Betreuung oder Korrektur. Unabhängiges Lernangebot – kein Angebot von g.a.s.t., telc oder BAMF, keine offiziellen Prüfungsaufgaben. Fragen? <a href="mailto:${T.email}">${T.email}</a></p></section>`);
-    $$('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    const way = (k, yes, no, shop, cta, id) => `<div class="dm-way dm-k-${k}">${kindIcon(k)}<h2>${KIND[k][0]}</h2>
+        <ul>${yes.map(t => `<li><i class="dm-way-y" aria-hidden="true">✓</i><span>${t}</span></li>`).join('')}<li><i class="dm-way-n" aria-hidden="true">✕</i><span>${no}</span></li></ul>
+        <p class="dm-small dm-way-shop">${shop}</p><a class="dm-way-go" href="#lernpakete/${id}"><span>${cta}&nbsp;↓</span></a></div>`;
+    page(`${crumbs([['Shop']])}
+      <div class="dm-head"><h1>PDF oder Buch?</h1></div>
+      <div class="dm-ways">${way('pdf', ['für Handy und Computer', 'sofort per E-Mail'], 'kein Paket mit der Post', 'Kauf bei Digistore24', 'Zu den PDFs', 'pdf')}${way('book', ['aus Papier', 'kommt mit der Post'], 'keine PDF-Datei', 'Kauf bei Amazon', 'Zu den Büchern', 'buecher')}</div>
+      <p class="dm-small dm-ways-free">Beides kostet Geld. Die Übungen auf der Website sind kostenlos.</p>
+      <section class="dm-shop-sec" id="pdf" aria-labelledby="pdf-h"><div class="dm-shop-top"><h2 id="pdf-h">PDF-Dateien</h2><a href="#lernpakete/pdf" data-jump="pk-lehrende"><span>Für Lehrkräfte ↓</span></a></div>
+        <h3 class="dm-shop-h" id="pk-lernende">Für Lernende</h3><div class="dm-pkg-grid">${P.filter(k => k.group !== 'lehrende').map(card).join('')}</div>
+        <h3 class="dm-shop-h" id="pk-lehrende">Für Lehrkräfte</h3><div class="dm-pkg-grid">${P.filter(k => k.group === 'lehrende').map(card).join('')}</div>
+        <section class="dm-card dm-pkg-info"><h3>So kaufst du ein PDF</h3>
+          <ol><li>Wähle ein PDF.</li><li>Bezahle bei Digistore24.</li><li>Du bekommst eine E-Mail mit dem Link. Dann lädst du die Datei herunter.</li></ol>
+          <p class="dm-small">Selbstlernmaterial und Unterrichtsmaterial ohne individuelle Betreuung oder Korrektur. Unabhängiges Lernangebot – kein Angebot von g.a.s.t., telc oder BAMF, keine offiziellen Prüfungsaufgaben. Fragen? <a href="mailto:${T.email}">${T.email}</a></p></section></section>
+      ${booksBlock()}`, 'dm-shop');
+    $$('[data-jump]', mainEl).forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    // a second tap on the same way: the address does not change, so the router would not run
+    $$('.dm-way-go', mainEl).forEach(a => a.onclick = e => { if (a.getAttribute('href') === location.hash) { e.preventDefault(); shopJump(a.hash.split('/')[1]); } });
+    // "Zurück" to this address restores the old scroll position (scrollKeep): then no jump
+    if (jump) setTimeout(() => { if (scrollY < 5) shopJump(jump); }, 60);
   }
 
   /* Result screens (simulation.js, lid-trainer.js): one calm box with the paid Lernpaket for the weakest part.
@@ -8744,25 +8790,26 @@ try {
     const k = map[key] && (DM.packages || []).find(p => p.id === map[key]);
     if (!k || !k.buy || pc(v) >= map.min) return '';
     const lead = map.say || (parts.length > 1 ? `${x(v.label)} ist dein schwächster Teil.` : `Mehr Übung für ${x(v.label)}:`);
-    return `<aside class="dm-card dm-weakpkg" aria-label="Passendes Lernpaket"><p class="dm-weakpkg-k">Lernpaket${k.price ? ' · ' + x(k.price) : ''}</p>
+    return `<aside class="dm-card dm-weakpkg" aria-label="Passende PDF-Datei"><p class="dm-weakpkg-k">${DM.kindBadge('pdf')}${k.price ? `<span>· ${x(k.price)}</span>` : ''}</p>
       <p>${lead}${map.say || parts.length > 1 ? ' Mehr Übung:' : ''}</p><a class="dm-weakpkg-a" href="/lernpakete/${x(k.id)}/">${x(k.title)} →</a></aside>`;
   };
 
   function packagePage(id) {
     const P = DM.packages || [], k = P.find(q => q.id === id);
-    if (id === 'buecher') { packages(); setTimeout(() => document.getElementById('buecher')?.scrollIntoView({ block: 'start' }), 60); return; }
+    if (id === 'buecher' || id === 'pdf') return packages(id);
     if (!k) return packages();
     const days = (DM.shop && DM.shop.refundDays) || 14, teach = k.group === 'lehrende';
     const buyBox = k.buy
-      ? `<p class="dm-pkg-bigprice">${x(k.price || '')}<small>Endpreis inkl. MwSt. · einmalige Zahlung</small></p>${k.save ? `<p class="dm-pkg-save">💶 ${x(k.save)}</p>` : ''}
-         <a class="dm-btn dm-btn-big" href="${x(k.buy)}" target="_blank" rel="noopener">Jetzt kaufen</a>
+      ? `<p class="dm-shop-kind">${DM.kindBadge('pdf')}</p><p class="dm-pkg-bigprice">${x(k.price || '')}<small>Endpreis inkl. MwSt. · einmalige Zahlung</small></p>${k.save ? `<p class="dm-pkg-save">💶 ${x(k.save)}</p>` : ''}
+         <a class="dm-btn dm-btn-big dm-btn-two" href="${x(k.buy)}" target="_blank" rel="noopener"><span>Jetzt kaufen</span><small>PDF bei Digistore24</small></a>
+         <p class="dm-shop-mail">Du bekommst den Link per E-Mail. Es kommt kein Paket mit der Post.</p>
          <p class="dm-small">Sichere Bezahlung über Digistore24 (PayPal, Kreditkarte, SEPA-Lastschrift u. a.).</p>`
       : `<p class="dm-pkg-bigprice">${k.price ? `${x(k.price)}<small>Endpreis inkl. MwSt. · einmalige Zahlung · Kauf in Kürze möglich</small>` : 'Bald erhältlich'}</p>
          <a class="dm-btn" href="mailto:${T.email}?subject=${encodeURIComponent('Lernpaket: ' + k.title)}&body=${encodeURIComponent('Hallo Dennis,\nbitte gib mir Bescheid, wenn dieses Lernpaket erhältlich ist.\n')}">Benachrichtigen, wenn verfügbar</a>`;
-    page(`${crumbs([['Lernpakete', '#lernpakete'], [k.title]])}
+    page(`${crumbs([['Shop', '#lernpakete'], [k.title]])}
       <div class="dm-pkg-detail">
         <div class="dm-pkg-media">${k.img ? `<img src="${k.img}" alt="Vorschau: ${x(k.title)}" width="800" height="800">` : ''}
-          ${k.preview ? `<a class="dm-btn dm-btn-quiet" href="${x(k.preview)}" target="_blank" rel="noopener">📄 Leseprobe ansehen (PDF)</a>` : ''}</div>
+          ${k.preview ? `<a class="dm-btn dm-btn-quiet" href="${x(k.preview)}" target="_blank" rel="noopener"><span>Leseprobe (PDF)</span></a>` : ''}</div>
         <div class="dm-pkg-main">
           <p class="dm-pkg-meta">${teach ? 'Für Lehrkräfte' : 'Lernpaket'} · ${x(k.level)}${teach ? '' : ' · ' + x(k.target)}</p>
           <h1>${x(k.title)}</h1>
@@ -8771,7 +8818,7 @@ try {
           <h2>Das ist drin</h2>
           <ul class="dm-pkg-list">${k.contents.map(c => `<li>${x(c)}</li>`).join('')}</ul>
           ${k.note ? `<p class="dm-small dm-pkg-note">${x(k.note)}</p>` : ''}
-          <h2>So bekommst du das Paket</h2>
+          <h2>So bekommst du die PDF-Datei</h2>
           <ul class="dm-pkg-facts">
             <li><b>Format:</b> PDF${k.pages ? ` mit ${k.pages} Seiten` : ''} (A4), zum Lesen am Bildschirm und zum Ausdrucken.</li>
             <li><b>Lieferung:</b> Sofort nach dem Kauf erscheint der Download auf der Bestätigungsseite, und du bekommst den Link per E-Mail. Es wird nichts verschickt.</li>
@@ -8779,7 +8826,7 @@ try {
             <li><b>Nutzung:</b> ${teach ? 'Sie dürfen die Kopiervorlagen für Ihren eigenen Unterricht (eine Lehrkraft) beliebig oft kopieren und digital an Ihre Kursteilnehmenden weitergeben. Weiterverkauf, Veröffentlichung im Internet oder Weitergabe an andere Lehrkräfte sind nicht erlaubt.' : 'Für deinen persönlichen Gebrauch. Bitte nicht weitergeben oder im Internet veröffentlichen.'}</li>
           </ul>
           <p class="dm-small">Verkäufer und Vertragspartner ist die Digistore24 GmbH (St.-Godehard-Straße 32, 31139 Hildesheim). Es gelten deren <a href="https://www.digistore24.com/page/terms/1/de" target="_blank" rel="noopener noreferrer">AGB</a> und <a href="https://www.digistore24.com/page/privacy/1/de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>. Inhalt und Support: Dzianis Prudnikau, siehe <a href="/impressum/">Impressum</a>. ${k.id === 'lid-lernheft' ? 'Die Fragen stammen aus dem öffentlichen Fragenkatalog zum Test „Leben in Deutschland“. Unabhängiges Lernmaterial, keine Verbindung zum BAMF.' : 'Unabhängiges Lernmaterial: keine Verbindung zu g.a.s.t., telc oder BAMF, keine offiziellen Prüfungsaufgaben.'}</p>
-          <p class="dm-row"><a href="#lernpakete">← Alle Lernpakete</a> <button type="button" class="dm-btn dm-btn-quiet" id="dm-share" data-url="https://deutsch-mit-dennis.de/lernpakete/${k.id}/" data-title="${x(k.title)}">🔗 Link teilen</button></p>
+          <p class="dm-row"><a href="#lernpakete">← Alle PDFs und Bücher</a> <button type="button" class="dm-btn dm-btn-quiet" id="dm-share" data-url="https://deutsch-mit-dennis.de/lernpakete/${k.id}/" data-title="${x(k.title)}">🔗 Link teilen</button></p>
         </div>
       </div>`);
     document.title = k.title + ' – Deutsch mit Dennis';
@@ -9041,7 +9088,7 @@ try {
     quellen: () => info()
   };
   const NAV = { '': 'start', lieder: 'music', musik: 'music', lernen: 'learn', lektion: 'learn', wortschatz: 'learn', wort: 'learn', niveau: 'learn', 'erste-schritte': 'learn', laute: 'learn', kurs: 'learn', einstufung: 'learn', lernweg: 'learn', wegweiser: 'learn', fehler: 'learn', satzpuzzle: 'practice', diktat: 'practice', verben: 'practice', berufe: 'practice', 'meine-woerter': 'practice', ueben: 'practice', schreiben: 'practice', hoeren: 'practice', kahoot: 'play', grammatik: 'practice', 'beruf-b2': 'practice', 'a1-woerter': 'practice', 'c1-woerter': 'practice', challenge: 'play', spiele: 'play', mikula: 'play', bild: 'exam', pruefung: 'exam', training: 'exam', orientierungskurs: 'exam', lid: 'exam', quellen: 'exam', simulation: 'exam', vorbereitung: 'exam', pruefungsinfo: 'exam', sprachbausteine: 'exam', 'telc-b2-sprechen': 'exam', 'dtz-30-tage': 'exam', 'b1-30-tage': 'exam', 'b2-30-tage': 'exam', 'dtz-woerter': 'exam', 'b1-woerter': 'exam', 'b2-woerter': 'exam', lesen: 'read', 'mikula-buch': 'read', videos: 'videos', material: 'material', lernpakete: 'pakete' };
-  const TITLES = { '': 'Deutsch lernen mit Dennis', satzpuzzle: 'Satz-Puzzle', suche: 'Suche', diktat: 'Diktat', verben: 'Verben', berufe: 'Berufe A1', 'meine-woerter': 'Meine Wörter', lernstand: 'Lernstand sichern', hallo: 'Dennis in deiner Sprache', lernweg: 'Mein Lernweg', wegweiser: 'Welcher Weg passt?', lernen: 'Lektionen', lektion: 'Lektion', wortschatz: 'Wortschatz', wort: 'Wortkarte', ueben: 'Üben', schreiben: 'Schreib-Bausteine', hoeren: 'Hören', lesen: 'Lesen', kahoot: 'Kahoot-Quiz', challenge: 'Tages-Challenge', spiele: 'Lernspiele', bild: 'Bild beschreiben', pruefung: 'Prüfungstraining', training: 'Prüfungstraining', orientierungskurs: 'Deutschland verstehen', lid: 'Leben in Deutschland – 310 Fragen', quellen: 'Prüfungsinfos & Quellen', simulation: 'Prüfungssimulationen', vorbereitung: 'Gezielte Vorbereitung', videos: 'Videos', 'ueber-mich': 'Über mich', impressum: 'Impressum', datenschutz: 'Datenschutz', pinnwand: 'Deine Meinung', material: 'Materialien', lernpakete: 'Lernpakete', lieder: 'Deutsch mit Liedern', musik: 'Musik zum Lernen', niveau: 'Materialien nach Niveau', 'erste-schritte': 'Erste Schritte', kurs: 'Mein Kurs', einstufung: 'Einstufungstest', fehler: 'Meine Fehler', grammatik: 'Grammatik üben', 'beruf-b2': 'Deutsch im Beruf B2', laute: 'Laute und Buchstaben', pruefungsinfo: 'Prüfungsinfos' };
+  const TITLES = { '': 'Deutsch lernen mit Dennis', satzpuzzle: 'Satz-Puzzle', suche: 'Suche', diktat: 'Diktat', verben: 'Verben', berufe: 'Berufe A1', 'meine-woerter': 'Meine Wörter', lernstand: 'Lernstand sichern', hallo: 'Dennis in deiner Sprache', lernweg: 'Mein Lernweg', wegweiser: 'Welcher Weg passt?', lernen: 'Lektionen', lektion: 'Lektion', wortschatz: 'Wortschatz', wort: 'Wortkarte', ueben: 'Üben', schreiben: 'Schreib-Bausteine', hoeren: 'Hören', lesen: 'Lesen', kahoot: 'Kahoot-Quiz', challenge: 'Tages-Challenge', spiele: 'Lernspiele', bild: 'Bild beschreiben', pruefung: 'Prüfungstraining', training: 'Prüfungstraining', orientierungskurs: 'Deutschland verstehen', lid: 'Leben in Deutschland – 310 Fragen', quellen: 'Prüfungsinfos & Quellen', simulation: 'Prüfungssimulationen', vorbereitung: 'Gezielte Vorbereitung', videos: 'Videos', 'ueber-mich': 'Über mich', impressum: 'Impressum', datenschutz: 'Datenschutz', pinnwand: 'Deine Meinung', material: 'Materialien', lernpakete: 'Shop: PDF und Bücher', lieder: 'Deutsch mit Liedern', musik: 'Musik zum Lernen', niveau: 'Materialien nach Niveau', 'erste-schritte': 'Erste Schritte', kurs: 'Mein Kurs', einstufung: 'Einstufungstest', fehler: 'Meine Fehler', grammatik: 'Grammatik üben', 'beruf-b2': 'Deutsch im Beruf B2', laute: 'Laute und Buchstaben', pruefungsinfo: 'Prüfungsinfos' };
   const OWN = {
     '': () => home(),
     lernweg: p => p[1] ? pathPage(p[1]) : paths(),
@@ -9203,7 +9250,7 @@ try {
   function revealCards() {
     if (!io) return;
     $$('main .dm-card, main .dm-exam, main .lid-block, main .dm-mat, main .dm-pkg, main .card, main .oral-card').forEach((el, i) => {
-      if (el.dataset.rv) return; el.dataset.rv = 1;
+      if (el.dataset.rv || el.closest('.dm-shop')) return; el.dataset.rv = 1; // shop: jumps land on cards that must be visible at once
       if (el.getBoundingClientRect().top < innerHeight) return; // sichtbare Karten nicht verstecken
       el.classList.add('dm-rv'); el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el);
     });

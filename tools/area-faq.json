@@ -298,6 +298,10 @@
       "Ein ausführliches PDF-Heft zum Ausdrucken mit Musterlösungen, zum Beispiel für DTZ Sprechen und Schreiben, B2 Beruf oder den Test „Leben in Deutschland“."
     ],
     [
+      "Bekomme ich ein Paket mit der Post?",
+      "Bei einem Lernpaket nicht: Das ist eine PDF-Datei, der Link kommt per E-Mail. Ein gedrucktes Buch von Amazon kommt mit der Post."
+    ],
+    [
       "Sind die Lernpakete kostenlos?",
       "Nein, die Lernpakete kosten Geld. Den Preis, das Niveau und die Seitenzahl siehst du auf der Seite jedes Pakets. Die Übungen auf der Website bleiben kostenlos."
     ],
@@ -430,8 +434,8 @@
       "stand": "23.12.2026"
     },
     "lernpakete": {
-      "text": "Die Lernpakete von Deutsch mit Dennis sind ausführliche PDF-Hefte zum Ausdrucken. Es gibt Pakete für Lernende (DTZ, B2 Beruf, „Leben in Deutschland“) und für Lehrkräfte, jeweils mit Musterlösungen. Auf jeder Paketseite stehen Niveau, Seitenzahl, Preis und Inhalt. Die Übungen auf der Website bleiben unabhängig davon kostenlos.",
-      "stand": "11.12.2026"
+      "text": "Hier kaufst du Lernmaterial von Deutsch mit Dennis. Lernpakete sind PDF-Dateien: Du bezahlst bei Digistore24 und bekommst den Download-Link sofort per E-Mail. Übungsbücher sind gedruckte Bücher: Du kaufst sie bei Amazon, und sie kommen mit der Post. Die PDFs gibt es für Lernende und für Lehrkräfte. Die Übungen auf der Website bleiben kostenlos.",
+      "stand": "31.12.2026"
     },
     "lesen": {
       "text": "Hier liest du sechzehn kostenlose Lesebücher von A1–A2 bis C1 oder kurze Lesetexte im Stil von DTZ und DTB. In zehn Büchern tippst du auf ein Wort und siehst die Übersetzung in deiner Sprache (8 Sprachen). Acht Bücher kannst du auch anhören. Nach jedem Kapitel gibt es Übungen mit Lösungen.",

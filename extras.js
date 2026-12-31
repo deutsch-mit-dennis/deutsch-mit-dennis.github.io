@@ -221,9 +221,9 @@ try {
         : opts.whole || !location.hash.replace(/^#\/?/, "")
           ? "Deutsch lernen mit Dennis"
           : document.title,
-      one = /^#\/?lernpakete\/[^/]/i.test(location.hash),
+      one = /^#\/?lernpakete\/(?!pdf$|buecher$)[^/]/i.test(location.hash),
       text = !opts.whole && isPackage()
-        ? (one ? (opts.section ? "„" + opts.section + "“ – " : "") + "Lernpaket (PDF) von Deutsch mit Dennis:" : "Lernpakete von Deutsch mit Dennis:")
+        ? (one ? (opts.section ? "„" + opts.section + "“ – " : "") + "Lernpaket (PDF) von Deutsch mit Dennis:" : "PDF-Dateien und gedruckte Bücher von Deutsch mit Dennis:")
         : opts.section ? "„" + opts.section + "“ – kostenlos Deutsch üben mit Dennis:" : TEXT;
     const coarse = window.matchMedia && matchMedia("(pointer:coarse)").matches;
     if (navigator.share && coarse) {
@@ -1000,8 +1000,8 @@ try {
     d.className = 'lw-dlg';
     d.setAttribute('aria-labelledby', 'lw-title');
     d.innerHTML = `<div class="lw-head-row"><h2 id="lw-title">📚 Dennis' Bücherregal</h2><button type="button" class="lw-close" aria-label="Schließen">×</button></div>
-      <p class="lw-lead">Meine Übungsbücher als Taschenbuch bei Amazon${DM.amazonTag ? '*' : ''}. Tippe auf ein Buch.</p>
-      <div class="lw-shelf">${B.map(b => `<a class="lw-book" href="${esc(DM.amazonUrl ? DM.amazonUrl(b.amazon) : b.amazon)}" target="_blank" rel="sponsored nofollow noopener"><img src="${esc(b.img)}" alt="" width="560" height="792" loading="lazy"><span>${esc(b.title.replace(/ – Das Übungsbuch/, '').replace(/ \(Deutsch – [^)]+\)$/, '').replace('Deutscher Wortschatz nach Themen', 'Wortschatz').replace(/^Das große Satzlexikon Deutsch – /, 'Satzlexikon – Deutsch–'))}</span></a>`).join('')}</div>
+      <p class="lw-lead">Gedruckte Bücher bei Amazon${DM.amazonTag ? '*' : ''}. Sie kommen mit der Post. Tippe auf ein Buch.</p>
+      <div class="lw-shelf">${B.map(b => `<a class="lw-book" href="${esc(DM.amazonUrl ? DM.amazonUrl(b.amazon) : b.amazon)}" target="_blank" rel="sponsored nofollow noopener"><img src="${esc(b.img)}" alt="" width="560" height="792" loading="lazy"><span>${esc(b.title.replace(/ – Das Übungsbuch/, '').replace(/ \(Deutsch – ([^)]+)\)$/, ' – $1').replace('Deutscher Wortschatz nach Themen', 'Wortschatz').replace(/^Das große Satzlexikon Deutsch – /, 'Satzlexikon – Deutsch–'))}</span></a>`).join('')}</div>
       <div class="lw-foot"><a class="dm-btn dm-btn-quiet" href="#lernpakete/buecher">Alle Bücher mit Beschreibung</a><small>Weitere Bücher folgen.</small></div>${DM.amazonNote ? `
       <p class="lw-lead"><small>${esc(DM.amazonNote)}</small></p>` : ''}`;
     document.body.append(d);

@@ -139,7 +139,7 @@ def package_box(slug):
     import re
     first = re.split(r'(?<=[.!?])\s+', k['desc'].strip())[0]
     e = html.escape
-    return (f'<aside class="pkgbox" aria-label="Passendes Lernpaket"><p class="pkgbox-k">Passendes Lernpaket (PDF)</p>'
+    return (f'<aside class="pkgbox" aria-label="Passende PDF-Datei"><p class="pkgbox-k">PDF-Datei per E-Mail</p>'
             f'<h2>{e(k["title"])}</h2><p>{e(first)}</p>'
             f'<p class="small">{k["pages"]} Seiten · {e(k["price"])}</p>'
-            f'<p><a class="pkgbox-a" href="/lernpakete/{e(k["id"])}/">Zum Lernpaket</a></p></aside>')
+            f'<p><a class="pkgbox-a" href="/lernpakete/{e(k["id"])}/">Infos und kaufen</a></p></aside>')

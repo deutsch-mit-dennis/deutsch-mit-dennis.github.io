@@ -88,7 +88,9 @@
       tile_read_s: "16 Bücher mit Geschichten",
       trust: "Dennis – Deutschlehrer, DTZ- und telc-Prüfer",
       trust_l: "Über mich",
-      pkg_l: "Übungsbücher und PDF-Lernpakete",
+      pkg_l: "Lernmaterial kaufen",
+      pkg_pdf: "PDF-Dateien",
+      pkg_book: "Gedruckte Bücher",
       change_lv: "Niveau ändern",
       errors_l: "Meine Fehler wiederholen",
       errors_n: "{n} Fehler wiederholen",
@@ -169,6 +171,7 @@
     } catch (_) {}
     apply(document);
     more();
+    document.dispatchEvent(new CustomEvent("dm:lang")); // site.js: shop page puts the matching book edition first
   }
 
   /* Greeting of Dennis in seven languages (text for the #hallo page and for the voice recording). Please have native speakers check. */

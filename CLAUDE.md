@@ -36,7 +36,7 @@ python3 tools/qa/games.py [spiel-id]     # Spiele bis zum Ergebnis durchspielen 
 python3 tools/qa/audiocheck.py           # MP3s: fehlend, abgeschnitten, verrauscht, Anbieter
 python3 tools/qa/perf.py                 # Ladezeit Handy (gedrosselt): FCP/LCP/Bytes, Warnung über Budget; live: --base https://deutsch-mit-dennis.de
 python3 tools/qa/features.py             # Übungen durchspielen (360 px): Laute-Quiz + MP3-Zuordnung, Diktat-Varianten, Hören richtig/falsch, langsame Audio-Liste, Tippflächen in Spielen, Satz-Puzzle/3 Fragen/Lücken-Lied, Lesebücher mit Rätsel
-python3 tools/qa/a11y.py                 # Barrierefreiheit auf 16 Beispielseiten: alt, Beschriftungen, Namen, Kontrast, Überschriften, Tippflächen
+python3 tools/qa/a11y.py                 # Barrierefreiheit auf 18 Beispielseiten: alt, Beschriftungen, Namen, Kontrast, Überschriften, Tippflächen
 python3 tools/seo-audit.py               # Title/Description/H1/JSON-LD, MusicRecording auf Liedseiten, „Kurz gesagt“ (40–60 Wörter) auf den 6 Hub-Seiten
 ```
 Ohne Browser (schnell, laufen auch am Anfang von `crawl.py`): `tools/qa/content-lint.py` (typische Deutschfehler: wegen dem, dem Kollege, seid/seit, das/dass, alte Rechtschreibung; dazu Warnung, wenn ein Block in `pruefung-fakten.js` älter als 60 Tage ist – Ausnahmen mit Absicht in `tools/qa/content-lint-allow.txt`), `tools/qa/lid-check.py` (LiD-Katalog: 310 + 16×10 Fragen, 4 Antworten, Lösungsindex, Bilder, Alt-Texte, NRW doppelt gleich, Quelle), `tools/qa/i18n-style.py` (Übersetzungen: du-Anrede je Sprache, eine Verbform bei den Kacheln, Platzhalter, nichts leer). „Kurz gesagt“-Texte der Hub-Seiten: `tools/area-faq.json` → `_kurz` (/kurs/ schreibt `make-learn-pages.py`, die anderen `make-share-pages.py`).

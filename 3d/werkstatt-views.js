@@ -61,7 +61,7 @@ const BOOKS = [
   ['Lesen im Alltag', 'Texte aus dem Alltag', '#lesen/alltag', '#1D7A45'],
   ['Lesen im Beruf', 'Texte aus der Arbeitswelt', '#lesen/beruf', '#E8A800'],
   ['Leben in Deutschland', 'Fragen zum Lesen und Üben', '#lid', '#C2362B'],
-  ['Lernpakete', 'Pakete zum Herunterladen', '#lernpakete', '#7A4FD8'],
+  ['Shop', 'PDF-Dateien und gedruckte Bücher', '#lernpakete', '#7A4FD8'],
   ['Mikula lernt Deutsch', 'Die Geschichte von Mikula', '#mikula', '#2B9A78'],
 ];
 function shelfView() {
@@ -233,7 +233,7 @@ function mugView() {
 
 // ---------- Book stand: own books (Amazon) + PDF learning packages (Digistore24) ----------
 const AMAZON_TAG = 'deutschmitden-21';
-const amazon = u => u + (u.includes('?') ? '&' : '?') + 'tag=' + AMAZON_TAG;
+const amazon = u => u.includes('tag=') ? u : u + (u.includes('?') ? '&' : '?') + 'tag=' + AMAZON_TAG;
 function shopView() {
   const DM = window.DM || {}, packs = DM.packages || [];
   let visited = []; try { visited = Object.keys((JSON.parse(localStorage.getItem('dmd.v1') || '{}') || {}).visited || {}); } catch {}
@@ -242,13 +242,13 @@ function shopView() {
   const books = (DM.books || []).filter(b => b.amazon).sort((a, b) => isRec(b) - isRec(a));
   const img = p => '../' + String(p || '').split('?')[0];
   const v = el(`<div class="v-shop">
-    <section><h2>Meine Übungsbücher</h2><p class="sp-note sp-ad">Anzeige · Die Amazon-Knöpfe sind Werbelinks.</p><div class="sp-books">${books.map(b => `<article class="sp-book">
+    <section><h2>Gedruckte Bücher – mit der Post, bei Amazon</h2><p class="sp-note sp-ad">Anzeige · Die Amazon-Knöpfe sind Werbelinks.</p><div class="sp-books">${books.map(b => `<article class="sp-book">
       <div class="sp-cover">${isRec(b) ? '<span class="sp-rec">★ Empfohlen für dich</span>' : ''}<img src="${img(b.img)}" alt="Cover: ${esc(b.title)}" loading="lazy"></div>
       <span class="sp-fit">Passt zu: ${esc(b.target || 'Alltag')}${b.level ? ' · ' + esc(b.level) : ''}</span>
       <h3>${esc(b.title)}</h3><p>${esc(b.level || '')}${b.pages ? ` · ${b.pages} Seiten` : ''}${b.price ? ` · <b>${esc(b.price)}</b>` : ''}</p>
-      <div class="sp-btns"><a class="btn" href="${amazon(b.amazon)}" target="_blank" rel="sponsored nofollow noopener">Bei Amazon ↗</a><a class="sp-more" href="${L('#lernpakete/buecher')}">Mehr erfahren</a></div></article>`).join('')}</div>
-      <p class="sp-note">Werbelink: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p></section>
-    <section><h2>PDF-Lernpakete</h2><div class="sp-packs">${packs.map(p => `<a class="sp-pack" href="${L('#lernpakete')}"><img src="${img(p.img)}" alt="" loading="lazy">
+      <div class="sp-btns"><a class="btn" href="${amazon(b.amazon)}" target="_blank" rel="sponsored nofollow noopener">Buch bei Amazon kaufen*</a><a class="sp-more" href="${L('#lernpakete/buecher')}">Mehr erfahren</a></div></article>`).join('')}</div>
+      <p class="sp-note">* Werbelink: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p></section>
+    <section><h2>PDF-Dateien – per E-Mail, bei Digistore24</h2><div class="sp-packs">${packs.map(p => `<a class="sp-pack" href="${L('#lernpakete')}"><img src="${img(p.img)}" alt="" loading="lazy">
       <span><b>${esc(p.title || '')}</b><small>${esc(p.level || '')}${p.pages ? ` · ${p.pages} Seiten` : ''}${p.price ? ` · ${esc(p.price)}` : ''}</small></span></a>`).join('')}</div></section></div>`);
   return { node: v };
 }

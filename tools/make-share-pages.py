@@ -868,7 +868,27 @@ EXTRA['ueben'] = ('\n<h2>Grammatik</h2>\n' + link_list([('/grammatik/', 'Grammat
 # /pruefung/ block 2 "Üben ohne Uhr" (site.js exam page): one short crawlable list, no extra text – first, before
 # block 3 (all model tests, answers), same order as the live page
 EXTRA['pruefung'] = '\n<h2>Üben ohne Uhr</h2>\n' + link_list([('/dtz-30-tage/', 'DTZ in 30 Tagen'), ('/b1-30-tage/', 'B1 in 30 Tagen'), ('/b2-30-tage/', 'B2 in 30 Tagen'), ('/bild/', 'Bild beschreiben (DTZ)'), ('/telc-b2-sprechen/', 'Sprechen telc B2'), ('/sprachbausteine/', 'Sprachbausteine B2'), ('/beruf-b2/', 'Deutsch im Beruf B2')]) + EXTRA['pruefung']
-EXTRA['lernpakete'] = '\n<h2>Alle Lernpakete</h2>\n<ul>' + ''.join(f'<li><a href="/lernpakete/{k["id"]}/">{esc(k["title"])}</a> ({esc(k["level"])}, {k["pages"]} Seiten PDF{", " + esc(k["price"]) if k.get("price") else ""}) – {esc(k["desc"])}</li>\n' for k in P) + '</ul>\n'
+EXTRA['lernpakete'] = '\n<h2>PDF-Dateien</h2>\n<p>Lernpakete als PDF-Datei: Du kaufst bei Digistore24 und bekommst den Link per E-Mail.</p>\n<ul>' + ''.join(f'<li><a href="/lernpakete/{k["id"]}/">{esc(k["title"])}</a> ({esc(k["level"])}, {k["pages"]} Seiten PDF{", " + esc(k["price"]) if k.get("price") else ""}) – {esc(k["desc"])}</li>\n' for k in P) + '</ul>\n'
+
+# printed books: one line per book (language editions together), without shop links
+def _book_list():
+    js = "global.window={};require('./site-data.js');console.log(JSON.stringify(window.DM.books.filter(b=>b.amazon)))"
+    books = json.loads(subprocess.run(['node', '-e', js], cwd=R, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
+    lang = {'uk': 'Ukrainisch', 'ru': 'Russisch', 'ar': 'Arabisch', 'fa': 'Persisch', 'tr': 'Türkisch', 'en': 'Englisch', 'es': 'Spanisch', 'it': 'Italienisch'}
+    groups = {}
+    for b in books:
+        m = re.match(r'(.+)-(uk|ru|ar|fa|tr|en|es|it|de)$', b['id'])
+        g = groups.setdefault(m[1] if m else b['id'], {'b': b, 'l': []})
+        if m:
+            g['l'].append(lang.get(m[2], 'nur Deutsch'))
+    out = ''
+    for g in groups.values():
+        t = re.sub(r' \(Deutsch – [^)]+\)$| – Deutsch–\S+$| – \S+$', '', g['b']['title']) if g['l'] else g['b']['title']
+        out += f'<li>{esc(t)} ({esc(g["b"]["level"])}' + (f'; Deutsch mit {esc(", ".join(g["l"]))}' if g['l'] else '') + ')</li>\n'
+    return out
+
+
+EXTRA['lernpakete'] += '<h2>Gedruckte Bücher (bei Amazon)</h2>\n<p>Gedruckte Bücher aus Papier: Du kaufst bei Amazon, und das Buch kommt mit der Post.</p>\n<ul>' + _book_list() + '</ul>\n'
 
 
 def pack_buy(k):
@@ -878,7 +898,7 @@ def pack_buy(k):
     out = f'<!--cta--><p class="pkg-cta"><a class="btn" href="{esc(k["buy"])}" rel="nofollow noopener">Jetzt kaufen – {esc(k["price"])}</a>'
     if k.get('preview'):
         out += f' <a class="btn ghost" href="/{esc(k["preview"])}">Leseprobe (PDF)</a>'
-    return out + '</p>\n<p class="small">Verkauf und Bezahlung über Digistore24 (Endpreis inkl. MwSt., einmalige Zahlung).</p><!--/cta-->\n'
+    return out + '</p>\n<p class="small">Verkauf und Bezahlung über Digistore24 (Endpreis inkl. MwSt., einmalige Zahlung). Du bekommst den Link zum Herunterladen per E-Mail. Es kommt kein Paket mit der Post.</p><!--/cta-->\n'
 
 
 def pack_ld(k):
@@ -920,13 +940,13 @@ def pack_html(k):
         out += '<h2>Inhalt</h2>\n<ul>' + ''.join(f'<li>{esc(c)}</li>' for c in k['contents']) + '</ul>\n'
     if k.get('note'):
         out += f'<p>{esc(k["note"])}</p>\n'
-    return out + '<p><a href="/lernpakete/">Alle Lernpakete</a></p>\n'
+    return out + '<p><a href="/lernpakete/">Alle PDFs und Bücher</a></p>\n'
 
 
 SECTIONS = [(r, t, re.sub(r'\d+ eigene Lieder', f'{len(Z["songs"])} eigene Lieder', d)) for r, t, d in SECTIONS]
 FAQ_FILL = {'songs': len(Z['songs']), 'games': len(GAMES)}
 urls = [SITE + '/']
-H1 = {'lernpakete': 'Lernpakete als PDF'}  # H1 of an area page where it stays shorter than the search title
+H1 = {'lernpakete': 'PDF oder Buch?'}  # H1 of an area page where it stays shorter than the search title
 for route, t, dsc in SECTIONS:
     card(t, dsc, os.path.join(R, O, route + '.jpg'))
     faq = [(q.format(**FAQ_FILL), a.format(**FAQ_FILL)) for q, a in AREA_FAQ.get(route, [])]
