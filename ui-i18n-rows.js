@@ -528,6 +528,9 @@
     "Wähle deine Sprache:|Choose your language:|Обери свою мову:|Выбери свой язык:|اختر لغتك:|زبان خودت را انتخاب کن:|Dilini seç:|Elige tu idioma:|Scegli la tua lingua:",
     "Alle PDFs und Bücher|All PDFs and books|Усі PDF і книги|Все PDF и книги|كل ملفات PDF والكتب|همهٔ فایل‌های PDF و کتاب‌ها|Tüm PDF’ler ve kitaplar|Todos los PDF y libros|Tutti i PDF e i libri",
     "Bald erhältlich|Coming soon|Незабаром у продажу|Скоро в продаже|متوفر قريبًا|به‌زودی|Yakında|Disponible próximamente|Disponibile a breve",
+    "Digistore24 prüft diese PDF-Datei noch. Danach kannst du sie hier kaufen.|Digistore24 is still checking this PDF file. After that you can buy it here.|Digistore24 ще перевіряє цей PDF-файл. Після цього ти зможеш купити його тут.|Digistore24 ещё проверяет этот PDF-файл. После этого ты сможешь купить его здесь.|لا يزال Digistore24 يراجع ملف PDF هذا. بعد ذلك يمكنك شراؤه هنا.|Digistore24 هنوز در حال بررسی این فایل PDF است. بعد از آن می‌توانی آن را اینجا بخری.|Digistore24 bu PDF dosyasını hâlâ inceliyor. Ardından buradan satın alabilirsin.|Digistore24 todavía está revisando este archivo PDF. Después podrás comprarlo aquí.|Digistore24 sta ancora controllando questo file PDF. Dopo potrai acquistarlo qui.",
+    "bald bei Digistore24|soon at Digistore24|незабаром на Digistore24|скоро на Digistore24|قريبًا على Digistore24|به‌زودی در Digistore24|yakında Digistore24’te|próximamente en Digistore24|presto su Digistore24",
+    "Kaufen|Buy|Купити|Купить|شراء|خرید|Satın al|Comprar|Acquista",
     "Details ansehen|See details|Переглянути деталі|Посмотреть подробности|عرض التفاصيل|دیدن جزئیات|Ayrıntılara bak|Ver detalles|Vedi i dettagli",
     "Benachrichtigen, wenn verfügbar|Tell me when it is available|Повідомити, коли з’явиться|Сообщить, когда появится|أخبرني عند توفره|وقتی آماده شد خبرم کن|Çıkınca haber ver|Avisarme cuando esté disponible|Avvisami quando è disponibile",
   ];
