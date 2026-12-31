@@ -98,7 +98,7 @@ CRUMB_PARENTS = {
 def breadcrumbs(route, title):
     # Start > [area >] page, same chain as the visible app breadcrumbs
     items = [('Start', '')] + CRUMB_PARENTS.get(route, [])
-    if route.startswith('lernpakete/'): items.append(('Lernpakete', 'lernpakete'))
+    if route.startswith('lernpakete/'): items.append(('Shop', 'lernpakete'))
     if route.startswith('spiele/'): items.append(('Spielen', 'spiele'))
     if route.startswith('simulation/'): items += [('Prüfungstraining', 'pruefung'), ('Simulationen', 'simulation')]
     if route.startswith('lesen/buch/'): items.append(('Lesen', 'lesen'))
@@ -260,7 +260,7 @@ for _lv in ('A1', 'A2', 'B1', 'B2', 'C1'):
 GAMES = json.loads(subprocess.run(['node', os.path.join(R, 'tools', 'spiele-meta.js')], cwd=R, capture_output=True, text=True, encoding='utf-8', check=True).stdout)
 N_SONGS = int(subprocess.run(['node', '-e', "global.window={};require('./lieder-data.js');console.log(window.DM.songs.length)"], cwd=R, capture_output=True, text=True, check=True).stdout)
 SECTIONS = [
-    ('lernpakete', 'DTZ- und B2-Lernpakete als PDF mit Musterlösungen', 'Ausführliche PDF-Pakete mit Musterlösungen für DTZ, B2 Beruf, „Leben in Deutschland“ und für Lehrkräfte – zum Ausdrucken und Üben zu Hause.'),
+    ('lernpakete', 'Shop: PDF-Dateien und gedruckte Bücher zum Deutschlernen', 'PDF-Dateien per E-Mail: Lernpakete für DTZ, B2 Beruf, „Leben in Deutschland“ und Lehrkräfte. Gedruckte Bücher bei Amazon: Sie kommen mit der Post.'),
     ('lieder', 'Deutsch lernen mit Liedern: A1 bis C1', f'Deutsch lernen mit Musik: {N_SONGS} eigene Lieder von A1 bis C1 mit Liedtext, Wortschatz, Aufgaben und Lösungen. Hör zu und sing mit – kostenlos.'),
     ('pruefung', 'B1 und B2 Prüfung üben: DTZ, telc, DTB', 'Kostenlose Modelltests für DTZ, Leben in Deutschland, telc B1/B2 und DTB B1/B2 auf einen Blick – schriftlich oder mündlich starten, mit Uhr und Lösungen.'),
     ('dtz-30-tage', 'DTZ Prüfung vorbereiten: 30-Tage-Lernplan', 'Lernplan für den Deutsch-Test für Zuwanderer: 30 Tage, täglich 20–40 Minuten, drei komplette Probeprüfungen mit Uhr. Kostenlos, von einem DTZ-Prüfer.'),

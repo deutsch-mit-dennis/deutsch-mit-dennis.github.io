@@ -131,6 +131,13 @@ def _packages():
     return _PKG
 
 
+def _pdf_icon():
+    """The blue PDF sheet of the shop – the same drawing as KIND.pdf in site.js (one source)."""
+    import re
+    m = re.search(r"pdf: \['PDF-Datei', 'per E-Mail', '(.+?)'\]", open(os.path.join(R, 'site.js'), encoding='utf-8').read())
+    return f'<svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false">{m.group(1)}</svg>' if m else ''
+
+
 def package_box(slug):
     """HTML box for the answer page <slug>, or '' (no mapping / package missing / data incomplete). Facts only from site-data.js."""
     k = _packages().get(PACKAGE_FOR.get(slug, ''))
@@ -139,7 +146,7 @@ def package_box(slug):
     import re
     first = re.split(r'(?<=[.!?])\s+', k['desc'].strip())[0]
     e = html.escape
-    return (f'<aside class="pkgbox" aria-label="Passende PDF-Datei"><p class="pkgbox-k">PDF-Datei per E-Mail</p>'
+    return (f'<aside class="pkgbox" aria-label="Passende PDF-Datei"><p class="pkgbox-k">{_pdf_icon()}PDF-Datei per E-Mail</p>'
             f'<h2>{e(k["title"])}</h2><p>{e(first)}</p>'
             f'<p class="small">{k["pages"]} Seiten · {e(k["price"])}</p>'
             f'<p><a class="pkgbox-a" href="/lernpakete/{e(k["id"])}/">Infos und kaufen</a></p></aside>')

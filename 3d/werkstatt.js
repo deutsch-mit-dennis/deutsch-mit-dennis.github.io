@@ -17,7 +17,7 @@ const AREAS = {
   gamepad:   { title: 'Lernspiele', text: 'Artikel, Verben, Zahlen – spielerisch üben, auch mit Lino im Jump’n’Run.', href: '#spiele', icon: 'spiel', btn: 'Spielen' },
   pruefung:  { title: 'Prüfung', text: 'Probeprüfungen im Stil von DTZ, telc B1/B2 und DTB B1/B2.', href: '#simulation', icon: 'pokal', btn: 'Probeprüfung starten' },
   globus:    { title: 'Leben in Deutschland', text: 'Fragen üben und den Test mit 33 Fragen ausprobieren.', href: '#lid', icon: 'globus', btn: 'LiD üben' },
-  shop:      { title: 'Bücher & Lernpakete', text: 'PDF-Dateien und gedruckte Bücher.', href: '#lernpakete', icon: 'buecher', btn: 'Ansehen' },
+  shop:      { title: 'Shop', text: 'PDF-Dateien und gedruckte Bücher.', href: '#lernpakete', icon: 'buecher', btn: 'Ansehen' },
   zettel:    { title: 'Tages-Challenge', text: '10 Aufgaben, jeden Tag neu – hol dir deine Serie.', href: '#challenge', icon: 'stern', btn: 'Challenge starten' },
   lampe:     { title: 'Licht an / aus', noChip: true },
   tasse:     { title: 'Pause', text: 'Witz des Tages, Tages-Challenge und deine Meinung.', href: '#witz', icon: 'idee', btn: 'Pause machen' },

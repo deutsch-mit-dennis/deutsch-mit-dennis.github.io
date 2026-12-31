@@ -1318,7 +1318,7 @@ a.dm-pr-row:hover,.dm-pr-group>summary:hover{border-color:var(--dm-tinte)}
 .dm-k-pdf{--k:#2341B5;--ks:#E8ECFA}.dm-k-book{--k:#8A4310;--ks:#FCEFDD}
 .dm-kind-i{flex:none;width:26px;height:26px;color:var(--k)}
 .dm-kind{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:4px 10px 4px 6px;border-radius:8px;background:var(--ks);color:var(--k);font-size:15px;line-height:1.25;font-weight:400}
-.dm-kind-t{min-width:0}.dm-kind-t b,.dm-kind-t>span{display:inline-block}.dm-kind-t>span{margin-right:2px}
+.dm-kind-t{min-width:0}
 .dm-shop-kind{margin:0 0 6px!important}
 @media (min-width:1181px){header.dm-header nav .dm-nav-more a[data-nav=pakete]{padding-left:9px;padding-right:9px}}
 /* the two ways */

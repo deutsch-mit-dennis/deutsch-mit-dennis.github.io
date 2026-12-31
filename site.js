@@ -1731,7 +1731,7 @@
     book: ['Gedrucktes Buch', 'mit der Post', '<path d="M8 8a5 5 0 0 1 5-5h27v32H13a5 5 0 0 0-5 5z" fill="currentColor"/><path d="M8 40a5 5 0 0 1 5-5h27v10H13a5 5 0 0 1-5-5z" fill="#fff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 12h15M17 19h15" stroke="#fff" stroke-width="3" stroke-linecap="round"/>']
   };
   const kindIcon = k => `<svg class="dm-kind-i" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false">${KIND[k][2]}</svg>`;
-  DM.kindBadge = k => `<span class="dm-kind dm-k-${k}">${kindIcon(k)}<span class="dm-kind-t"><b>${KIND[k][0]}</b> <span>${KIND[k][1]}</span></span></span>`;
+  DM.kindBadge = k => `<span class="dm-kind dm-k-${k}">${kindIcon(k)}<b class="dm-kind-t">${KIND[k][0]} ${KIND[k][1].replace(/ /g, '&nbsp;')}</b></span>`; // one text = one translation line (word order!)
 
   const AZ_REL = 'target="_blank" rel="sponsored nofollow noopener"';
   const az = u => x(DM.amazonUrl ? DM.amazonUrl(u) : u);      // adds the partner tag (affiliate.js)
@@ -1779,10 +1779,16 @@
   // a new language in the 🌐 menu puts the matching edition of each book first (event from home-i18n.js)
   document.addEventListener('dm:lang', () => { const g = document.getElementById('dm-shop-books'); if (g) g.innerHTML = bookCards(); });
 
+  // keyboard and screen reader go on at the headline of the part, not at the top of the page (app.js puts the focus on <main> after every new address)
+  function shopFocus(id) {
+    const el = document.getElementById(id), h = el && (/^H\d$/.test(el.tagName) ? el : el.querySelector('h2'));
+    if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
   // translations arrive a moment later and push the page down: aim again, unless the visitor scrolls or taps
   function shopJump(id) {
     let off = false; const at = location.hash, stop = () => { off = true; };
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, stop, { passive: true, once: true, capture: true }));
+    shopFocus(id);
     [0, 350, 1000].forEach(ms => setTimeout(() => { if (!off && location.hash === at) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' }); }, ms));
   }
   function packages(jump) {
@@ -1812,11 +1818,11 @@
           <ol><li>Wähle ein PDF.</li><li>Bezahle bei Digistore24.</li><li>Du bekommst eine E-Mail mit dem Link. Dann lädst du die Datei herunter.</li></ol>
           <p class="dm-small">Selbstlernmaterial und Unterrichtsmaterial ohne individuelle Betreuung oder Korrektur. Unabhängiges Lernangebot – kein Angebot von g.a.s.t., telc oder BAMF, keine offiziellen Prüfungsaufgaben. Fragen? <a href="mailto:${T.email}">${T.email}</a></p></section></section>
       ${booksBlock()}`, 'dm-shop');
-    $$('[data-jump]', mainEl).forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $$('[data-jump]', mainEl).forEach(a => a.onclick = e => { e.preventDefault(); shopFocus(a.dataset.jump); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     // a second tap on the same way: the address does not change, so the router would not run
     $$('.dm-way-go', mainEl).forEach(a => a.onclick = e => { if (a.getAttribute('href') === location.hash) { e.preventDefault(); shopJump(a.hash.split('/')[1]); } });
     // "Zurück" to this address restores the old scroll position (scrollKeep): then no jump
-    if (jump) setTimeout(() => { if (scrollY < 5) shopJump(jump); }, 60);
+    if (jump) setTimeout(() => { if (scrollKeep.restored) shopFocus(jump); else shopJump(jump); }, 60);
   }
 
   /* Result screens (simulation.js, lid-trainer.js): one calm box with the paid Lernpaket for the weakest part.
@@ -1856,7 +1862,7 @@
         <div class="dm-pkg-media">${k.img ? `<img src="${k.img}" alt="Vorschau: ${x(k.title)}" width="800" height="800">` : ''}
           ${k.preview ? `<a class="dm-btn dm-btn-quiet" href="${x(k.preview)}" target="_blank" rel="noopener"><span>Leseprobe (PDF)</span></a>` : ''}</div>
         <div class="dm-pkg-main">
-          <p class="dm-pkg-meta">${teach ? 'Für Lehrkräfte' : 'Lernpaket'} · ${x(k.level)}${teach ? '' : ' · ' + x(k.target)}</p>
+          <p class="dm-pkg-meta">${teach ? 'PDF-Datei für Lehrkräfte' : 'PDF-Datei'} · ${x(k.level)}${teach ? '' : ' · ' + x(k.target)}</p>
           <h1>${x(k.title)}</h1>
           <section class="dm-card dm-pkg-buybox">${buyBox}</section>
           <p class="dm-lead">${x(k.desc)}</p>
@@ -2186,6 +2192,7 @@
 
   /* Back/forward returns to the place in the list where the learner was (songs, worksheets, listening …); every new page starts at the top.
      Each history entry gets an id in history.state; its scroll position is kept for this browser tab. */
+  // scrollKeep.restored: true when this page was opened with back/forward and an old position is used
   const scrollKeep = (() => {
     const S = 'dm-scroll'; let pos = {}, key = '', frozen = 0, goal = null, tick = 0;
     try { history.scrollRestoration = 'manual'; pos = JSON.parse(sessionStorage.getItem(S) || '{}') || {}; } catch { /* old browser or private mode */ }
@@ -2196,12 +2203,13 @@
     window.addEventListener('pagehide', () => { try { const k = Object.keys(pos).slice(-60); sessionStorage.setItem(S, JSON.stringify(Object.fromEntries(k.map(i => [i, pos[i]])))); } catch { /* private mode */ } });
     const stop = () => { goal = null; clearInterval(tick); };
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, stop, { passive: true, capture: true }));
-    return () => {
+    return function keep() {
       const id = idOf(), same = id && id === key;
       frozen = 0;
       if (!same) stop();
       if (!id) { key = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); try { history.replaceState({ ...(history.state || {}), dmScroll: key }, ''); } catch { /* keep the entry as it is */ } }
       else if (!same) { key = id; if (pos[id] > 0) goal = pos[id]; }
+      keep.restored = !!goal;
       window.scrollTo({ top: goal || 0, behavior: 'instant' });
       if (!goal || same) return;
       // lists that load their data later grow step by step: try again for a moment, unless the learner scrolls

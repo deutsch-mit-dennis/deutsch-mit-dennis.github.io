@@ -53,7 +53,7 @@
       ch_gamepad: "Lernspiele",
       ch_pruefung: "Prüfung",
       ch_globus: "Leben in Deutschland",
-      ch_shop: "Bücher & Lernpakete",
+      ch_shop: "Shop",
       ch_tasse: "Pause",
       ch_radio: "Lieder",
       d3_min: "Fenster verkleinern",
