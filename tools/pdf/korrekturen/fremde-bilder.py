@@ -71,7 +71,7 @@ def bild():
     copy(1, 1); old.append(0); flow([2, 3, 4]); copy(5, 5); old.append(len(new) - 1); flow([6, 7, 8, 9, 10]); a = len(new); copy(11, 16); old += range(a, len(new)); flow([17, 18, 19]); a = len(new); copy(20, 40); old += range(a, len(new))
     for i in range(len(new)):
         if i not in old: stamp(new[i])
-    new[0].insert_text((89, 470), 'Die Themenbilder mit dem Stern-Zeichen sind mit KI (Gemini) erstellt.', fontname='Xr', fontfile=T + F['r'], fontsize=9, color=(.35, .35, .35))
+    new[0].insert_text((89, 470), 'Alle Bilder in diesem Arbeitsblatt sind mit KI erstellt.', fontname='Xr', fontfile=T + F['r'], fontsize=9, color=(.35, .35, .35))
     new.set_metadata(d.metadata); save(new, n)
 
 def briefe():

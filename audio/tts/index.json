@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30T11:16:38Z",
+"updated": "2026-12-30T22:02:01Z",
 "engines": [
 "elevenlabs",
 "gemini",
@@ -248,10 +248,10 @@
 "fx": "telefon"
 },
 "b2-3-03": {
-"v": "fb068de75b",
+"v": "e65ff00af3",
 "engine": "gemini",
-"sig": "fb068de75b",
-"text": "bd242af845"
+"sig": "e65ff00af3",
+"text": "9484971b61"
 },
 "b2-3-04": {
 "v": "28e8b3eafc",
@@ -17233,12 +17233,6 @@
 "sig": "3b4d4edbad",
 "text": "b4d719ec2b",
 "whole": true
-},
-"t61b6aa7b": {
-"v": "3d2c0d85fe",
-"engine": "gemini",
-"sig": "3d2c0d85fe",
-"text": "c9aeea63eb"
 },
 "t61ccf43a": {
 "v": "573bc238ee",
@@ -35248,6 +35242,12 @@
 "engine": "elevenlabs",
 "sig": "bcab7f0b4a",
 "text": "16206a617a"
+},
+"teac3f906": {
+"v": "9d398b563e",
+"engine": "gemini",
+"sig": "9d398b563e",
+"text": "e3545bd13d"
 },
 "teacf77fb": {
 "v": "7602f58071",

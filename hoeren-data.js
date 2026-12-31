@@ -1777,7 +1777,7 @@
 },
 {
 "voice": "f2",
-"text": "Dienstag ist schlecht. Da haben wir doch jede Woche den Jour fixe mit dem Vertrieb, und die Kollegen vom Vertrieb sind nur montags im Haus."
+"text": "Dienstag ist schlecht. Wir haben doch jede Woche den Jour fixe mit dem Vertrieb, und die Kollegen vom Vertrieb sind nur montags im Haus."
 },
 {
 "voice": "f1",
@@ -1812,7 +1812,7 @@
 "text": "Danke. Dann nehmen wir das so ins Protokoll."
 }
 ],
-"text": "Kommen wir zum Umzug. Wie ihr wisst, ziehen wir im Februar in das neue Gebäude am Phoenix-See. Dort wird es keine festen Arbeitsplätze mehr geben, sondern Desk-Sharing. Auf 30 Mitarbeitende kommen 22 Schreibtische. – Und das reicht? Wenn alle am selben Tag kommen, stehen wir im Flur. – Deshalb machen wir einen Plan. Jedes Team bekommt feste Präsenztage. Unser Team wäre dienstags und donnerstags vor Ort, an den anderen Tagen im Homeoffice. – Dienstag ist schlecht. Da haben wir doch jede Woche den Jour fixe mit dem Vertrieb, und die Kollegen vom Vertrieb sind nur montags im Haus. – Guter Punkt. Dann tauschen wir: Montag und Donnerstag. Ich kläre das mit den anderen Teamleitungen. – Was passiert eigentlich mit unseren Unterlagen? Ich habe noch drei Schränke voller Akten. – Alles, was älter als zehn Jahre ist, wird vernichtet, natürlich datenschutzgerecht. Der Rest wird möglichst digitalisiert. Im neuen Gebäude bekommt jeder nur noch ein Schließfach. – Na, dann habe ich ja im Januar einiges zu tun. – Und wie buchen wir die Schreibtische? – Über eine App. Man kann bis zu zwei Wochen im Voraus buchen. Eine Schulung dazu gibt es Mitte Januar. Frau Öztürk, könnten Sie für unser Team die Ansprechpartnerin sein, falls es mit der App Probleme gibt? – Ja, gerne. – Danke. Dann nehmen wir das so ins Protokoll.",
+"text": "Kommen wir zum Umzug. Wie ihr wisst, ziehen wir im Februar in das neue Gebäude am Phoenix-See. Dort wird es keine festen Arbeitsplätze mehr geben, sondern Desk-Sharing. Auf 30 Mitarbeitende kommen 22 Schreibtische. – Und das reicht? Wenn alle am selben Tag kommen, stehen wir im Flur. – Deshalb machen wir einen Plan. Jedes Team bekommt feste Präsenztage. Unser Team wäre dienstags und donnerstags vor Ort, an den anderen Tagen im Homeoffice. – Dienstag ist schlecht. Wir haben doch jede Woche den Jour fixe mit dem Vertrieb, und die Kollegen vom Vertrieb sind nur montags im Haus. – Guter Punkt. Dann tauschen wir: Montag und Donnerstag. Ich kläre das mit den anderen Teamleitungen. – Was passiert eigentlich mit unseren Unterlagen? Ich habe noch drei Schränke voller Akten. – Alles, was älter als zehn Jahre ist, wird vernichtet, natürlich datenschutzgerecht. Der Rest wird möglichst digitalisiert. Im neuen Gebäude bekommt jeder nur noch ein Schließfach. – Na, dann habe ich ja im Januar einiges zu tun. – Und wie buchen wir die Schreibtische? – Über eine App. Man kann bis zu zwei Wochen im Voraus buchen. Eine Schulung dazu gibt es Mitte Januar. Frau Öztürk, könnten Sie für unser Team die Ansprechpartnerin sein, falls es mit der App Probleme gibt? – Ja, gerne. – Danke. Dann nehmen wir das so ins Protokoll.",
 "questions": [
 {
 "q": "Warum passt der Dienstag als Präsenztag nicht?",
