@@ -95,6 +95,9 @@ Ohne id werden alle Bücher neu gebaut. Bei geändertem Text danach `lesebuch/${
 
 **Inhalt eines Kapitels:** `paragraphs` = Text, `"Name: …"` (Dialog, Name steht in `cast`) oder `{"doc": "Titel", "lines": […]}` (Zettel, Brief, Formular). `[[Wort|Erklärung]]` geht in allen dreien. `phrases` = Kasten „So sagt man das“. `riddle` = Rätsel nach Absatz Nr. `after` (ab 0) mit `q`, `options`, `answer`, `why`: Alles dahinter kommt erst auf die Seite, wenn die Antwort stimmt oder jemand auf „Weiterlesen“ tippt. `focus` bei Übungen ist nur eine Notiz für die Autoren.
 
+## Audio-Seiten zu gedruckten Büchern (seit 2026-12-31)
+`/hoeren-dtz/` = 20 Tracks zum Buch „DTZ Hören A2–B1“. Die Anker `#t1-01` … `#t5-04` stehen als QR-Codes im gedruckten Buch: **nie umbenennen, Seite nie löschen**. Erzeugen: `python3 tools/make-book-audio-pages.py` (Längen und Größen: `tools/book-audio/<buch>.json`). Die MP3s liegen **nicht** hier (GitHub Pages erlaubt 1 GB pro Website), sondern im eigenen Repo `buch-audio`, das unter `deutsch-mit-dennis.de/buch-audio/` erscheint. Die Seite ist `noindex` und in keinem Menü verlinkt.
+
 ## Suche, Diktat, Verben, Meine Wörter (seit 2026-11-24)
 | Was | Wo |
 |---|---|
