@@ -1,11 +1,11 @@
 {
- "run": "2026-12-31T11:36:36Z",
+ "run": "2027-01-01T11:51:51Z",
  "runs": [
   {
    "engine": "gemini",
    "created": 0,
    "open": 0,
-   "chars_this_month": 397,
+   "chars_this_month": 0,
    "monthly_limit": 160000,
    "errors": []
   },
@@ -13,7 +13,7 @@
    "engine": "elevenlabs",
    "created": 0,
    "open": 0,
-   "chars_this_month": 66194,
+   "chars_this_month": 0,
    "monthly_limit": 121003,
    "errors": []
   },
