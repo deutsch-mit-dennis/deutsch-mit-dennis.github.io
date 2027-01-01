@@ -933,10 +933,12 @@ PACK_DESC = {
     'lehrer-sprechen-dtz': 'Sprechen für den DTZ unterrichten: 5 Einheiten à 90 Minuten mit Karten zum Ausschneiden, Rollenspielen, Musterlösungen und Musterdialogen. Als PDF.',
     'lehrer-hoeren-lesen-dtz': 'Hören und Lesen für den DTZ unterrichten: 5 Einheiten à 90 Minuten, 16 Hörtexte zum Vorlesen, Lesetexte und 12 Strategiekarten. Mit allen Lösungen.',
     'dtz-wiederholer': 'DTZ wiederholen und von A2 zu B1 kommen: Standort-Check, 6-Wochen-Plan mit 3 Wegen, Texte verbessern und Sprechen üben. PDF mit allen Lösungen.',
+    'telefonieren-a2-b1': '15 Telefonate aus dem Alltag mit Ton (KI-Stimmen): hören, eine Rolle mitsprechen, selbst anrufen. PDF mit Transkripten und Lösungen.',
     'dtz-grammatik': 'Grammatik für den DTZ als PDF: Selbsttest, 15 Themen mit 300 Aufgaben, 12 Lückenbriefe im Stil von Lesen Teil 5 und ein Abschlusstest. Mit Lösungen.',
     'dtz-andere-woerter': 'DTZ Hören und Lesen üben: gleiche Bedeutung mit anderen Wörtern erkennen. 120 Satzpaare, 226 Aufgaben mit Lösungen und 6 typische Fallen. Als PDF.',
     'lehrer-bewerten-dtz': 'Leistungen für den DTZ einschätzen: 12 erfundene Lernertexte und 10 Gespräche mit Kommentar, Grenzfälle A2/B1, Bögen und Satzbausteine. Als PDF.',
     'lehrer-lernstand-dtz': 'Lernstand im DTZ-Kurs prüfen: 3 Kurztests à 45 Minuten mit Lösungen, Kursübersicht, Fördermatrix und 12 Förderblöcken à 20 Minuten. PDF für Lehrkräfte.',
+    'lehrer-hoeren-beruf': '6 Stunden Hören im Beruf: 12 Hörtexte (KI-Stimmen), Arbeitsblätter für B1 und B2, Rollenkarten und Lösungen. PDF für Lehrkräfte.',
     'lehrer-drei-niveaus-dtz': '8 DTZ-Stunden für gemischte Kurse: gleiches Thema, Arbeitsblätter in drei Stufen und eine gemeinsame Aufgabe. Mit Lösungen. PDF für Lehrkräfte.',
 }
 assert all(len(v) <= 154 for v in PACK_DESC.values()), [k for k, v in PACK_DESC.items() if len(v) > 154]

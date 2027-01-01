@@ -568,7 +568,7 @@ Hinweis: Unabhängiges Lernangebot, kein Angebot von g.a.s.t., telc oder BAMF. K
 
 # Alle Seiten (vollständige Liste)
 
-Automatisch aus der Sitemap erzeugt (752 Seiten, dazu 180 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
+Automatisch aus der Sitemap erzeugt (754 Seiten, dazu 180 Arbeitsblätter als PDF). Jede Zeile: Seitentitel, Adresse, Kurzbeschreibung.
 
 ### Startseite
 - [Deutsch mit Dennis – kostenlos Deutsch lernen von A0 bis B2](https://deutsch-mit-dennis.de/): Kostenlos Deutsch lernen von A0 bis B2, ohne Anmeldung: mit Musik, Kurs, Übungen, Spielen und Lesebüchern. Dazu Prüfungstraining für DTZ, telc und DTB.
@@ -808,11 +808,13 @@ Automatisch aus der Sitemap erzeugt (752 Seiten, dazu 180 Arbeitsblätter als PD
 - [Lehrerpaket: E-Mails im Beruf – DTB B2 – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lernpakete/lehrer-briefe-dtb-b2/): E-Mails im Beruf B2 unterrichten: Beschwerden beantworten, interne E-Mails, Stellungnahmen. 5 Einheiten, Kopiervorlagen, 16 Aufgaben mit Musterlösung.
 - [Lehrerpaket: Briefe schreiben DTZ – Deutsch mit Dennis](https://deutsch-mit-dennis.de/lernpakete/lehrer-briefe-dtz/): Briefe schreiben für den DTZ unterrichten: 5 Einheiten à 90 Minuten, Kopiervorlagen, 20 Schreibaufgaben mit Musterlösung und ein Korrekturraster.
 - [Lehrerpaket: Ein Thema, drei Niveaus](https://deutsch-mit-dennis.de/lernpakete/lehrer-drei-niveaus-dtz/): 8 DTZ-Stunden für gemischte Kurse: gleiches Thema, Arbeitsblätter in drei Stufen und eine gemeinsame Aufgabe. Mit Lösungen. PDF für Lehrkräfte.
+- [Lehrerpaket: Hören im Beruf B1–B2](https://deutsch-mit-dennis.de/lernpakete/lehrer-hoeren-beruf/): 6 Stunden Hören im Beruf: 12 Hörtexte (KI-Stimmen), Arbeitsblätter für B1 und B2, Rollenkarten und Lösungen. PDF für Lehrkräfte.
 - [Lehrerpaket: Hören und Lesen DTZ](https://deutsch-mit-dennis.de/lernpakete/lehrer-hoeren-lesen-dtz/): Hören und Lesen für den DTZ unterrichten: 5 Einheiten à 90 Minuten, 16 Hörtexte zum Vorlesen, Lesetexte und 12 Strategiekarten. Mit allen Lösungen.
 - [Lehrerpaket: Lernstand DTZ](https://deutsch-mit-dennis.de/lernpakete/lehrer-lernstand-dtz/): Lernstand im DTZ-Kurs prüfen: 3 Kurztests à 45 Minuten mit Lösungen, Kursübersicht, Fördermatrix und 12 Förderblöcken à 20 Minuten. PDF für Lehrkräfte.
 - [Lehrerpaket: Sprechen DTZ – Kärtchen und Rollenspiele](https://deutsch-mit-dennis.de/lernpakete/lehrer-sprechen-dtz/): Sprechen für den DTZ unterrichten: 5 Einheiten à 90 Minuten mit Karten zum Ausschneiden, Rollenspielen, Musterlösungen und Musterdialogen. Als PDF.
 - [Lehrerpaket: 16 fertige Unterrichtsstunden A1–A2](https://deutsch-mit-dennis.de/lernpakete/lehrerpaket-16-stunden/): 16 fertige Unterrichtsstunden A1–A2 aus dem Integrationskurs: Lehrerblatt, Ablauf mit Zeiten, Kahoot-Quiz, Übungen und Lösungen. PDF für Lehrkräfte.
 - [Leben in Deutschland: Lernheft – 300 Fragen + 10 Fragen NRW](https://deutsch-mit-dennis.de/lernpakete/lid-lernheft/): „Leben in Deutschland“ zum Ausdrucken: alle 300 allgemeinen Fragen und die 10 Fragen für NRW mit markierter Lösung und Lernplan für 10 Tage.
+- [Telefonieren auf Deutsch A2–B1: 15 Telefonate mit Ton](https://deutsch-mit-dennis.de/lernpakete/telefonieren-a2-b1/): 15 Telefonate aus dem Alltag mit Ton (KI-Stimmen): hören, eine Rolle mitsprechen, selbst anrufen. PDF mit Transkripten und Lösungen.
 
 ### Lesen
 - [Lesetexte A1: Schilder, Nachrichten, Formulare mit Lösungen](https://deutsch-mit-dennis.de/lesen/a1/): 14 Lesetexte Deutsch A1 kostenlos mit Fragen und Lösungen: Öffnungszeiten, Bitte nicht rauchen, Sprechzeiten, Ich komme später, Anmeldung zum…
