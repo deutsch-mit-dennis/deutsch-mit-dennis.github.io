@@ -335,7 +335,7 @@ Kurze Antworten von Dennis Prudnikau, DaZ-Lehrer und lizenzierter Prüfer für D
 - Aufgabe: 1 E-Mail (persönlich oder halbformell) mit 4 Leitpunkten (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Zeit: 30 Minuten (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 - Punkte: 45 Punkte (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
-- Bewertung: Berücksichtigung der Leitpunkte · kommunikative Gestaltung · formale Richtigkeit (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
+- Bewertung: Aufgabenbewältigung · kommunikative Gestaltung · formale Richtigkeit (Quelle: telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))
 
 #### telc B1: Mündliche Prüfung – Stand: 02.01.2027 – https://deutsch-mit-dennis.de/antworten/telc-b1-muendliche-pruefung-ablauf/
 - Dauer: ca. 15 Minuten, zu zweit (Quelle: telc – Zertifikat Deutsch / telc Deutsch B1; telc – Übungstest 1 Zertifikat Deutsch B1 (PDF))

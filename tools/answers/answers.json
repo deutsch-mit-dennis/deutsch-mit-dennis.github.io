@@ -2963,7 +2963,7 @@
         },
         {
           "k": "Bewertung",
-          "v": "Berücksichtigung der Leitpunkte · kommunikative Gestaltung · formale Richtigkeit",
+          "v": "Aufgabenbewältigung · kommunikative Gestaltung · formale Richtigkeit",
           "ref": [
             "telc-b1.blocks.1.0"
           ]
@@ -3006,7 +3006,7 @@
       "faq": [
         {
           "q": "Wie viele Leitpunkte hat die E-Mail in telc B1?",
-          "a": "4 Leitpunkte. Bearbeite alle, denn die Berücksichtigung der Leitpunkte ist eines der drei Bewertungskriterien.",
+          "a": "4 Leitpunkte. Bearbeite alle, denn die Aufgabenbewältigung ist eines der drei Bewertungskriterien.",
           "ref": [
             "telc-b1.parts.2",
             "telc-b1.blocks.1.0"
