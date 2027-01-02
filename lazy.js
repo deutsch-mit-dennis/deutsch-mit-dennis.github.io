@@ -79,7 +79,7 @@ window.DMLazy = (() => {
     "muster-data.js?v=20261230s"
   ],
   "fakten": [
-    "pruefung-fakten.js?v=20261225s"
+    "pruefung-fakten.js?v=20270102a"
   ],
   "b230": [
     "b2-30.js?v=20261113g2"

@@ -1137,7 +1137,7 @@ if FK:
             ("Was kostet der DTZ?", "Mit Zulassung zum Integrationskurs zahlt das BAMF eine Teilnahme, eine zweite nur in bestimmten Fällen. Den Preis für Selbstzahler nennt das Prüfungszentrum."),
             ("Wie oft kann man den DTZ wiederholen?", "Beliebig oft, aber immer komplett: schriftlich und mündlich. Alte Teilergebnisse zählen nicht."),
             ("Wie lange dauert es bis zum DTZ-Ergebnis?", "In der Regel schickt g.a.s.t. die Ergebnisse zweieinhalb Wochen nach der Prüfung an das BAMF. Danach prüft das BAMF die Ergebnisse. Frag bei der Prüfstelle nach, bei der du den DTZ gemacht hast."),
-            ("Wie melde ich mich zum DTZ an?", "Im Integrationskurs meldet dich dein Kursträger an. Die Anmeldung läuft bis 21 Tage vor dem Termin; Prüfungen gibt es alle zwei Wochen an einem Freitag und einem Samstag."),
+            ("Wie melde ich mich zum DTZ an?", "Im Integrationskurs meldet dich dein Kursträger an. Die Anmeldung läuft bis 21 Tage vor dem Termin; Prüfungen gibt es in der Regel alle zwei Wochen, meist an einem Freitag und einem Samstag."),
         ],
         "lid": [
             ("Wie viele Fragen hat der Test „Leben in Deutschland“?", "Der Test hat 33 Fragen mit je vier Antworten, von denen eine richtig ist. 30 Fragen gelten für ganz Deutschland, 3 betreffen dein Bundesland."),

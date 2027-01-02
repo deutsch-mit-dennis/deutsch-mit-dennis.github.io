@@ -4,7 +4,7 @@
    Where nothing could be verified the page says "Bitte beim Prüfungszentrum fragen" – never guess.
    To update: check the source again, change the text, then set STAND. */
 (() => {
-  const STAND = "11.11.2026";
+  const STAND = "02.01.2027";
   const S = {
     bamfTrs15: [
       "BAMF – Trägerrundschreiben Berufssprachkurse 15/26 (27.07.2026)",
@@ -143,7 +143,7 @@
       "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Berufsbezsprachf-ESF-BAMF/BSK-Konzepte/b2-modelltest-bsk.pdf?__blob=publicationFile&v=10",
     ],
     bamfDtbDurch: [
-      "BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab Juni 2024 (PDF)",
+      "BAMF – Durchführungshinweise zu den Deutsch-Tests für den Beruf, gültig ab April 2026 (PDF)",
       "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Berufsbezsprachf-ESF-BAMF/BSK-DTB-Zulassungsverfahren/durchfuehrungshinweise-dtb.pdf?__blob=publicationFile&v=3",
     ],
   };
@@ -210,17 +210,16 @@
             "Früher reichte für B1: Sprechen B1 und ein schriftlicher Teil B1. Der dritte Teil war egal.",
             "Jetzt muss auch der dritte Teil mindestens A2 sein. Ein leeres Blatt beim Schreiben reicht also nicht mehr.",
             "Die Änderung steht in der Integrationskurstestverordnung (§ 10 Abs. 1 IntTestV). Sie wurde am 20. Oktober 2026 im Bundesgesetzblatt veröffentlicht.",
-            "Auf der BAMF-Seite „Abschlussprüfung“ stand am 25.12.2026 noch die alte Regel. Es gilt der Text der Verordnung.",
+            "Auf der BAMF-Seite „Abschlussprüfung“ stand am 02.01.2027 noch die alte Regel. Es gilt der Text der Verordnung.",
           ],
           src: ["intTestV", "bgblDtz", "gastFaq", "bamfAbschluss"],
-          stand: "25.12.2026",
           note: "Das Startdatum steht in Artikel 2 der Änderungsverordnung (BGBl. 2026 I Nr. 306).",
         },
         {
           h: "Anmeldung und Termine",
           list: [
             "Im Integrationskurs meldet dich dein Kursträger an.",
-            "Prüfungen gibt es alle zwei Wochen, an einem Freitag und an einem Samstag.",
+            "Prüfungen gibt es in der Regel alle zwei Wochen, meist an einem Freitag und an einem Samstag.",
             "Anmeldung: bis 21 Tage vor dem Termin.",
           ],
           src: ["gastDtz", "gastFaq"],
@@ -234,7 +233,6 @@
             "Du kannst den DTZ beliebig oft wiederholen, aber immer komplett: schriftlich und mündlich. Alte Teilergebnisse zählen nicht.",
           ],
           src: ["intV17", "gastFaq"],
-          stand: "25.11.2026",
         },
         {
           h: "Am Prüfungstag",
@@ -245,7 +243,6 @@
             "Nicht erlaubt: Bleistifte, Wörterbücher, Handys und andere elektronische Geräte.",
           ],
           src: ["uebDtz"],
-          stand: "25.12.2026",
         },
         {
           h: "Wofür brauchst du das Zertifikat?",
@@ -256,7 +253,6 @@
             "Mit dem DTZ kannst du auch A2 nachweisen.",
           ],
           src: ["bamfNachweis", "bamfAbschluss", "bamfEinb"],
-          stand: "22.11.2026",
           legal: true,
         },
         // new blocks go to the end: answers.json refers to blocks by index
@@ -269,7 +265,6 @@
             "Du zweifelst an deinem Ergebnis? Frag zuerst deine Prüfstelle. Ein Einspruch muss spätestens drei Monate nach der Bekanntgabe deines Ergebnisses vorliegen.",
           ],
           src: ["gastFaq"],
-          stand: "25.11.2026",
         },
         {
           h: "Wie muss der Brief aussehen?",
@@ -278,7 +273,6 @@
             "Betreff, Datum, Ort und Adresse darfst du schreiben, du musst aber nicht. Dafür gibt es keine Extrapunkte und keinen Abzug. Ob Brief oder E-Mail, spielt für die Bewertung keine Rolle.",
           ],
           src: ["gastFaq"],
-          stand: "25.12.2026",
         },
         {
           h: "DTZ mit Krankheit oder Behinderung",
@@ -288,7 +282,6 @@
             "Du brauchst ein ärztliches Attest auf Deutsch oder Englisch. Es darf nicht älter als zwei Jahre sein. Bei Blindheit und Gehörlosigkeit reicht der Schwerbehindertenausweis.",
           ],
           src: ["gastFaq"],
-          stand: "25.12.2026",
         },
       ],
     },
@@ -336,19 +329,17 @@
             "Weniger als 17 richtige Antworten im Einbürgerungstest? Dann kannst du den Test wiederholen. Wartezeit: " + ASK,
           ],
           src: ["bamfEinb", "bamfAbschluss", "intV17"],
-          stand: "25.11.2026",
         },
         {
           h: "Am Prüfungstag",
           list: [
             "Bring einen gültigen Ausweis mit Foto mit. Er liegt gut sichtbar auf deinem Tisch.",
             // the evaluation date below ages: read it again on the BAMF page at every fact check, or take the sentence out
-            "Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Auf seiner Seite „Abschlussprüfung“ steht aber, bis zu welchem Prüfungsdatum es die Tests gerade auswertet. Am 25.12.2026 waren das Tests bis zum 27.10.2026. Das sind etwa acht Wochen Abstand.",
+            "Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Auf seiner Seite „Abschlussprüfung“ steht aber, bis zu welchem Prüfungsdatum es die Tests gerade auswertet. Am 02.01.2027 waren das Tests bis zum 27.10.2026. Das sind gut neun Wochen Abstand.",
             "Schalte dein Handy vor dem Test aus und gib es der Prüfungsaufsicht, genauso Smartwatch und Tablet. Auf dem Tisch dürfen nur dein Ausweis, der Fragebogen und dein Kugelschreiber (blau oder schwarz) liegen. Eigene Notizen sind verboten.",
             "Findet die Aufsicht während des Tests verbotene Hilfsmittel bei dir, wirst du sofort ausgeschlossen.",
           ],
           src: ["bamfLidInfo", "bamfAbschluss"],
-          stand: "25.12.2026",
         },
         {
           h: "Wofür brauchst du das Ergebnis?",
@@ -358,7 +349,6 @@
             "Hast du im Test „Leben in Deutschland“ im Integrationskurs mindestens 17 Punkte, brauchst du für die Einbürgerung keinen extra Einbürgerungstest. Mit 15 oder 16 Punkten musst du ihn noch machen.",
           ],
           src: ["bamfAbschluss", "bamfEinb"],
-          stand: "22.11.2026",
           legal: true,
         },
         {
@@ -371,7 +361,6 @@
             "Die Einbürgerung selbst kostet 255 Euro pro Person. Für minderjährige Kinder, die zusammen mit ihren Eltern eingebürgert werden und keine eigenen Einkünfte haben, sind es 51 Euro.",
           ],
           src: ["bamfEinb", "stag10", "stag38"],
-          stand: "25.12.2026",
           legal: true,
         },
         {
@@ -382,7 +371,6 @@
             "Es gibt noch weitere Voraussetzungen. Ob du sie erfüllst, prüft deine Einbürgerungsbehörde.",
           ],
           src: ["stag10", "stag9", "bamfEinb"],
-          stand: "25.12.2026",
           legal: true,
         },
       ],
@@ -393,7 +381,7 @@
       tag: "telc · B1 allgemein",
       g: "sky",
       sim: "telc-b1",
-      lead: "Eine allgemeine Deutschprüfung auf dem Niveau B1. Du kannst sie ohne Kurs machen.",
+      lead: "Eine allgemeine Deutschprüfung auf dem Niveau B1. Ein Kurs ist in der Regel keine Pflicht. Frag bitte beim Prüfungszentrum.",
       parts: [
         [
           "Leseverstehen und Sprachbausteine",
@@ -433,7 +421,7 @@
         {
           h: "So wird der Brief bewertet",
           list: [
-            "Drei Kriterien: Berücksichtigung der Leitpunkte, kommunikative Gestaltung, formale Richtigkeit.",
+            "Drei Kriterien: Aufgabenbewältigung, kommunikative Gestaltung, formale Richtigkeit.",
           ],
           src: ["telcB1Ueb"],
         },
@@ -456,7 +444,6 @@
             "Zertifikat verloren? Du kannst direkt bei telc ein Duplikat beantragen, bis zu zehn Jahre nach der Ausstellung. Das kostet 40 Euro.",
           ],
           src: ["telcReg"],
-          stand: "25.12.2026",
         },
         {
           h: "Am Prüfungstag",
@@ -470,7 +457,6 @@
             "Das Gesetz verlangt für die Einbürgerung die Anforderungen einer Sprachprüfung auf dem Niveau B1. Das BAMF hat eine Übersicht anerkannter B1-Sprachnachweise für den Integrationskurs (Link unten). Ob dein Zertifikat reicht: Bitte frag vorher bei deiner Behörde.",
           ],
           src: ["bamfNachweis", "stag10"],
-          stand: "25.11.2026",
           legal: true,
         },
       ],
@@ -481,7 +467,7 @@
       tag: "telc · B2 allgemein",
       g: "sky",
       sim: "telc-b2",
-      lead: "Eine allgemeine Deutschprüfung auf dem Niveau B2. Du kannst sie ohne Kurs machen.",
+      lead: "Eine allgemeine Deutschprüfung auf dem Niveau B2. Ein Kurs ist in der Regel keine Pflicht. Frag bitte beim Prüfungszentrum.",
       parts: [
         [
           "Leseverstehen und Sprachbausteine",
@@ -516,7 +502,7 @@
             "Insgesamt gibt es 300 Punkte.",
             "Du brauchst 60 % in der schriftlichen Prüfung (135 von 225 Punkten) und 60 % in der mündlichen Prüfung (45 von 75 Punkten).",
           ],
-          src: ["telcB2Hb"],
+          src: ["uebTelcB2"],
         },
         {
           h: "So wird das Sprechen bewertet",
@@ -544,7 +530,6 @@
             "Zertifikat verloren? Du kannst direkt bei telc ein Duplikat beantragen, bis zu zehn Jahre nach der Ausstellung. Das kostet 40 Euro.",
           ],
           src: ["telcReg"],
-          stand: "25.12.2026",
         },
         {
           h: "Am Prüfungstag",
@@ -620,7 +605,6 @@
             "Dazu brauchst du in mindestens drei der vier Teile mindestens 36 von 60 Punkten. Im Übungstest von telc und BAMF steht: „ein Ergebnis über 60 Prozent … (36 Punkte)“. Ob genau 36 reichen, ist dort nicht eindeutig. Frag im Zweifel deine Prüfungsstelle. Ein schwächerer Teil ist möglich, wenn er mindestens 24 Punkte (40 %) hat.",
           ],
           src: ["bamfDtbB1", "uebDtbB1"],
-          stand: "25.11.2026",
         },
         {
           h: "Kosten und Wiederholung",
@@ -630,7 +614,6 @@
             "Nicht bestanden? Dann kannst du die Prüfung einmal wiederholen. Wann: Bitte frag deinen Kursträger.",
           ],
           src: ["deufv15", "bamfDtbDurch"],
-          stand: "25.11.2026",
         },
         {
           h: "Am Prüfungstag",
@@ -726,7 +709,6 @@
             "Nicht bestanden? Dann kannst du die Prüfung einmal wiederholen. Es gibt einen Kurs zur Prüfungsvorbereitung für Wiederholende. Bitte frag deinen Kursträger.",
           ],
           src: ["deufv15", "bamfDtbDurch"],
-          stand: "25.11.2026",
         },
         {
           h: "Am Prüfungstag",
