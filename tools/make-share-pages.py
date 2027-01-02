@@ -632,14 +632,14 @@ EXTRA['spiele'] = (EXTRA.get('spiele', '') + '\n<h2>Spiele mit Geschichte</h2>\n
     for c in CAT_TXT if any(g['cat'] == c for g in GAMES)))
 EXTRA_LD['spiele'] = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Lernspiele Deutsch', 'itemListElement': [
     {'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/spiele/{g["id"]}/', 'name': g['title']} for i, g in enumerate(GAMES)]}]
-# test "Leben in Deutschland" / Einbürgerungstest: facts from pruefung-fakten.js (sources: BAMF, Stand 11.11.2026)
+# test "Leben in Deutschland" / Einbürgerungstest: facts from pruefung-fakten.js (sources: BAMF, Stand 02.01.2027)
 EXTRA['lid'] = (EXTRA.get('lid', '') + '''
 <h2>Einbürgerungstest und „Leben in Deutschland“: Was ist der Unterschied?</h2>
 <p>Der Test „Leben in Deutschland“ ist der Abschlusstest im Orientierungskurs. Für die Einbürgerung macht man den Einbürgerungstest. Beide Tests sind gleich aufgebaut und nutzen denselben öffentlichen Fragenkatalog: 300 Fragen für ganz Deutschland und 10 Fragen für jedes Bundesland.</p>
 <ul><li>33 Fragen, 60 Minuten, zu jeder Frage 4 Antworten – eine ist richtig.</li>
 <li>30 Fragen sind für ganz Deutschland, 3 Fragen zu deinem Bundesland.</li>
 <li>Orientierungskurs: bestanden mit mindestens 15 richtigen Antworten. Einbürgerungstest: bestanden mit mindestens 17 richtigen Antworten.</li></ul>
-<p>Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · Stand: 11.11.2026, Quelle: Bundesamt für Migration und Flüchtlinge (BAMF). Mehr: <a href="/pruefungsinfo/lid/">Aufbau, Anmeldung und Kosten</a>.</p>
+<p>Von <a href="/ueber-mich/">Dennis Prudnikau</a>, DaZ-Lehrer und Prüfer · Stand: 02.01.2027, Quelle: Bundesamt für Migration und Flüchtlinge (BAMF). Mehr: <a href="/pruefungsinfo/lid/">Aufbau, Anmeldung und Kosten</a>.</p>
 <p>Üben: <a href="/simulation/lid/">Test mit 33 Fragen simulieren</a> · <a href="/spiele/lid-pruefung/">LiD-Quizshow</a> · <a href="/spiele/lid-staat/">Wer macht was im Staat?</a> · <a href="/spiele/lid-zeitstrahl/">Zeitstrahl Deutschland</a>.</p>
 <p>Die Fragen stammen aus dem öffentlichen Fragenkatalog des BAMF. Diese Website ist nicht vom BAMF.</p>
 ''') + answer_html('lid')
@@ -1007,7 +1007,7 @@ urls.append(stub('simulation/lid', 'Einbürgerungstest online üben: 33 Fragen m
 <h2>So läuft die Simulation</h2>
 <ul><li>33 Fragen wie im echten Test: 30 Fragen für ganz Deutschland und 3 Fragen zu deinem Bundesland.</li>
 <li>60 Minuten Zeit, zu jeder Frage 4 Antworten – eine ist richtig.</li>
-<li>Am Ende siehst du dein Ergebnis und alle Lösungen. Bestanden: Orientierungskurs ab 15 richtigen Antworten, Einbürgerungstest ab 17 richtigen Antworten (Stand: 11.11.2026, Quelle: BAMF).</li></ul>
+<li>Am Ende siehst du dein Ergebnis und alle Lösungen. Bestanden: Orientierungskurs ab 15 richtigen Antworten, Einbürgerungstest ab 17 richtigen Antworten (Stand: 02.01.2027, Quelle: BAMF).</li></ul>
 <p><a href="/#simulation/lid">▶ Simulation starten</a> · <a href="/lid/">Alle 310 Fragen nach Themen üben</a> · <a href="/pruefungsinfo/lid/">Infos zum Test</a></p>
 <p>Die Fragen stammen aus dem öffentlichen Fragenkatalog des BAMF. Diese Website ist nicht vom BAMF.</p>
 ''' + LANDS + answer_html('lid'), [{'@context': 'https://schema.org', '@type': 'LearningResource', 'name': 'Testsimulation Einbürgerungstest / Leben in Deutschland',

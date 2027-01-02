@@ -643,7 +643,7 @@ body = (
     )
     + "</ul>"
 )
-# visible FAQ + FAQPage (same text). Facts only from pruefung-fakten.js (block "lid", sources BAMF, Stand 11.11.2026)
+# visible FAQ + FAQPage (same text). Facts only from pruefung-fakten.js (block "lid", sources BAMF, Stand 02.01.2027)
 LID_FAQ = [
     ("Wie viele Fragen hat der Fragenkatalog?",
      "Der Gesamtfragenkatalog hat 300 allgemeine Fragen für ganz Deutschland und 10 Fragen für jedes Bundesland. Alle Fragen sind öffentlich."),
@@ -657,7 +657,7 @@ LID_FAQ = [
 body += (
     "<h2>Häufige Fragen zum Fragenkatalog</h2>"
     + "".join(f"<h3>{e(q_)}</h3><p>{e(a_)}</p>" for q_, a_ in LID_FAQ)
-    + '<p class="small">Stand: 11.11.2026, Quelle: Bundesamt für Migration und Flüchtlinge (BAMF). Mehr: <a href="/pruefungsinfo/lid/">Aufbau, Anmeldung und Kosten</a>.</p>'
+    + '<p class="small">Stand: 02.01.2027, Quelle: Bundesamt für Migration und Flüchtlinge (BAMF). Mehr: <a href="/pruefungsinfo/lid/">Aufbau, Anmeldung und Kosten</a>.</p>'
     + answer_html("lid")
     + quelle
 )
