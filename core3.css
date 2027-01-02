@@ -272,6 +272,7 @@ li.sc-sp .sc-cat{background:#FDE3DC;color:#A3281E}li.sc-gr .sc-cat{background:#D
 .dm-head-art>.dm-3d{margin-top:52px}
 main .dm-head h1 .dm-secshare{position:absolute;top:0;right:0;margin:0;padding:0;width:44px;height:44px}
 main .dm-head h1 .dm-secshare::after{content:none}
+main .dm-head h1 .dm-secshare::before{inset:0}
 .dm-stage .dm-stage-art{min-height:120px}.dm-stage .dm-stage-art .dm-3d{width:84px}.dm-stage .dm-stage-disc{width:130px}
 .dm-head-art .dm-lead{font-size:17px}
 }
@@ -1187,10 +1188,11 @@ main[aria-busy="true"]::before{content:"";position:fixed;top:0;left:0;z-index:99
 @keyframes dm-load{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){main[aria-busy="true"]::before{animation:none;width:100%}}
 /* Share button at the end of every section title (share.js sectionButton): pill with icon + "Teilen", 44 px tap target */
-main h1 .dm-secshare{display:inline-flex;align-items:center;justify-content:center;gap:5px;vertical-align:middle;height:36px;min-width:44px;margin:-4px 0 0 10px;padding:0 12px;border:1.5px solid var(--dm-line,#d9dde3);border-radius:999px;background:var(--dm-surface,#fff);color:var(--dm-tinte,#2f5bd3);-webkit-text-fill-color:currentColor;font:700 15px/1 var(--dm-font,system-ui,sans-serif);letter-spacing:0;text-transform:none;text-shadow:none;cursor:pointer;position:relative;white-space:nowrap;animation:none;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+main h1 .dm-secshare{display:inline-flex;align-items:center;justify-content:center;gap:5px;vertical-align:middle;height:44px;min-width:44px;margin:-3px 0 -5px 10px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--dm-tinte,#2f5bd3);-webkit-text-fill-color:currentColor;font:700 15px/1 var(--dm-font,system-ui,sans-serif);letter-spacing:0;text-transform:none;text-shadow:none;cursor:pointer;position:relative;white-space:nowrap;animation:none;box-shadow:none;isolation:isolate}
 main h1 .dm-secshare::after{content:"Teilen"}
-main h1 .dm-secshare::before{content:"";position:absolute;inset:-5px -2px}  /* invisible tap area: 46 px high */
-main h1 .dm-secshare:hover{background:var(--dm-tinte-soft,#eef2ff)}
+main h1 .dm-secshare::before{content:"";position:absolute;z-index:-1;inset:7px 0;border:1.5px solid var(--dm-line,#d9dde3);border-radius:999px;background:var(--dm-surface,#fff);box-shadow:0 1px 2px rgba(0,0,0,.06)}  /* visible pill: 30 px high, clear of the line above */
+main h1 .dm-secshare:hover{background:none}
+main h1 .dm-secshare:hover::before{background:var(--dm-tinte-soft,#eef2ff)}
 main h1 .dm-secshare:focus-visible{outline:3px solid var(--dm-marker,#ffb400);outline-offset:2px}
 main h1 .dm-secshare svg{flex:none}
 @media (max-width:360px){main h1 .dm-secshare{padding:0 10px;margin-left:8px}}
