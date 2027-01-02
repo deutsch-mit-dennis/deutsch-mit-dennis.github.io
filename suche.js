@@ -16,10 +16,12 @@
   const KIND = { kurs: '🧭 Kurs', lektion: '📘 Lektion', grammatik: '🧩 Grammatik', hoeren: '🎧 Hören', lesen: '📖 Lesen', ueben: '✍️ Üben', spiele: '🎮 Spiel', lieder: '🎵 Lied', simulation: '📝 Probeprüfung', pruefung: '📝 Prüfung', lid: '🇩🇪 Leben in Deutschland', material: '📄 PDF', antworten: '💬 Antwort', brief: '✉️ Musterbrief', wort: '🗂️ Wörter' };
   /* words people type for a kind of page ("dativ pdf", "Arbeitsblatt Artikel"): they count although they are not in the title */
   const ALSO = { material: 'pdf arbeitsblatt arbeitsblaetter material uebungsblatt ausdrucken', lieder: 'lied lieder song musik', spiele: 'spiel spiele', simulation: 'probepruefung modelltest pruefung', pruefung: 'pruefung', grammatik: 'grammatik', brief: 'brief briefe schreiben', hoeren: 'hoeren hoertext', lesen: 'lesen lesetext', lektion: 'lektion' };
+  /* punctuation around a word does not count: 'Kündigung, schreiben' */
+  const trim = t => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
   /* second try without dots: 'Prufung' finds 'Prüfung' */
   const search = q => { const r = find(q, norm, 'nt', 'nd', 'nw', 'nf'); return r.p.length || r.w.length ? r : find(q, plain, 'pt', 'pd', 'pw', 'pf'); };
   function find(q, nrm, T, D, W, F) {
-    const parts = nrm(q).split(/\s+/).filter(Boolean), one = parts.join(' ');
+    const parts = nrm(q).split(/\s+/).map(trim).filter(Boolean), one = parts.join(' ');
     if (!parts.length) return { p: [], w: [] };
     const bare = one.replace(/^(der|die|das|sich) /, '');
     const ws = e => e[W] === bare ? 5 : e[W].startsWith(bare) ? 3 : e[F].includes(' ' + bare + ' ') ? 2 : bare.length > 3 && e[W].includes(bare) ? 1 : 0;
@@ -79,7 +81,7 @@
      A rare word ("Kündigung") counts more than a frequent one ("schreiben"); filler words are left out. */
   const FILL = new Set('der die das den dem des ein eine einen einem einer und oder mit ohne fuer von vom zum zur bei auf aus im in an am ich du er sie es wir ihr mein meine dein deine wie was wer wo wann ist sind hat haben kann man nicht auch ueber nach'.split(' '));
   function partial(q) {
-    const words = [...new Set(q.split(/\s+/).filter(t => t.length > 2 && !FILL.has(norm(t))))];
+    const words = [...new Map(q.split(/\s+/).map(trim).filter(t => t.length > 2 && !FILL.has(norm(t))).map(t => [norm(t), t])).values()];
     if (q.trim().split(/\s+/).length < 2) return { p: [], w: [], words: [] };
     const score = new Map(), w = [], hit = [];
     words.map(t => [t, search(t)]).filter(([, r]) => r.p.length || r.w.length).sort(([, a], [, b]) => (a.p.length || 1e4) - (b.p.length || 1e4)).forEach(([t, r]) => {
@@ -111,7 +113,7 @@
       box.innerHTML = part + (r.w.length ? `<section aria-label="Wörter"><h2 class="lh-sh">Wörter</h2><ul class="lh-list">${r.w.map(w => `<li><div><b lang="de">${x(w.w)}</b>${w.f ? `<small lang="de">${x(w.f)}</small>` : ''}<span lang="de">${x(w.b)}</span></div><button type="button" class="lh-say" data-s="${x(w.w.replace(/ \(.*/, ''))}" aria-label="Vorlesen: ${x(w.w)}"><span aria-hidden="true">🔊</span></button>${window.DMWoerter ? DMWoerter.star(w) : ''}</li>`).join('')}</ul></section>` : '')
         + (r.p.length ? `<h2 class="lh-sh">${r.p.length} ${r.p.length === 1 ? 'Seite' : 'Seiten'}</h2><ul class="su-list">${r.p.slice(0, more).map(e => `<li><a href="${x(e.u)}"${/\.pdf$/.test(e.u) ? ' target="_blank" rel="noopener"' : ''}><small>${KIND[e.k] || 'Seite'}</small><b>${x(e.t)}</b><span>${x(e.d)}</span></a></li>`).join('')}</ul>${r.p.length > more ? '<p class="dm-actions"><button type="button" class="dm-btn dm-btn-quiet" id="su-more">Mehr anzeigen</button></p>' : ''}` : '')
         || `<div class="dm-empty">${dym ? `<p>Nichts gefunden.</p><p>Meintest du <button type="button" class="dm-btn dm-btn-quiet" id="su-dym" lang="de">${x(dym)}</button>?</p>` : '<p><span>Dazu gibt es hier noch nichts.</span> <span>Probier ein kürzeres deutsches Wort.</span></p>'}<p class="dm-actions"><a class="dm-btn dm-btn-quiet" href="#erste-schritte">Bildkarten</a> <a class="dm-btn dm-btn-quiet" href="#kurs">Mein Kurs</a></p></div>`;
-      $('#su-st').textContent = r.w.length || r.p.length ? (part ? 'Keine Seite passt zu allen Wörtern. ' : '') + [r.w.length && pl(r.w.length, 'Wort', 'Wörter'), r.p.length && pl(r.p.length, 'Seite', 'Seiten')].filter(Boolean).join(', ') + ' gefunden' : 'Nichts gefunden' + (dym ? `. Meintest du ${dym}?` : '');
+      $('#su-st').textContent = r.w.length || r.p.length ? (part ? 'Keine Seite passt zu allen Wörtern. ' : '') + [r.w.length && pl(r.w.length, 'Wort', 'Wörter'), r.p.length && pl(r.p.length, 'Seite', 'Seiten')].filter(Boolean).join(', ') + ' gefunden' + (dym ? `. Meintest du ${dym}?` : '') : 'Nichts gefunden' + (dym ? `. Meintest du ${dym}?` : '');
       box.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => DM.speak(b.dataset.s); });
       const d = $('#su-dym');
       if (d) d.onclick = () => { inp.value = dym; set(); };

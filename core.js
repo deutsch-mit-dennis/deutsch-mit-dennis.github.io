@@ -5860,7 +5860,7 @@ window.DMLazy = (() => {
     "verbliste.js?v=20261222k"
   ],
   "suche": [
-    "suche.js?v=20270102b"
+    "suche.js?v=20270102c"
   ],
   "vdata": [
     "vocab-data.js?v=20261225a",
