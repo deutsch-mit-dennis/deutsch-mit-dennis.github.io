@@ -1,0 +1,194 @@
+{
+ "H01": {
+  "file": "H01.mp3",
+  "seconds": 32.9,
+  "bytes": 263775,
+  "title": "Falsch verbunden"
+ },
+ "H02": {
+  "file": "H02.mp3",
+  "seconds": 36.6,
+  "bytes": 293032,
+  "title": "Einen Arzttermin machen"
+ },
+ "H03": {
+  "file": "H03.mp3",
+  "seconds": 43.2,
+  "bytes": 345904,
+  "title": "Einen Termin verschieben"
+ },
+ "H04": {
+  "file": "H04.mp3",
+  "seconds": 43.9,
+  "bytes": 351546,
+  "title": "Auf die Mailbox sprechen"
+ },
+ "H05": {
+  "file": "H05.mp3",
+  "seconds": 47.9,
+  "bytes": 383102,
+  "title": "Das Kind in der Kita krankmelden"
+ },
+ "H06": {
+  "file": "H06.mp3",
+  "seconds": 41.9,
+  "bytes": 335246,
+  "title": "Sich bei der Arbeit krankmelden"
+ },
+ "H07": {
+  "file": "H07.mp3",
+  "seconds": 45.9,
+  "bytes": 367429,
+  "title": "Wo ist mein Paket?"
+ },
+ "H08": {
+  "file": "H08.mp3",
+  "seconds": 53.0,
+  "bytes": 423853,
+  "title": "Eine Wohnung besichtigen"
+ },
+ "H09": {
+  "file": "H09.mp3",
+  "seconds": 59.0,
+  "bytes": 471918,
+  "title": "Die Heizung ist kaputt"
+ },
+ "H10": {
+  "file": "H10.mp3",
+  "seconds": 67.8,
+  "bytes": 542763,
+  "title": "Beim Bürgeramt anrufen"
+ },
+ "H11": {
+  "file": "H11.mp3",
+  "seconds": 71.0,
+  "bytes": 568676,
+  "title": "Die Hotline: Internet geht nicht"
+ },
+ "H12": {
+  "file": "H12.mp3",
+  "seconds": 68.6,
+  "bytes": 549032,
+  "title": "Nach einer Arbeitsstelle fragen"
+ },
+ "H13": {
+  "file": "H13.mp3",
+  "seconds": 70.3,
+  "bytes": 562407,
+  "title": "Ein Anruf kommt: Einladung zum Gespräch"
+ },
+ "H14": {
+  "file": "H14.mp3",
+  "seconds": 43.6,
+  "bytes": 348829,
+  "title": "Nein sagen: ein Werbeanruf"
+ },
+ "H15": {
+  "file": "H15.mp3",
+  "seconds": 78.0,
+  "bytes": 624474,
+  "title": "Reklamation: Der Schrank ist kaputt"
+ },
+ "H16": {
+  "file": "H16.mp3",
+  "seconds": 67.8,
+  "bytes": 542763,
+  "title": "Hörtraining Zahlen"
+ },
+ "H17": {
+  "file": "H17.mp3",
+  "seconds": 49.5,
+  "bytes": 396477,
+  "title": "Hörtraining Namen"
+ },
+ "S01": {
+  "file": "S01.mp3",
+  "seconds": 53.8,
+  "bytes": 430749,
+  "title": "Falsch verbunden"
+ },
+ "S02": {
+  "file": "S02.mp3",
+  "seconds": 60.1,
+  "bytes": 481114,
+  "title": "Einen Arzttermin machen"
+ },
+ "S03": {
+  "file": "S03.mp3",
+  "seconds": 72.7,
+  "bytes": 581842,
+  "title": "Einen Termin verschieben"
+ },
+ "S04": {
+  "file": "S04.mp3",
+  "seconds": 71.2,
+  "bytes": 569930,
+  "title": "Auf die Mailbox sprechen"
+ },
+ "S05": {
+  "file": "S05.mp3",
+  "seconds": 72.5,
+  "bytes": 580588,
+  "title": "Das Kind in der Kita krankmelden"
+ },
+ "S06": {
+  "file": "S06.mp3",
+  "seconds": 67.7,
+  "bytes": 541927,
+  "title": "Sich bei der Arbeit krankmelden"
+ },
+ "S07": {
+  "file": "S07.mp3",
+  "seconds": 76.2,
+  "bytes": 609427,
+  "title": "Wo ist mein Paket?"
+ },
+ "S08": {
+  "file": "S08.mp3",
+  "seconds": 85.7,
+  "bytes": 685705,
+  "title": "Eine Wohnung besichtigen"
+ },
+ "S09": {
+  "file": "S09.mp3",
+  "seconds": 95.1,
+  "bytes": 760937,
+  "title": "Die Heizung ist kaputt"
+ },
+ "S10": {
+  "file": "S10.mp3",
+  "seconds": 104.9,
+  "bytes": 839305,
+  "title": "Beim Bürgeramt anrufen"
+ },
+ "S11": {
+  "file": "S11.mp3",
+  "seconds": 101.2,
+  "bytes": 810256,
+  "title": "Die Hotline: Internet geht nicht"
+ },
+ "S12": {
+  "file": "S12.mp3",
+  "seconds": 100.4,
+  "bytes": 803360,
+  "title": "Nach einer Arbeitsstelle fragen"
+ },
+ "S13": {
+  "file": "S13.mp3",
+  "seconds": 110.2,
+  "bytes": 881518,
+  "title": "Ein Anruf kommt: Einladung zum Gespräch"
+ },
+ "S14": {
+  "file": "S14.mp3",
+  "seconds": 73.7,
+  "bytes": 590201,
+  "title": "Nein sagen: ein Werbeanruf"
+ },
+ "S15": {
+  "file": "S15.mp3",
+  "seconds": 119.8,
+  "bytes": 959050,
+  "title": "Reklamation: Der Schrank ist kaputt"
+ }
+}
