@@ -1,115 +1,366 @@
 {
  "hinweis": "Zusammengefasste Besucherzahlen (Cloudflare Web Analytics, ohne Cookies). Automatisch erzeugt.",
- "stand": "2027-01-01T12:30:41.706Z",
- "tag": "2026-12-31",
+ "stand": "2027-01-02T11:16:44.167Z",
+ "tag": "2027-01-01",
  "gestern": {
-  "besuche": 0,
-  "seitenaufrufe": 0
+  "besuche": 339,
+  "seitenaufrufe": 1113
  },
  "letzte7Tage": {
-  "besuche": 2842,
-  "seitenaufrufe": 10250
+  "besuche": 2955,
+  "seitenaufrufe": 9817
  },
  "herkunft": [
   {
    "name": "deutsch-mit-dennis.de",
    "besuche": 0,
-   "aufrufe": 7408
+   "aufrufe": 6862
   },
   {
    "name": "(direkt)",
-   "besuche": 2291,
-   "aufrufe": 2291
+   "besuche": 2386,
+   "aufrufe": 2386
   },
   {
    "name": "www.bing.com",
-   "besuche": 182,
-   "aufrufe": 182
+   "besuche": 201,
+   "aufrufe": 201
   },
   {
    "name": "www.google.com",
-   "besuche": 162,
-   "aufrufe": 162
+   "besuche": 157,
+   "aufrufe": 157
   },
   {
    "name": "chatgpt.com",
-   "besuche": 128,
-   "aufrufe": 128
+   "besuche": 123,
+   "aufrufe": 123
   },
   {
    "name": "de.search.yahoo.com",
-   "besuche": 18,
-   "aufrufe": 18
+   "besuche": 17,
+   "aufrufe": 17
+  },
+  {
+   "name": "duckduckgo.com",
+   "besuche": 12,
+   "aufrufe": 12
   },
   {
    "name": "com.google.android.gm",
    "besuche": 9,
    "aufrufe": 9
-  },
-  {
-   "name": "duckduckgo.com",
-   "besuche": 8,
-   "aufrufe": 8
   }
  ],
  "laender": [
   {
    "name": "DE",
-   "besuche": 1056,
-   "aufrufe": 5413
-  },
-  {
-   "name": "MA",
-   "besuche": 146,
-   "aufrufe": 850
-  },
-  {
-   "name": "IT",
-   "besuche": 199,
-   "aufrufe": 601
-  },
-  {
-   "name": "CN",
-   "besuche": 444,
-   "aufrufe": 467
+   "besuche": 1040,
+   "aufrufe": 4982
   },
   {
    "name": "CH",
-   "besuche": 222,
-   "aufrufe": 462
+   "besuche": 318,
+   "aufrufe": 828
+  },
+  {
+   "name": "MA",
+   "besuche": 160,
+   "aufrufe": 800
+  },
+  {
+   "name": "IT",
+   "besuche": 165,
+   "aufrufe": 549
+  },
+  {
+   "name": "CN",
+   "besuche": 450,
+   "aufrufe": 474
   },
   {
    "name": "EG",
-   "besuche": 42,
-   "aufrufe": 377
+   "besuche": 48,
+   "aufrufe": 313
   },
   {
    "name": "ES",
-   "besuche": 30,
-   "aufrufe": 234
+   "besuche": 29,
+   "aufrufe": 209
   },
   {
    "name": "TR",
-   "besuche": 67,
-   "aufrufe": 223
+   "besuche": 68,
+   "aufrufe": 199
   }
  ],
- "geraete": [],
+ "geraete": [
+  {
+   "name": "desktop",
+   "besuche": 1790,
+   "aufrufe": 5136
+  },
+  {
+   "name": "mobile",
+   "besuche": 1143,
+   "aufrufe": 4404
+  },
+  {
+   "name": "tablet",
+   "besuche": 22,
+   "aufrufe": 277
+  }
+ ],
  "seiten": [
   {
    "name": "/",
-   "besuche": 1000,
-   "aufrufe": 8000
+   "besuche": 1599,
+   "aufrufe": 7953
   },
   {
    "name": "/index.html",
-   "besuche": 0,
-   "aufrufe": 1000
+   "besuche": 1,
+   "aufrufe": 182
   },
   {
-   "name": "/kurs/a2/",
-   "besuche": 1000,
-   "aufrufe": 1000
+   "name": "/material/",
+   "besuche": 101,
+   "aufrufe": 109
+  },
+  {
+   "name": "/material/a1/",
+   "besuche": 82,
+   "aufrufe": 100
+  },
+  {
+   "name": "/simulation/dtz/",
+   "besuche": 78,
+   "aufrufe": 82
+  },
+  {
+   "name": "/material/b1/",
+   "besuche": 73,
+   "aufrufe": 74
+  },
+  {
+   "name": "/niveau/a1/",
+   "besuche": 28,
+   "aufrufe": 55
+  },
+  {
+   "name": "/simulation/dtb-b2/",
+   "besuche": 37,
+   "aufrufe": 53
+  },
+  {
+   "name": "/hoeren-dtz/",
+   "besuche": 48,
+   "aufrufe": 48
+  },
+  {
+   "name": "/material/a2/",
+   "besuche": 35,
+   "aufrufe": 42
+  },
+  {
+   "name": "/simulation/dtb-b2-2/",
+   "besuche": 23,
+   "aufrufe": 38
+  },
+  {
+   "name": "/niveau/b1/",
+   "besuche": 18,
+   "aufrufe": 36
+  },
+  {
+   "name": "/material/b2/",
+   "besuche": 34,
+   "aufrufe": 34
+  },
+  {
+   "name": "/simulation/dtz-2/",
+   "besuche": 29,
+   "aufrufe": 30
+  },
+  {
+   "name": "/niveau/b2/",
+   "besuche": 20,
+   "aufrufe": 28
+  },
+  {
+   "name": "/lieder/a1-01-hallo/",
+   "besuche": 14,
+   "aufrufe": 25
+  },
+  {
+   "name": "/ueben/sprechen/b2/",
+   "besuche": 19,
+   "aufrufe": 25
+  },
+  {
+   "name": "/beruf-b2/",
+   "besuche": 22,
+   "aufrufe": 23
+  },
+  {
+   "name": "/simulation/dtb-b1/",
+   "besuche": 9,
+   "aufrufe": 19
+  },
+  {
+   "name": "/simulation/telc-b1/",
+   "besuche": 19,
+   "aufrufe": 19
+  },
+  {
+   "name": "/dtz-schreiben/",
+   "besuche": 4,
+   "aufrufe": 17
+  },
+  {
+   "name": "/niveau/a2/",
+   "besuche": 5,
+   "aufrufe": 15
+  },
+  {
+   "name": "/kurs/b2/",
+   "besuche": 11,
+   "aufrufe": 14
+  },
+  {
+   "name": "/simulation/dtb-b2-3/",
+   "besuche": 5,
+   "aufrufe": 14
+  },
+  {
+   "name": "/simulation/telc-b2/",
+   "besuche": 11,
+   "aufrufe": 13
+  },
+  {
+   "name": "/simulation/dtz-3/",
+   "besuche": 12,
+   "aufrufe": 13
+  },
+  {
+   "name": "/dtz-schreiben/termin-absagen/",
+   "besuche": 3,
+   "aufrufe": 12
+  },
+  {
+   "name": "/lektion/reklamation/",
+   "besuche": 3,
+   "aufrufe": 12
+  },
+  {
+   "name": "/lieder/a1-12-was-hast-du-heute-gemacht/",
+   "besuche": 12,
+   "aufrufe": 12
+  },
+  {
+   "name": "/datenschutz/",
+   "besuche": 9,
+   "aufrufe": 11
+  },
+  {
+   "name": "/niveau/a0/",
+   "besuche": 5,
+   "aufrufe": 11
+  },
+  {
+   "name": "/lektionen/",
+   "besuche": 11,
+   "aufrufe": 11
+  },
+  {
+   "name": "/simulation/dtb-b2-5/",
+   "besuche": 2,
+   "aufrufe": 10
+  },
+  {
+   "name": "/beruf-b2/bewerbung/",
+   "besuche": 3,
+   "aufrufe": 10
+  },
+  {
+   "name": "/vorbereitung/dtb-b2/",
+   "besuche": 9,
+   "aufrufe": 9
+  },
+  {
+   "name": "/kurs/",
+   "besuche": 9,
+   "aufrufe": 9
+  },
+  {
+   "name": "/dtz-schreiben/beschwerde/",
+   "besuche": 1,
+   "aufrufe": 8
+  },
+  {
+   "name": "/lektion/alltag/",
+   "besuche": 1,
+   "aufrufe": 8
+  },
+  {
+   "name": "/kurs/b1/",
+   "besuche": 1,
+   "aufrufe": 8
+  },
+  {
+   "name": "/grammatik/b2-zweiteilige-konnektoren/",
+   "besuche": 7,
+   "aufrufe": 7
+  },
+  {
+   "name": "/hoeren/a1/",
+   "besuche": 6,
+   "aufrufe": 7
+  },
+  {
+   "name": "/beruf-b2/ablauf/",
+   "besuche": 2,
+   "aufrufe": 7
+  },
+  {
+   "name": "/impressum/",
+   "besuche": 4,
+   "aufrufe": 7
+  },
+  {
+   "name": "/beruf-b2/team/",
+   "besuche": 7,
+   "aufrufe": 7
+  },
+  {
+   "name": "/grammatik/",
+   "besuche": 6,
+   "aufrufe": 6
+  },
+  {
+   "name": "/hoeren/telefonnotiz/",
+   "besuche": 6,
+   "aufrufe": 6
+  },
+  {
+   "name": "/lektion/einkaufen/",
+   "besuche": 4,
+   "aufrufe": 6
+  },
+  {
+   "name": "/einstufungstest/",
+   "besuche": 3,
+   "aufrufe": 6
+  },
+  {
+   "name": "/grammatik/a2-praeteritum-war-hatte/",
+   "besuche": 6,
+   "aufrufe": 6
+  },
+  {
+   "name": "/lektion/bewerbung-b2/",
+   "besuche": 0,
+   "aufrufe": 5
   }
  ],
  "verlauf": {
@@ -438,12 +689,12 @@
    "seitenaufrufe": 1539
   },
   "2026-12-27": {
-   "besuche": 504,
+   "besuche": 505,
    "seitenaufrufe": 1847
   },
   "2026-12-28": {
-   "besuche": 551,
-   "seitenaufrufe": 1417
+   "besuche": 552,
+   "seitenaufrufe": 1420
   },
   "2026-12-29": {
    "besuche": 488,
@@ -451,11 +702,15 @@
   },
   "2026-12-30": {
    "besuche": 359,
-   "seitenaufrufe": 1226
+   "seitenaufrufe": 1222
   },
   "2026-12-31": {
    "besuche": 334,
    "seitenaufrufe": 1170
+  },
+  "2027-01-01": {
+   "besuche": 339,
+   "seitenaufrufe": 1113
   }
  }
 }
