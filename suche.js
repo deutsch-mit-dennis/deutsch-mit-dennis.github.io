@@ -64,7 +64,7 @@
   };
   /* one corrected (or shorter) query that really has results, or '' */
   function suggest(q) {
-    const parts = q.split(/\s+/);
+    const parts = q.split(/\s+/).map(trim).filter(Boolean);
     for (let i = 0; i < parts.length; i++) {
       const t = plain(parts[i]);
       if (t.length < 4) continue;
