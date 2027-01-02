@@ -1636,7 +1636,7 @@
       "h1": "Was ist der Unterschied zwischen DTZ und telc B1?",
       "title": "DTZ oder telc B1? Die Unterschiede im Überblick",
       "desc": "DTZ oder telc Deutsch B1: Ergebnis, Prüfungsteile, Zeit, Anmeldung und Wiederholung im Vergleich – mit Quellen, von einem DTZ- und telc-Prüfer.",
-      "answer": "Der DTZ ist die Abschlussprüfung des Integrationskurses und zeigt, ob du Deutsch auf A2 oder B1 kannst. telc Deutsch B1 ist eine allgemeine Deutschprüfung auf dem Niveau B1; du kannst sie ohne Kurs machen. Beide prüfen Hören, Lesen, Schreiben und Sprechen. Sie unterscheiden sich bei Aufbau, Bewertung, Anmeldung und Wiederholung.",
+      "answer": "Der DTZ ist die Abschlussprüfung des Integrationskurses und zeigt, ob du Deutsch auf A2 oder B1 kannst. telc Deutsch B1 ist eine allgemeine Deutschprüfung auf dem Niveau B1; ein Kurs ist in der Regel keine Pflicht. Beide prüfen Hören, Lesen, Schreiben und Sprechen. Sie unterscheiden sich bei Aufbau, Bewertung, Anmeldung und Wiederholung.",
       "refs": [
         "dtz.blocks.0.0",
         "dtz.blocks.1.0",
@@ -1800,7 +1800,7 @@
         },
         {
           "k": "Termine und Anmeldung",
-          "v": "Prüfungen alle zwei Wochen, an einem Freitag und an einem Samstag · Anmeldung bis 21 Tage vor dem Termin",
+          "v": "Prüfungen in der Regel alle zwei Wochen, meist an einem Freitag und an einem Samstag · Anmeldung bis 21 Tage vor dem Termin",
           "ref": [
             "dtz.blocks.3"
           ]
@@ -2501,7 +2501,7 @@
       ],
       "faq": [
         {"q": "Wie viele Punkte gibt es im Brief?", "a": "Der schriftliche Ausdruck hat 45 Punkte. Du schreibst in 30 Minuten eine E-Mail mit 4 Leitpunkten.", "ref": ["telc-b1.parts.2"]},
-        {"q": "Wie wird der Brief bewertet?", "a": "Nach drei Kriterien: Berücksichtigung der Leitpunkte, kommunikative Gestaltung und formale Richtigkeit.", "ref": ["telc-b1.blocks.1.0"]},
+        {"q": "Wie wird der Brief bewertet?", "a": "Nach drei Kriterien: Aufgabenbewältigung, kommunikative Gestaltung und formale Richtigkeit.", "ref": ["telc-b1.blocks.1.0"]},
         {"q": "Was passiert, wenn ich nur einen Teil nicht bestehe?", "a": "Diesen Teil (schriftlich oder mündlich) kannst du innerhalb von 12 Monaten allein wiederholen. Die Frist beginnt mit dem Ausstellungsdatum des Ergebnisbogens. Sag das bei der Anmeldung.", "ref": ["telc-b1.blocks.3.1"]}
       ]
     },
@@ -2533,7 +2533,7 @@
         {"q": "Was ist im DTZ seit 1. November 2026 neu?", "a": "Früher reichte für B1: Sprechen B1 und ein schriftlicher Teil B1, der dritte Teil war egal. Jetzt muss auch der dritte Teil mindestens A2 sein.", "ref": ["dtz.blocks.2.0", "dtz.blocks.2.1"]},
         {"q": "Wie viele Punkte gibt es im Schreiben?", "a": "20 Punkte. B1 hast du mit 15–20 Punkten, A2 mit 7–14 Punkten.", "ref": ["dtz.parts.2", "dtz.blocks.1.2"]},
         {"q": "Was bekomme ich unter A2?", "a": "Kein Zertifikat, nur einen Ergebnisbogen.", "ref": ["dtz.blocks.1.5"]},
-        {"q": "Warum steht beim BAMF eine andere Regel?", "a": "Auf der BAMF-Seite zur Abschlussprüfung stand am 25.12.2026 noch die alte Regel. Es gilt aber der Text der Verordnung: Für B1 muss auch der dritte Teil mindestens A2 sein.", "ref": ["dtz.blocks.2"]}
+        {"q": "Warum steht beim BAMF eine andere Regel?", "a": "Auf der BAMF-Seite zur Abschlussprüfung stand am 02.01.2027 noch die alte Regel. Es gilt aber der Text der Verordnung: Für B1 muss auch der dritte Teil mindestens A2 sein.", "ref": ["dtz.blocks.2"]}
       ]
     },
     {
@@ -2654,7 +2654,7 @@
       "h1": "Was muss ich zum Test „Leben in Deutschland“ mitbringen – und wann kommt das Ergebnis?",
       "title": "Leben in Deutschland: Was mitbringen? Wann Ergebnis?",
       "desc": "Ausweis mit Foto, Ablauf am Prüfungstag und wie lange das Ergebnis dauert: kurze Antwort zum Test „Leben in Deutschland“ mit Quelle und Stand.",
-      "answer": "Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Am 25.12.2026 hat es Tests bis zum Prüfungsdatum 27.10.2026 ausgewertet, das sind etwa acht Wochen Abstand. Das kann sich ändern: Den aktuellen Stand findest du auf der BAMF-Seite „Abschlussprüfung“.",
+      "answer": "Bring einen gültigen Ausweis mit Foto mit, er liegt während des Tests gut sichtbar auf deinem Tisch. Eine feste Dauer bis zum Ergebnis nennt das BAMF nicht. Am 02.01.2027 hat es Tests bis zum Prüfungsdatum 27.10.2026 ausgewertet, das sind gut neun Wochen Abstand. Das kann sich ändern: Den aktuellen Stand findest du auf der BAMF-Seite „Abschlussprüfung“.",
       "refs": [
         "lid.blocks.3.0",
         "lid.blocks.3.1"
@@ -2709,7 +2709,7 @@
         },
         {
           "q": "Wie lange dauert es bis zum Ergebnis?",
-          "a": "Eine feste Dauer nennt das BAMF nicht. Am 25.12.2026 waren es etwa acht Wochen. Auf der BAMF-Seite „Abschlussprüfung“ steht, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden. Dort siehst du, ob dein Test schon dabei ist.",
+          "a": "Eine feste Dauer nennt das BAMF nicht. Am 02.01.2027 waren es gut neun Wochen. Auf der BAMF-Seite „Abschlussprüfung“ steht, bis zu welchem Prüfungsdatum die Tests gerade ausgewertet werden. Dort siehst du, ob dein Test schon dabei ist.",
           "ref": [
             "lid.blocks.3.1"
           ]
@@ -2731,7 +2731,7 @@
       "h1": "Wie melde ich mich zum DTZ an – und wann sind die Termine?",
       "title": "DTZ-Anmeldung: Wie, wo und bis wann?",
       "desc": "Wer meldet dich zum Deutsch-Test für Zuwanderer an, wie oft gibt es Termine und bis wann musst du angemeldet sein? Antwort nach g.a.s.t., mit Stand.",
-      "answer": "Im Integrationskurs meldet dich dein Kursträger zum DTZ an. Prüfungen gibt es alle zwei Wochen, an einem Freitag und an einem Samstag. Die Anmeldung muss bis 21 Tage vor dem Termin da sein. Am Prüfungstag bringst du deinen Ausweis mit, er liegt während der Prüfung auf dem Tisch.",
+      "answer": "Im Integrationskurs meldet dich dein Kursträger zum DTZ an. Prüfungen gibt es in der Regel alle zwei Wochen, meist an einem Freitag und an einem Samstag. Die Anmeldung muss bis 21 Tage vor dem Termin da sein. Am Prüfungstag bringst du deinen Ausweis mit, er liegt während der Prüfung auf dem Tisch.",
       "refs": [
         "dtz.blocks.3",
         "dtz.blocks.5.0"
@@ -2746,7 +2746,7 @@
         },
         {
           "k": "Termine",
-          "v": "alle zwei Wochen, an einem Freitag und an einem Samstag",
+          "v": "in der Regel alle zwei Wochen, meist an einem Freitag und an einem Samstag",
           "ref": [
             "dtz.blocks.3.1"
           ]
@@ -2934,7 +2934,7 @@
       "h1": "Wie schreibe ich die E-Mail in telc Deutsch B1 – und wie wird sie bewertet?",
       "title": "telc B1 Schreiben: Aufbau und Bewertung der E-Mail",
       "desc": "telc Deutsch B1 Schriftlicher Ausdruck: Aufgabe, Zeit, Punkte und die drei Kriterien der Bewertung – mit Aufbau-Tipps, Quelle und Stand.",
-      "answer": "Im Schriftlichen Ausdruck von telc Deutsch B1 schreibst du in 30 Minuten eine E-Mail, persönlich oder halbformell, mit 4 Leitpunkten. Bewertet wird nach drei Kriterien: Berücksichtigung der Leitpunkte, kommunikative Gestaltung und formale Richtigkeit. Aufbau: Anrede, Einleitung, alle Leitpunkte in eigener Reihenfolge, Schluss und Gruß.",
+      "answer": "Im Schriftlichen Ausdruck von telc Deutsch B1 schreibst du in 30 Minuten eine E-Mail, persönlich oder halbformell, mit 4 Leitpunkten. Bewertet wird nach drei Kriterien: Aufgabenbewältigung, kommunikative Gestaltung und formale Richtigkeit. Aufbau: Anrede, Einleitung, alle Leitpunkte in eigener Reihenfolge, Schluss und Gruß.",
       "refs": [
         "telc-b1.parts.2",
         "telc-b1.blocks.1.0"
