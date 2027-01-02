@@ -124,6 +124,7 @@
     "Text prüfen|Check text|Перевірити текст|Проверить текст|تحقّق من النص|متن را بررسی کن|Metni kontrol et|Comprobar el texto|Controlla il testo",
     "Fehler prüfen|Check mistakes|Перевірити помилки|Проверить ошибки|تحقّق من الأخطاء|اشتباه‌ها را بررسی کن|Hataları kontrol et|Comprobar errores|Controlla gli errori",
     "Lösung zeigen|Show solution|Показати відповідь|Показать ответ|أظهر الحل|جواب را نشان بده|Çözümü göster|Mostrar solución|Mostra la soluzione",
+    "Prüfen und Lösung zeigen|Check and show solution|Перевірити й показати відповідь|Проверить и показать ответ|تحقّق وأظهر الحل|بررسی کن و جواب را نشان بده|Kontrol et ve çözümü göster|Comprobar y mostrar la solución|Controlla e mostra la soluzione",
     "Vorlesen|Read aloud|Прочитати вголос|Прочитать вслух|اقرأ بصوت عالٍ|بلند بخوان|Sesli oku|Leer en voz alta|Leggi ad alta voce",
     "Anhören|Listen|Послухати|Послушать|استمع|گوش کن|Dinle|Escuchar|Ascolta",
     "Alle anhören|Listen to all|Послухати все|Послушать всё|استمع إلى الكل|همه را گوش کن|Hepsini dinle|Escuchar todo|Ascolta tutto",

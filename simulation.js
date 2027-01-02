@@ -348,7 +348,7 @@
       const last = [...hist].reverse().find(h => h.mode === g);
       return `<div class="sim-startcard dm-card"><h3>${GROUP[g].ic} ${id === 'lid' ? 'Test „Leben in Deutschland“' : GROUP[g].name}</h3>
         <p class="sim-startmin">⏱ <b>${mins} Minuten</b>${prep ? ` <span>(davon ${prep} Min. Vorbereitung)</span>` : ''}</p>
-        <ul>${idx.map(i => `<li>${e(ex.sections[i].title)} <span>· ${ex.sections[i].minutes}${ex.sections[i].prepMinutes ? ` + ${ex.sections[i].prepMinutes}` : ''} Min.</span></li>`).join('')}</ul>
+        <ul>${idx.map(i => `<li><span>${ex.sections[i].minutes}${ex.sections[i].prepMinutes ? ` + ${ex.sections[i].prepMinutes}` : ''} Min. ·</span> ${e(ex.sections[i].title)}</li>`).join('')}</ul>
         ${last ? `<p class="dm-small">Zuletzt: <b>${last.pct} %</b> am ${new Date(last.date).toLocaleDateString('de-DE')}${resultHref(id, last) ? `<br><a class="sim-reslink" href="${resultHref(id, last)}">Ergebnis und Fehler ansehen</a>` : ''}</p>` : ''}
         ${running && st.mode === g ? '<p class="dm-small sim-startnote">Angefangen – deine Antworten sind gespeichert. Oben kannst du weitermachen.</p>'
         : parked && parked.mode === g ? `<button type="button" class="dm-btn" data-unpark>▶ Fortsetzen · ${leftTxt(parked)}</button><p class="dm-small sim-startnote">Angefangen und pausiert – deine Antworten sind gespeichert.</p>`

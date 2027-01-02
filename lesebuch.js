@@ -121,6 +121,7 @@
 .lb-ex .dm-option.is-bad{border-color:var(--dm-rot);background:#fbeeed}
 .lb-in{width:100%;box-sizing:border-box;min-height:46px;padding:8px 12px;border:2px solid var(--dm-line);border-radius:10px;font:inherit;font-size:1rem;background:var(--dm-surface);color:var(--dm-ink)}
 .lb-in.is-good{border-color:var(--dm-gruen)}
+.lb-in.is-bad{border-color:var(--dm-rot,#b3261e)}
 .lb-ans{margin:4px 0 0;color:var(--dm-gruen);font-weight:700}.lb-ans-open{font-weight:400;color:inherit}.lb-ans-open p{margin:4px 0 0;white-space:pre-line}
 .lb-ans[hidden]{display:none}
 .lb-order{margin:4px 0 8px;padding-left:0;list-style:none}
@@ -243,7 +244,7 @@
       return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<ul class="lb-order">${it.q.split(/\s+(?:–\s+)?(?=[A-H][:)]\s)/).map(s => `<li>${x(s)}</li>`).join('')}</ul><label class="dm-vh" for="${id}-${j}">Deine Reihenfolge</label><input class="lb-in" id="${id}-${j}" placeholder="Deine Reihenfolge, z. B. B – A – C – D" autocomplete="off"><p class="lb-ans" hidden>Lösung: ${x(it.answer)}</p>`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
     }
     // gap / open
-    return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<p class="lb-q"><label for="${id}-${j}"><b>${j + 1}.</b> ${x(it.q)}</label></p>${e.type === 'open' ? `<textarea class="lb-in" id="${id}-${j}" rows="5" data-draft="${x(`${draftAt}/${id}-${j}`)}">${x((DM.store.drafts || {})[`${draftAt}/${id}-${j}`] || '')}</textarea>` : `<input class="lb-in" id="${id}-${j}" data-answer="${x(it.answer)}" autocomplete="off" autocapitalize="off" spellcheck="false">`}${e.type === 'open' ? `<div class="lb-ans lb-ans-open" hidden><b>Mögliche Antwort:</b><p>${x(it.answer)}</p></div>` : `<p class="lb-ans" hidden>Lösung: ${x(it.answer)}</p>`}`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">Lösung zeigen</button></p></section>`;
+    return `<section class="dm-card lb-ex">${head}${e.items.map((it, j) => `<p class="lb-q"><label for="${id}-${j}"><b>${j + 1}.</b> ${x(it.q)}</label></p>${e.type === 'open' ? `<textarea class="lb-in" id="${id}-${j}" rows="5" data-draft="${x(`${draftAt}/${id}-${j}`)}">${x((DM.store.drafts || {})[`${draftAt}/${id}-${j}`] || '')}</textarea>` : `<input class="lb-in" id="${id}-${j}" data-answer="${x(it.answer)}" autocomplete="off" autocapitalize="off" spellcheck="false">`}${e.type === 'open' ? `<div class="lb-ans lb-ans-open" hidden><b>Mögliche Antwort:</b><p>${x(it.answer)}</p></div>` : `<p class="lb-ans" hidden>Lösung: ${x(it.answer)}</p>`}`).join('')}<p><button type="button" class="dm-btn dm-btn-quiet lb-show">${e.type === 'open' ? 'Lösung zeigen' : 'Prüfen und Lösung zeigen'}</button></p></section>`;
   }
 
   /* riddle inside the story: option buttons (try again as often as you like) + "Weiterlesen" without an answer */
@@ -277,7 +278,7 @@
   function chapter(d, n) {
     const c = d.chapters.find(c => c.n === n) || d.chapters[0]; n = c.n;
     draftAt = `lb/${d.id}/${n}`;
-    const M = mem(); M.lesebuch[d.id] = n; M.done[`lb:${d.id}:${n}`] = 1; DM.save();
+    const M = mem(); M.lesebuch[d.id] = n; DM.save();
     const notes = []; let prev = '', alt = false;
     const para = p => {
       if (p.doc) { prev = ''; return `<div class="lb-doc" role="group" aria-label="Dokument: ${x(p.doc)}"><p class="lb-doc-h">${x(p.doc)}</p>${p.lines.map(l => `<p>${richText(l, notes)}</p>`).join('')}</div>`; }
@@ -307,6 +308,9 @@
     const main = $('main .dm-page');
     if (window.LBTR) LBTR.attach(main, d.id, n);   // tap-to-translate (books in LBTR.has), lesebuch-tr.js
     if (rid) riddlePlay(main, rid, `lbr:${d.id}:${n}`, solved => { setTimeout(() => { if (window.LBTR) LBTR.attach(main, d.id, n); }, 0); return `<div class="lb-text" lang="de">${more}${solved ? '' : `<p class="lb-rsol"><b>Auflösung des Rätsels:</b> ${x(rid.answer.replace(/([^.!?])$/, '$1.'))} ${x(rid.why)}</p>`}</div>${tail}`; });
+    // the chapter counts as read when its end comes into view (not when it is only opened)
+    const atEnd = () => { const nav = $('.lb-next', main); if (!nav || nav.getBoundingClientRect().top > innerHeight) return; removeEventListener('scroll', atEnd); if (nav.isConnected) { mem().done[`lb:${d.id}:${n}`] = 1; DM.save(); } };
+    addEventListener('scroll', atEnd, { passive: true });
     main.addEventListener('click', ev => {
       const b = ev.target.closest('.lb-fn[aria-controls]');
       if (b) { const tip = document.getElementById(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); tip.hidden = !open; return; }
@@ -316,7 +320,7 @@
       if (s) {
         const box = s.closest('.lb-ex');
         $$('.lb-ans', box).forEach(a => { a.hidden = false; });
-        $$('input.lb-in[data-answer]', box).forEach(i => { if (i.value.trim()) i.classList.toggle('is-good', norm(i.value) === norm(i.dataset.answer)); });
+        $$('input.lb-in[data-answer]', box).forEach(i => { if (i.value.trim()) { const ok = norm(i.value) === norm(i.dataset.answer); i.classList.toggle('is-good', ok); i.classList.toggle('is-bad', !ok); } });
         s.hidden = true;
       }
     });
