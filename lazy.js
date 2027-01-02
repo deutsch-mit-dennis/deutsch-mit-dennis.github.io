@@ -32,7 +32,7 @@ window.DMLazy = (() => {
     "spiele/satzbau.js?v=20261223f",
     "berufe-data.js?v=20261126b",
     "spiele/berufe-a1.js?v=20261223g",
-    "spiele/uhrzeit.js?v=20261223g",
+    "spiele/uhrzeit.js?v=20270102a",
     "spiele/planen.js?v=20261223g",
     "spiele/tagesmix.js?v=20261230y",
     "spiele/lid-spiele.js?v=20261223g",

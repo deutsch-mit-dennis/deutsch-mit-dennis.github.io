@@ -75,7 +75,7 @@
 
   /* ---------- Hinweis einmal pro Sitzung ---------- */
   let toast = null;
-  const onHome = () => { const h = decodeURIComponent(location.hash).replace(/^#\/?/, ''); return h === '' && /^\/(index\.html)?$/.test(location.pathname); };
+  const onHome = () => { let h = location.hash; try { h = decodeURIComponent(h); } catch { /* a single % in the address */ } h = h.replace(/^#\/?/, ''); return h === '' && /^\/(index\.html)?$/.test(location.pathname); };
   window.addEventListener('hashchange', () => { closePanel(); if (!onHome()) hideToast(); });
   function hideToast() { if (!toast) return; const t = toast; toast = null; t.classList.remove('dm-in'); setTimeout(() => t.remove(), 300); }
   function showToast(nw) {

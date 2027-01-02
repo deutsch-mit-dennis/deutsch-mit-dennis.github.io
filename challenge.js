@@ -4,7 +4,7 @@
 (() => {
   const KEY = 'dm-challenge', LEVELS = { A: 'A1–A2', B: 'B1' };
   const BADGES = [[3, '🥉', '3 Tage'], [7, '🥈', '1 Woche'], [14, '🥇', '2 Wochen'], [30, '🏆', '1 Monat'], [100, '👑', '100 Tage']];
-  const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+  const get = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
   const put = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

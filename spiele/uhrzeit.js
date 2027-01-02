@@ -767,7 +767,8 @@
   // --- round selection (fresh sentences first, like Zahlen-Ohr) ---
   const readSeen = () => {
     try {
-      return JSON.parse(localStorage.getItem(SEEN_KEY) || "[]");
+      const v = JSON.parse(localStorage.getItem(SEEN_KEY) || "[]");
+      return Array.isArray(v) ? v : [];
     } catch {
       return [];
     }

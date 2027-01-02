@@ -651,6 +651,9 @@
       <p class="dm-row"><a class="dm-btn" href="#kurs">▶ Niveau wählen und Kurs starten</a><a class="dm-btn dm-btn-quiet" href="#" data-tour-start>▶ Auf Deutsch: Dennis zeigt dir die Seite (Video)</a></p>
       <div class="dm-hallo-grid">${list.map(([c, name, text]) => { const f = files[c]; return `<article class="dm-card dm-hallo" lang="${c}" dir="${RTL.includes(c) ? 'rtl' : 'ltr'}"><header><img src="assets/avatar/dennis-avatar-klein.jpg" alt="" width="64" height="80" loading="lazy" decoding="async"><h2>${x(name)}</h2></header><p class="dm-hallo-t">${x(text)}</p>${f && f.video ? `<video controls playsinline preload="none" poster="assets/avatar/dennis-avatar.jpg" src="${x(f.video)}">${f.vtt ? `<track kind="captions" srclang="${c}" label="${x(name)}" src="${x(f.vtt)}" default>` : ''}</video>` : f && f.src ? `<audio controls preload="none" src="${x(f.src)}"></audio>` : ''}</article>`; }).join('')}</div>
       ${any ? '<p class="dm-small">🤖 Stimme mit KI erstellt (Stimmklon von Dennis). Die Texte wurden übersetzt, bitte melde Fehler über die Pinnwand.</p>' : '<p class="dm-small">Die Texte wurden übersetzt. Bitte melde Fehler über die Pinnwand.</p>'}`);
+    // one greeting at a time
+    const media = $$('.dm-hallo-grid video, .dm-hallo-grid audio');
+    media.forEach(m => m.addEventListener('play', () => media.forEach(o => { if (o !== m) o.pause(); })));
   }
 
   /* ---------- Wegweiser ---------- */

@@ -47,7 +47,7 @@
   const KEY = 'dm-spiele', games = [];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+  const get = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
   const put = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
   const $ = (s, r = document) => r.querySelector(s);
   let live = null;   // clocks, movement and sound of the open game (built in play)

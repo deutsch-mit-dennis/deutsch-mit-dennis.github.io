@@ -152,7 +152,7 @@
 {"cat":"datum","q":"Wann endet der Mietvertrag?","say":"Der Mietvertrag endet am einunddreißigsten Dezember.","show":"Der Mietvertrag endet am 31. Dezember.","mark":"31. Dezember","answer":"31. Dezember","options":["31. Dezember","13. Dezember","31. Oktober","30. Dezember"]},
 {"cat":"datum","q":"Wann kommt die Lieferung?","say":"Ihre Lieferung kommt am neunten November.","show":"Ihre Lieferung kommt am 9. November.","mark":"9. November","answer":"9. November","options":["9. November","19. November","9. Dezember","10. November"]}];
 
-  const readSeen = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch { return []; } };
+  const readSeen = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
   const writeSeen = a => { try { localStorage.setItem(SEEN_KEY, JSON.stringify(a.slice(-60))); } catch {} };
 
   function choose(api, opt) {
