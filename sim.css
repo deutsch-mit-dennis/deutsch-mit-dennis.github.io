@@ -57,6 +57,8 @@
 .sim-mat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:700px){.sim-mat-grid{grid-template-columns:1fr}}
 .sim-mat-scroll{max-height:62vh;overflow:auto;padding:4px;border:1px dashed var(--dm-line);border-radius:12px;-webkit-overflow-scrolling:touch}
+/* phones: no box inside the page – texts below the first two were easy to miss */
+@media (max-width:700px){.sim-mat-scroll{max-height:none;overflow:visible;padding:0;border:0}}
 .sim-text{background:var(--dm-paper);border:1px solid var(--dm-line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
 .sim-text h4{margin:0 0 6px;font-size:15px;color:var(--dm-tinte)}
 .sim-text p{margin:0 0 8px}.sim-text p:last-child{margin:0}

@@ -530,7 +530,7 @@
         )
         .join(
           "",
-        )}</select>${cur ? "" : " Ohne Auswahl nimmt der Test Nordrhein-Westfalen."}</p>`;
+        )}</select></p>`;
     } catch {
       return "";
     }

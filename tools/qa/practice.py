@@ -11,6 +11,7 @@
 Usage (site served on :8765):  python3 tools/qa/practice.py [fehler|pause|ruhe|<game id> ...]
 Exit code 1 when a check failed. Four browsers in parallel, about one minute."""
 import multiprocessing as mp
+import os
 import sys
 try:
     from playwright.sync_api import sync_playwright

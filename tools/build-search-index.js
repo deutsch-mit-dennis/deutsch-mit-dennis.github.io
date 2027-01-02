@@ -23,6 +23,9 @@ const kind = p => { const k = p.split('/')[0]; return /woerter$/.test(k) ? 'wort
 
 // songs: the grammar topic is what people search for (lieder-data.js), so it stands first in the description
 const songs = new Map((DM.songs || []).map(s => [s.id, s]));
+// reading books: the series name is not in the page title ("Wer ist Frieda?" = series "Neue Nachricht von Fehroog")
+const series = Object.fromEntries([...read('lesebuch.js').matchAll(/\{ key: '(\w+)', name: '([^']+)'/g)].map(m => [m[1], m[2]]));
+const bookSeries = p => { const m = /^lesen\/buch\/(?:([a-z]+)-)?[abc]\d/.exec(p); return m ? series[m[1] || 'hh'] : ''; };
 const pages = [], seen = new Set();
 for (const loc of read('sitemap.xml').match(/<loc>[^<]+/g)) {
   const p = decodeURIComponent(loc.slice(5).replace(/^https?:\/\/[^/]+\//, '')).replace(/\/$/, '');
@@ -32,8 +35,8 @@ for (const loc of read('sitemap.xml').match(/<loc>[^<]+/g)) {
   const u = url(p);
   if (!t || seen.has(u)) continue;
   seen.add(u);
-  const sg = songs.get(p.replace(/^lieder\//, ''));
-  pages.push([t, cut(sg && sg.grammar ? `Grammatik: ${sg.grammar.replace(/\.$/, '')}. ${d}` : d, 120), u, kind(p)]);
+  const sr = bookSeries(p), sg = songs.get(p.replace(/^lieder\//, ''));
+  pages.push([t, cut(sg && sg.grammar ? `Grammatik: ${sg.grammar.replace(/\.$/, '')}. ${d}` : sr ? `${sr}: ${d.replace(/^Kostenloses /, '')}` : d, 120), u, kind(p)]);
 }
 for (const m of DM.materials || []) if (fs.existsSync(path.join(ROOT, m.file))) pages.push([m.title, cut(`${m.level} · ${m.desc}${m.topics ? ' ' + m.topics.join(', ') : ''}`, 150), m.file, 'material']);
 for (const e of [['Mein Zettel: Name, Adresse und Telefonnummer sagen', 'Eigene Angaben eintragen, anhören, buchstabieren und nachsprechen. Alles bleibt auf deinem Gerät.', '#erste-schritte/ich/zettel', 'ueben'], ['Eine Minute sprechen: Deutsch im Beruf B2', 'Situation lesen, eine Minute sprechen, aufnehmen und mit der Beispielantwort vergleichen.', '#beruf-b2/bewerbung/sprechen', 'ueben'], ['Schild-Runde A1/A2: Schilder und Aushänge', 'Schilder verstehen: Was bedeutet das Schild? Kurze Übung.', '#lesen/schilder', 'ueben'], ['Amtsdeutsch und Klartext (B2–C1)', 'Behördendeutsch in einfache Sätze übersetzen, mit Lösung.', '#ueben/schreiben/B2/amtsdeutsch', 'brief'], ['Korrigier den Brief (B1)', 'Fehler im Brief finden und korrigieren: Brief mit 6 typischen Fehlern, mit Regel und Lösung. DTZ, telc.', '#ueben/schreiben/B1/korrigieren', 'brief'], ['Diktat üben A1–B2', 'Satz hören und schreiben, mit sofortiger Kontrolle.', '#diktat', 'ueben'], ['Unregelmäßige Verben: Liste und Quiz', 'Präsens, Präteritum, Perfekt und Beispielsatz.', '#verben', 'ueben'], ['Einstufungstest', 'In 5 Minuten dein Niveau finden.', '#einstufung', 'kurs'], ['Mein Kurs A0–B2', 'Schritt für Schritt Deutsch lernen.', '#kurs', 'kurs']]) if (!seen.has(e[2])) pages.push(e);

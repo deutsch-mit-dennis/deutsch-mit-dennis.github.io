@@ -1833,6 +1833,11 @@
     'dtb-b2': { min: 60, schreiben: 'b2-beruf-redemittel', sprechen: 'b2-beruf-redemittel' },
     lid: { min: 17 / 33 * 100, lid: 'lid-lernheft', say: 'Für die Einbürgerung brauchst du 17 richtige Antworten.' }
   };
+  /* LiD booklet: its 10 state questions are for NRW only – say so when the learner chose another Bundesland */
+  const lidPkgNote = id => {
+    const land = id === 'lid-lernheft' && ((DM.store && DM.store.lid) || {}).land;
+    return land && land !== 'nw' ? `<p class="dm-small dm-pkg-land"><b>Die 10 Landesfragen im Heft sind nur für Nordrhein-Westfalen (NRW).</b> <a href="#lid">Die Fragen für dein Bundesland übst du kostenlos im LiD-Trainer.</a></p>` : '';
+  };
   DM.weakPkgHTML = (exam, sk) => {
     const map = PKG_FOR_WEAK[exam], parts = Object.entries(sk || {}).filter(([, v]) => v && v.max);
     if (!map || !parts.length) return '';
@@ -1842,7 +1847,7 @@
     if (!k || !k.buy || pc(v) >= map.min) return '';
     const lead = map.say || (parts.length > 1 ? `${x(v.label)} ist dein schwächster Teil.` : `Mehr Übung für ${x(v.label)}:`);
     return `<aside class="dm-card dm-weakpkg" aria-label="Passende PDF-Datei"><p class="dm-weakpkg-k">${DM.kindBadge('pdf')}${k.price ? `<span>· ${x(k.price)}</span>` : ''}</p>
-      <p>${lead}${map.say || parts.length > 1 ? ' Mehr Übung:' : ''}</p><a class="dm-weakpkg-a" href="/lernpakete/${x(k.id)}/">${x(k.title)} →</a></aside>`;
+      <p>${lead}${map.say || parts.length > 1 ? ' Mehr Übung:' : ''}</p><a class="dm-weakpkg-a" href="/lernpakete/${x(k.id)}/">${x(k.title)} →</a>${lidPkgNote(k.id)}</aside>`;
   };
 
   function packagePage(id) {
@@ -1852,7 +1857,7 @@
     const days = (DM.shop && DM.shop.refundDays) || 14, teach = k.group === 'lehrende';
     const buyBox = k.buy
       ? `<p class="dm-shop-kind">${DM.kindBadge('pdf')}</p><p class="dm-pkg-bigprice">${x(k.price || '')}<small>Endpreis inkl. MwSt. · einmalige Zahlung</small></p>${k.save ? `<p class="dm-pkg-save">💶 ${x(k.save)}</p>` : ''}
-         <a class="dm-btn dm-btn-big dm-btn-two" href="${x(k.buy)}" target="_blank" rel="noopener"><span>Jetzt kaufen</span><small>PDF bei Digistore24</small></a>
+         <a class="dm-btn dm-btn-big dm-btn-two" href="${x(k.buy)}" target="_blank" rel="noopener"><span>Jetzt kaufen</span><small>PDF bei Digistore24</small></a>${lidPkgNote(k.id)}
          <p class="dm-shop-mail">Du bekommst den Link per E-Mail. Es kommt kein Paket mit der Post.</p>
          <p class="dm-small">Sichere Bezahlung über Digistore24 (PayPal, Kreditkarte, SEPA-Lastschrift u. a.).</p>`
       : `<p class="dm-shop-kind">${DM.kindBadge('pdf')}</p><p><span class="dm-pkg-lock">🔒 Bald erhältlich</span></p>${k.price ? `<p class="dm-pkg-bigprice">${x(k.price)}<small>Endpreis inkl. MwSt. · einmalige Zahlung · Kauf in Kürze möglich</small></p>` : ''}
@@ -2088,7 +2093,7 @@
     }
     if (p[0] === 'orientierungskurs' && !p[1]) videoSection('orientierung', 'Videos: Leben in Deutschland').then(sec => sec && mainEl.append(sec));
     if (p[0] === 'lektion' && p[1] && lessons.some(l => l.id === p[1])) {
-      $('#pl-complete')?.addEventListener('click', () => { mem.done['lektion:' + p[1]] = Date.now(); save(); });
+      $$('#pl-complete, [data-pl-finish]').forEach(b => b.addEventListener('click', () => { mem.done['lektion:' + p[1]] = Date.now(); save(); }));
     }
   }
 

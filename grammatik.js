@@ -355,6 +355,20 @@
     showItem(t);
   }
 
+  /* next task: bring it under the sticky header when it is covered or does not fit below the current position */
+  function showTask(stage) {
+    const bar = stage.querySelector(".gr-bar"),
+      item = stage.querySelector(".gr-item");
+    const bottom = (sel) => {
+      const e = document.querySelector(sel);
+      return e && /sticky|fixed/.test(getComputedStyle(e).position) ? e.getBoundingClientRect().bottom : 0;
+    };
+    const top = Math.max(0, bottom("header.dm-header"), bottom(".dm-backbar")) + 8,
+      y = bar.getBoundingClientRect().top;
+    if (y < top || item.getBoundingClientRect().bottom > innerHeight)
+      window.scrollTo({ top: Math.max(0, scrollY + y - top), behavior: "instant" });
+  }
+
   function showItem(t) {
     const stage = $("#gr-stage");
     if (!stage) return;
@@ -466,9 +480,17 @@
         e.preventDefault();
         if (R.answered) return;
         if (!norm(inp.value)) {
+          const fb = $("#gr-fb");
+          fb.className = "gr-fb is-empty";
+          fb.innerHTML = "<p>Bitte schreib zuerst ein Wort.</p>";
+          inp.oninput = () => {
+            inp.oninput = null;
+            if (!R.answered) { fb.className = "gr-fb"; fb.innerHTML = ""; }
+          };
           inp.focus();
           return;
         }
+        inp.oninput = null;
         const r = checkGap(inp.value, it.a);
         inp.readOnly = true;
         inp.classList.add(r.ok ? "is-ok" : "is-bad");
@@ -555,7 +577,8 @@
     // focus: typed items go straight to the input, others to the task line (screen readers hear the new task)
     if (R.pos > 0 || R.fresh === false) {
       const f = it.t === "gap" ? $("#gr-in") : $("#gr-task");
-      f && f.focus({ preventScroll: it.t !== "gap" });
+      f && f.focus({ preventScroll: true });
+      showTask(stage);
     }
     R.fresh = false;
   }

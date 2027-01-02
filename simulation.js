@@ -350,10 +350,10 @@
         <p class="sim-startmin">⏱ <b>${mins} Minuten</b>${prep ? ` <span>(davon ${prep} Min. Vorbereitung)</span>` : ''}</p>
         <ul>${idx.map(i => `<li>${e(ex.sections[i].title)} <span>· ${ex.sections[i].minutes}${ex.sections[i].prepMinutes ? ` + ${ex.sections[i].prepMinutes}` : ''} Min.</span></li>`).join('')}</ul>
         ${last ? `<p class="dm-small">Zuletzt: <b>${last.pct} %</b> am ${new Date(last.date).toLocaleDateString('de-DE')}${resultHref(id, last) ? `<br><a class="sim-reslink" href="${resultHref(id, last)}">Ergebnis und Fehler ansehen</a>` : ''}</p>` : ''}
-        ${running && st.mode === g ? `<a class="dm-btn" href="#simulation/${id}/run">▶ Fortsetzen · ${leftTxt(st)}</a><p class="dm-small sim-startnote">Angefangen – deine Antworten sind gespeichert.</p>`
+        ${running && st.mode === g ? '<p class="dm-small sim-startnote">Angefangen – deine Antworten sind gespeichert. Oben kannst du weitermachen.</p>'
         : parked && parked.mode === g ? `<button type="button" class="dm-btn" data-unpark>▶ Fortsetzen · ${leftTxt(parked)}</button><p class="dm-small sim-startnote">Angefangen und pausiert – deine Antworten sind gespeichert.</p>`
         : `<button type="button" class="dm-btn" data-start="${g}" aria-haspopup="true">▶ ${id === 'lid' ? 'Test' : GROUP[g].name} starten</button>${running ? `<p class="dm-small sim-startnote">Angefangen: ${e(runTitle)} (${leftTxt(st)}). Sie wird pausiert und bleibt gespeichert – du kannst sie danach fortsetzen.</p>` : ''}`}
-        ${g === 'oral' && (parked?.only != null || st?.only != null) ? `<details class="sim-partpick"${parked?.only != null || st?.only != null ? ' open' : ''}><summary>Nur einen Teil üben</summary><div class="sim-partbtns">${idx.flatMap(si => ex.sections[si].parts.map((p, pi) => p.kind !== 'speak' ? '' : running && st.only === pi && st.secs[0] === si ? `<a class="dm-btn" href="#simulation/${id}/run">▶ ${e(p.title)} fortsetzen <small>· ${leftTxt(st)}</small></a>` : parked?.only === pi && parked.secs[0] === si ? `<button type="button" class="dm-btn" data-unpark>▶ ${e(p.title)} fortsetzen <small>· ${leftTxt(parked)}</small></button>` : '')).join('')}</div>${ex.sections[idx[0]]?.prepMinutes ? `<p class="dm-small">Mit ${prepMin(ex.sections[idx[0]], { only: 0 })} Minuten Vorbereitung vorher.</p>` : ''}</details>` : ''}
+        ${g === 'oral' && parked?.only != null ? `<details class="sim-partpick" open><summary>Nur einen Teil üben</summary><div class="sim-partbtns">${idx.flatMap(si => ex.sections[si].parts.map((p, pi) => p.kind !== 'speak' ? '' : parked?.only === pi && parked.secs[0] === si ? `<button type="button" class="dm-btn" data-unpark>▶ ${e(p.title)} fortsetzen <small>· ${leftTxt(parked)}</small></button>` : '')).join('')}</div>${ex.sections[idx[0]]?.prepMinutes ? `<p class="dm-small">Mit ${prepMin(ex.sections[idx[0]], { only: 0 })} Minuten Vorbereitung vorher.</p>` : ''}</details>` : ''}
 </div>`;
     };
     const combo = combined(id, ex);
@@ -402,20 +402,37 @@
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       $('#sim-go-free').focus({ preventScroll: true });
     });
+    /* LiD without a chosen Bundesland: ask first (3 of the 33 questions depend on it), like the LiD trainer */
+    const askLand = g => {
+      if (!DM.lidLand || DM.lidLand() || !window.LID_LAENDER) return false;
+      const box = $('#sim-choice');
+      box.innerHTML = `<section class="dm-lid-pick lid-land-pick is-ask is-need" id="lid-land"><label for="lid-land-first"><b>Wo wohnst du?</b><small>Im Test sind 3 Fragen zu deinem Bundesland.</small></label><select id="lid-land-first"><option value="">Bundesland wählen …</option>${Object.entries(window.LID_LAENDER).map(([c, l]) => `<option value="${c}">${e(l.name)}</option>`).join('')}</select></section>`;
+      const sel = $('#lid-land-first');
+      sel.onchange = () => {
+        if (!sel.value || !DM.lidSetLand(sel.value)) return;
+        const low = $('#lid-land-sel'); if (low) low.value = sel.value;
+        choose(g);
+      };
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      sel.focus({ preventScroll: true });
+      return true;
+    };
     /* Calm start: before any clock runs, ask what the learner wants (part first). */
-    const choose = g => {
+    const choose = (g, whole) => {
+      if (id === 'lid' && askLand(g)) return;
       const idx = groupIdx(ex, g), mins = groupMin(ex, g);
       const picks = ex.sections.length < 2 ? '' : idx.flatMap(si => {
         const s = ex.sections[si];
         return isOralSec(s) ? s.parts.map((p, pi) => p.kind !== 'speak' ? '' : `<button type="button" class="dm-btn dm-btn-quiet" data-cpart="${si}.${pi}">${e(p.title)}${p.minutes ? ` (${p.minutes}&nbsp;Min.)` : ''}</button>`)
           : [`<button type="button" class="dm-btn dm-btn-quiet" data-csec="${si}">${e(s.title)} (${s.minutes}&nbsp;Min.)</button>`];
       }).join('');
+      // whole = came from "Modelltest … starten": the whole test stands first and is the main button
+      const full = `<button type="button" class="dm-btn${picks && !whole ? ' dm-btn-quiet' : ''}" id="sim-c-free">Ganzer Test ohne Uhr</button>
+          <button type="button" class="dm-btn dm-btn-quiet" id="sim-c-clock">Ganzer Test mit Uhr (${mins}&nbsp;Min.)</button>`;
       const box = $('#sim-choice');
       box.innerHTML = `<aside class="dm-card sim-choicebox" role="group" aria-labelledby="sim-ch-h"><h2 id="sim-ch-h">${id === 'lid' ? 'Test „Leben in Deutschland“' : e(GROUP[g].name)}: Wie möchtest du üben?</h2>
         <div class="sim-choicebtns">
-          ${picks ? '<button type="button" class="dm-btn" id="sim-c-part" aria-expanded="false" aria-controls="sim-c-parts">Nur einen Teil üben</button><div id="sim-c-parts" class="sim-partbtns" hidden>' + picks + '</div>' : ''}
-          <button type="button" class="dm-btn${picks ? ' dm-btn-quiet' : ''}" id="sim-c-free">Ganzer Test ohne Uhr</button>
-          <button type="button" class="dm-btn dm-btn-quiet" id="sim-c-clock">Ganzer Test mit Uhr (${mins}&nbsp;Min.)</button>
+          ${whole ? full : ''}${picks ? `<button type="button" class="dm-btn${whole ? ' dm-btn-quiet' : ''}" id="sim-c-part" aria-expanded="false" aria-controls="sim-c-parts">Nur einen Teil üben</button><div id="sim-c-parts" class="sim-partbtns" hidden>${picks}</div>` : ''}${whole ? '' : full}
         </div><p class="dm-small">Ohne Uhr gibt es keinen Zeitdruck und nichts wird von allein abgegeben. Mit Uhr läuft die Zeit wie in der Prüfung.</p>
         <p><button type="button" class="dm-btn dm-btn-quiet" id="sim-c-x">Abbrechen</button></p></aside>`;
       const pb = $('#sim-c-part');
@@ -426,10 +443,10 @@
       $('#sim-c-clock').onclick = () => startOrAsk(g, false);
       $('#sim-c-x').onclick = () => { box.innerHTML = ''; $(`[data-start="${g}"]`)?.focus({ preventScroll: true }); };
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      (pb || $('#sim-c-free')).focus({ preventScroll: true });
+      (whole ? $('#sim-c-free') : pb || $('#sim-c-free')).focus({ preventScroll: true });
     };
     $$('[data-start]').forEach(b => b.addEventListener('click', () => choose(b.dataset.start)));
-    if (openChoice && $(`[data-start="${openChoice}"]`)) choose(openChoice);
+    if (openChoice && $(`[data-start="${openChoice}"]`)) choose(openChoice, true);
     $('#sim-new')?.addEventListener('click', ev => { const b = ev.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich? Dein Stand wird gelöscht.'; return; } delete store()[id]; save(); intro(id); });
     $$('[data-unpark]').forEach(b => b.addEventListener('click', () => unpark(id)));
     $$('[data-part]').forEach(b => b.addEventListener('click', () => { const [si, pi] = b.dataset.part.split('.').map(Number); begin(id, ex, 'single', si, pi); }));
@@ -1018,10 +1035,10 @@
     }
     if (rule === 'dtz') {
       const lv = (v, b1, a2) => v >= b1 ? 'B1' : v >= a2 ? 'A2' : 'unter A2';
-      if (open.s) { const hl = lv(g('hl'), 33, 20); return { pass: null, open: true, head: `Hören/Lesen: ${hl}. Schreiben: ${NOTYET}`, lines: [`Hören und Lesen: ${fmt(g('hl'))} von 45 → ${hl}`, `Schreiben: ${NOTYET} – ${RATE_IT}`, tail] }; }
-      if (open.m) return { pass: null, open: true, head: `Sprechen: ${NOTYET}`, lines: [`Sprechen: ${NOTYET} – ${RATE_IT}`, tail] };
-      if (mode === 'written') { const hl = lv(g('hl'), 33, 20), s = lv(g('s'), 15, 7); return { pass: null, head: `Schriftlich: Hören/Lesen ${hl}, Schreiben ${s}`, lines: [`Hören und Lesen: ${fmt(g('hl'))} von 45 → ${hl}`, `Schreiben: ${fmt(g('s'))} von 20 → ${s}`, 'Für B1 brauchst du Sprechen B1, einen weiteren Teil B1 und im dritten Teil mindestens A2 (seit 1.11.2026). ' + tail] }; }
-      const m = lv(g('m'), 75, 35); return { pass: null, head: `Sprechen: ${m}`, lines: [`Sprechen: ${fmt(g('m'))} von 100 → ${m}`, tail] };
+      if (open.s) { const hl = lv(g('hl'), 33, 20); return { pass: null, open: true, head: `Noch kein Ergebnis: Bewerte zuerst ${waiting(open)}`, lines: [`Hören und Lesen: ${fmt(g('hl'))} von 45 → ${hl}`, `Schreiben: ${NOTYET} – ${RATE_IT}`, tail] }; }
+      if (open.m) return { pass: null, open: true, head: `Noch kein Ergebnis: Bewerte zuerst ${waiting(open)}`, lines: [`Sprechen: ${NOTYET} – ${RATE_IT}`, tail] };
+      if (mode === 'written') { const hl = lv(g('hl'), 33, 20), s = lv(g('s'), 15, 7); return { pass: null, head: `Schriftlich: Hören/Lesen ${hl}, Schreiben ${s}`, lines: ['Für B1 brauchst du Sprechen B1, einen weiteren Teil B1 und im dritten Teil mindestens A2 (seit 1.11.2026). ' + tail] }; }
+      const m = lv(g('m'), 75, 35); return { pass: null, head: `Sprechen: ${m}`, lines: [tail] };
     }
     return null;
   }
@@ -1128,6 +1145,14 @@
       $('#sim-practice').innerHTML = practiceLink(ex, st, id);
       const nb = $('#sim-nextblock'); if (nb) nb.hidden = paper || busy || !(isBlock(st) && groupIdx(ex, other).length && ex.rule !== 'lid');
     };
+    /* "vollständig" only when nothing was left open */
+    const doneText = () => {
+      const parts = st.secs.flatMap(si => secParts(ex.sections[si], st));
+      const open = parts.reduce((a, p) => a + (p.items || []).filter(it => st.ans[it._n] == null).length, 0), empty = parts.filter(p => p.kind === 'write' && !words(st.write[p._key]?.text)).length;
+      const what = st.mode === 'full' ? 'Simulation' : isBlock(st) ? (id === 'lid' ? 'Test' : GROUP[st.mode].name) : 'Einzelner Prüfungsteil';
+      if (!open && !empty) return isBlock(st) || st.mode === 'full' ? `${what} vollständig.` : `${what}.`;
+      return `${what}${isBlock(st) || st.mode === 'full' ? ' abgegeben' : ''}. ${[open ? `${open} Aufgabe${open === 1 ? '' : 'n'} ohne Antwort.` : '', empty ? (empty === 1 ? 'Ein Text ist leer.' : `${empty} Texte sind leer.`) : ''].filter(Boolean).join(' ')}`;
+    };
     const mistakes = wrongForNotebook(ex, st, id), heftSig = JSON.stringify(st.ans);
     const sections = st.secs.map(si => {
       const s = ex.sections[si];
@@ -1140,7 +1165,7 @@
       }).join('')}</details>`;
     }).join('');
     DM.page(`${DM.crumbs([['Prüfungstraining', '#pruefung'], ['Simulationen', '#simulation'], [META[id].short, `#simulation/${id}`], ['Ergebnis']])}
-      <div class="dm-head"><h1>Dein Ergebnis: ${e(META[id].short)}</h1><p class="dm-lead">${mode && st.finished ? `Abgegeben am ${new Date(st.finished).toLocaleDateString('de-DE')}. ` : ''}${paper ? `Auswertung deiner Antworten aus dem PDF${st.lidSet ? ` (Probetest ${st.lidSet})` : ''}. ` : ''}${paper ? '' : st.mode === 'full' ? 'Simulation vollständig.' : isBlock(st) ? (id === 'lid' ? 'Test vollständig.' : `${GROUP[st.mode].name} vollständig.`) : 'Einzelner Prüfungsteil.'} Unten findest du alle Lösungen mit Erklärung.${st.pauses ? ` <span class="sim-pausenote">⏸ ${st.pauses}× pausiert – in der echten Prüfung läuft die Uhr ohne Pause.</span>` : ''}</p></div>
+      <div class="dm-head"><h1>Dein Ergebnis: ${e(META[id].short)}</h1><p class="dm-lead">${mode && st.finished ? `Abgegeben am ${new Date(st.finished).toLocaleDateString('de-DE')}. ` : ''}${paper ? `Auswertung deiner Antworten aus dem PDF${st.lidSet ? ` (Probetest ${st.lidSet})` : ''}. ` : ''}${paper ? '' : doneText()} Unten findest du alle Lösungen mit Erklärung.${st.pauses ? ` <span class="sim-pausenote">⏸ ${st.pauses}× pausiert – in der echten Prüfung läuft die Uhr ohne Pause.</span>` : ''}</p></div>
       <section class="dm-card sim-sum" id="sim-sum" aria-live="polite"></section>
       <div id="sim-combo"></div>
       <div id="sim-practice"></div>

@@ -11,8 +11,8 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const books = () => (window.DM?.books || []).filter(b => b.amazon);
   // laufende Prüfung (#simulation/<id>/run), Lektion/Training/Übung (covers the bottom nav buttons), laufendes Spiel (.sp-play), Begrüßung (#dm-tour) oder offenes Fenster → nicht stören
-  // also all real practice routes (grammar/listening/reading practice, DTZ 30 days, games) and any visible quiz control
-  const ROUTES = /^#(simulation\/|lektion\/|training\/|uebung\/|ueben|kurs\/|lernstand|grammatik\/[^/]+\/ueben|hoeren\/|lesen\/.+|dtz-30-tage|spiele\/)/;
+  // also all real practice routes (grammar/listening/reading practice, DTZ 30 days, games, daily challenge, mistakes notebook) and any visible quiz control
+  const ROUTES = /^#(simulation\/|lektion\/|training\/|uebung\/|ueben|kurs\/|lernstand|grammatik\/[^/]+\/ueben|hoeren\/|lesen\/.+|dtz-30-tage|spiele\/|challenge|fehler)/;
   const quizInView = () => [...document.querySelectorAll('main .gr-opt, main .sim-item, main input:not([type=hidden]), main textarea, main select, main button[data-opt], main .sp-opt')]
     .some(n => { const r = n.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; });
   const busy = () => ROUTES.test(location.hash) || document.querySelector('.sp-play, #dm-tour, dialog[open], [aria-modal="true"]') || quizInView();
