@@ -2,6 +2,12 @@
  "note": "Neu auf der Seite – neueste Einträge oben. Wird vom Redaktionsplan (geplante Aufgaben) ergänzt.",
  "items": [
   {
+   "date": "2027-01-02",
+   "type": "neu",
+   "title": "Jetzt zum Anhören: alle 4 Bücher „Neue Nachricht von Fehroog“ (A1 bis C1) – 40 Kapitel mit KI-Stimmen",
+   "link": "#lesen/buch/fe-a1a2"
+  },
+  {
    "date": "2026-12-31",
    "type": "neu",
    "title": "Jetzt erhältlich: 5 neue PDF-Pakete für den DTZ – 3 für Lernende und 2 für Lehrkräfte",

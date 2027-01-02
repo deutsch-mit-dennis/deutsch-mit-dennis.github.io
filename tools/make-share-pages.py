@@ -278,7 +278,7 @@ SECTIONS = [
     ('vorbereitung', 'Prüfung vorbereiten: telc B1, telc B2, DTB', 'Aufbau, Strategien und typische Fallen für jeden Prüfungsteil bei telc B1, telc B2 und DTB, mit Mini-Übungen, Redemitteln und 4-Wochen-Lernplan.'),
     ('ueben', 'Deutsch üben: Grammatik, Wörter, Sprechen, Schreiben, Hören', 'Fünf Bereiche zum Üben: Grammatik, Wörter und Verben, Sprechen, Schreiben, Hören und Diktat – mit sofortiger Rückmeldung, kostenlos, ohne Anmeldung.'),
     ('hoeren', 'Hörverstehen üben: DTZ, DTB B1 und B2 online', 'Hörtexte mit Aufgaben wie in der Prüfung: Ansagen, Mailbox, Gespräche und Durchsagen für DTZ, DTB B1 und B2. Kostenlos, mit natürlicher Stimme.'),
-    ('lesen', 'Deutsch lesen: 16 Lesebücher A1–C1 und Lesetraining', '16 kostenlose Lesebücher A1–C1 mit Übungen und PDF, 10 mit Übersetzung in 8 Sprachen, 8 zum Anhören. Dazu Lesetraining wie im DTZ und DTB.'),
+    ('lesen', 'Deutsch lesen: 16 Lesebücher A1–C1 und Lesetraining', '16 kostenlose Lesebücher A1–C1 mit Übungen und PDF, 10 mit Übersetzung in 8 Sprachen, 12 als Hörbuch. Dazu Lesetraining wie im DTZ und DTB.'),
     ('spiele', 'Deutsch lernen mit Spielen: Lernspiele A1–C1', f'{len(GAMES)} kostenlose Lernspiele: der, die, das, Satzbau, Uhrzeit, Verben, Einbürgerungstest und Spiele mit Geschichte – auf dem Handy, ohne Anmeldung.'),
     ('bild', 'Bildbeschreibung DTZ: Beispiele, Redemittel', 'Bild beschreiben im DTZ (Sprechen Teil 2): vier Beispiele mit Musterbeschreibung, Redemittel, Übungen zu Adjektiven und Relativsätzen. Kostenlos.'),
     ('challenge', 'Tages-Challenge: 10 Aufgaben, jeden Tag neu', 'Artikel, Verben, Satzbau, Wortschatz und „Leben in Deutschland“ – 3 Minuten am Tag. Wie lang wird deine Lernserie?'),
@@ -354,7 +354,7 @@ plain = lambda t: re.sub(r'<[^>]+>', '', t)
 
 def words_html(W, more):
     # C1 has no PDF yet; its entries carry a short German explanation e (shown before the example sentence)
-    return ((f'\n<p>Alle Wörter auch als <a href="/{esc(W["pdf"])}">Wortliste zum Ausdrucken (PDF)</a>. {more}</p>\n' if W.get('pdf') else f'\n<p>{more}</p>\n')
+    return ((f'\n<p>{W.get("pdfWords", "Alle Wörter")} auch als <a href="/{esc(W["pdf"])}">Wortliste zum Ausdrucken (PDF)</a>. {more}</p>\n' if W.get('pdf') else f'\n<p>{more}</p>\n')
             + ''.join(f'<h2>{esc(t["name"])} ({len(t["words"])} {"Redemittel" if t["words"][0]["k"] == "R" else "Wörter"})</h2>\n<ul>'
                       + ''.join(f'<li><b>{esc(plain(w["w"]))}</b>{" (" + esc(plain(w["f"])) + ")" if w.get("f") else ""}: {esc(w["e"]) + " – " if w.get("e") else ""}{esc(w.get("b", ""))}</li>' for w in t['words'])
                       + '</ul>\n' for t in W['themes']))
@@ -368,7 +368,7 @@ MORE = {'b1-woerter': 'Mehr für B1: <a href="/niveau/b1/">alles für B1</a> · 
         'a1-woerter': 'Mehr für Anfänger: <a href="/niveau/a1/">alles für A1</a> · <a href="/berufe/">Berufe A1 mit der/die und Plural</a> · <a href="/niveau/a0/">ganz neu anfangen (A0)</a> · <a href="/spiele/karteikarten/">Diese Wörter als Karteikarten wischen</a>.'}
 for r, W in (X.get('w') or {}).items():
     if W:
-        EXTRA[r] = words_html(W, MORE[r])
+        EXTRA[r] = words_html({**W, 'pdfWords': '200 dieser Wörter'} if r == 'c1-woerter' else W, MORE[r])   # the C1 PDF lacks the 25 phrases from the reading book
 # C1 word page (#c1-woerter, 2026-12-18): counts and theme names come from c1-woerter-data.js
 _C1 = (X.get('w') or {}).get('c1-woerter')
 if _C1:
@@ -782,10 +782,12 @@ def lb_ser(b): return LB_SER.get(b['id'].split('-')[0] if '-' in b['id'] else ''
 LB_LANGS = {'en': 'Englisch', 'uk': 'Ukrainisch', 'ru': 'Russisch', 'ar': 'Arabisch', 'fa': 'Persisch', 'tr': 'Türkisch', 'es': 'Spanisch', 'it': 'Italienisch'}
 LB_LANG_TXT = ', '.join(list(LB_LANGS.values())[:-1]) + ' oder ' + list(LB_LANGS.values())[-1]
 LB_SEC = json.load(open(os.path.join(R, 'tools', 'lesebuch-audio.json'), encoding='utf-8'))   # seconds per chapter {"ck-b2": [265, …]}, measured with ffprobe when the MP3s are made
-def lb_mp3(b, n): return f'audio/lesebuch/{b["id"]}-k{n:02d}.mp3'
-def lb_audio(b): return all(os.path.exists(os.path.join(R, lb_mp3(b, c['n']))) for c in b['chapters'])
+LB_EXT = {'fe': 'buch-audio/fehroog'}   # series whose MP3s live in the separate repo buch-audio (same domain); "has audio" = all seconds are in LB_SEC
+def lb_ext(b): return LB_EXT.get(b['id'].split('-')[0])
+def lb_mp3(b, n): return f'{lb_ext(b) or "audio/lesebuch"}/{b["id"]}-k{n:02d}.mp3'
+def lb_audio(b): return len(LB_SEC.get(b['id'], [])) == len(b['chapters']) if lb_ext(b) else all(os.path.exists(os.path.join(R, lb_mp3(b, c['n']))) for c in b['chapters'])
 def lb_tr(b): return all(os.path.exists(os.path.join(R, 'lesebuch-tr', f'{b["id"]}{s}.json')) for s in [''] + ['.' + l for l in LB_LANGS])
-def lb_voice(b): return 'KI-Stimmen' if b['id'].startswith('ck-') else 'KI-Stimme'
+def lb_voice(b): return 'KI-Stimmen' if b['id'].startswith(('ck-', 'fe-')) else 'KI-Stimme'
 def lb_kurz(b):
     t = (f'„{b["title"]}“ ist ein kostenloses Lesebuch für Deutschlernende (Niveau {b["level"]}) aus der Reihe „{lb_ser(b)[1]}“: '
          f'{len(b["chapters"])} Kapitel' + (', jedes mit einem Rätsel, dazu Übungen und PDF.' if all(c.get('riddle') for c in b['chapters']) else ', die zusammen eine Geschichte ergeben, mit Übungen und PDF.' if b['id'].startswith('fe-') else ' mit Übungen und PDF.'))
@@ -836,12 +838,9 @@ def lb_html(b):
 LB_KW = {'': ('Lesebuch Deutsch {lv} kostenlos (PDF)', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen'),
          'ck': ('Dialoge Deutsch {lv} mit Audio und PDF', 'Dialoge Deutsch {lv} (PDF)', 'Geschichten mit vielen Dialogen'),
          'fb': ('Rätselgeschichten Deutsch {lv} (PDF)', 'Rätselgeschichten Deutsch {lv}', 'Rätselgeschichten mit Worterklärungen'),
-         'fe': ('Nachrichten und E-Mails auf Deutsch lesen ({lv})', 'E-Mails auf Deutsch lesen ({lv})', 'Geschichte mit Übersetzung in 8 Sprachen')}
+         'fe': ('Hörbuch Deutsch {lv} mit Text', 'Hörbuch Deutsch {lv}', 'Geschichte mit Übersetzung in 8 Sprachen')}
 def lb_kw(b):
     if '-' not in b['id'] and lb_tr(b): return ('Lesebuch Deutsch {lv} mit Übersetzung', 'Lesebuch Deutsch {lv}', 'Geschichten mit Worterklärungen')
-    # the titles name what the book really contains: short notes (A1–A2), letters (C1)
-    if b['id'] == 'fe-a1a2': return ('Nachrichten auf Deutsch lesen ({lv})',) * 2 + ('Geschichte mit Übersetzung in 8 Sprachen',)
-    if b['id'] == 'fe-c1': return ('Briefe auf Deutsch lesen ({lv})',) * 2 + ('Geschichte mit Übersetzung in 8 Sprachen',)
     return LB_KW[b['id'].split('-')[0] if '-' in b['id'] else '']
 def lb_ld(b):
     return [{'@context': 'https://schema.org', '@type': 'Book', 'name': b['title'], 'alternativeHeadline': b['subtitle'], 'url': f'{SITE}/lesen/buch/{b["id"]}/',
@@ -991,7 +990,7 @@ for g in GAMES:
         KURZ[f'spiele/{g["id"]}'] = {'text': first_words(txt), 'stand': day}
 for b in LB:
     new = lb_tr(b) or lb_audio(b)
-    day = git_day(f'lesebuch/{b["id"]}.json', *([f'lesebuch-tr/{b["id"]}.json', f'lesebuch-tr/{b["id"]}.en.json'] if lb_tr(b) else []), *([lb_mp3(b, 1)] if lb_audio(b) else []))
+    day = git_day(f'lesebuch/{b["id"]}.json', *([f'lesebuch-tr/{b["id"]}.json', f'lesebuch-tr/{b["id"]}.en.json'] if lb_tr(b) else []), *(['tools/lesebuch-audio.json' if lb_ext(b) else lb_mp3(b, 1)] if lb_audio(b) else []))
     if day and f'lesen/buch/{b["id"]}' not in KURZ:
         KURZ[f'lesen/buch/{b["id"]}'] = {'stand': day, 'text': lb_kurz(b) if new else first_words(
             f'„{b["title"]}“ ist ein kostenloses Lesebuch für Deutschlernende auf Niveau {b["level"]} aus der Reihe „{lb_ser(b)[1]}“: '

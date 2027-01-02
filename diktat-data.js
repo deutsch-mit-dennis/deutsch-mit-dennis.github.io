@@ -73,7 +73,7 @@ DM.diktat = {
     ["Der Zug fährt um vierzehn Uhr fünfunddreißig.", "tb19a05a7"],
     ["Wohnen Sie dort allein oder mit Familie?", "ted378aeb"],
     ["Ein Kilo Äpfel kostet zwei Euro fünfzig.", "tf4c2a423"],
-    ["Eine Briefmarke für einen Brief kostet fünfundneunzig Cent.", "t37c2f862"],
+    ["Ein Körnerbrötchen kostet fünfundneunzig Cent.", "tbb415cdf"],
     ["Die Ausländerbehörde ist donnerstags bis achtzehn Uhr geöffnet.", "tc7f97567"],
     ["Die Besprechung ist morgen um Viertel vor zwölf.", "t84af200d"],
     ["Fahren Sie manchmal in Ihr Heimatland?", "t16509be7"],

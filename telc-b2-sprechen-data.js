@@ -380,7 +380,7 @@
     },
     {
       h: "Ein Pflichtjahr für junge Menschen?",
-      t: "Politikerinnen und Politiker verschiedener Parteien schlagen vor, dass alle jungen Menschen nach der Schule ein soziales Pflichtjahr leisten. Sie könnten zum Beispiel in Pflegeheimen, Kitas, beim Katastrophenschutz oder bei der Bundeswehr arbeiten. So lerne die junge Generation andere Lebenswelten kennen, und der Zusammenhalt in der Gesellschaft werde gestärkt. Gleichzeitig bekämen soziale Einrichtungen dringend benötigte Hilfe. Jugendverbände lehnen eine Pflicht ab. Junge Menschen hätten in den letzten Jahren schon viel verzichten müssen. Besser sei es, freiwillige Dienste attraktiver zu machen, zum Beispiel durch ein höheres Taschengeld und kostenlose Bahntickets.",
+      t: "Politikerinnen und Politiker verschiedener Parteien schlagen vor, dass alle jungen Menschen nach der Schule ein soziales Pflichtjahr leisten. Sie könnten zum Beispiel in Pflegeheimen, Kitas, beim Katastrophenschutz oder bei der Bundeswehr arbeiten. So lerne die junge Generation andere Lebenswelten kennen, und der Zusammenhalt in der Gesellschaft werde gestärkt. Gleichzeitig bekämen soziale Einrichtungen dringend benötigte Hilfe. Jugendverbände lehnen eine Pflicht ab. Junge Menschen hätten in den letzten Jahren schon auf vieles verzichten müssen. Besser sei es, freiwillige Dienste attraktiver zu machen, zum Beispiel durch ein höheres Taschengeld und kostenlose Bahntickets.",
       pro: [
         "Junge Menschen sammeln wichtige Lebenserfahrung.",
         "Pflege und soziale Einrichtungen bekommen Unterstützung.",

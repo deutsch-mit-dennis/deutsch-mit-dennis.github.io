@@ -13,7 +13,7 @@ window.DMLazy = (() => {
   "spiele": [
     "lid-katalog.js?v=20261218p",
     "challenge-data.js?v=20261218p",
-    "spiele/zahlen.js?v=20261223g",
+    "spiele/zahlen.js?v=20270102a",
     "spiele/wowohin.js?v=20261223g",
     "spiele/dialog.js?v=20261223g",
     "spiele/brief.js?v=20261223g",
@@ -48,7 +48,7 @@ window.DMLazy = (() => {
     "schilder-data.js?v=20261227b",
     "schilder.js?v=20261227a",
     "lesebuch-tr.js?v=20261230x",
-    "lesebuch.js?v=20261230y"
+    "lesebuch.js?v=20270102a"
   ],
   "erste": [
     "erste-schritte-data.js?v=20261230y",
@@ -86,7 +86,7 @@ window.DMLazy = (() => {
   ],
   "b2t": [
     "sprachbausteine-data.js?v=20261230s",
-    "telc-b2-sprechen-data.js?v=20261230y",
+    "telc-b2-sprechen-data.js?v=20270102a",
     "b2-training.js?v=20261230s"
   ],
   "b130": [
@@ -122,7 +122,7 @@ window.DMLazy = (() => {
     "witz.js?v=20261211kz1"
   ],
   "mikula": [
-    "mikula.js?v=20261225a"
+    "mikula.js?v=20270102a"
   ],
   "mikulab": [
     "mikula-buch.js?v=20261107d"
@@ -134,7 +134,7 @@ window.DMLazy = (() => {
     "lieder-data.js?v=20261227u"
   ],
   "diktat": [
-    "diktat-data.js?v=20261217sd",
+    "diktat-data.js?v=20270102a",
     "diktat.js?v=20261218m"
   ],
   "schreibplus": [

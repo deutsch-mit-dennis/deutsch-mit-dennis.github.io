@@ -64,6 +64,7 @@
       ${follow}
       <a class="mk-game" href="#spiele/mikula"><span aria-hidden="true">💎</span><span><b>Neu: Lernspiel „Mikula sucht den Weg nach Hause“</b><small>Hilf Mikula am Bahnhof und im Supermarkt – A1, A2 oder B1.</small></span><span aria-hidden="true">→</span></a>
       <div class="mk-list" aria-busy="true"><p class="dm-hint">Folgen werden geladen …</p></div>
+      <p class="mk-note">Zum Buch „Mikula sucht den Weg nach Hause“: <a href="/mikula-buch/">alle Hörtexte anhören</a>.</p>
       <p class="mk-note">Mikula ist eine KI-Figur. Bild und Stimme von Mikula sind KI-generiert, die Erklärungen spricht Dennis.</p>
     </section>`;
     if (DM.addKurz) DM.addKurz(); // short answer + author line from the generated copy (/mikula/, /witz/)

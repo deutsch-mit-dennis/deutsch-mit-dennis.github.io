@@ -11668,12 +11668,6 @@
 "text": "fc81277d0e",
 "whole": true
 },
-"t37c2f862": {
-"v": "a854e4aec2",
-"engine": "gemini",
-"sig": "a854e4aec2",
-"text": "93d2ce3aa3"
-},
 "t37c4ad2c": {
 "v": "2ae5326c8a",
 "engine": "elevenlabs",
@@ -29146,6 +29140,12 @@
 "engine": "elevenlabs",
 "sig": "b6b4c10054",
 "text": "c7543b5f00"
+},
+"tbb415cdf": {
+"v": "ce666f86ce",
+"engine": "gemini",
+"sig": "ce666f86ce",
+"text": "233afff6f5"
 },
 "tbb41b59d": {
 "v": "54faa9338c",

@@ -38,8 +38,10 @@
   const ser = b => b.series || 'hh';
   const serOf = b => SERIES.find(s => s.key === ser(b));
   const size = b => serOf(b).w || [805, 537];
-  const AUDIO = { a1a2: 1, b1: 1, b2: 1, c1: 1, 'ck-a1a2': 'ck', 'ck-b1': 'ck', 'ck-b2': 'gm', 'ck-c1': 'gm' };  /* 1 = one ElevenLabs voice, 'ck' = several ElevenLabs voices, 'gm' = several Gemini voices (AI Studio) */
-  const AUDIO_NOTE = { 1: 'KI-Stimme (ElevenLabs)', ck: 'KI-Stimmen (ElevenLabs), jede Hauptfigur mit eigener Stimme', gm: 'KI-Stimmen (Gemini), jede Hauptfigur mit eigener Stimme' };
+  const AUDIO = { a1a2: 1, b1: 1, b2: 1, c1: 1, 'ck-a1a2': 'ck', 'ck-b1': 'ck', 'ck-b2': 'gm', 'ck-c1': 'gm', 'fe-a1a2': 'ck', 'fe-b1': 'mx', 'fe-b2': 'mx', 'fe-c1': 'mx' };  /* 1 = one ElevenLabs voice, 'ck' = several ElevenLabs voices, 'gm' = several Gemini voices (AI Studio), 'mx' = both */
+  const AUDIO_NOTE = { 1: 'KI-Stimme (ElevenLabs)', ck: 'KI-Stimmen (ElevenLabs), jede Hauptfigur mit eigener Stimme', gm: 'KI-Stimmen (Gemini), jede Hauptfigur mit eigener Stimme', mx: 'KI-Stimmen (Gemini und ElevenLabs), jede Hauptfigur mit eigener Stimme' };
+  /* Fehroog lives in the separate repo buch-audio (GitHub Pages: 1 GB per site), served below /buch-audio/ on the same domain */
+  const mp3 = (id, n) => `${id.startsWith('fe-') ? '/buch-audio/fehroog' : 'audio/lesebuch'}/${id}-k${String(n).padStart(2, '0')}.mp3?v=20270102a`;
   const SCENE = { hh: 'eine Szene aus dem Haus Am Holunderhof 7', ck: 'eine Szene aus dem Café Komma', fb: 'eine Szene aus dem Fundbüro auf Gleis 9', fe: 'eine Szene von der Insel Fehroog' };
   const meta = id => BOOKS.find(b => b.id === id);
   const cache = {};
@@ -49,6 +51,12 @@
   const norm = t => String(t || '').toLocaleLowerCase('de').replace(/[.,!?;:„“"'»«…]/g, '').replace(/\s+/g, ' ').trim();
 
   const css = `
+.lb-same{margin:16px 0 0;line-height:2}
+.lb-same a{white-space:nowrap}
+.lb-sample{margin:16px 0 0;border:1px solid var(--dm-line);border-radius:var(--dm-r);padding:0 14px}
+.lb-sample summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;box-sizing:border-box}
+.lb-sample h2{margin-top:.2em}
+.lb-sample blockquote{margin:12px 0;padding:10px 12px;border-left:3px solid var(--dm-line)}
 .lb-page .lb-lead{margin:.3em 0 0;color:var(--dm-muted)}
 .lb-shelf{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lb-shelf li{margin:0;min-width:0;display:flex;flex-direction:column}
@@ -199,6 +207,12 @@
     $('#lb-retry').onclick = () => window.route();
   }
 
+  /* chapter 1 as a closed sample; books with riddles stop at the riddle */
+  function sample(d) {
+    const c = d.chapters[0], t = s => x(s.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1'));
+    return `<details class="lb-sample"><summary>Leseprobe: Kapitel 1</summary><div lang="de"><h2>${x(c.title)}</h2>${c.paragraphs.slice(0, c.riddle ? c.riddle.after + 1 : undefined).map(p => p.doc ? `<blockquote><p><b>${x(p.doc)}</b><br>${p.lines.map(t).join('<br>')}</p></blockquote>` : `<p>${t(p)}</p>`).join('')}</div></details>`;
+  }
+
   function book(d) {
     const last = mem().lesebuch[d.id], st = DM.store.done || {}, b = meta(d.id), s = serOf(b);
     DM.page(`${DM.crumbs([['Lesen', '#lesen'], [d.title]])}
@@ -209,6 +223,8 @@
       <h2>Kapitel</h2>
       <ol class="lb-chs">${d.chapters.map(c => { const done = st[`lb:${d.id}:${c.n}`]; return `<li><a href="#lesen/buch/${d.id}/${c.n}" class="${done ? 'is-done' : ''}"><span aria-hidden="true">${c.n}</span><span>${x(c.title)}</span>${done ? '<span class="lb-ok" aria-label="gelesen">✓</span>' : ''}</a></li>`; }).join('')}</ol>
       <p class="lb-next"><a class="dm-btn dm-btn-quiet" href="#lesen/buch/${d.id}/loesungen">✅ Alle Lösungen</a></p>
+      ${ser(b) === 'fe' ? sample(d) : ''}
+      <p class="lb-same"><b>Gleiches Niveau:</b> ${BOOKS.filter(o => o.level === b.level && o.id !== b.id).map(o => `<a href="/lesen/buch/${o.id}/">${x(o.title)}</a>`).join(' · ')}</p>
       <p class="lb-ai">Illustrationen: KI-generiert (Gemini). Alle Figuren und Orte sind erfunden.</p>`, 'lb-page');
   }
 
@@ -273,7 +289,7 @@
     const rid = c.riddle, cut = rid ? rid.after + 1 : c.paragraphs.length;
     const text = c.paragraphs.slice(0, cut).map(para).join(''), more = c.paragraphs.slice(cut).map(para).join('');
     const phr = (c.phrases || []).length ? `<aside class="lb-phr" aria-labelledby="lb-phr-h"><h2 id="lb-phr-h">💬 So sagt man das</h2><ul>${c.phrases.map(q => `<li><b>${x(q.phrase)}</b><small>${x(q.use)}</small></li>`).join('')}</ul></aside>` : '';
-    const audio = AUDIO[d.id] ? `<section class="lb-audio" aria-label="Kapitel anhören"><p>🎧 Kapitel anhören</p><audio controls preload="none" src="audio/lesebuch/${d.id}-k${String(n).padStart(2, '0')}.mp3?v=20261211b"></audio><div class="lb-row"><button type="button" class="dm-btn dm-btn-quiet lb-slow" aria-pressed="false">🐢 Langsamer</button><small>${AUDIO_NOTE[AUDIO[d.id]]}. Tipp: Hören und mitlesen.</small></div></section>` : '';
+    const audio = AUDIO[d.id] ? `<section class="lb-audio" aria-label="Kapitel anhören"><p>🎧 Kapitel anhören</p><audio controls preload="none" src="${mp3(d.id, n)}"></audio><div class="lb-row"><button type="button" class="dm-btn dm-btn-quiet lb-slow" aria-pressed="false">🐢 Langsamer</button><small>${AUDIO_NOTE[AUDIO[d.id]]}. Tipp: Hören und mitlesen.</small></div></section>` : '';
     const total = d.chapters.length, next = n < total ? n + 1 : 0;
     const tail = `${notes.length ? `<h2 class="dm-vh">Wörter</h2><ol class="lb-notes" aria-label="Wörter erklärt">${notes.map(([w, e]) => `<li><b>${x(w)}</b>: ${x(e)}</li>`).join('')}</ol>` : ''}
       ${phr}

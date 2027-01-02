@@ -6,16 +6,16 @@ Dennis Prudnikau ist DaZ-Lehrer und lizenzierter Prüfer für DTZ, telc und DTB 
 
 Vollständige Liste aller Seiten mit Kurzbeschreibung: [llms-full.txt](https://deutsch-mit-dennis.de/llms-full.txt). Autor und Ansprechpartner: [Über mich](https://deutsch-mit-dennis.de/ueber-mich/).
 
-## Zahlen auf einen Blick (Stand 30.12.2026)
+## Zahlen auf einen Blick (Stand 02.01.2027)
 - 94 eigene Lieder A1–C1
 - 33 kostenlose Lernspiele
 - 1315 Karteikarten A1–C1 im Spiel „Wörter wischen“
 - 300 allgemeine Fragen „Leben in Deutschland“ + 10 je Bundesland (alle 16 Bundesländer), also 310 Fragen für jedes Bundesland
 - 16 Probeprüfungen (DTZ 3, telc B1 2, telc B2 2, DTB B1 4, DTB B2 5), dazu die LiD-Simulation
-- 16 Lesebücher in 4 Reihen: „Holunderhof 7“, „Café Komma“, „Fundbüro Gleis 9“ und „Neue Nachricht von Fehroog“ (je A1–A2, B1, B2, C1); 8 davon mit Audio (Holunderhof 7 und Café Komma), 10 mit Übersetzung zum Antippen in 8 Sprachen (alle für A1–A2 und B1, die Reihe Fehroog auch B2 und C1)
+- 16 Lesebücher in 4 Reihen: „Holunderhof 7“, „Café Komma“, „Fundbüro Gleis 9“ und „Neue Nachricht von Fehroog“ (je A1–A2, B1, B2, C1); 12 davon als Hörbuch mit Text (Holunderhof 7, Café Komma und Neue Nachricht von Fehroog), 10 mit Übersetzung zum Antippen in 8 Sprachen (alle für A1–A2 und B1, die Reihe Fehroog auch B2 und C1)
 - 39 Antwortseiten zu häufigen Fragen
 
-Zuletzt aktualisiert: 30.12.2026
+Zuletzt aktualisiert: 02.01.2027
 
 <!-- fakten:start (tools/llms_facts.py, from pruefung-fakten.js) -->
 ## Wichtigste Prüfungsfakten (Stand, Quelle)
@@ -37,7 +37,7 @@ Die Startseite zeigt nur sechs große Wahlmöglichkeiten (für Lernende A1–B1,
 - [Spielen](https://deutsch-mit-dennis.de/spiele/): 33 kostenlose Lernspiele (der/die/das, Satzbau, Uhrzeit, Verben, Leben in Deutschland, Vokabeln mit „Wörter wischen“), darunter drei Spiele mit Geschichte; dazu [Kahoot-Quiz](https://deutsch-mit-dennis.de/kahoot/)
 - [Prüfung](https://deutsch-mit-dennis.de/pruefung/): Training und Modelltests mit echter Zeit für DTZ, telc B1/B2 und DTB B1/B2 – ein Knopf für den nächsten Modelltest, „Üben ohne Uhr“ nach Prüfungsteil, dazu alle Modelltests, Infos und PDFs; eigene Aufgaben im Stil der Prüfung
   - [Leben in Deutschland / Einbürgerungstest](https://deutsch-mit-dennis.de/lid/): eigener Bereich unter Prüfung mit allen 310 Fragen je Bundesland (300 allgemeine + 10 zum Bundesland), Lernmodus und Testsimulation mit 33 Fragen und Uhr
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 16 Lesebücher in 4 Reihen (Holunderhof 7, Café Komma mit vielen Dialogen, Fundbüro Gleis 9 mit Rätseln zum Mitraten, Neue Nachricht von Fehroog mit Chats, E-Mails und Briefen), A1–C1. In den Büchern für A1–A2 und B1 und in allen vier Fehroog-Büchern zeigt ein Tipp auf ein Wort sofort Grundform, Übersetzung des Wortes und Übersetzung des ganzen Satzes (Englisch, Ukrainisch, Russisch, Arabisch, Persisch, Türkisch, Spanisch, Italienisch); Holunderhof 7 und Café Komma auch zum Anhören. Dazu Lesetraining wie im DTZ und DTB
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 16 Lesebücher in 4 Reihen (Holunderhof 7, Café Komma mit vielen Dialogen, Fundbüro Gleis 9 mit Rätseln zum Mitraten, Neue Nachricht von Fehroog mit Chats, E-Mails und Briefen), A1–C1. In den Büchern für A1–A2 und B1 und in allen vier Fehroog-Büchern zeigt ein Tipp auf ein Wort sofort Grundform, Übersetzung des Wortes und Übersetzung des ganzen Satzes (Englisch, Ukrainisch, Russisch, Arabisch, Persisch, Türkisch, Spanisch, Italienisch); Holunderhof 7, Café Komma und Neue Nachricht von Fehroog auch zum Anhören. Dazu Lesetraining wie im DTZ und DTB
 Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem Gerät.
 
 ## Niveaus A0–B2
@@ -81,7 +81,7 @@ Alles ist kostenlos und ohne Anmeldung; der Lernstand bleibt im Browser auf dem 
 - [Rechtschreibung: das oder dass, groß oder klein, ss oder ß](https://deutsch-mit-dennis.de/grammatik/rechtschreibung/): Regel mit Probe und Übungen (B1)
 - [Indirekte Fragen: höflich fragen](https://deutsch-mit-dennis.de/grammatik/b1-indirekte-fragen/), [obwohl, trotzdem, deshalb](https://deutsch-mit-dennis.de/grammatik/b1-obwohl-trotzdem/), [Lange Wörter (Komposita)](https://deutsch-mit-dennis.de/grammatik/a2-komposita/): neue Grammatik-Themen B1 und A2 mit je 18 Übungen
 - [Hören](https://deutsch-mit-dennis.de/hoeren/): Hörtexte und Aufgaben nach Niveau
-- [Lesen](https://deutsch-mit-dennis.de/lesen/): 16 Lesebücher (8 mit Audio, 10 mit Übersetzung) und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
+- [Lesen](https://deutsch-mit-dennis.de/lesen/): 16 Lesebücher (12 mit Audio, 10 mit Übersetzung) und Lesetraining (kurze Texte mit Fragen wie im DTZ und DTB)
 - [Sprechen und Schreiben](https://deutsch-mit-dennis.de/ueben/): Übungen zu mündlichen und schriftlichen Aufgaben
 - [Aussprache](https://deutsch-mit-dennis.de/laute/): Laute und Wortakzent üben, mit Hörquiz, „Hör und schreib das Wort“ und Nachsprechen
 
@@ -107,7 +107,7 @@ Geschichten aus einem erfundenen Fundbüro am Bahnhof: Erzählung, Dialoge und k
 - [Was niemand abholt (C1)](https://deutsch-mit-dennis.de/lesen/buch/fb-c1/): Erinnerung, Herkunft und ein Fundbüro vor dem Ende
 
 ## Lesebücher „Neue Nachricht von Fehroog“ (kostenlos, je 10 Kapitel, Worterklärungen, Übungen, Lösungen, PDF)
-Geschichten von einer erfundenen kleinen Nordseeinsel, erzählt mit Chats, Zetteln, E-Mails, Formularen und Briefen. Jedes Buch ist eine durchgehende Geschichte mit fünf Rätseln im Text; in den Übungen schreibt man selbst Antworten. Ein Kapitel hat im Schnitt rund 350 (A1–A2), 550 (B1), 700 (B2) oder 950 (C1) Wörter. Alle vier Bücher online mit Übersetzung in 8 Sprachen. Kein Audio.
+Geschichten von einer erfundenen kleinen Nordseeinsel, erzählt mit Chats, Zetteln, E-Mails, Formularen und Briefen. Jedes Buch ist eine durchgehende Geschichte mit fünf Rätseln im Text; in den Übungen schreibt man selbst Antworten. Ein Kapitel hat im Schnitt rund 350 (A1–A2), 550 (B1), 700 (B2) oder 950 (C1) Wörter. Alle vier Bücher online mit Übersetzung in 8 Sprachen und als Hörbuch (KI-Stimmen).
 - [Wer ist Frieda? (A1–A2)](https://deutsch-mit-dennis.de/lesen/buch/fe-a1a2/): Zettel, Termine und kurze Nachrichten
 - [Die ganze Insel liest mit (B1)](https://deutsch-mit-dennis.de/lesen/buch/fe-b1/): Gruppenchat, Bewerbung und Missverständnisse
 - [Dieses Haus gibt es nicht (B2)](https://deutsch-mit-dennis.de/lesen/buch/fe-b2/): Beschwerden, Betrug und klare Antworten

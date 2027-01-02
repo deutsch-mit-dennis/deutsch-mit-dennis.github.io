@@ -258,8 +258,8 @@
       "In acht Sprachen: Englisch, Ukrainisch, Russisch, Arabisch, Persisch, Türkisch, Spanisch und Italienisch. Das geht in allen acht Büchern für A1–A2 und B1 und in der Reihe „Neue Nachricht von Fehroog“ auch in den Büchern für B2 und C1. In den anderen Büchern für B2 und C1 sind schwierige Wörter auf Deutsch erklärt. Die Übersetzungen sind mit KI erstellt und geprüft; einzelne Fehler sind möglich."
     ],
     [
-      "Welche deutschen Lesebücher kann ich auch anhören?",
-      "Acht von sechzehn: alle vier Bücher der Reihe „Holunderhof 7“ und alle vier der Reihe „Café Komma“, jeweils von A1–A2 bis C1. Jedes Kapitel hat eine eigene Aufnahme mit KI-Stimmen. Du kannst sie langsamer stellen und mitlesen. „Fundbüro Gleis 9“ und „Neue Nachricht von Fehroog“ gibt es nur zum Lesen."
+      "Gibt es kostenlose Hörbücher zum Deutschlernen mit Text?",
+      "Ja, zwölf von sechzehn Lesebüchern: alle Bücher der Reihen „Holunderhof 7“, „Café Komma“ und „Neue Nachricht von Fehroog“, jeweils von A1–A2 bis C1. Jedes Kapitel hat eine eigene Aufnahme mit KI-Stimmen. Du kannst sie langsamer stellen und mitlesen. „Fundbüro Gleis 9“ gibt es nur zum Lesen."
     ],
     [
       "Welches Lesebuch hilft beim Sprechen?",
@@ -438,8 +438,8 @@
       "stand": "31.12.2026"
     },
     "lesen": {
-      "text": "Hier liest du sechzehn kostenlose Lesebücher von A1–A2 bis C1 oder kurze Lesetexte im Stil von DTZ und DTB. In zehn Büchern tippst du auf ein Wort und siehst die Übersetzung in deiner Sprache (8 Sprachen). Acht Bücher kannst du auch anhören. Nach jedem Kapitel gibt es Übungen mit Lösungen.",
-      "stand": "30.12.2026"
+      "text": "Hier liest du sechzehn kostenlose Lesebücher von A1–A2 bis C1 oder kurze Lesetexte im Stil von DTZ und DTB. In zehn Büchern tippst du auf ein Wort und siehst die Übersetzung in deiner Sprache (8 Sprachen). Zwölf Bücher kannst du auch anhören. Nach jedem Kapitel gibt es Übungen mit Lösungen.",
+      "stand": "02.01.2027"
     },
     "ueben": {
       "text": "Unter „Üben“ findest du fünf Bereiche: Grammatik mit Satz-Puzzle, Wörter und Verben, Sprechen mit Aussprache, Schreiben sowie Hören und Diktat. Du wählst ein Niveau oder Thema und übst kurze Aufgaben mit sofortiger Rückmeldung. Lesen hat einen eigenen Bereich. Alles ist kostenlos, läuft im Browser auf dem Handy und braucht keine Anmeldung.",
