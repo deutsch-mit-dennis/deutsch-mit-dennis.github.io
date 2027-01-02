@@ -69,12 +69,25 @@
       const c = [...vocab()].filter(([k]) => near(t, k))
         .sort(([a, x1], [b, x2]) => (b[0] === t[0]) - (a[0] === t[0]) || x2.n - x1.n);
       for (const [, e] of c) {
-        const fixed = parts.map((p, j) => j === i ? e.w : p).join(' '), r = search(fixed);
-        if (r.p.length || r.w.length) return fixed;
+        const fixed = parts.map((p, j) => j === i ? e.w : p).join(' '), r = search(fixed), none = z => !z.p.length && !z.w.length;
+        if (!none(r) || (none(search(parts[i])) && !none(search(e.w)))) return fixed;
       }
     }
-    /* several words without a common page ("Kündigung schreiben"): offer the longest single word that has results */
-    return parts.length < 2 ? '' : parts.filter(p => p.length > 3).sort((a, b) => b.length - a.length).find(p => { const r = search(p); return r.p.length || r.w.length; }) || '';
+    return '';
+  }
+  /* several words without a common page ("Kündigung schreiben"): pages and words for the single words.
+     A rare word ("Kündigung") counts more than a frequent one ("schreiben"); filler words are left out. */
+  const FILL = new Set('der die das den dem des ein eine einen einem einer und oder mit ohne fuer von vom zum zur bei auf aus im in an am ich du er sie es wir ihr mein meine dein deine wie was wer wo wann ist sind hat haben kann man nicht auch ueber nach'.split(' '));
+  function partial(q) {
+    const words = [...new Set(q.split(/\s+/).filter(t => t.length > 2 && !FILL.has(norm(t))))];
+    if (q.trim().split(/\s+/).length < 2) return { p: [], w: [], words: [] };
+    const score = new Map(), w = [], hit = [];
+    words.map(t => [t, search(t)]).filter(([, r]) => r.p.length || r.w.length).sort(([, a], [, b]) => (a.p.length || 1e4) - (b.p.length || 1e4)).forEach(([t, r]) => {
+      hit.push(t);
+      r.p.forEach((e, i) => score.set(e, (score.get(e) || 0) + (1 + 1 / (i + 1)) / r.p.length));
+      r.w.slice(0, 3).forEach(e => { if (!w.includes(e)) w.push(e); });
+    });
+    return { p: [...score].sort((a, b) => b[1] - a[1]).map(([e]) => e), w: w.slice(0, 6), words: hit };
   }
   function page(q0) {
     DM.page(`${DM.crumbs([['Suche']])}
@@ -90,13 +103,15 @@
       if (inp.value.trim().length < 2) { box.innerHTML = ''; $('#su-st').textContent = ''; return; }
       try { await load(); } catch { box.innerHTML = '<p class="dm-warn">Die Suche ist gerade nicht erreichbar. Prüfe deine Internetverbindung.</p>'; return; }
       if (!inp.isConnected) return;
-      const q = inp.value.trim(), r = search(q);
+      const q = inp.value.trim(); let r = search(q);
       const pl = (n, one, many) => n + ' ' + (n === 1 ? one : many);
-      const dym = r.w.length || r.p.length ? '' : suggest(q);
-      box.innerHTML = (r.w.length ? `<section aria-label="Wörter"><h2 class="lh-sh">Wörter</h2><ul class="lh-list">${r.w.map(w => `<li><div><b lang="de">${x(w.w)}</b>${w.f ? `<small lang="de">${x(w.f)}</small>` : ''}<span lang="de">${x(w.b)}</span></div><button type="button" class="lh-say" data-s="${x(w.w.replace(/ \(.*/, ''))}" aria-label="Vorlesen: ${x(w.w)}"><span aria-hidden="true">🔊</span></button>${window.DMWoerter ? DMWoerter.star(w) : ''}</li>`).join('')}</ul></section>` : '')
+      const none = !r.w.length && !r.p.length, dym = none ? suggest(q) : '';
+      if (none) r = partial(q);
+      const part = none && r.words.length ? `<p class="su-part">${dym ? `Meintest du <button type="button" class="dm-btn dm-btn-quiet" id="su-dym" lang="de">${x(dym)}</button>?</p><p class="su-part">` : ''}<span>Keine Seite passt zu allen Wörtern.</span> <span>Hier sind Treffer für:</span> <b lang="de">${r.words.map(x).join(', ')}</b></p>` : '';
+      box.innerHTML = part + (r.w.length ? `<section aria-label="Wörter"><h2 class="lh-sh">Wörter</h2><ul class="lh-list">${r.w.map(w => `<li><div><b lang="de">${x(w.w)}</b>${w.f ? `<small lang="de">${x(w.f)}</small>` : ''}<span lang="de">${x(w.b)}</span></div><button type="button" class="lh-say" data-s="${x(w.w.replace(/ \(.*/, ''))}" aria-label="Vorlesen: ${x(w.w)}"><span aria-hidden="true">🔊</span></button>${window.DMWoerter ? DMWoerter.star(w) : ''}</li>`).join('')}</ul></section>` : '')
         + (r.p.length ? `<h2 class="lh-sh">${r.p.length} ${r.p.length === 1 ? 'Seite' : 'Seiten'}</h2><ul class="su-list">${r.p.slice(0, more).map(e => `<li><a href="${x(e.u)}"${/\.pdf$/.test(e.u) ? ' target="_blank" rel="noopener"' : ''}><small>${KIND[e.k] || 'Seite'}</small><b>${x(e.t)}</b><span>${x(e.d)}</span></a></li>`).join('')}</ul>${r.p.length > more ? '<p class="dm-actions"><button type="button" class="dm-btn dm-btn-quiet" id="su-more">Mehr anzeigen</button></p>' : ''}` : '')
         || `<div class="dm-empty">${dym ? `<p>Nichts gefunden.</p><p>Meintest du <button type="button" class="dm-btn dm-btn-quiet" id="su-dym" lang="de">${x(dym)}</button>?</p>` : '<p><span>Dazu gibt es hier noch nichts.</span> <span>Probier ein kürzeres deutsches Wort.</span></p>'}<p class="dm-actions"><a class="dm-btn dm-btn-quiet" href="#erste-schritte">Bildkarten</a> <a class="dm-btn dm-btn-quiet" href="#kurs">Mein Kurs</a></p></div>`;
-      $('#su-st').textContent = r.w.length || r.p.length ? [r.w.length && pl(r.w.length, 'Wort', 'Wörter'), r.p.length && pl(r.p.length, 'Seite', 'Seiten')].filter(Boolean).join(', ') + ' gefunden' : 'Nichts gefunden' + (dym ? `. Meintest du ${dym}?` : '');
+      $('#su-st').textContent = r.w.length || r.p.length ? (part ? 'Keine Seite passt zu allen Wörtern. ' : '') + [r.w.length && pl(r.w.length, 'Wort', 'Wörter'), r.p.length && pl(r.p.length, 'Seite', 'Seiten')].filter(Boolean).join(', ') + ' gefunden' : 'Nichts gefunden' + (dym ? `. Meintest du ${dym}?` : '');
       box.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => DM.speak(b.dataset.s); });
       const d = $('#su-dym');
       if (d) d.onclick = () => { inp.value = dym; set(); };

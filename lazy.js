@@ -149,7 +149,7 @@ window.DMLazy = (() => {
     "verbliste.js?v=20261222k"
   ],
   "suche": [
-    "suche.js?v=20270102a"
+    "suche.js?v=20270102b"
   ],
   "vdata": [
     "vocab-data.js?v=20261225a",
@@ -170,7 +170,7 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261231s",
-    "ui-i18n-rows.js?v=20270102a"
+    "ui-i18n-rows.js?v=20270102b"
   ],
   "mini": [
     "mini-data.js?v=20261227k",

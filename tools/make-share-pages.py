@@ -844,9 +844,9 @@ def lb_kw(b):
     return LB_KW[b['id'].split('-')[0] if '-' in b['id'] else '']
 def lb_ld(b):
     return [{'@context': 'https://schema.org', '@type': 'Book', 'name': b['title'], 'alternativeHeadline': b['subtitle'], 'url': f'{SITE}/lesen/buch/{b["id"]}/',
-             'inLanguage': 'de', 'isAccessibleForFree': True, 'bookFormat': 'https://schema.org/EBook', 'educationalLevel': b['level'],
+             'inLanguage': 'de', 'isAccessibleForFree': True, 'bookFormat': ['https://schema.org/EBook', 'https://schema.org/AudiobookFormat'] if lb_audio(b) else 'https://schema.org/EBook', 'educationalLevel': b['level'],
              'learningResourceType': 'Lesebuch', 'genre': 'Lesebuch für Deutschlernende', 'description': lb_kurz(b) if lb_tr(b) or lb_audio(b) else b['intro'],
-             'accessMode': ['textual', 'visual'] + (['auditory'] if lb_audio(b) else []), 'accessModeSufficient': {'@type': 'ItemList', 'itemListElement': ['textual']},
+             'accessMode': ['textual', 'visual'] + (['auditory'] if lb_audio(b) else []), 'accessModeSufficient': [{'@type': 'ItemList', 'itemListElement': [m]} for m in ('textual', 'auditory')] if lb_audio(b) else {'@type': 'ItemList', 'itemListElement': ['textual']},
              'image': f'{SITE}/assets/lesebuch/{b["id"]}-cover.webp', 'isPartOf': {'@type': 'BookSeries', 'name': lb_ser(b)[0]},
              'author': LB_AUTHOR, 'hasPart': [lb_chapter(b, c) for c in b['chapters']],
              'encoding': {'@type': 'MediaObject', 'encodingFormat': 'application/pdf', 'contentUrl': f'{SITE}/material/lesebuch/{b["id"]}.pdf'}}]
