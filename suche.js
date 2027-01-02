@@ -60,7 +60,7 @@
     if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
     return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
   };
-  /* one corrected query that really has results, or '' */
+  /* one corrected (or shorter) query that really has results, or '' */
   function suggest(q) {
     const parts = q.split(/\s+/);
     for (let i = 0; i < parts.length; i++) {
@@ -73,7 +73,8 @@
         if (r.p.length || r.w.length) return fixed;
       }
     }
-    return '';
+    /* several words without a common page ("Kündigung schreiben"): offer the longest single word that has results */
+    return parts.length < 2 ? '' : parts.filter(p => p.length > 3).sort((a, b) => b.length - a.length).find(p => { const r = search(p); return r.p.length || r.w.length; }) || '';
   }
   function page(q0) {
     DM.page(`${DM.crumbs([['Suche']])}

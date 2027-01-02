@@ -625,7 +625,7 @@
       ${it.ctx ? `<details class="fh-ctx"><summary>Text lesen</summary><p>${esc(it.ctx)}</p></details>` : ""}
       ${it.img ? `<img class="fh-img" src="${esc(it.img)}" alt="" onerror="this.remove()">` : ""}
       ${it.listen ? `<p><button type="button" class="dm-btn dm-btn-quiet fh-listen"><span aria-hidden="true">🔊</span> Anhören${tr("listen")}</button></p>` : ""}
-      ${it.q ? `<h1 class="fh-question">${esc(it.q)}</h1>` : `<h1 class="fh-question">${it.listen ? "Hör zu. Was passt?" : "Was ist das?"}</h1>`}`;
+      ${it.q ? `<h1 class="fh-question" data-no-share>${esc(it.q)}</h1>` : `<h1 class="fh-question" data-no-share>${it.listen ? "Hör zu. Was passt?" : "Was ist das?"}</h1>`}`;
     function feedback(it, ok, { helped, note } = {}) {
       const res = grade(it.id, ok, helped) || { from: 1, to: 1 };
       if (ok) right++;

@@ -258,6 +258,15 @@
           todo.push(n);
         }
       });
+      // opt-in selects (lesson steps): an option cannot carry a gloss, so the translation follows the German text
+      if (site !== "de" && ROWS)
+        document.querySelectorAll("main select[data-i18n-options] option").forEach((o) => {
+          if (o.dataset.de) return;
+          const tr = lookup(norm(o.textContent.replace(/^\d+\.\s*/, "")), site);
+          if (!tr) return;
+          o.dataset.de = o.textContent;
+          o.textContent += " – " + tr;
+        });
       todo.forEach((n) => {
         const p = n.parentElement;
         if (!p || !n.isConnected) return;
@@ -290,6 +299,10 @@
   function clear() {
     busy = true;
     document.querySelectorAll(".ui-tr").forEach((e) => e.remove());
+    document.querySelectorAll("option[data-de]").forEach((o) => {
+      o.textContent = o.dataset.de;
+      o.removeAttribute("data-de");
+    });
     document.querySelectorAll(".ui-w").forEach((w) => {
       while (w.firstChild) w.parentNode.insertBefore(w.firstChild, w);
       w.remove();

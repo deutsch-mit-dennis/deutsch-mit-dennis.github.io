@@ -254,7 +254,7 @@
     const main = document.getElementById("main");
     if (!main) return;
     const h = location.hash.replace(/^#\/?/, "");
-    const h1 = NOSHARE.test(h) ? null : [...main.querySelectorAll("h1")].find((e) => e.offsetParent !== null || e.getClientRects().length);
+    const h1 = NOSHARE.test(h) ? null : [...main.querySelectorAll("h1")].find((e) => !e.matches("[data-no-share]") && (e.offsetParent !== null || e.getClientRects().length));
     main.querySelectorAll(".dm-secshare").forEach((b) => { if (b.parentElement !== h1) b.remove(); });
     if (!h1 || h1.querySelector(".dm-secshare") || !sectionTitle(h1)) return;
     const b = document.createElement("button");

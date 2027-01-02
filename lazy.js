@@ -61,12 +61,12 @@ window.DMLazy = (() => {
   "grammatik": [
     "grammatik-data.js?v=20261230y",
     "grammatik-links.js?v=20261227r",
-    "grammatik.js?v=20261227u"
+    "grammatik.js?v=20270102a"
   ],
   "beruf2": [
     "beruf-b2-data.js?v=20261230s",
     "beruf-b2-sprechen.js?v=20261227a",
-    "grammatik.js?v=20261227u"
+    "grammatik.js?v=20270102a"
   ],
   "laute": [
     "laute.js?v=20261218r"
@@ -112,11 +112,11 @@ window.DMLazy = (() => {
   ],
   "sim": [
     "lid-katalog.js?v=20261218p",
-    "simulation.js?v=20261230y"
+    "simulation.js?v=20270102a"
   ],
   "lidt": [
     "lid-katalog.js?v=20261218p",
-    "lid-trainer.js?v=20261225a"
+    "lid-trainer.js?v=20270102a"
   ],
   "witz": [
     "witz.js?v=20261211kz1"
@@ -149,12 +149,12 @@ window.DMLazy = (() => {
     "verbliste.js?v=20261222k"
   ],
   "suche": [
-    "suche.js?v=20261227o"
+    "suche.js?v=20270102a"
   ],
   "vdata": [
     "vocab-data.js?v=20261225a",
     "lid-data.js?v=20261218p",
-    "ukrainian.js?v=20261218p"
+    "ukrainian.js?v=20270102a"
   ],
   "pdata": [
     "platform-data.js?v=20261230y"
@@ -170,7 +170,7 @@ window.DMLazy = (() => {
   ],
   "i18n": [
     "home-i18n-more.js?v=20261231s",
-    "ui-i18n-rows.js?v=20261231t"
+    "ui-i18n-rows.js?v=20270102a"
   ],
   "mini": [
     "mini-data.js?v=20261227k",

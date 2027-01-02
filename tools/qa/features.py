@@ -431,7 +431,9 @@ def t_simulation(run):
     want(h[0]["sk"] != before[0]["sk"] and h[1] == before[1], "Bewertung landet beim falschen Ergebnis")
     pg.reload(); pg.wait_for_selector("[data-rate]"); want(pg.locator("[data-rate]").first.is_checked(), "Bewertung nach Neuladen weg")
     # 4. LiD with clock: the question does not stop the clock; time up closes it and hands in
-    go(pg, "#simulation/lid"); pg.click('[data-start="written"]'); pg.click("#sim-c-clock"); pg.wait_for_selector("#sim-submit")
+    go(pg, "#simulation/lid"); pg.click('[data-start="written"]')
+    want(pg.locator("#sim-c-clock").count() == 0, "LiD startet ohne Frage nach dem Bundesland"); pg.select_option("#lid-land-first", "be")
+    pg.click("#sim-c-clock"); pg.wait_for_selector("#sim-submit")
     pg.click("#sim-submit"); want("Uhr läuft weiter" in pg.inner_text("#sim-ask"), "Uhr-Hinweis fehlt")
     pg.evaluate("DM.store.sim.lid.left = 62"); pg.wait_for_selector("#sim-toast.on", timeout=5000); pg.wait_for_timeout(400)
     over = "(()=>{const t=document.querySelector('#sim-toast').getBoundingClientRect();return [...document.querySelectorAll('#sim-ask .dm-btn')].some(b=>{const r=b.getBoundingClientRect();return t.bottom>r.top&&t.top<r.bottom})})()"
